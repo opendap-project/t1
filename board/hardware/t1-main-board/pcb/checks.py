@@ -5,6 +5,8 @@ and edge clearance (PCB-B-01) for every placed part, and a flying-probe target o
 
 from __future__ import annotations
 
+import re
+
 import geometry as g
 import zones as zmod
 
@@ -113,3 +115,40 @@ def probe_targets(components, geom, placed, rails):
                 targets[net].append("%s.%s" % (ref, num))
     findings = [("PCB-T-02", n, "no test pad and no passive pad on the net") for n, t in sorted(targets.items()) if not t]
     return findings, targets
+
+
+# Hand probe (BRD-047: bring-up on prototypes with a hand probe as well as the flying prober): a
+# rail keeps a test pad or a pad of a passive of 0402 or larger. Chip lands name their imperial
+# size (`C_0201_0603Metric`); every other passive land of the board is larger than 0402.
+HAND_PREFIXES = ("TP", "R", "C", "L", "F", "FB")
+SMALL_CHIP = re.compile(r"_(01005|0201)_\d{4}Metric")
+_IMPERIAL = re.compile(r"_(\d{4})_\d{4}Metric")
+
+
+def _size_rank(fpid):
+    m = _IMPERIAL.search(fpid)
+    return int(m.group(1)) if m else 9999
+
+
+def hand_probe_targets(components, placed, rails, lids=()):
+    """PCB-T-02 with BRD-047's hand probe (ADR 0028 item 3): every rail net reaches a test pad or a
+    pad of a placed passive of 0402 or larger, on an outer layer (every pad the board's footprints
+    draw is). `placed`: ref -> object with x, y, side; `lids`: (side, (x0, y0, x1, y1)) of each
+    shield frame's inside, under its removable lid. Returns findings (rule, net, detail) and
+    net -> its chosen target {"pad", "footprint", "side", "under_lid"} or None: a test pad first,
+    then a pad outside a lid, the larger package, the front, the lower reference."""
+    cands = {n: [] for n in rails}
+    for ref, c in components.items():
+        p = placed.get(ref) if hasattr(placed, "get") else None
+        if p is None or ref.rstrip("0123456789") not in HAND_PREFIXES or SMALL_CHIP.search(c.footprint or ""):
+            continue
+        lid = any(s == p.side and r[0] <= p.x <= r[2] and r[1] <= p.y <= r[3] for s, r in lids)
+        for num, net in sorted(c.pins.items()):
+            if net in cands:
+                key = (not ref.startswith("TP"), lid, -_size_rank(c.footprint), p.side != "F", ref, num)
+                cands[net].append((key, {"pad": "%s.%s" % (ref, num), "footprint": c.footprint.split(":")[-1],
+                                         "side": p.side, "under_lid": lid}))
+    chosen = {n: (min(c, key=lambda t: t[0])[1] if c else None) for n, c in cands.items()}
+    findings = [("PCB-T-02", n, "no test pad and no pad of a 0402 or larger passive on the net (hand probe, BRD-047)")
+                for n, t in sorted(chosen.items()) if t is None]
+    return findings, chosen

@@ -8125,6 +8125,520 @@
  },
  "probe_targets": {
   "fewest": 1,
+  "hand_missing": [],
+  "hand_targets": {
+   "/Ambient microphone/MIC_AMB_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3901.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: DAC left/DACL_VA_IN": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2506.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: DAC right/DACR_VA_IN": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2607.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: DAC supplies/AUDIO_2V2_SRC": {
+    "footprint": "L_Murata_DFE201610E",
+    "pad": "L2301.2",
+    "side": "B",
+    "under_lid": false
+   },
+   "/Audio/Audio: DAC supplies/DAC_DIG_1V8_SRC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2301.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: balanced output stage/HPA_N6V0_BAL": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3102.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: balanced output stage/HPA_P6V0_BAL": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3101.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: master clocks/MCLK1V8_IN": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2402.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: master clocks/MCLK3V1_IN": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2401.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: single-ended output stage/HPA_N6V0_SE": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3022.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Audio/Audio: single-ended output stage/HPA_P6V0_SE": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3021.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/CPU core supply/VDD_CPU_SRC": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1203.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Coprocessor/Coprocessor: supplies/RP_3V3_SRC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3511.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Coprocessor/Coprocessor: supplies/RP_IOVDD_1V8_SRC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3512.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Faceplate connector/FP_1V8_SRC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5304.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Faceplate connector/FP_3V3_SRC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5303.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Faceplate display supply/FP_VCI_OUT": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6002.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Haptic driver/HAPTIC_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6801.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Hardware key holder/TPM_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5702.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/LPDDR4X memory/VCC0V6_DDR_SRC": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R2103.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Motion sensor/IMU_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6301.2",
+    "side": "B",
+    "under_lid": false
+   },
+   "/NFC tag/NFC_TAG_VCC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6401.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Speaker amplifier/SPK_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5502.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Status LED driver/LED_VDD": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6601.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/VCC_DDR_SRC": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R2102.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/VDD_LOGIC_SRC": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1339.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_SRC": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R5111.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_3V3_SRC": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R5104.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "/eMMC storage/EMMC_VCC": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3805.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/eMMC storage/EMMC_VCCQ": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3806.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "/microSD socket/SD_VDD": {
+    "footprint": "C_0603_1608Metric",
+    "pad": "C6201.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "AUDIO_2V2": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2303.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "AUDIO_N7V0": {
+    "footprint": "C_1206_3216Metric",
+    "pad": "C2817.1",
+    "side": "B",
+    "under_lid": false
+   },
+   "AUDIO_P7V0": {
+    "footprint": "C_0805_2012Metric",
+    "pad": "C2807.1",
+    "side": "B",
+    "under_lid": false
+   },
+   "BAT_N": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R808.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "DAC1_VA": {
+    "footprint": "C_0603_1608Metric",
+    "pad": "C2509.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "DAC2_VA": {
+    "footprint": "C_0603_1608Metric",
+    "pad": "C2609.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "DAC_DIG_1V8": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2301.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "DAC_VP": {
+    "footprint": "C_0603_1608Metric",
+    "pad": "C2507.1",
+    "side": "B",
+    "under_lid": false
+   },
+   "FP_1V8": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5304.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "FP_3V3": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R5303.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "FP_VCI": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6002.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "FP_VCI_SRC": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1129.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "HAT_5V": {
+    "footprint": "R_0805_2012Metric",
+    "pad": "R4803.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "HPA_N6V0": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3022.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "HPA_P6V0": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R3021.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "MCLK_1V8": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C2405.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "MCLK_3V1": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C2403.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "MIC_1V8": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3901.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "MIC_1V8_FP": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6503.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "Net-(C1002-Pad1)": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1004.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "Net-(U901-VOS)": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R904.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "RP_3V3": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3511.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "RP_IOVDD_1V8": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R3512.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "USBC_VBUS": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C4504.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "VBAT": {
+    "footprint": "C_0805_2012Metric",
+    "pad": "C618.1",
+    "side": "B",
+    "under_lid": false
+   },
+   "VBUS_CHG": {
+    "footprint": "C_0603_1608Metric",
+    "pad": "C605.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS": {
+    "footprint": "R_Vishay_WSL2512_7m-500m",
+    "pad": "R4201.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS_AUDIO": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R4205.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS_LV": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R4203.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS_LV_AUDIO": {
+    "footprint": "L_Murata_DFE252012F",
+    "pad": "L2801.1",
+    "side": "B",
+    "under_lid": false
+   },
+   "VSYS_LV_BL": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R4203.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS_P5V1": {
+    "footprint": "R_Vishay_WSL2010_7m-500m",
+    "pad": "R4204.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "VSYS_SRC": {
+    "footprint": "R_Vishay_WSL2512_7m-500m",
+    "pad": "R4201.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc0v6_ddr": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R2103.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc1v8_ddr": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2104.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc1v8_wl": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R5111.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc3v3_pmu": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C4602.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc3v3_sd": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R6208.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc3v3_sys": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1004.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc3v3_wl": {
+    "footprint": "R_Vishay_WSL1206_6m-200m",
+    "pad": "R5104.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcc_1v8": {
+    "footprint": "L_Murata_DFE252012F",
+    "pad": "L1105.2",
+    "side": "B",
+    "under_lid": false
+   },
+   "vcc_ddr": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R2102.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcca1v8_image": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1134.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcca1v8_pmu": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R2104.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vcca_1v8": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1132.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vccio6_1v8": {
+    "footprint": "R_0603_1608Metric",
+    "pad": "R1340.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vccio_sd": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1130.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vdd_cpu": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1203.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vdd_gpu": {
+    "footprint": "L_Murata_DFE252012F",
+    "pad": "L1102.2",
+    "side": "B",
+    "under_lid": false
+   },
+   "vdd_logic": {
+    "footprint": "R_Vishay_WSL1206_2m-5m9",
+    "pad": "R1339.2",
+    "side": "F",
+    "under_lid": false
+   },
+   "vdd_npu": {
+    "footprint": "L_Murata_DFE252012F",
+    "pad": "L1104.2",
+    "side": "B",
+    "under_lid": false
+   },
+   "vdda0v9_image": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1126.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vdda0v9_pmu": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1128.1",
+    "side": "F",
+    "under_lid": false
+   },
+   "vdda_0v9": {
+    "footprint": "C_0402_1005Metric",
+    "pad": "C1127.1",
+    "side": "F",
+    "under_lid": false
+   }
+  },
+  "hand_under_lid": [],
   "missing": [],
   "rails": 85,
   "with_test_pad": []

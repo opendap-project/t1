@@ -233,6 +233,9 @@ def main():
     allf = checks.run(pl, hts, placer.zone_rects, exempt_zone=fixed, window_parts=window,
                       lids=[(f["side"], f["inside"], f["max_h"]) for f in placer.frames.values()])
     probe_findings, probes = checks.probe_targets(nl.components, geom, placed, rail_nets(nl))
+    hand_findings, hand = checks.hand_probe_targets(
+        nl.components, placed, rail_nets(nl), [(f["side"], f["inside"]) for f in placer.frames.values()])
+    probe_findings += hand_findings
     allf += probe_findings
     relief = [f for f in allf if f[0] == "PCB-Z-01" and f[1] in plan.POCKET_RELIEFS]
     findings = [f for f in allf if f not in relief]
@@ -279,6 +282,9 @@ def main():
             "with_test_pad": sorted(n for n, t in probes.items() if any(x.startswith("TP") for x in t)),
             "missing": sorted(n for n, t in probes.items() if not t),
             "fewest": min((len(t) for t in probes.values()), default=0),
+            "hand_missing": sorted(n for n, t in hand.items() if t is None),
+            "hand_under_lid": sorted(n for n, t in hand.items() if t and t["under_lid"]),
+            "hand_targets": {n: t for n, t in sorted(hand.items())},
         },
         "capacitor_proximity": {
             "bounds_mm": {k: {"mm": v[0], "basis": v[1]} for k, v in proximity.BOUNDS.items()},
@@ -307,6 +313,8 @@ def main():
     pt = result["probe_targets"]
     print("probe targets (PCB-T-02): %d rail nets, %d with a test pad, %d without a target; fewest pads on a rail %d" % (
         pt["rails"], len(pt["with_test_pad"]), len(pt["missing"]), pt["fewest"]))
+    print("hand-probe targets (0402 or larger, BRD-047): %d rails without one, %d only under a shield lid" % (
+        len(pt["hand_missing"]), len(pt["hand_under_lid"])))
     for r in prox_bad:
         print("  proximity: %s (%s of %s) %.2f mm from %s, bound %.1f mm" % (
             r["ref"], r["role"], r["owner"], r["mm"], r["nearest"], r["bound"]))

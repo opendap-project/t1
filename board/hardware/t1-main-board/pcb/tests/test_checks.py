@@ -82,6 +82,28 @@ def test_probe_targets():
     assert t["VA"] == ["C1.1"] and t["VC"] == ["TP1.1"]
 
 
+class _P:
+    def __init__(self, x, y, side):
+        self.x, self.y, self.side = x, y, side
+
+
+def test_hand_probe_targets():
+    comps = {
+        "C1": _C("Capacitor_SMD:C_0201_0603Metric", {"1": "VA", "2": "GND"}),   # 0201: not a hand target
+        "C2": _C("Capacitor_SMD:C_0402_1005Metric", {"1": "VB", "2": "GND"}),
+        "C3": _C("T1_Main_Board:C_0805_2012Metric", {"1": "VB", "2": "GND"}),   # larger: chosen over C2
+        "C4": _C("Capacitor_SMD:C_0402_1005Metric", {"1": "VC", "2": "GND"}),   # under a lid, still counts
+        "TP1": _C("TestPoint:TP", {"1": "VD"}),
+        "R1": _C("Resistor_SMD:R_1206_3216Metric", {"1": "VD", "2": "X"}),     # a test pad wins
+    }
+    placed = {"C1": _P(0, 0, "F"), "C2": _P(0, 0, "F"), "C3": _P(0, 0, "B"), "C4": _P(5, 5, "B"),
+              "TP1": _P(0, 0, "F"), "R1": _P(0, 0, "F")}
+    f, t = checks.hand_probe_targets(comps, placed, ["VA", "VB", "VC", "VD"], [("B", (4, 4, 6, 6))])
+    assert [n for _, n, _ in f] == ["VA"] and t["VA"] is None
+    assert t["VB"]["pad"] == "C3.1" and t["VD"]["pad"] == "TP1.1"
+    assert t["VC"]["under_lid"] is True
+
+
 class Tests(unittest.TestCase):
     pass
 

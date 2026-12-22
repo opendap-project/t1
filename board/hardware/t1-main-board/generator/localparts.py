@@ -36,7 +36,7 @@ def tps7a1006():
     props = [
         ("Reference", "U", (-7.62, 7.62), False, "left"),
         ("Value", "TPS7A1006PDSER", (7.62, 7.62), False, "right"),
-        ("Footprint", "Package_SON:WSON-6_1.5x1.5mm_P0.5mm", (0, -12.7), True, None),
+        ("Footprint", "texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm", (0, -12.7), True, None),
         ("Datasheet", "https://www.ti.com/lit/ds/symlink/tps7a10.pdf", (0, -15.24), True, None),
         ("Description", "LDO regulator, 0.6 V fixed, 200 mA, with bias input, WSON-6 1.5 x 1.5 mm (DSE)", (0, -17.78), True, None),
         ("Manufacturer", "Texas Instruments", (0, -20.32), True, None),

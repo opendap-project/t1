@@ -629,7 +629,7 @@
     "decoupling",
     "U2102",
     "U2102.1",
-    1.15
+    2.31
    ],
    "C2301": [
     "input",
@@ -1611,8 +1611,7 @@
    "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
    "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3,
    "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 199,
-   "warning | silk_overlap | ": 1,
-   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 198
+   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 199
   },
   "errors": 0,
   "schematic_parity": 0,
@@ -1644,12 +1643,12 @@
    "courtyard_mm2": {
     "B": 292.5,
     "E": 0.0,
-    "F": 2064.2,
+    "F": 2065.0,
     "T": 382.1
    },
    "front_area_mm2": 2640.3,
-   "front_use_pct": 76.3,
-   "need_mm2": 4656.0
+   "front_use_pct": 76.4,
+   "need_mm2": 4657.3
   },
   "FACEPLATE": {
    "back_area_mm2": 0,
@@ -1748,8 +1747,8 @@
    },
    "F": {
     "area_mm2": 2008.8,
-    "courtyard_mm2": 1071.6,
-    "use_pct": 53.3
+    "courtyard_mm2": 1072.3,
+    "use_pct": 53.4
    },
    "band": {
     "area_mm2": 512.1,
@@ -5296,14 +5295,14 @@
    "CORE"
   ],
   "R2103": [
-   16.9,
+   16.95,
    6.85,
    0,
    "F",
    "CORE"
   ],
   "R2104": [
-   21.3,
+   21.35,
    5.4,
    0,
    "F",
@@ -7172,14 +7171,14 @@
    "CORE"
   ],
   "TP2103": [
-   13.0,
-   5.95,
+   16.75,
+   4.5,
    0,
    "F",
    "CORE"
   ],
   "TP2104": [
-   20.8,
+   20.85,
    7.25,
    0,
    "F",
@@ -7193,8 +7192,8 @@
    "CORE"
   ],
   "TP2106": [
-   16.7,
-   4.5,
+   13.05,
+   5.95,
    0,
    "F",
    "CORE"
@@ -8272,8 +8271,8 @@
   ],
   "U2102": [
    17.95,
-   9.35,
-   0,
+   9.4,
+   180,
    "F",
    "CORE"
   ],

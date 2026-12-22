@@ -9,7 +9,6 @@ TI SLVS791E (TPS61160), SLVSFJ2B (TPS22950), SLVS832D (TPS22945); the libs gener
 from __future__ import annotations
 
 from blocks_audio import grp, ic_group, link_group, two_pin_box
-from blocks_charger import rail_probe
 from draw import Flow, Group, corner_notes, ic, part, prow, side_collector, tp
 from sch import snap
 
@@ -106,7 +105,7 @@ def draw_connector(s, variants):
              prefix="D", ref_at=(x + 2.54 + 2.9, 100.33), val_at=(x + 2.54 + 5.8, 102.87))
         g.add((x - 5.08, 101.6 - 7.62 - len("FP_GPIO1") * 1.16, x + 15.24, 101.6 + 12.7))
         return g.close()
-    # the links in a column between the switches; their Kelvin pads are the rail test pads (PCB-T-02)
+    # the links in a column between the switches; their pads are the rails' probe targets (PCB-T-02)
     col = Flow(s, x0=snap(f.x + 0.0), y0=f.y)
     col.x_max = col.x0 + 80.0
     grp(col, lambda: link_group(s, "LINK_M", "FP_3V3_SRC", "FP_3V3", variants, "Link #23"))
@@ -171,8 +170,8 @@ def draw_display(s, variants):
         "   down by the SoC pulls (pinout v1).",
         "3. Blackbird OS opens the switch before LDO4 goes down (no reverse blocking, SLVS832D §9.1.3).",
         "4. Open: the DSI common-mode filter positions (PCB-EMC-01) wait for the layout study.",
-        "5. Link #24, 0.1 Ω, after the switch (power tree §4.12: 0.1 A design, 10 mV); its Kelvin pads",
-        "   are the rail test pads (PCB-T-02).",
+        "5. Link #24, 0.1 Ω, after the switch (power tree §4.12: 0.1 A design, 10 mV); its pads are",
+        "   the rail's flying-probe targets (PCB-T-02, ADR 0028).",
     ])
 
 
@@ -263,11 +262,6 @@ def draw_mic(s, variants):
     grp(f, series)
     grp(f, lambda: link_group(s, "LINK_L10", "MIC_1V8", "MIC_1V8_FP", variants, "Link #34"))
 
-    def probes():
-        g = Group(s, "Test pad (PCB-T-02)")
-        g.add(rail_probe(s, "MIC_1V8", 116.84, 101.6))
-        return g.close()
-    grp(f, probes)
     s.iface_rows = [
         ["MIC_EN", "Input", "GPIO4_C0, SoC pull-down: off"],
         ["MIC_1V8, MIC_1V8_FP", "Supply out", "Off with MIC_EN low; MIC_1V8_FP to contact 40, MIC_1V8 also to blk.mic-ambient"],

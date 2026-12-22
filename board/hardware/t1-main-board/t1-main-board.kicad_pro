@@ -2730,190 +2730,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4334-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4334-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4335-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4335-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4336-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4336-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4337-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4337-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4338-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4338-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4339-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4339-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4340-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4340-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4341-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4341-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4342-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4342-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4343-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4343-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4344-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4344-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4345-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4345-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4346-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4346-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4347-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4347-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4348-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4348-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4349-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4349-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4350-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4350-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4351-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4351-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4352-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4352-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4353-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4353-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4354-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4354-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4355-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4355-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP4356-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP4356-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(C3801-*"
       },
       {
@@ -2967,38 +2783,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R3806-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3801-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3801-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3802-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3802-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3803-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3803-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3804-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3804-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -3154,22 +2938,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6803-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6803-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6804-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6804-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U6801-*"
       },
       {
@@ -3199,22 +2967,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R6301-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6301-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6301-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6302-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6302-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -3383,54 +3135,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R2104-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2101-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2101-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2102-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2102-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2103-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2103-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2104-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2104-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2105-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2105-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP2106-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP2106-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -3626,22 +3330,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3901-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3901-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3902-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3902-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(C6201-*"
       },
       {
@@ -3730,22 +3418,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6201-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6201-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6202-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6202-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U6201-*"
       },
       {
@@ -3791,22 +3463,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(TP6402-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6403-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6403-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6404-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6404-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -4290,22 +3946,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1002-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1002-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1003-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1003-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U1001-*"
       },
       {
@@ -4623,38 +4263,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R3512-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3506-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3506-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3507-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3507-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3508-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3508-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP3509-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP3509-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -5322,22 +4930,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1301-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1301-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1302-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1302-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U1301-*"
       },
       {
@@ -5586,22 +5178,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6601-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6601-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP6602-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP6602-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U6601-*"
       },
       {
@@ -5655,22 +5231,6 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R5702-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP5701-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP5701-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP5702-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP5702-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -5818,22 +5378,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1203-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1203-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "Net-(TP1204-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
-        "pattern": "unconnected-(TP1204-*"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "Net-(U1201-*"
       },
       {
@@ -5851,18 +5395,6 @@
       {
         "netclass": "ZONE_SHARED",
         "pattern": "AUDIO_P7V0"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "BAT_N"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "DAC1_VA"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "DAC2_VA"
       },
       {
         "netclass": "ZONE_SHARED",
@@ -5894,14 +5426,6 @@
       },
       {
         "netclass": "ZONE_SHARED",
-        "pattern": "MCLK_1V8"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "MCLK_3V1"
-      },
-      {
-        "netclass": "ZONE_SHARED",
         "pattern": "MIC_1V8"
       },
       {
@@ -5914,27 +5438,11 @@
       },
       {
         "netclass": "ZONE_SHARED",
-        "pattern": "VSYS_AUDIO"
-      },
-      {
-        "netclass": "ZONE_SHARED",
         "pattern": "VSYS_LV"
       },
       {
         "netclass": "ZONE_SHARED",
         "pattern": "VSYS_LV_AUDIO"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "VSYS_LV_BL"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "VSYS_P5V1"
-      },
-      {
-        "netclass": "ZONE_SHARED",
-        "pattern": "VSYS_SRC"
       },
       {
         "netclass": "ZONE_SHARED",
@@ -5975,6 +5483,10 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "*/BAT_MID"
+      },
+      {
+        "netclass": "ZONE_POWER",
+        "pattern": "BAT_N"
       },
       {
         "netclass": "ZONE_POWER",
@@ -6330,11 +5842,27 @@
       },
       {
         "netclass": "ZONE_POWER",
+        "pattern": "VSYS_AUDIO"
+      },
+      {
+        "netclass": "ZONE_POWER",
+        "pattern": "VSYS_LV_BL"
+      },
+      {
+        "netclass": "ZONE_POWER",
         "pattern": "*/VSYS_LV_PG"
       },
       {
         "netclass": "ZONE_POWER",
         "pattern": "*/VSYS_LV_SW"
+      },
+      {
+        "netclass": "ZONE_POWER",
+        "pattern": "VSYS_P5V1"
+      },
+      {
+        "netclass": "ZONE_POWER",
+        "pattern": "VSYS_SRC"
       },
       {
         "netclass": "ZONE_POWER",
@@ -6399,38 +5927,6 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "unconnected-(R2303-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP2301-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP2301-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP2302-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP2302-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP2303-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP2303-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP2304-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP2304-*"
       },
       {
         "netclass": "ZONE_POWER",
@@ -6551,22 +6047,6 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "unconnected-(R701-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP701-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP701-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP702-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP702-*"
       },
       {
         "netclass": "ZONE_POWER",
@@ -6786,14 +6266,6 @@
       },
       {
         "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP603-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP603-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
         "pattern": "Net-(U601-*"
       },
       {
@@ -6903,30 +6375,6 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "unconnected-(TP501-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP502-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP502-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP503-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP503-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP504-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP504-*"
       },
       {
         "netclass": "ZONE_POWER",
@@ -7730,14 +7178,6 @@
       },
       {
         "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP4402-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP4402-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
         "pattern": "Net-(U4401-*"
       },
       {
@@ -7826,22 +7266,6 @@
       },
       {
         "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP902-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP902-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP903-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP903-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
         "pattern": "Net-(U901-*"
       },
       {
@@ -7903,22 +7327,6 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "unconnected-(TP5502-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP5503-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP5503-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(TP5504-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(TP5504-*"
       },
       {
         "netclass": "ZONE_POWER",
@@ -8019,6 +7427,14 @@
       {
         "netclass": "ZONE_AUDIO",
         "pattern": "*/AUDIO_LN_EN"
+      },
+      {
+        "netclass": "ZONE_AUDIO",
+        "pattern": "DAC1_VA"
+      },
+      {
+        "netclass": "ZONE_AUDIO",
+        "pattern": "DAC2_VA"
       },
       {
         "netclass": "ZONE_AUDIO",
@@ -8498,6 +7914,14 @@
       },
       {
         "netclass": "ZONE_AUDIO",
+        "pattern": "MCLK_1V8"
+      },
+      {
+        "netclass": "ZONE_AUDIO",
+        "pattern": "MCLK_3V1"
+      },
+      {
+        "netclass": "ZONE_AUDIO",
         "pattern": "*/MCLK_3V1_EN"
       },
       {
@@ -8691,30 +8115,6 @@
       {
         "netclass": "ZONE_AUDIO",
         "pattern": "unconnected-(R2506-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2501-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2501-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2502-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2502-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2503-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2503-*"
       },
       {
         "netclass": "ZONE_AUDIO",
@@ -8915,30 +8315,6 @@
       {
         "netclass": "ZONE_AUDIO",
         "pattern": "unconnected-(R2607-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2601-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2601-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2602-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2602-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2603-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2603-*"
       },
       {
         "netclass": "ZONE_AUDIO",
@@ -9515,38 +8891,6 @@
       {
         "netclass": "ZONE_AUDIO",
         "pattern": "unconnected-(R3102-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3101-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3101-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3102-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3102-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3103-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3103-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3104-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3104-*"
       },
       {
         "netclass": "ZONE_AUDIO",
@@ -10142,38 +9486,6 @@
       },
       {
         "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3001-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3001-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3002-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3002-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3003-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3003-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP3004-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP3004-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
         "pattern": "Net-(U3001-*"
       },
       {
@@ -10451,38 +9763,6 @@
       {
         "netclass": "ZONE_AUDIO",
         "pattern": "unconnected-(R2412-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2401-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2401-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2402-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2402-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2403-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2403-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "Net-(TP2404-*"
-      },
-      {
-        "netclass": "ZONE_AUDIO",
-        "pattern": "unconnected-(TP2404-*"
       },
       {
         "netclass": "ZONE_AUDIO",
@@ -10799,38 +10079,6 @@
       {
         "netclass": "ZONE_FACEPLATE",
         "pattern": "unconnected-(R5308-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "Net-(TP5301-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "unconnected-(TP5301-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "Net-(TP5302-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "unconnected-(TP5302-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "Net-(TP5303-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "unconnected-(TP5303-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "Net-(TP5304-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "unconnected-(TP5304-*"
       },
       {
         "netclass": "ZONE_FACEPLATE",
@@ -11302,38 +10550,6 @@
       },
       {
         "netclass": "ZONE_IO",
-        "pattern": "Net-(TP5301-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP5301-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP5302-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP5302-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP5303-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP5303-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP5304-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP5304-*"
-      },
-      {
-        "netclass": "ZONE_IO",
         "pattern": "Net-(U5301-*"
       },
       {
@@ -11494,22 +10710,6 @@
       },
       {
         "netclass": "ZONE_IO",
-        "pattern": "Net-(TP6001-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP6001-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP6002-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP6002-*"
-      },
-      {
-        "netclass": "ZONE_IO",
         "pattern": "Net-(U6001-*"
       },
       {
@@ -11595,30 +10795,6 @@
       {
         "netclass": "ZONE_IO",
         "pattern": "unconnected-(R6503-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP6501-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP6501-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP6502-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP6502-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(TP6503-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(TP6503-*"
       },
       {
         "netclass": "ZONE_IO",
@@ -12215,38 +11391,6 @@
       {
         "netclass": "ZONE_RADIO",
         "pattern": "unconnected-(R5111-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "Net-(TP5101-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "unconnected-(TP5101-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "Net-(TP5102-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "unconnected-(TP5102-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "Net-(TP5103-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "unconnected-(TP5103-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "Net-(TP5104-*"
-      },
-      {
-        "netclass": "ZONE_RADIO",
-        "pattern": "unconnected-(TP5104-*"
       },
       {
         "netclass": "ZONE_RADIO",

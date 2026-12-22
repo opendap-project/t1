@@ -10,7 +10,6 @@ TPS62903RPJR)."""
 from __future__ import annotations
 
 from blocks_audio import grp, ic_group, two_pin_box
-from blocks_charger import rail_probe
 from draw import Flow, Group, corner_notes, ic, part, prow, side_collector, tp
 from sch import snap
 
@@ -143,6 +142,7 @@ def draw_pwr_5v1(s, variants):
 
     def stage():
         g = Group(s, "Inductor and enable OR (BOM v1 line 91)")
+        s.flag_net("P5V1_SRC", since=s.mark()[1], side="right")     # driven through the inductor
         g.add(two_pin_box(s, "L_XGL4015_102", 109.22, 101.6, "P5V1_SW", "P5V1_SRC", prefix="L"))
         for i, src in enumerate(("HAT5V_EN", "USB_SRC_ON")):
             y = 121.92 + i * 15.24
@@ -152,11 +152,10 @@ def draw_pwr_5v1(s, variants):
     grp(f, stage)
 
     def probe():
-        g = Group(s, "Test pads")
-        g.add(rail_probe(s, "P5V1_SRC", 116.84, 101.6, True))   # driven through the inductor
-        tp(s, 152.4, 101.6, "P5V1_PG", text="left")
-        s.point("P5V1_PG", 152.4, 101.6, "down", "pas")
-        g.add((140.0, 93.98, 155.0, 115.0))
+        g = Group(s, "Test pad")
+        tp(s, 116.84, 101.6, "P5V1_PG", text="left")
+        s.point("P5V1_PG", 116.84, 101.6, "down", "pas")
+        g.add((104.0, 93.98, 119.0, 115.0))
         return g.close()
     grp(f, probe)
     s.iface_rows = [

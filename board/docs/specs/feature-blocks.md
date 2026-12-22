@@ -194,7 +194,7 @@ Field order follows RFC 0011 §1. "Holds" lists the swap classes the interface t
 | Bound by | BRD-007, BRD-049, BRD-050 (must), ADR 0014 (decided parts: BQ25798, fuse rating, ship FET), ADR 0020 (battery contacts, BOM v1.10; replaces ADR 0014's connector family); T1-055, T1-079 (user-replaceable pack, published pack specification) |
 | Interface | USB-C VBUS (from `blk.usb-c`), HAT_5V in (powerbank, from `blk.hat-5v` connector side), VSYS out, battery contacts (six KYOCERA AVX 70-9258-001-120-006 in a window of the pocket floor, face compression; order P+, P+, empty position, mid-cell tap, NTC, P−, P−; BOM line 47) to the pack's terminal board (recessed hard-gold pads, line 46), with a TPD1E10B06 on the mid-cell tap and NTC and a DNP P+ TVS position (line 142); BATP through 100 Ω with 47 nF to GND (line 115); I2C1 (0x6B), INT (wake), STAT; `USB_SRC_ON`, `HAT_SRC_ON` into the TPS2121 OV pins |
 | Power domain | Source of VSYS. Ship FET (line 120) removes the pack |
-| Measure | INA236 VSYS channel (10 mΩ, ≥ 1 W, line 54); BQ25798 ADC; test pads on VBUS_CHG, VSYS, VBAT (PCB-T-02), and from v1.10 on the pack side of the fuse and on BAT for the insertion measurement (CB-07, PCB-L-09) |
+| Measure | INA236 VSYS channel (10 mΩ, ≥ 1 W, line 54); BQ25798 ADC; flying-probe targets on VBUS_CHG, VSYS, VBAT, the pack side of the fuse and BAT (the insertion measurement, CB-07, PCB-L-09): a passive's pad on each net (PCB-T-02, ADR 0028; test pads until 2026-12-22) |
 | Absent state | Not applicable (never omitted). Battery absent (pack out, contacts open): with no adapter the BQ25798 is unpowered and the ship FET off, so a pack inserted later meets a soft start (ADR 0020 item 6); with an adapter, the BQ25798 keeps SYS regulated, sees the missing NTC, stops charging and reports no battery. Bring-up: a bench terminal board with the pack's pad layout, wired to a bench supply or a protected 2S pack, presses on the same contacts (ADR 0020 item 9); TS window follows the pack NTC |
 | Holds / revision | Holds: BQ25792 (same family, mainline-supported, line 39) on the same land; any pack built to the published pack specification (T1-079). Revision: 1S or 3S+ packs (ADR 0014), another charger family, another contact row (pitch, order or arrangement) |
 | Alternates | `bq25792` (line 39); fuse 0451004.MRL only under ADR 0014's condition (line 104); battery contacts: none on the same land; `pogo-contacts`, Mill-Max 0965 or 0990 pogo pins, four per pole on their own land, as the fallback to qualify (line 47; rule 1: a DNP footprint set in this block's sheet, never a land outside it) |
@@ -265,7 +265,7 @@ Field order follows RFC 0011 §1. "Holds" lists the swap classes the interface t
 | Bound by | BRD-020 (must, Draft), BRD-009, BRD-010 |
 | Interface | I2C0 (0x20), PMIC_INT, PMIC_SLEEP, TSADC_SHUT, PWRON, CLK32K out, VCC1–VCC4 (VSYS_LV), VCC5–VCC9 (vcc3v3_sys); outputs BUCK1–5, LDO1–9, SWOUT1–2 |
 | Power domain | OTP sequence on PWRON (RK809-5 OTP table **UNVERIFIED**) |
-| Measure | Rail test pads on every output (PCB-T-02). Proposed shunt footprints only where a block is attributed (G12) |
+| Measure | A flying-probe target on every output, a passive's pad on the rail (PCB-T-02, ADR 0028; rail test pads until 2026-12-22). Proposed shunt footprints only where a block is attributed (G12) |
 | Absent state | Not applicable |
 | Holds / revision | Holds: RK809-5A (line 2). Revision: RK817-5 (codec PMIC, other pin map) |
 | Alternates | `rk809-5a` |

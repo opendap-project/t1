@@ -14,6 +14,8 @@ from library import HW
 from sexpr import n, q
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pcb"))
+import courtyards  # noqa: E402  (pcb/courtyards.py: IPC-7351 level C chip courtyards)
+import libtable  # noqa: E402  (pcb/libtable.py: the stock library's folder)
 import shields  # noqa: E402  (pcb/shields.py: the frames of ../shields.toml)
 
 SYM_PATH = os.path.join(HW, "lib", "symbols", "T1_Main_Board.kicad_sym")
@@ -295,6 +297,12 @@ def _fp(name, text):
         fh.write(with_model(text, name) if (name in MODELS or name.startswith("Shield_Frame_")) else text)
 
 
+def level_c_lands():
+    """The stock chip lands the catalog takes at IPC-7351 level C (pcb/courtyards.py), as stock ids."""
+    from parts import PARTS
+    return sorted({p["Footprint"] for p in PARTS.values() if courtyards.policy(p.get("Footprint")) is not None})
+
+
 def write():
     os.makedirs(os.path.dirname(SYM_PATH), exist_ok=True)
     with open(SYM_PATH, "w", encoding="utf-8") as fh:
@@ -309,6 +317,11 @@ def write():
     _fp("L_Coilcraft_XFL3012", xfl3012())
     for land in WSL_LANDS:
         _fp(land[0], wsl(*land))
+    for stock in level_c_lands():
+        lib, name = stock.split(":", 1)
+        with open(os.path.join(libtable.expand("${KICAD10_FOOTPRINT_DIR}"), lib + ".pretty", name + ".kicad_mod"),
+                  encoding="utf-8") as fh:
+            _fp(name, courtyards.level_c(fh.read()))
     for old in os.listdir(FP_DIR):             # a frame whose size changed leaves no stale land
         if old.startswith("Shield_Frame_"):
             os.remove(os.path.join(FP_DIR, old))

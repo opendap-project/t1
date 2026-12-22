@@ -61,6 +61,27 @@ def test_board_outline_from_the_body():
     assert abs(g.POCKET[1] - (-28.55)) < 1e-9 and abs(g.POCKET[3] - 38.55) < 1e-9
 
 
+class _C:
+    def __init__(self, fp, pins):
+        self.footprint, self.pins = fp, pins
+
+
+def test_probe_targets():
+    geom = {"cap": {"pad_pos": {"1": [0, 0], "2": [1, 0]}}, "ic": {"pad_pos": {"1": [0, 0]}},
+            "tp": {"pad_pos": {"1": [0, 0]}}}
+    comps = {
+        "C1": _C("cap", {"1": "VA", "2": "GND"}),       # a capacitor pad on VA: a probe target
+        "U1": _C("ic", {"1": "VB"}),                    # an IC pad is not a target (BGA, fine pitch)
+        "TP1": _C("tp", {"1": "VC"}),                   # a test pad is
+        "C2": _C("cap", {"1": "VD", "2": "GND"}),       # not placed: no target
+        "CN1": _C("cap", {"1": "VE"}),                  # an unknown prefix is not a passive
+    }
+    placed = {"C1", "U1", "TP1", "CN1"}
+    f, t = checks.probe_targets(comps, geom, placed, ["VA", "VB", "VC", "VD", "VE"])
+    assert {n for _, n, _ in f} == {"VB", "VD", "VE"}
+    assert t["VA"] == ["C1.1"] and t["VC"] == ["TP1.1"]
+
+
 class Tests(unittest.TestCase):
     pass
 
@@ -69,3 +90,4 @@ for _n, _f in list(globals().items()):
     if _n.startswith("test_") and callable(_f):
         setattr(Tests, _n, (lambda f: lambda self: f())(_f))
 del _n, _f
+

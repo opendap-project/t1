@@ -92,8 +92,8 @@ FIXED.update({
 # Speaker contact pads under the speaker body (BOM v1 line 33: spring contacts on gold pads); pad
 # spacing UNVERIFIED until the speaker's contact drawing
 FIXED.update({
-    "TP5503": (10.5, -39.5, 0, "B", "speaker contact pad (+) under the speaker body"),
-    "TP5504": (16.5, -39.5, 0, "B", "speaker contact pad (-) under the speaker body"),
+    "TP5501": (10.5, -39.5, 0, "B", "speaker contact pad (+) under the speaker body"),
+    "TP5502": (16.5, -39.5, 0, "B", "speaker contact pad (-) under the speaker body"),
 })
 
 # Side buttons at the edges (controls spec §1.4: Action, Vol+, Vol- on the left edge from the top;
@@ -211,10 +211,10 @@ PART_TARGET = {
     "U3202": ((-13.7, -5.6), "B", "OPA1622, balanced L, placement v1.6 (was -12.2, -4.75)"),
     "U3301": ((-10.6, -8.1), "F", "OPA1622, balanced R, v1.5 position"),
     "U3302": ((-10.75, -11.4), "B", "OPA1622, balanced R, v1.5 position"),
-    "TP6803": ((-20.0, 22.0), "B", "LRA contact (actuator in the case, feature block 44)"),
-    "TP6804": ((-17.5, 22.0), "B", "LRA contact (actuator in the case, feature block 44)"),
-    "TP6403": ((2.0, 23.5), "B", "NFC tag loop antenna contact (BOM line 126)"),
-    "TP6404": ((4.5, 23.5), "B", "NFC tag loop antenna contact (BOM line 126)"),
+    "TP6801": ((-20.0, 22.0), "B", "LRA contact (actuator in the case, feature block 44)"),
+    "TP6802": ((-17.5, 22.0), "B", "LRA contact (actuator in the case, feature block 44)"),
+    "TP6401": ((2.0, 23.5), "B", "NFC tag loop antenna contact (BOM line 126)"),
+    "TP6402": ((4.5, 23.5), "B", "NFC tag loop antenna contact (BOM line 126)"),
     # the two LT3094 first, so their back-only 0805 output capacitors (BOM v1.18 items 3 and 5) find
     # room within their bound (capacitor proximity, placement v1.3)
     "U2903": ((-22.4, 0.35), "B", "LT3094 A with its capacitors (PCB-P-10, placement v1.3)"),

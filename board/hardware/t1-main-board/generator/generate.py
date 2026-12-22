@@ -298,7 +298,7 @@ def main():
     blocks_instr.draw_mic_ambient(amb, variants)
     blocks_instr.draw_maskrom(rom, variants)
     blocks_shields.draw(shd, variants)
-    blocks_instr.draw_debug(dbg, variants)      # last: its rail pads cover what no other sheet probes
+    blocks_instr.draw_debug(dbg, variants)
     for s in proj.sheets:
         if s.role.startswith("blk."):
             finalize_tables(s)

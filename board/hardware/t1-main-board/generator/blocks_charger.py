@@ -32,20 +32,6 @@ def sheets(proj):
     return charger, kids, gauge
 
 
-def rail_probe(s, net, x, y, flag=False):
-    """A test pad on a rail (PCB-T-02): the pad, a short wire and the rail's power symbol; with
-    flag, the rail's PWR_FLAG hangs from that wire (a rail no output pin on the sheet drives).
-    Returns the bbox."""
-    tp(s, x, y, net, text="left", key="TP")
-    s.wire((x, y), (x + 10.16, y))
-    s.attach(net, x + 10.16, y, "up")
-    if flag:
-        s.flag_at(x + 5.08, y, "down", 2.54)
-    from sch import RAILS
-    top = y - 7.62 if net in RAILS else y - 2.54 - len(net) * 1.16 - 2.54   # a label reads upward
-    return (x - 1.27 - len(net) * 1.16 - 2.54, top, x + 10.16 + len(net) * 0.58 + 2.54, y + 10.16)
-
-
 def or_diode(s, x, y, anode, cathode):
     """A BAT54J from anode (left) to cathode (right), its text above the body and its labels on
     5.08 mm stubs clear of it. Returns the bbox."""
@@ -90,10 +76,8 @@ def draw_input(s, variants):
     grp(f, interlock)
 
     def probes():
-        g = Group(s, "Test pads (PCB-T-02)")
-        for i, (net, flag) in enumerate((("USBC_VBUS", False), ("HAT_5V", False), ("VBUS_CHG", False))):
-            g.add(rail_probe(s, net, 116.84 + i * 33.02, 101.6, flag))
-        x = 116.84 + 3 * 33.02
+        g = Group(s, "Test pad")
+        x = 116.84
         tp(s, x, 101.6, "MUX_ST", text="left")
         s.point("MUX_ST", x, 101.6, "down", "pas")
         g.add((x - 2.54 - 6 * 1.16, 93.98, x + 2.54, 101.6 + 2.54 + 6 * 1.16))
@@ -152,10 +136,9 @@ def draw_core(s, variants):
     grp(f, power_stage)
 
     def probes():
-        g = Group(s, "Test pads (PCB-T-02)")
-        g.add(rail_probe(s, "VSYS", 116.84, 101.6))
+        g = Group(s, "Test pads")
         for i, net in enumerate(("CHG_STAT", "CHG_QON")):
-            x = 149.86 + i * 33.02
+            x = 116.84 + i * 33.02
             tp(s, x, 101.6, net, text="left")
             s.point(net, x, 101.6, "down", "pas")
             g.add((x - 2.54 - len(net) * 1.16, 93.98, x + 2.54, 101.6 + 2.54 + len(net) * 1.16))
@@ -218,14 +201,6 @@ def draw_battery(s, variants):
     grp(f, contacts, newline=True)
     grp(f, lambda: tvs_group(s, "Contact ESD, within 3 mm (BOM v1 line 142)", ("BAT_MID", "BAT_NTC")))
 
-    def probes():
-        g = Group(s, "Test pads (PCB-T-02; CB-07, PCB-L-09)")
-        g.add(rail_probe(s, "VBAT", 116.84, 101.6, True))
-        tp(s, 149.86, 101.6, "BAT_P", text="left")
-        s.point("BAT_P", 149.86, 101.6, "down", "pas")
-        g.add((149.86 - 2.54 - 5 * 1.16, 93.98, 149.86 + 2.54, 101.6 + 2.54 + 5 * 1.16))
-        return g.close()
-    grp(f, probes, newline=True)
     s.iface_rows = [
         ["VBAT", "Passive", "BQ25798 BAT node (blk.charger-core)"],
         ["CHG_SDRV, CHG_BATP", "Passive", "Ship FET gate drive and BATP sense (blk.charger-core)"],
@@ -265,7 +240,12 @@ def draw_gauge(s, variants):
                                          ("R_100", "GND", "GAUGE_SRN"), ("R_100", "I2C1_SCL", "GAUGE_SCL"),
                                          ("R_100", "I2C1_SDA", "GAUGE_SDA"))):
             # the row below GAUGE_VC2 one step lower, clear of its PWR_FLAG's text
-            g.add(two_pin_box(s, key, 101.6, 101.6 + i * 10.16 + (5.08 if i > 1 else 0.0), a, b))
+            y = 101.6 + i * 10.16 + (5.08 if i > 1 else 0.0)
+            if a == "VBAT":     # VBAT: no output pin drives it (the BQ25798 BAT pin is passive)
+                g.add(two_pin_box(s, key, 101.6, y, a, b, stub=7.62))
+                s.flag_at(101.6 - 3.81 - 5.08, y, "down", 2.54)
+            else:
+                g.add(two_pin_box(s, key, 101.6, y, a, b))
         return g.close()
     grp(f, series)
 

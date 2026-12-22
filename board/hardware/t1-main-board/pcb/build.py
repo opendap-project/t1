@@ -232,6 +232,8 @@ def main():
             fixed.add("%s#%d" % (r, k))
     allf = checks.run(pl, hts, placer.zone_rects, exempt_zone=fixed, window_parts=window,
                       lids=[(f["side"], f["inside"], f["max_h"]) for f in placer.frames.values()])
+    probe_findings, probes = checks.probe_targets(nl.components, geom, placed, rail_nets(nl))
+    allf += probe_findings
     relief = [f for f in allf if f[0] == "PCB-Z-01" and f[1] in plan.POCKET_RELIEFS]
     findings = [f for f in allf if f not in relief]
     reliefs = {}
@@ -272,6 +274,12 @@ def main():
                         for z, r, spec_, why in plan.ZONE_DELTAS],
         "block_moves": {b: {"zone": z, "reason": why} for b, (z, why) in plan.BLOCK_ZONE.items()},
         "converter_to_inductor_mm": converter_distances(nl, placed),
+        "probe_targets": {
+            "rails": len(probes),
+            "with_test_pad": sorted(n for n, t in probes.items() if any(x.startswith("TP") for x in t)),
+            "missing": sorted(n for n, t in probes.items() if not t),
+            "fewest": min((len(t) for t in probes.values()), default=0),
+        },
         "capacitor_proximity": {
             "bounds_mm": {k: {"mm": v[0], "basis": v[1]} for k, v in proximity.BOUNDS.items()},
             "checked": {k: sum(1 for r in prox if r["role"] == k) for k in proximity.BOUNDS},
@@ -296,14 +304,32 @@ def main():
     print("capacitor proximity: %d checked (%s), %d beyond their bound" % (
         len(prox), ", ".join("%s %d <= %.1f mm" % (k, result["capacitor_proximity"]["checked"][k], v[0])
                               for k, v in proximity.BOUNDS.items()), len(prox_bad)))
+    pt = result["probe_targets"]
+    print("probe targets (PCB-T-02): %d rail nets, %d with a test pad, %d without a target; fewest pads on a rail %d" % (
+        pt["rails"], len(pt["with_test_pad"]), len(pt["missing"]), pt["fewest"]))
     for r in prox_bad:
         print("  proximity: %s (%s of %s) %.2f mm from %s, bound %.1f mm" % (
             r["ref"], r["role"], r["owner"], r["mm"], r["nearest"], r["bound"]))
     if want_drc:
         d = result["drc"]
         print("DRC: %d errors, %d warnings, %d unconnected" % (d["errors"], d["warnings"], d["unconnected"]))
-    # a capacitor beyond its bound fails the build, as a part without a place does
-    return 1 if (failed or prox_bad) else 0
+    # a capacitor beyond its bound or a rail without a probe target fails the build, as a part
+    # without a place does
+    return 1 if (failed or prox_bad or probe_findings) else 0
+
+
+def rail_nets(nl):
+    """The nets PCB-T-02 asks a probe target on: the power tree's rails, the battery path's nets
+    (draw.POWER_PADS, PCB-L-09) and both sides of every measurement link and shunt (their
+    Constraints name PCB-T-02)."""
+    import draw
+    from sch import RAILS
+    want = (set(RAILS) | set(draw.POWER_PADS)) - {"GND"}
+    nets = {n for n in nl.nets if n in want}
+    for c in nl.components.values():
+        if "PCB-T-02" in c.fields.get("Constraints", "").split():
+            nets |= set(c.pins.values())
+    return sorted(nets)
 
 
 def routing_room(placed, budget, rings=None):

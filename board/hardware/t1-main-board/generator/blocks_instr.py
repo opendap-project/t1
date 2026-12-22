@@ -21,7 +21,7 @@ def sheets(proj):
     led = proj.sheet("status-led.kicad_sch", "blk.status-led", "Status LED driver",
                      "LP5521 RGB LED driver on I2C2 at 0x32: charge pump, LED_R/G/B to the faceplate, link #22", "A4")
     dbg = proj.sheet("debug.kicad_sch", "blk.debug", "Test and debug access",
-                     "Debug UART, I2S/DSD and bring-up pads, spare GPIO pads and rail test pads", "A3")
+                     "Debug UART, I2S/DSD and bring-up pads, spare GPIO pads", "A3")
     cov = proj.sheet("cover-detect.kicad_sch", "blk.cover-detect", "Cover detect",
                      "Back-cover detect input: board-edge contact pads, pull-up, ESD", "A4")
     amb = proj.sheet("mic-ambient.kicad_sch", "blk.mic-ambient", "Ambient microphone",
@@ -197,16 +197,10 @@ def pad_row(s, title, nets, gnd=False):
     return draw
 
 
-def probed(proj, skip):
-    """Nets that already carry a test pad on another sheet (its value names the net)."""
-    return {val for sh, pl, f, val, *_ in proj.parts if sh is not skip and pl.sym.lib_id == "Connector:TestPoint"}
-
-
 def draw_debug(s, variants):
     """blk.debug (#49): access for bring-up and measurement (BRD-040, BRD-047; T1-026; PCB-T-01,
-    -02, -09). Drawn after every other block: the rail pads cover the rails no sheet probes yet."""
-    from blocks_charger import rail_probe
-    from sch import RAILS
+    -09). The rails carry no pad: a flying probe lands on a passive's pad on each rail (PCB-T-02,
+    ADR 0028; pcb/checks.py checks every rail keeps one)."""
     f = Flow(s)
     grp(f, pad_row(s, "Debug UART2 M0, 1.8 V (BOM v1 line 87; PCB-T-01)", ["DBG_UART_TX", "DBG_UART_RX"], gnd=True))
     grp(f, pad_row(s, "I2S and DSD (BOM v1 line 88; BRD-040)",
@@ -216,19 +210,6 @@ def draw_debug(s, variants):
     half = (len(spares) + 1) // 2
     grp(f, pad_row(s, "Spare SoC GPIOs (pinout v1; PCB-T-09)", spares[:half]), newline=True)
     grp(f, pad_row(s, "Spare SoC GPIOs, continued", spares[half:]))
-    used = sorted(r for r in s.project.rails_used if r != "GND")
-    have = probed(s.project, s)
-    rails = [r for r in RAILS if r in used and r not in have]
-
-    def rail_pads():
-        g = Group(s, "Rail test pads (PCB-T-02, BOM v1 line 86): the rails no other sheet probes")
-        per = 8
-        for i, net in enumerate(rails):
-            x, y = 116.84 + (i % per) * 43.18, 101.6 + (i // per) * 22.86
-            g.add(rail_probe(s, net, x, y))
-        return g.close()
-    if rails:
-        grp(f, rail_pads, newline=True)
     s.iface_rows = [
         ["DBG_UART_TX, DBG_UART_RX", "Bidirectional", "Pads only (1.8 V, PMUIO2); the SoC pull-ups hold the idle level"],
         ["I2S_BCLK, I2S_LRCK, I2S_SDO0, DSD_L, DSD_R", "Input", "Pads only on the DAC path (BRD-040); no load"],
@@ -239,9 +220,10 @@ def draw_debug(s, variants):
     corner_notes(s, [
         "1. Function: test and debug access (BRD-040, BRD-047 must; T1-026): the BootROM, TPL and U-Boot",
         "   console on UART2 M0 at 1.8 V (a 1.8 V USB-UART adapter), the I2S/DSD lines at the DAC path,",
-        "   reset and PMIC pads, the spare SoC GPIOs, and a pad on every rail no other sheet probes.",
+        "   reset and PMIC pads and the spare SoC GPIOs. The rails carry no pad: a flying probe lands on",
+        "   a passive's pad on each rail, a link's pads among them (PCB-T-02 as amended, ADR 0028).",
         "2. Absent state: pads only, nothing fitted. The block's measurement links sit on their blocks'",
-        "   sheets (power tree §4.12); the RP2354A SWD pads on blk.rp2354-core; one MCLK pad on each DAC sheet.",
+        "   sheets (power tree §4.12); the RP2354A SWD pads on blk.rp2354-core.",
         "3. Spares pinout v1 leaves without a pad (the audio-bank balls next to I2S1, FSPI_D3) carry",
         "   no-connect flags on the SoC sheets; GPIO0_A6 is the cover detect input (blk.cover-detect).",
         "4. I2S/DSD pads: BCLK is also the DSD clock (DSDCLK from I2S_BCLK, blk.dac-l/-r); stubs from",

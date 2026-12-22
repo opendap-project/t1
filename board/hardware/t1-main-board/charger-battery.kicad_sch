@@ -2,130 +2,7 @@
 (uuid "f80075ec-90c5-5581-9cdc-197967e22234")
 (paper "A3")
 (title_block (title "Charger: battery path") (date "2026-10-25") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.charger-battery") (comment 2 "Ship FET, 5 A fuse, BATP and the six battery contacts with their ESD"))
-(lib_symbols (symbol "Connector:TestPoint"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0.762)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "TP"
-			(at 0 6.858 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 0 5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 5.08 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 5.08 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "test point tp"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Pin* Test*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "TestPoint_0_1"
-			(circle
-				(center 0 3.302)
-				(radius 0.762)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "TestPoint_1_1"
-			(pin passive line
-				(at 0 0 90)
-				(length 2.54)
-				(name "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "Device:D_TVS"
+(lib_symbols (symbol "Device:D_TVS"
 		(pin_numbers
 			(hide yes)
 		)
@@ -819,121 +696,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "power:PWR_FLAG"
-		(power global)
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "#FLG"
-			(at 0 1.905 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 0 3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "flag power"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "PWR_FLAG_0_0"
-			(pin power_out line
-				(at 0 0 90)
-				(length 0)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(symbol "PWR_FLAG_0_1"
-			(polyline
-				(pts
-					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "power:VCC"
 		(power global)
 		(pin_numbers
@@ -1347,13 +1109,13 @@
 (junction (at 48.26 71.12) (diameter 0) (color 0 0 0 0) (uuid "998f8364-01bb-5984-afe5-f00e09ef7d81"))
 (wire (pts (xy 45.72 71.12) (xy 45.72 73.66)) (stroke (width 0) (type default)) (uuid "0cf8f040-d02a-5873-8a24-aaa2b706a99f"))
 (junction (at 45.72 71.12) (diameter 0) (color 0 0 0 0) (uuid "c9d69eae-2c81-53a8-8cb9-b0faf513b4e7"))
-(symbol (lib_id "power:VCC") (at 45.72 73.66 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8a96fd82-0fb6-5227-abce-8bc90bd2a3f9")
-  (property "Reference" "#PWR0052" (at 45.72 73.66 0) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:VCC") (at 45.72 73.66 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "79a52c7a-1410-5e48-8671-a0980bc672d4")
+  (property "Reference" "#PWR0048" (at 45.72 73.66 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "VBAT" (at 45.72 78.105 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 45.72 73.66 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "8b41d31c-c6a5-5555-8645-0b20859ca721"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0052") (unit 1))))
+  (pin "1" (uuid "b8ba6b33-b9b1-53e9-9167-9f17aea3ba6f"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0048") (unit 1))))
 )
 (wire (pts (xy 43.18 48.26) (xy 43.18 45.72)) (stroke (width 0) (type default)) (uuid "05f57687-08f0-52e0-ad40-db9305f4819f"))
 (wire (pts (xy 45.72 48.26) (xy 45.72 45.72)) (stroke (width 0) (type default)) (uuid "748efc0a-1952-53f0-9793-1dd9206f8615"))
@@ -1409,13 +1171,13 @@
 )
 (wire (pts (xy 123.19 64.77) (xy 123.19 62.23)) (stroke (width 0) (type default)) (uuid "c7ac54a3-23a2-512c-9ae6-f35a5d86c414"))
 (wire (pts (xy 123.19 72.39) (xy 123.19 74.93)) (stroke (width 0) (type default)) (uuid "a33f3c91-ee70-5256-bc9a-1029d1c0c0a3"))
-(symbol (lib_id "power:GND") (at 123.19 74.93 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9eb76d7e-6007-526e-9dec-1b93c5fa811f")
-  (property "Reference" "#PWR0053" (at 123.19 74.93 0) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:GND") (at 123.19 74.93 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7a3c0b3a-2c79-5cd6-8d38-787984cb2ce1")
+  (property "Reference" "#PWR0049" (at 123.19 74.93 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "GND" (at 123.19 78.74 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "" (at 123.19 74.93 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 123.19 74.93 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "4661edda-5cd8-5a20-8efd-220a347cfa2e"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0053") (unit 1))))
+  (pin "1" (uuid "c7f56608-17dd-507c-835f-f7ccf755a061"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0049") (unit 1))))
 )
 (rectangle (start 22.86 35.56) (end 215.9 81.28) (stroke (width 0) (type dash)) (fill (type none)) (uuid "03017a94-5e36-5b23-886f-8af71fce6088"))
 (text "Battery path: ship FET, 5 A fuse, BATP (ADR 0014 item 6, ADR 0017, ADR 0020 item 6)" (exclude_from_sim no) (at 24.13 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "55ee5f89-9e51-51c6-babe-a275980eb29a"))
@@ -1494,13 +1256,13 @@
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "J705") (unit 1))))
 )
 (wire (pts (xy 82.55 127) (xy 80.01 127)) (stroke (width 0) (type default)) (uuid "730b3593-32d4-5828-9338-2ecb336b38e3"))
-(symbol (lib_id "power:VCC") (at 80.01 127 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "007badf6-3ef7-5b56-9e3a-4c1329fc840f")
-  (property "Reference" "#PWR0054" (at 80.01 127 90) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:VCC") (at 80.01 127 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dcf7d0a7-847b-5890-9ade-ee2229874b81")
+  (property "Reference" "#PWR0050" (at 80.01 127 90) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "BAT_N" (at 77.47 127 270) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Footprint" "" (at 80.01 127 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 80.01 127 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "53e680f8-24b4-5a21-a85a-cf3ede9334ad"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0054") (unit 1))))
+  (pin "1" (uuid "d684a40e-d8ce-5e02-9d53-b3ba497e13ca"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0050") (unit 1))))
 )
 (symbol (lib_id "kyocera-avx:70-9258-001-120-006") (at 138.43 127 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75c2bb83-e73f-5516-84cd-3cc32e19e7aa")
   (property "Reference" "J706" (at 130.81 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -1517,13 +1279,13 @@
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "J706") (unit 1))))
 )
 (wire (pts (xy 128.27 127) (xy 125.73 127)) (stroke (width 0) (type default)) (uuid "611bcdc3-2eb2-5e76-bd02-58bed9610412"))
-(symbol (lib_id "power:VCC") (at 125.73 127 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac04ae4c-e967-568b-bb42-e87d86cee525")
-  (property "Reference" "#PWR0055" (at 125.73 127 90) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:VCC") (at 125.73 127 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "34c03393-3a41-50e8-905b-0d4b26733656")
+  (property "Reference" "#PWR0051" (at 125.73 127 90) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "BAT_N" (at 123.19 127 270) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Footprint" "" (at 125.73 127 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 125.73 127 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "4c2a393a-d2e0-5620-86fc-fda364b49ae6"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0055") (unit 1))))
+  (pin "1" (uuid "18d0a672-8496-5583-894b-3247711887a5"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0051") (unit 1))))
 )
 (rectangle (start 22.86 91.44) (end 214.63 134.62) (stroke (width 0) (type dash)) (fill (type none)) (uuid "0ecff68f-13b8-53cb-939c-646155ac442f"))
 (text "Battery contacts, face compression, 3.5 mm pitch (ADR 0020 item 2; BOM v1 line 47)" (exclude_from_sim no) (at 24.13 90.17 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "467d0cac-678f-521a-bd73-245ef5e30b08"))
@@ -1543,13 +1305,13 @@
 )
 (wire (pts (xy 227.33 105.41) (xy 227.33 102.87)) (stroke (width 0) (type default)) (uuid "7f4c0904-ee0c-58ac-8899-7a410cf606c7"))
 (wire (pts (xy 227.33 113.03) (xy 227.33 115.57)) (stroke (width 0) (type default)) (uuid "e0f867d4-68a4-5ac1-9df9-0fa73fdd4546"))
-(symbol (lib_id "power:GND") (at 227.33 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c6de259-0458-5702-94e3-043f7be84b5e")
-  (property "Reference" "#PWR0056" (at 227.33 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:GND") (at 227.33 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8a96fd82-0fb6-5227-abce-8bc90bd2a3f9")
+  (property "Reference" "#PWR0052" (at 227.33 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "GND" (at 227.33 119.38 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "" (at 227.33 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 227.33 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "d03f98ae-94ab-51b0-9d09-363ce0c41fdb"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0056") (unit 1))))
+  (pin "1" (uuid "8b41d31c-c6a5-5555-8645-0b20859ca721"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0052") (unit 1))))
 )
 (symbol (lib_id "Device:D_TVS") (at 250.19 109.22 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d57cac0b-1d18-5030-a6d6-f4e38204db9f")
   (property "Reference" "D703" (at 255.63 107.95 90) (effects (font (size 1.27 1.27))))
@@ -1567,57 +1329,16 @@
 )
 (wire (pts (xy 250.19 105.41) (xy 250.19 102.87)) (stroke (width 0) (type default)) (uuid "77977bb5-ca4e-5f8b-a68a-f072e5e67326"))
 (wire (pts (xy 250.19 113.03) (xy 250.19 115.57)) (stroke (width 0) (type default)) (uuid "e7280142-cdd6-5823-a13f-0c85e3463982"))
-(symbol (lib_id "power:GND") (at 250.19 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "daa99a8e-bdbf-579e-8750-1f12200ca381")
-  (property "Reference" "#PWR0057" (at 250.19 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
+(symbol (lib_id "power:GND") (at 250.19 115.57 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9eb76d7e-6007-526e-9dec-1b93c5fa811f")
+  (property "Reference" "#PWR0053" (at 250.19 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Value" "GND" (at 250.19 119.38 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "" (at 250.19 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "" (at 250.19 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "32d5af69-502e-5066-b766-3f437b9a4b2a"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0057") (unit 1))))
+  (pin "1" (uuid "4661edda-5cd8-5a20-8efd-220a347cfa2e"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0053") (unit 1))))
 )
 (rectangle (start 219.71 91.44) (end 318.77 124.46) (stroke (width 0) (type dash)) (fill (type none)) (uuid "2de4ed83-7d3b-5e5b-8833-b3ee9bc29f4a"))
 (text "Contact ESD, within 3 mm (BOM v1 line 142)" (exclude_from_sim no) (at 220.98 90.17 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "87e7f8a5-445e-5999-9b10-e87b7bcfa058"))
-(symbol (lib_id "Connector:TestPoint") (at 34.29 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e2d70fab-72f6-5fb8-b6be-8133765aa709")
-  (property "Reference" "TP701" (at 33.02 149.86 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Value" "VBAT" (at 33.02 152.4 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 34.29 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "~" (at 34.29 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Description" "Test pad, 1.0 mm" (at 34.29 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Block" "blk.charger-battery" (at 34.29 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "28dc4072-f71b-5591-9347-c8775c50ea0b"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "TP701") (unit 1))))
-)
-(wire (pts (xy 34.29 154.94) (xy 44.45 154.94)) (stroke (width 0) (type default)) (uuid "a42ad4a3-ab27-51fd-bb77-94e2d3e3475a"))
-(symbol (lib_id "power:VCC") (at 44.45 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b83de59-79f8-52a4-96e1-92e0f9c3b9d0")
-  (property "Reference" "#PWR0058" (at 44.45 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "VBAT" (at 44.45 151.13 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 44.45 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 44.45 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "9e360616-13d1-5b28-80a6-33463a702343"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#PWR0058") (unit 1))))
-)
-(junction (at 39.37 154.94) (diameter 0) (color 0 0 0 0) (uuid "538c4a3f-799f-53ab-a9f1-4e4d6ec92d60"))
-(wire (pts (xy 39.37 154.94) (xy 39.37 157.48)) (stroke (width 0) (type default)) (uuid "3e2c0ca9-24f4-5c18-854d-29229c749f49"))
-(symbol (lib_id "power:PWR_FLAG") (at 39.37 157.48 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "83ad76e5-f3fb-5139-b32d-cf7849fa9ae3")
-  (property "Reference" "#FLG0001" (at 39.37 157.48 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "PWR_FLAG" (at 39.37 162.56 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 39.37 157.48 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 39.37 157.48 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "fd63f8ac-a2a8-5f18-8dcb-a376011a4e0b"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "#FLG0001") (unit 1))))
-)
-(symbol (lib_id "Connector:TestPoint") (at 67.31 154.94 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ce7c9eda-04c2-5882-a826-eb161e859bb8")
-  (property "Reference" "TP702" (at 66.04 149.86 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Value" "BAT_P" (at 66.04 152.4 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 67.31 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "~" (at 67.31 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Description" "Test pad, 1.0 mm" (at 67.31 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Block" "blk.charger-battery" (at 67.31 154.94 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (pin "1" (uuid "1d346f57-71c7-5d14-8798-11d8baf824a5"))
-  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/4dc73b6d-736f-5398-a907-27e20ed1a3e6/ca568731-87ea-5ff9-adf5-a3b161dd236c" (reference "TP702") (unit 1))))
-)
-(rectangle (start 22.86 144.78) (end 110.49 167.64) (stroke (width 0) (type dash)) (fill (type none)) (uuid "5043e4d2-637f-5167-b31a-3b481cea51f0"))
-(text "Test pads (PCB-T-02; CB-07, PCB-L-09)" (exclude_from_sim no) (at 24.13 143.51 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "1d660e3a-b89c-5800-acd4-d8d7eba05fd5"))
 (text_box "Notes\n1. Function: the ship FET (BQ25798 SDRV) and the 5 A fuse join the BAT node to the six battery\n   contacts (ADR 0014 item 6, ADR 0020).\n2. Absent state: never omitted. Ship mode: SDRV low, the FET off, the pack disconnected.\n3. Pack side of the ship FET: only the gauge (VC2, PBI, VC1, sense), BATP (100 Ω, 47 nF) and\n   the FET (ADR 0017). P+ TVS position DNP until CB-07 and CB-10 ask for it (line 142).\n4. Open: the Mill-Max 0965 pogo fallback land (line 47); bring-up terminal board (ADR 0020 item 9)." (exclude_from_sim no) (at 275.59 229.87 0) (size 129.54 19.05) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "923ca6cd-954d-507c-ad27-6a181e96c0d3"))
 (text "Interface" (exclude_from_sim no) (at 22.86 254 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "1e7b17a0-ca3e-5422-ac8e-0fa7a0ad2f8d"))
 (table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 45.72 25.4 173.99) (row_heights 5.08 5.08 5.08 5.08 5.08) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 255.27 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "dce20327-b399-5e1c-adb3-0a0a0eafd565")) (table_cell "Direction" (exclude_from_sim no) (at 68.58 255.27 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "b7c65a56-5a9e-5481-a18c-061b22e5ab24")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 93.98 255.27 0) (size 173.99 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "53009ce2-fec8-543b-91f2-a5cfef8f7a16")) (table_cell "VBAT" (exclude_from_sim no) (at 22.86 260.35 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b63cd2bd-c852-51a5-bd85-ff5a0b4f3f4d")) (table_cell "Passive" (exclude_from_sim no) (at 68.58 260.35 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "15c42e72-cba0-576b-9886-df64dff9ed47")) (table_cell "BQ25798 BAT node (blk.charger-core)" (exclude_from_sim no) (at 93.98 260.35 0) (size 173.99 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "497ca5e9-6df9-5762-ad03-0380d63ce87f")) (table_cell "CHG_SDRV, CHG_BATP" (exclude_from_sim no) (at 22.86 265.43 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "df27a5e3-debc-5388-9b11-880bc56bbc6b")) (table_cell "Passive" (exclude_from_sim no) (at 68.58 265.43 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "fef92d12-7de0-5a37-b3df-fbc0933168e6")) (table_cell "Ship FET gate drive and BATP sense (blk.charger-core)" (exclude_from_sim no) (at 93.98 265.43 0) (size 173.99 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "2c61bad8-269d-5222-bca0-d2fa7f909bd0")) (table_cell "BAT_NTC" (exclude_from_sim no) (at 22.86 270.51 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "2cda21e6-201b-5f78-b813-bae85b6b44fd")) (table_cell "Passive" (exclude_from_sim no) (at 68.58 270.51 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9fa40acc-25a7-5439-a64f-fc0ca53ed05f")) (table_cell "Pack NTC contact to the BQ25798 TS divider" (exclude_from_sim no) (at 93.98 270.51 0) (size 173.99 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8fb042d9-a09e-5b37-8309-017517903eee")) (table_cell "BAT_F, BAT_MID, BAT_N" (exclude_from_sim no) (at 22.86 275.59 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "29da4d6b-69f1-5709-99b1-8a27bd522dbb")) (table_cell "Passive" (exclude_from_sim no) (at 68.58 275.59 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "e212c168-6c26-5162-bd8c-1b7fd2bc4aaf")) (table_cell "To blk.gauge: VC2/PBI after the fuse, VC1, cell negative" (exclude_from_sim no) (at 93.98 275.59 0) (size 173.99 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9df5519c-aeb6-5d1d-b6e6-ba1cf4d775ed"))))
@@ -1634,5 +1355,4 @@
 (hierarchical_label "BAT_NTC" (shape passive) (at 34.29 127 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5ef3aa73-25e9-5f2b-8a0d-f52482c54ded"))
 (hierarchical_label "BAT_MID" (shape passive) (at 227.33 102.87 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a4e6b595-2d69-5874-ab65-1b63513db56b"))
 (hierarchical_label "BAT_NTC" (shape passive) (at 250.19 102.87 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ea284516-0269-5420-95de-5fe210c215d9"))
-(label "BAT_P" (at 67.31 154.94 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d2b75b22-3889-5035-8112-97c7dface89c"))
 (embedded_fonts no))

@@ -1,6 +1,6 @@
 # ADR 0027: Flying-probe test for prototypes and first runs
 
-- **Status:** Accepted (2026-10-28). Supersedes the single-sided-fixture consequence of [ADR 0016](0016-front-side-height-under-the-display.md) ("flat test pads go on the front … for a single-sided fixture"), which [ADR 0025](0025-height-zones-in-the-wider-body.md) carried into the placement (placement v1 decision 9).
+- **Status:** Accepted (2026-10-28). Amended by [ADR 0028](0028-flying-probe-targets-on-passive-pads.md) (2026-12-22): the rails take no dedicated test pad; a passive's pad on the net is their flying-probe target. Supersedes the single-sided-fixture consequence of [ADR 0016](0016-front-side-height-under-the-display.md) ("flat test pads go on the front … for a single-sided fixture"), which [ADR 0025](0025-height-zones-in-the-wider-body.md) carried into the placement (placement v1 decision 9).
 - **Date:** 2026-10-28
 - **Basis:** BRD-047 (must: bring-up access); PCB-T-01, PCB-T-02, PCB-T-09 (test access); PCB-D-06 to PCB-D-09 (test-pad size, spacing and clearances); [placement v1](../specs/placement-v1.md) decision 9; the obsolete-item audit of 2026-10-28 (585 mm² of front courtyard were test pads held on the front by the fixture rule).
 

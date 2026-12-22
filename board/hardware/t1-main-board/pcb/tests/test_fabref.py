@@ -16,8 +16,8 @@ class Fit(unittest.TestCase):
 
     def test_test_pads_at_their_pitch(self):
         # 1.0 mm test pads (KiCad TestPoint_Pad_D1.0mm, courtyard 1.5 mm square) side by side, courtyards touching:
-        # the library's text, 1 mm high below each pad, ran into the next one (TP6403 and TP6404 on the T1)
-        pads = [("TP6403", square(0.0, 0.0, 0.75)), ("TP6404", square(1.5, 0.0, 0.75))]
+        # the library's text, 1 mm high below each pad, ran into the next one (the NFC tag contacts on the T1)
+        pads = [("TP6401", square(0.0, 0.0, 0.75)), ("TP6402", square(1.5, 0.0, 0.75))]
         boxes = []
         for ref, cy in pads:
             x, y, a, h = fabref.fit(cy, len(ref))

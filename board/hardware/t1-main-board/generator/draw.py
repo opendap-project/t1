@@ -204,12 +204,12 @@ def two_pin_v(sheet, key, x, y, net_top, net_bottom, block, extra=None, dnp=Fals
 
 
 def link(sheet, key, x, y, net_src, net_load, variants, tp_names=None, flag=True, title=None):
-    """A measurement link (BOM line 137) with its two Kelvin test pads (BOM line 86), in its own
-    titled group. The rail on the load side leaves the group to the right; a rail fed through the
-    link takes its PWR_FLAG there, on a branch outside the group (CRAFT-85, -174)."""
+    """A measurement link (BOM line 137) in its own titled group. A flying probe lands on the link's
+    two pads, so they are its Kelvin points and the rail's probe target (PCB-T-02, ADR 0028): no
+    test pad is drawn beside it. The rail on the load side leaves the group to the right; a rail
+    fed through the link takes its PWR_FLAG there, on a branch outside the group (CRAFT-85, -174)."""
     p = PARTS[key]
     rsym = library.load("Device", "R")
-    tsym = library.load("Connector", "TestPoint")
     ref = sheet.next_ref("R")
     f = fields(key, sheet.block)
     f["Constraints"] = "PCB-T-02"
@@ -232,16 +232,6 @@ def link(sheet, key, x, y, net_src, net_load, variants, tp_names=None, flag=True
         if title and (sgn > 0 or net is not None):
             ex = bx0 - 2.54 if sgn < 0 else bx1 + 12.7
         sheet.wire((px, py), (ex, py))
-        tx = px + sgn * 2.54
-        sheet.junction(tx, py)
-        sheet.wire((tx, py), (tx, py - 2.54))
-        tref = sheet.next_ref("TP")
-        label = labels[0 if sgn < 0 else 1]
-        sheet.place(tsym, tref, tx, py - 2.54, fields=fields("TP", sheet.block), value=label,
-                    in_bom=False, ref_at=(tx - 1.27, py - 7.62) if sgn < 0 else (tx + 1.27, py - 7.62),
-                    val_at=(tx - 1.27, py - 5.08) if sgn < 0 else (tx + 1.27, py - 5.08))
-        if sgn < 0:
-            _justify_right(sheet)
         if net is not None:
             sheet.attach(net, ex, py, "left" if sgn < 0 else "right", "pas")
         if flag and sgn > 0 and net is not None:
@@ -251,7 +241,7 @@ def link(sheet, key, x, y, net_src, net_load, variants, tp_names=None, flag=True
             elif net in RAILS:
                 sheet.flag_net(net, ex, py)
             else:
-                sheet.flag_at(px + 5.08, py, "down", 2.54)    # between the Kelvin pad and the label
+                sheet.flag_at(px + 5.08, py, "down", 2.54)    # between the link and the label
         ends.append((ex, py))
     return ref, ends
 
@@ -408,19 +398,21 @@ def gnd(sheet, x, y):
     sheet.power("GND", x, y)
 
 
-# Power-path nets probed with a power pad besides the rails (PCB-L-09: the pack side of the fuse and BAT)
+# Power-path nets besides the rails (PCB-L-09: the pack side of the fuse and BAT)
 POWER_PADS = {"BAT_P", "BAT_F", "VBAT", "BAT_N"}
 
 
 def tp(sheet, x, y, net_label=None, text="right", key=None):
     """A test pad whose pin is at (x, y) (BOM v1 line 86); value = the net it probes. A signal net's
-    pad is 0.8 mm, a rail's or ground's 1.0 mm (PCB-D-06); KEY overrides (contact pads)."""
+    pad is 0.8 mm, ground's 1.0 mm (PCB-D-06); KEY overrides (contact pads). A power net takes no
+    pad: its flying-probe target is a passive's pad on the net (PCB-T-02 as amended, ADR 0028)."""
+    if key is None and (net_label in RAILS or net_label in POWER_PADS) and net_label != "GND":
+        raise SystemExit(f"generator: {sheet.name}: no test pad on the power net {net_label} (PCB-T-02, ADR 0028)")
     tsym = library.load("Connector", "TestPoint")
     ref = sheet.next_ref("TP")
     tx = x + 1.27 if text == "right" else x - 1.27
     if key is None:
-        key = "TP" if net_label is None or net_label == "GND" or net_label in RAILS or net_label in POWER_PADS \
-            else "TP_SIG"
+        key = "TP" if net_label is None or net_label == "GND" else "TP_SIG"
     sheet.place(tsym, ref, x, y, fields=fields(key, sheet.block), value=net_label or "TP", in_bom=False,
                 ref_at=(tx, y - 5.08), val_at=(tx, y - 2.54))
     if text == "left":

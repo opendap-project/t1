@@ -442,9 +442,10 @@ class Placer:
     def reorder_owner(self, owner):
         """An IC whose capacitors do not all fit within their bounds: place them again in other
         orders (roles in other priorities, largest first so the small ones fill the gaps, the
-        tightest bound first) and keep the order with the fewest beyond their bound."""
+        tightest bound first) and keep the order with the fewest beyond their bound. A capacitor the
+        plan places (FIXED, PART_TARGET) keeps its place: the plan's decision is not reordered."""
         caps = sorted(r for r in self.prox if self.prox[r]["owner"] == owner and r in self.placed
-                      and self.prox_pin[r][0] in self.placed)
+                      and self.prox_pin[r][0] in self.placed and r not in plan.FIXED and r not in plan.PART_TARGET)
         if owner not in self.placed or not caps or self.excess(caps)[0] == 0:
             return
         keep = {r: self.placed[r] for r in caps}

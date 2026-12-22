@@ -1,6 +1,7 @@
 """Placement checks the DRC does not make (pure Python): courtyard overlaps among fixed parts,
 height zones (PCB-Z-01 to Z-04, PCB-L-05), zone membership (PCB-S-16), hole rings (PCB-H-01, H-05)
-and edge clearance (PCB-B-01) for every placed part. Each finding names its rule."""
+and edge clearance (PCB-B-01) for every placed part, and a flying-probe target on every rail
+(PCB-T-02, `probe_targets`). Each finding names its rule."""
 
 from __future__ import annotations
 
@@ -91,3 +92,24 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
             if r[0] < -g.HX + e - 1e-6 or r[2] > g.HX - e + 1e-6 or r[1] < -g.HY + e - 1e-6 or r[3] > g.HY - e + 1e-6:
                 out.append(("PCB-B-01", ref, "courtyard within 0.3 mm of the edge"))
     return out
+
+
+PROBE_PREFIXES = ("TP", "R", "C", "L", "F", "NT", "FB")   # test pads and the passives a flying probe lands on
+
+
+def probe_targets(components, geom, placed, rails):
+    """PCB-T-02 (as amended by ADR 0028): every rail net keeps a flying-probe target, a test pad or a
+    pad of a placed resistor, capacitor, inductor, fuse, ferrite or net tie on that net. Every pad
+    the footprints draw is on an outer layer (L1 or L6), where the probe lands. `components`: ref ->
+    object with `pins` (pad number -> net) and `footprint`; `geom`: footprint -> {"pad_pos": ...};
+    `rails`: the net names to check. Returns findings (rule, net, detail) and net -> its targets."""
+    targets = {n: [] for n in rails}
+    for ref, c in components.items():
+        if ref not in placed or ref.rstrip("0123456789") not in PROBE_PREFIXES:
+            continue
+        pads = (geom.get(c.footprint) or {}).get("pad_pos") or {}
+        for num, net in c.pins.items():
+            if net in targets and num in pads:
+                targets[net].append("%s.%s" % (ref, num))
+    findings = [("PCB-T-02", n, "no test pad and no passive pad on the net") for n, t in sorted(targets.items()) if not t]
+    return findings, targets

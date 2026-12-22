@@ -92,7 +92,7 @@ Checklist wording; the level is the lowest at which the item is mandatory.
 | CHK-D-03 | Q1 | REV | Paste on exposed thermal pads in a window pattern per each part's datasheet layout; coverage within the datasheet's range (**UNVERIFIED** generic figure, no IPC-7525 text retrieved). |
 | CHK-D-04 | Q1 | CHK | Parts taller than the BGA within the rework clearance of a `Rework` = `BGA` part flagged from the 3D model heights. |
 | CHK-D-05 | Q2 | CHK | Test pads 1.0 mm from component bodies (3D model outline), 5 mm from parts over 6.4 mm tall [JD]. |
-| CHK-D-06 | Q1 | CHK | One test pad per net where required (PCB-T-02 rails, BRD-040 I2S, BRD-047 UART, BRD-015 SWD). |
+| CHK-D-06 | Q1 | CHK | One test pad per net where required (BRD-040 I2S, BRD-047 UART, BRD-015 SWD); a rail's flying-probe target is a test pad or a passive's pad on its net (PCB-T-02, ADR 0028; the placement build checks it). |
 | CHK-D-07 | Q1 | CHK | Via tenting set at board level (front and back tented), so only vias the layout opens on purpose are open; the fab order option matches. |
 | CHK-D-08 | Q1 | CHK | Naming conventions followed: every mounting hole H*, fiducial pads carry the fiducial property, test pads the test-point property, BGA rework candidates and heat sources their fields. |
 | CHK-W-01 | Q1 | CHK | Thermal relief on plane connections of connectors and test pads, at least 2 spokes resolved (PCB-G-07). KiCad `min_resolved_spokes` works but reports "zone min spoke count" without the rule name. |

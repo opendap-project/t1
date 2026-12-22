@@ -10,6 +10,12 @@ product pages."""
 
 from __future__ import annotations
 
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pcb"))
+import courtyards  # noqa: E402  (pcb/courtyards.py: chips 0603 and larger on the level C lands)
+
 MURATA = "https://www.murata.com/en-us/products/productdetail?partno="
 YAGEO = "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part="   # the maker's part page
 VISHAY_WSL = "https://www.vishay.com/docs/30100/wsl.pdf"
@@ -386,7 +392,7 @@ PARTS = {
     "TP_SIG": dict(kind="TP", value="TP", Footprint="T1_Main_Board:TestPoint_Pad_D0.8mm", Datasheet="~",
                    Description="Test pad, 0.8 mm, signal net", src="PCB-D-06 (signal nets 0.8 mm minimum)"),
     "TP": dict(kind="TP", value="TP", Footprint="TestPoint:TestPoint_Pad_D1.0mm", Datasheet="~",
-               Description="Test pad, 1.0 mm", src="PCB-T-02 test access; PCB-D-06 (power and ground nets 1.0 mm)"),
+               Description="Test pad, 1.0 mm", src="PCB-D-06 (ground nets and contact pads 1.0 mm); power nets carry no pad (PCB-T-02, ADR 0028)"),
     "PAD_COVER": dict(kind="TP", value="TP", Footprint="TestPoint:TestPoint_Pad_2.0x2.0mm", Datasheet="~",
                       Description="Board-edge contact pad, ENIG, for the back cover's actuator (size set with the case, UNVERIFIED)",
                       src="BOM v1 line 143; PCB-L-10"),
@@ -400,6 +406,8 @@ def fields(key, block, **extra):
     p = PARTS[key]
     f = {k: p[k] for k in ("Footprint", "Datasheet", "Description", "Manufacturer", "MPN",
                            "Second_Source", "Manufacturer_2", "MPN_2") if k in p}
+    if "Footprint" in f:        # chips 0603 and larger on the level C lands (placement v1 decision 18)
+        f["Footprint"] = courtyards.board_fpid(f["Footprint"])
     f["Block"] = block
     f.update(extra)
     return f
@@ -477,6 +485,7 @@ def area_swap(block, ref, f, value):
     if (block, ref) in AREA_C_DCBIAS and f.get("MPN") in ("GRM21BR61E106KA73L", "GRM155C71A105KE11D"):
         g = dict(f)
         g.update({k: PARTS[AREA_C_DCBIAS[(block, ref)]][k] for k in ("Footprint", "Datasheet", "Description", "MPN")})
+        g["Footprint"] = courtyards.board_fpid(g["Footprint"])      # level C land (decision 18)
         return g
     if (block, ref) in AREA_C_SIGNAL and f.get("MPN") == "GRM155R71C104KA88D":
         g = dict(f)

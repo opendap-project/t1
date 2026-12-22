@@ -27,9 +27,11 @@ repos:
     hooks:
       - id: reuse
   - repo: https://github.com/opendap-project/tools
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: no-stray-files
+      - id: docs-check
+      - id: requirement-ids
       - id: kicad-erc
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
       - id: kicad-drc
@@ -47,7 +49,7 @@ repos:
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: outputs-current
       - id: outputs-regenerate

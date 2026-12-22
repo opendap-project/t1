@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-22). Amends [ADR 0027](0027-flying-probe-test-for-prototypes-and-first-runs.md): the rails take no dedicated test pad.
 - **Date:** 2026-12-22
-- **Basis:** BRD-047 (must: bring-up access); BRD-040 (must: I2S/DSD capture pads); PCB-T-01, PCB-T-02, PCB-T-03, PCB-T-08, PCB-T-09, PCB-T-10 (test access); PCB-D-06 to PCB-D-09 (test-pad size, spacing and clearances); [ADR 0027](0027-flying-probe-test-for-prototypes-and-first-runs.md) (flying probe for prototypes and first runs, both sides); [placement v1](../specs/placement-v1.md) v1.12 (996 parts, board need 102.0 % by the floorplan's method). Flying-probe capability: SPEA 4080 brochure, Main Specs, p. 3 (<https://file.elecfans.com/web2/M00/68/77/pYYBAGMasOGAFBdyADuc6ZfmiKQ402.pdf>); Seica Pilot VX announcement (<https://www.electronicsforu.com/news/new-products/seica-debuts-pilot-vx-flying-probe-tester>).
+- **Basis:** PCB-T-02 as amended here (a flying-probe target and a hand-probe target on every rail); BRD-047 (must: UART pads for the earliest boot stages); BRD-040 (must: I2S/DSD capture pads); PCB-T-01, PCB-T-03, PCB-T-08, PCB-T-09, PCB-T-10 (test access); PCB-D-06 to PCB-D-09 (test-pad size, spacing and clearances); [ADR 0027](0027-flying-probe-test-for-prototypes-and-first-runs.md) (flying probe for prototypes and first runs, both sides); [placement v1](../specs/placement-v1.md) v1.12 (996 parts, board need 102.0 % by the floorplan's method). Flying-probe capability: SPEA 4080 brochure, Main Specs, p. 3 (<https://file.elecfans.com/web2/M00/68/77/pYYBAGMasOGAFBdyADuc6ZfmiKQ402.pdf>); Seica Pilot VX announcement (<https://www.electronicsforu.com/news/new-products/seica-debuts-pilot-vx-flying-probe-tester>).
 
 ## Context
 
@@ -21,19 +21,19 @@ Signals other than the rails often reach only a ball or a fine-pitch pin, and so
 
 1. **A rail's flying-probe target is a pad on its net.** PCB-T-02 asks for a target a flying probe can reach on every rail: a test pad or the pad of a resistor, capacitor, inductor, fuse or net tie on that net. The rails take no dedicated test pad, the Kelvin pads beside the measurement links among them: the link's own two pads are its Kelvin points.
 2. **The other test pads stay:** the UART pads (BRD-047, PCB-T-01), the I2S and DSD pads (BRD-040), the RP2354A SWD pads (PCB-T-03), the PCB-T-09 pads (reset, PMIC power-on, sleep and interrupt, `WINDOW_N`, the coprocessor's RUN and BOOTSEL, the spare SoC and RP2354A GPIOs), the status and sense signals on pads (power-good lines, the vdd_cpu output sense, the charger, input-mux, eFuse and USB-C lines, the PMIC's battery and sense inputs), the ground pads, and the contact pads of the parts in the case (speaker, LRA, NFC tag antenna, cover detect).
-3. **The placement checks it, for the flying probe and for a hand probe.** The board's placement build fails when a rail has no target: every power-tree rail, battery-path net and net of a measurement link keeps a test pad or a passive's pad (`pcb/checks.py`, `probe_targets`). BRD-047 also covers bring-up of prototypes with a hand probe, which a 0201 pad does not serve: every rail also reaches a test pad or a pad of a passive of 0402 or larger on an outer layer (`hand_probe_targets`), and a rail whose only passives are 0201 keeps a test pad. A pad under a shield frame's removable lid counts, and the build reports it (`placement-result.json`, `probe_targets.hand_under_lid`). The target of each rail is listed below and in `placement-result.json` (`probe_targets.hand_targets`).
+3. **The placement checks it, for the flying probe and for a hand probe.** The board's placement build fails when a rail has no target: every power-tree rail, battery-path net and net of a measurement link keeps a test pad or a passive's pad (`pcb/checks.py`, `probe_targets`). Prototypes are also brought up with a hand probe, which a 0201 pad does not serve (PCB-T-02 as amended): every rail also reaches a test pad or a pad of a passive whose land is at least a 0402's, measured on the land (the extent of its pads at least 1.5 × 0.6 mm; KiCad's stock 0402 lands are 1.52 × 0.62 and 1.56 × 0.64 mm, the 0201 lands 1.10 × 0.40 mm), on an outer layer (`hand_probe_targets`), and a rail without one keeps a 0.8 mm test pad. A pad inside a shield frame, under its removable lid, counts, and the build reports the rails whose only target is there (`placement-result.json`, `probe_targets.hand_under_lid`). At placement v1.13 there is none: no rail's only target is inside the SoC frame (A5901) or the radio frame (A5902). The target of each rail is listed below and in `placement-result.json` (`probe_targets.hand_targets`).
 4. PCB-D-06 to PCB-D-09 keep their values for the pads that remain (ADR 0027 item 3).
 
 ## Consequences
 
 - The board drops 103 test pads: 164 to 61 (51 signal pads of 0.8 mm, two ground pads and six contact pads of 1.0 mm, two cover-detect pads of 2.0 mm). With IPC-7351 level C courtyards on the chips of 0603 and larger (placement v1 decision 18), the board need goes from 102.0 % to 90.2 % by the floorplan's method (placement v1 v1.13).
-- The narrower option, dropping only the rail pads that duplicate another pad on their net, is contained in this decision: no power net keeps a pad of its own. At placement v1.13 every one of the 85 rails reaches a passive of 0402 or larger, none of them only under a shield lid, so no rail keeps a test pad for the hand probe.
+- The narrower option, dropping only the rail pads that duplicate another pad on their net, is contained in this decision: no power net keeps a pad of its own. At placement v1.13 every one of the 85 rails reaches a passive with a land of 0402 or larger, none of them only inside a shield frame, so no rail keeps a test pad for the hand probe.
 - Bring-up by hand probes a capacitor's or a link's pad instead of a 1.0 mm pad: harder with a scope probe. The scope ground points (PCB-T-10) do not change.
 - A later bed-of-nails fixture for a volume run (ADR 0027) would need rail pads again: a new decision.
 
 ## Rail targets
 
-Each rail's hand-probe target at placement v1.13: a test pad first, then a pad outside a shield lid, the larger package, the front side (generated by `pcb/build.py`; the current list is `placement-result.json`, `probe_targets.hand_targets`). Nets are named as in the schematic, with their sheet path.
+Each rail's hand-probe target at placement v1.13: a test pad first, then a pad outside a shield frame, the larger land, the front side (generated by `pcb/build.py`; the current list is `placement-result.json`, `probe_targets.hand_targets`). Nets are named as in the schematic, with their sheet path.
 
 | Rail | Target pad | Land | Side |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Each rail's hand-probe target at placement v1.13: a test pad first, then a pad o
 | `Audio/Audio: master clocks/MCLK3V1_IN` | R2401.2 | R_0603_1608Metric | front |
 | `Audio/Audio: single-ended output stage/HPA_N6V0_SE` | R3022.2 | R_Vishay_WSL1206_6m-200m | front |
 | `Audio/Audio: single-ended output stage/HPA_P6V0_SE` | R3021.2 | R_Vishay_WSL1206_6m-200m | front |
-| `CPU core supply/VDD_CPU_SRC` | R1203.1 | R_Vishay_WSL1206_2m-5m9 | front |
+| `CPU core supply/VDD_CPU_SRC` | L1201.2 | L_Coilcraft_XxL4020 | back |
 | `Coprocessor/Coprocessor: supplies/RP_3V3_SRC` | R3511.1 | R_0603_1608Metric | front |
 | `Coprocessor/Coprocessor: supplies/RP_IOVDD_1V8_SRC` | R3512.1 | R_0603_1608Metric | front |
 | `Faceplate connector/FP_1V8_SRC` | R5304.1 | R_0603_1608Metric | front |
@@ -63,7 +63,7 @@ Each rail's hand-probe target at placement v1.13: a test pad first, then a pad o
 | `Status LED driver/LED_VDD` | R6601.2 | R_0603_1608Metric | front |
 | `VCC_DDR_SRC` | R2102.1 | R_Vishay_WSL1206_2m-5m9 | front |
 | `VDD_LOGIC_SRC` | R1339.1 | R_Vishay_WSL1206_2m-5m9 | front |
-| `Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_SRC` | R5111.1 | R_Vishay_WSL1206_6m-200m | front |
+| `Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_SRC` | L5101.2 | L_Coilcraft_XxL4020 | back |
 | `Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_3V3_SRC` | R5104.1 | R_Vishay_WSL1206_6m-200m | front |
 | `eMMC storage/EMMC_VCC` | R3805.2 | R_0603_1608Metric | front |
 | `eMMC storage/EMMC_VCCQ` | R3806.2 | R_0603_1608Metric | front |
@@ -87,24 +87,24 @@ Each rail's hand-probe target at placement v1.13: a test pad first, then a pad o
 | `MCLK_3V1` | C2403.1 | C_0402_1005Metric | front |
 | `MIC_1V8` | R3901.1 | R_0603_1608Metric | front |
 | `MIC_1V8_FP` | R6503.2 | R_0603_1608Metric | front |
-| `Net-(C1002-Pad1)` | R1004.1 | R_Vishay_WSL1206_2m-5m9 | front |
-| `Net-(U901-VOS)` | R904.1 | R_Vishay_WSL1206_2m-5m9 | front |
+| `Net-(C1002-Pad1)` | L1001.2 | L_Coilcraft_XxL4020 | back |
+| `Net-(U901-VOS)` | L901.2 | L_Coilcraft_XxL4020 | back |
 | `RP_3V3` | R3511.2 | R_0603_1608Metric | front |
 | `RP_IOVDD_1V8` | R3512.2 | R_0603_1608Metric | front |
-| `USBC_VBUS` | C4504.1 | C_0402_1005Metric | front |
+| `USBC_VBUS` | R4604.1 | R_0402_1005Metric | front |
 | `VBAT` | C618.1 | C_0805_2012Metric | back |
 | `VBUS_CHG` | C605.1 | C_0603_1608Metric | front |
 | `VSYS` | R4201.2 | R_Vishay_WSL2512_7m-500m | front |
 | `VSYS_AUDIO` | R4205.2 | R_Vishay_WSL1206_6m-200m | front |
-| `VSYS_LV` | R4203.1 | R_Vishay_WSL1206_6m-200m | front |
-| `VSYS_LV_AUDIO` | L2801.1 | L_Murata_DFE252012F | back |
-| `VSYS_LV_BL` | R4203.2 | R_Vishay_WSL1206_6m-200m | front |
+| `VSYS_LV` | R904.2 | R_Vishay_WSL1206_2m-5m9 | front |
+| `VSYS_LV_AUDIO` | R4202.2 | R_Vishay_WSL1206_6m-200m | back |
+| `VSYS_LV_BL` | L5401.2 | L_Coilcraft_XFL3012 | back |
 | `VSYS_P5V1` | R4204.2 | R_Vishay_WSL2010_7m-500m | front |
 | `VSYS_SRC` | R4201.1 | R_Vishay_WSL2512_7m-500m | front |
 | `vcc0v6_ddr` | R2103.2 | R_Vishay_WSL1206_6m-200m | front |
 | `vcc1v8_ddr` | R2104.2 | R_0603_1608Metric | front |
 | `vcc1v8_wl` | R5111.2 | R_Vishay_WSL1206_6m-200m | front |
-| `vcc3v3_pmu` | C4602.1 | C_0402_1005Metric | front |
+| `vcc3v3_pmu` | R4601.1 | R_0402_1005Metric | front |
 | `vcc3v3_sd` | R6208.1 | R_0603_1608Metric | front |
 | `vcc3v3_sys` | R1004.2 | R_Vishay_WSL1206_2m-5m9 | front |
 | `vcc3v3_wl` | R5104.2 | R_Vishay_WSL1206_6m-200m | front |

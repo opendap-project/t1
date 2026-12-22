@@ -88,21 +88,23 @@ class _P:
 
 
 def test_hand_probe_targets():
+    geom = {"c0201": {"pads": [-0.55, -0.2, 0.55, 0.2]}, "c0402": {"pads": [-0.76, -0.31, 0.76, 0.31]},
+            "c0805": {"pads": [-1.0, -0.7, 1.0, 0.7]}, "tp": {"pads": [-0.4, -0.4, 0.4, 0.4]},
+            "r1206": {"pads": [-1.9, -0.9, 1.9, 0.9]}}
     comps = {
-        "C1": _C("Capacitor_SMD:C_0201_0603Metric", {"1": "VA", "2": "GND"}),   # 0201: not a hand target
-        "C2": _C("Capacitor_SMD:C_0402_1005Metric", {"1": "VB", "2": "GND"}),
-        "C3": _C("T1_Main_Board:C_0805_2012Metric", {"1": "VB", "2": "GND"}),   # larger: chosen over C2
-        "C4": _C("Capacitor_SMD:C_0402_1005Metric", {"1": "VC", "2": "GND"}),   # under a lid, still counts
-        "TP1": _C("TestPoint:TP", {"1": "VD"}),
-        "R1": _C("Resistor_SMD:R_1206_3216Metric", {"1": "VD", "2": "X"}),     # a test pad wins
+        "C1": _C("c0201", {"1": "VA", "2": "GND"}),     # a 0201 land: not a hand target
+        "C2": _C("c0402", {"1": "VB", "2": "GND"}),
+        "C3": _C("c0805", {"1": "VB", "2": "GND"}),     # the larger land is chosen over C2
+        "C4": _C("c0402", {"1": "VC", "2": "GND"}),     # under a lid: counts, reported
+        "TP1": _C("tp", {"1": "VD"}),
+        "R1": _C("r1206", {"1": "VD", "2": "X"}),       # a test pad wins
     }
     placed = {"C1": _P(0, 0, "F"), "C2": _P(0, 0, "F"), "C3": _P(0, 0, "B"), "C4": _P(5, 5, "B"),
               "TP1": _P(0, 0, "F"), "R1": _P(0, 0, "F")}
-    f, t = checks.hand_probe_targets(comps, placed, ["VA", "VB", "VC", "VD"], [("B", (4, 4, 6, 6))])
+    f, t = checks.hand_probe_targets(comps, geom, placed, ["VA", "VB", "VC", "VD"], [("B", (4, 4, 6, 6))])
     assert [n for _, n, _ in f] == ["VA"] and t["VA"] is None
     assert t["VB"]["pad"] == "C3.1" and t["VD"]["pad"] == "TP1.1"
     assert t["VC"]["under_lid"] is True
-
 
 class Tests(unittest.TestCase):
     pass

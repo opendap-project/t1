@@ -234,7 +234,7 @@ def main():
                       lids=[(f["side"], f["inside"], f["max_h"]) for f in placer.frames.values()])
     probe_findings, probes = checks.probe_targets(nl.components, geom, placed, rail_nets(nl))
     hand_findings, hand = checks.hand_probe_targets(
-        nl.components, placed, rail_nets(nl), [(f["side"], f["inside"]) for f in placer.frames.values()])
+        nl.components, geom, placed, rail_nets(nl), [(f["side"], f["inside"]) for f in placer.frames.values()])
     probe_findings += hand_findings
     allf += probe_findings
     relief = [f for f in allf if f[0] == "PCB-Z-01" and f[1] in plan.POCKET_RELIEFS]
@@ -313,7 +313,7 @@ def main():
     pt = result["probe_targets"]
     print("probe targets (PCB-T-02): %d rail nets, %d with a test pad, %d without a target; fewest pads on a rail %d" % (
         pt["rails"], len(pt["with_test_pad"]), len(pt["missing"]), pt["fewest"]))
-    print("hand-probe targets (0402 or larger, BRD-047): %d rails without one, %d only under a shield lid" % (
+    print("hand-probe targets (land of 0402 or larger, PCB-T-02): %d rails without one, %d only under a shield lid" % (
         len(pt["hand_missing"]), len(pt["hand_under_lid"])))
     for r in prox_bad:
         print("  proximity: %s (%s of %s) %.2f mm from %s, bound %.1f mm" % (

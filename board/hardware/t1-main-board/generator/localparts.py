@@ -30,37 +30,6 @@ def _pin(kind, x, y, angle, name, number):
             f"(name {q(name)} {_eff()}) (number {q(number)} {_eff()}))")
 
 
-def tps7a1006():
-    """TI TPS7A1006PDSER, 0.6 V LDO with bias input, WSON-6 DSE0006A (SBVS314B p. 3,
-    p. 24 Figure 45). Pin 2 is NC: visible, it takes a no-connect flag (CRAFT-125)."""
-    props = [
-        ("Reference", "U", (-7.62, 7.62), False, "left"),
-        ("Value", "TPS7A1006PDSER", (7.62, 7.62), False, "right"),
-        ("Footprint", "texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm", (0, -12.7), True, None),
-        ("Datasheet", "https://www.ti.com/lit/ds/symlink/tps7a10.pdf", (0, -15.24), True, None),
-        ("Description", "LDO regulator, 0.6 V fixed, 200 mA, with bias input, WSON-6 1.5 x 1.5 mm (DSE)", (0, -17.78), True, None),
-        ("Manufacturer", "Texas Instruments", (0, -20.32), True, None),
-        ("MPN", "TPS7A1006PDSER", (0, -22.86), True, None),
-        ("ki_keywords", "LDO regulator bias LPDDR4X VDDQ", (0, 0), True, None),
-    ]
-    out = ['\t(symbol "TPS7A1006PDSER" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes)']
-    for k, v, (x, y), hide, just in props:
-        out.append(f"\t\t(property {q(k)} {q(v)} (at {n(x)} {n(y)} 0) {_eff(hide, just)})")
-    out.append('\t\t(symbol "TPS7A1006PDSER_0_1" (rectangle (start -7.62 5.08) (end 7.62 -7.62) '
-               "(stroke (width 0.254) (type default)) (fill (type background))))")
-    pins = [
-        _pin("power_in", -10.16, 2.54, 0, "IN", "6"),
-        _pin("power_in", -10.16, 0, 0, "BIAS", "4"),
-        _pin("input", -10.16, -2.54, 0, "EN", "3"),
-        _pin("no_connect", -10.16, -5.08, 0, "NC", "2"),
-        _pin("power_out", 10.16, 2.54, 180, "OUT", "1"),
-        _pin("power_in", 0, -10.16, 90, "GND", "5"),
-    ]
-    out.append('\t\t(symbol "TPS7A1006PDSER_1_1"\n' + "\n".join(pins) + ")")
-    out.append("\t\t(embedded_fonts no))")
-    return "\n".join(out)
-
-
 def dfe252012f():
     """Murata DFE252012F land: two pads 0.8 x 2.0 mm, 1.2 mm apart, 2.8 mm overall
     (Murata J(E)TE243A-0017B-01 p. 5); no copper or vias under the body (p. 7, notice 2)."""
@@ -330,7 +299,7 @@ def write():
     os.makedirs(os.path.dirname(SYM_PATH), exist_ok=True)
     with open(SYM_PATH, "w", encoding="utf-8") as fh:
         fh.write('(kicad_symbol_lib (version 20251024) (generator "t1-main-board-generator") (generator_version "10.0")\n'
-                 + tps7a1006() + "\n" + shield_frame() + "\n)\n")
+                 + shield_frame() + "\n)\n")
     os.makedirs(FP_DIR, exist_ok=True)
     _fp("L_Murata_DFE252012F", dfe252012f())
     _fp("L_Murata_DFE201610E", dfe201610e())

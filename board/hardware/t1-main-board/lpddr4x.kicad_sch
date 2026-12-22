@@ -420,24 +420,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "T1_Main_Board:TPS7A1006PDSER" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes)
-		(property "Reference" "U" (at -7.62 7.62 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "TPS7A1006PDSER" (at 7.62 7.62 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Footprint" "texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm" (at 0 -12.7 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a10.pdf" (at 0 -15.24 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(property "Description" "LDO regulator, 0.6 V fixed, 200 mA, with bias input, WSON-6 1.5 x 1.5 mm (DSE)" (at 0 -17.78 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(property "Manufacturer" "Texas Instruments" (at 0 -20.32 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(property "MPN" "TPS7A1006PDSER" (at 0 -22.86 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(property "ki_keywords" "LDO regulator bias LPDDR4X VDDQ" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide yes))
-		(symbol "TPS7A1006PDSER_0_1" (rectangle (start -7.62 5.08) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
-		(symbol "TPS7A1006PDSER_1_1"
-			(pin power_in line (at -10.16 2.54 0) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
-			(pin power_in line (at -10.16 0 0) (length 2.54) (name "BIAS" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
-			(pin input line (at -10.16 -2.54 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-			(pin no_connect line (at -10.16 -5.08 0) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-			(pin power_out line (at 10.16 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-			(pin power_in line (at 0 -10.16 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))))
-		(embedded_fonts no))
 (symbol "micron:MT53E1G32D2FW-046"
 		(pin_names (offset 1.016))
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
@@ -1036,6 +1018,217 @@
 					)
 				)
 				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "texas-instruments:TPS7A1006PDSER"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -7.62 13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TPS7A1006PDSER"
+			(at -7.62 -17.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a10.pdf"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LDO regulator, 200 mA, 0.6 V fixed, with bias input, WSON-6 (DSE0006A) 1.5 x 1.5 mm"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS7A1006PDSER"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LDO linear regulator bias LILO TPS7A10 WSON DSE"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm*"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TPS7A1006PDSER_1_1"
+			(rectangle
+				(start -7.62 12.7)
+				(end 7.62 -12.7)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin power_in line
+				(at -10.16 5.08 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "BIAS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2046,12 +2239,12 @@
 (text "vcc_ddr (VDD2) decoupling" (exclude_from_sim no) (at 24.13 194.31 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "9531005d-be47-5083-b8df-49371ea5d9ee"))
 (rectangle (start 259.08 30.48) (end 360.68 83.82) (stroke (width 0) (type dash)) (fill (type none)) (uuid "4919957a-7772-5b7d-8501-110df4658ad1"))
 (text "VDDQ 0.6 V regulator (BOM v1 line 9)" (exclude_from_sim no) (at 260.35 29.21 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "61d05b59-2fe9-5039-ac97-91ac647facc9"))
-(symbol (lib_id "T1_Main_Board:TPS7A1006PDSER") (at 302.26 50.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c0a7ff33-cade-5c7c-a6d7-41dc4d623c23")
-  (property "Reference" "U2102" (at 294.64 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "TPS7A1006PDSER" (at 294.64 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+(symbol (lib_id "texas-instruments:TPS7A1006PDSER") (at 302.26 50.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c0a7ff33-cade-5c7c-a6d7-41dc4d623c23")
+  (property "Reference" "U2102" (at 294.64 35.56 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "TPS7A1006PDSER" (at 294.64 33.02 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a10.pdf" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Description" "LDO regulator, 0.6 V fixed, 200 mA, with bias input, WSON-6 1.5 x 1.5 mm (DSE)" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "LDO regulator, 200 mA, 0.6 V fixed, with bias input, WSON-6 (DSE0006A) 1.5 x 1.5 mm" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Texas Instruments" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "MPN" "TPS7A1006PDSER" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.lpddr4x" (at 302.26 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
@@ -2063,41 +2256,41 @@
   (pin "5" (uuid "350f13dc-bebb-573f-b102-f4573ec9d747"))
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/6f2a77ee-838c-522e-a1e0-899205c5c9ef" (reference "U2102") (unit 1))))
 )
-(wire (pts (xy 292.1 48.26) (xy 281.94 48.26)) (stroke (width 0) (type default)) (uuid "a659cc7e-24df-5dae-be93-22dd6a929bb7"))
-(symbol (lib_id "power:VCC") (at 281.94 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94dbaafb-66b4-5fe4-8bb0-2a72cc7cee09")
-  (property "Reference" "#PWR0345" (at 281.94 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "vcc_ddr" (at 281.94 44.45 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 281.94 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 281.94 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+(wire (pts (xy 292.1 45.72) (xy 281.94 45.72)) (stroke (width 0) (type default)) (uuid "fe58dbe6-497e-56df-93eb-0f43dacc024d"))
+(symbol (lib_id "power:VCC") (at 281.94 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94dbaafb-66b4-5fe4-8bb0-2a72cc7cee09")
+  (property "Reference" "#PWR0345" (at 281.94 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc_ddr" (at 281.94 41.91 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 281.94 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 281.94 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "1" (uuid "405aa79f-6365-5a1b-9c24-c3b4b9696694"))
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/6f2a77ee-838c-522e-a1e0-899205c5c9ef" (reference "#PWR0345") (unit 1))))
 )
-(wire (pts (xy 292.1 50.8) (xy 274.32 50.8)) (stroke (width 0) (type default)) (uuid "74a4e7d6-69f8-5d12-af36-0cb248c08129"))
-(symbol (lib_id "power:VCC") (at 274.32 50.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e1982897-1cfa-59c7-9ada-b5a6b244901a")
-  (property "Reference" "#PWR0346" (at 274.32 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "vcc1v8_ddr" (at 274.32 46.99 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 274.32 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 274.32 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+(wire (pts (xy 292.1 48.26) (xy 274.32 48.26)) (stroke (width 0) (type default)) (uuid "25f167ff-a9be-5ee8-a60a-5b00f3e63829"))
+(symbol (lib_id "power:VCC") (at 274.32 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e1982897-1cfa-59c7-9ada-b5a6b244901a")
+  (property "Reference" "#PWR0346" (at 274.32 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc1v8_ddr" (at 274.32 44.45 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 274.32 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 274.32 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "1" (uuid "0611ac65-2c44-534b-bf21-7789ac0e2416"))
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/6f2a77ee-838c-522e-a1e0-899205c5c9ef" (reference "#PWR0346") (unit 1))))
 )
-(wire (pts (xy 292.1 53.34) (xy 267.97 53.34)) (stroke (width 0) (type default)) (uuid "60122c5e-9f6f-5a62-9173-7a14322be060"))
-(symbol (lib_id "power:VCC") (at 267.97 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20697a57-348a-59f6-bd02-a5a0f7b8d705")
-  (property "Reference" "#PWR0347" (at 267.97 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "vcc_ddr" (at 267.97 49.53 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 267.97 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 267.97 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+(wire (pts (xy 292.1 50.8) (xy 267.97 50.8)) (stroke (width 0) (type default)) (uuid "032bcf1f-2c2e-5f24-bf98-8f604863dc87"))
+(symbol (lib_id "power:VCC") (at 267.97 50.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20697a57-348a-59f6-bd02-a5a0f7b8d705")
+  (property "Reference" "#PWR0347" (at 267.97 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc_ddr" (at 267.97 46.99 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 267.97 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 267.97 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "1" (uuid "d1b31157-09e7-5b5f-af8c-60d8199cb9e5"))
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/6f2a77ee-838c-522e-a1e0-899205c5c9ef" (reference "#PWR0347") (unit 1))))
 )
-(no_connect (at 292.1 55.88) (uuid "d7a5a7b6-77d9-5144-b2c1-278449c50695"))
-(wire (pts (xy 312.42 48.26) (xy 317.5 48.26)) (stroke (width 0) (type default)) (uuid "9350cda2-ea90-5049-8dff-c25435726c75"))
-(wire (pts (xy 302.26 60.96) (xy 302.26 63.5)) (stroke (width 0) (type default)) (uuid "4be8f1f3-0278-5342-93ac-169a25a48259"))
-(symbol (lib_id "power:GND") (at 302.26 63.5 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2fc15581-8454-5188-b9c4-fa34df3157f0")
-  (property "Reference" "#PWR0348" (at 302.26 63.5 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Value" "GND" (at 302.26 67.31 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 302.26 63.5 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "" (at 302.26 63.5 0) (effects (font (size 1.27 1.27))) (hide yes))
+(no_connect (at 292.1 53.34) (uuid "e9362b29-89d9-54e7-aecd-b4cd9123f098"))
+(wire (pts (xy 312.42 45.72) (xy 317.5 45.72)) (stroke (width 0) (type default)) (uuid "979d5014-6792-548b-8d31-30f5f7456331"))
+(wire (pts (xy 302.26 66.04) (xy 302.26 68.58)) (stroke (width 0) (type default)) (uuid "d0ffd55b-1c32-5ebe-b63a-c047c30f62c3"))
+(symbol (lib_id "power:GND") (at 302.26 68.58 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2fc15581-8454-5188-b9c4-fa34df3157f0")
+  (property "Reference" "#PWR0348" (at 302.26 68.58 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 302.26 72.39 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 302.26 68.58 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 302.26 68.58 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "1" (uuid "8e0f2cca-4429-51f9-8d21-263f3bad79c4"))
   (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/6f2a77ee-838c-522e-a1e0-899205c5c9ef" (reference "#PWR0348") (unit 1))))
 )
@@ -2453,7 +2646,7 @@
 (label "DDR_RESET_N" (at 146.05 39.37 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f3c49201-c09b-5a29-8677-b699d2190be7"))
 (label "DDR_ZQ0" (at 186.69 39.37 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a46d4f35-4e01-57b5-90e5-b6f8e10e58ac"))
 (label "DDR_ZQ0" (at 147.32 69.85 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "80a75eaa-ac84-59ed-bf0e-72fb5aa4e348"))
-(label "VCC0V6_DDR_SRC" (at 317.5 48.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a840d240-2e8e-5bda-8201-deba4beb3307"))
+(label "VCC0V6_DDR_SRC" (at 317.5 45.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1bf19ec5-4277-51fb-b201-20a3514ee2db"))
 (label "VCC0V6_DDR_SRC" (at 342.9 64.77 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9cba7135-7ae8-5d0a-823a-804453166c89"))
 (hierarchical_label "VCC_DDR_SRC" (shape passive) (at 241.3 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d7a7e7bc-b02d-511c-9a23-02e9ecbb3fd2"))
 (label "VCC0V6_DDR_SRC" (at 237.49 127 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fb234cec-7d23-50a2-8a16-01479b5a171f"))

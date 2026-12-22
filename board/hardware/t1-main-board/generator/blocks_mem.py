@@ -78,7 +78,7 @@ def draw_lpddr4x(s, variants):
     # upper right: TPS7A1006, IN = vcc_ddr, BIAS = vcc1v8_ddr, EN = vcc_ddr (BOM v1 line 9)
     lx, ly = 266.7, 43.18
     s.group_box("VDDQ 0.6 V regulator (BOM v1 line 9)", lx - 7.62, ly - 12.7, 101.6, 53.34)   # ground texts inside
-    ldo = library.load("T1_Main_Board", "TPS7A1006PDSER")
+    ldo = library.load("texas-instruments", "TPS7A1006PDSER")
     uref = s.next_ref("U")
     pl = s.place(ldo, uref, lx + 35.56, ly + 7.62, fields={"Block": blk})
     s.connect(pl, "6", "vcc_ddr", stub=10.16)

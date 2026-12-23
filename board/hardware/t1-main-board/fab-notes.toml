@@ -1,7 +1,7 @@
 # Fabrication and assembly notes for the T1 main board: the hand-kept part.
 #
-# pcb/fab.py writes the package's <board>-fab-notes.md from this file, the board (pcb/fabboard.py:
-# layers, thickness, finish, vias, the parts not fitted) and hardware/stackup/stackup-v3.toml.
+# pcb/fab.py runs tools' fab-package.sh, which writes the package's <board>-fab-notes.md from this file, the
+# board's facts (layers, thickness, finish, vias, the parts not fitted) and hardware/stackup/stackup-v3.toml.
 # Each note cites the requirement it states. A note the fab has not confirmed names its question
 # (`confirm`): the notes print "to confirm with the fab (Qn)" and list the questions at the end.
 # Values come from the cited requirements; none is set here that a requirement does not state.
@@ -139,7 +139,7 @@ confirm = "Q9"
 [[note]]
 section = "Assembly"
 text = "Parts not fitted are left off the pick-and-place and the BOM, and the paste layers carry no aperture for them (list below)."
-sources = "pcb/fab.py"
+sources = "pcb/fab.py, tools fab-package.sh"
 confirm = ""
 
 [[note]]

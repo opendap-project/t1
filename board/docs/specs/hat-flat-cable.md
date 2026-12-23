@@ -1,6 +1,6 @@
 # HAT flat cable
 
-- **Status:** Draft v1 (2026-10-25). Nothing here is built or measured; every impedance, loss and temperature figure is computed and is confirmed only by the test coupon (§14).
+- **Status:** Draft v1 (2026-10-25; 2026-12-22: §18 constraint categories and enforcement). Nothing here is built or measured; every impedance, loss and temperature figure is computed and is confirmed only by the test coupon (§14).
 - **v1 (2026-10-25, [RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)):** HATs are USB only (hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md)) and the HAT connector is the pogo field on the device-side piece. The cable carries one USB port on a DF40C-50 at each end: the 100 Ω extension pairs, the 50 Ω I2S lines, `HAT_3V3` and the low-speed and reserved lines of v0 (interface v1.1, DF40C-100) are gone. v0 is in this file's history.
 - **Requirements:** BRD-013 (this repository owns the flat cable), BRD-042 (nothing in the high-speed paths limits the link), BRD-049 (margin below every rating), BRD-055 (prototype fab processes), BRD-060 (constraints with limits); hats `standard/` HCS-004, HCS-023, HCS-027, HCS-028.
 - **Inputs:** hats `standard/` interface v2 §4, §5.1 and §9.2, [ADR 0004](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0004-pogo-part-and-field-geometry.md) (coupon); [ADR 0002](../adr/0002-hat-signals-leave-the-board-over-a-flat-cable.md); [BOM v1](bom-v1.md) lines 65–69, 102; [PCB design constraints](pcb-design-constraints.md) PCB-I-01, PCB-I-02, PCB-I-14, PCB-R-06, PCB-P-20, PCB-P-21; libs `kicad/` [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); libs generator data `kicad/generator/parts/hirose/DF40C-50DS-0.4V(51).toml`; the Hirose DF40 catalog; the fab's *Stack-up for FPC* page (fetched 2026-10-24).
@@ -248,11 +248,31 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 
 Applied in [BOM v1.14](bom-v1.md#changes-in-v114) (RFC 0015): line 66 DF40C-50DS receptacles on the board and the device-side piece; line 102 this cable with DF40C-50DP headers; lines 65, 68, 69 ESD on the device-side piece. PCB-Z-05 takes the DF40C-50DS height (1.45 ± 0.15 mm). The board's own net classes do not change: the cable is its own KiCad project with `pcbway-flex` and the D90 product rule of §13.
 
-## 18. KiCad project
+## 18. Constraint categories and enforcement
+
+The HFC rows by constraint category (the board's letters plus the flex letters F, K, C and X, [RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md)) and by what enforces them. `DRC` = the composed rule file (`pcbway-flex`, `opendap-craft` from libs v0.3.11, product rules); `NC` = net class; `CHK` = `odw craft check` with `process = "flex"` (the craft standard's §14 rules); `SIM` = `odw stackup`; `Fab notes` = the notes and flex table of the fab package; `REV` = an item a reviewer checks by hand. The DF40 headers are libs parts; the cable has no FPC tail.
+
+| Category | Rows | Enforced by |
+|---|---|---|
+| I: pair impedance and geometry | HFC-02, HFC-04, HFC-05, HFC-07 | NC; DRC (product rules); SIM (HFC-02); REV (via count per pair) |
+| S: planes, guards and ground stitching | HFC-09 to HFC-12 | REV |
+| I: loss and length | HFC-08, HFC-27 | SIM; REV (length from the case) |
+| P: power conductors | HFC-13, HFC-15, HFC-16 | NC; DRC; REV |
+| EMC: shielding film | HFC-17 | REV |
+| K: stiffeners | HFC-18, HFC-19 | CHK (CRAFT-201 to CRAFT-203); Fab notes (stiffener table) |
+| K: bond and mating surface | HFC-20, HFC-22 | Fab notes (CRAFT-212); REV |
+| K / F: stiffener edges clear of bends | HFC-21 | CHK (CRAFT-205) |
+| F: bend type and radius | HFC-23 to HFC-25 | CHK (CRAFT-204, CRAFT-206) |
+| F: bend zones | HFC-26 | DRC (CRAFT-205 inside the zone); CHK (CRAFT-205 margin and width changes, CRAFT-207, CRAFT-211); REV (plane and pour edges) |
+| C: coverlay | §13 fab notes | CHK (CRAFT-208: web and the fab's expansion); Fab notes |
+| M: width and placement in the case | HFC-28, HFC-29 | REV |
+| T: test coupon | §14 | REV; Fab notes |
+
+## 19. KiCad project
 
 `hardware/hat-flat-cable/` holds the stack-up file (`stackup-v0.toml`) and no KiCad project yet. The KiCad project there carries the stack-up of §4, the D90 and `VBUS` classes, the DF40C-50DP footprint at both ends, the conductor map of §3 as the netlist, the stiffener and bend-zone areas on user layers, and the coupon members C1–C4 as separate boards on the same panel.
 
-## 19. Sources
+## 20. Sources
 
 - Hirose Electric, DF40 Series catalog (libs parts manifest): pp. 1–4, 10, 16, 19.
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).

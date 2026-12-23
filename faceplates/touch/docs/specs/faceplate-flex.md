@@ -222,14 +222,34 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | F9 | Faceplate-touch | Identity controller part (interface BC7) and microphone pins |
 | F10 | Faceplate-touch | The KiCad project in `hardware/faceplate-flex/`, once the outline of §9 exists: the 2-layer stack-up of §3, `pcbway-flex` rules plus the `MIPI_100D` class (94 / 150 µm), the FH35C tail as a footprint drawn from catalog p. 5 and the drawing for approval, the FH12-20S and FH12-6S footprints, the parts of §4, and the stiffener and bend areas on user layers |
 
-## 11. KiCad project
+## 11. Test and coupons
+
+What each prototype flex and its panel are tested with before a faceplate is assembled on it. Compliance tests (the IPC-6013 performance class and acceptance, ESD at the faceplate per interface FI-S02, the emission budget of the DSI flex) are release items, not part of this set: a prototype may run ahead of them, a release may not ([RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md) §7).
+
+| ID | Item | Value | Source |
+|---|---|---|---|
+| FFX-34 [Q1] | Bare-flex electrical test | Opens and shorts on every net of every flex, by flying probe, as for the board's prototypes and first runs; how the flex is held (carrier or vacuum fixture) and the probe force on unsupported polyimide are a DFM question (**UNVERIFIED**) | Board ADR 0027 |
+| FFX-35 [Q1] | Test access | Every net reaches a pad the probe can land on: the FH35C tail contacts, the SMT lands and test pads on stiffened areas only; no test pad inside a bend zone or its margin (FFX-32) | FFX-32, FFX-33 |
+
+Coupons, on the production panel or built from it:
+
+| Member | What | Measured | Proposed pass | Level |
+|---|---|---|---|---|
+| K1 | Fab impedance coupon, `MIPI_100D` (94 / 150 µm on L1 over L2, coverlay on top) | TDR | 100 Ω ± 10 % (FFX-16, interface FI-E11) | Q2 |
+| K2 | The tail's mating area of one flex per panel | Thickness with the PI stiffener, at three points along the tail | 0.2 ± 0.03 mm (§2.2; catalog p. 5) | Q0 |
+| K3 | One flex folded at the design radius (≥ 1.7 mm, FFX-30) and held as in the faceplate | TDR across the fold on both DSI pairs | Change within the ± 10 % band of K1 | Q1 |
+| K4 | One flex mated to an FH35C-51S on a fixture board, through the catalog's 10 mating cycles | Four-wire resistance of every used contact after mating 1 and 10 | ≤ 100 mΩ per contact (catalog p. 2) | Q1 |
+| K5 | One flex with an EMI film on the coverlay, only if Q2 pre-compliance asks for one (FFX-17) | TDR | The film variant's own computed target, from its own geometry | Q2 |
+
+## 12. KiCad project
 
 `hardware/faceplate-flex/` holds the stack-up file only (`stackup-v0.toml`): the flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
 
-## 12. Sources
+## 13. Sources
 
-- Hirose Electric, FH35C Series catalog, edition 2013.11 (Aug. 1, 2019 stamp): pp. 1, 2, 4, 5, 6; FH12 Series catalog, Jan. 1, 2021: pp. 2–4, 10; parts-lib sheets (hashes there).
+- Hirose Electric, FH35C Series catalog, edition 2013.11 (Aug. 1, 2019 stamp): pp. 1, 2 (contact resistance, 10 mating cycles), 4, 5, 6; FH12 Series catalog, Jan. 1, 2021: pp. 2–4, 10; parts-lib sheets (hashes there).
 - Focus LCDs, E35GH-I-MW800-CB specification Rev 1.0: pp. 3, 5, 6 (parts-lib sheet).
 - The prototype fab's published 2-layer FPC stack-up, fetched 2026-10-24; [P5] its published flexible-PCB capabilities, [P8] its published assembly capabilities and [P13] its FPC stiffener and copper options, as cited by the kicad-lib `pcbway-flex` rule set.
+- Board [ADR 0027](../../../../board/docs/adr/0027-flying-probe-test-for-prototypes-and-first-runs.md): flying-probe test for prototypes and first runs.
 - IPC-2221B, conductor current-carrying design equation.
 - `odapkit stackup` (toolkit-hardware `cf83c68`) on `hardware/faceplate-flex/stackup-v0.toml`; board `sim/flex-impedance`; both run 2026-10-24.

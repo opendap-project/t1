@@ -1,6 +1,6 @@
 # Faceplate flex
 
-- **Status:** Draft v0 (2026-10-24). Nothing here is built or measured.
+- **Status:** Draft v0 (2026-10-24; 2026-12-22: §11 test and coupons, §12 constraint categories and enforcement). Nothing here is built or measured.
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
 - **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom-v1.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); parts-lib sheets `Hirose/FH35C-51S-0.3SHW.md`, `Hirose/FH12-20S-0.5SH.md`, `Hirose/FH12-6S-0.5SH.md`, `Focus-LCDs/E35GH-I-MW800-CB.md`; the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
 - **Computation:** impedance with toolkit-hardware's `odapkit stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup-v0.toml`](../../hardware/faceplate-flex/stackup-v0.toml); coupling, the EMI-film comparison and the conductor sizing with the board's [`sim/flex-impedance`](../../../../board/sim/flex-impedance) finite-difference solver, shared with the HAT flat cable.
@@ -241,11 +241,32 @@ Coupons, on the production panel or built from it:
 | K4 | One flex mated to an FH35C-51S on a fixture board, through the catalog's 10 mating cycles | Four-wire resistance of every used contact after mating 1 and 10 | ≤ 100 mΩ per contact (catalog p. 2) | Q1 |
 | K5 | One flex with an EMI film on the coverlay, only if Q2 pre-compliance asks for one (FFX-17) | TDR | The film variant's own computed target, from its own geometry | Q2 |
 
-## 12. KiCad project
+## 12. Constraint categories and enforcement
+
+The FFX rows by constraint category (the board's letters plus the flex letters F, K, C and X, [RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md)) and by what enforces them. `Footprint` = the tail generated from the FH35C catalogue in the libs `fpc-tail` library (from libs v0.3.9); `DRC` = the composed rule file (`pcbway-flex`, `opendap-craft` from libs v0.3.11, product rules); `NC` = net class; `CHK` = `odw craft check` with `process = "flex"` (the craft standard's §14 rules); `SIM` = `odw stackup`; `Fab notes` = the notes and flex table of the fab package; `REV` = an item a reviewer checks by hand.
+
+| Category | Rows | Enforced by |
+|---|---|---|
+| M: where parts sit | FFX-01 | REV (placement against the display footprint) |
+| X: tail and contact fingers | FFX-03, FFX-04, FFX-05, FFX-10 | Footprint; REV (pad order against Hirose's drawing, FFX-10) |
+| X: tail thickness and stiffener | FFX-02, FFX-06 | Footprint (stiffener shape, `Stiffener_t`); CHK (CRAFT-202); Fab notes (CRAFT-212); REV (first article: tail thickness) |
+| X: back copper at the tail | FFX-07 | Footprint (`TAIL-NO-BACK-COPPER` keep-out); DRC |
+| X: finish and mating | FFX-08, FFX-09 | Fab notes; REV |
+| S / I: stack-up and DSI impedance | FFX-11 to FFX-15, FFX-17 | NC; DRC (product rules); REV (plane under the pairs) |
+| I: impedance check | FFX-16 | SIM |
+| P: supply conductors | FFX-18 to FFX-24 | NC; DRC; REV |
+| K: stiffeners and supported areas | FFX-25 to FFX-28 | CHK (CRAFT-201 to CRAFT-203); Fab notes (stiffener table) |
+| F: bend radius and type | FFX-29 to FFX-31 | CHK (CRAFT-204, CRAFT-206) |
+| F: bend zones | FFX-32 | DRC (CRAFT-205 inside the zone); CHK (CRAFT-205 margin and width changes, CRAFT-207, CRAFT-211); REV (plane edges) |
+| F / K: never bent | FFX-33 | CHK (CRAFT-205: no stiffener edge in a bend zone or its margin) |
+| C: coverlay | §8 fab notes | CHK (CRAFT-208: web and the fab's expansion); Fab notes |
+| T: test | FFX-34, FFX-35 | REV; Fab notes (flying-probe test) |
+
+## 13. KiCad project
 
 `hardware/faceplate-flex/` holds the stack-up file only (`stackup-v0.toml`): the flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
 
-## 13. Sources
+## 14. Sources
 
 - Hirose Electric, FH35C Series catalog, edition 2013.11 (Aug. 1, 2019 stamp): pp. 1, 2 (contact resistance, 10 mating cycles), 4, 5, 6; FH12 Series catalog, Jan. 1, 2021: pp. 2–4, 10; parts-lib sheets (hashes there).
 - Focus LCDs, E35GH-I-MW800-CB specification Rev 1.0: pp. 3, 5, 6 (parts-lib sheet).

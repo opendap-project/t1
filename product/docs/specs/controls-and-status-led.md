@@ -108,7 +108,7 @@ Listed by priority: when several states apply, the highest one is shown.
 - Battery thresholds: 15 % and 5 %, Android's defaults, the same for the status bar's warnings (2026-10-24).
 - Priorities 1–5 cannot be overridden by developer control. Below them, a developer may take the LED through the Linux LED class (`/sys/class/leds`, triggers such as `heartbeat` or `timer`).
 - With a single-colour LED (if RGB is not fitted), the base set keeps its meaning through patterns only: fast blink = fault or pairing, slow blink = low battery or eject first, breathing = busy/booting, single pulse = activity, solid = charging or charged.
-- Device-to-device states (5, 9, 10) follow the [OpenDAP Protocol](https://github.com/opendap-project/rfcs/blob/main/text/0004-opendap-protocol.md) and the [user-facing conventions](https://github.com/opendap-project/blackbird/blob/main/system/docs/specs/user-facing-conventions.md): the screen says the same in words whenever it is on. Activity (10) is shown only with the screen off, and the listener can turn it off; calm first.
+- Device-to-device states (5, 9, 10) follow the [OpenDAP Protocol](https://github.com/opendap-project/rfcs/blob/main/text/0004-opendap-protocol.md) and the [user-facing conventions](https://github.com/opendap-project/blackbird/blob/main/docs/specs/user-facing-conventions.md): the screen says the same in words whenever it is on. Activity (10) is shown only with the screen off, and the listener can turn it off; calm first.
 - MaskROM cannot drive the LED, because no software runs on the SoC; the host tool reports MaskROM instead (`opendap device wait --mode maskrom`).
 - The microphone privacy LED is separate, hardware-tied to the microphone power (BRD-027), and never part of this code.
 

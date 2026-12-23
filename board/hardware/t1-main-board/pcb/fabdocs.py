@@ -1,9 +1,12 @@
 """The fab package's documents: the stack-up drawing and the fab notes (pure Python 3.11).
 
-`stackup_svg` draws the stack-up from hardware/stackup/stackup-v3.toml: each layer with its
-thickness, material and Dk, the via structure (stacked laser microvias L1-L2-L3 and L6-L5-L4,
-through vias L1-L6, from the stack-up's build) and the impedance table (class, layer, reference,
-target, width and gap). `notes_md` writes the fab notes from ../fab-notes.toml, the board facts
+Board-independent: the inputs are a stack-up file in the tools `odapkit stackup` format, a notes
+file (`version`, `title`, `[[note]]`, `[[question]]`) and the facts of fabboard.py; nothing here
+names a board, so the module can move into tools with fab-package.sh.
+
+`stackup_svg` draws the stack-up: each layer with its thickness, material and Dk, the via
+structure (read from the stack-up's `build` text: laser chains, stacked or not, and through vias) and the impedance table (class, layer, reference,
+target, width and gap). `notes_md` writes the fab notes from the notes file, the board facts
 of fabboard.py and the stack-up: every note with its requirement, "to confirm with the fab (Qn)"
 where the fab has not confirmed it, the drill pairs, the parts not fitted and the questions.
 """
@@ -11,6 +14,7 @@ where the fab has not confirmed it, the drill pairs, the parts not fitted and th
 from __future__ import annotations
 
 import html
+import re
 
 COLOURS = {"copper": "#b87333", "dielectric": "#e9e4d4", "mask": "#3d6b5a", "ink": "#1b1d1f",
            "rule": "#9aa0a6", "via": "#7a4a1f", "paper": "#ffffff"}
@@ -28,16 +32,18 @@ def _heights(layers):
 
 
 def _via_columns(stack):
-    """[(label, [(first, last), ...])] via columns from the stack-up's build text: one column per
-    stacked laser chain (one segment per laser level) and one for the through via."""
-    build = stack.get("build", "")
+    """[(label, [(first, last), ...])] via columns from the stack-up's `build` text, any build: each
+    layer chain `La-Lb[-Lc...]` in a clause naming "through" is a through via, any other chain is a
+    laser chain, stacked when it spans more than one layer pair (one segment per pair)."""
     cols = []
-    for chain in ("L1-L2-L3", "L6-L5-L4"):
-        if chain in build:
-            a, b, c = chain.split("-")
-            cols.append(("stacked laser " + chain, [(a, b), (b, c)]))
-    if "through" in build:
-        cols.append(("through L1-L6", [("L1", "L6")]))
+    for clause in re.split(r"[,;]", stack.get("build", "")):
+        for chain in re.findall(r"L\d+(?:-L\d+)+", clause):
+            layers = chain.split("-")
+            if "through" in clause:
+                cols.append(("through " + chain, [(layers[0], layers[-1])]))
+            else:
+                kind = "stacked laser " if len(layers) > 2 else "laser "
+                cols.append((kind + chain, list(zip(layers, layers[1:]))))
     return cols
 
 

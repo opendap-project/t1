@@ -3,6 +3,7 @@
   (lib (name "analog-devices")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/analog-devices.pretty")(options "")(descr "libs kicad/"))
   (lib (name "cirrus-logic")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/cirrus-logic.pretty")(options "")(descr "libs kicad/"))
   (lib (name "ecs")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/ecs.pretty")(options "")(descr "libs kicad/"))
+  (lib (name "fpc-tail")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/fpc-tail.pretty")(options "")(descr "libs kicad/"))
   (lib (name "g-switch")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/g-switch.pretty")(options "")(descr "libs kicad/"))
   (lib (name "gct")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/gct.pretty")(options "")(descr "libs kicad/"))
   (lib (name "harwin")(type "KiCad")(uri "${KIPRJMOD}/../lib/opendap/kicad/footprints/harwin.pretty")(options "")(descr "libs kicad/"))

@@ -270,7 +270,6 @@ WEAK_NETS = {"GND", "VSYS", "VSYS_LV", "vcc3v3_sys", "vcc_1v8", "vcca1v8_pmu", "
 LIB_MODEL = "${OPENDAP_KICAD_3DMODELS}/%s.3dshapes/%s.step"
 MODEL_BY_FOOTPRINT = {
     "Fuse:Fuse_Littelfuse-NANO2-451_453": LIB_MODEL % ("littelfuse", "Fuse_Littelfuse-NANO2-451_453"),
-    "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm": LIB_MODEL % ("texas-instruments", "Texas_DPY0002A_0.6x1mm_P0.65mm"),
     "Package_TO_SOT_SMD:SOT-523": LIB_MODEL % ("diodes-inc", "SOT-523"),
 }
 MODEL_BY_MPN = {

@@ -265,7 +265,7 @@ PARTS = {
                           Description="Schottky rectifier, 20 V, 1 A, SOD-123F", Manufacturer="Nexperia",
                           MPN="PMEG2010AEH", spec="", Second_Source="onsemi MBRM120LT1G (BOM v1 line 24)",
                           Manufacturer_2="onsemi", MPN_2="MBRM120LT1G", src="TPS65131 boost rectifier (BOM v1 line 24)"),
-    "D_TPD1E10B06": dict(kind="D", value="TPD1E10B06", Footprint="Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm",
+    "D_TPD1E10B06": dict(kind="D", value="TPD1E10B06", Footprint="texas-instruments:Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm",
                          Datasheet="https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf",
                          Description="ESD protection diode, bidirectional, 5.5 V working, 12 pF, X1SON-2 (DPY)",
                          Manufacturer="Texas Instruments", MPN="TPD1E10B06DPYR", spec="",

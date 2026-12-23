@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""The T1 main board's fab package: tools' fab-package.sh, then the board's own pieces.
+"""A board's fab package: tools' fab-package.sh, then the pieces it does not make yet.
 
 Usage:
-    python3 hardware/t1-main-board/pcb/fab.py [--out DIR] [--variant NAME] [--skip-checks]
+    python3 hardware/t1-main-board/pcb/fab.py [PROJECT.kicad_pro] [--stackup FILE] [--notes FILE]
+                                              [--out DIR] [--variant NAME] [--skip-checks]
+
+Nothing here is specific to the T1: the project, the stack-up file and the notes file are
+arguments, and default to the T1 main board's (`t1-main-board.kicad_pro`,
+`../stackup/stackup-v3.toml`, `fab-notes.toml`). fabboard.py and fabdocs.py take only those
+inputs, so the three pieces can move into tools' fab-package.sh unchanged (placement v1 §6).
 
 1. Runs tools' `electronics/pcb/fab-package.sh` (the `/opendap:fab-package` engine: ERC, DRC,
    Gerbers, drill, pick-and-place, BOM, PDFs, STEP, IPC-2581, interactive BOM) into DIR (default
@@ -29,9 +35,7 @@ import tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD_DIR = os.path.dirname(HERE)
-NAME = "t1-main-board"
-PRO = os.path.join(BOARD_DIR, NAME + ".kicad_pro")
-PCB = os.path.join(BOARD_DIR, NAME + ".kicad_pcb")
+PRO = os.path.join(BOARD_DIR, "t1-main-board.kicad_pro")
 STACKUP = os.path.join(BOARD_DIR, "..", "stackup", "stackup-v3.toml")
 NOTES = os.path.join(BOARD_DIR, "fab-notes.toml")
 KICAD_APP = "/Applications/KiCad/KiCad.app/Contents"
@@ -66,29 +70,30 @@ def arg(argv, flag):
     return argv[argv.index(flag) + 1] if flag in argv else ""
 
 
-def paste(out, variant):
+def paste(pcb, out, variant):
     """Replot both paste layers without the parts not fitted; returns the board facts."""
+    name = os.path.basename(pcb)[:-len(".kicad_pcb")]
     with tempfile.TemporaryDirectory() as tmp:
-        cmd = [KICAD_PY, os.path.join(HERE, "fabboard.py"), PCB, tmp] + (["--variant", variant] if variant else [])
+        cmd = [KICAD_PY, os.path.join(HERE, "fabboard.py"), pcb, tmp] + (["--variant", variant] if variant else [])
         print(run(cmd).strip().splitlines()[-1])
         gdir = os.path.join(out, "gerbers")
         run([KICAD_CLI, "pcb", "export", "gerbers", "--layers", "F.Paste,B.Paste", "--output", gdir + "/",
-             os.path.join(tmp, NAME + ".kicad_pcb")])
+             os.path.join(tmp, name + ".kicad_pcb")])
         with open(os.path.join(tmp, "board-facts.json"), encoding="utf-8") as fh:
             facts = json.load(fh)
-    zipf = os.path.join(out, NAME + "-gerbers.zip")
+    zipf = os.path.join(out, name + "-gerbers.zip")
     if os.path.exists(zipf):
         os.remove(zipf)
     shutil.make_archive(zipf[:-4], "zip", os.path.join(out, "gerbers"))
     return facts
 
 
-def documents(out, facts, rev):
-    with open(STACKUP, "rb") as fh:
+def documents(name, stackup, notes_path, out, facts, rev):
+    with open(stackup, "rb") as fh:
         stack = tomllib.load(fh)
-    with open(NOTES, "rb") as fh:
+    with open(notes_path, "rb") as fh:
         notes = tomllib.load(fh)
-    svg = os.path.join(out, NAME + "-stackup.svg")
+    svg = os.path.join(out, name + "-stackup.svg")
     with open(svg, "w", encoding="utf-8") as fh:
         fh.write(fabdocs.stackup_svg(stack, notes["title"]))
     conv = shutil.which("rsvg-convert")
@@ -96,7 +101,7 @@ def documents(out, facts, rev):
         run([conv, "-f", "pdf", "-o", svg[:-4] + ".pdf", svg])
     else:
         print("WARNING: rsvg-convert not found: the stack-up is SVG only (brew install librsvg)", file=sys.stderr)
-    with open(os.path.join(out, NAME + "-fab-notes.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out, name + "-fab-notes.md"), "w", encoding="utf-8") as fh:
         fh.write(fabdocs.notes_md(notes, stack, facts, rev, os.path.basename(svg)))
 
 
@@ -112,17 +117,22 @@ def manifest(out):
 
 def main(argv):
     variant, skip = arg(argv, "--variant"), "--skip-checks" in argv
-    rev = subprocess.run(["git", "-C", BOARD_DIR, "describe", "--tags", "--always", "--dirty"],
+    flags = {"--out", "--variant", "--stackup", "--notes"}
+    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith("--") and argv[i - 1] not in flags]
+    pro = os.path.abspath(pos[0]) if pos else PRO
+    name, pdir = os.path.basename(pro)[:-len(".kicad_pro")], os.path.dirname(pro)
+    rev = subprocess.run(["git", "-C", pdir, "describe", "--tags", "--always", "--dirty"],
                          capture_output=True, text=True).stdout.strip() or "untracked"
-    out = os.path.abspath(arg(argv, "--out") or os.path.join(BOARD_DIR, "fab", "%s-%s" % (NAME, rev)))
+    out = os.path.abspath(arg(argv, "--out") or os.path.join(pdir, "fab", "%s-%s" % (name, rev)))
     script = os.path.join(tools_dir(), "electronics", "pcb", "fab-package.sh")
-    r = subprocess.run([script, PRO, "--out", out] + (["--skip-checks"] if skip else []))
+    r = subprocess.run([script, pro, "--out", out] + (["--skip-checks"] if skip else []))
     if r.returncode != 0:
         return 1
-    facts = paste(out, variant)
-    documents(out, facts, rev + ("-UNCHECKED" if skip else ""))
+    facts = paste(os.path.join(pdir, name + ".kicad_pcb"), out, variant)
+    documents(name, arg(argv, "--stackup") or STACKUP, arg(argv, "--notes") or NOTES, out, facts,
+              rev + ("-UNCHECKED" if skip else ""))
     manifest(out)
-    print("== T1 pieces: paste without %d parts not fitted, stack-up drawing, fab notes: %s" % (len(facts["dnp"]), out))
+    print("== Board pieces: paste without %d parts not fitted, stack-up drawing, fab notes: %s" % (len(facts["dnp"]), out))
     return 0
 
 

@@ -160,7 +160,7 @@
 )
 
 # Source: hardware/lib/opendap/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru
-# sha256: 9c1231890ca4e912a6767194d73b5c930453bd3536c6f1f26a7c543436dab09f
+# sha256: dc2f7c4d381c7ee5ae92a74da4803bc7e357880a7b074dc1209520667dc01fc4
 
 # OpenDAP craft rules: the part of the OpenDAP PCB craft standard that KiCad DRC can check
 #
@@ -320,6 +320,26 @@
 	(severity warning)
 	(condition "A.Type == 'Track' && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
 	(constraint track_segment_length (min 0.1mm))
+)
+
+# CRAFT-205 (flex, §14): nothing that stiffens a bend. Bend zones are rule areas
+# named BEND<n>_R<mm>_A<deg>_<S|D>; on a rigid board there are none, so these
+# rules raise nothing. DRC sees what lies inside the zone; the 1.0 mm margin
+# around it, a net's width change and stiffener shapes (user layers, which
+# KiCad 10.0.7's custom rules do not evaluate) are checked by odw craft check.
+(rule "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow through_via micro_via blind_via buried_via)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow pad)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow footprint)
 )
 
 # Source: hardware/rules/t1-main-board.kicad_dru

@@ -30,6 +30,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(fabdocs.drill_pairs(self.stack),
                          ["L1-L2 laser", "L2-L3 laser", "L6-L5 laser", "L5-L4 laser", "L1-L6 through"])
 
+    def test_any_build_reads_its_via_chains(self):
+        stack = {"build": "HDI 1+N+1, 8 layers, laser vias L1-L2 and L8-L7, through vias L1-L8"}
+        self.assertEqual(fabdocs.drill_pairs(stack), ["L1-L2 laser", "L8-L7 laser", "L1-L8 through"])
+
     def test_drawing_has_every_layer_and_class(self):
         svg = fabdocs.stackup_svg(self.stack, "T1")
         for lay in self.stack["layer"]:

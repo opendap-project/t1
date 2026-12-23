@@ -3463,7 +3463,7 @@
 (symbol (lib_id "Device:D_TVS") (at 379.73 166.37 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c4a0b18-9887-5ae6-8022-fda295271e19")
   (property "Reference" "D5301" (at 385.17 165.1 90) (effects (font (size 1.27 1.27))))
   (property "Value" "TPD1E10B06" (at 388.07 167.64 90) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm" (at 379.73 166.37 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "texas-instruments:Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm" (at 379.73 166.37 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf" (at 379.73 166.37 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "ESD protection diode, bidirectional, 5.5 V working, 12 pF, X1SON-2 (DPY)" (at 379.73 166.37 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Texas Instruments" (at 379.73 166.37 0) (effects (font (size 1.27 1.27))) (hide yes))

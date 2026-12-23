@@ -1,0 +1,63 @@
+(version 1)
+# OpenDAP T1 HAT flat cable: product rules
+#
+# The cable's own limits (docs/specs/hat-flat-cable.md, HFC rows; §18 maps
+# each row to what enforces it), composed on top of the PCBWay flex fab rule
+# set (libs kicad/ design-rules/pcbway-flex) and the OpenDAP craft rule set
+# (libs kicad/ design-rules/opendap-craft, with the bend-zone rules of
+# CRAFT-205) into ../hat-flat-cable/hat-flat-cable.kicad_dru by
+# ../hat-flat-cable/hat-flat-cable.dru.toml. Net classes:
+# hat-flat-cable-netclasses.toml; conventions: README.md, "HAT flat cable".
+#
+# Layers (4-layer flex, stack-up v0, hardware/hat-flat-cable/stackup-v0.toml):
+# L1 = F.Cu ground, L2 = In1.Cu the pairs, L3 = In2.Cu the VBUS pour (voided
+# under the pairs), L4 = B.Cu ground. Rule area HFC_CONNECTOR covers each DF40
+# and its stiffened area, where the pairs and VBUS reach their pads through
+# vias.
+# Names and severities as the main board's rules: "T1-HFC HFC-02 [Q1]: ...";
+# a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
+# warning.
+
+# UNVERIFIED (stack-up v0, the fab's DFM review): D90 on L2 72.5 um drawn
+# (HFC-02, odw stackup); -5 % / exact / +5 % as the main board's widths.
+(rule "T1-HFC HFC-02 [Q1]: 90 ohm pair width (L2)"
+	(severity warning)
+	(layer "In1.Cu")
+	(condition "A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')")
+	(constraint track_width (min 0.0689mm) (opt 0.0725mm) (max 0.0761mm))
+)
+
+# UNVERIFIED (stack-up v0): D90 gap 100 um, -5 %, as a clearance between the
+# two nets of a pair (the main board's form, README.md).
+(rule "T1-HFC HFC-02 [Q1]: 90 ohm pair gap (L2)"
+	(severity warning)
+	(layer "In1.Cu")
+	(condition "A.isCoupledDiffPair() && (A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D'))")
+	(constraint clearance (min 0.095mm))
+)
+
+# HFC-02: the pairs run on L2 between the L1 and L4 planes; only their
+# escapes to the DF40 pads leave it, inside HFC_CONNECTOR.
+(rule "T1-HFC HFC-02 [Q1]: 90 ohm pair off L2"
+	(condition "(A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')) && A.Layer != 'In1.Cu' && !A.intersectsArea('HFC_CONNECTOR')")
+	(constraint disallow track)
+)
+
+# HFC-04: CC is not impedance-controlled; at least 0.10 mm wide.
+(rule "T1-HFC HFC-04 [Q1]: Low-speed track width"
+	(condition "A.hasNetclass('LS')")
+	(constraint track_width (min 0.1mm))
+)
+
+# HFC-04: CC at least 0.4 mm from the pairs.
+(rule "T1-HFC HFC-04 [Q1]: Low-speed to the pairs"
+	(condition "(A.hasNetclass('LS') && (B.hasNetclass('USB2_90D') || B.hasNetclass('USB3_90D'))) || (B.hasNetclass('LS') && (A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')))")
+	(constraint clearance (min 0.4mm))
+)
+
+# HFC-13: VBUS is the L3 pour (at least 18.15 mm wide, IPC-2221B at 4.5 A,
+# 10 C rise); a VBUS track outside HFC_CONNECTOR is a narrower conductor.
+(rule "T1-HFC HFC-13 [Q0]: VBUS as a track outside the connector areas"
+	(condition "A.hasNetclass('PWR_VBUS') && !A.intersectsArea('HFC_CONNECTOR')")
+	(constraint disallow track)
+)

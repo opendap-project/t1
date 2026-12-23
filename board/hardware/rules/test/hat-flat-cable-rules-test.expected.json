@@ -1,0 +1,12 @@
+{
+  "board_setup_checks": {},
+  "pass_column_starts_at_mm": 50.0,
+  "rules": {
+    "T1-HFC HFC-02 [Q1]: 90 ohm pair gap (L2)": 1,
+    "T1-HFC HFC-02 [Q1]: 90 ohm pair off L2": 1,
+    "T1-HFC HFC-02 [Q1]: 90 ohm pair width (L2)": 2,
+    "T1-HFC HFC-04 [Q1]: Low-speed to the pairs": 1,
+    "T1-HFC HFC-04 [Q1]: Low-speed track width": 1,
+    "T1-HFC HFC-13 [Q0]: VBUS as a track outside the connector areas": 1
+  }
+}

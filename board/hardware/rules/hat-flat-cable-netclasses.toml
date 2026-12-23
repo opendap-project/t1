@@ -1,0 +1,39 @@
+# OpenDAP T1 HAT flat cable: net classes
+#
+# The contract between the cable's schematic and its product rules
+# (hat-flat-cable.kicad_dru). IDs refer to docs/specs/hat-flat-cable.md.
+# Widths and gaps come from hardware/hat-flat-cable/stackup-v0.toml (odw
+# stackup), to be confirmed by the fab's DFM review. KiCad layers of the
+# 4-layer flex: L1 = F.Cu, L2 = In1.Cu, L3 = In2.Cu, L4 = B.Cu.
+
+version = 1
+
+[[class]]
+name = "USB3_90D"
+signals = "SSTX+/-, SSRX+/- (hats standard/ interface v2 §4)"
+stackup = "hardware/hat-flat-cable/stackup-v0.toml"
+width_inner_um = 72.5
+gap_inner_um = 100
+layers = ["In1.Cu"]
+constraints = ["HFC-02", "HFC-05", "HFC-07"]
+
+[[class]]
+name = "USB2_90D"
+signals = "D+/- (hats standard/ interface v2 §4)"
+stackup = "hardware/hat-flat-cable/stackup-v0.toml"
+width_inner_um = 72.5
+gap_inner_um = 100
+layers = ["In1.Cu"]
+constraints = ["HFC-02", "HFC-05", "HFC-07"]
+
+[[class]]
+name = "LS"
+signals = "CC"
+constraints = ["HFC-04"]
+
+[[class]]
+name = "PWR_VBUS"
+signals = "VBUS, both directions: 3.0 A continuous, 4.5 A fault ceiling"
+design_current_a = 4.5
+layers = ["In2.Cu"]
+constraints = ["HFC-13", "HFC-16"]

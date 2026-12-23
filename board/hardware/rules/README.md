@@ -120,7 +120,7 @@ Checklist wording; the level is the lowest at which the item is mandatory.
 The HAT flat cable's product rules, from the [HAT flat cable specification](../../docs/specs/hat-flat-cable.md) (HFC rows; its §18 maps each row to what enforces it):
 
 - `hat-flat-cable.kicad_dru`: the rules, named `T1-HFC HFC-02 [Q1]: …`, with the main board's severity convention.
-- `hat-flat-cable-netclasses.toml`: the classes `USB3_90D`, `USB2_90D` (72.5 µm / 100 µm on L2, from [`../hat-flat-cable/stackup-v0.toml`](../hat-flat-cable/stackup-v0.toml)), `LS` and `PWR_VBUS`.
+- `hat-flat-cable-netclasses.toml`: the classes `USB3_90D`, `USB2_90D` (85 µm / 140 µm on L2, from [`../hat-flat-cable/stackup-v1.toml`](../hat-flat-cable/stackup-v1.toml)), `LS` and `PWR_VBUS`.
 - `test/make_hfc_test_board.py` builds `test/hat-flat-cable-rules-test.kicad_pcb` (four copper layers) and copies the rules beside it; `check_drc.py` on it: 6/6 rules fire once in the FAIL column, nothing in the PASS column.
 - [`../hat-flat-cable/hat-flat-cable.dru.toml`](../hat-flat-cable/hat-flat-cable.dru.toml) composes `pcbway-flex`, `opendap-craft` (with the CRAFT-205 bend-zone rules) and these rules into `../hat-flat-cable/hat-flat-cable.kicad_dru`.
 
@@ -128,7 +128,7 @@ Layers: L1 = `F.Cu` ground, L2 = `In1.Cu` the pairs, L3 = `In2.Cu` the `VBUS` po
 
 Not DRC: the `VBUS` pour width (HFC-13, 18.15 mm; KiCad's custom rules do not measure a zone's width), matching within a pair (HFC-05, by construction), equal via counts per pair (HFC-07), vias per power pad (HFC-16), planes, stitching and shielding (HFC-09 to HFC-12, HFC-17): review items (spec §18).
 
-**Composition finding.** With the fab flex rules in front, `PCBWay flex: Track width` (3 mil, 0.0762 mm) fires on every D90 track at the stack-up v0 width of 72.5 µm. The set's 3 mil is its default; the fab's published floor is lower (2 mil on its page, 0.06 mm on its order form), and the set leaves that floor to a product override. Either the cable takes that override for its pairs, or the width or the stack-up changes; it is decided in the spec (HFC-02) before layout, and until then the composed check reports the pairs.
+**Composition with the fab flex rules.** The D90 pairs are drawn 85 µm wide (stack-up v1), and the product rule's minimum, 0.0808 mm, stays above the `pcbway-flex` 3 mil (0.0762 mm) track minimum: the composed rules pass the pairs with no product override of the fab's minimum (HFC-02).
 
 ## Sources of the rule values
 

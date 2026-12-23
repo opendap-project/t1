@@ -261,7 +261,7 @@
 )
 
 # Source: hardware/rules/hat-flat-cable.kicad_dru
-# sha256: 8190e839d2498fbc9db1163555aa5ed55ec63e5380d9128f667468a5b02c6204
+# sha256: 76b527bf5b67c1d811e94994c3e76928e430e866ed803593d012fce53867d697
 
 # OpenDAP T1 HAT flat cable: product rules
 #
@@ -273,7 +273,7 @@
 # ../hat-flat-cable/hat-flat-cable.dru.toml. Net classes:
 # hat-flat-cable-netclasses.toml; conventions: README.md, "HAT flat cable".
 #
-# Layers (4-layer flex, stack-up v0, hardware/hat-flat-cable/stackup-v0.toml):
+# Layers (4-layer flex, stack-up v1, hardware/hat-flat-cable/stackup-v1.toml):
 # L1 = F.Cu ground, L2 = In1.Cu the pairs, L3 = In2.Cu the VBUS pour (voided
 # under the pairs), L4 = B.Cu ground. Rule area HFC_CONNECTOR covers each DF40
 # and its stiffened area, where the pairs and VBUS reach their pads through
@@ -282,22 +282,23 @@
 # a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
 # warning.
 
-# UNVERIFIED (stack-up v0, the fab's DFM review): D90 on L2 72.5 um drawn
-# (HFC-02, odw stackup); -5 % / exact / +5 % as the main board's widths.
+# UNVERIFIED (stack-up v1, the fab's DFM review): D90 on L2 85 um drawn
+# (HFC-02, odw stackup); -5 % / exact / +5 % as the main board's widths. The
+# minimum stays above the fab rule set's 3 mil (0.0762 mm) track.
 (rule "T1-HFC HFC-02 [Q1]: 90 ohm pair width (L2)"
 	(severity warning)
 	(layer "In1.Cu")
 	(condition "A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')")
-	(constraint track_width (min 0.0689mm) (opt 0.0725mm) (max 0.0761mm))
+	(constraint track_width (min 0.0808mm) (opt 0.085mm) (max 0.0893mm))
 )
 
-# UNVERIFIED (stack-up v0): D90 gap 100 um, -5 %, as a clearance between the
+# UNVERIFIED (stack-up v1): D90 gap 140 um, -5 %, as a clearance between the
 # two nets of a pair (the main board's form, README.md).
 (rule "T1-HFC HFC-02 [Q1]: 90 ohm pair gap (L2)"
 	(severity warning)
 	(layer "In1.Cu")
 	(condition "A.isCoupledDiffPair() && (A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D'))")
-	(constraint clearance (min 0.095mm))
+	(constraint clearance (min 0.133mm))
 )
 
 # HFC-02: the pairs run on L2 between the L1 and L4 planes; only their

@@ -246,6 +246,13 @@ class Sheet:
         if not ref.startswith("#"):
             from parts import area_swap
             f = area_swap(self.block, ref, f, val_text)
+            if f.get("Footprint"):          # a stock land with thin silk: its project-library copy
+                import localparts
+                import silklands
+                stock = f["Footprint"]
+                f["Footprint"] = silklands.board_fpid(stock)
+                if f["Footprint"] != stock:
+                    localparts.write_silk_land(stock)
         self.project.parts.append((self, pl, f, val_text, in_bom, dnp, variants or {}))
         x0, y0, x1, y1 = sym.body(unit)
         # fields (rotation 0, unless given): on a side of the body with no pins, value above the

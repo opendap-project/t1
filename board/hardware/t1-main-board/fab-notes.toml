@@ -1,0 +1,149 @@
+# Fabrication and assembly notes for the T1 main board: the hand-kept part.
+#
+# pcb/fab.py writes the package's <board>-fab-notes.md from this file, the board (pcb/fabboard.py:
+# layers, thickness, finish, vias, the parts not fitted) and hardware/stackup/stackup-v3.toml.
+# Each note cites the requirement it states. A note the fab has not confirmed names its question
+# (`confirm`): the notes print "to confirm with the fab (Qn)" and list the questions at the end.
+# Values come from the cited requirements; none is set here that a requirement does not state.
+
+version = 1
+title = "OpenDAP T1 main board"
+
+[[question]]
+id = "Q1"
+text = "Please confirm or replace the stack-up (stack-up drawing) with your materials, and the finished thickness: we need 1.0 to 1.2 mm."
+sources = "PCB-S-01, PCB-S-02, stackup v3"
+
+[[question]]
+id = "Q2"
+text = "Do you laser-drill and copper-fill a 0.10 mm microvia through 120 um of prepreg (aspect 1.2:1), stacked over two laser levels (L1-L2-L3 and L6-L5-L4)?"
+sources = "PCB-S-02, PCB-G-03"
+
+[[question]]
+id = "Q3"
+text = "Are microvias in SMD pads (0201 pads, 0.10 mm via, 0.25 mm land) copper-filled flat and capped so that they are solderable (IPC-4761 type VII)? What dimple or bump do you hold?"
+sources = "PCB-G-10"
+
+[[question]]
+id = "Q4"
+text = "Can you fill and cap the 0.20 mm plated through vias inside exposed pads?"
+sources = "PCB-G-04, PCB-G-10"
+
+[[question]]
+id = "Q5"
+text = "Do you hold 0.065 / 0.065 mm track and space on the plated outer layers inside the 0.4 mm-pitch BGA area?"
+sources = "PCB-G-02"
+
+[[question]]
+id = "Q6"
+text = "Please run your impedance calculation for the classes in the impedance table on your stack-up, return the widths and gaps you will etch, and confirm the impedance coupons on the panel and their report."
+sources = "PCB-I-01 to PCB-I-09, stackup v3"
+
+[[question]]
+id = "Q7"
+text = "Will you keep a 0.099 mm solder-mask web between the 0.25 mm NSMD lands of the 0.4 mm-pitch BGA?"
+sources = "PCB-G-02"
+
+[[question]]
+id = "Q8"
+text = "Do you run a flying-probe test on assembled boards, on both sides? Our rail targets are the pads of passives (0201 pads and larger) and 0.8 mm test pads: what is your minimum target?"
+sources = "ADR 0027, ADR 0028, PCB-T-02"
+
+[[question]]
+id = "Q9"
+text = "The front carries only parts of 1.0 mm or less; the back carries the BGAs, the connectors and the radio module. Do you reflow the front first and the back second, and do the front parts need glue for the second pass?"
+sources = "PCB-Z-03"
+
+[[question]]
+id = "Q10"
+text = "Which stencil do you use for a side with 0201, 0.4 mm-pitch BGA and WCSP next to connectors and jacks: uniform 0.10 mm, or a step stencil?"
+sources = "PCB-G-02"
+
+[[question]]
+id = "Q11"
+text = "Where will you put the panel's break tabs? Connectors and buttons stand flush with three edges."
+sources = "PCB-B-03"
+
+[[note]]
+section = "Board"
+text = "IPC-6012 Class 2."
+sources = "PCB-S-08"
+confirm = ""
+
+[[note]]
+section = "Board"
+text = "Surface finish ENIG (ENEPIG accepted)."
+sources = "PCB-S-07"
+confirm = ""
+
+[[note]]
+section = "Board"
+text = "Outline tolerance +/-0.1 mm."
+sources = "PCB-M-03"
+confirm = ""
+
+[[note]]
+section = "Board"
+text = "Finished thickness {thickness_mm} mm nominal, at most 1.2 mm."
+sources = "PCB-S-01"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Legend: 0.15 mm minimum line width."
+sources = "PCB-G-08, CRAFT-05"
+confirm = ""
+
+[[note]]
+section = "Vias"
+text = "Laser microvias: 0.10 mm drill, 0.25 mm land, stacked and copper-filled L1-L2-L3 and L6-L5-L4."
+sources = "PCB-S-02, PCB-G-03"
+confirm = "Q2"
+
+[[note]]
+section = "Vias"
+text = "Mechanical vias L1-L6: 0.20 mm drill or larger, 0.45 mm pad or larger. No buried vias."
+sources = "PCB-S-02, PCB-G-04"
+confirm = ""
+
+[[note]]
+section = "Vias"
+text = "Via in pad: copper-filled and capped (IPC-4761 type VII). Every decoupling capacitor reaches its plane through a copper-filled microvia in its pad."
+sources = "PCB-G-10"
+confirm = "Q3"
+
+[[note]]
+section = "Vias"
+text = "Thermal vias in exposed pads: filled and capped."
+sources = "PCB-G-10"
+confirm = "Q4"
+
+[[note]]
+section = "Impedance"
+text = "Impedance control on the classes of the impedance table, +/-10 %, verified on the fab's test coupons."
+sources = "PCB-I-01 to PCB-I-09"
+confirm = "Q6"
+
+[[note]]
+section = "Impedance"
+text = "Track and space 0.065 / 0.065 mm inside the RK3566 courtyard; 0.1 / 0.1 mm elsewhere."
+sources = "PCB-G-01, PCB-G-02"
+confirm = "Q5"
+
+[[note]]
+section = "Assembly"
+text = "Double-sided assembly: front parts of 1.0 mm or less; the back carries the BGAs, connectors and the radio module."
+sources = "PCB-Z-03"
+confirm = "Q9"
+
+[[note]]
+section = "Assembly"
+text = "Parts not fitted are left off the pick-and-place and the BOM, and the paste layers carry no aperture for them (list below)."
+sources = "pcb/fab.py"
+confirm = ""
+
+[[note]]
+section = "Test"
+text = "Flying-probe test of the assembled board, both sides; each rail's target is a passive's pad or a test pad on its net."
+sources = "ADR 0027, ADR 0028, PCB-T-02"
+confirm = "Q8"

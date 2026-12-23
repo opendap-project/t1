@@ -13,6 +13,7 @@ import os
 import re
 
 import libtable
+import silklands
 
 _POINT = re.compile(r"CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(\s*([-+0-9.Ee]+)\s*,\s*([-+0-9.Ee]+)\s*,\s*([-+0-9.Ee]+)\s*\)")
 _UNIT = re.compile(r"SI_UNIT\s*\(\s*\.MILLI\.\s*,\s*\.METRE\.\s*\)|CONVERSION_BASED_UNIT\s*\(\s*'INCH'")
@@ -91,8 +92,8 @@ def height(fpid: str, geom: dict, mpn: str = ""):
         for f in shields.frames():
             if fpid.endswith(":" + f["footprint"]):
                 return f["height"], "shields.toml: frame with lid"
-    if fpid in OVERRIDES:
-        return OVERRIDES[fpid]
+    if silklands.stock_of(fpid) in OVERRIDES:
+        return OVERRIDES[silklands.stock_of(fpid)]
     best = None
     for m in (geom or {}).get("models", []):
         ext = step_extent(_expand(m["file"]))

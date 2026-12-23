@@ -37,6 +37,7 @@ import netlist as nlmod  # noqa: E402
 import occupancy  # noqa: E402
 import placement  # noqa: E402
 import plan  # noqa: E402
+import silklands  # noqa: E402
 import proximity  # noqa: E402
 import variants as pcb_variants  # noqa: E402
 import zones  # noqa: E402
@@ -148,14 +149,15 @@ def footprint_specs(nl, placed, geom):
         ph = plan.PLACEHOLDER.get(c.footprint)
         if ph:
             fields["Placeholder"] = ph[1]
-        if c.footprint in plan.CRAFT_EXEMPT:
-            fields["Craft_Exempt"] = plan.CRAFT_EXEMPT[c.footprint]
+        stock = silklands.stock_of(c.footprint)      # tables are kept by the stock id
+        if stock in plan.CRAFT_EXEMPT:
+            fields["Craft_Exempt"] = plan.CRAFT_EXEMPT[stock]
         sheet = c.sheet_names.rstrip("/").rsplit("/", 1)[-1] if c.sheet_names else ""
         out.append({"ref": ref, "fpid": c.footprint, "x": p.x, "y": p.y, "rot": p.rot, "side": p.side,
                     "value": c.value, "fields": fields, "path": c.path, "sheetname": sheet,
                     "sheetfile": c.sheet_file, "dnp": c.dnp, "pins": c.pins,
-                    "exclude_bom": c.ref.startswith("TP"),
-                    "model": plan.model_for(c.footprint, fields.get("MPN", "")),
+                    "exclude_bom": c.exclude_bom or c.ref.startswith("TP"),   # the symbol's, kept in parity
+                    "model": plan.model_for(stock, fields.get("MPN", "")),
                     "placeholder": {"courtyard": list(ph[0])} if ph else None})
     for ref, x, y, side, kind in plan.FIDUCIALS:
         out.append({"ref": ref, "fpid": plan.FIDUCIAL_FP, "x": x, "y": y, "rot": 0, "side": side, "value": "Fiducial",
@@ -370,10 +372,11 @@ def converter_distances(nl, placed):
 
 
 def drc():
-    """KiCad's DRC with the composed rules; summary by type and rule."""
+    """KiCad's DRC with the composed rules and schematic parity; summary by type and rule."""
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "drc.json")
-        subprocess.run([KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "-o", out, PCB],
+        subprocess.run([KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity",
+                        "-o", out, PCB],
                        capture_output=True, text=True)
         with open(out) as fh:
             d = json.load(fh)
@@ -386,6 +389,12 @@ def drc():
         desc = v.get("description", "")
         rule = desc.split("(rule '")[-1].split("'")[0] if "(rule '" in desc else ""
         key = "%s | %s | %s" % (sev, v.get("type"), rule)
+        by[key] = by.get(key, 0) + 1
+    for v in d.get("schematic_parity", []):
+        sev = v.get("severity")
+        errors += sev == "error"
+        warnings += sev == "warning"
+        key = "%s | %s | parity" % (sev, v.get("type"))
         by[key] = by.get(key, 0) + 1
     return {"errors": errors, "warnings": warnings, "unconnected": len(d.get("unconnected_items", [])),
             "by_type": dict(sorted(by.items())),

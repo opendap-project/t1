@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import courtyards  # noqa: E402  (pcb/courtyards.py: IPC-7351 level C chip courtyards)
 import libtable  # noqa: E402  (pcb/libtable.py: the stock library's folder)
 import shields  # noqa: E402  (pcb/shields.py: the frames of ../shields.toml)
+import silklands  # noqa: E402  (pcb/silklands.py: silk at 0.15 mm, clear of the pads, CRAFT-05 and -07)
 
 SYM_PATH = os.path.join(HW, "lib", "symbols", "T1_Main_Board.kicad_sym")
 FP_DIR = os.path.join(HW, "lib", "footprints", "T1_Main_Board.pretty")
@@ -293,8 +294,21 @@ def with_model(text, name):
 
 
 def _fp(name, text):
+    text = silklands.normalise(text)
     with open(os.path.join(FP_DIR, name + ".kicad_mod"), "w", encoding="utf-8") as fh:
         fh.write(with_model(text, name) if (name in MODELS or name.startswith("Shield_Frame_")) else text)
+
+
+_SILK_WRITTEN = set()
+
+
+def write_silk_land(stock):
+    """A stock land whose silk is under 0.15 mm, into the project library under its stock name with
+    its silk normalised (pcb/silklands.py); once per run."""
+    if stock in _SILK_WRITTEN:
+        return
+    _SILK_WRITTEN.add(stock)
+    _fp(stock.split(":", 1)[1], silklands.stock_text(stock))
 
 
 def level_c_lands():

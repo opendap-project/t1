@@ -1607,16 +1607,16 @@
  },
  "drc": {
   "by_type": {
-   "warning | assertion_failure | OpenDAP CRAFT-05 [Q2]: Silk line width 0.15 mm": 199,
    "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
    "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3,
-   "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 199,
-   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 199
+   "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 2,
+   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 10,
+   "warning | silk_overlap | T1 PCB-D-05 [Q2]: Silkscreen to board edge": 6
   },
   "errors": 0,
   "schematic_parity": 0,
   "unconnected": 499,
-  "warnings": 603
+  "warnings": 24
  },
  "failed": {},
  "floorplan_budget_real_courtyards": {

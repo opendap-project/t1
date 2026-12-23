@@ -26,6 +26,7 @@ class Component:
     sheet_names: str = ""
     sheet_file: str = ""
     dnp: bool = False
+    exclude_bom: bool = False          # the symbol's "exclude from BOM" (in_bom no)
     pins: dict = field(default_factory=dict)   # pad number -> net name
     pin_info: dict = field(default_factory=dict)   # pad number -> (pin function, pin type), from the symbol
 
@@ -81,6 +82,7 @@ def parse(text: str) -> Netlist:
             sheet_names=sexpr.val(sp, "names", "") if sp is not None else "",
             sheet_file=props.get("Sheetfile", ""),
             dnp="dnp" in props,
+            exclude_bom="exclude_from_bom" in props,
         )
     nets = {}
     for n in sexpr.kids(sexpr.kid(root, "nets"), "net"):

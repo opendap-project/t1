@@ -1067,7 +1067,7 @@
 (symbol (lib_id "Device:C") (at 81.28 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ffdcdad9-d64e-52d0-9269-54ac41dd52f5")
   (property "Reference" "C3801" (at 83.82 176.53 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "2.2 µF" (at 83.82 179.07 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 81.28 177.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "T1_Main_Board:C_0402_1005Metric" (at 81.28 177.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D" (at 81.28 177.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Capacitor, 2.2 µF, 10 V, X5R, 0402" (at 81.28 177.8 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Murata" (at 81.28 177.8 0) (effects (font (size 1.27 1.27))) (hide yes))

@@ -27,21 +27,19 @@ repos:
     hooks:
       - id: reuse
   - repo: https://github.com/opendap-project/tools
-    rev: v0.5.3
+    rev: v0.5.4
     hooks:
       - id: no-stray-files
       - id: docs-check
       - id: requirement-ids
       - id: kicad-erc
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
-      - id: kicad-drc
-        exclude: ^(?!board/)|^board/hardware/rules/test/  # the rule test board fails by design
+      - id: kicad-drc  # each rule test board fails by design (its FAIL column)
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)|^(?:board|faceplates/[^/]+)/hardware/rules/test/
       - id: no-fab-outputs
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
       - id: kicad-dru-composed
-        exclude: ^(?!board/)
-      - id: kicad-drc
-        exclude: ^(?!(?:faceplates/cassette|faceplates/classic|faceplates/touch)/)
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.0
     hooks:
@@ -49,7 +47,7 @@ repos:
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools
-    rev: v0.5.3
+    rev: v0.5.4
     hooks:
       - id: outputs-current
       - id: outputs-regenerate

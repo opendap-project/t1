@@ -10,7 +10,7 @@
 # component pins (../../component.toml). Net classes:
 # faceplate-flex-netclasses.toml; conventions: README.md.
 #
-# Layers (2-layer flex, stack-up v0, ../faceplate-flex/stackup-v0.toml):
+# Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup-v1.toml):
 # L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
 # GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
 # its escape, where lines reach pads at the connector's pitch.
@@ -18,16 +18,16 @@
 # a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
 # warning.
 
-# UNVERIFIED (stack-up v0, the fab's DFM review): DSI on L1 94 um drawn
+# UNVERIFIED (stack-up v1, the fab's DFM review): DSI on L1 89 um drawn
 # (FFX-12, odw stackup); -5 % / exact / +5 % as the main board's widths.
 (rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)"
 	(severity warning)
 	(layer "F.Cu")
 	(condition "A.hasNetclass('MIPI_100D')")
-	(constraint track_width (min 0.0893mm) (opt 0.094mm) (max 0.0987mm))
+	(constraint track_width (min 0.0846mm) (opt 0.089mm) (max 0.0935mm))
 )
 
-# UNVERIFIED (stack-up v0): DSI gap 150 um, -5 %, as a clearance between the
+# UNVERIFIED (stack-up v1): DSI gap 150 um, -5 %, as a clearance between the
 # two nets of a pair (the main board's form).
 (rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI gap (L1)"
 	(severity warning)

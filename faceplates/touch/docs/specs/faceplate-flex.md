@@ -1,9 +1,9 @@
 # Faceplate flex
 
-- **Status:** Draft v0 (2026-10-24; 2026-12-22: §11 test and coupons, §12 constraint categories and enforcement, the product rules and their composition). Nothing here is built or measured.
+- **Status:** Draft v0 (2026-10-24; 2026-12-22: §11 test and coupons, §12 constraint categories and enforcement, the product rules and their composition; 2026-12-24: stack-up v1, DSI 89 µm). Nothing here is built or measured.
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
 - **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom-v1.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); parts-lib sheets `Hirose/FH35C-51S-0.3SHW.md`, `Hirose/FH12-20S-0.5SH.md`, `Hirose/FH12-6S-0.5SH.md`, `Focus-LCDs/E35GH-I-MW800-CB.md`; the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
-- **Computation:** impedance with toolkit-hardware's `odapkit stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup-v0.toml`](../../hardware/faceplate-flex/stackup-v0.toml); coupling, the EMI-film comparison and the conductor sizing with the board's [`sim/flex-impedance`](../../../../board/sim/flex-impedance) finite-difference solver, shared with the HAT flat cable.
+- **Computation:** impedance, loss, coupling, the EMI-film comparison and the conductor sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup-v1.toml`](../../hardware/faceplate-flex/stackup-v1.toml).
 - **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the mechanics* = a value this repository's faceplate mechanics or the case sets. Rule IDs `FFX-nn` carry their RFC 0010 quality level; an untagged item is Q1. Contact numbers are the faceplate interface's (FH35C contact numbers).
 
 ## Summary
@@ -12,7 +12,7 @@ The faceplate flex connects the touch faceplate to the body. It is one 2-layer p
 
 - a **tail** that mates the board's FH35C-51S: 0.2 ± 0.03 mm thick at the mating area with a PI stiffener, 15.6 ± 0.05 mm wide, contacts on one face, no copper on the other (Hirose catalog pp. 2, 5, 6);
 - a **component area** on an FR-4 stiffener that carries the two FH12 connectors for the display module's own tails (FH12-20S for the TFT, FH12-6S for the touch panel), the reset translator and the faceplate's parts (identity controller, ambient light sensor, RGB status LED, microphone, privacy LED), or arms to the ones that sit elsewhere on the front;
-- **DSI** clock and lane 0 as 94 / 150 µm (drawn) microstrip on L1 over the L2 ground plane: 100.0 Ω differential (computed);
+- **DSI** clock and lane 0 as 89 / 150 µm (drawn) microstrip on L1 over the L2 ground plane, under the pressed coverlay: 100.0 Ω differential (computed);
 - **supply conductors** sized for each rail class of t1 ADR 0005, every one rated far above its fault ceiling; widths set by the voltage drop.
 
 Stack-up: the prototype fab's standard 2-layer FPC, 0.156 mm. The touch faceplate uses 32 of the 51 contacts. Two findings need other owners before layout: the FH12 connectors cannot sit in the 1.3 mm display-to-board gap (§1), and the DSI pairs of pinout v1 may straddle the FH35C's two contact rows (§2.3).
@@ -88,16 +88,16 @@ The thinner 0.116 mm stack (25 µm adhesiveless PI) would need DSI traces near 3
 
 | ID | Item | Value | Computed |
 |---|---|---|---|
-| FFX-12 [Q1] | DSI pairs, `MIPI_100D` | **94 µm traces (drawn), 150 µm gap**, L1 over the L2 plane, coverlay on top | **100.0 Ω** differential, 30.0 Ω common (target 100 Ω ± 10 %, interface §2.1); dielectric −10 / +10 %: −4.5 / +4.0 Ω; DK −5 / +5 %: +2.3 / −2.1 Ω; width −10 / +10 µm: +5.8 / −5.3 Ω; copper ±15 %: ±1.6 Ω; worst case 86.6–113.7 Ω, RSS ±7.8 Ω; effective DK 2.82, 5.61 ps/mm |
-| FFX-13 [Q1] | Spacing | ≥ 0.45 mm from a DSI pair to the other pair and to any other line | Backward coupling about −40 dB at 0.45 mm, −34 dB at 0.3 mm (computed) |
+| FFX-12 [Q1] | DSI pairs, `MIPI_100D` | **89 µm traces (drawn), 150 µm gap**, L1 over the L2 plane, pressed coverlay on top | **100.0 Ω** differential, 30.4 Ω common (target 100 Ω ± 10 %, interface §2.1); dielectric −10 / +10 %: −4.3 / +3.8 Ω; DK −5 / +5 %: +2.4 / −2.2 Ω; width −10 / +10 µm: +5.9 / −5.4 Ω; copper ±15 %: +2.0 / −1.9 Ω; worst case 86.2–114.1 Ω, RSS ±7.9 Ω; effective DK 2.95, 5.73 ps/mm. Loss per 100 mm: conductor 0.23 dB at 0.17 GHz, 0.62 dB at 1.25 GHz; dielectric at 1.25 GHz 0.10 dB (tan δ 0.005) to 0.39 dB (0.02) |
+| FFX-13 [Q1] | Spacing | ≥ 0.45 mm from a DSI pair to the other pair and to any other line | Backward coupling Kb 0.78 % (−42.2 dB) at 0.45 mm; 1.62 % (−35.8 dB) at 0.30 mm, 0.46 % (−46.7 dB) at 0.60 mm (computed, edge to edge on L1) |
 | FFX-14 [Q1] | Matching on the flex | Within each pair ≤ 0.1 mm; clock to lane 0 ≤ 0.3 mm | Interface §2.1 (length-matched pairs); the board's PCB-I-04 holds 0.91 mm data to clock on its side |
 | FFX-15 [Q1] | Plane under DSI | L2 solid under both pairs from the tail's stiffener end to the FH12-20S; no L2 crossover under a pair | — |
 | FFX-16 [Q2] | Impedance check | TDR on a coupon of the production panel | Interface FI-E11 |
 
-- Assumptions (in the stack-up file): adhesive DK 3.5, a 6 µm etch reduction on the 24 µm outer copper, a conformal 27.5 µm coverlay. The board's finite-difference solver, which fills the gaps between traces with coverlay adhesive instead, gives 100 Ω at 85 µm (mean) against `odapkit stackup`'s 91 µm (mean); the pressed coverlay lies between the two models.
+- Assumptions (in the stack-up file): adhesive DK 3.5, a 6 µm etch reduction on the 24 µm outer copper, the coverlay pressed onto L1 (its adhesive fills the gaps between the traces) with the mean DK 3.41 of its polyimide and adhesive. Stack-up v1 replaces v0, which modelled the coverlay as a conformal mask and drew 94 µm; the pressed coverlay reads 89 µm. 89 µm stays above the fab rule set's 3 mil (76.2 µm) track with margin for the etch.
 - The prototype fab controls flex impedance to ±7 % above 50 Ω [P5] by adjusting the width; the arithmetic worst case is outside ±10 %, which `odapkit stackup` reports as a warning that the fab's compensation and the coupon (FFX-16) absorb.
 - The panel uses one lane at about 337 Mb/s (BOM line 81). The flex is drawn to the interface's class so a later faceplate revision with more lanes can reuse the method; the touch flex routes only clock and lane 0.
-- **No EMI film over the DSI pairs** (FFX-17 [Q1]): on this stack a film on the coverlay takes the pair from about 100 to about 56 Ω (computed, finite-difference solver). If a film is ever needed it is designed in with its own geometry.
+- **No EMI film over the DSI pairs** (FFX-17 [Q1]): on this stack an 18 µm film on the top coverlay takes the pair from 100 to 71 Ω (computed) and the finished flex to 0.186 mm. If a film is ever needed it is designed in with its own geometry.
 
 ## 4. Conductor map
 
@@ -164,7 +164,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | FFX-22 [Q0] | BL_LEDA, BL_LEDK | 46, 45 | 60 mA (set by the body) | ≤ 0.2 A | **0.3 mm** each | ≈ 0.76 A | 12 mV |
 | FFX-23 [Q0] | `GND` | 8 contacts | all returns | — | L2 plane | — | — |
 
-- The minimum width for 0.4 A at 10 °C on 24 µm is 0.124 mm; 80 mm is an assumed upper length (input from the mechanics). The FH35C adds ≤ 100 mΩ per contact, conductor included (catalog p. 2): 10 mV on FP_3V3 at 200 mA over its two contacts.
+- The minimum width for 0.4 A at 10 °C is 0.124 mm on the 24 µm finished copper, 0.17 mm on the 18 µm base copper (`odw stackup conductor`, which sizes on the base); at their fault ceilings the drawn widths rise 0.8–1.6 °C (stack-up v1, `[[conductor]]`). 80 mm is an assumed upper length (input from the mechanics). The FH35C adds ≤ 100 mΩ per contact, conductor included (catalog p. 2): 10 mV on FP_3V3 at 200 mA over its two contacts.
 - **Backlight lines (FFX-24 [Q0]):** BL_LEDA and BL_LEDK run side by side from contacts 45, 46 to FH12-20S contacts 2 and 4, keeping the string's current loop small. BL_LEDA is a 30 V class line (interface §2.3): ≥ 0.2 mm from every other conductor (a design choice above the 3 mil fab rule). BL_LEDK never touches `GND`: it is the driver's feedback, and grounding it drives the string to the over-voltage threshold (interface §2.7).
 - **Decoupling on the faceplate** stays within interface §2.2's capacitance limits: FP_3V3 ≤ 10 µF, FP_1V8, MIC_1V8 and FP_VCI ≤ 4.7 µF each, placed at the FH12 and at each part.
 - **No back-powering** (interface §2.7): no faceplate output drives a contact while its rail is off; the translator's A side is on FP_3V3 and its B side on FP_1V8, both from the body.
@@ -190,7 +190,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 
 ## 8. Fab notes
 
-- **Rules:** kicad-lib `pcbway-flex` (3 mil track and gap, 0.15 / 0.35 mm vias, 8 mil coverlay web, 0.20 mm copper to outline **UNVERIFIED** for flex). The DSI class at 94 µm is above the 3 mil default; nothing needs the 2 mil floor.
+- **Rules:** kicad-lib `pcbway-flex` (3 mil track and gap, 0.15 / 0.35 mm vias, 8 mil coverlay web, 0.20 mm copper to outline **UNVERIFIED** for flex). The DSI class at 89 µm is above the 3 mil default with margin for the etch; nothing needs the 2 mil floor.
 - **FH35C pads:** the coverlay opens over the whole mating area; the 0.3 mm pads at 0.6 mm pitch per row keep a 0.3 mm gap, so the 8 mil web is not needed there (no coverlay between them).
 - **FH12 lands:** 0.3 ± 0.03 mm at 0.5 mm pitch (FH12 catalog p. 10) leave a 0.2 mm gap, below the 8 mil web: one coverlay opening per row, or LPI mask in that area.
 - **Outline:** laser routed, ±2 mil (±0.05 mm) [P5], the same as Hirose's F tolerance: the tail outline is a stated requirement on the fab drawing.
@@ -218,9 +218,9 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | F5 | Faceplate mechanics (this repository) | All inputs of §9 |
 | F6 | Fab DFM review | Mating-area thickness 0.200 ± 0.03 mm with the PI stiffener; gold thickness on flex; flex assembly; stiffener adhesive |
 | F7 | Focus LCDs | Master drawing: tail lengths, TFT tail pitch, contact side |
-| F8 | Faceplate-touch | Replace the assumed DK, etch and coverlay model in `stackup-v0.toml` with the fab's answer and rerun `odapkit stackup check` |
+| F8 | Faceplate-touch | Replace the assumed DK and etch in `stackup-v1.toml` with the fab's answer and rerun `odw stackup check` |
 | F9 | Faceplate-touch | Identity controller part (interface BC7) and microphone pins |
-| F10 | Faceplate-touch | The KiCad project in `hardware/faceplate-flex/`, once the outline of §9 exists: the 2-layer stack-up of §3, `pcbway-flex` rules plus the `MIPI_100D` class (94 / 150 µm), the FH35C tail as a footprint drawn from catalog p. 5 and the drawing for approval, the FH12-20S and FH12-6S footprints, the parts of §4, and the stiffener and bend areas on user layers |
+| F10 | Faceplate-touch | The KiCad project in `hardware/faceplate-flex/`, once the outline of §9 exists: the 2-layer stack-up of §3, `pcbway-flex` rules plus the `MIPI_100D` class (89 / 150 µm), the FH35C tail as a footprint drawn from catalog p. 5 and the drawing for approval, the FH12-20S and FH12-6S footprints, the parts of §4, and the stiffener and bend areas on user layers |
 
 ## 11. Test and coupons
 
@@ -235,7 +235,7 @@ Coupons, on the production panel or built from it:
 
 | Member | What | Measured | Proposed pass | Level |
 |---|---|---|---|---|
-| K1 | Fab impedance coupon, `MIPI_100D` (94 / 150 µm on L1 over L2, coverlay on top) | TDR | 100 Ω ± 10 % (FFX-16, interface FI-E11) | Q2 |
+| K1 | Fab impedance coupon, `MIPI_100D` (89 / 150 µm on L1 over L2, coverlay on top) | TDR | 100 Ω ± 10 % (FFX-16, interface FI-E11) | Q2 |
 | K2 | The tail's mating area of one flex per panel | Thickness with the PI stiffener, at three points along the tail | 0.2 ± 0.03 mm (§2.2; catalog p. 5) | Q0 |
 | K3 | One flex folded at the design radius (≥ 1.7 mm, FFX-30) and held as in the faceplate | TDR across the fold on both DSI pairs | Change within the ± 10 % band of K1 | Q1 |
 | K4 | One flex mated to an FH35C-51S on a fixture board, through the catalog's 10 mating cycles | Four-wire resistance of every used contact after mating 1 and 10 | ≤ 100 mΩ per contact (catalog p. 2) | Q1 |
@@ -264,7 +264,7 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 
 ## 13. KiCad project
 
-`hardware/faceplate-flex/` holds the stack-up file (`stackup-v0.toml`) and the rule manifest with its composed rules (`faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru`); the product rules, net classes and test board are in `hardware/rules/`. The flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
+`hardware/faceplate-flex/` holds the stack-up files (`stackup-v1.toml`; `stackup-v0.toml`, replaced, kept for its history) and the rule manifest with its composed rules (`faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru`); the product rules, net classes and test board are in `hardware/rules/`. The flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
 
 ## 14. Sources
 
@@ -273,4 +273,4 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 - The prototype fab's published 2-layer FPC stack-up, fetched 2026-10-24; [P5] its published flexible-PCB capabilities, [P8] its published assembly capabilities and [P13] its FPC stiffener and copper options, as cited by the kicad-lib `pcbway-flex` rule set.
 - Board [ADR 0027](../../../../board/docs/adr/0027-flying-probe-test-for-prototypes-and-first-runs.md): flying-probe test for prototypes and first runs.
 - IPC-2221B, conductor current-carrying design equation.
-- `odapkit stackup` (toolkit-hardware `cf83c68`) on `hardware/faceplate-flex/stackup-v0.toml`; board `sim/flex-impedance`; both run 2026-10-24.
+- `odw stackup` (tools `7352750`: `check`, `loss`, `coupling`, `conductor`) on `hardware/faceplate-flex/stackup-v1.toml`, run 2026-12-24; v0: `odapkit stackup` (toolkit-hardware `cf83c68`) and the board's 2D finite-difference study (retired 2026-12-24; its cases are tools' stackup test fixtures), run 2026-10-24.

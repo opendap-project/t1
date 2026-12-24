@@ -1,0 +1,162 @@
+# OpenDAP T1 touch faceplate flex: stack-up v1 (machine-readable).
+#
+# For docs/specs/faceplate-flex.md (FFX-11 to FFX-17, FFX-18 to FFX-22). v1 (2026-12-24) replaces v0
+# (stackup-v0.toml) with the same layers in format v2: the coverlay is pressed onto L1, filling the gaps
+# between the traces (v0 modelled it as a conformal mask), and the adhesives are kept apart. Every thickness and
+# Dk is the prototype fab's published standard 2-layer FPC stack-up D4, 0.156 mm (Stack-up for FPC page, fetched
+# 2026-10-24 and 2026-12-22; libs kicad/stackups/pcbway-flex-2l-0.156.toml), or a stated assumption: the
+# adhesive Dk (3.5) and the etch are not published (UNVERIFIED). DSI on L1 over the L2 ground plane.
+# Checked with tools' `odw stackup check`, `loss`, `coupling` and `conductor` on this file;
+# format in tools electronics/pcb/stackup/docs/stackup-method.md (section 8).
+
+version = 2
+name = "touch faceplate flex stack-up v1"
+build = "2-layer FPC, adhesive-based polyimide core"
+material = "Prototype fab standard 2-layer FPC stack-up D4, 0.156 mm (Stack-up for FPC page, fetched 2026-12-22)"
+design_window_pct = 2.0
+
+[etch]
+outer_reduction_um = 6.0
+inner_reduction_um = 4.0
+
+[tolerance]
+dielectric_pct = 10
+er_pct = 5
+width_um = 10
+copper_pct = 15
+
+[thickness]
+min_mm = 0.14
+max_mm = 0.20
+tolerance_mm = 0.03
+source = "Fab ±1.2 mil for two-layer flex up to 12 mil [P5]"
+
+[[layer]]
+name = "Coverlay top"
+type = "coverlay"
+thickness_um = 27.5
+er = 3.41
+material = "PI 12.5 um + adhesive 15 um; Dk the mean of 3.3 and 3.5 (assumed)"
+
+[[layer]]
+name = "L1"
+type = "copper"
+thickness_um = 24
+base_um = 18
+role = "DSI, low-speed, supplies"
+material = "18 um base, 24 um finished"
+
+[[layer]]
+name = "Adh L1"
+type = "adhesive"
+thickness_um = 20
+er = 3.5
+material = "adhesive, Dk assumed"
+
+[[layer]]
+name = "PI core"
+type = "dielectric"
+thickness_um = 25
+er = 3.3
+material = "polyimide"
+
+[[layer]]
+name = "Adh L2"
+type = "adhesive"
+thickness_um = 20
+er = 3.5
+material = "adhesive, Dk assumed"
+
+[[layer]]
+name = "L2"
+type = "copper"
+thickness_um = 24
+base_um = 18
+role = "ground plane"
+material = "18 um base, 24 um finished"
+
+[[layer]]
+name = "Coverlay bottom"
+type = "coverlay"
+thickness_um = 27.5
+er = 3.41
+material = "adhesive 15 um + PI 12.5 um; Dk the mean of 3.3 and 3.5 (assumed)"
+
+[[class]]
+name = "D100-L1"
+netclasses = ["MIPI_100D"]
+type = "diff"
+target_ohm = 100
+tolerance_pct = 10
+layer = "L1"
+reference = ["L2"]
+solve = "width"
+gap_um = 150
+width_um = 89.0
+
+# 0.17 GHz: the Nyquist frequency of the touch panel's one lane at about 337 Mb/s (board BOM line 81);
+# 1.25 GHz: a D-PHY lane at 2.5 Gb/s, the interface's class (board bom-v1 Nyquist table). tan delta: the
+# adhesive and polyimide are not published; 0.005 and 0.02 bound them (UNVERIFIED).
+[loss]
+frequencies_ghz = [0.17, 1.25]
+tan_delta = [0.005, 0.02]
+
+# Backward coupling between a DSI trace and a neighbouring line on L1, 0.30 / 0.45 / 0.60 mm apart edge to
+# edge (offset = width + spacing); FFX-13 keeps 0.45 mm.
+[[coupling]]
+name = "L1 edge 0.30"
+layers = ["L1", "L1"]
+reference = ["L2"]
+width_um = 89
+offset_um = 389
+
+[[coupling]]
+name = "L1 edge 0.45"
+layers = ["L1", "L1"]
+reference = ["L2"]
+width_um = 89
+offset_um = 539
+
+[[coupling]]
+name = "L1 edge 0.60"
+layers = ["L1", "L1"]
+reference = ["L2"]
+width_um = 89
+offset_um = 689
+
+# Supply conductors on L1 (FFX-18 to FFX-22) at their fault ceilings, over the assumed 80 mm upper length.
+
+[[conductor]]
+name = "FP_3V3"
+layer = "L1"
+current_a = 0.4
+width_mm = 0.5
+length_mm = 80
+
+[[conductor]]
+name = "FP_1V8"
+layer = "L1"
+current_a = 0.2
+width_mm = 0.3
+length_mm = 80
+
+[[conductor]]
+name = "MIC_1V8"
+layer = "L1"
+current_a = 0.2
+width_mm = 0.2
+length_mm = 80
+
+[[conductor]]
+name = "FP_VCI"
+layer = "L1"
+current_a = 0.2
+width_mm = 0.3
+length_mm = 80
+
+[[conductor]]
+name = "BL_LEDA"
+layer = "L1"
+current_a = 0.2
+width_mm = 0.3
+length_mm = 80

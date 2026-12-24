@@ -47,6 +47,7 @@ material = "PI 12.5 (Dk 3.3) + adhesive 15 (Dk 3.5 assumed); mean"
 name = "L1"
 type = "copper"
 thickness_um = 24
+base_um = 18
 role = "ground plane"
 material = "18 um base, 24 um finished"
 
@@ -133,6 +134,7 @@ material = "adhesive"
 name = "L4"
 type = "copper"
 thickness_um = 24
+base_um = 18
 role = "ground plane"
 material = "18 um base, 24 um finished"
 
@@ -184,3 +186,27 @@ layers = ["L2", "L2"]
 reference = ["L1", "L4"]
 width_um = 85
 offset_um = 485
+
+# Power conductors (HFC-13, HFC-15): VBUS on the L3 pour at the 4.5 A fault ceiling and the 3.0 A continuous
+# rating, 18.5 mm used; the GND return as if one outer plane (L1, 18 um base) carried it alone, at 4.7 mm
+# (its minimum is 4.65 mm; the L1 and L4 planes give about 42 mm). 100 mm cable.
+[[conductor]]
+name = "VBUS ceiling"
+layer = "L3"
+current_a = 4.5
+width_mm = 18.5
+length_mm = 100
+
+[[conductor]]
+name = "VBUS continuous"
+layer = "L3"
+current_a = 3.0
+width_mm = 18.5
+length_mm = 100
+
+[[conductor]]
+name = "GND on L1 alone"
+layer = "L1"
+current_a = 4.5
+width_mm = 4.7
+length_mm = 100

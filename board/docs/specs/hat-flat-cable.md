@@ -4,7 +4,7 @@
 - **v1 (2026-10-25, [RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)):** HATs are USB only (hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md)) and the HAT connector is the pogo field on the device-side piece. The cable carries one USB port on a DF40C-50 at each end: the 100 Ω extension pairs, the 50 Ω I2S lines, `HAT_3V3` and the low-speed and reserved lines of v0 (interface v1.1, DF40C-100) are gone. v0 is in this file's history.
 - **Requirements:** BRD-013 (this repository owns the flat cable), BRD-042 (nothing in the high-speed paths limits the link), BRD-049 (margin below every rating), BRD-055 (prototype fab processes), BRD-060 (constraints with limits); hats `standard/` HCS-004, HCS-023, HCS-027, HCS-028.
 - **Inputs:** hats `standard/` interface v2 §4, §5.1 and §9.2, [ADR 0004](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0004-pogo-part-and-field-geometry.md) (coupon); [ADR 0002](../adr/0002-hat-signals-leave-the-board-over-a-flat-cable.md); [BOM v1](bom-v1.md) lines 65–69, 102; [PCB design constraints](pcb-design-constraints.md) PCB-I-01, PCB-I-02, PCB-I-14, PCB-R-06, PCB-P-20, PCB-P-21; libs `kicad/` [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); libs generator data `kicad/generator/parts/hirose/DF40C-50DS-0.4V(51).toml`; the Hirose DF40 catalog; the fab's *Stack-up for FPC* page (fetched 2026-10-24).
-- **Computation:** impedance with tools' `hardware/` `odapkit stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/hat-flat-cable/stackup-v1.toml`](../../hardware/hat-flat-cable/stackup-v1.toml), with its `loss` and `coupling` commands for the pairs' loss and the coupling between pairs (2026-12-22); the EMI-film comparison and the power sizing with [`sim/flex-impedance`](../../sim/flex-impedance/README.md), a 2D finite-difference solver that agreed with `odapkit stackup` within 1 Ω on the v0 striplines (2026-10-25).
+- **Computation:** impedance, loss, coupling, the EMI-film comparison and the power sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/hat-flat-cable/stackup-v1.toml`](../../hardware/hat-flat-cable/stackup-v1.toml) (`check`, `loss`, `coupling`, `conductor`; 2026-12-22 and 2026-12-24); the film comparison on libs' standard 0.204 mm stack-up (`kicad/stackups/pcbway-flex-4l-0.204.toml`).
 - **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the case* = a value the case repository sets; this spec assumes a range and says so. Rule IDs `HFC-nn` carry their RFC 0010 quality level; an untagged item is Q1. Positions are DF40 contact numbers as in interface v2 §9.2.
 
 ## Summary
@@ -143,7 +143,7 @@ Estimates for the assumed maximum length, 100 mm; the coupon measures the real c
 
 ## 9. Power conductors
 
-Sizing rule (BRD-049, as the interface's contacts): each conductor is rated at a 10 °C rise, the rating is at least the fault ceiling (100 %), and the continuous current is at most 70 % of it. Method: IPC-2221B design equation, I = k · ΔT^0.44 · A^0.725 (A in mil², k = 0.024 for an inner layer, 0.048 for an outer one), conservative for a thin polyimide circuit; the coupon measures the real rise.
+Sizing rule (BRD-049, as the interface's contacts): each conductor is rated at a 10 °C rise, the rating is at least the fault ceiling (100 %), and the continuous current is at most 70 % of it. Method: IPC-2221B design equation, I = k · ΔT^0.44 · A^0.725 (A in mil², k = 0.024 for an inner layer, 0.048 for an outer one), conservative for a thin polyimide circuit; the coupon measures the real rise. Computed with `odw stackup conductor` on the stack-up file's `[[conductor]]` cases: `VBUS` needs 18.14 mm at 4.5 A (9.7 °C at 18.5 mm, 3.9 °C at 3.0 A, 7.8 mΩ over 100 mm); one outer plane alone would need 4.65 mm for the return.
 
 | ID | Rail | Continuous (interface v2) | Fault ceiling | Conductor | Minimum width | Rise at continuous |
 |---|---|---|---|---|---|---|
@@ -170,7 +170,7 @@ At the T1's 1.5 A offer the drop is half the continuous figure: 51 mV at 100 mm,
 ## 10. Shielding
 
 - **No EMI shielding film in the baseline** (HFC-17 [Q2]). The pairs are striplines between the L1 and L4 planes: a film on either coverlay sits outside a solid plane and does not change their impedance.
-- **Why not microstrip with a film:** on the 0.204 mm stack a 70 / 150 µm microstrip pair on L1 is 87.7 Ω bare and 56.8 Ω with a film on its coverlay (−35 %, computed).
+- **Why not microstrip with a film:** on the 0.204 mm stack a 70 / 150 µm microstrip pair on L1 under its pressed coverlay is 90.5 Ω bare and 72.3 Ω with an 18 µm film on the coverlay (−20 %, computed).
 - **If pre-compliance (Q2) asks for more:** the fab offers HCF-6000G or PC800 film [P13]; over the L1 and L4 planes it adds thickness (recheck the bend radius) and nothing else. Coupon member C6.
 
 ## 11. Stiffeners
@@ -278,4 +278,4 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).
 - IPC-2221B, *Generic Standard on Printed Board Design*, conductor current-carrying design equation.
 - Hat-standard interface v2, ADR 0004 and its amendment; RFC 0014, RFC 0015.
-- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22; `sim/flex-impedance` (this repository), run 2026-10-25.
+- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`, and the film comparison); v0 was cross-checked on 2026-10-25 with a 2D finite-difference study in this repository, retired on 2026-12-24: its two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).

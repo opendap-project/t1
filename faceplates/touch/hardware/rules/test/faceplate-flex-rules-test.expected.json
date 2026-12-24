@@ -1,0 +1,14 @@
+{
+  "board_setup_checks": {},
+  "pass_column_starts_at_mm": 50.0,
+  "rules": {
+    "T1-FFX FFX-12 [Q1]: 100 ohm DSI gap (L1)": 1,
+    "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1": 1,
+    "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)": 2,
+    "T1-FFX FFX-13 [Q1]: DSI to other lines": 1,
+    "T1-FFX FFX-18 [Q0]: FP_3V3 width": 1,
+    "T1-FFX FFX-19 [Q0]: 0.3 mm supply width": 1,
+    "T1-FFX FFX-20 [Q0]: MIC_1V8 width": 1,
+    "T1-FFX FFX-24 [Q0]: BL_LEDA clearance": 1
+  }
+}

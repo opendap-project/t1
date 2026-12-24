@@ -1,0 +1,78 @@
+(version 1)
+# OpenDAP T1 touch faceplate flex: product rules
+#
+# The flex's own limits (docs/specs/faceplate-flex.md, FFX rows; §12 maps each
+# row to what enforces it), composed on top of the prototype fab's flex rule
+# set (libs kicad/ design-rules/pcbway-flex) and the OpenDAP craft rule set (libs
+# kicad/ design-rules/opendap-craft, with the bend-zone rules of CRAFT-205)
+# into ../faceplate-flex/faceplate-flex.kicad_dru by
+# ../faceplate-flex/faceplate-flex.dru.toml. libs is the release the
+# component pins (../../component.toml). Net classes:
+# faceplate-flex-netclasses.toml; conventions: README.md.
+#
+# Layers (2-layer flex, stack-up v0, ../faceplate-flex/stackup-v0.toml):
+# L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
+# GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
+# its escape, where lines reach pads at the connector's pitch.
+# Names and severities as the main board's rules: "T1-FFX FFX-12 [Q1]: ...";
+# a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
+# warning.
+
+# UNVERIFIED (stack-up v0, the fab's DFM review): DSI on L1 94 um drawn
+# (FFX-12, odw stackup); -5 % / exact / +5 % as the main board's widths.
+(rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)"
+	(severity warning)
+	(layer "F.Cu")
+	(condition "A.hasNetclass('MIPI_100D')")
+	(constraint track_width (min 0.0893mm) (opt 0.094mm) (max 0.0987mm))
+)
+
+# UNVERIFIED (stack-up v0): DSI gap 150 um, -5 %, as a clearance between the
+# two nets of a pair (the main board's form).
+(rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI gap (L1)"
+	(severity warning)
+	(layer "F.Cu")
+	(condition "A.isCoupledDiffPair() && A.hasNetclass('MIPI_100D')")
+	(constraint clearance (min 0.1425mm))
+)
+
+# FFX-12, FFX-15: the pairs run on L1 over the L2 plane; L2 carries none.
+(rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1"
+	(condition "A.hasNetclass('MIPI_100D') && A.Layer != 'F.Cu'")
+	(constraint disallow track)
+)
+
+# FFX-13: a DSI pair at least 0.45 mm from the other pair and from any other
+# line (track), outside the connector areas.
+(rule "T1-FFX FFX-13 [Q1]: DSI to other lines"
+	(layer "F.Cu")
+	(condition "((A.hasNetclass('MIPI_100D') && B.Type == 'Track') || (B.hasNetclass('MIPI_100D') && A.Type == 'Track')) && !A.isCoupledDiffPair() && !A.intersectsArea('FFX_CONNECTOR') && !B.intersectsArea('FFX_CONNECTOR')")
+	(constraint clearance (min 0.45mm))
+)
+
+# FFX-18: FP_3V3 at least 0.5 mm wide (voltage drop), outside the connector
+# areas, where it narrows to the pads.
+(rule "T1-FFX FFX-18 [Q0]: FP_3V3 width"
+	(condition "A.hasNetclass('PWR_FP_3V3') && !A.intersectsArea('FFX_CONNECTOR')")
+	(constraint track_width (min 0.5mm))
+)
+
+# FFX-19, FFX-21, FFX-22: FP_1V8, FP_VCI, BL_LEDA and BL_LEDK at least 0.3 mm
+# wide, outside the connector areas.
+(rule "T1-FFX FFX-19 [Q0]: 0.3 mm supply width"
+	(condition "(A.hasNetclass('PWR_0V3') || A.hasNetclass('PWR_BL_30V')) && !A.intersectsArea('FFX_CONNECTOR')")
+	(constraint track_width (min 0.3mm))
+)
+
+# FFX-20: MIC_1V8 at least 0.2 mm wide.
+(rule "T1-FFX FFX-20 [Q0]: MIC_1V8 width"
+	(condition "A.hasNetclass('PWR_MIC') && !A.intersectsArea('FFX_CONNECTOR')")
+	(constraint track_width (min 0.2mm))
+)
+
+# FFX-24: BL_LEDA, a 30 V class line, at least 0.2 mm from every other
+# conductor (interface §2.3).
+(rule "T1-FFX FFX-24 [Q0]: BL_LEDA clearance"
+	(condition "A.hasNetclass('PWR_BL_30V') || B.hasNetclass('PWR_BL_30V')")
+	(constraint clearance (min 0.2mm))
+)

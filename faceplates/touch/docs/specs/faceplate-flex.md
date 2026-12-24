@@ -1,6 +1,6 @@
 # Faceplate flex
 
-- **Status:** Draft v0 (2026-10-24; 2026-12-22: §11 test and coupons, §12 constraint categories and enforcement). Nothing here is built or measured.
+- **Status:** Draft v0 (2026-10-24; 2026-12-22: §11 test and coupons, §12 constraint categories and enforcement, the product rules and their composition). Nothing here is built or measured.
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
 - **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom-v1.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); parts-lib sheets `Hirose/FH35C-51S-0.3SHW.md`, `Hirose/FH12-20S-0.5SH.md`, `Hirose/FH12-6S-0.5SH.md`, `Focus-LCDs/E35GH-I-MW800-CB.md`; the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
 - **Computation:** impedance with toolkit-hardware's `odapkit stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup-v0.toml`](../../hardware/faceplate-flex/stackup-v0.toml); coupling, the EMI-film comparison and the conductor sizing with the board's [`sim/flex-impedance`](../../../../board/sim/flex-impedance) finite-difference solver, shared with the HAT flat cable.
@@ -243,7 +243,7 @@ Coupons, on the production panel or built from it:
 
 ## 12. Constraint categories and enforcement
 
-The FFX rows by constraint category (the board's letters plus the flex letters F, K, C and X, [RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md)) and by what enforces them. `Footprint` = the tail generated from the FH35C catalogue in the libs `fpc-tail` library (from libs v0.3.9); `DRC` = the composed rule file (`pcbway-flex`, `opendap-craft` from libs v0.3.11, product rules); `NC` = net class; `CHK` = `odw craft check` with `process = "flex"` (the craft standard's §14 rules); `SIM` = `odw stackup`; `Fab notes` = the notes and flex table of the fab package; `REV` = an item a reviewer checks by hand.
+The FFX rows by constraint category (the board's letters plus the flex letters F, K, C and X, [RFC 0023](https://github.com/opendap-project/rfcs/blob/main/text/0023-flex-circuits-in-the-hardware-harness.md)) and by what enforces them. `Footprint` = the tail generated from the FH35C catalogue in the libs `fpc-tail` library (from libs v0.3.9); `DRC` = the composed rule file `hardware/faceplate-flex/faceplate-flex.kicad_dru` (`pcbway-flex` and `opendap-craft` from libs v0.3.13, the release `component.toml` pins; the product rules `hardware/rules/faceplate-flex.kicad_dru`, checked by their test board); `NC` = net class; `CHK` = `odw craft check` with `process = "flex"` (the craft standard's §14 rules); `SIM` = `odw stackup`; `Fab notes` = the notes and flex table of the fab package; `REV` = an item a reviewer checks by hand.
 
 | Category | Rows | Enforced by |
 |---|---|---|
@@ -264,7 +264,7 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 
 ## 13. KiCad project
 
-`hardware/faceplate-flex/` holds the stack-up file only (`stackup-v0.toml`): the flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
+`hardware/faceplate-flex/` holds the stack-up file (`stackup-v0.toml`) and the rule manifest with its composed rules (`faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru`); the product rules, net classes and test board are in `hardware/rules/`. The flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
 
 ## 14. Sources
 

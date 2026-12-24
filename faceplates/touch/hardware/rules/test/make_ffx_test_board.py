@@ -1,0 +1,126 @@
+"""Build the test board of the touch faceplate flex's product rules (../faceplate-flex.kicad_dru): one row per
+rule, a failing object on the left and a passing one on the right (libs kicad/ design-rules/tools/testboard.py).
+Every value is read from the rules file, so the board follows it.
+
+libs is the release the component pins (../../../component.toml), reached through ODAP_LIBS_DIR. Run with
+KiCad's Python, from the component folder (faceplates/touch):
+  ODAP_LIBS_DIR="$(python3 <tools>/electronics/pcb/consumes.py libs-dir .)" \\
+  /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \\
+      hardware/rules/test/make_ffx_test_board.py
+Then check it with:
+  python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" hardware/rules/test/faceplate-flex-rules-test.kicad_pcb
+"""
+
+import os
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RULES = os.path.normpath(os.path.join(HERE, "..", "faceplate-flex.kicad_dru"))
+LIBS = os.environ.get("ODAP_LIBS_DIR")
+if not LIBS:
+    sys.exit("make_ffx_test_board.py: set ODAP_LIBS_DIR to the pinned libs checkout "
+             "(python3 <tools>/electronics/pcb/consumes.py libs-dir .)")
+sys.path.insert(0, os.path.join(LIBS, "kicad", "design-rules", "tools"))
+
+import pcbnew  # noqa: E402
+from testboard import TEST_BOARD_IGNORED_CHECKS, TestBoard  # noqa: E402
+
+NAME = "faceplate-flex-rules-test"
+P = "T1-FFX "
+L1 = pcbnew.F_Cu
+CLASSES = ("MIPI_100D", "PWR_FP_3V3", "PWR_0V3", "PWR_BL_30V", "PWR_MIC", "LS")
+
+
+class FlexTestBoard(TestBoard):
+    def __init__(self):
+        super().__init__(NAME, RULES, 2)
+        self._n = {}
+        for c in CLASSES:
+            self.add_net_class(c, c + "_*")
+
+    def class_net(self, netclass):
+        n = self._n[netclass] = self._n.get(netclass, 0) + 1
+        net = pcbnew.NETINFO_ITEM(self.board, "%s_%d" % (netclass, n))
+        self.board.Add(net)
+        return net
+
+    def pair(self, netclass):
+        n = self._n[netclass] = self._n.get(netclass, 0) + 1
+        nets = []
+        for sfx in ("P", "N"):
+            net = pcbnew.NETINFO_ITEM(self.board, "%s_%d_%s" % (netclass, n, sfx))
+            self.board.Add(net)
+            nets.append(net)
+        return nets
+
+    def width_band(self, name, netclass):
+        r = self.rule(name)
+        lo, opt, hi = (r.value("track_width", k) for k in ("min", "opt", "max"))
+
+        def build(x, y, fail):
+            widths = (self._v(lo, True), self._v(hi, True, "max")) if fail else (opt,)
+            for i, w in enumerate(widths):
+                self._track(x, y - 0.5 + i, x + 3, y - 0.5 + i, w, L1, self.class_net(netclass))
+        self.add_row(name, build, name, count=2)
+
+    def pair_gap(self, name, netclass, width):
+        lo = self.rule(name).value("clearance")
+
+        def build(x, y, fail):
+            g = self._v(lo, True) if fail else lo / 0.95
+            p, n = self.pair(netclass)
+            self._track(x, y, x + 3, y, width, L1, p)
+            self._track(x, y + width + g, x + 3, y + width + g, width, L1, n)
+        self.add_row(name, build, name)
+
+    def off_layer(self, name, netclass, width):
+        """FAIL: the track on B.Cu; PASS: the same track on F.Cu."""
+        def build(x, y, fail):
+            self._track(x, y, x + 3, y, width, pcbnew.B_Cu if fail else L1, self.class_net(netclass))
+        self.add_row(name, build, name)
+
+    def spacing(self, name, a_class, b_class, a_width, b_width, area=None):
+        """Two tracks of different nets at the rule's clearance; FAIL just inside it, PASS just outside it, or
+        (with AREA) inside the rule area that exempts them."""
+        gap = self.rule(name).value("clearance")
+
+        def build(x, y, fail):
+            g = self._v(gap, fail) if fail or not area else self._v(gap, True)
+            if area and not fail:
+                self._rule_area(area, x - 0.5, y - 1.2, x + 3.5, y + 1.2)
+            self._track(x, y, x + 3, y, a_width, L1, self.class_net(a_class))
+            yy = y + a_width / 2 + g + b_width / 2
+            self._track(x, yy, x + 3, yy, b_width, L1, self.class_net(b_class))
+        self.add_row(name, build, name)
+
+    def min_width(self, name, netclass, area=None):
+        """FAIL: just under the minimum; PASS: just over it, or (with AREA) under it inside the exempting area."""
+        w = self.rule(name).value("track_width")
+
+        def build(x, y, fail):
+            if area and not fail:
+                self._rule_area(area, x - 0.5, y - 1.0, x + 3.5, y + 1.0)
+            width = self._v(w, True) if fail or area else self._v(w, False)
+            self._track(x, y, x + 3, y, width, L1, self.class_net(netclass))
+        self.add_row(name, build, name)
+
+
+def main():
+    tb = FlexTestBoard()
+    width = P + "FFX-12 [Q1]: 100 ohm DSI width (L1)"
+    dsi = tb.rule(width).value("track_width", "opt")
+    tb.width_band(width, "MIPI_100D")
+    tb.pair_gap(P + "FFX-12 [Q1]: 100 ohm DSI gap (L1)", "MIPI_100D", dsi)
+    tb.off_layer(P + "FFX-12 [Q1]: 100 ohm DSI off L1", "MIPI_100D", dsi)
+    tb.spacing(P + "FFX-13 [Q1]: DSI to other lines", "MIPI_100D", "LS", dsi, 0.1, area="FFX_CONNECTOR")
+    tb.min_width(P + "FFX-18 [Q0]: FP_3V3 width", "PWR_FP_3V3", area="FFX_CONNECTOR")
+    tb.min_width(P + "FFX-19 [Q0]: 0.3 mm supply width", "PWR_0V3")
+    tb.min_width(P + "FFX-20 [Q0]: MIC_1V8 width", "PWR_MIC")
+    tb.spacing(P + "FFX-24 [Q0]: BL_LEDA clearance", "PWR_BL_30V", "LS", 0.3, 0.1)
+    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs
+    print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
+
+
+if __name__ == "__main__":
+    main()

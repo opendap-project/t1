@@ -1,0 +1,48 @@
+# OpenDAP T1 touch faceplate flex: net classes
+#
+# The contract between the flex's schematic and its product rules
+# (faceplate-flex.kicad_dru). IDs refer to docs/specs/faceplate-flex.md.
+# DSI geometry from hardware/faceplate-flex/stackup-v0.toml (odw stackup), to be
+# confirmed by the fab's DFM review. KiCad layers of the 2-layer flex:
+# L1 = F.Cu, L2 = B.Cu (the GND plane).
+
+version = 1
+
+[[class]]
+name = "MIPI_100D"
+signals = "DSI_CLK+/-, DSI_D0+/- (faceplate interface §2.1)"
+stackup = "hardware/faceplate-flex/stackup-v0.toml"
+width_outer_um = 94
+gap_outer_um = 150
+layers = ["F.Cu"]
+constraints = ["FFX-12", "FFX-13", "FFX-14", "FFX-15"]
+
+[[class]]
+name = "PWR_FP_3V3"
+signals = "FP_3V3 (contacts 42, 43): 200 mA budget, 0.4 A fault ceiling"
+min_width_mm = 0.5
+constraints = ["FFX-18"]
+
+[[class]]
+name = "PWR_0V3"
+signals = "FP_1V8, FP_VCI, BL_LEDK"
+min_width_mm = 0.3
+constraints = ["FFX-19", "FFX-21", "FFX-22"]
+
+[[class]]
+name = "PWR_BL_30V"
+signals = "BL_LEDA: the backlight anode, a 30 V class line"
+min_width_mm = 0.3
+min_clearance_mm = 0.2
+constraints = ["FFX-22", "FFX-24"]
+
+[[class]]
+name = "PWR_MIC"
+signals = "MIC_1V8"
+min_width_mm = 0.2
+constraints = ["FFX-20"]
+
+[[class]]
+name = "LS"
+signals = "I2C, touch, LCD_RST#, interrupts, LED, PDM, FP_DET#"
+constraints = ["FFX-13"]

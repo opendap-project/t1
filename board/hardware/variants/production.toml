@@ -5,9 +5,6 @@
 # variant data, the BOM, pick-and-place, devicetree overlays and the device
 # description are generated from this file (RFC 0011 rule 7); nothing is
 # edited by hand per variant.
-#
-# 2026-10-25 (RFC 0014, HATs are USB only): blk.hat-3v3 and blk.hat-audio
-# are removed from the catalog.
 
 schema = "opendap.board-variant/v1"
 board = "t1-main-board"

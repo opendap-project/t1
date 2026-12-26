@@ -1,7 +1,7 @@
 # HAT flat cable
 
-- **Status:** Draft v1 (2026-10-25; 2026-12-22: §18 constraint categories and enforcement; stack-up v1 and the D90 pairs at 85 / 140 µm, §4 and §6). Nothing here is built or measured; every impedance, loss and temperature figure is computed and is confirmed only by the test coupon (§14).
-- **v1 (2026-10-25, [RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)):** HATs are USB only (hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md)) and the HAT connector is the pogo field on the device-side piece. The cable carries one USB port on a DF40C-50 at each end: the 100 Ω extension pairs, the 50 Ω I2S lines, `HAT_3V3` and the low-speed and reserved lines of v0 (interface v1.1, DF40C-100) are gone. v0 is in this file's history.
+- **Status:** Draft. Nothing here is built or measured; every impedance, loss and temperature figure is computed and is confirmed only by the test coupon (§14).
+- **Decisions:** [RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md): HATs are USB only (hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md)) and the HAT connector is the pogo field on the device-side piece. The cable carries one USB port, with a DF40C-50 at each end.
 - **Requirements:** BRD-013 (this repository owns the flat cable), BRD-042 (nothing in the high-speed paths limits the link), BRD-049 (margin below every rating), BRD-055 (prototype fab processes), BRD-060 (constraints with limits); hats `standard/` HCS-004, HCS-023, HCS-027, HCS-028.
 - **Inputs:** hats `standard/` interface v2 §4, §5.1 and §9.2, [ADR 0004](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0004-pogo-part-and-field-geometry.md) (coupon); [ADR 0002](../adr/0002-hat-signals-leave-the-board-over-a-flat-cable.md); [BOM v1](bom-v1.md) lines 65–69, 102; [PCB design constraints](pcb-design-constraints.md) PCB-I-01, PCB-I-02, PCB-I-14, PCB-R-06, PCB-P-20, PCB-P-21; libs `kicad/` [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); libs generator data `kicad/generator/parts/hirose/DF40C-50DS-0.4V(51).toml`; the Hirose DF40 catalog; the fab's *Stack-up for FPC* page (fetched 2026-10-24).
 - **Computation:** impedance, loss, coupling, the EMI-film comparison and the power sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/hat-flat-cable/stackup-v1.toml`](../../hardware/hat-flat-cable/stackup-v1.toml) (`check`, `loss`, `coupling`, `conductor`; 2026-12-22 and 2026-12-24); the film comparison on libs' standard 0.204 mm stack-up (`kicad/stackups/pcbway-flex-4l-0.204.toml`).
@@ -69,7 +69,7 @@ Count, as interface v2 §9.2: 42 conductors (`VBUS` 15, `GND` 15 + 5 pair ground
 
 ## 4. Stack-up
 
-Stack-up v1: the fab's standard 4-layer FPC (0.268 mm) with the adhesive between L1 and the first polyimide core 20 µm instead of 13 µm: 0.275 mm (nominal, base copper; 0.287 mm finished, `odw stackup stack`). Every layer thickness is a figure the fab publishes; the 20 µm adhesive is the one of its standard 2-layer 0.156 mm stack, so in this 4-layer build it is a custom request (**UNVERIFIED** with the fab, §16).
+The fab's standard 4-layer FPC (0.268 mm) with the adhesive between L1 and the first polyimide core 20 µm instead of 13 µm: 0.275 mm (nominal, base copper; 0.287 mm finished, `odw stackup stack`). Every layer thickness is a figure the fab publishes; the 20 µm adhesive is the one of its standard 2-layer 0.156 mm stack, so in this 4-layer build it is a custom request (**UNVERIFIED** with the fab, §16).
 
 | Layer | Material | Thickness | Use |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Stack-up v1: the fab's standard 4-layer FPC (0.268 mm) with the adhesive between
 | Coverlay | Adhesive 15 µm + PI 12.5 µm | 27.5 µm | — |
 
 - Dielectric constant: PI 3.3 adhesiveless, 3.5 with adhesive (the fab); the adhesive and bonding-sheet DK is not published, so 3.5 is assumed and 3.3–3.6 is the computed sensitivity. Loss tangent not published (**UNVERIFIED**).
-- Why v1 (2026-12-22): on the standard 0.268 mm stack, the fab's thickest standard 4-layer dielectrics (51 µm), a 90 Ω pair on L2 is at most about 81 µm wide at any gap (v0 drew it 72.5 µm, below the fab rule set's 3 mil, 76.2 µm, track minimum). The pairs are drawn wider than that minimum with margin for the etch tolerance, not at the fab's floor, which carries a tighter tolerance and a higher class; the 7 µm of extra adhesive above L2 lets them be 85 µm. The 0.204 mm stack would need pair traces below the fab's 0.06 mm floor.
+- Why the 20 µm adhesive: on the standard 0.268 mm stack, the fab's thickest standard 4-layer dielectrics (51 µm), a 90 Ω pair on L2 is at most about 81 µm wide at any gap, little above the fab rule set's 3 mil (76.2 µm) track minimum. The pairs are drawn wider than that minimum with margin for the etch tolerance, not at the fab's floor, which carries a tighter tolerance and a higher class; the 7 µm of extra adhesive above L2 lets them be 85 µm. The 0.204 mm stack would need pair traces below the fab's 0.06 mm floor.
 - Thickness tolerance: ±1.2 mil (±0.03 mm) for a multilayer flex up to 12 mil [P5].
 
 ## 5. Layer use and cross-section
@@ -112,12 +112,12 @@ Computed with `odw stackup design` and `check` on `hardware/hat-flat-cable/stack
 | HFC-02 [Q1] | D90 (`USB3_90D`, `USB2_90D`) | `SSTX±`, `SSRX±`, `D±` | 90 Ω ± 10 % differential (interface v2 §4, PCB-I-01, PCB-I-02) | 85 / 140 µm | 90.0 Ω diff, 24.0 Ω common | 76.9–103.6 Ω (check: pass, warning) |
 | HFC-04 [Q1] | LS | `CC` | Not controlled (PCB-I-14 on the board) | ≥ 0.10 mm, ≥ 0.4 mm from the pairs | — | — |
 
-HFC-01 (100 Ω extension) and HFC-03 (50 Ω I2S) are withdrawn with v1; their IDs are not reused.
+IDs HFC-01 and HFC-03 are retired and not reused.
 
 - The width term dominates; the arithmetic worst case lies outside ±10 %, which `odapkit stackup` reports as a warning: the fab's width compensation (±7 % above 50 Ω, [P5]) and the coupon (C1) hold it, as the stack-up method sets out. One parameter at a time: DK ±5 % gives 87.9–92.4 Ω, width ±10 µm 84.5–96.2 Ω, dielectric thickness ±10 % 85.5–94.1 Ω. The order names L2 as the signal layer and L1 and L4 as its references, with L3 void under the pair band (a custom impedance request, **UNVERIFIED** as a standard fab case).
 - 85 µm drawn, and the product rule's −5 % minimum of 80.8 µm, stay above the `pcbway-flex` 3 mil (76.2 µm) track minimum: the composed rules pass the pairs with no product override of the fab's minimum (§13).
 - Propagation: effective DK 3.42, 6.17 ps/mm (`odw stackup check`).
-- Matching on the cable: within each pair ≤ 0.1 mm (HFC-05 [Q1]), met by construction (straight, parallel). HFC-06 (extension lane matching) is withdrawn.
+- Matching on the cable: within each pair ≤ 0.1 mm (HFC-05 [Q1]), met by construction (straight, parallel). ID HFC-06 is retired and not reused.
 - Both members of a pair take the same number of vias, side by side, at each end (HFC-07 [Q1], as PCB-I-10).
 
 ## 7. Loss and length
@@ -150,7 +150,7 @@ Sizing rule (BRD-049, as the interface's contacts): each conductor is rated at a
 | HFC-13 [Q0] | `VBUS`, both directions | 3.0 A (67 % of the ceiling) | 4.5 A | L3 pour, 12 µm | **18.15 mm** (18.5 mm used) | ≈ 4 °C |
 | HFC-15 [Q0] | `GND` return | 3.0 A | 4.5 A | L1 + L4 planes, 18 µm base | 4.65 mm on one outer layer; the planes give about 42 mm | < 1 °C |
 
-HFC-14 (`HAT_3V3`) is withdrawn with v1.
+ID HFC-14 is retired and not reused.
 
 - **At the connectors:** each power pad carries ≤ 0.3 A at the fault ceiling (the DF40 rating; 0.20 A, 67 %, at 3.0 A) and has at least one via to its pour, two where they fit (HFC-16 [Q0]). A 0.15 mm via with 15 µm plating (plating **UNVERIFIED** for the fab flex) rates about 0.75 A at 10 °C by the same equation.
 - **The T1's own limits** stay inside the ceiling: eFuse #A 1.981 A maximum out (44 %), TPS2121 IN2 2.95 A maximum in (66 %) (BOM lines 44, 45).
@@ -165,7 +165,7 @@ HFC-14 (`HAT_3V3`) is withdrawn with v1.
 | 100 mm | Continuous, 3.0 A | 102 mV (2.0 %) | 72 mV |
 | 100 mm | Fault ceiling, 4.5 A | 153 mV (3.1 %) | 108 mV |
 
-At the T1's 1.5 A offer the drop is half the continuous figure: 51 mV at 100 mm, so a sink HAT sees about 4.97 V from the T1's nominal 5.02 V at the board (5.1 V less the drops of eFuses #D and #A, power tree v0.8), inside vSafe5V.
+At the T1's 1.5 A offer the drop is half the continuous figure: 51 mV at 100 mm, so a sink HAT sees about 4.97 V from the T1's nominal 5.02 V at the board (5.1 V less the drops of eFuses #D and #A, [power tree](power-tree-v0.md)), inside vSafe5V.
 
 ## 10. Shielding
 
@@ -239,14 +239,14 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 
 1. DF40 contact numbering, and receptacle *n* mating header *n*: Hirose's drawing for approval (interface v2 §11 item 5).
 2. Hirose's FPC-rigidity data for the header on an FPC (catalog p. 19); stiffener thickness and the retention force follow it.
-3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (stack-up v1); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
+3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (§4); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
 4. The USB 3 Gen 1 channel budget through the full path, with the DF40 and the pogo field measured (C2, C3).
 5. Route, length and width from the case (§15).
 6. Replace the assumed DK, etch and corner ranges in `stackup-v1.toml` with the fab's answer and rerun `odapkit stackup check` before the net classes freeze.
 
-## 17. Board changes
+## 17. Board side
 
-Applied in [BOM v1.14](bom-v1.md#changes-in-v114) (RFC 0015): line 66 DF40C-50DS receptacles on the board and the device-side piece; line 102 this cable with DF40C-50DP headers; lines 65, 68, 69 ESD on the device-side piece. PCB-Z-05 takes the DF40C-50DS height (1.45 ± 0.15 mm). The board's own net classes do not change: the cable is its own KiCad project with `pcbway-flex` and the D90 product rule of §13.
+[BOM v1](bom-v1.md) (RFC 0015): line 66 DF40C-50DS receptacles on the board and the device-side piece; line 102 this cable with DF40C-50DP headers; lines 65, 68, 69 ESD on the device-side piece. PCB-Z-05 takes the DF40C-50DS height (1.45 ± 0.15 mm). The cable adds no net class to the board: it is its own KiCad project with `pcbway-flex` and the D90 product rule of §13.
 
 ## 18. Constraint categories and enforcement
 
@@ -270,7 +270,7 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 
 ## 19. KiCad project
 
-`hardware/hat-flat-cable/` holds the stack-up file (`stackup-v1.toml`; `stackup-v0.toml` is the previous revision) and no KiCad project yet. The KiCad project there carries the stack-up of §4, the D90 and `VBUS` classes, the DF40C-50DP footprint at both ends, the conductor map of §3 as the netlist, the stiffener and bend-zone areas on user layers, and the coupon members C1–C4 as separate boards on the same panel.
+`hardware/hat-flat-cable/` holds the stack-up file (`stackup-v1.toml`) and no KiCad project yet. The KiCad project there carries the stack-up of §4, the D90 and `VBUS` classes, the DF40C-50DP footprint at both ends, the conductor map of §3 as the netlist, the stiffener and bend-zone areas on user layers, and the coupon members C1–C4 as separate boards on the same panel.
 
 ## 20. Sources
 
@@ -278,4 +278,4 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).
 - IPC-2221B, *Generic Standard on Printed Board Design*, conductor current-carrying design equation.
 - Hat-standard interface v2, ADR 0004 and its amendment; RFC 0014, RFC 0015.
-- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`); the film comparison rerun on 2026-12-26 with tools `ee555de`, which models the coverlay under the film as dielectric (before it, 72.3 Ω); v0 was cross-checked on 2026-10-25 with a 2D finite-difference study in this repository, retired on 2026-12-24: its two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).
+- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`); the film comparison run on 2026-12-26 with tools `ee555de`, which models the coverlay under the film as dielectric. The independent finite-difference figures of §10 come from a 2D finite-difference study run 2026-10-25, whose two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).

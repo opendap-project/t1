@@ -48,5 +48,5 @@ Facts the decision relies on:
 - `blk.vdd-cpu` (feature blocks #13): part, inductor, input capacitors, compensation and sense as above; software `ti,tps62870` (`tps6287x`, DKMS). Alternates: the TPS62869 and the FAN53555 leave (other lands); no same-land second source is recorded (the TPS62871Z4WRXSR, 9 A, shares the package).
 - **Quiescent current:** 1.75 mA typical while enabled (≈ 6.7 mW from VSYS_LV), against 4 µA for the TPS62869, in playback and in suspend while vdd_cpu stays on. To measure; the TPS62870 keeps its registers with EN low (p. 20), so a later revision can switch vdd_cpu off in suspend.
 - **Area:** the RXS0016A, two input positions, RZ, CC and CC2 replace the TPS62869 and its sense network; the effect is in [placement v1](../specs/placement-v1.md).
-- **Sourcing (T1-029), 2026-10-28:** TPS62870Z4WRXSR and GRM188R60J476ME15D pass; the XEL4012-920NEC is conditional (no authorized stock read at the distributors; the maker's own channel to be read before the board freezes).
+- **Sourcing (T1-029), 2026-10-28:** TPS62870Z4WRXSR and GRM188R60J476ME15D pass; the XEL4012-920NEC is conditional (to be re-checked before the board freezes).
 - BOM v1 lines 3, 4, 147, the driver and datasheet tables, power tree v0, pinout v1 (the I2C0 note) and feature blocks #13 follow this ADR.

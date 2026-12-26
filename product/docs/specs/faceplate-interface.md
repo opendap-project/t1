@@ -1,6 +1,6 @@
 # Faceplate interface
 
-- **Status:** draft, interface **v1.0** (2026-10-24). Completes the v0 interface: the contacts and their positions are unchanged from pinout v1; the electrical classes, protocol, identification, capabilities, versioning, mechanical parameters and conformance are new. Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
+- **Status:** Draft, interface **v1.0**. Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
 - **Requirements:** T1-003, T1-018 to T1-024, T1-036, T1-043, T1-044, T1-059 to T1-063, T1-087; BRD-027, BRD-048, BRD-049; FPT-, FPK- and FPC- requirements of the three faceplates.
 - **Decisions:** [ADR 0001](../adr/0001-faceplate-interface-lives-in-t1.md) (this spec lives in t1), [ADR 0002](../adr/0002-faceplate-controls-use-hid-over-i2c.md) (HID over I2C), [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md), [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md); [RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md) (pinout by function).
 
@@ -501,37 +501,37 @@ The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 qua
 | FI-M02 | Q1 | Mechanical | z envelope | Nothing in the 1.3 mm gap except the tail; stack within the case's envelope |
 | FI-M03 | Q2 | Mechanical | Anchoring and alignment | Per the case's values (once defined) |
 
-## 10. Changes other repositories need
+## 10. What other repositories carry
 
-Not made here.
+The body's side of this interface is specified in the board repository; the IDs below are the ones the board and faceplate specifications cite.
 
 **Board** (BOM, power tree, pinout, feature blocks):
 
-| # | Change | Why |
-|---|---|---|
-| BC1 | FP_3V3: replace the TPS22919 with a current-limited switch, maximum trip ≤ 0.4 A, minimum trip above the 200 mA budget (BOM line 50, power tree §3, §5) | §2.2, ADR 0005: the TPS22919 limits at 30–900 mA on a hard short and about 3 A on a soft one |
-| BC2 | FP_1V8 and MIC_1V8: current-limited switches, maximum trip ≤ 0.2 A | As BC1 |
-| BC3 | FP_VCI: confirm RK809 LDO4's current limit is ≤ 0.2 A, or add a limit; confirm the RK809-5 OTP state of LDO4 at power-up | §2.2, §2.5 |
-| BC4 | Backlight: keep BL_LEDA ≤ 30 V in every state: a driver with a maximum over-voltage threshold ≤ 30 V (BOM line 51; alternate TPS61160 listed at 26 V, limits and land **UNVERIFIED**; its rectifier and output capacitor re-rated), unless Hirose confirms a DC rating ≥ 40 V. Power tree §4.5 and `blk.fp-backlight`: string forward voltage ≤ 22 V instead of "up to about 10 series LEDs" | §2.3, ADR 0005 |
-| BC5 | Board devicetree: the identity node, `hid-over-i2c` at 0x2C on the faceplate I2C, `hid-descr-addr = <0x0001>`, interrupt `FP_HID_INT_N` level-low, `vdd-supply` FP_3V3, `post-power-on-delay-ms = <20>`, wakeup disabled by default; `blk.fp-controls` software field | §4.1, ADR 0004 |
-| BC6 | I2C3 pull-ups on FP_3V3 sized for 400 kHz with up to 100 pF from the faceplate | §2.1 |
-| BC7 | BOM faceplate lines: the touch faceplate's identity controller (HID over I2C, from FP_3V3); part chosen with faceplate-touch | §3, ADR 0004 |
-| BC8 | Pinout v1 §8 and `blk.fp-connector`: "interface v0" becomes "interface v1"; no contact moves | §7.1 |
+| # | Requirement on the board | Why | Where the board carries it |
+|---|---|---|---|
+| BC1 | FP_3V3 behind a current-limited switch, maximum trip ≤ 0.4 A, minimum trip above the 200 mA budget | §2.2, ADR 0005: a plain load switch such as the TPS22919 limits at 30–900 mA on a hard short and about 3 A on a soft one | BOM line 145 |
+| BC2 | FP_1V8 and MIC_1V8: current-limited switches, maximum trip ≤ 0.2 A | As BC1 | BOM line 146 |
+| BC3 | FP_VCI limited to ≤ 0.2 A and off at the contact until the body enables it, whatever the RK809-5 OTP state of LDO4 | §2.2, §2.5 | BOM lines 99, 146 |
+| BC4 | Backlight: BL_LEDA ≤ 30 V in every state: a driver with a maximum over-voltage threshold ≤ 30 V, unless Hirose confirms a DC rating ≥ 40 V; string forward voltage ≤ 22 V | §2.3, ADR 0005 | BOM line 51 |
+| BC5 | Board devicetree: the identity node, `hid-over-i2c` at 0x2C on the faceplate I2C, `hid-descr-addr = <0x0001>`, interrupt `FP_HID_INT_N` level-low, `vdd-supply` FP_3V3, `post-power-on-delay-ms = <20>`, wakeup disabled by default | §4.1, ADR 0004 | Feature blocks, `blk.fp-controls` |
+| BC6 | I2C3 pull-ups on FP_3V3 sized for 400 kHz with up to 100 pF from the faceplate | §2.1 | BOM (2.2 kΩ to FP_3V3) |
+| BC7 | The touch faceplate's identity controller (HID over I2C, from FP_3V3), its BOM line on the faceplate; part chosen with faceplate-touch | §3, ADR 0004 | faceplate-touch (part open) |
+| BC8 | Board specifications name this interface v1; no contact moves | §7.1 | Pinout v1 §8, `blk.fp-connector` |
 
-**Others:** faceplate-touch: identity controller and firmware, tail per §8, ESD of its touchable surfaces, description; faceplate-classic and faceplate-cassette: the same rules when designed. System: name the description sections for microphones and per-rail faceplate power, and the identity flow of §5.2 in the hardware support spec. Parts-lib: the FH35C sheet still says 44 used and 7 spare (now 46 and 5), and the GT911 sheet's unassigned HID address is now 0x2C. toolkit-verify: the rows of §9. Maintainers: the pid.codes request (§5.1).
+**Others:** faceplate-touch: identity controller and firmware, tail per §8, ESD of its touchable surfaces, description; faceplate-classic and faceplate-cassette: the same rules when designed. System: name the description sections for microphones and per-rail faceplate power, and the identity flow of §5.2 in the hardware support spec. tools `verify`: the rows of §9. Maintainers: the pid.codes request (§5.1).
 
 ## 11. Decision log
 
-All decided on 2026-10-24, D6's default earlier the same day.
+All decided on 2026-10-24.
 
 | # | Decision | Why | Record |
 |---|---|---|---|
-| D1 | Interface v1.0 (Draft); contacts and positions unchanged from pinout v1 | Nothing built to v0; positions already reviewed | §7.1 |
+| D1 | Interface v1.0 (Draft); contacts and positions as pinout v1 | No faceplate was built to the pinout; positions already reviewed | §7.1 |
 | D2 | Signal classes per group, including I2C ≤ 400 kHz with ≤ 100 pF and no faceplate pull-ups, DSI flex 100 Ω ± 10 % | One electrical contract every faceplate can be checked against | §2.1 |
 | D3 | Rail budgets at about 70 % of the derated contact capacity, fault ceilings ≤ 100 % of the rating, enforced by the body | BRD-049; the TPS22919 does not limit to the contact rating | ADR 0005 |
 | D4 | BL_LEDA ≤ 30 V in every state; string ≤ 22 V | Open-string voltage 36–39 V against a 30 V AC rms rating with no stated DC figure | ADR 0005 |
 | D5 | ESD: the body protects every signal contact; the faceplate protects its touchable surfaces; no second TVS on DSI | Each side protects what it exposes; capacitance on the pairs | §2.4 |
-| D6 | Faceplate rails off in suspend by default, body buttons wake, FP_3V3 kept on only for declared wake with the listener's consent; ≤ 100 µA kept-on draw; the controller runs from FP_3V3 alone | Maintainers' decision of 2026-10-24 (board BOM v1.9 item 3); standby budget | §2.6 |
+| D6 | Faceplate rails off in suspend by default, body buttons wake, FP_3V3 kept on only for declared wake with the listener's consent; ≤ 100 µA kept-on draw; the controller runs from FP_3V3 alone | Maintainers' decision of 2026-10-24; standby budget | §2.6 |
 | D7 | Rails tolerate any order; FP_VCI may come first | RK809-5 OTP defaults unknown | §2.5 |
 | D8 | Identity device on every faceplate, I2C 0x2C, descriptor register 0x0001, no reset contact, ready ≤ 20 ms, reset ack ≤ 50 ms | Identification without probing; T1-020 without an EEPROM; `i2c-hid` behaviour | ADR 0004 |
 | D9 | Vendor page 0xFF00 | Ignored by mainline `hid-input`; any other vendor page leaks `*_MISC` events | ADR 0004 |

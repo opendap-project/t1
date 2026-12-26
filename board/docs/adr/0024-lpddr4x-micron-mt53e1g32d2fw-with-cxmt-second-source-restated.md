@@ -26,12 +26,12 @@ Channels checked 2026-10-25; lifecycle as distributors listed it that day. RK356
 | Part | Type, ranks | RK3566 | Lifecycle | Public datasheet | Authorized channel |
 |---|---|---|---|---|---|
 | **Micron MT53E1G32D2FW-046 :C** (IT:C / WT:C / AAT:C) | LPDDR4X/LPDDR4 unified, 1 rank | T/A: WT:B (p. 7), IT:C (p. 20) | Active; `:A` Obsolete | Yes (z42n Rev. C) | Yes (AAT:C in distributor stock; IT:C and WT:C by order) |
-| **CXMT CXDB5CBAM-MA-B** | LPDDR4X, 1 rank | T/A (p. 11) | 3rd generation, no EOL found | Yes (V1.0, LCSC copy) | No franchised distributor; maker channel |
+| **CXMT CXDB5CBAM-MA-B** | LPDDR4X, 1 rank | T/A (p. 11) | 3rd generation, no EOL found | Yes (V1.0, LCSC copy) | No franchised distributor |
 | CXMT CXDB5CCBM-MA-A | LPDDR4X | S/A (`CXDB5CCBM-M*-A`, p. 11) | not stated | No | No franchised distributor |
 | Samsung K4UBE3D4AB-MGCL (today) | LPDDR4X, 2 ranks | T/A (p. 8) | Discontinued | Yes | No authorized channel |
-| SK hynix H9HCNNNCPMMLXR-NEE | LPDDR4X, 2 ranks | S/A [7] (p. 9) | not stated | No (NDA) | Brokers only |
+| SK hynix H9HCNNNCPMMLXR-NEE | LPDDR4X, 2 ranks | S/A [7] (p. 9) | not stated | No (NDA) | No |
 | Kingston B3221XM3BDGVI-U | LPDDR4X | not listed | not stated | No ball map found | Yes |
-| ISSI IS43LQ32K01B-046BLI | LPDDR4/4X | not listed | Active | Link dead (404); the S2A version is "NR" at ISSI | Yes, none in stock |
+| ISSI IS43LQ32K01B-046BLI | LPDDR4/4X | not listed | Active | Link dead (404); the S2A version is "NR" at ISSI | Yes |
 | Alliance AS4C1G32MD4V-046BIN | LPDDR4X | not listed | Discontinued | — | No |
 | FORESEE FLXC2004G-N1 | LPDDR4/4X | T/A (p. 15) | not stated | No | No |
 | Rayson RS1G32LO4D2BDS-53BT | LPDDR4/4X | T/A (p. 16) | not stated | No | No |

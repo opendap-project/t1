@@ -114,6 +114,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/hardware/t1-main-board/pcb/
+      - id: faceplate-interface-current
+        name: faceplate interface data current (interfaces.py check, interfaces tests)
+        entry: sh -c 'python3 interfaces/interfaces.py check && python3 -m unittest discover -s interfaces/tests'
+        language: system
+        pass_filenames: false
+        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout-v1\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/t1-main-board/generator/blocks_faceplate\.py)
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

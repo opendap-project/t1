@@ -8,5 +8,5 @@
 # board's scripts load through hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag).
 
 [consumes]
-libs = "v0.3.15"
+libs = "v0.3.16"
 tools = "v0.5.18"

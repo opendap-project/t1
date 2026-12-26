@@ -150,6 +150,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(hardware/studies/(bga-escape|floorplan)/|docs/specs/floorplan-v1\.md)
+      - id: changelog-current
+        name: component CHANGELOGs current (odw docs changelog --check)
+        entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette --check
+        language: system
+        pass_filenames: false
+        files: ^(board|case|product|faceplates/(touch|classic|cassette))/(docs/(adr|specs)/|CHANGELOG\.md$)
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

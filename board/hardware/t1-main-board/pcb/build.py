@@ -333,11 +333,11 @@ def main():
 
 def rail_nets(nl):
     """The nets PCB-T-02 asks a probe target on: the power tree's rails, the battery path's nets
-    (draw.POWER_PADS, PCB-L-09) and both sides of every measurement link and shunt (their
+    (powerdata.POWER_PADS, PCB-L-09) and both sides of every measurement link and shunt (their
     Constraints name PCB-T-02)."""
-    import draw
-    from sch import RAILS
-    want = (set(RAILS) | set(draw.POWER_PADS)) - {"GND"}
+    sys.path.insert(0, os.path.join(HERE, "..", "generator"))
+    from powerdata import POWER_PADS, RAILS
+    want = (set(RAILS) | set(POWER_PADS)) - {"GND"}
     nets = {n for n in nl.nets if n in want}
     for c in nl.components.values():
         if "PCB-T-02" in c.fields.get("Constraints", "").split():

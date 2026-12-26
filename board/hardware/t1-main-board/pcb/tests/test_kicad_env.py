@@ -12,11 +12,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HW)
 import kicadcli  # noqa: E402
+import consumes  # noqa: E402
 import libsdir  # noqa: E402
 
 # the scripts that start kicad-cli or KiCad's Python, from board/hardware
-SCRIPTS = ["t1-main-board/pcb/build.py", "t1-main-board/pcb/fab.py", "t1-main-board/generator/overlaps.py",
-           "../studies/layout/bga-escape/escape_study/output.py"]
+SCRIPTS = ["t1-main-board/pcb/build.py", "t1-main-board/pcb/fab.py", "../studies/layout/bga-escape/escape_study/output.py"]
 
 
 def runs_without_env(path):
@@ -63,7 +63,7 @@ class KicadEnv(unittest.TestCase):
         os.environ["GIT_DIR"] = "/nonexistent/.git"
         os.environ["GIT_INDEX_FILE"] = "/nonexistent/index"
         try:
-            self.assertTrue(libsdir._git(HW, "rev-parse", "HEAD"))
+            self.assertTrue(consumes._git(HW, "rev-parse", "HEAD"))
         finally:
             os.environ.clear()
             os.environ.update(saved)

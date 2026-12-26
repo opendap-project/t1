@@ -1,16 +1,15 @@
-#!/usr/bin/env python3
-"""Generate the T1 main board's KiCad 10 schematic project from the board's data.
+"""The T1 main board's schematic: the board plugin odw sch generate runs (plugin API 1).
 
-Run from anywhere with Python 3.11 or later:
+    odw sch generate board/hardware/t1-main-board/schematic.toml [--check]
 
-    python3 hardware/t1-main-board/generator/generate.py
-
-Inputs: the pinout (hardware/pinout/pinout.csv), the expander ports (interfaces/soc-balls/expander.toml), the rails (power/rails.toml), the net classes (hardware/rules/netclasses.toml), the
-variant files (hardware/variants/*.toml), libs kicad/ (the release ../component.toml pins, through ODAP_LIBS_DIR:
-hardware/libsdir.py) and the block definitions in this folder (blocks_*.py, parts.py), whose values cite the board documents and data sheets. Outputs, written into hardware/t1-main-board/:
-the .kicad_pro, every .kicad_sch, sym-lib-table, fp-lib-table, the [schematic] table of
-t1-main-board.craft.toml (the craft check configuration), and the project-local library in hardware/lib/.
-Edit the generator, never the outputs, and run it again.
+schematic.toml (beside this folder) names the project and the libraries; this plugin draws the board on the
+engine (tools electronics/schematic/gen, docs/specs/schematic-generator.md) from the board's data: the pinout
+(hardware/pinout/pinout.csv), the expander ports (interfaces/soc-balls/expander.toml), the rails
+(power/rails.toml), the net classes (hardware/rules/netclasses.toml), the variant files (hardware/variants/*.toml)
+and the block definitions in this folder (blocks_*.py, parts.py), whose values cite the board documents and data
+sheets. Outputs, written through the engine into hardware/t1-main-board/: the .kicad_pro, every .kicad_sch,
+sym-lib-table, fp-lib-table, the [schematic] table of t1-main-board.craft.toml (the craft check configuration),
+and the project-local library in hardware/lib/. Edit the plugin, never the outputs, and run it again.
 """
 
 from __future__ import annotations
@@ -19,30 +18,15 @@ import glob
 import os
 import sys
 import tomllib
+import types
 
+import eng
+from powerdata import RAILS
+
+API = 1
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-
-import blocks_audio  # noqa: E402
-import blocks_charger  # noqa: E402
-import blocks_faceplate  # noqa: E402
-import blocks_instr  # noqa: E402
-import blocks_io  # noqa: E402
-import blocks_should  # noqa: E402
-import blocks_shields  # noqa: E402
-import blocks_mem  # noqa: E402
-import blocks_power  # noqa: E402
-import blocks_radio  # noqa: E402
-import blocks_soc  # noqa: E402
-import blocks_usb  # noqa: E402
-import library  # noqa: E402
-import localparts  # noqa: E402
-import overview  # noqa: E402
-from draw import finalize_tables, local_flags  # noqa: E402
-from library import HW, PROJECT as PROJECT_DIR  # noqa: E402
-from project import FP_TABLE, SYM_TABLE, Project, netclasses, project_file  # noqa: E402
-from sch import RAILS, snap  # noqa: E402
-
+PROJECT_DIR = os.path.dirname(HERE)                  # hardware/t1-main-board
+HW = os.path.dirname(PROJECT_DIR)                    # hardware
 
 
 def ddr_order():
@@ -71,6 +55,7 @@ def bus_aliases():
     control lines between the SoC and each block cross the hierarchy as one bus; inside a sheet
     the members keep local labels at their pins. DDR_RESET_N, the DRAM's one reset, rides with
     channel A."""
+    import blocks_instr
     order = sorted(ddr_order().items(), key=lambda kv: kv[1])
     return {"DDR_CHA": [n for n, (g, _) in order if g == 0 and n.endswith("_A") or n.endswith("_A_N")]
             + ["DDR_RESET_N"],
@@ -160,10 +145,48 @@ def variant_files(folder=None):
     return out
 
 
-def main():
+def on_place(block, ref, f, value):
+    """Each placed part's fields after the catalog's: the board's area swaps (parts.area_swap), then its land
+    in the project library when the stock land's silk is under 0.15 mm (pcb/silklands.py, localparts)."""
+    import localparts
+    import silklands
+    from parts import area_swap
+    f = area_swap(block, ref, f, value)
+    if f.get("Footprint"):
+        stock = f["Footprint"]
+        f["Footprint"] = silklands.board_fpid(stock)
+        if f["Footprint"] != stock:
+            localparts.write_silk_land(stock)
+    return f
+
+
+def build(proj, api):
+    eng.bind(api)
+    import parts
+    with open(os.path.join(HW, "bom", "second-sources.toml"), "rb") as fh:
+        second = tomllib.load(fh)["parts"]
+    api.configure(rails=RAILS, second_sources=second, on_place=on_place,
+                  catalog=types.SimpleNamespace(parts=parts.PARTS, fields=parts.fields, compact=parts.compact),
+                  layout_debug=bool(os.environ.get("T1_LAYOUT_DEBUG")))
+    import blocks_audio
+    import blocks_charger
+    import blocks_faceplate
+    import blocks_instr
+    import blocks_io
+    import blocks_mem
+    import blocks_power
+    import blocks_radio
+    import blocks_shields
+    import blocks_should
+    import blocks_soc
+    import blocks_usb
+    import localparts
+    import overview
+    from draw import finalize_tables, local_flags
+    files, library = api.files, api.library
+
     localparts.write()
     variants = variant_files()
-    proj = Project()
     proj.order = ddr_order()
     proj.aliases = bus_aliases()
     root = proj.sheet("t1-main-board.kicad_sch", "root", "Block diagram",
@@ -310,31 +333,27 @@ def main():
     proj.assign_paths()
     overview.draw_root(root)
 
-    for s in proj.sheets:
-        with open(os.path.join(PROJECT_DIR, s.name), "w", encoding="utf-8") as fh:
-            fh.write(proj.render(s))
-    classes, pats = netclasses(os.environ.get("T1_NETCLASSES") or os.path.join(HW, "rules", "netclasses.toml"),
-                               zone_patterns(proj))
-    with open(os.path.join(PROJECT_DIR, "t1-main-board.kicad_pro"), "w", encoding="utf-8") as fh:
-        fh.write(project_file(classes, pats, "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks",
-                              proj.aliases, base_variant()))
-    with open(os.path.join(PROJECT_DIR, "sym-lib-table"), "w", encoding="utf-8") as fh:
-        fh.write(SYM_TABLE)
-    with open(os.path.join(PROJECT_DIR, "fp-lib-table"), "w", encoding="utf-8") as fh:
-        fh.write(FP_TABLE)
-    write_craft_config(proj)
-    # the sheet zones (CRAFT-170, -174): groups, tables, notes, title block and frame apart
-    import overlaps
-    bad = [(s.name, f) for s in proj.sheets for f in overlaps.zones(os.path.join(PROJECT_DIR, s.name))]
-    for name, f in bad:
-        print(f"zones: {name}: {f}")
-    if bad:
-        raise SystemExit(f"generator: {len(bad)} zone collision(s)")
+    api.render(proj)
+    classes, pats = files.netclasses(os.environ.get("T1_NETCLASSES") or os.path.join(HW, "rules", "netclasses.toml"),
+                                     zone_patterns(proj))
+    api.write("t1-main-board.kicad_pro", files.project_file(
+        classes, pats, "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks", proj.aliases, text_variables(),
+        {"unconnected_items": "warning"}))
+    api.write("sym-lib-table", files.sym_table())
+    api.write("fp-lib-table", files.fp_table())
+    write_craft_config(api, proj)
     unused = sorted(set(library.SECOND_SOURCES) - library.SECOND_SOURCES_USED)
     if unused:
         raise SystemExit(f"generator: hardware/bom/second-sources.toml names parts the board does not place "
                          f"(or always overrides): {', '.join(unused)}")
-    print(f"generated {len(proj.sheets)} sheets, {sum(1 for _ in proj.parts)} placed units")
+
+
+def text_variables():
+    """The project's text variables, which libs' drawing sheet shows in the title block (CRAFT-147: the base
+    variant when KiCad's ${VARIANT} is empty)."""
+    return {"OPENDAP_PROJECT": "OpenDAP T1", "OPENDAP_BOARD": "main board", "OPENDAP_LICENCE": "CERN-OHL-S-2.0",
+            "OPENDAP_SOURCE": "github.com/opendap-project/t1", "OPENDAP_BASE_VARIANT": base_variant(),
+            "OPENDAP_KICAD_3DMODELS": "${ODAP_LIBS_DIR}/kicad/3dmodels"}
 
 
 def zone_patterns(proj):
@@ -405,16 +424,14 @@ def auto_sides(proj, root, soc, memories):
                     pin[2] = "right" if max(xs[o.sheet] for o in partners) > cs.x else "left"
 
 
-MARK = "# ---- [schematic]: written by generator/generate.py from the drawn sheets; edit the generator, not below."
+MARK = "# ---- [schematic]: written by generator/board.py from the drawn sheets; edit the generator, not below."
 
 
-def write_craft_config(proj):
+def write_craft_config(api, proj):
     """The [schematic] table of the craft check configuration (rails and each block's interface,
     CRAFT-85, -112), written into t1-main-board.craft.toml below MARK. Everything above MARK (the
     target level and the mirrored blocks) is kept as written by hand."""
-    path = os.path.join(PROJECT_DIR, "t1-main-board.craft.toml")
-    with open(path, encoding="utf-8") as fh:
-        head = fh.read().split(MARK)[0].rstrip("\n")
+    head = api.read("t1-main-board.craft.toml").split(MARK)[0].rstrip("\n")
     lines = [head, "", MARK, "[schematic]",
              "rails = [" + ", ".join(f'"{r}"' for r in RAILS) + "]",
              'netclasses = "../rules/netclasses.toml"', ""]
@@ -424,8 +441,4 @@ def write_craft_config(proj):
             names = [p[0] for p in cs.pins]
             lines += ["[[schematic.block]]", f'id = "{s.role}"',
                       "interface = [" + ", ".join(f'"{x}"' for x in names) + "]", ""]
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines))
-
-if __name__ == "__main__":
-    main()
+    api.write("t1-main-board.craft.toml", "\n".join(lines))

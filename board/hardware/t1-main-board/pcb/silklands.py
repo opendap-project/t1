@@ -27,11 +27,13 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "generator"))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
 
+import consumes  # noqa: E402  board/hardware: the releases the board pins
 import libtable  # noqa: E402
-import sexpr  # noqa: E402
 from silkgeom import circle_keep, line_keep  # noqa: E402
+
+sexpr = consumes.core_kicad("sexpr")   # tools' core/kicad reader at the pinned tools release (Python 3.9)
 
 WIDTH = 0.15            # CRAFT-05; the fab's legend minimum
 CLEARANCE = 0.15        # CRAFT-07, silk to pads
@@ -43,6 +45,29 @@ STROKES = ("fp_line", "fp_circle", "fp_arc", "fp_rect", "fp_poly")
 USED = {}               # local land name -> stock fpid, filled by board_fpid for the generator
 
 _ITEM = re.compile(r"\((fp_line|fp_circle|fp_arc|fp_rect|fp_poly|pad)[\s(]")
+
+
+def _balanced(text, start):
+    """The end index (exclusive) of the S-expression that opens at text[start]: one form's extent in a land's
+    text, which the reader has no call for."""
+    depth, i, instr = 0, start, False
+    while i < len(text):
+        c = text[i]
+        if instr:
+            if c == "\\":
+                i += 1
+            elif c == '"':
+                instr = False
+        elif c == '"':
+            instr = True
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise ValueError("unbalanced S-expression")
 
 
 def _num(v):
@@ -70,7 +95,7 @@ def _items(text):
         elif c == "(":
             m = _ITEM.match(text, i) if depth == 1 else None
             if m:
-                end = sexpr.balanced(text, i)
+                end = _balanced(text, i)
                 out.append((m.group(1), i, end, sexpr.parse(text[i:end])))
                 i = end
                 continue

@@ -11,9 +11,11 @@ import sys
 from dataclasses import dataclass, field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "generator"))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
 
-import sexpr  # noqa: E402  (the generator's reader; Python 3.9 compatible)
+import consumes  # noqa: E402  board/hardware: the releases the board pins
+
+sexpr = consumes.core_kicad("sexpr")   # tools' core/kicad reader at the pinned tools release (Python 3.9)
 
 
 @dataclass

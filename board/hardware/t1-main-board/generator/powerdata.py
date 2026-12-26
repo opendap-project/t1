@@ -56,3 +56,7 @@ RAIL_ROWS = [[r["name"]] + [r[f] for f in TABLE_FIELDS]
 BUCKS = [(b["number"], b["sw_pin"], b["fb_pin"], b["output"], b["feedback"], list(b["output_caps"]))
          for b in DATA["pmic"]["buck"]]
 LDOS = {ldo["pin"]: ldo.get("rail") for ldo in DATA["pmic"]["ldo"]}
+
+# Power-path nets besides the rails (PCB-L-09: the pack side of the fuse and BAT): no test pad on them, and
+# pcb/build.py asks a probe target on each (PCB-T-02, ADR 0028)
+POWER_PADS = {"BAT_P", "BAT_F", "VBAT", "BAT_N"}

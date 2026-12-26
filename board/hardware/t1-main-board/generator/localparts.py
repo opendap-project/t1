@@ -14,9 +14,10 @@ from __future__ import annotations
 import os
 import sys
 
+import eng
 import library
-from library import HW
-from sexpr import n, q
+
+n, q = eng.api.sx.n, eng.api.sx.q
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pcb"))
 import courtyards  # noqa: E402  (pcb/courtyards.py: IPC-7351 level C chip courtyards)
@@ -24,8 +25,9 @@ import libtable  # noqa: E402  (pcb/libtable.py: the stock library's folder)
 import shields  # noqa: E402  (pcb/shields.py: the frames of ../shields.toml)
 import silklands  # noqa: E402  (pcb/silklands.py: silk at 0.15 mm, clear of the pads, CRAFT-05 and -07)
 
-SYM_PATH = os.path.join(HW, "lib", "symbols", "T1_Main_Board.kicad_sym")
-FP_DIR = os.path.join(HW, "lib", "footprints", "T1_Main_Board.pretty")
+# outputs, relative to the project folder (schematic.toml's), written through the engine (api.write)
+SYM_PATH = "../lib/symbols/T1_Main_Board.kicad_sym"
+FP_DIR = "../lib/footprints/T1_Main_Board.pretty"
 
 
 def _eff(hide=False, justify=None):
@@ -108,8 +110,7 @@ def with_model(text, name):
 
 def _fp(name, text):
     text = silklands.normalise(text)
-    with open(os.path.join(FP_DIR, name + ".kicad_mod"), "w", encoding="utf-8") as fh:
-        fh.write(with_model(text, name) if name.startswith("Shield_Frame_") else text)
+    eng.api.write(FP_DIR + "/" + name + ".kicad_mod", with_model(text, name) if name.startswith("Shield_Frame_") else text)
 
 
 _SILK_WRITTEN = set()
@@ -131,19 +132,19 @@ def level_c_lands():
 
 
 def write():
-    os.makedirs(os.path.dirname(SYM_PATH), exist_ok=True)
-    with open(SYM_PATH, "w", encoding="utf-8") as fh:
-        fh.write('(kicad_symbol_lib (version 20251024) (generator "t1-main-board-generator") (generator_version "10.0")\n'
-                 + shield_frame() + "\n)\n")
-    os.makedirs(FP_DIR, exist_ok=True)
+    eng.api.write(SYM_PATH, '(kicad_symbol_lib (version 20251024) (generator "t1-main-board-generator") '
+                  '(generator_version "10.0")\n' + shield_frame() + "\n)\n")
     for stock in level_c_lands():
         lib, name = stock.split(":", 1)
         with open(os.path.join(libtable.expand("${KICAD10_FOOTPRINT_DIR}"), lib + ".pretty", name + ".kicad_mod"),
                   encoding="utf-8") as fh:
             _fp(name, courtyards.level_c(fh.read()))
-    for old in os.listdir(FP_DIR):             # a frame whose size changed leaves no stale land
-        if old.startswith("Shield_Frame_"):
-            os.remove(os.path.join(FP_DIR, old))
-    for f in shields.frames():
+    frames = shields.frames()
+    for f in frames:
         _fp(f["footprint"], shield_frame_fp(f))
+    keep = {f["footprint"] + ".kicad_mod" for f in frames}
+    real = eng.api.source(FP_DIR)
+    for old in sorted(os.listdir(real) if os.path.isdir(real) else []):  # a frame whose size changed leaves no stale land
+        if old.startswith("Shield_Frame_") and old not in keep:
+            eng.api.remove(FP_DIR + "/" + old)
     library.reset_local()

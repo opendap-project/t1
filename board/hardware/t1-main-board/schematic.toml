@@ -1,0 +1,20 @@
+# The T1 main board's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the board
+# plugin, generator/board.py, which draws every sheet from the board's data.
+#   odw sch generate board/hardware/t1-main-board/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/board.py"
+
+[project]
+name = "t1-main-board"
+namespace = "2f7c0a52-5b9e-4c51-9a3e-7d1f3c0b2a11"   # every uuid of the project derives from it
+date = "2026-10-25"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["Device", "power", "Connector", "Mechanical", "Transistor_FET", "Diode", "Switch"]
+local = "T1_Main_Board"
+local_symbols = "../lib/symbols/T1_Main_Board.kicad_sym"
+fp_stock = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "TestPoint", "NetTie", "Package_SON",
+            "Package_TO_SOT_SMD", "Diode_SMD", "Fuse", "Button_Switch_SMD", "Fiducial"]

@@ -1,14 +1,17 @@
-"""The overview sheets (root block diagram, power, interconnect) and the placement of sheet symbols."""
+"""The overview sheets (root block diagram, power, interconnect); the placement of sheet symbols is the
+engine's (api.layout: reading_order, layout_rows, check_reading, layout_column)."""
 
 from __future__ import annotations
 
-import os
-
-from sch import RAILS as RAILS_ORDER, snap
+import eng
 from draw import corner_notes
 from powerdata import RAIL_ROWS  # power/rails.toml
-from sexpr import n, q
 from sch import uid
+
+_layout = eng.api.layout
+n, q = eng.api.sx.n, eng.api.sx.q
+reading_order, layout_rows = _layout.reading_order, _layout.layout_rows
+check_reading, layout_column = _layout.check_reading, _layout.layout_column
 
 
 def draw_power(s):
@@ -73,133 +76,8 @@ def draw_interconnect(s):
     ], w=129.54)
 
 
-BAND = 25.4   # the page-order check reads the root in bands of this height, then left to right (CRAFT-111)
-CLEAR = 5.08  # clearance of every symbol, label and file name from the frame and the title block
-
-
-def reading_order(rows):
-    """The root's blocks in the order the diagram reads (CRAFT-111): row by row; inside a row,
-    stack level by stack level, left to right. Page numbers are given in this order before
-    anything is drawn, and layout_rows() then places the symbols so the plot reads the same way."""
-    out = []
-    for _title, items in rows:
-        cols = [it if isinstance(it, list) else [it] for it in items]
-        for k in range(max(len(c) for c in cols)):
-            out += [c[k] for c in cols if len(c) > k and c[k] is not None]
-    return out
-
-
-def _band(y):
-    return round(y / BAND)
-
-
-def layout_rows(sheet, rows, x0=25.4, y0=25.4, gap=5.08, hgap=5.08, head=3.81, width_step=7.62):
-    """Place sheet symbols in titled rows, left to right in reading order (CRAFT-111). A row item
-    is a sheet or a list of sheets stacked in one column. Each symbol is spaced by the text its
-    outside labels and its top pins take (cs.ext), so no label meets a neighbour or a heading.
-
-    Equivalent boxes look alike: every box in a stacked column takes the column's width, and
-    widths come in steps of width_step. Every stack level of every row sits in a band of its own
-    (BAND), so the plot reads in the page order whatever the boxes' heights. The layout fails
-    (SystemExit) instead of letting a symbol, label or file name reach the frame or the title
-    block. Returns the bottom y of the last row; the headings are kept in sheet.headings.
-
-    A column may leave a stack level empty (None): its next box sits in the next band, below a
-    shorter neighbour's level or the notes box (draw_root checks the notes against every box)."""
-    from draw import frame, tb_box, MARGIN
-    W, H = frame(sheet)
-    tx0, ty0, _, _ = tb_box(sheet)
-    x_max, y_max = W - MARGIN - CLEAR, H - MARGIN - CLEAR
-    by = {cs.sheet: cs for cs in sheet.children}
-    sheet.headings = []
-    y = y0
-    last_band = None
-    for title, items in rows:
-        cols = [[by[s] if s is not None else None for s in (it if isinstance(it, list) else [it])] for it in items]
-        for col in cols:
-            w = max(cs.w for cs in col if cs is not None)
-            w = snap(width_step * -(-round(w / width_step, 6) // 1)) if w > 30.48 else w
-            for cs in col:
-                if cs is not None:
-                    cs.w = w
-        sheet.headings.append((title, x0, y))
-        top = snap(y + head + max(c[0].ext["top"] for c in cols if c[0] is not None))
-        # stacked symbols share one line per stack level across the row; each level in a band of
-        # its own, below the previous level's band
-        lines = []
-        for k in range(max(len(c) for c in cols)):
-            ln = top if k == 0 else snap(max(lines[k - 1] + 2.54 + (c[k - 1].h if c[k - 1] else 0.0) + 5.08
-                                              + (c[k].ext["top"] if c[k] else 0.0) for c in cols if len(c) > k))
-            while last_band is not None and _band(ln + 2.54) <= last_band:
-                ln = snap(ln + 1.27)
-            lines.append(ln)
-            last_band = _band(ln + 2.54)
-            if os.environ.get("T1_LAYOUT_DEBUG"):
-                print(f"layout: root row {title[:20]!r} level {k}: line {ln:.1f}")
-        x = x0
-        placed = []
-        for col in cols:
-            le = max(cs.ext["left"] for cs in col if cs is not None)
-            re_ = max(cs.ext["right"] for cs in col if cs is not None)
-            w = next(cs.w for cs in col if cs is not None)
-            cx = snap(x + le)
-            if cx + w + re_ > x_max:
-                raise SystemExit(f"generator: row {title!r} does not fit the root sheet")
-            for k, cs in enumerate(col):
-                if cs is None:
-                    continue
-                cs.x, cs.y = cx, snap(lines[k] + 2.54)   # sheet name above
-                cy = cs.y + cs.h + 5.08                    # file name below the box
-                # the frame, and the title block in the lower right corner
-                bottom = ty0 - CLEAR if cs.x + w + re_ > tx0 - CLEAR else y_max
-                if cy > bottom:
-                    raise SystemExit(f"generator: {cs.sheet.name} reaches y {cy:.1f} mm on the root, "
-                                     f"below {bottom:.1f} mm (frame or title block)")
-            placed.append((col, cy))
-            if os.environ.get("T1_LAYOUT_DEBUG"):
-                print(f"layout: root column at x {cx:.1f}: le {le:.1f} w {w:.1f} re {re_:.1f}: "
-                      + ", ".join(cs.sheet.name.split(".")[0] for cs in col if cs is not None))
-            x = cx + w + re_ + hgap
-        y = snap(max(cy for _, cy in placed) + gap)
-    return y
-
-
-def check_reading(sheet):
-    """The page numbers equal the order the plot reads in (the page-order check's own key)."""
-    on = sorted(sheet.children, key=lambda cs: (_band(cs.y), cs.x))
-    pages = [int(cs.sheet.page) for cs in on]
-    if pages != sorted(pages):
-        raise SystemExit("generator: the root reads in a different order than its page numbers: "
-                         + ", ".join(f"{cs.sheet.name}:{cs.sheet.page}" for cs in on))
-
-
-def layout_column(parent, start=30.48, x=25.4, y_max=180.0):
-    """Sub-sheets in columns from the left, each below the previous one's file name and above the
-    next one's top pins; a new column starts when the next symbol would pass y_max."""
-    y, cols, col = start, [], []
-    for cs in parent.children:
-        need = cs.ext["top"] + 2.54 + cs.h
-        if col and y + need > y_max:
-            cols.append(col)
-            col, y = [], start
-        y = snap(y + cs.ext["top"] + 2.54)
-        col.append((cs, y))
-        y += cs.h + 7.62
-    cols.append(col)
-    for col in cols:
-        le = max(cs.ext["left"] for cs, _ in col)
-        for cs, cy in col:
-            cs.x, cs.y = snap(x + le), cy
-        x = snap(x + le + max(cs.w for cs, _ in col) + max(cs.ext["right"] for cs, _ in col) + 7.62)
-
-
 def draw_root(root):
-    for title, x, y in root.headings:
-        root.text(title, x, y, size=2.54)
-    # the notes sit at the right end of the second row, clear of its symbols, so the bottom row
-    # keeps the space above the title block for blocks
-    from draw import frame, MARGIN
-    notes_y = root.headings[1][2] + 5.08
+    """The root's headings and its notes (the engine's layout.draw_root)."""
     lines = [
         "1. Reading order: overviews first, then blocks left to right as power and signals flow;",
         "   page numbers follow it (CRAFT-111). The SoC's sub-sheets follow the SoC.",
@@ -208,14 +86,4 @@ def draw_root(root):
         "   project's bus aliases (DDR_CHA, DDR_CHB, EMMC); their members keep their names.",
         "3. Every block in use has a sheet; a net with a single pin by design ends in a local label.",
     ]
-    corner_notes(root, w=99.06, y=notes_y, right=frame(root)[0] - MARGIN - CLEAR, lines=lines)
-    # a box in an empty stack level (layout_rows) may sit below the notes, never on them
-    from draw import G
-    h = G * -(-((len(lines) + 1) * 2.03 + 3.81) // G)      # as corner_notes sizes the box
-    nx1 = frame(root)[0] - MARGIN - CLEAR
-    nx0, ny0, ny1 = nx1 - 99.06, notes_y, notes_y + h
-    for cs in root.children:
-        bx0, by0 = cs.x - cs.ext["left"], cs.y - 3.81 - cs.ext["top"]
-        bx1, by1 = cs.x + cs.w + cs.ext["right"], cs.y + cs.h + 5.08
-        if bx0 < nx1 and bx1 > nx0 and by0 < ny1 and by1 > ny0:
-            raise SystemExit(f"generator: {cs.sheet.name} meets the root notes")
+    _layout.draw_root(root, lines)

@@ -139,8 +139,8 @@ repos:
         pass_filenames: false
         files: ^board/(hardware/bom/|hardware/variants/|hardware/t1-main-board/.*\.kicad_sch)
       - id: board-generator-golden
-        name: main board generator reproduces its golden (unittest, pinned libs)
-        entry: python3 -m unittest discover -s board/hardware/t1-main-board/generator/tests
+        name: main board schematic current (odw sch generate --check, pinned libs and tools)
+        entry: odw sch generate board/hardware/t1-main-board/schematic.toml --check
         language: system
         pass_filenames: false
         files: ^(board/(hardware/|power/|interfaces/|component\.toml)|interfaces/)

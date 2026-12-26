@@ -257,7 +257,7 @@ def main(argv=None):
         sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "t1-main-board", "generator"))
         import plan  # noqa: E402
         from parts import RAILS_0201  # noqa: E402
-        from sch import RAILS  # noqa: E402
+        from powerdata import RAILS  # noqa: E402
         rails = {r: None for r in RAILS}
         rails.update(RAILS_0201)
         fp_dirs = [os.environ.get("KICAD10_FOOTPRINT_DIR", "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"),

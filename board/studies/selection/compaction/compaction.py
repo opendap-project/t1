@@ -20,7 +20,7 @@ Families, each checked against the design's stresses with the rules of candidate
 
 A candidate's verdict is the worst of its gates: pass, conditional or fail. The chosen part of a
 position is the lowest one that does not fail (then the lowest DCR); the current part stays when no
-candidate is lower. Availability and cost are not here: `odapkit parts matrix` reads them, privately,
+candidate is lower. Availability and cost are not here: `odw parts matrix` reads them, privately,
 and this file carries only the outcome per part (`sourcing`).
 """
 

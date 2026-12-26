@@ -115,7 +115,7 @@ Computed with `odw stackup design` and `check` on `hardware/hat-flat-cable/stack
 
 IDs HFC-01 and HFC-03 are retired and not reused.
 
-- The width term dominates; the arithmetic worst case lies outside ±10 %, which `odapkit stackup` reports as a warning: the fab's width compensation (±7 % above 50 Ω, [P5]) and the coupon (C1) hold it, as the stack-up method sets out. One parameter at a time: DK ±5 % gives 87.9–92.4 Ω, width ±10 µm 84.5–96.2 Ω, dielectric thickness ±10 % 85.5–94.1 Ω. The order names L2 as the signal layer and L1 and L4 as its references, with L3 void under the pair band (a custom impedance request, **UNVERIFIED** as a standard fab case).
+- The width term dominates; the arithmetic worst case lies outside ±10 %, which `odw stackup` reports as a warning: the fab's width compensation (±7 % above 50 Ω, [P5]) and the coupon (C1) hold it, as the stack-up method sets out. One parameter at a time: DK ±5 % gives 87.9–92.4 Ω, width ±10 µm 84.5–96.2 Ω, dielectric thickness ±10 % 85.5–94.1 Ω. The order names L2 as the signal layer and L1 and L4 as its references, with L3 void under the pair band (a custom impedance request, **UNVERIFIED** as a standard fab case).
 - 85 µm drawn, and the product rule's −5 % minimum of 80.8 µm, stay above the `pcbway-flex` 3 mil (76.2 µm) track minimum: the composed rules pass the pairs with no product override of the fab's minimum (§13).
 - Propagation: effective DK 3.42, 6.17 ps/mm (`odw stackup check`).
 - Matching on the cable: within each pair ≤ 0.1 mm (HFC-05 [Q1]), met by construction (straight, parallel). ID HFC-06 is retired and not reused.
@@ -243,7 +243,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (§4); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
 4. The USB 3 Gen 1 channel budget through the full path, with the DF40 and the pogo field measured (C2, C3).
 5. Route, length and width from the case (§15).
-6. Replace the assumed DK, etch and corner ranges in `stackup.toml` with the fab's answer and rerun `odapkit stackup check` before the net classes freeze.
+6. Replace the assumed DK, etch and corner ranges in `stackup.toml` with the fab's answer and rerun `odw stackup check` before the net classes freeze.
 
 ## 17. Board side
 

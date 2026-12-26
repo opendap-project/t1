@@ -92,7 +92,7 @@ id = "v0-04"
 area = "I0 part"
 conditions = ["Q1"]
 case = "Simulation model available and its hash recorded"
-expected = "`odapkit sim fetch` succeeds or the block's checks are marked blocked"
+expected = "`odw sim fetch` succeeds or the block's checks are marked blocked"
 status = "open"
 levels = ["I0"]
 

@@ -1,4 +1,4 @@
-# Craft check configuration of the T1 main board (odapkit craft check),
+# Craft check configuration of the T1 main board (odw craft check),
 # format in the tools repository, hardware/tools/pcb-craft-check.py.
 #
 # Prototype 1 targets Q1 (RFC 0010; board docs/specs/pcb-design-constraints.md).

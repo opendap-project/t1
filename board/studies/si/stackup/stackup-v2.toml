@@ -2,10 +2,10 @@
 #
 # Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup.md): an eight-layer
 # HDI 2+4+2 candidate with one full-layer ground, from the zoned layer-count exploration
-# (`odapkit stackup explore explore-zoned.toml`), kept as an input of the layer-count studies and
+# (`odw stackup explore explore-zoned.toml`), kept as an input of the layer-count studies and
 # of the bga-escape study's `z8` stack. Every thickness, copper weight and Dk here is the fab's
 # published data or a stated assumption (sources: docs/specs/stackup.md, Sources). Checked with tools' hardware/
-# `odapkit stackup check studies/si/stackup/stackup-v2.toml`; format in tools hardware/
+# `odw stackup check studies/si/stackup/stackup-v2.toml`; format in tools hardware/
 # docs/specs/stackup-method.md.
 #
 # Layers top (front, faceplate side, +z) to bottom (back, battery side, the SoC). Thicknesses in

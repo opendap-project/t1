@@ -55,7 +55,7 @@ above the falling point), at VL 1.66 and 1.94 V and both MCLK_1V8 limits, as in 
 
 ## Results (2026-10-24, ngspice 47)
 
-`odapkit sim run studies/spice/mclk-divider`: 20 checks pass, none fail.
+`odw sim run studies/spice/mclk-divider`: 20 checks pass, none fail.
 
 | Quantity, worst over corners | Value | Limit |
 |---|---|---|
@@ -107,7 +107,7 @@ under 10 mm.
 | `xo-calibration.cir` | Check of the "bound" oscillator model against the catalogue's 6 ns into 15 pF (same as the attenuator study). |
 | `run.py` | Runs the corner set (48 + 72 cases), prints the tables or `--json`; `NAME=value` overrides netlist parameters. |
 | `budget.py` | Phase-noise and jitter budget against DS1156F2 Figure 4-11; `--json` for the checks. |
-| `checks.toml` | Regression checks for `odapkit sim`. |
+| `checks.toml` | Regression checks for `odw sim`. |
 | `.spiceinit` | ngspice start-up file (no compatibility mode: no vendor model). |
 
 ## Run
@@ -120,7 +120,7 @@ JOBS=2 uv run run.py              # 120 cases, under a minute
 uv run run.py --json
 uv run run.py RS=33 TDB=140p      # exploration
 uv run budget.py
-odapkit sim run .                 # the regression checks
+odw sim run .                 # the regression checks
 ```
 
 Results go to `results/` (not committed); a case already in `results/` is not run again.

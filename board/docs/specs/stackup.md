@@ -2,7 +2,7 @@
 
 - **Status:** Draft v3 (2026-10-25). **Approved by the maintainers on 2026-10-25**, with the nine trades of §0.1. The maintainers' rule for the layer count: *fewer layers is better; the layers that are needed in the end are fine* (PCB-S-03). **The stack is to be confirmed by the fab's DFM review**; nothing here is laid out or measured.
 - **Version:** 3
-- **Machine-readable copy:** [`../../hardware/stackup/stackup-v3.toml`](../../hardware/stackup/stackup-v3.toml), computed and checked with `odapkit stackup design`, `check` and `coupling` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics), [stackup method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)); a change edits the TOML, reruns the check and then this page.
+- **Machine-readable copy:** [`../../hardware/stackup/stackup-v3.toml`](../../hardware/stackup/stackup-v3.toml), computed and checked with `odw stackup design`, `check` and `coupling` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics), [stackup method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)); a change edits the TOML, reruns the check and then this page.
 - **Inputs:** [floorplan v1](floorplan.md) (zones; its layer references follow this page); [PCB design constraints](pcb-design-constraints.md) v0.15; the [BGA escape study](../../studies/layout/bga-escape/README.md) (escape, decoupling and core planes on this stack); the fab's published stack-up, material and capability data ([Sources](#sources)).
 
 ## 0. Summary
@@ -98,7 +98,7 @@ L5 is ground under every zone: the full-layer ground. L2 is ground under every z
 
 ### 4.4 Crosstalk on L4 (trade 7)
 
-L4 lies 430 µm under L3 and 90 µm over L5, so two traces on it couple more at a given spacing than on an inner layer between two near grounds. Near-end coefficient Kb of two SE50 traces (102.5 µm) on L4, `odapkit stackup coupling` on the `[[coupling]]` cases of the TOML:
+L4 lies 430 µm under L3 and 90 µm over L5, so two traces on it couple more at a given spacing than on an inner layer between two near grounds. Near-end coefficient Kb of two SE50 traces (102.5 µm) on L4, `odw stackup coupling` on the `[[coupling]]` cases of the TOML:
 
 | Spacing (edge to edge) | Offset centre to centre | Kb |
 |---|---|---|
@@ -123,7 +123,7 @@ The core routes on L4 and L6, with low-speed nets on L1 between the decoupling c
 
 ## 5. Trace geometry per class
 
-Computed with `odapkit stackup design`, checked with `check` (2D quasi-static field solver; etch and fab corners assumed as v1). Widths drawn; gaps edge to edge.
+Computed with `odw stackup design`, checked with `check` (2D quasi-static field solver; etch and fab corners assumed as v1). Widths drawn; gaps edge to edge.
 
 | Geometry | Net classes | Layer (reference) | Target | Width | Gap | Z (solver) | ε_eff | Delay ps/mm |
 |---|---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 Usage (from this folder):
     uv run budget.py           # table
-    uv run budget.py --json    # one JSON object per line, for odapkit sim checks
+    uv run budget.py --json    # one JSON object per line, for odw sim checks
 
 Sources (every input is a datasheet value or a stated estimate):
   - Mask: CS43198 DS1156F2 Figure 4-11 p. 35, read from the plot: -95 dBc/Hz at 100 Hz falling

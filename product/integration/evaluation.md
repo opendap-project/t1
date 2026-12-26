@@ -43,7 +43,7 @@ Of the 0 cases passed:
 | v0-01 |  | Q1 | Footprint against the manufacturer's drawing (pads, courtyard, pin 1, 3D model height) | Matches; reviewed by a second reading | — | — | open | I0 |
 | v0-02 |  | Q1 | Symbol pin map against the datasheet pin table | Matches; Manufacturer and MPN fields (PCB-T-05) | — | — | open | I0 |
 | v0-03 |  | Q1 | Lifecycle and second source recorded | In the part's libs generator data (PLIB-003) and its board BOM line; T1-028, T1-029 | — | — | open | I0 |
-| v0-04 |  | Q1 | Simulation model available and its hash recorded | `odapkit sim fetch` succeeds or the block's checks are marked blocked | — | — | open | I0 |
+| v0-04 |  | Q1 | Simulation model available and its hash recorded | `odw sim fetch` succeeds or the block's checks are marked blocked | — | — | open | I0 |
 
 ## I1 block
 

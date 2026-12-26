@@ -96,7 +96,7 @@ The thinner 0.116 mm stack (25 µm adhesiveless PI) would need DSI traces near 3
 | FFX-16 [Q2] | Impedance check | TDR on a coupon of the production panel | Interface FI-E11 |
 
 - Assumptions (in the stack-up file): adhesive DK 3.5, a 6 µm etch reduction on the 24 µm outer copper, the coverlay pressed onto L1 (its adhesive fills the gaps between the traces) with the mean DK 3.41 of its polyimide and adhesive. The coverlay is modelled pressed onto L1, not as a conformal mask, which gives the 89 µm width. 89 µm stays above the fab rule set's 3 mil (76.2 µm) track with margin for the etch.
-- The prototype fab controls flex impedance to ±7 % above 50 Ω [P5] by adjusting the width; the arithmetic worst case is outside ±10 %, which `odapkit stackup` reports as a warning that the fab's compensation and the coupon (FFX-16) absorb.
+- The prototype fab controls flex impedance to ±7 % above 50 Ω [P5] by adjusting the width; the arithmetic worst case is outside ±10 %, which `odw stackup` reports as a warning that the fab's compensation and the coupon (FFX-16) absorb.
 - The panel uses one lane at about 337 Mb/s (BOM line 81). The flex is drawn to the interface's class so a later faceplate revision with more lanes can reuse the method; the touch flex routes only clock and lane 0.
 - **No EMI film over the DSI pairs** (FFX-17 [Q1]): on this stack an 18 µm film on the top coverlay takes the pair from 100 to 54.7 Ω (computed; an independent finite-difference solver gives 54.6–56.0 Ω for an 85 µm pair on the same stack) and the finished flex to 0.186 mm. If a film is ever needed it is designed in with its own geometry.
 

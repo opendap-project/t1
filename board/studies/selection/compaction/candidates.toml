@@ -1,6 +1,6 @@
 # Compaction study of the T1 main board (2026-10-27): the candidates and the design stresses the
 # matrix tool (compaction.py) checks. Every value cites its source. The sourcing check (T1-029) is
-# run with `odapkit parts matrix` and kept privately; its outcome per candidate is `sourcing`.
+# run with `odw parts matrix` and kept privately; its outcome per candidate is `sourcing`.
 
 [rules]
 # BRD-049 margins as the power tree v0 §4.10 applies them to every inductor: the design peak at

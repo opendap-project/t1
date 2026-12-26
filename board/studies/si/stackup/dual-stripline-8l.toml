@@ -5,7 +5,7 @@
 #
 # Not a stackup of the board: stackup v2's cross-section with L3 and L4 both as routing layers
 # between the L2 and L5 grounds (a dual stripline, the zoned method's role D), solved with
-# tools' hardware/ `odapkit stackup design` and `odapkit stackup coupling`. It gives the
+# tools' hardware/ `odw stackup design` and `odw stackup coupling`. It gives the
 # impedance on the shared layers and the near-end (backward) crosstalk coefficient Kb between a
 # trace on L3 and one on L4, the number a zone needs before it routes fast classes on both
 # Dielectrics and Dk as stackup-v2.toml.

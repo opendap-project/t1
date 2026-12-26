@@ -18,7 +18,7 @@ The matrix tool behind [placement v1](../../../docs/specs/placement.md) §4 deci
 | 0201 decoupling | 100 nF on a rail of at most half the 0201 part's 10 V rating, in the core, I/O or radio zone; the audio zone keeps its parts (T1-040) | The sheets' rule "rated at least twice the rail"; ADR 0016 item 3 (the part under the BGA) |
 | Test pads | 0.8 mm on signal nets, 1.0 mm on power and ground nets | PCB-D-06 ([JD]) |
 
-Availability and cost are read by `odapkit parts matrix` and kept privately; `candidates.toml` carries only each part's outcome (`sourcing`: pass, conditional, fail, or open when no channel the matrix reads lists a line its maker sells in its own store; open ranks as conditional and is closed before the BOM freeze).
+Availability and cost are read by `odw parts matrix` and kept privately; `candidates.toml` carries only each part's outcome (`sourcing`: pass, conditional, fail, or open when no channel the matrix reads lists a line its maker sells in its own store; open ranks as conditional and is closed before the BOM freeze).
 
 ## Run
 

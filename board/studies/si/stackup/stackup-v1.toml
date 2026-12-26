@@ -3,7 +3,7 @@
 # Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup.md): a ten-layer HDI 2+6+2
 # candidate, kept as an input of the layer-count studies. Every thickness, copper weight and Dk here
 # is the fab's published data or a stated assumption (sources: docs/specs/stackup.md, Sources).
-# Checked with tools' hardware/ `odapkit stackup check studies/si/stackup/stackup-v1.toml`;
+# Checked with tools' hardware/ `odw stackup check studies/si/stackup/stackup-v1.toml`;
 # format in tools hardware/ docs/specs/stackup-method.md.
 #
 # The D85 classes and the PCIE_85D, PCIE_REFCLK_100D and HAT_EXT_100D names in the D100 classes

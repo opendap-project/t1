@@ -35,7 +35,7 @@ In the summary, priority is the requirement's own (must / should) as recorded in
 
 Field order follows RFC 0011 §1. "Holds" lists the swap classes the interface takes without touching the rest of the board; "Revision" lists those that need a new block revision. Devicetree compatibles are those named in the BOM; the H2 component record is a component entry of `opendap.device-description/v1` carrying the block ID (RFC 0011 §5, system row).
 
-Every record whose block has a devicetree node names it in its Software row (`` `<label>` node ``): the mainline RK3566 labels (`sdhci`, `sdmmc0`, `sdmmc1`, `uart0`, `i2c3`, `dsi0`, `pdm`, `usb_host1_xhci`) and the board devicetree's labels; `odapkit variant apply` disables these nodes for an unfitted block. The absent-state pulls of `blk.rp2354` and `blk.hpa-rails` sit on the host side (`blk.soc-vccio-b`), so they stay when the block is not fitted; `blk.cover-detect` relies on the SoC ball's own reset pull-down.
+Every record whose block has a devicetree node names it in its Software row (`` `<label>` node ``): the mainline RK3566 labels (`sdhci`, `sdmmc0`, `sdmmc1`, `uart0`, `i2c3`, `dsi0`, `pdm`, `usb_host1_xhci`) and the board devicetree's labels; `odw variant apply` disables these nodes for an unfitted block. The absent-state pulls of `blk.rp2354` and `blk.hpa-rails` sit on the host side (`blk.soc-vccio-b`), so they stay when the block is not fitted; `blk.cover-detect` relies on the SoC ball's own reset pull-down.
 
 Two groups share a boundary rule:
 

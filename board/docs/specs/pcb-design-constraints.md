@@ -1,6 +1,7 @@
 # Main board PCB design constraints
 
 - **Status:** Draft. Nothing here is laid out or measured yet.
+- **Version:** 0.21
 - **Structure:** sections by category; each row has an ID, a quality level ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)), limits, the design value, its source and how it is enforced. IDs PCB-I-03, PCB-I-12, PCB-I-13 and PCB-P-05 are retired and not reused.
 - **Purpose:** every limit the main-board layout must respect, derived from the product requirements, the parts and the fab, in one place. Each constraint has an ID, a minimum, a target and a maximum where they apply, its source, and the mechanism that enforces it.
 - **Enforced by:** `DRC` = the T1 product rules ([`hardware/rules/`](../../hardware/rules/)), composed after the PCBWay HDI fab rule set and the OpenDAP craft rule set into [`hardware/t1-main-board/t1-main-board.kicad_dru`](../../hardware/t1-main-board/); a rule whose value is still **UNVERIFIED** is a DRC warning, the others are errors; `NC` = net class in [`hardware/rules/netclasses.toml`](../../hardware/rules/netclasses.toml); `CHK` = a script check on the layout; `SIM` = a simulation in `sim/`; `REV` = a review item with its checklist line, because no tool can check it.

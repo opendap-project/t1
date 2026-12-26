@@ -6,7 +6,6 @@ The physical case of the OpenDAP T1: the core with its basic back cover, the dev
 
 - `core/` — main enclosure, including the basic back cover. A HAT replaces the back cover with a HAT case, following the OpenDAP HAT Standard.
 - `hat-mount/` — the HAT's device-side piece, fixed to the core.
-- `renders/`
 - `export/`
 - `docs/` — requirements and ADRs
 

@@ -110,7 +110,7 @@ def main():
     tb.min_width(ls, "LS")
     tb.ls_to_pair(P + "HFC-04 [Q1]: Low-speed to the pairs", tb.rule(ls).value("track_width") + 0.01, pair_w)
     tb.off_layer(P + "HFC-13 [Q0]: VBUS as a track outside the connector areas", "PWR_VBUS", 0.3, pcbnew.In2_Cu)
-    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs
+    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs (not committed)
     print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
 
 

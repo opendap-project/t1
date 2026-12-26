@@ -29,3 +29,6 @@ target/
 # Blender
 *.blend1
 renders/**/out/
+
+# Rule test boards: the product rules copied next to each test board by its make_*_test_board.py
+hardware/rules/test/*-rules-test.kicad_dru

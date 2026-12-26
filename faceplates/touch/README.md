@@ -5,11 +5,7 @@ Touch faceplate, the default faceplate: touch display, status LED, microphone.
 ## Layout
 
 - `hardware/`
-- `firmware/`
-- `sim/`
-- `case/` — this faceplate's mechanics
 - `export/`
-- `renders/`
 - `docs/`
 
 ## License

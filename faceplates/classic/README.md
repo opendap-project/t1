@@ -4,12 +4,6 @@ Classic faceplate, inspired by classic portable music players.
 
 ## Layout
 
-- `hardware/`
-- `firmware/`
-- `sim/`
-- `case/` — this faceplate's mechanics
-- `export/`
-- `renders/`
 - `docs/`
 
 ## License

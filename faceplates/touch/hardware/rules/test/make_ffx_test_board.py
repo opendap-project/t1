@@ -118,7 +118,7 @@ def main():
     tb.min_width(P + "FFX-19 [Q0]: 0.3 mm supply width", "PWR_0V3")
     tb.min_width(P + "FFX-20 [Q0]: MIC_1V8 width", "PWR_MIC")
     tb.spacing(P + "FFX-24 [Q0]: BL_LEDA clearance", "PWR_BL_30V", "LS", 0.3, 0.1)
-    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs
+    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs (not committed)
     print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
 
 

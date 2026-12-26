@@ -1,16 +1,13 @@
 # OpenDAP T1 main board: stackup v1 (machine-readable).
 #
-# SUPERSEDED 2026-10-25 by stackup-v2.toml (docs/specs/stackup-v2.md); kept as the record.
-#
-# Accepted 2026-10-24. Explained in
-# docs/specs/stackup-v1.md. To be confirmed by the fab's DFM review (deferred):
-# every thickness, copper weight and Dk here is the fab's published data or a stated assumption.
+# Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup-v3.md): a ten-layer HDI 2+6+2
+# candidate, kept as an input of the layer-count studies. Every thickness, copper weight and Dk here
+# is the fab's published data or a stated assumption (sources: docs/specs/stackup-v3.md, Sources).
 # Checked with tools' hardware/ `odapkit stackup check hardware/stackup/stackup-v1.toml`;
 # format in tools hardware/ docs/specs/stackup-method.md.
 #
-# 2026-10-25 (RFC 0014, HATs are USB only): the net classes PCIE_85D, PCIE_REFCLK_100D and
-# HAT_EXT_100D are withdrawn from the board (hardware/rules/netclasses.toml). The D85 classes and
-# those names in the D100 classes stay as solved and match no net; the stack is unchanged.
+# The D85 classes and the PCIE_85D, PCIE_REFCLK_100D and HAT_EXT_100D names in the D100 classes
+# match no net of the board (RFC 0014: HATs are USB only).
 #
 # Layers top (front, faceplate side, +z) to bottom (back, battery side). Thicknesses in µm:
 # dielectrics as pressed (copper surface to copper surface), copper as finished.

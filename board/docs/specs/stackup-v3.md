@@ -1,8 +1,8 @@
 # Stackup v3 of the T1 main board
 
-- **Status:** Draft v3 (2026-10-25). **Approved by the maintainers on 2026-10-25**, with the nine trades of §0.1. Replaces [stackup v2](stackup-v2.md) (eight layers). The maintainers' rule for the layer count: *fewer layers is better; the layers that are needed in the end are fine* (PCB-S-03). **The stack is to be confirmed by the fab's DFM review**; nothing here is laid out or measured.
+- **Status:** Draft v3 (2026-10-25). **Approved by the maintainers on 2026-10-25**, with the nine trades of §0.1. The maintainers' rule for the layer count: *fewer layers is better; the layers that are needed in the end are fine* (PCB-S-03). **The stack is to be confirmed by the fab's DFM review**; nothing here is laid out or measured.
 - **Machine-readable copy:** [`../../hardware/stackup/stackup-v3.toml`](../../hardware/stackup/stackup-v3.toml), computed and checked with `odapkit stackup design`, `check` and `coupling` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics), [stackup method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)); a change edits the TOML, reruns the check and then this page.
-- **Inputs:** [floorplan v1](floorplan-v1.md) (zones; its layer references follow this page); [PCB design constraints](pcb-design-constraints.md) v0.15; the [BGA escape study](../../hardware/studies/bga-escape/README.md) (escape, decoupling and core planes on this stack); the sources of stackups v1 and v2 ([PW-ST], [PW-PP], [P1]–[P3], [P12]), which this page does not repeat.
+- **Inputs:** [floorplan v1](floorplan-v1.md) (zones; its layer references follow this page); [PCB design constraints](pcb-design-constraints.md) v0.15; the [BGA escape study](../../hardware/studies/bga-escape/README.md) (escape, decoupling and core planes on this stack); the fab's published stack-up, material and capability data ([Sources](#sources)).
 
 ## 0. Summary
 
@@ -182,3 +182,11 @@ The RSS fits every window; the arithmetic worst case fits only RF50, as in v1 an
 | Zone-local ground stitching pitch and fence pitch (PCB-S-13, S-19) measured on the pre-compliance scan | Q2 | Pre-compliance |
 | Heat spreading under the SoC with six copper layers (PCB-S-23) | Q2 | Thermal check, V4-03 |
 | Board flex at 1.046 mm under the SoC (screw torque, drop) | Q2 | First articles |
+
+## Sources
+
+| Key | Source | Read |
+|---|---|---|
+| [PW-ST] | The fab, *Multi-layer laminated structure* (298 standard stack-ups with prepreg and core Dk and pressed thicknesses), <https://www.pcbway.com/multi-layer-laminated-structure.html> | 2026-10-24 |
+| [PW-PP] | The fab, *Cores, Foil & Prepreg for PCBs* (prepregs offered: 1080 0.080–0.086 mm, 2116 0.109–0.115 mm, 7628; cores; copper foils 12/18/36 µm; outer plating 20–30 µm), <https://www.pcbway.com/pcb_prototype/Cost_cores_Foil___Prepreg_for_PCBs.html> | 2026-10-24 |
+| [P1], [P2], [P3], [P12], [P16] | The prototype fab's published capability pages, as cited in libs' `kicad/` `pcbway-*` rule sets (thickness tolerance, impedance ±10 %, minimum dielectric 50 µm, laser drill 4 mil standard and 8 mil maximum with dielectric ≤ 0.15 mm, HDI builds and examples, materials including Shengyi S1000-2M) | 2026-10-22 |

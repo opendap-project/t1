@@ -4,12 +4,6 @@ Cassette faceplate, inspired by cassette Walkmans.
 
 ## Layout
 
-- `hardware/`
-- `firmware/`
-- `sim/`
-- `case/` — this faceplate's mechanics
-- `export/`
-- `renders/`
 - `docs/`
 
 ## License

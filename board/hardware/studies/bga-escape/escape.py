@@ -75,8 +75,8 @@ HOLE_CU_IN = HOLE_CU_IN_MIL * 0.0254
 OUT = os.environ.get("ESCAPE_OUT", HERE)
 
 HOLE_HOLE = 11 * 0.0254      # PCBWay HDI via hole to hole (mechanical)
-MV_D, MV_H = 0.25, 0.10      # first laser level: land / drill (stackup v1 §1, PCB-G-03)
-MV2_D, MV2_H = 0.275, 0.125  # second laser level: land / drill (stackup v1 §1, UNVERIFIED)
+MV_D, MV_H = 0.25, 0.10      # first laser level: land / drill (PCB-G-03)
+MV2_D, MV2_H = 0.275, 0.125  # second laser level: land / drill (UNVERIFIED)
 TH_D, TH_H = 0.46, 0.20      # through via: pad / drill (PCB-G-04 0.45 mm, raised to keep PCBWay's 5 mil ring [P1])
 PAD_D = 0.25                 # BGA land (libs kicad/ footprint)
 EPS = 0.004                  # grid safety margin
@@ -91,11 +91,11 @@ S = 0.025                    # router grid step
 #             stacked microvias (SoC side, second laser level), the others by through vias
 #   core, sys the plane layer of each rail group
 STACKS = {
-    # stackup v1: 10 layers, HDI 2+6+2 (docs/specs/stackup-v1.md), for reference
+    # stackup-v1.toml: 10 layers, HDI 2+6+2, for reference
     "v1-10l": dict(roles=["SIG", "GND", "SIG", "GND", "PWR", "PWR", "GND", "SIG", "GND", "SIG"],
                    signals=[2, 7, 9], core=5, sys=4),
     # stackup v2 (superseded): 8 layers, HDI 2+4+2, core-zone map P P G P G F G F (L1..L8;
-    # docs/specs/stackup-v2.md), without the decoupling model as it was run for stackup v2:
+    # hardware/stackup/stackup-v2.toml), without the decoupling model:
     # L4 carries the SoC core rails (paired with the L5 ground across 90 µm), L2 the system rails
     # (over the L3 ground), L1 the front decoupling with joins
     "z8": dict(roles=["SIG", "GND", "SIG", "GND", "PWR", "GND", "PWR", "SIG"],
@@ -143,7 +143,7 @@ DECAPS = {"vdd_cpu": 3, "vdd_logic": 5, "vdd_gpu": 3, "vdd_npu": 2, "vcc_ddr": 5
 # estimate (the TPS6286910C is rated 6 A). The RK3566 design guide (HDG 1.1) gives no per-supply
 # current, so these are UNVERIFIED as the SoC's own draw. Rails marked "est" are estimates of the
 # SoC's share of a shared rail (UNVERIFIED). "core": the SoC core and LPDDR4X rails; "sys": the
-# system rails (stackup v1 §3).
+# system rails.
 _RAILS = {
     "vdd_cpu": ("core", 3.0), "vdd_logic": ("core", 2.5), "vdd_gpu": ("core", 2.5),
     "vdd_npu": ("core", 1.5), "vcc_ddr": ("core", 1.5), "vcc0v6_ddr": ("core", 0.3),

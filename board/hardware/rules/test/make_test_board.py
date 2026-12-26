@@ -19,6 +19,7 @@ Then check it with:
 import json
 import os
 import re
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -920,6 +921,7 @@ def main():
 
     # The PCB-A-20 and PCB-P-22 rows' pours have no pad to join: their isolated-fill report is a fixture
     # artefact, not a rule.
+    shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs (not committed)
     print(tb.save(HERE, ignore_checks=tuple(TEST_BOARD_IGNORED_CHECKS) + ("isolated_copper",)))
 
 

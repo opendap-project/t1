@@ -1,14 +1,14 @@
 # OpenDAP T1 main board: layer-count exploration over the floorplan zones.
 #
-# SUPERSEDED 2026-10-25 with stackup v2 by stackup-v3.toml (docs/specs/stackup-v3.md): a study
-# input kept as the record of how the layer count was chosen; nothing reads it for the board.
+# A layer-count study input; nothing reads it for the board (its stack-up is stackup-v3.toml,
+# docs/specs/stackup-v3.md).
 #
 # Input to tools' hardware/ `odapkit stackup explore` (format in its
 # docs/specs/stackup-method.md §5). Every candidate stack of 4, 6, 8 and 10 layers, every
 # build and every symmetric dielectric sequence from the palette below is enumerated, pruned by
 # the needs of each zone and ranked. Zones and their needs: docs/specs/floorplan-v1.md §2-3;
-# the stack chosen from it: docs/specs/stackup-v2.md (superseded by stackup v3). Dielectric values: the fab's stack-up table
-# [PW-ST] and minimum impedance dielectric [P12] (source keys of docs/specs/stackup-v1.md).
+# the eight-layer candidate it ranked is stackup-v2.toml. Dielectric values: the fab's stack-up table
+# [PW-ST] and minimum impedance dielectric [P12] (source keys of docs/specs/stackup-v3.md, Sources).
 
 version = 1
 name = "T1 main board, zoned layer count"
@@ -16,7 +16,7 @@ layer_counts = [4, 6, 8, 10]
 builds = ["through", "1+N+1", "2+N+2"]
 
 # Impedance classes solved on every fast layer of the candidates: name, type, target ohm,
-# [outer gap, inner gap] µm (stackup v1 §5 gap choices). Dk of the multi-sheet prepregs is the
+# [outer gap, inner gap] µm (the gap choices of stackup-v1.toml). Dk of the multi-sheet prepregs is the
 # thickness-weighted mean of the sheets (ASSUMED).
 classes = [
   ["SE50", "se", 50, [0, 0]],
@@ -32,7 +32,7 @@ tolerance_mm = 0.1
 target_mm = 1.0       # ADR 0016 item 5: a 1.0 mm board returns 0.2 mm to the body
 
 [copper]
-# As stackup v1 §1: outer 18 µm base plated to 35 µm, laser-level copper 12 µm base plated to
+# As stackup-v1.toml: outer 18 µm base plated to 35 µm, laser-level copper 12 µm base plated to
 # 25 µm (ASSUMED), inner 18 µm; LPI mask 20 µm per side (ASSUMED).
 outer_um = 35
 hdi_plated_um = 25
@@ -40,13 +40,13 @@ inner_um = 18
 mask_um = 20
 
 [etch]
-# As stackup v1 (ASSUMED trapezoid).
+# As stackup-v1.toml (ASSUMED trapezoid).
 outer_reduction_um = 10.0
 inner_reduction_um = 6.0
 
 [rules]
 min_trace_um = 75     # the fab's HDI 3/3 mil order option (PCB-G-01 exception)
-width_gate_class = "D100" # the narrowest class (stackup v1 §5): every fast layer must hold it at min_trace_um or wider
+width_gate_class = "D100" # the narrowest class: every fast layer must hold it at min_trace_um or wider
 impedance_top_k = 400 # full class geometry for every passing candidate (cached per local geometry)
 pair_max_um = 90      # PCB-S-12 (constraints v0.14): the core-rail plane paired with ground across a
                       # laser prepreg, 1080 (65 µm) or 3313 (90 µm); 65 µm only in v0.13 and before
@@ -59,8 +59,8 @@ max_um = 240
 
 # Dielectric palette. Prepregs: the fab's stack-up table [PW-ST], pressed thickness of a single
 # sheet (1080 0.0565-0.0705, 3313 0.0855-0.0925, 2116 0.1055-0.1195, 7628 0.1715-0.1855 mm;
-# the values used are those of stackup v1, or the middle of the fab's range). Cores: 50 µm is
-# the fab's minimum impedance dielectric [P12] (stackup v1); 103 µm the core of stackup v1;
+# the values used are those of stackup-v1.toml, or the middle of the fab's range). Cores: 50 µm is
+# the fab's minimum impedance dielectric [P12]; 103 µm the core of stackup-v1.toml;
 # 65, 130, 230, 300 and 430 µm are core thicknesses listed in [PW-ST] (0.065, 0.13, 0.23, 0.3,
 # 0.43 mm), read as
 # dielectric thickness (UNVERIFIED: the table may include copper).
@@ -167,7 +167,7 @@ name = "audio"                # DACs, MCLK, amplifiers, jacks
 outer_fast = "both"
 stripline_gg = 1              # PCB-I-09: MCLK between two grounds
 # audio rails: no plane required (PCB-P-06 sets 0.3 mm tracks); a plane area where the zone has
-# a free layer (stackup v1 §4.5), never shared with another rail
+# a free layer, never shared with another rail
 
 [[zone]]
 name = "power"                # charger, converters, battery path

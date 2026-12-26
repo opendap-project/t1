@@ -1,13 +1,10 @@
 # OpenDAP T1 main board: stackup v2 (machine-readable).
 #
-# SUPERSEDED 2026-10-25 by stackup-v3.toml (docs/specs/stackup-v3.md); kept as the record.
-#
-# Accepted 2026-10-25. Basis: the zoned layer-count
-# exploration (`odapkit stackup explore explore-zoned.toml`: rank 2 overall and the only
-# eight-layer candidate with one full-layer ground; the six-layer rank 1 fails the SoC plane
-# check, docs/specs/stackup-v2.md §0). Explained in docs/specs/stackup-v2.md; replaces stackup v1
-# (ten layers). To be confirmed by the fab's DFM review: every thickness, copper weight and Dk
-# here is the fab's published data or a stated assumption. Checked with tools' hardware/
+# Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup-v3.md): an eight-layer
+# HDI 2+4+2 candidate with one full-layer ground, from the zoned layer-count exploration
+# (`odapkit stackup explore explore-zoned.toml`), kept as an input of the layer-count studies and
+# of the bga-escape study's `z8` stack. Every thickness, copper weight and Dk here is the fab's
+# published data or a stated assumption (sources: docs/specs/stackup-v3.md, Sources). Checked with tools' hardware/
 # `odapkit stackup check hardware/stackup/stackup-v2.toml`; format in tools hardware/
 # docs/specs/stackup-method.md.
 #
@@ -28,7 +25,7 @@ outer_reduction_um = 10.0
 inner_reduction_um = 6.0
 
 [tolerance]
-# Fab corners for the sensitivity report (ASSUMPTIONS, as stackup v1).
+# Fab corners for the sensitivity report (ASSUMPTIONS, as stackup-v1.toml).
 dielectric_pct = 10
 er_pct = 5
 width_um = 10

@@ -27,3 +27,6 @@ sim/**/models/
 
 # Rust
 target/
+
+# Rule test boards: the product rules copied next to each test board by its make_*_test_board.py
+hardware/rules/test/*-rules-test.kicad_dru

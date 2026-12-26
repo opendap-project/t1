@@ -9,7 +9,6 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 - `components.yaml` — the component versions that make up a T1 configuration
 - `assembly/`
 - `renders/`
-- `sim/`
 - `docs/`
 
 ## License

@@ -4,9 +4,12 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
 
 ## Layout
 
-- `hardware/`
-- `firmware/`
-- `sim/`
+- `hardware/`: the electronics, in [KiCad](https://www.kicad.org) 10.
+  - `<project>/`: one KiCad project per PCB, holding `<project>.kicad_pro`, `<project>.kicad_sch` and `<project>.kicad_pcb`. Generated outputs (Gerbers, drill files, BOM) go to `<project>/fab/`, which is not committed; generate them with `kicad-cli`.
+  - `bom/`: BOM data the generator writes into the placed parts: `second-sources.toml`, the second source the BOM names per library part (a BOM choice, so it is not in libs).
+  - `lib/`: project-local symbol (`symbols/*.kicad_sym`) and footprint (`footprints/<name>.pretty/`) libraries shared by every project in this folder, referenced from each project's library tables as `${KIPRJMOD}/../lib/…`.
+  - libs (the OpenDAP KiCad libraries and rule sets) is the release [`component.toml`](component.toml) pins (`[consumes] libs`). Reference it as `${ODAP_LIBS_DIR}/kicad/…` in library tables, rule manifests and `outputs.toml`, never through a copy or a submodule: tools' electronics wrappers set `ODAP_LIBS_DIR` to the workspace's libs checkout at that tag, and the board's own scripts find it through [`hardware/libsdir.py`](hardware/libsdir.py).
+- `sim/`: the board's simulation studies, one folder per study with its `README.md`.
 - `export/`
 - `outputs/`: the [committed visual outputs](outputs/README.md) of the main board (RFC [0021](https://github.com/opendap-project/rfcs/blob/main/text/0021-committed-visual-outputs.md)): the schematic as PDF and one SVG per sheet, one SVG per board layer, 3D renders from four fixed views. Declared in `outputs.toml`; `odw render update .` regenerates them, never by hand
 - `outputs.toml`

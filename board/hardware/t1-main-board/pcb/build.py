@@ -13,7 +13,8 @@ their bound of the pins they serve (proximity.py: the build fails otherwise); wr
 with KiCad's Python (kicad_write.py); report
 the area budget and occupancy (occupancy.py) in placement-result.json. Nothing here is edited by
 hand: change plan.py or the tools and run again. The same inputs give the same board.
-Environment: KICAD_CLI and KICAD_PY override the KiCad 10 paths (macOS defaults below).
+Environment: kicad-cli is $KICAD_CLI, else KiCad.app's ($KICAD_APP), else PATH (board/hardware/kicadcli.py); KICAD_PY
+overrides KiCad.app's Python.
 """
 
 from __future__ import annotations
@@ -30,6 +31,8 @@ import tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
 import checks  # noqa: E402
 import geometry as g  # noqa: E402
 import heights as hmod  # noqa: E402
@@ -49,9 +52,8 @@ SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
 PCB = os.path.join(PROJECT, NAME + ".kicad_pcb")
 STACKUP = os.path.join(BOARD_REPO, "hardware", "stackup", "stackup-v3.toml")
 RESULT = os.path.join(HERE, "placement-result.json")
-KICAD_APP = "/Applications/KiCad/KiCad.app/Contents"
-KICAD_CLI = os.environ.get("KICAD_CLI", KICAD_APP + "/MacOS/kicad-cli")
-KICAD_PY = os.environ.get("KICAD_PY", KICAD_APP + "/Frameworks/Python.framework/Versions/Current/bin/python3")
+KICAD_CLI = kicadcli.cli() or "kicad-cli"
+KICAD_PY = os.environ.get("KICAD_PY", kicadcli.app() + "/Contents/Frameworks/Python.framework/Versions/Current/bin/python3")
 ISSUE_DATE = os.environ.get("T1_ISSUE_DATE", "2026-10-27")
 
 

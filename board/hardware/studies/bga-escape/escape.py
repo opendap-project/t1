@@ -39,7 +39,6 @@ import heapq
 import json
 import math
 import os
-import shutil
 import subprocess
 import sys
 
@@ -47,6 +46,8 @@ import numpy as np
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
 
 
 BOARD_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -1664,7 +1665,7 @@ class Study:
 
     def drc(self, name):
         """KiCad's DRC on the saved study board with its rule copy: the JSON report."""
-        cli = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+        cli = kicadcli.cli() or "kicad-cli"
         out = os.path.join(OUT, "." + name + ".drc.json")
         subprocess.run([cli, "pcb", "drc", "--format", "json", "--severity-all", "-o", out,
                         os.path.join(OUT, name + ".kicad_pcb")], check=True, capture_output=True)

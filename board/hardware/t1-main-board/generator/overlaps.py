@@ -21,12 +21,13 @@ from __future__ import annotations
 import glob
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
 ROOT_SCH = os.path.join(os.path.dirname(HERE), "t1-main-board.kicad_sch")
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 SHRINK_TEXT = 0.0     # mm: boxes shrunk by this before text-text tests (stroke width, rounding)
@@ -36,7 +37,7 @@ TB = (130.0, 32.0)     # mm: the drawing sheet's title block, in the lower right
 
 
 def kicad_cli():
-    return shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+    return kicadcli.cli() or "kicad-cli"
 
 
 REF = re.compile(r"^[A-Z]{1,2}[0-9]{3,4}$")      # a reference: prefix and a hundred-block number

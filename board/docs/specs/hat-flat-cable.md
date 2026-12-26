@@ -170,7 +170,7 @@ At the T1's 1.5 A offer the drop is half the continuous figure: 51 mV at 100 mm,
 ## 10. Shielding
 
 - **No EMI shielding film in the baseline** (HFC-17 [Q2]). The pairs are striplines between the L1 and L4 planes: a film on either coverlay sits outside a solid plane and does not change their impedance.
-- **Why not microstrip with a film:** on the 0.204 mm stack a 70 / 150 µm microstrip pair on L1 under its pressed coverlay is 90.5 Ω bare and 72.3 Ω with an 18 µm film on the coverlay (−20 %, computed).
+- **Why not microstrip with a film:** on the 0.204 mm stack a 70 / 150 µm microstrip pair on L1 under its pressed coverlay is 90.5 Ω bare and 57.9 Ω with an 18 µm film on the coverlay (−36 %, computed; an independent finite-difference solver gives 90.0 and 58.4 Ω on the same cross-section).
 - **If pre-compliance (Q2) asks for more:** the fab offers HCF-6000G or PC800 film [P13]; over the L1 and L4 planes it adds thickness (recheck the bend radius) and nothing else. Coupon member C6.
 
 ## 11. Stiffeners
@@ -278,4 +278,4 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).
 - IPC-2221B, *Generic Standard on Printed Board Design*, conductor current-carrying design equation.
 - Hat-standard interface v2, ADR 0004 and its amendment; RFC 0014, RFC 0015.
-- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`, and the film comparison); v0 was cross-checked on 2026-10-25 with a 2D finite-difference study in this repository, retired on 2026-12-24: its two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).
+- `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup-v1.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`); the film comparison rerun on 2026-12-26 with tools `ee555de`, which models the coverlay under the film as dielectric (before it, 72.3 Ω); v0 was cross-checked on 2026-10-25 with a 2D finite-difference study in this repository, retired on 2026-12-24: its two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).

@@ -244,7 +244,7 @@ PARTS = {
                           Manufacturer="Coilcraft", MPN="XGL4020-222MEC", spec="Isat 4.4 A",
                           Second_Source="Coilcraft XAL4020-222MEC (same land, BOM v1 line 117)",
                           Manufacturer_2="Coilcraft", MPN_2="XAL4020-222MEC", src="LMR33630C inductor (BOM v1 line 117)"),
-    # low-profile power inductors (compaction study, hardware/studies/compaction; 2026-10-27): the
+    # low-profile power inductors (compaction study, studies/selection/compaction; 2026-10-27): the
     # XGL4015 is 4.0 x 4.0 x 1.5 mm max on the XxL4020 land (Coilcraft Document 1660 and its drawing:
     # pads 0.98 x 3.4 mm, 2.37 mm apart), so it stands under the battery pocket (PCB-Z-01, 1.5 mm)
     "L_XGL4015_102": dict(kind="L", value="1 µH", Footprint="Inductor_SMD:L_Coilcraft_XxL4020",
@@ -413,7 +413,7 @@ def fields(key, block, **extra):
     return f
 
 
-# ---- compaction (hardware/studies/compaction, 2026-10-27) ------------------------------------------
+# ---- compaction (studies/selection/compaction, 2026-10-27) ------------------------------------------
 # 100 nF decoupling in 0201 (GRM033R61A104KE15D, 10 V X5R, the part already under the BGA, ADR 0016)
 # instead of 0402, where the rail is at most 3.3 V (at most half the 10 V rating) and the block is in
 # the core, I/O or radio zone. The audio zone keeps its captured parts (audiophile first, T1-040),

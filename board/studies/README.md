@@ -1,0 +1,16 @@
+# Studies
+
+Each study answers one question about the board and stays runnable for the next iteration (RFC 0018). A study lives in `studies/<domain>/<study>/` with its inputs, a `README.md` (the question, how to run it, what it establishes) and, where its results are checked, `checks.toml` (the format of tools `sim/`, run with `odw sim`). Generated output goes to the study's `results/`, ignored by git. Folder rules: tools `sim/docs/specs/study-format.md`, Study folder.
+
+| Study | Question | Runs with |
+|---|---|---|
+| [`spice/maskrom/`](spice/maskrom/README.md) | MaskROM entry and normal boot over corners (VSYS buck and MaskROM simulations) | ngspice, `odw sim` |
+| [`spice/mclk-divider/`](spice/mclk-divider/README.md) | Master clock levels, duty and edges from the divider into the CS43198 ([ADR 0019](../docs/adr/0019-master-clock-divided-from-twice-the-frequency.md)) | `odw sim batch`, `odw sim` |
+| [`spice/output-stage/`](spice/output-stage/README.md) | Headphone output stage and its rails | ngspice, `odw sim` |
+| [`spice/vsys-bucks/`](spice/vsys-bucks/README.md) | VSYS bucks: load steps and loop gain (VSYS buck and MaskROM simulations) | `odw sim batch`, `odw sim` |
+| [`layout/bga-escape/`](layout/bga-escape/README.md) | RK3566 BGA escape, decoupling and core planes | KiCad's Python |
+| [`layout/floorplan/`](layout/floorplan/README.md) | Zones and area budget per zone and side ([floorplan](../docs/specs/floorplan.md)) | `odw pcb floorplan` |
+| [`selection/compaction/`](selection/compaction/README.md) | Smaller parts where the design's stresses allow them | Python |
+| [`si/stackup/`](si/stackup/) | Layer-count inputs: stackup v1 and v2, the zoned exploration and the dual-stripline case; the board's stack-up is `hardware/stackup/stackup-v3.toml` ([stackup](../docs/specs/stackup.md)) | `odw stackup` |
+
+Tools: Python 3 and ngspice; vendor models are fetched (`odw sim fetch`), never committed.

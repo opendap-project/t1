@@ -50,8 +50,8 @@ Of the 0 cases passed:
 | Id | Primitive | Conditions | Case | Expected | Observed | Evidence | Status | Levels |
 |---|---|---|---|---|---|---|---|---|
 | v1-01 |  | Q1 | Converter stability over line, load and temperature corners | Phase margin ≥ 45° (board sims), peak currents ≤ 80 % continuous and ≤ 100 % at a limiter trip (BRD-049) | — | — | open | I1 |
-| v1-02 |  | Q1 | MaskROM entry and normal boot over corners | `sim/maskrom` checks | — | — | open | I1 |
-| v1-03 |  | Q1 | Master clock levels, duty and edges into the CS43198 | `sim/mclk-attenuator` checks | — | — | open | I1 |
+| v1-02 |  | Q1 | MaskROM entry and normal boot over corners | `studies/spice/maskrom` checks | — | — | open | I1 |
+| v1-03 |  | Q1 | Master clock levels, duty and edges into the CS43198 | `studies/spice/mclk-divider` checks (ADR 0019; the attenuator study of ADR 0010 is withdrawn) | — | — | open | I1 |
 | v1-04 |  | Q1 | Headphone stage at full scale into 16 and 32 Ω, both outputs | ADR 0012 and 0015 figures; rail headroom | — | — | open | I1 |
 | v1-05 |  | Q1 | Every block reviewed against its datasheet application circuit | Checklist item per part, deviations justified | — | — | open | I1 |
 

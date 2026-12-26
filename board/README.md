@@ -13,7 +13,7 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
 - `hardware/pinout/faceplate-host.toml`: the board's net and source on every FH35C-51S contact of the T1's faceplate interface (the repository's `interfaces/faceplate/`); the generator reads it, and [pinout v1](docs/specs/pinout.md) §8.2 is rendered from both.
 - `interfaces/soc-balls/`: the SoC's ball-side interface data: `expander.toml`, the TCA6416A port map the generator reads; `tests/` checks it and the ball map (`hardware/pinout/pinout.csv`) against their schema and [pinout v1](docs/specs/pinout.md) §3.
 - `power/`: the power tree as data: `rails.toml`, every rail the schematic draws, with the overview table's row and the RK809-5 output map; `tests/` checks it against the schematic and the [power tree](docs/specs/power-tree.md) (`python3 -m unittest discover -s board/power/tests`).
-- `sim/`: the board's simulation studies, one folder per study with its `README.md`.
+- `studies/`: the board's studies, one folder per study in `studies/<domain>/<study>/` with its `README.md` ([index](studies/README.md)): ngspice simulations in `spice/` (run with `odw sim`, sweeps through `odw sim batch`), the floorplan and BGA escape in `layout/` (the floorplan through `odw pcb floorplan`), the compaction matrices in `selection/`, and the layer-count inputs in `si/stackup/`.
 - `verification/matrix.toml`: every must requirement with how it is verified and what covers it (`opendap.verification/v1`, rendered with `odw verify render` into [`matrix.md`](verification/matrix.md)).
 - `bringup/checklist.toml`: every check the specs, ADRs and schematic notes leave to the first boards, with its source (rendered into [`checklist.md`](bringup/checklist.md)).
 - `export/`
@@ -28,7 +28,7 @@ This repository follows the [REUSE](https://reuse.software) layout: license text
 - Default: **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
 - `blocks/`, `hardware/`, `interfaces/`, `power/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`); their Python tools and tests **GNU GPL v3.0 or later**
 - `firmware/`: **MIT** (`MIT`)
-- `sim/`: **GNU GPL v3.0 or later** (`GPL-3.0-or-later`)
+- `studies/spice/`: **GNU GPL v3.0 or later** (`GPL-3.0-or-later`); `studies/layout/`, `studies/selection/`, `studies/si/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`), their Python tools and tests **GNU GPL v3.0 or later**
 - `export/`: **CERN Open Hardware Licence v2 – Weakly Reciprocal** (`CERN-OHL-W-2.0`)
 - `docs/`: **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
 

@@ -122,7 +122,7 @@ patterns = ["*HPSE_REF_?"]
 
 [[class]]
 name = "MCLK_50SE"
-signals = "22.5792 MHz and 24.576 MHz oscillator outputs, the attenuator, CS43198 XTI; each branch at most 20 mm (sim/mclk-attenuator)"
+signals = "22.5792 MHz and 24.576 MHz oscillator outputs, the attenuator, CS43198 XTI; each branch at most 20 mm (the attenuator study of ADR 0010, withdrawn)"
 impedance_ohm = 50
 stackup = "stackup-v3"
 width_inner_um = 102.5

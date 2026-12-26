@@ -8,7 +8,7 @@
 
 ADR 0010 feeds both CS43198 XTI/MCLK inputs from an NDK NSC5083D (NZ2520SDA, 3.3 V class) at
 22.5792 or 24.576 MHz on MCLK_3V1, through a passive attenuator. The attenuator simulation
-([`sim/mclk-attenuator/`](../../sim/mclk-attenuator/README.md)) and the duty and load review
+(`sim/mclk-attenuator/`) and the duty and load review
 found two faults no passive values remove:
 
 - The NZ2520SDA symmetry is specified at 40–60 % (catalogue 1703A); the CS43198 requires 45–55 %
@@ -59,7 +59,7 @@ Three remedies were compared:
 
 ## Consequences
 
-- **Verified by simulation** ([`sim/mclk-divider/`](../../sim/mclk-divider/README.md), 2026-10-24,
+- **Verified by simulation** ([`sim/mclk-divider/`](../../studies/spice/mclk-divider/README.md), 2026-10-24,
   ngspice 47, `odapkit sim run`: 20 checks pass): XTI duty 45.08–54.35 %, XTI 1.737–1.889 V high /
   ≤ 0.023 V low, valley −0.049 V, no re-crossing; oscillator net 13.7 pF ≤ 15 pF; divider input
   within the AUC limits (peak 3.146 V ≤ 3.6 V, pulses ≥ 1.98 ns) for oscillator symmetry 40–60 %,

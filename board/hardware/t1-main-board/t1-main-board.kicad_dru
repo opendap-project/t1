@@ -343,7 +343,7 @@
 )
 
 # Source: hardware/rules/t1-main-board.kicad_dru
-# sha256: 113202a964cfacd4c0e02ecb860b9465008a78e6edf302a85ffe0a5944b5f023
+# sha256: 69e3bb02eb5b367e9a1af3d9b7a1a4877376935e9a4b2f9df506740078d3ec44
 
 # OpenDAP T1 main board: product rules
 #
@@ -560,7 +560,7 @@
 # LearnEMC). Spacing 3 x W: stackup v3 sets W = 102.5 um on L4, so 3 x W =
 # 0.3075 mm (arithmetic); the rule keeps 0.31 mm, which meets it. UNVERIFIED
 # until the fab's DFM review confirms the stackup. The branch length limit
-# (20 mm per branch, sim/mclk-attenuator) is a CHK item. Pads of one
+# (20 mm per branch, the withdrawn attenuator study of ADR 0010) is a CHK item. Pads of one
 # footprint are left out (as PCB-V-01): the pitch of the part's own pins
 # (CS43198 0.4 mm, divider and oscillator pins) is the maker's land, not a
 # routing choice.

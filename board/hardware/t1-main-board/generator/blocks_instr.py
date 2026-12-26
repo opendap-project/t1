@@ -324,7 +324,7 @@ def draw_mic_ambient(s, variants):
 # ---------------------------------------------------------------------- blk.maskrom
 
 def draw_maskrom(s, variants):
-    """blk.maskrom (#48): BOM v1 lines 35, 78, 97, 98 (v1.6, simulated in sim/maskrom): Power and
+    """blk.maskrom (#48): BOM v1 lines 35, 78, 97, 98 (v1.6, simulated in studies/spice/maskrom): Power and
     Vol- held at a cold power-on pull eMMC_D0 low through 1 kΩ while the TPS3808 window is open."""
     from blocks_audio import ic_group
     from draw import part, tp
@@ -391,7 +391,7 @@ def draw_maskrom(s, variants):
         "4. Logic on vcca1v8_pmu (Schmitt inputs): 1G57 In2 = PWRON through the BAT54 with 100 kΩ up, In1",
         "   = GND, In0 = Vol-: high when both are pressed; 1G58 In2 = WINDOW_N, In1 = VCC, In0 = that: high",
         "   only inside the window, into the DMG1012T gate (100 kΩ down); its drain pulls D0 through 1 kΩ.",
-        "5. Simulated (sim/maskrom): D0 held 1.20-3.42 s after RESETB, never at resume, normal boot",
+        "5. Simulated (studies/spice/maskrom): D0 held 1.20-3.42 s after RESETB, never at resume, normal boot",
         "   untouched; the 1 kΩ stub costs 0.04 V of HS200 margin. A warm restart keeps vcca1v8_pmu up and",
         "   does not reopen the window: MaskROM through the buttons needs a full power-off.",
         "6. PCB: the 1 kΩ sits on the D0 trace with a stub of 3 mm or less (BOM v1 line 35).",

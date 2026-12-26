@@ -111,7 +111,7 @@ id = "v1-02"
 area = "I1 block"
 conditions = ["Q1"]
 case = "MaskROM entry and normal boot over corners"
-expected = "`sim/maskrom` checks"
+expected = "`studies/spice/maskrom` checks"
 status = "open"
 levels = ["I1"]
 
@@ -120,7 +120,7 @@ id = "v1-03"
 area = "I1 block"
 conditions = ["Q1"]
 case = "Master clock levels, duty and edges into the CS43198"
-expected = "`sim/mclk-attenuator` checks"
+expected = "`studies/spice/mclk-divider` checks (ADR 0019; the attenuator study of ADR 0010 is withdrawn)"
 status = "open"
 levels = ["I1"]
 

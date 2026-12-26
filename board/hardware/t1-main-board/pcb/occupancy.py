@@ -3,7 +3,7 @@
 Two views:
 
 1. `floorplan_budget`: floorplan v1's method (docs/specs/floorplan.md §2.1,
-   hardware/studies/floorplan/floorplan.py) on the floorplan's zones, with every part's real
+   studies/layout/floorplan/floorplan.toml) on the floorplan's zones, with every part's real
    courtyard instead of the study's estimates: classes T (> 1.5 mm, bands only), E (edge parts:
    jacks, USB-C), B (1.0-1.5 mm, back), F (<= 1.0 mm), placement factor 1.7 (1.2 for edge parts);
    tall and edge parts take the band, B parts the back, F parts the back's remainder and then the

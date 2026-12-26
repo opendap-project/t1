@@ -22,8 +22,8 @@ fab/
 # <<< odapkit sync
 
 # Python
-sim/**/results/
-sim/**/models/
+studies/**/results/
+studies/**/models/
 
 # Rust
 target/

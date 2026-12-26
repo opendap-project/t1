@@ -1,0 +1,500 @@
+# Floorplan of the T1 main board (floorplan v1): zones, corridors, rule areas, fixed parts and the area
+# budget per zone and side, read by `odw pcb floorplan floorplan.toml` (tools electronics, format in its
+# floorplan-tool spec). The command writes floorplan-v1.result.json and the study board here; check.py
+# checks the result against docs/specs/floorplan.md §2.
+#
+# Frame: device frame of PCB-M-04 (origin at the board centre, x across, y along, +y towards the top
+# wall), drawn in KiCad at origin with KiCad's y pointing down. "Front" is F.Cu (towards the display),
+# "back" is B.Cu (towards the battery). Rectangles are [x0, y0, x1, y1] in mm. UNVERIFIED values are
+# marked where they are set.
+
+name = "floorplan-v1"
+copper_layers = 6                          # stackup v3
+outline = [55.3, 90.1]                  # PCB-M-02: cavity 56.3 x 91.1 mm less 0.5 mm per side, both UNVERIFIED
+origin = [100.0, 100.0]
+front_layers = ["F.Cu", "In1.Cu"]     # the front side's routing and its reference
+dru = "../../../hardware/t1-main-board/t1-main-board.kicad_dru"
+seed = 2
+edge_width = 0.05
+hole_diameter = 2.2                      # PCB-M-08, PCB-H: M2 class
+hole_keepout = 2.5                       # half-size of the square ring each hole takes out of the budget
+holes = [[-24.15, 41.55], [24.15, 41.55], [-24.9, -27.0], [24.9, -27.0]]   # positions UNVERIFIED until the case
+# ADR 0016; PCB-Z-01: the battery pocket on the back (51.3 mm wide; bands 17.0 / 7.0 mm from the inner walls)
+pocket = [-25.65, -28.55, 25.65, 38.55]
+zone_labels = { layer = "User.3", size = 1.5 }       # each zone's name at its first rectangle's centre
+
+# Zones (floorplan v1 §2): each a list of rectangles; layers absent = every copper layer, or front, back,
+# not_back, inner_back. The battery contact window (back) sits in the io column: the power zone owns the
+# back layer there, the io zone every other layer.
+[zones]
+CORE = [
+    { rect = [-27.65, -8.0, 27.65, 30.0] },
+    { rect = [3.0, 30.0, 27.65, 45.05] },
+]
+RADIO = [
+    { rect = [-27.65, 30.0, 3.0, 45.05] },
+]
+AUDIO = [
+    { rect = [-27.65, -45.05, -9.5, -8.0] },
+    { rect = [-9.5, -31.47, -6.2, -8.0] },
+    { rect = [-9.5, -45.05, -6.2, -41.47] },
+    { rect = [-9.5, -41.47, -6.2, -31.47], layers = "inner_back" },
+]
+IO = [
+    { rect = [-6.2, -45.05, 6.2, -28.2] },
+    { rect = [-6.2, -18.8, 6.2, -8.0] },
+    { rect = [-6.2, -28.2, -5.0, -18.8] },
+    { rect = [-5.0, -28.2, 6.2, -18.8], layers = "not_back" },
+    { rect = [6.2, -34.0, 20.0, -28.0] },
+]
+POWER = [
+    { rect = [9.5, -45.05, 27.65, -34.0] },
+    { rect = [9.5, -28.0, 27.65, -8.0] },
+    { rect = [20.0, -34.0, 27.65, -28.0] },
+    { rect = [6.2, -28.0, 9.5, -8.0] },
+    { rect = [6.2, -45.05, 9.5, -41.47] },
+    { rect = [6.2, -41.47, 9.5, -34.0], layers = "inner_back" },
+    { rect = [-5.0, -28.2, 6.2, -18.8], layers = "back" },
+]
+FACEPLATE = [
+    { rect = [-9.5, -41.47, 9.5, -31.47], layers = "front" },
+]
+
+# Declared corridors: where a net of one zone may cross another zone (floorplan v1 §3.3).
+[corridors]
+core-audio = [-11.0, -11.0, -5.0, -5.0]    # I2S, DAC control, MCLK enables
+core-io = [-4.0, -11.0, 4.0, -5.0]    # USB 2 (USB-C), HAT USB 3 and USB 2, DSI
+core-power = [8.0, -11.0, 14.0, -5.0]    # PMIC and converter control, sense, enables
+core-radio = [-22.0, 27.0, -12.0, 33.0]    # SDIO, UART, PCM, radio control
+io-faceplate = [-9.5, -31.5, 9.5, -27.5]    # DSI and faceplate control into the FH35C area
+
+# Product areas the board rules already use: the battery pocket, the contact window and its empty
+# position and ESD area (ADR 0020), the analog audio area and the SoC escape area.
+[[area]]
+name = "BATTERY_POCKET"
+rect = [-28.65, -31.55, 28.65, 41.55]
+layers = ["B.Cu"]
+
+[[area]]
+name = "BATTERY_CONNECTOR"
+rect = [-4.35, -28.0, 21.35, -19.0]
+layers = ["B.Cu"]
+
+[[area]]
+name = "BATTERY_CONTACT_EMPTY"
+rect = [3.65, -27.0, 6.35, -20.0]
+layers = ["B.Cu"]
+
+[[area]]
+name = "BATTERY_ESD"
+rect = [4.15, -30.0, 16.35, -17.0]
+layers = ["B.Cu"]
+
+[[area]]
+name = "AUDIO_ANALOG"
+rect = [-27.65, -45.05, -6.2, -14.0]
+
+[[area]]
+name = "BGA_ESCAPE"
+rect = [-8.75, 1.8, 8.75, 18.2]
+
+# Height areas and labels, drawn on User.1 (front) and User.2 (back) with their limits (ADR 0016;
+# PCB-Z-01 to Z-03). The display is the E35GH module, centred (its y position UNVERIFIED); the faceplate
+# connection area is 54.0 x 10.0 mm at the display's bottom edge (UNVERIFIED size). The last rectangles
+# are bodies the budget counts that have no libs kicad/ footprint yet.
+[[graphic]]
+kind = "rect"
+rect = [-27.23, -41.47, 27.23, 41.47]
+layer = "User.1"
+
+[[graphic]]
+kind = "text"
+x = 0
+y = 39.97
+text = "PCB-Z-03 front under the display: parts <= 1.0 mm"
+layer = "User.1"
+
+[[graphic]]
+kind = "rect"
+rect = [-9.5, -41.47, 9.5, -31.47]
+layer = "User.1"
+
+[[graphic]]
+kind = "text"
+x = 0
+y = -32.47
+text = "faceplate connection area: FH35C and its ESD only"
+layer = "User.1"
+size = 0.6
+
+[[graphic]]
+kind = "rect"
+rect = [-25.65, -28.55, 25.65, 38.55]
+layer = "User.2"
+
+[[graphic]]
+kind = "text"
+x = 0
+y = 37.05
+text = "PCB-Z-01 back under the pocket: parts <= 1.5 mm"
+layer = "User.2"
+
+[[graphic]]
+kind = "text"
+x = 0
+y = -43.85
+text = "PCB-Z-02 bottom band <= 14.2 mm"
+layer = "User.2"
+size = 0.6
+
+[[graphic]]
+kind = "text"
+x = 0
+y = 43.85
+text = "PCB-Z-02 top band <= 14.2 mm"
+layer = "User.2"
+size = 0.6
+
+[[graphic]]
+kind = "rect"
+rect = [-21.1, 27.85, -12.9, 37.15]
+layer = "User.2"
+label = "Radio module 2EL (8.2 x 9.3 courtyard, UNVERIFIED size)"
+
+[[graphic]]
+kind = "rect"
+rect = [6.0, -45.0, 21.0, -34.0]
+layer = "User.2"
+label = "Speaker shadow 15 x 11 (CMS-151125, BOM v1)"
+
+[[graphic]]
+kind = "rect"
+rect = [22.4, -44.2, 26.8, -39.8]
+layer = "User.2"
+label = "4020 inductor"
+
+[[graphic]]
+kind = "rect"
+rect = [22.4, -39.6, 26.8, -35.2]
+layer = "User.2"
+label = "4020 inductor"
+
+[[graphic]]
+kind = "rect"
+rect = [22.4, -35.0, 26.8, -30.6]
+layer = "User.2"
+label = "4020 inductor"
+
+[[graphic]]
+kind = "rect"
+rect = [6.8, -32.69, 19.4, -29.31]
+layer = "User.2"
+label = "HAT flat-cable receptacle DF40C-50DS (12.6 x 3.38 mm)"
+
+# Fixed parts (libs kicad/ footprints): device-frame centre, rotation (deg), side. An edge part gives
+# `edge` instead of y and no rotation: the command turns its pad-free nose to that edge and sets its
+# courtyard on it (PCB-M-05 order: 3.5, 4.4, USB-C centred). The battery contacts (ADR 0020): six KYOCERA
+# AVX 70-9258-001-120-006 on a row at 3.5 mm pitch, order P+, P+, empty, mid-cell tap, NTC, P-, P-.
+[[part]]
+ref = "U1"
+lib = "rockchip"
+footprint = "Rockchip_FCCSP-565L_15.5x14.4mm_P0.4mm_P0.65mm_Ball0.25mm_Pad0.25mm_NSMD"
+x = 0.0
+side = "B"
+y = 10.0
+fields = { Rework = "BGA", Thermal = "hot", Block = "blk.soc" }
+
+[[part]]
+ref = "U2"
+lib = "micron"
+footprint = "LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD"
+x = 16.75
+side = "B"
+y = 11.0
+fields = { Rework = "BGA", Block = "blk.lpddr4x" }
+
+[[part]]
+ref = "U3"
+lib = "samsung"
+footprint = "Samsung_FBGA-153_11.5x13.0mm_Layout14x14_P0.5mm_Ball0.3mm_Pad0.25mm_NSMD"
+x = -17.75
+side = "B"
+y = 12.0
+fields = { Rework = "BGA", Block = "blk.emmc" }
+
+[[part]]
+ref = "U4"
+lib = "rockchip"
+footprint = "QFN-68-1EP_7x7mm_P0.35mm_EP5.49x5.49mm_ThermalVias"
+x = -6.0
+side = "B"
+y = -4.5
+fields = { Thermal = "hot", Block = "blk.pmic" }
+
+[[part]]
+ref = "U5"
+lib = "raspberry-pi"
+footprint = "QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm_ThermalVias"
+x = -16.0
+side = "F"
+y = 0.0
+fields = { Block = "blk.rp2354" }
+
+[[part]]
+ref = "U6"
+lib = "cirrus-logic"
+footprint = "QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias"
+x = -20.0
+side = "B"
+y = -18.0
+fields = { Block = "blk.dac-l" }
+
+[[part]]
+ref = "U7"
+lib = "cirrus-logic"
+footprint = "QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias"
+x = -11.5
+side = "B"
+y = -18.0
+fields = { Block = "blk.dac-r" }
+
+[[part]]
+ref = "Y1"
+lib = "ndk"
+footprint = "Oscillator_SMD_NDK_NZ2520SDA-4Pin_2.5x2.0mm"
+x = -17.0
+side = "B"
+y = -11.0
+fields = { Block = "blk.mclk" }
+
+[[part]]
+ref = "Y2"
+lib = "ndk"
+footprint = "Oscillator_SMD_NDK_NZ2520SDA-4Pin_2.5x2.0mm"
+x = -13.0
+side = "B"
+y = -11.0
+fields = { Block = "blk.mclk" }
+
+[[part]]
+ref = "J1"
+lib = "same-sky"
+footprint = "Same_Sky_SJ2-35954D-SMT-TR_Jack_3.5mm_TRRS_Horizontal"
+x = -22.3
+side = "B"
+edge = "bottom"
+fields = { Block = "blk.jack-se" }
+
+[[part]]
+ref = "J2"
+lib = "g-switch"
+footprint = "G_Switch_GT-3321667P-01_Jack_4.4mm_5Pole_Horizontal"
+x = -11.55
+side = "B"
+edge = "bottom"
+fields = { Block = "blk.jack-bal" }
+
+[[part]]
+ref = "J3"
+lib = "gct"
+footprint = "GCT_USB4105-GF-A_USB-C_Receptacle_USB2.0_Horizontal"
+x = 0.0
+side = "B"
+edge = "bottom"
+fields = { Block = "blk.usb-c" }
+
+[[part]]
+ref = "J4"
+lib = "hirose"
+footprint = "Hirose_DM3AT-SF-PEJM5_microSD_PushPush_Top"
+x = 13.0
+side = "B"
+edge = "top"
+fields = { Block = "blk.microsd" }
+
+[[part]]
+ref = "J5"
+lib = "hirose"
+footprint = "Hirose_U.FL-R-SMT-1_Vertical"
+x = -18.5
+side = "B"
+y = 41.5
+fields = { Block = "blk.antennas" }
+
+[[part]]
+ref = "J6"
+lib = "hirose"
+footprint = "Hirose_U.FL-R-SMT-1_Vertical"
+x = -9.0
+side = "B"
+y = 41.5
+fields = { Block = "blk.antennas" }
+
+[[part]]
+ref = "J8"
+lib = "hirose"
+footprint = "Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal"
+x = 2.5
+side = "F"
+y = -32.9
+fields = { Block = "blk.fp-connector" }
+
+[[part]]
+ref = "U8"
+lib = "texas-instruments"
+footprint = "Texas_RPJ0009A_VQFN-HR-9_1.5x2mm_P0.5mm"
+x = 16.0
+side = "B"
+y = -18.0
+fields = { Thermal = "hot", Block = "blk.pwr-5v1" }
+
+[[part]]
+ref = "J21"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = -2.0
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "PWR_BAT_P"
+
+[[part]]
+ref = "J22"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = 1.5
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "PWR_BAT_P"
+
+[[part]]
+ref = "J23"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = 8.5
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "BAT_SENSE_MID"
+
+[[part]]
+ref = "J24"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = 12.0
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "BAT_SENSE_NTC"
+
+[[part]]
+ref = "J25"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = 15.5
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "PWR_BAT_N"
+
+[[part]]
+ref = "J26"
+lib = "kyocera-avx"
+footprint = "KYOCERA_AVX_9258-100_70-9258-001-120-006_SpringFinger_Pad7.0x2.7mm"
+x = 19.0
+y = -23.5
+rot = 90
+side = "B"
+fields = { Block = "blk.charger" }
+net = "PWR_BAT_N"
+
+[groups]
+contacts = ["J21", "J22", "J23", "J24", "J25", "J26"]
+
+# Area budget: courtyard per zone and height class (mm²). Sources: libs kicad/ footprints (courtyard bounding
+# boxes, measured by the command where a part is placed), class estimates from BOM v1.7 parts (est.) and the
+# BOM v1.11 to v1.14 changes. F <= 1.0 mm (front under the display or anywhere), B <= 1.5 mm (back under the
+# pocket or the bands), T > 1.5 mm (bands only), E edge parts. Passives and test pads (1,201 mm², est.) are
+# shared out by an estimated share per zone. Placement and routing factor 1.7 (est., 1.5-1.9), edge parts 1.2.
+[budget]
+factor = 1.7
+factor_edge = 1.2
+passives = 1201.0
+passive_share = { CORE = 0.4, POWER = 0.2, AUDIO = 0.2, IO = 0.13, RADIO = 0.05, FACEPLATE = 0.02 }
+
+[budget.zones]
+CORE = [
+    { item = "RK3566", refs = ["U1"], class = "B" },
+    { item = "LPDDR4X", refs = ["U2"], class = "B" },
+    { item = "eMMC", refs = ["U3"], class = "B" },
+    { item = "RK809-5", refs = ["U4"], class = "F" },
+    { item = "RP2354A", refs = ["U5"], class = "F" },
+    { item = "microSD DM3AT", refs = ["J4"], class = "T" },
+    { item = "TPS62869 vdd_cpu, TPS62827, TPS7A1006, crystals (est.)", area = 45.0, class = "F" },
+    { item = "DFE252012F x 7 (est.)", area = 53.0, class = "B" },
+    { item = "TPM, expander, EEPROM, LP5521, IMU, NFC reader and tag, haptic driver (est.)", area = 190.0, class = "F" },
+    { item = "TSSOP translators (est.)", area = 95.0, class = "B" },
+    { item = "MaskROM combo, buttons ESD (est.)", area = 30.0, class = "F" },
+    { item = "LRA haptic actuator (est.)", area = 110.0, class = "T" },
+]
+AUDIO = [
+    { item = "CS43198 x 2", refs = ["U6", "U7"], class = "F" },
+    { item = "OPA1622 x 6 (est.)", area = 74.0, class = "F" },
+    { item = "LT3045/LT3094 x 4 (est.)", area = 49.0, class = "F" },
+    { item = "TPS62840, MCLK LDOs, dividers (est.)", area = 20.0, class = "F" },
+    { item = "NZ2520 oscillators x 2", refs = ["Y1", "Y2"], class = "F" },
+    { item = "3.5 mm jack", refs = ["J1"], class = "E" },
+    { item = "4.4 mm jack", refs = ["J2"], class = "E" },
+    { item = "jack ESD, mute shunts (est.)", area = 36.0, class = "F" },
+    { item = "ambient microphone (est.)", area = 10.0, class = "B" },
+]
+POWER = [
+    { item = "BQ25798, TPS2121, ship FET, sense, BQ28Z610 (est.)", area = 55.0, class = "F" },
+    { item = "TPS62136, TPS62903, TPS65131, LMR33630C (libs kicad/, est.; v1.13: one TPS62903)", area = 65.0, class = "F" },
+    { item = "4020 inductors x 5 (est.)", area = 101.0, class = "T" },
+    { item = "WE-LHMI (est.)", area = 23.0, class = "T" },
+    { item = "NANO2 fuse (est.)", area = 21.0, class = "T" },
+    { item = "eFuses x 3 (#A, #C, #D), TVS2200, TVS0500 (est.)", area = 45.0, class = "F" },
+    { item = "INA236 x 4, TPS22919 x 7 (est.)", area = 74.0, class = "B" },
+    { item = "battery contacts x 6 (pocket-floor window, PCB-L-05 height exception)", group = "contacts", class = "B" },
+    { item = "speaker shadow", area = 165.0, class = "E" },
+    { item = "MAX98357A, TPS61160 and inductor (est.)", area = 30.0, class = "F" },
+]
+IO = [
+    { item = "USB-C USB4105", refs = ["J3"], class = "E" },
+    { item = "DF40C-50DS HAT flat-cable receptacle (catalog 12.6 x 3.38; 1.45 +- 0.15 mm high, band only)", area = 42.6, class = "T" },
+    { item = "faceplate load switches TPS22950, TPS22945 (est.)", area = 15.0, class = "F" },
+    { item = "FUSB302B x 2 (USB-C, HAT port), USB-C ESD, HAT ESD x 2, AC caps (est.; v1.13: no TMUXHS4412)", area = 40.0, class = "F" },
+]
+RADIO = [
+    { item = "Murata 2EL", area = 76.0, class = "B" },
+    { item = "U.FL x 2", refs = ["J5", "J6"], class = "B" },
+    { item = "matching, DC block, ESD, feed and ground pads (est.)", area = 45.0, class = "F" },
+]
+FACEPLATE = [
+    { item = "FH35C-51S and approach", refs = ["J8"], class = "F" },
+    { item = "DSI and low-speed ESD (est.)", area = 10.0, class = "F" },
+]
+
+# The study board's KiCad project: no wiring in a floorplan (every part is one net, never routed).
+[project.board.design_settings]
+rules = { min_clearance = 0.0 }
+rule_severities = { unconnected_items = "ignore" }
+
+[project.net_settings]
+meta = { version = 4 }
+classes = [
+    { name = "Default", priority = 2147483647, clearance = 0.1, track_width = 0.1 },
+    { name = "PWR_BAT", priority = 0, clearance = 0.1, track_width = 0.1 },
+    { name = "BAT_SENSE", priority = 1, clearance = 0.1, track_width = 0.1 },
+]
+netclass_patterns = [
+    { netclass = "PWR_BAT", pattern = "PWR_BAT_*" },
+    { netclass = "BAT_SENSE", pattern = "BAT_SENSE_*" },
+]

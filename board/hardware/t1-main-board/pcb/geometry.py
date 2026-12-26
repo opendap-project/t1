@@ -5,7 +5,7 @@ millimetres. KiCad draws the board centre at (100, 100) mm with its y pointing d
 (KiCad y = 100 - device y). "Front" is F.Cu (towards the display), "back" is B.Cu (towards the
 battery). Every value cites its source; values the case has not fixed are marked UNVERIFIED.
 The zones and corridors are floorplan v1's (docs/specs/floorplan.md §2, §4), the same rectangles
-as the floorplan study (hardware/studies/floorplan/floorplan.py).
+as the floorplan study (studies/layout/floorplan/floorplan.toml).
 """
 
 from __future__ import annotations

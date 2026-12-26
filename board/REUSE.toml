@@ -25,8 +25,16 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# Studies (RFC 0018): spice/ is software as sim/ was; layout/, selection/ and si/ keep the hardware
+# licence they had under hardware/, with their Python as software
 [[annotations]]
-path = "hardware/studies/**/*.py"
+path = ["studies/layout/**", "studies/selection/**", "studies/si/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The OpenDAP Project"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"
+
+[[annotations]]
+path = ["studies/layout/**/*.py", "studies/selection/**/*.py"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"
@@ -62,7 +70,7 @@ SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "sim/**"
+path = "studies/spice/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -2,7 +2,7 @@
 
     python3 -m unittest discover -s hardware/t1-main-board/generator/tests
 
-The generator writes in place, so the test runs it on a copy of board/ (without sim/ and outputs/, which it
+The generator writes in place, so the test runs it on a copy of board/ (without studies/ and outputs/, which it
 does not read) and of the repository's interfaces/ (the faceplate contact map), with ODAP_LIBS_DIR at the libs checkout the board pins, then compares the copy with the
 committed tree: every file of hardware/ the same, none added or removed. One assertion per differing file
 names it, so a changed sheet is reported by name (per-block goldens). About 3 s.
@@ -23,7 +23,7 @@ INTERFACES = os.path.join(os.path.dirname(BOARD), "interfaces")
 sys.path.insert(0, HW)
 import libsdir  # noqa: E402  the pinned libs checkout (D-LIBS-PIN)
 
-SKIP = shutil.ignore_patterns("sim", "outputs", "__pycache__", "*.pyc", ".DS_Store", "*.kicad_prl",
+SKIP = shutil.ignore_patterns("studies", "outputs", "__pycache__", "*.pyc", ".DS_Store", "*.kicad_prl",
                               "*-backups", "fp-info-cache", "*.lck")
 
 

@@ -104,10 +104,10 @@ repos:
         files: ^board/(hardware/rules/|docs/specs/pcb-design-constraints\.md)
       - id: board-compaction-tests
         name: board compaction study tests (unittest)
-        entry: python3 -m unittest discover -s board/hardware/studies/compaction/tests -p 'test_*.py'
+        entry: python3 -m unittest discover -s board/studies/selection/compaction/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/hardware/studies/compaction/
+        files: ^board/studies/selection/compaction/
       - id: board-pcb-tests
         name: main board PCB build tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/t1-main-board/pcb/tests -p 'test_*.py'
@@ -146,10 +146,10 @@ repos:
         files: ^(board/(hardware/|power/|interfaces/|component\.toml)|interfaces/)
       - id: board-studies-tests
         name: board BGA escape and floorplan study tests (unittest)
-        entry: sh -c 'python3 -m unittest discover -s board/hardware/studies/bga-escape/tests && python3 -m unittest discover -s board/hardware/studies/floorplan/tests'
+        entry: sh -c 'python3 -m unittest discover -s board/studies/layout/bga-escape/tests && python3 -m unittest discover -s board/studies/layout/floorplan/tests'
         language: system
         pass_filenames: false
-        files: ^board/(hardware/studies/(bga-escape|floorplan)/|docs/specs/floorplan\.md)
+        files: ^board/(studies/layout/(bga-escape|floorplan)/|docs/specs/floorplan\.md)
       - id: changelog-current
         name: component CHANGELOGs current (odw docs changelog --check)
         entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette --check

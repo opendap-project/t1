@@ -271,7 +271,7 @@ qty = "1"
 status = "Decided (ADR 0019; amends ADR 0010)"
 driver = "none"
 second_source = "A 3.3 V CMOS tri-state oscillator at 45.1584 MHz meeting the §4.3 criteria (none qualified)"
-notes = "On MCLK_3V1 (3.1 V). Both oscillators share one net, 33 Ω in series at each output, 100 kΩ pull-down at the dividers (line 140); one runs at a time, ST pulled down so both are tri-stated from power-up. Net load 13.7 pF against the 15 pF rating ([`sim/mclk-divider`](../../sim/mclk-divider/README.md)). The 40–60 % symmetry does not reach the DAC: the divider sets the duty. NDK catalogues phase noise at 49.152 MHz, not at 45.1584 MHz, and the exact 45.1584 MHz value is shown by distributor listings (\"45.158 MHz\"), not by an NDK document (**UNVERIFIED**, ADR 0019)"
+notes = "On MCLK_3V1 (3.1 V). Both oscillators share one net, 33 Ω in series at each output, 100 kΩ pull-down at the dividers (line 140); one runs at a time, ST pulled down so both are tri-stated from power-up. Net load 13.7 pF against the 15 pF rating ([`studies/spice/mclk-divider`](../../studies/spice/mclk-divider/README.md)). The 40–60 % symmetry does not reach the DAC: the divider sets the duty. NDK catalogues phase noise at 49.152 MHz, not at 45.1584 MHz, and the exact 45.1584 MHz value is shown by distributor listings (\"45.158 MHz\"), not by an NDK document (**UNVERIFIED**, ADR 0019)"
 mpns = ["NSC5083D-45.158M"]
 
 [[line]]
@@ -284,7 +284,7 @@ qty = "1"
 status = "Decided (ADR 0019; amends ADR 0010)"
 driver = "none"
 second_source = "As line 20"
-notes = "Same 2520 land and net as line 20. After an ideal division by two: −164 / −178 dBc/Hz at 1 kHz / 100 kHz (ADR 0019, `sim/mclk-divider/budget.py`)"
+notes = "Same 2520 land and net as line 20. After an ideal division by two: −164 / −178 dBc/Hz at 1 kHz / 100 kHz (ADR 0019, `studies/spice/mclk-divider/budget.py`)"
 mpns = ["NSC5083D-49.152M"]
 
 [[line]]
@@ -297,7 +297,7 @@ qty = "1"
 status = "Proposed (ADR 0012, [ADR 0015](../adr/0015-amplifier-rails-from-vsys.md))"
 driver = "none"
 second_source = "No pin-compatible part"
-notes = "Makes **AUDIO_P7V0 only** (ADR 0015), from VSYS_LV (3.8 V, line 113); −7 V comes from the LMR33630C (line 116). Boost: 1 µA shutdown, PSP power-save; divider and output capacitors on line 111. The full-scale sine makes each rail draw a full-wave rectified current with a **433 mA peak** (≈ 288 mA average) ([output-stage simulation](../../sim/output-stage/README.md)). Boost switch at **56–78 %** of the 1.8 A minimum limit in operation; ≈ 99 % (worst-case parameters) only when the positive LDO pair trips at its maximum limit (0.65 A), inside the ≤ 100 % rule for a limiting case: bench confirmation before freeze (ADR 0015; power tree §4.10.1). **Inverter half unused** ([output-stage simulation](../../sim/output-stage/README.md)): ENN and PSN to GND (PMOS off, no DC path, SLVS493E §7.3.4), INN on VIN with its input capacitor, VNEG and FBN to AGND, OUTN open; L2, D2, its output capacitors, R3/R4, C10 and CN not fitted. SLVS493E gives no single-output connection: **UNVERIFIED**, confirm with TI before layout. Single-output boosts were compared on BRD-049 switch margin, fixed-frequency PWM, evidence on the audio rails, area and sourcing (T1-029): the TI TPS61372 (synchronous, 3.28 A minimum limit in forced PWM, SLVSEE7B §6.5; DSBGA-16 1.57 × 1.52 mm, no Schottky; about 20 mm² less) has no simulation on the audio rails, and its sourcing check (T1-029) did not pass on 2026-10-28; the TPS61086 and LMR62421 lack a published minimum limit or a forced-PWM mode on the pages read and save less. Revisit the TPS61372 with a switch-level model in `sim/output-stage` and a new sourcing check before the board freezes"
+notes = "Makes **AUDIO_P7V0 only** (ADR 0015), from VSYS_LV (3.8 V, line 113); −7 V comes from the LMR33630C (line 116). Boost: 1 µA shutdown, PSP power-save; divider and output capacitors on line 111. The full-scale sine makes each rail draw a full-wave rectified current with a **433 mA peak** (≈ 288 mA average) ([output-stage simulation](../../studies/spice/output-stage/README.md)). Boost switch at **56–78 %** of the 1.8 A minimum limit in operation; ≈ 99 % (worst-case parameters) only when the positive LDO pair trips at its maximum limit (0.65 A), inside the ≤ 100 % rule for a limiting case: bench confirmation before freeze (ADR 0015; power tree §4.10.1). **Inverter half unused** ([output-stage simulation](../../studies/spice/output-stage/README.md)): ENN and PSN to GND (PMOS off, no DC path, SLVS493E §7.3.4), INN on VIN with its input capacitor, VNEG and FBN to AGND, OUTN open; L2, D2, its output capacitors, R3/R4, C10 and CN not fitted. SLVS493E gives no single-output connection: **UNVERIFIED**, confirm with TI before layout. Single-output boosts were compared on BRD-049 switch margin, fixed-frequency PWM, evidence on the audio rails, area and sourcing (T1-029): the TI TPS61372 (synchronous, 3.28 A minimum limit in forced PWM, SLVSEE7B §6.5; DSBGA-16 1.57 × 1.52 mm, no Schottky; about 20 mm² less) has no simulation on the audio rails, and its sourcing check (T1-029) did not pass on 2026-10-28; the TPS61086 and LMR62421 lack a published minimum limit or a forced-PWM mode on the pages read and save less. Revisit the TPS61372 with a switch-level model in `studies/spice/output-stage` and a new sourcing check before the board freezes"
 mpns = ["TPS65131RGER"]
 
 [[line]]
@@ -323,7 +323,7 @@ qty = "1"
 status = "Proposed (ADR 0015)"
 driver = "none"
 second_source = "onsemi MBRM120LT1G"
-notes = "288 mA average (full-scale sine, [output-stage simulation](../../sim/output-stage/README.md)) = 29 % of 1 A; the boost diode sees ≤ 7 V reverse. Ratings from the MPN and listing (datasheet not downloaded, HTTP 403)"
+notes = "288 mA average (full-scale sine, [output-stage simulation](../../studies/spice/output-stage/README.md)) = 29 % of 1 A; the boost diode sees ≤ 7 V reverse. Ratings from the MPN and listing (datasheet not downloaded, HTTP 403)"
 mpns = ["PMEG2010AEH"]
 
 [[line]]
@@ -336,7 +336,7 @@ qty = "2"
 status = "Proposed (ADR 0012, ADR 0015)"
 driver = "none"
 second_source = "None recorded in the same footprint"
-notes = "LT3045 Rev. D, paralleled as the datasheet describes (p. 21, Figure 7): SET pins tied, RSET 2 × 60.4 kΩ (200 µA × 30.2 kΩ = 6.04 V), CSET 2 × 0.47 µF (tSS ≈ 65 ms), IN tied, each OUT through a **20 mΩ ballast** (PCB trace, per the datasheet; better than 20 % sharing at full load). **RILIM 523 Ω per device** → 287 mA nominal, 258–315 mA (est. ±10 %); pair limit **516–631 mA** against the 457 mA design peak (OPA1622 clip point, +13 %) ([output-stage simulation](../../sim/output-stage/README.md), lines 109–110). Per device: 165 mA continuous (33 % of 500 mA), 315 mA at the maximum trip (63 %). Headroom at the peak, worst corner: 0.50 V against ≤ 350 mV maximum dropout (+0.15 V, §5.4). ≈ 0.20–0.25 W per device → +7 to +9 °C (θJA 34 °C/W). Noise falls by √2. Exposed pad = GND. EN/UV 1.24 V threshold, driven by `HPA_LDO_EN`"
+notes = "LT3045 Rev. D, paralleled as the datasheet describes (p. 21, Figure 7): SET pins tied, RSET 2 × 60.4 kΩ (200 µA × 30.2 kΩ = 6.04 V), CSET 2 × 0.47 µF (tSS ≈ 65 ms), IN tied, each OUT through a **20 mΩ ballast** (PCB trace, per the datasheet; better than 20 % sharing at full load). **RILIM 523 Ω per device** → 287 mA nominal, 258–315 mA (est. ±10 %); pair limit **516–631 mA** against the 457 mA design peak (OPA1622 clip point, +13 %) ([output-stage simulation](../../studies/spice/output-stage/README.md), lines 109–110). Per device: 165 mA continuous (33 % of 500 mA), 315 mA at the maximum trip (63 %). Headroom at the peak, worst corner: 0.50 V against ≤ 350 mV maximum dropout (+0.15 V, §5.4). ≈ 0.20–0.25 W per device → +7 to +9 °C (θJA 34 °C/W). Noise falls by √2. Exposed pad = GND. EN/UV 1.24 V threshold, driven by `HPA_LDO_EN`"
 mpns = ["LT3045EDD#TRPBF"]
 
 [[line]]
@@ -349,7 +349,7 @@ qty = "2"
 status = "Proposed (ADR 0012, ADR 0015)"
 driver = "none"
 second_source = "LT3094EDD#PBF (same part, tube)"
-notes = "LT3094 Rev. B, paralleled as the datasheet describes (p. 25, Figure 15): SET tied, RSET 2 × 60.4 kΩ → −6.04 V, CSET 2 × 0.47 µF, IN tied, each OUT through a **20 mΩ ballast**. **RILIM 13.0 kΩ per device** → 288 mA nominal, 260–323 mA (−10 / +12 %, est.); pair limit **519–646 mA** (+14 % over 457 mA); ILIM must not float. Per device: 165 mA continuous (33 %), 323 mA at the maximum trip (65 %). Headroom at the peak, worst corner 0.65 V against ≈ 350 mV dropout (+0.30 V, [output-stage simulation](../../sim/output-stage/README.md)). PSRR ≈ 68 dB at the LMR33630C's 1.8–2.4 MHz (curve G47). **Exposed pad is IN (−7 V)**, not ground. Positive EN/UV threshold 1.26 V, so `HPA_LDO_EN` drives it directly. VIOC floated. Same tSS law as line 25"
+notes = "LT3094 Rev. B, paralleled as the datasheet describes (p. 25, Figure 15): SET tied, RSET 2 × 60.4 kΩ → −6.04 V, CSET 2 × 0.47 µF, IN tied, each OUT through a **20 mΩ ballast**. **RILIM 13.0 kΩ per device** → 288 mA nominal, 260–323 mA (−10 / +12 %, est.); pair limit **519–646 mA** (+14 % over 457 mA); ILIM must not float. Per device: 165 mA continuous (33 %), 323 mA at the maximum trip (65 %). Headroom at the peak, worst corner 0.65 V against ≈ 350 mV dropout (+0.30 V, [output-stage simulation](../../studies/spice/output-stage/README.md)). PSRR ≈ 68 dB at the LMR33630C's 1.8–2.4 MHz (curve G47). **Exposed pad is IN (−7 V)**, not ground. Positive EN/UV threshold 1.26 V, so `HPA_LDO_EN` drives it directly. VIOC floated. Same tSS law as line 25"
 mpns = ["LT3094EDD#TRPBF"]
 
 [[line]]
@@ -465,7 +465,7 @@ qty = "4"
 status = "Proposed"
 driver = "none"
 second_source = "Nexperia/onsemi logic-level SOT-523 FET"
-notes = "The count on the schematic: Q2801 (LMR33630C EN level shifter, line 119), Q3501 (RP2354A BOOTSEL driver, line 12), Q4101 (MaskROM FET, line 97), Q4801 (HAT `VBUS` discharge). The microphone supply is the TPS22945 of line 146, so no FET on the main board serves the mic power or the privacy-LED gate. MaskROM FET ([VSYS buck and MaskROM simulations](../../sim/README.md)): drives eMMC_D0 through **1 kΩ**, placed on the D0 trace with a stub ≤ 3 mm (HS200 margin loss 0.04 V; D0 still forced to ≤ 0.32 V against a 4.7 kΩ pull-up), and its gate has a **100 kΩ pull-down** to GND (holds it off while vcca1v8_pmu is down). BOOTSEL FET: pulls the RP2354A QSPI_SS low (line 12); gate from `RP_BOOTSEL_DRV` (1.8 V ball, VGS(th) ≤ 1.0 V) with a board pull-down (line 141). HAT `VBUS` discharge FET: gate `HAT_VBUS_DISCH` (expander P01, pull-down), driven through TCPM after the source turns off, with a series resistor to GND whose value is **UNVERIFIED** (§7 item 47)"
+notes = "The count on the schematic: Q2801 (LMR33630C EN level shifter, line 119), Q3501 (RP2354A BOOTSEL driver, line 12), Q4101 (MaskROM FET, line 97), Q4801 (HAT `VBUS` discharge). The microphone supply is the TPS22945 of line 146, so no FET on the main board serves the mic power or the privacy-LED gate. MaskROM FET ([VSYS buck and MaskROM simulations](../../studies/README.md)): drives eMMC_D0 through **1 kΩ**, placed on the D0 trace with a stub ≤ 3 mm (HS200 margin loss 0.04 V; D0 still forced to ≤ 0.32 V against a 4.7 kΩ pull-up), and its gate has a **100 kΩ pull-down** to GND (holds it off while vcca1v8_pmu is down). BOOTSEL FET: pulls the RP2354A QSPI_SS low (line 12); gate from `RP_BOOTSEL_DRV` (1.8 V ball, VGS(th) ≤ 1.0 V) with a board pull-down (line 141). HAT `VBUS` discharge FET: gate `HAT_VBUS_DISCH` (expander P01, pull-down), driven through TCPM after the source turns off, with a series resistor to GND whose value is **UNVERIFIED** (§7 item 47)"
 mpns = ["DMG1012T-7"]
 
 [[line]]
@@ -1013,7 +1013,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "onsemi BAT54LT1G"
-notes = "Cathode on PWRON, anode on the NOR input with a **100 kΩ** pull-up to vcca1v8_pmu: the pressed level is 261 mV at −20 °C against the 350 mV SN74LVC1G57 VT− minimum, 89 mV margin ([VSYS buck and MaskROM simulations](../../sim/README.md)). RK809 PWRON idle voltage: In2 stays above VT+ maximum for any VCC_RTC ≥ 0.6 V (same simulation)"
+notes = "Cathode on PWRON, anode on the NOR input with a **100 kΩ** pull-up to vcca1v8_pmu: the pressed level is 261 mV at −20 °C against the 350 mV SN74LVC1G57 VT− minimum, 89 mV margin ([VSYS buck and MaskROM simulations](../../studies/README.md)). RK809 PWRON idle voltage: In2 stays above VT+ maximum for any VCC_RTC ≥ 0.6 V (same simulation)"
 mpns = ["BAT54,215"]
 
 [[line]]
@@ -1247,7 +1247,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "TPS3808G01DBVT (250-piece reel)"
-notes = "SBVS050N (Aug 2026). VDD and SENSE on **vcca1v8_pmu** (always on, also in suspend), SENSE divider **280 kΩ / 100 kΩ** (1 %) → trip at 0.405 V × 3.8 = 1.54 V; **CT 390 nF** X7R ±10 % → td = CT / 175 nF + 0.5 ms = 2.23 s typ. SBVS050N §7.3.2 sets td by a 220 nA source charging CT to 1.23 V, linear in CT up to 10 s, and its two specified rows (130 pF, 180 nF) carry the same −40 / +40 % spread: 1.34–3.12 s at 390 nF, **1.21–3.43 s** with CT ± 10 %. RESET open-drain with a **100 kΩ** pull-up to vcca1v8_pmu; MR open (internal 90 kΩ pull-up). VDD minimum 1.7 V (−40 to 125 °C): vcca1v8_pmu at −5 % is 1.71 V. Simulated ([VSYS buck and MaskROM simulations](../../sim/README.md)): D0 held 1.20–3.42 s after RESETB, never at resume, normal boot untouched. **Consequence:** MaskROM through the buttons needs a full power-off (a warm restart keeps vcca1v8_pmu up and does not reopen the window) and an empty or unbootable SD slot (a bootable SD precedes USB download; BootROM order **UNVERIFIED**); software can still reboot into the loader (t1 controls spec §1.2)"
+notes = "SBVS050N (Aug 2026). VDD and SENSE on **vcca1v8_pmu** (always on, also in suspend), SENSE divider **280 kΩ / 100 kΩ** (1 %) → trip at 0.405 V × 3.8 = 1.54 V; **CT 390 nF** X7R ±10 % → td = CT / 175 nF + 0.5 ms = 2.23 s typ. SBVS050N §7.3.2 sets td by a 220 nA source charging CT to 1.23 V, linear in CT up to 10 s, and its two specified rows (130 pF, 180 nF) carry the same −40 / +40 % spread: 1.34–3.12 s at 390 nF, **1.21–3.43 s** with CT ± 10 %. RESET open-drain with a **100 kΩ** pull-up to vcca1v8_pmu; MR open (internal 90 kΩ pull-up). VDD minimum 1.7 V (−40 to 125 °C): vcca1v8_pmu at −5 % is 1.71 V. Simulated ([VSYS buck and MaskROM simulations](../../studies/README.md)): D0 held 1.20–3.42 s after RESETB, never at resume, normal boot untouched. **Consequence:** MaskROM through the buttons needs a full power-off (a warm restart keeps vcca1v8_pmu up and does not reopen the window) and an empty or unbootable SD slot (a bootable SD precedes USB download; BootROM order **UNVERIFIED**); software can still reboot into the loader (t1 controls spec §1.2)"
 mpns = ["TPS3808G01DBVR"]
 
 [[line]]
@@ -1457,7 +1457,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Coilcraft XEL4020-152MEC (in TI's list, SLVSDV2 Table 3; Isat 7.4 A, Irms 5.2 A at 20 °C rise, Doc 1302; same land pattern)"
-notes = "SLVSDV2 §10.1.3: nominal 1.5 µH (0.7–2.9 µH effective, §7.3); saturation current above IL(max) with about 20 % margin (Eq. 9–10). The XGL4020-152 is not in TI's Table 3; it has the body and land pattern of the listed XEL4020-152 (Coilcraft Doc 1529-3, Doc 1302-3: 0.98 × 3.4 mm pads, 2.37 mm apart) and more current rating. Doc 1529-1: DCR 13.0 / 14.3 mΩ, Isat 3.2 / 5.3 / 7.5 A at 10 / 20 / 30 % drop, Irms 8.0 A (20 °C rise). Ripple ([VSYS buck and MaskROM simulations](../../sim/README.md)): the on-time of Eq. 1 (250 ns × VIN / (VIN − VOUT)) gives ΔIL = 250 ns × VIN / L, confirmed by TI's TPS62136 model (Eq. 10, with 100 ns, understates it). Peak at 2.0 A, VSYS 9.9 V (OVP), L −20 %: ΔIL = 2.06 A → **3.03 A** = **63 %** of the 4.8 A minimum high-side limit and **40 %** of 7.5 A Isat (30 % drop; 57 % of 5.3 A at 20 %); the 6.5 A maximum high-side limit stays below 7.5 A. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
+notes = "SLVSDV2 §10.1.3: nominal 1.5 µH (0.7–2.9 µH effective, §7.3); saturation current above IL(max) with about 20 % margin (Eq. 9–10). The XGL4020-152 is not in TI's Table 3; it has the body and land pattern of the listed XEL4020-152 (Coilcraft Doc 1529-3, Doc 1302-3: 0.98 × 3.4 mm pads, 2.37 mm apart) and more current rating. Doc 1529-1: DCR 13.0 / 14.3 mΩ, Isat 3.2 / 5.3 / 7.5 A at 10 / 20 / 30 % drop, Irms 8.0 A (20 °C rise). Ripple ([VSYS buck and MaskROM simulations](../../studies/README.md)): the on-time of Eq. 1 (250 ns × VIN / (VIN − VOUT)) gives ΔIL = 250 ns × VIN / L, confirmed by TI's TPS62136 model (Eq. 10, with 100 ns, understates it). Peak at 2.0 A, VSYS 9.9 V (OVP), L −20 %: ΔIL = 2.06 A → **3.03 A** = **63 %** of the 4.8 A minimum high-side limit and **40 %** of 7.5 A Isat (30 % drop; 57 % of 5.3 A at 20 %); the 6.5 A maximum high-side limit stays below 7.5 A. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
 mpns = ["XGL4020-152MEC"]
 
 [[line]]
@@ -1481,7 +1481,7 @@ part = "TI LMR33630CRNXR (3 A, 2.1 MHz, VQFN-HR-12 2 × 3 mm)"
 qty = "1"
 status = "Decided (ADR 0015)"
 driver = "none"
-second_source = "TI LMR33620CRNXR (2 A, same package and pins): 83 % of its 2.9 A high-side minimum at the 0.78 A limit case, 54–63 % at the audio peak ([output-stage simulation](../../sim/output-stage/README.md))"
+second_source = "TI LMR33620CRNXR (2 A, same package and pins): 83 % of its 2.9 A high-side minimum at the 0.78 A limit case, 54–63 % at the audio peak ([output-stage simulation](../../studies/spice/output-stage/README.md))"
 notes = "SNVSAN3F (Nov 2020) in the inverting buck-boost topology of TI SNVA856B (Oct 2022). VIN to VSYS; AGND and PGND to −7 V; inductor (line 117) from SW to system ground. VIN-to-IC-ground stress up to 9.9 + 7.24 = 17.1 V = **48 %** of the 36 V recommended (45 % of 38 V absolute). Feedback 100 kΩ / 16.5 kΩ → −7.06 V (VFB 0.985–1.015 V), 22 pF feed-forward. C version (2.1 MHz, 1.8–2.4 MHz) keeps its beat with the TPS65131 (1.25–1.5 MHz) ≥ 0.3 MHz, out of the audio band. Simulated (TI model SNVMBG5, VSYS 6.0 V): full-scale sine (peak 433 mA) inductor peak **1.80 A = 47 %** of the 3.85 A high-side minimum; LDO current-limit case (0.78 A DC) 2.13 A = **55 %**, valley 1.39 A = 48 % of 2.9 A; 6 mVpp ripple; SNVA856B Eq. 6 cross-check ≤ 63 %. Light load runs in PFM: burst frequency possibly in the audio band (**UNVERIFIED**; LDOs reject ≥ 100 dB at 1 kHz). Loss 0.4–0.9 W at 0.78 A (est.). IQ 24 µA, shutdown 5 µA (SNVSAN3F §7.5). EN through the level shifter of line 119 (EN referenced to the −7 V IC ground, ≤ VIN + 0.3 V); PG unused (would need its own level shifter)"
 mpns = ["LMR33630CRNXR"]
 
@@ -1494,7 +1494,7 @@ part = "Coilcraft XGL4020-222MEC (2.2 µH ±20 %, 4.0 × 4.0 × 2.1 mm)"
 qty = "1"
 status = "Proposed"
 driver = "none"
-second_source = "Coilcraft XAL4020-222MEC (same land): Isat 5.6 A, 38.7 mΩ ([output-stage simulation](../../sim/output-stage/README.md))"
+second_source = "Coilcraft XAL4020-222MEC (same land): Isat 5.6 A, 38.7 mΩ ([output-stage simulation](../../studies/spice/output-stage/README.md))"
 notes = "The part the simulation used. Coilcraft Doc 1529-1: DCR 19.5 / 21.5 mΩ, Isat 2.7 / 4.4 / 6.2 A at 10 / 20 / 30 % drop, Irms 6.7 A (20 °C rise). Peak 1.80 A (sine) / 2.13 A (limit case) = 29 % / 34 % of 6.2 A, 41 % / 48 % of 4.4 A; the 5.05 A maximum high-side limit stays below the 30 % point, so a fault saturates it softly. XGL4020-222MEC is primary (simulated, lower DCR, higher Isat), XAL4020-222MEC the second source. Same land as lines 40, 92 and 114. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
 mpns = ["XGL4020-222MEC"]
 
@@ -1508,7 +1508,7 @@ qty = "2 R + 1 C + 7 C"
 status = "Proposed"
 driver = "none"
 second_source = "—"
-notes = "[output-stage simulation](../../sim/output-stage/README.md), after SNVA856B Figure 3-1 and §5. Output and input capacitor DC-bias derating to confirm on the makers' curves in the schematic (**UNVERIFIED**)"
+notes = "[output-stage simulation](../../studies/spice/output-stage/README.md), after SNVA856B Figure 3-1 and §5. Output and input capacitor DC-bias derating to confirm on the makers' curves in the schematic (**UNVERIFIED**)"
 
 [[line]]
 line = 119
@@ -1546,7 +1546,7 @@ qty = "4"
 status = "Proposed"
 driver = "none"
 second_source = "Samsung CL32B226KAJNNNE (22 µF 25 V X7R 1210)"
-notes = "Effective by the DC-bias method: at the 5.1 V output two keep 13.5 µF against ≥ 12 µF effective with 10 % to spare ([VSYS buck and MaskROM simulations](../../sim/README.md); SLVSES3A §6.3 minimum 10 µF); at each input one keeps 3.89 µF at 8.8 V (the worst case at −20 °C, tolerance included) against the 3 µF effective minimum of SLVSDV2 §7.3 and SLVSES3A §6.3 with 10 % to spare. Rating 25 V (PCB-P-15: ceramic input capacitors ring up to twice the 8.8 V battery). On the back outside the pocket; each stands within its capacitor-proximity bound of the pins it serves (placement v1 decision 14). Sourcing check (T1-029): passed, 2026-10-27"
+notes = "Effective by the DC-bias method: at the 5.1 V output two keep 13.5 µF against ≥ 12 µF effective with 10 % to spare ([VSYS buck and MaskROM simulations](../../studies/README.md); SLVSES3A §6.3 minimum 10 µF); at each input one keeps 3.89 µF at 8.8 V (the worst case at −20 °C, tolerance included) against the 3 µF effective minimum of SLVSDV2 §7.3 and SLVSES3A §6.3 with 10 % to spare. Rating 25 V (PCB-P-15: ceramic input capacitors ring up to twice the 8.8 V battery). On the back outside the pocket; each stands within its capacitor-proximity bound of the pins it serves (placement v1 decision 14). Sourcing check (T1-029): passed, 2026-10-27"
 
 [[line]]
 line = 122
@@ -1772,7 +1772,7 @@ qty = "2"
 status = "Decided ([ADR 0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md))"
 driver = "none (`fixed-clock`, or `gpio-gate-clock` with ST and `MCLK_DIV_RUN`)"
 second_source = "None with a comparable datasheet bound; the same die in YZPR and RSER (812), other lands"
-notes = "SCES537D: VCC 0.8–2.7 V; VI ≤ 3.6 V at any VCC (p. 3), so the 3.1 V oscillator drives CLK directly; Ioff. CLK → Q 1.0–1.7 ns into 15 pF (p. 4) bounds the duty at 50 ± 1.7 % (24.576 MHz) and 50 ± 1.6 % (22.5792 MHz); simulated at XTI: 45.08–54.35 %, 1.737–1.889 V high, ≤ 0.023 V low ([`sim/mclk-divider`](../../sim/mclk-divider/README.md), 20 checks). VCC on MCLK_1V8 (line 29), 100 nF each (line 140). Both CLK on the oscillator net; both CLR̅ on `MCLK_DIV_RUN` (GPIO4_C4, pinout v1 §3; 100 kΩ pull-down: dividers held at reset). One part per DAC: one output cannot hold the duty into two 10 pF pins. Layout: oscillators and dividers in one cluster, oscillator-to-divider ≤ 10 mm, each divider-to-XTI ≤ 15 mm. ≈ 4.45 mA each at 1.8 V (typical Cpd, est.). Additive phase noise and supply sensitivity are not published (**UNVERIFIED**; ADR 0019 estimates leave 55.9 / 43.0 dB under the CS43198 mask at 1 kHz / 100 kHz). Block `blk.mclk`. Variant: fit in every variant"
+notes = "SCES537D: VCC 0.8–2.7 V; VI ≤ 3.6 V at any VCC (p. 3), so the 3.1 V oscillator drives CLK directly; Ioff. CLK → Q 1.0–1.7 ns into 15 pF (p. 4) bounds the duty at 50 ± 1.7 % (24.576 MHz) and 50 ± 1.6 % (22.5792 MHz); simulated at XTI: 45.08–54.35 %, 1.737–1.889 V high, ≤ 0.023 V low ([`studies/spice/mclk-divider`](../../studies/spice/mclk-divider/README.md), 20 checks). VCC on MCLK_1V8 (line 29), 100 nF each (line 140). Both CLK on the oscillator net; both CLR̅ on `MCLK_DIV_RUN` (GPIO4_C4, pinout v1 §3; 100 kΩ pull-down: dividers held at reset). One part per DAC: one output cannot hold the duty into two 10 pF pins. Layout: oscillators and dividers in one cluster, oscillator-to-divider ≤ 10 mm, each divider-to-XTI ≤ 15 mm. ≈ 4.45 mA each at 1.8 V (typical Cpd, est.). Additive phase noise and supply sensitivity are not published (**UNVERIFIED**; ADR 0019 estimates leave 55.9 / 43.0 dB under the CS43198 mask at 1 kHz / 100 kHz). Block `blk.mclk`. Variant: fit in every variant"
 mpns = ["SN74AUC1G74DCUR"]
 
 [[line]]
@@ -1785,7 +1785,7 @@ qty = "6 R + 4 C"
 status = "Proposed"
 driver = "none"
 second_source = "—"
-notes = "ADR 0019 decisions 1–3; values as simulated in `sim/mclk-divider`. Block `blk.mclk`. Variant: fit in every variant"
+notes = "ADR 0019 decisions 1–3; values as simulated in `studies/spice/mclk-divider`. Block `blk.mclk`. Variant: fit in every variant"
 
 [[line]]
 line = 141

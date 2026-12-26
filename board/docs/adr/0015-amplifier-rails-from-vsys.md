@@ -5,7 +5,7 @@
 
 ## Context
 
-ADR 0012 asked for a simulation of the TPS65131 inverter before layout. The output-stage simulation ([`sim/output-stage/`](../../sim/output-stage/README.md), Results) found that a full-scale sine makes each amplifier rail draw a full-wave rectified current whose peak (433 mA) is well above the 275 mA average ADR 0012 used, and the converters follow the peak:
+ADR 0012 asked for a simulation of the TPS65131 inverter before layout. The output-stage simulation ([`studies/spice/output-stage/`](../../studies/spice/output-stage/README.md), Results) found that a full-scale sine makes each amplifier rail draw a full-wave rectified current whose peak (433 mA) is well above the 275 mA average ADR 0012 used, and the converters follow the peak:
 
 - the TPS65131 inverter needs 1.82 A against its 1.8 A minimum switch limit (101 %), even on the 3.8 V pre-regulated input of [ADR 0014](0014-two-cell-battery.md);
 - a single LT3045 or LT3094 per rail cannot pass the amplifiers' peak (about 457 mA from the OPA1622 clip point) with margin: its current limit would have to exceed its 500 mA rating.

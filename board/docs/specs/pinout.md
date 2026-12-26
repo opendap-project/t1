@@ -394,7 +394,7 @@ The fuel gauge has no alert line (v0 §2.3 planned one): the BQ28Z610-R1 has no 
 
 ## 6. The 0.4 mm ring
 
-Of the 154 signal balls the T1 uses outside the LPDDR4X interface, 66 are core balls (0.65 mm), 39 sit on the outer ring and escape on L1, 12 are inner-ring balls behind a gap (L1 between two outer balls, 0.55 mm copper gap at 0.8 mm spacing), and 37 are inner-ring balls behind an outer ball, which need a laser microvia in the ring-to-core channel (layout rules §3: dog-bone microvias fit, through vias do not). A ball counts when the schematic connects it (spares left without a pad and reserved balls do not). The class per ball comes from the footprint's pad positions: [`ring.py`](../../hardware/studies/bga-escape/ring.py) lists it, and `ring.py --check` fails when this paragraph disagrees.
+Of the 154 signal balls the T1 uses outside the LPDDR4X interface, 66 are core balls (0.65 mm), 39 sit on the outer ring and escape on L1, 12 are inner-ring balls behind a gap (L1 between two outer balls, 0.55 mm copper gap at 0.8 mm spacing), and 37 are inner-ring balls behind an outer ball, which need a laser microvia in the ring-to-core channel (layout rules §3: dog-bone microvias fit, through vias do not). A ball counts when the schematic connects it (spares left without a pad and reserved balls do not). The class per ball comes from the footprint's pad positions: [`ring.py`](../../studies/layout/bga-escape/ring.py) lists it, and `ring.py --check` fails when this paragraph disagrees.
 
 Audio balls in the ring (DS Table 2-1):
 

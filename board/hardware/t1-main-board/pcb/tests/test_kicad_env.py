@@ -16,7 +16,7 @@ import libsdir  # noqa: E402
 
 # the scripts that start kicad-cli or KiCad's Python, from board/hardware
 SCRIPTS = ["t1-main-board/pcb/build.py", "t1-main-board/pcb/fab.py", "t1-main-board/generator/overlaps.py",
-           "studies/bga-escape/escape_study/output.py"]
+           "../studies/layout/bga-escape/escape_study/output.py"]
 
 
 def runs_without_env(path):

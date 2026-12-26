@@ -1,6 +1,7 @@
 # T1 electronics integration and verification
 
 - **Status:** Draft v0.1 (2026-10-24): specialised modules per domain are built, provided the integration is verified as well and never inferred from the parts.
+- **Version:** 0.1
 - **Updated 2026-10-28:** V2-C06 added, the bring-up check that decides the RK3566's 1800 MHz operating point ([board ADR 0026](../../../board/docs/adr/0026-vdd-cpu-buck-ti-tps62870z4.md)).
 - **Updated 2026-10-25 ([RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)):** HATs are USB only (hat-standard interface v2): M-HAT, the interaction matrix, V2-P02, V2-H01, V2-H02 and V3-07 cover one USB port with USB PD through the DF40C-50, the flat cable and the 2 × 10 pogo field; the PCIe, CSI-2, DLN2-on-the-board, I2S, power-class and `HAT_3V3` items are gone.
 - **Method:** this spec applies the OpenDAP electronics integration and verification method to the T1: integration levels I0–I6 ([RFC 0018](https://github.com/opendap-project/rfcs/blob/main/text/0018-digital-thread.md) §7; written L0–L6 before it), domain modules with rules M1–M4, an interaction matrix, evaluation rows and gates between levels. This file holds the T1's modules, its interaction matrix, its evaluation rows and how its gates apply.

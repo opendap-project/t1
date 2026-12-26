@@ -1,6 +1,7 @@
 # T1 battery pack specification (2S, contact interface)
 
 - **Status:** Draft v0.1 (2026-10-25)
+- **Version:** 0.1
 - **Applies:** [ADR 0014](../adr/0014-two-cell-battery.md) item 2 (2S pack criteria), [ADR 0020](../adr/0020-battery-connected-through-contacts.md) (contact interface), T1-079 (published pack specification), T1-080 (labels)
 - **Board side:** [PCB design constraints](pcb-design-constraints.md) §6.1 (PCB-L-04 to PCB-L-10)
 

@@ -83,6 +83,37 @@ repos:
         language: system
         pass_filenames: false
         files: ^faceplates/cassette/docs/requirements/
+      # The board's data and build checks: plain python3, no KiCad and no libs, well under a second each
+      - id: board-power-tests
+        name: board power tree data checks (unittest)
+        entry: python3 -m unittest discover -s board/power/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/(power/|hardware/t1-main-board/|docs/specs/power-tree-v0\.md)
+      - id: board-soc-balls-tests
+        name: board SoC ball map checks (unittest)
+        entry: python3 -m unittest discover -s board/interfaces/soc-balls/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/(interfaces/|hardware/pinout/|hardware/t1-main-board/|power/rails\.toml|docs/specs/pinout-v1\.md)
+      - id: board-rules-tests
+        name: board PCB constraint data checks (unittest)
+        entry: python3 -m unittest discover -s board/hardware/rules/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/rules/|docs/specs/pcb-design-constraints\.md)
+      - id: board-compaction-tests
+        name: board compaction study tests (unittest)
+        entry: python3 -m unittest discover -s board/hardware/studies/compaction/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/hardware/studies/compaction/
+      - id: board-pcb-tests
+        name: main board PCB build tests (unittest)
+        entry: python3 -m unittest discover -s board/hardware/t1-main-board/pcb/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/hardware/t1-main-board/pcb/
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

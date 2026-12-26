@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.speaker"
+function = "MAX98357A, speaker contacts"
+requirements = [{ id = "BRD-012", priority = "must" }]
+alternates = [{ name = "max98360a" }]
+interface = "I2S3 (BCLK, LRCK, SDO at 3.3 V), `SPK_SD` (SD_MODE), VSYS_LV, speaker spring contacts"
+power_domain = "SD_MODE shutdown; always supplied"
+measure = "Link #17 (VDD, VSYS_LV branch)"
+absent_state = "SD_MODE pulled low (shutdown); with the part unfitted, I2S3 lines need SoC pull-downs"
+software = "`speaker_amp` node (the MAX98357A); `maxim,max98357a`"
+sheet = "speaker.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 37
+summary_bound_by = "BRD-012 (must)"
+switch = "SD_MODE"
+summary_measure = "link #17"
+variants = { "full" = "fit", "production" = "fit" }
+record = "37"
+record_order = 35
+group = "Audio"
+title = "speaker amplifier"
+bound_by = "BRD-012 (must: independent of the DAC)"
+holds = "Holds: MAX98360A (same driver, line 32)"
+alternates = "`max98360a`"

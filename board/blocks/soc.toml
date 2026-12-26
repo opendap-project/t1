@@ -1,0 +1,29 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.soc"
+function = "RK3566, 24 MHz crystal"
+requirements = [{ id = "BRD-002", priority = "must" }, { id = "BRD-003", priority = "must" }, { id = "BRD-004", priority = "must" }]
+sub_blocks = ["blk.soc-ddr", "blk.soc-pmuio", "blk.soc-vccio-a", "blk.soc-vccio-b", "blk.soc-phy", "blk.soc-power", "blk.soc-ground"]
+interface = "Every bus of the board by function; the block is the H0 layer. Supplies: vdd_cpu, vdd_logic, vdd_gpu, vdd_npu, vcc_ddr, vcc0v6_ddr, vcc_1v8, vcca_1v8, vdda_0v9, vdda0v9_pmu, vcca1v8_pmu, vcc3v3_pmu, vccio_sd, vcc3v3_sys"
+power_domain = "RK809-5 sequence (power tree §6.1); vdd_cpu from `blk.vdd-cpu`"
+measure = "VSYS channel; link #2 (H5) on vdd_logic at the BUCK1 output and link #1 on vdd_cpu (`blk.vdd-cpu`); the SoC draw is a bring-up item (T1-039)"
+absent_state = "Not applicable: no variant of this board omits the SoC. A different SoC is a different H0/H1 board (RFC 0011 §3)"
+software = "Mainline `rk3566.dtsi` (H0); board devicetree (H1)"
+sheet = "soc.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 1
+summary_bound_by = "BRD-002, BRD-003, BRD-004 (must)"
+switch = "RK809 sequence"
+summary_measure = "VSYS channel; link #2 (vdd_logic)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "1"
+record_order = 1
+group = "Compute and storage"
+title = "application processor"
+bound_by = "BRD-002, BRD-003, BRD-004, BRD-006, BRD-042 (must); the SoC is ADR 0003"
+holds = "Holds: speed grades of the RK3566. Revision: any other SoC (RK3576, i.MX 8M Plus are named as upgrades, line 1): new board, reusing every other block it can"
+alternates = "None same-land"
+sub_blocks = "`blk.soc-ddr`, `blk.soc-pmuio`, `blk.soc-vccio-a`, `blk.soc-vccio-b`, `blk.soc-phy`, `blk.soc-power`, `blk.soc-ground` (sheets of this record, each part's `Block` field)"

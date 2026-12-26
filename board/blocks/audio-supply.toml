@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.audio-supply"
+function = "DAC_VP, DAC_DIG_1V8, TPS62840"
+requirements = [{ id = "T1-040", priority = "must" }, { id = "BRD-011", priority = "must" }, { id = "BRD-022", priority = "must" }, { id = "BRD-023", priority = "must" }, { id = "BRD-040", priority = "must" }, { id = "T1-049", priority = "must" }, { id = "T1-072", priority = "must" }]
+alternates = [{ name = "tps22916" }, { name = "tps62a01" }]
+interface = "VSYS_LV, vcc_1v8 in; DAC_VP (TPS22916C), DAC_DIG_1V8 (TPS22916C), AUDIO_2V2 (TPS62840) out; `DAC_VP_EN`, `DAC_DIG_EN`, `AUDIO_LN_EN`"
+power_domain = "Three switches, QOD and active discharge"
+measure = "Links #25 (DAC_DIG_1V8) and #26 (AUDIO_2V2)"
+absent_state = "Every enable pulled low"
+software = "Regulators with `enable-gpios`, consumed by the DAC nodes"
+sheet = "audio-supply.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 28
+summary_bound_by = "as `blk.audio`"
+switch = "`DAC_VP_EN`, `DAC_DIG_EN`, `AUDIO_LN_EN`"
+summary_measure = "links #25, #26"
+variants = { "full" = "fit", "production" = "fit" }
+record = "28"
+record_order = 28
+group = "Audio"
+title = "DAC supplies"
+bound_by = "As `blk.audio`; CS43198 sequencing (VP first on, last off)"
+holds = "Holds: TPS22916 (line 50), TPS62A01 (line 27; land **UNVERIFIED**)"
+alternates = "`tps22916`, `tps62a01`"

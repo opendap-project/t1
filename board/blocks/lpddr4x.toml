@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.lpddr4x"
+function = "4 GB LPDDR4X, VDDQ LDO"
+requirements = [{ id = "BRD-037", priority = "must" }]
+alternates = [{ name = "cxmt-4gb" }, { name = "2gb" }]
+interface = "LPDDR4X channel (`DDR_*` net classes, PCB-I-05); VDD1 (vcc_1v8), VDD2 (vcc_ddr 1.10 V), VDDQ (vcc0v6_ddr 0.60 V)"
+power_domain = "RK809 BUCK3 (vcc_ddr, on in suspend) → TPS7A1006 (line 9)"
+measure = "Links #3 (vcc_ddr, H5), #6 (vcc0v6_ddr, H20) and #13 (vcc1v8_ddr: VDD1 and bias, M)"
+absent_state = "Not applicable (never omitted)"
+software = "Memory node from the DDR blob; no component record beyond `memory` capacity in the board description"
+sheet = "lpddr4x.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 2
+summary_bound_by = "BRD-037 (must)"
+switch = "RK809 BUCK3"
+summary_measure = "links #3, #6, #13"
+variants = { "full" = "fit", "production" = "fit" }
+record = "2"
+record_order = 2
+group = "Compute and storage"
+title = "memory"
+bound_by = "BRD-037 (must: 4 GB), T1-046, T1-047 (ADR 0013: 2 GB only as a qualified supply fallback)"
+holds = "Holds (ADR 0022): single-rank 200-ball LPDDR4X on the MO-311 grid, 10 × 14.5 or 10 × 15 mm, listed T/A for RK3566 (the rank-1 outputs are not connected). Revision: a dual-rank part, LPDDR5 or another package"
+alternates = "`cxmt-4gb`: CXMT CXDB5CBAM-MA-B (line 8; land checked by libs `kicad/`, RK3566 T/A; fitted after a qualification build, ADR 0022). `2gb`: 2 GB fallback (ADR 0013; part not named)"

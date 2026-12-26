@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.usb-vbus-out"
+function = "eFuse #C"
+requirements = [{ id = "BRD-034", priority = "must" }]
+interface = "5V1_SRC in, VBUS out, `USB_SRC_ON`, fault, IMON (SARADC_VIN3). eFuse #C at RILM 1.87 kΩ: 1.589 / 1.783 / 1.981 A, so the 1.5 A offer sits below the minimum trip (line 44). 5V1_SRC comes through eFuse #D, the shared limiter of #A and #C (RILM 1.47 kΩ, 2.021 / 2.268 / 2.520 A; fault on expander P16 `EFUSE_5V_FLT_N`; line 44)"
+power_domain = "eFuse #C EN"
+measure = "eFuse IMON (SARADC_VIN3)"
+absent_state = "`USB_SRC_ON` pulled low; OV1 released"
+software = "`usbc_vbus` node (the source regulator); `vbus-supply` of the `usb-c-connector` (TCPM source role)"
+sheet = "usb-vbus-out.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 16
+summary_bound_by = "BRD-034 (must)"
+switch = "eFuse EN"
+summary_measure = "eFuse IMON"
+variants = { "full" = "fit", "production" = "fit" }
+record = "16"
+record_order = 16
+group = "Power"
+title = "USB-C source path"
+bound_by = "BRD-034 (must)"
+holds = "As `blk.hat-5v`"
+alternates = "As `blk.hat-5v`"

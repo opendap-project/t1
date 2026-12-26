@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.cover-detect"
+function = "Back-cover detect input: board-edge pad, pull-up, TPD1E10B06"
+requirements = [{ id = "T1-086" }]
+interface = "`COVER_DET_N` on GPIO0_A6 (PMUIO1, wake-capable; pinout v1 §7); a contact pad at the board edge for the case's actuator; TPD1E10B06 at the pad"
+power_domain = "The pull-up on the GPIO's IO rail; no switch (µA while a closed cover grounds the input)"
+measure = "None (pull-up current only)"
+absent_state = "If `dnp`: the GPIO's internal pull holds the \"cover closed\" level and the device description omits the input, so Blackbird OS never acts on it; no other block depends on it"
+software = "`cover_detect` node (the `gpio-keys` switch); `gpio-keys` (a switch event); Blackbird OS powers down in order (ADR 0017 item 3 sequence with no adapter) when the cover lifts"
+sheet = "cover-detect.kicad_sch"
+level = "— / Q2 (PCB-L-10)"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 50
+summary_bound_by = "ADR 0020 item 7 (should; no requirement ID; T1-086 met without it)"
+switch = "— (passive input)"
+summary_measure = "none (µA)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "50"
+record_order = 48
+group = "Controls and debug"
+title = "back-cover detect"
+bound_by = "ADR 0020 item 7 (should); no requirement names it; T1-086 is met without it (line 143)"
+holds = "Holds: any switch or contact the case actuator uses, on the same pad. Revision: a detect that needs a supply (Hall or optical)"
+alternates = "None"

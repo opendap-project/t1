@@ -13,7 +13,7 @@ kind = "full"
 status = "proposed"
 description = "Prototype 1: every block, every should part and every measurement link with its shunt value (RFC 0011 rule 1, BRD-053)."
 target_level = "Q1"
-catalog = "docs/specs/feature-blocks.md"
+catalog = "blocks"
 promise = ["T1-040", "BRD-049", "BRD-053"]
 
 [instrumentation]

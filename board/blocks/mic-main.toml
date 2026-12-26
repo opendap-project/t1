@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.mic-main"
+function = "MIC_1V8 switch (TPS22945, current-limited), privacy-LED gate, faceplate PDM"
+requirements = [{ id = "BRD-027", priority = "must" }]
+interface = "MIC_1V8 (TPS22945 from vcc_1v8, 100–200 mA, ≤ 0.2 A ceiling), `MIC_EN` (SoC ball GPIO4_C0, pinout v1), PDM CLK0 and SDI0 to the faceplate, privacy-LED gate (DMG1012T, gate = MIC_1V8, LED anode from FP_3V3)"
+power_domain = "MIC_1V8 switch; also feeds `blk.mic-ambient`"
+measure = "Link #34 (L10, branch `MIC_1V8_FP`)"
+absent_state = "MIC_1V8 off: PDM CLK0 is parked low (pinctrl sleep state), otherwise it drives an unpowered microphone; privacy LED off by construction"
+software = "`pdm` node (mainline); Rockchip PDM node with `dmic-codec`; the privacy LED is never described (hardware support spec §3)"
+sheet = "mic-main.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 26
+summary_bound_by = "BRD-027 (must, Draft)"
+switch = "`MIC_EN`"
+summary_measure = "link #34"
+variants = { "full" = "fit", "production" = "fit" }
+record = "26"
+record_order = 26
+group = "Faceplate interface"
+title = "microphone supply, privacy LED gate and faceplate PDM"
+bound_by = "BRD-027 (must, Draft: the privacy LED cannot light without microphone power)"
+holds = "Holds: any PDM microphone at 1.8 V. Revision: an I2S or analog microphone"
+alternates = "Infineon IM72D128 (line 34)"

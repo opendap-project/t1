@@ -1,0 +1,29 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hp-out-se"
+function = "3.5 mm output module: parent of `blk.hpa-se` and `blk.jack-se`, fitted or left off whole"
+requirements = [{ id = "BRD-011", priority = "must" }, { id = "BRD-052", priority = "must" }]
+alternates = [{ name = "sj2-35894d" }, { name = "pentaconn" }]
+interface = "`blk.hp-out-se`: the DAC differential outputs (shared with the other module), HPA_P6V0 and HPA_N6V0, `HPA_SE_EN`, `HP_DET_SE`, the REFA and REFB sense nets `HPSE_REF_L`, `HPSE_REF_R`. `blk.hp-out-bal`: the same DAC outputs and rails, `HPA_BAL_EN`, `HP_DET_BAL`"
+power_domain = "The children's: the OPA1622 enable of the stage; the ±6 V rails are shared and stay"
+measure = "The stage's links (#7, #8 for 3.5 mm; #9, #10 for 4.4 mm)"
+absent_state = "One module left off, the other fitted (checked with `odapkit variant` on a 3.5 mm-only and a 4.4 mm-only variant: no floating net, no unsourced rail, BOM built): the DAC outputs keep the other stage's input network as their only load; the module's enable keeps its SoC ball and pull-down on `blk.soc-vccio-b` (off); its detect line keeps its pull-up on `blk.gpio-expander` and reads \"absent\"; `HPSE_REF_L` and `HPSE_REF_R` keep the net-tie copper to ground at the 3.5 mm sleeve land, which stays on the board in every variant, so the DACs' REFA and REFB stay referenced (DS1156F2 §8.3); the ±6 V rails keep the other stage as their load. Nothing the remaining output needs sits inside the module left off"
+software = "The card's routes for the module's stage and jack; a module left off leaves its output out of the description `outputs` section"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 51
+summary_bound_by = "BRD-011, BRD-052 (must)"
+switch = "`HPA_SE_EN`"
+summary_measure = "as children (links #7, #8)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "51–52"
+record_order = 34
+group = "Audio"
+title = "headphone output modules"
+bound_by = "BRD-011, BRD-052 (must); `blk.hp-out-bal` also BRD-024 (must); T1-040"
+holds = "As the children"
+alternates = "The children's (`sj2-35894d`, `pentaconn`)"
+children = "`blk.hpa-se` and `blk.jack-se`; `blk.hpa-bal` (sheets `blk.hpa-bal-l`, `blk.hpa-bal-r`) and `blk.jack-bal`"
+text = "Each output is one module for variants (maintainer request): the parent groups the amplifier stage and the jack of one output, and a variant gives the parent and both children one state. The generator stops on a variant file that fits part of a module. Both modules are fitted in `full` and `production`."

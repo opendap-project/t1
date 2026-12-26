@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.pmic"
+function = "RK809-5 and its inductors, RTC crystal"
+requirements = [{ id = "BRD-020", priority = "must" }]
+alternates = [{ name = "rk809-5a" }]
+interface = "I2C0 (0x20), PMIC_INT, PMIC_SLEEP, TSADC_SHUT, PWRON, CLK32K out, VCC1–VCC4 (VSYS_LV), VCC5–VCC9 (vcc3v3_sys); outputs BUCK1–5, LDO1–9, SWOUT1–2"
+power_domain = "OTP sequence on PWRON (RK809-5 OTP table **UNVERIFIED**)"
+measure = "A flying-probe target on every output, a passive's pad on the rail (PCB-T-02, ADR 0028). Measurement links only where a block is attributed (line 137)"
+absent_state = "Not applicable"
+software = "`rk809` node (the PMIC); `rockchip,rk809` with `rk805-pwrkey`, regulators, RTC, `clk-rk808`"
+sheet = "pmic.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 12
+summary_bound_by = "BRD-020 (must, Draft)"
+switch = "PWRON / OTP sequence"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "12"
+record_order = 12
+group = "Power"
+title = "RK809-5"
+bound_by = "BRD-020 (must, Draft), BRD-009, BRD-010"
+holds = "Holds: RK809-5A (line 2). Revision: RK817-5 (codec PMIC, other pin map)"
+alternates = "`rk809-5a`"

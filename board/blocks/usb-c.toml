@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.usb-c"
+function = "USB-C, ESD, CC/SBU protection, FUSB302B, VBUS TVS"
+requirements = [{ id = "BRD-018", priority = "must" }, { id = "BRD-034", priority = "must" }, { id = "BRD-039", priority = "must" }, { id = "BRD-044", priority = "must" }]
+interface = "OTG0 D± (PCB-I-01), CC1/CC2, SBU (debug UART option), VBUS, I2C1 (FUSB302B 0x22), INT (wake)"
+power_domain = "vcc3v3_pmu (FUSB302B, always on); VBUS from the port"
+measure = "VBUS current is visible through the BQ25798 ADC (sink) and eFuse #C IMON (source)"
+absent_state = "Not applicable (never omitted)"
+software = "`usbc_tcpc` node (the FUSB302B); `fcs,fusb302` with `usb-c-connector` node; OTG0 `dr_mode = \"otg\"`"
+sheet = "usb-c.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 9
+summary_bound_by = "BRD-018, BRD-034, BRD-039, BRD-044 (must)"
+switch = "none (always on)"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "9"
+record_order = 9
+group = "Power"
+title = "main USB-C port"
+bound_by = "BRD-018, BRD-034, BRD-039, BRD-044, BRD-046 (must / should)"
+holds = "Holds: USB4105-GF-A land equivalents. Revision: the IP67 USB4730-GF-A (other land, line 61)"
+alternates = "Amphenol 12402012E212A (land **UNVERIFIED**); FUSB302B → RT1715 (other land) is a revision"

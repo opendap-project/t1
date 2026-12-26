@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.dac-r"
+function = "CS43198 (right) and its VA LDO"
+requirements = [{ id = "BRD-022", priority = "must" }]
+interface = "I2S1 BCLK and LRCK (left DAC is the clock master), SDO0, DSD clock and DSDA, XTI (MCLK), I2C2 (0x30 left, 0x31 right), `DAC_RESET` (shared), `DAC_INT` (wired-OR); VP (DAC_VP), VA (own TPS7A2018 from AUDIO_2V2), VD, VL, VCP (DAC_DIG_1V8); analog out to `blk.hpa-se` and `blk.hpa-bal`"
+power_domain = "DAC_VP, DAC_DIG_1V8, VA LDO (`AUDIO_LN_EN`)"
+measure = "Links #28 and #29, one per VA LDO input"
+absent_state = "RESET pulled low; INT pull-up on DAC_DIG_1V8, never on an always-on rail; I2C2 reaches the DACs only through the SN74LVC2G66 closed by DAC_DIG_1V8 (line 133; bypass DNP, G2); I2S data lines parked low and series-resistor footprints at the DAC pins (line 134)"
+software = "`cirrus,cs43198` (DKMS: `SND_SOC_CS43130` off in Debian); DSD128 cap (blackbird-os ADR 0006)"
+sheet = "dac-r.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 31
+summary_bound_by = "as `blk.dac-l`"
+switch = "as `blk.dac-l`"
+summary_measure = "link #29"
+variants = { "full" = "fit", "production" = "fit" }
+record = "30–31"
+record_order = 30
+group = "Audio"
+title = "one CS43198 per channel"
+bound_by = "BRD-022 (must), BRD-040 (test pads), T1-040; ADR 0001"
+holds = "Holds: CS43198 and CS43130-family parts on the same QFN-40 land (driver `cs43130`); the parent holds other families"
+alternates = "None in the BOM (line 18: no second source)"

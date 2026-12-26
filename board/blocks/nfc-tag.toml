@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.nfc-tag"
+function = "NTAG I2C plus, loop antenna"
+requirements = [{ id = "BRD-057", priority = "should" }]
+alternates = [{ name = "nt3h2211" }]
+interface = "I2C2 at 0x55, field detect (FD, open drain) to `NFC_FD_N` on GPIO0_D4 (PMUIO0, wake; pinout v1), VCC on vcca1v8_pmu (line 125), loop antenna (line 126)"
+power_domain = "vcca1v8_pmu, always on, so the tag is never unpowered on the live I2C2 (line 125); supply range **UNVERIFIED** (G6)"
+measure = "Link #33 (L10)"
+absent_state = "Unfitted: 0x55 free on I2C2; FD line pulled up (open-drain)"
+software = "No kernel driver (i2c-dev); `cc.opendap.Blackbird.Hw.Nfc`"
+sheet = "nfc-tag.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 41
+summary_bound_by = "BRD-057 (should)"
+switch = "none (always on, vcca1v8_pmu)"
+summary_measure = "link #33"
+variants = { "full" = "fit", "production" = "fit" }
+record = "41"
+record_order = 39
+group = "Radio and sensors"
+title = "NFC dynamic tag"
+bound_by = "BRD-057 (should)"
+holds = "Holds: NTAG I2C plus 2k (same family). Revision: ST25DV (Type 5, other land)"
+alternates = "`nt3h2211` (**UNVERIFIED** MPN and land)"

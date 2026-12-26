@@ -13,7 +13,7 @@ kind = "production"
 status = "proposed"
 description = "Commercial and DIY editions (T1-004): ADR 0013 population, measurement links fitted as 0 ohm."
 target_level = "Q1"
-catalog = "docs/specs/feature-blocks.md"
+catalog = "blocks"
 promise = [
   "T1-040", "T1-004", "T1-049", "T1-072",
   "BRD-003", "BRD-011", "BRD-012", "BRD-018", "BRD-022", "BRD-023", "BRD-024",

@@ -1,0 +1,18 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hat-3v3"
+function = "Not in use (RFC 0014: interface v2 has no 3.3 V rail)"
+status = "removed"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 17
+summary_bound_by = "—"
+switch = "—"
+summary_measure = "—"
+variants = { "full" = "—", "production" = "—" }
+record = "17"
+record_order = 17
+group = "Power"
+title = "removed"
+text = "Not in use: hats `standard/` interface v2 has no 3.3 V rail (RFC 0014). The number is not reused."

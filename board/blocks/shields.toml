@@ -1,0 +1,14 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.shields"
+function = "Shield-can frames (DNP footprints): two etched two-piece cans (SoC and LPDDR4X, radio module)"
+requirements = [{ id = "T-06" }, { id = "EMC-03" }]
+sheet = "shields.kicad_sch"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 0
+summary_bound_by = "BOM line 90, PCB-T-06, PCB-EMC-03"
+switch = "—"
+summary_measure = "—"
+variants = { "full" = "dnp", "production" = "dnp" }

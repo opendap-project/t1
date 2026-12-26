@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.fp-backlight"
+function = "TPS61160, inductor, rectifier"
+requirements = [{ id = "BRD-048", priority = "must" }]
+interface = "VSYS_LV in, BL_LEDA (13–16.5 V on the touch faceplate, 60 mA; strings ≤ 22 V, BL_LEDA ≤ 27 V open string, faceplate interface v1 §2.3) and BL_LEDK to the faceplate, `BL_PWM` (CTRL)"
+power_domain = "TPS61160 CTRL"
+measure = "Display INA236 channel (0x49, 100 mΩ) on the TPS61160 VIN, which carries most of the display power"
+absent_state = "Faceplate detached: CTRL low; with an open string the open-LED protection (25–27 V at SW, SLVS791E §6.5) bounds the output below the FH35C's 30 V"
+software = "`backlight` node (the backlight); `pwm-backlight`"
+sheet = "fp-backlight.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 23
+summary_bound_by = "BRD-048 (must)"
+switch = "CTRL (`BL_PWM`)"
+summary_measure = "display channel (0x49)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "23"
+record_order = 23
+group = "Faceplate interface"
+title = "backlight driver"
+bound_by = "BRD-048, BRD-049 (must)"
+holds = "Holds: strings ≤ 18 V at 60 mA with ≥ 20 % margin from VSYS_LV, ≤ 22 V at lower currents (power tree §4.5). Revision: a driver on VSYS for longer strings, or a backlight on the faceplate"
+alternates = "None qualified with an open-LED threshold ≤ 30 V (the TPS61169 does not qualify)"

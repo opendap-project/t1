@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.tpm"
+function = "SLB9673 TPM 2.0"
+requirements = [{ id = "BRD-059", priority = "should" }]
+alternates = [{ name = "st33ktpm2" }]
+interface = "I2C2 at 0x2E, `TPM_RST_N` (GPIO0_D3, 2.2 kΩ pull-up to vcca1v8_pmu) and `TPM_PIRQ_N` (GPIO1_D2, pull-up on vcc_1v8) (pinout v1), VDD on vcca1v8_pmu (line 122)"
+power_domain = "vcca1v8_pmu, always on: the TPM keeps its state in suspend (line 122)"
+measure = "Link #20 (M); standby current **UNVERIFIED** (line 122)"
+absent_state = "Unfitted: 0x2E free; reset pulled to its inactive level; PIRQ pulled up"
+software = "`tpm` node (the SLB9673); `infineon,slb9673`, `tcg,tpm-tis-i2c` (DKMS); `cc.opendap.Blackbird.Hw.KeyHolder`"
+sheet = "tpm.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 45
+summary_bound_by = "BRD-059 (should)"
+switch = "none (always on, vcca1v8_pmu)"
+summary_measure = "link #20"
+variants = { "full" = "fit", "production" = "fit" }
+record = "45"
+record_order = 43
+group = "Radio and sensors"
+title = "hardware key holder"
+bound_by = "BRD-059 (should); OS-032 keystore"
+holds = "Holds: SLB9673 firmware versions. Revision: ST33KTPM2 (not pin-compatible: dual footprint or revision, line 122)"
+alternates = "`st33ktpm2` as an alternate footprint (DNP) if the land fits under PCB-Z-03"

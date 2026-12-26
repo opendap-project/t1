@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.antennas"
+function = "2 × U.FL, matching, 2 × antenna"
+requirements = [{ id = "BRD-025", priority = "must" }, { id = "BRD-029", priority = "must" }]
+interface = "ANT0, ANT1 50 Ω feeds, U.FL, π-network positions (DNP by default, line 58)"
+power_domain = "Passive"
+measure = "Conducted RF at the U.FL"
+absent_state = "Antenna unplugged is not a variant; π-network 0 Ω series fitted, shunts DNP"
+software = "—"
+sheet = "antennas.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 40
+summary_bound_by = "BRD-025, BRD-029 (must)"
+switch = "— (passive)"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit" }
+record = "40"
+record_order = 38
+group = "Radio and sensors"
+title = "antenna feeds"
+bound_by = "BRD-025, BRD-029 (must); PCB-R-02, PCB-R-03 [Q1], PCB-R-04 [Q2]"
+holds = "Holds: antennas on the module's certification lists. Revision: on-board antennas"
+alternates = "Taoglas / Kyocera AVX FPC (**UNVERIFIED**)"

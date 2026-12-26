@@ -1,0 +1,18 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.nfc-reader"
+function = "Not in use (maintainer decision: board area; BRD-057: NFC as the tag only)"
+status = "removed"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 42
+summary_bound_by = "—"
+switch = "—"
+summary_measure = "—"
+variants = { "full" = "—", "production" = "—" }
+record = "42"
+record_order = 40
+group = "Radio and sensors"
+title = "removed"
+text = "Not in use: the T1 has no NFC reader in any model (maintainer decision, reason: board area; BRD-057: NFC as the tag only). Link #18 and the number are not reused. `blk.nfc-tag` (#41) does not depend on a reader."

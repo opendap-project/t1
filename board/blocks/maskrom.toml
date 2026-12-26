@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.maskrom"
+function = "MaskROM combo (TPS3808, gates, BAT54, FET)"
+requirements = [{ id = "BRD-035", priority = "must" }, { id = "BRD-043", priority = "must" }]
+alternates = [{ name = "nexperia-gates" }]
+interface = "PWRON_N (through BAT54), VOLDN_N, eMMC_D0 (through 1 kΩ), vcca1v8_pmu"
+power_domain = "vcca1v8_pmu, always on"
+measure = "—"
+absent_state = "Not omitted: the FET gate pull-down (100 kΩ) holds D0 free while vcca1v8_pmu is down"
+software = "None"
+sheet = "maskrom.kicad_sch"
+level = "— / Q1 (simulated: boost and MaskROM study)"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 48
+summary_bound_by = "BRD-035, BRD-043 (must)"
+switch = "— (vcca1v8_pmu)"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit" }
+record = "48"
+record_order = 46
+group = "Controls and debug"
+title = "MaskROM entry"
+bound_by = "BRD-035, BRD-043 (must)"
+holds = "Holds: Nexperia 74LVC1G57GW / 1G58GW (line 98)"
+alternates = "`nexperia-gates`"

@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.audio"
+function = "Audio converter boundary (parent of 28–33)"
+requirements = [{ id = "T1-040", priority = "must" }, { id = "BRD-011", priority = "must" }, { id = "BRD-022", priority = "must" }, { id = "BRD-023", priority = "must" }, { id = "BRD-040", priority = "must" }, { id = "T1-049", priority = "must" }, { id = "T1-072", priority = "must" }]
+interface = "Digital audio in: I2S1 TX BCLK, LRCK (clock outputs of the converter, which is clock master), SDO0 (PCM), SDO1, SDO2 (DSD left and right, reserved), DSD clock. Clocks out: none (HAT audio is USB Audio Class, RFC 0014). Control: I2C2, `DAC_RESET`, `DAC_INT`. Enables: `DAC_VP_EN`, `DAC_DIG_EN`, `AUDIO_LN_EN`, `MCLK441_EN`, `MCLK48_EN`, `HPA_RAIL_EN`, `HPA_LDO_EN`, `HPA_SE_EN`, `HPA_BAL_EN`. Supplies: VSYS, VSYS_LV, vcc_1v8. Outputs: SE L, R and sense ground to `blk.jack-se`; balanced L+, L−, R+, R− to `blk.jack-bal`; REFA, REFB returns (PCB-A-03)"
+power_domain = "Its children's switches; off in suspend (power tree §6.5)"
+measure = "INA236 audio channels 0x41 (VSYS_LV branch) and 0x48 (LMR33630C VIN)"
+absent_state = "Not omitted in any product variant (T1-040). Unpowered: every enable pulled to off (PCB-A-13 [Q1]); I2S SDO lines parked low before power-down (power tree §5) and isolated from the unpowered DACs by hardware (line 133, G2)"
+software = "`sound` node (the card); `simple-audio-card` or audio-graph card (board devicetree); `cc.opendap.Blackbird.Hw.Audio.Dac`, `.Output`; description `audio` and `outputs` sections"
+sheet = "audio.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 27
+summary_bound_by = "T1-040, BRD-011, BRD-022, BRD-023, BRD-040, T1-049, T1-072 (must)"
+switch = "see children"
+summary_measure = "audio channels (0x41, 0x48)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "27"
+record_order = 27
+group = "Audio"
+title = "audio converter boundary"
+bound_by = "T1-040 (must: the audiophile experience at 100 %), BRD-011, BRD-022, BRD-023, BRD-040, BRD-052, T1-049, T1-072 (must), BRD-049 (margins); ADR 0001, 0010, 0012, 0015"
+holds = "Holds: another DAC family or output stage behind I2S/TDM/DSD with the converter as clock master or consumer, 1.8 V or 3.3 V control (with translation inside the block), its own supplies from VSYS and VSYS_LV, and up to four analog legs per jack pair. Revision: a converter that needs a SoC MCLK output, SPDIF, or USB audio"
+alternates = "Child alternates below"

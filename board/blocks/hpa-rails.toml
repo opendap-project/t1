@@ -1,0 +1,30 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hpa-rails"
+function = "TPS65131 boost, LMR33630C, 2 × LT3045, 2 × LT3094"
+requirements = [{ id = "BRD-022", priority = "must" }, { id = "BRD-049", priority = "must" }]
+alternates = [{ name = "lmr33620" }, { name = "xal4020-222" }]
+sub_blocks = ["blk.hpa-rails-pre", "blk.hpa-rails-ldo"]
+interface = "VSYS_LV (TPS65131 boost), VSYS (LMR33630C inverting buck-boost), HPA_P6V0 and HPA_N6V0 out, `HPA_RAIL_EN`, `HPA_LDO_EN` (≥ 10 ms later, 3.3 V logic)"
+power_domain = "TPS65131 ENP; LMR33630C EN through its level shifter; LDO EN/UV"
+measure = "INA236 0x48 on the LMR33630C VIN (VSYS) and 0x41 on the VSYS_LV audio branch (TPS65131); links #7–#10 on the ±6 V branches of the two groups"
+absent_state = "Both enables pulled low on the host side (`blk.soc-vccio-b`, PCB-A-13); LDO EN/UV low; OPA1622 EN low first"
+software = "Regulators with `enable-gpios` and fixed delays, consumed by the output nodes"
+sheet = "hpa-rails.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 32
+summary_bound_by = "BRD-022, BRD-049 (must), ADR 0012, ADR 0015"
+switch = "`HPA_RAIL_EN`, `HPA_LDO_EN`"
+summary_measure = "audio channels (0x48, 0x41)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "32"
+record_order = 31
+group = "Audio"
+title = "amplifier rails"
+bound_by = "BRD-022, BRD-049 (must), T1-049; ADR 0012, ADR 0015"
+holds = "Holds: LMR33620CRNXR (line 116), XAL4020-222MEC (line 117). Revision: another rail topology or voltage"
+alternates = "`lmr33620`, `xal4020-222`"
+sub_blocks = "`blk.hpa-rails-pre`, `blk.hpa-rails-ldo` (sheets of this record, each part's `Block` field)"

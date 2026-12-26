@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.debug"
+function = "UART pads, I2S/DSD pads, rail test points, RP SWD pads, measurement links"
+requirements = [{ id = "BRD-040", priority = "must" }, { id = "BRD-047", priority = "must" }, { id = "T1-026" }]
+interface = "UART2 pads (1.8 V), I2S/DSD pads (BRD-040), rail test points (PCB-T-02), RP2354A SWD pads, and the per-block measurement links (line 137)"
+power_domain = "—"
+measure = "It is the measurement access"
+absent_state = "Pads only; links are 0 Ω in production"
+software = "—"
+sheet = "debug.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 49
+summary_bound_by = "BRD-040, BRD-047 (must), T1-026"
+switch = "—"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit (links 0 Ω)" }
+record = "49"
+record_order = 47
+group = "Controls and debug"
+title = "test and debug access"
+bound_by = "BRD-040, BRD-047 (must), T1-026 (must), PCB-T-01 to PCB-T-03"
+holds = "—"
+alternates = "Links: shunt value (full) or 0 Ω (production)"

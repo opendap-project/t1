@@ -1,0 +1,30 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.charger"
+function = "TPS2121, BQ25798, ship FET, fuse, six battery contacts and their ESD, NTC"
+requirements = [{ id = "BRD-007", priority = "must" }, { id = "BRD-049", priority = "must" }, { id = "BRD-050", priority = "must" }]
+alternates = [{ name = "bq25792" }, { name = "pogo-contacts" }]
+sub_blocks = ["blk.charger-input", "blk.charger-core", "blk.charger-battery"]
+interface = "USB-C VBUS (from `blk.usb-c`), HAT_5V in (powerbank, from `blk.hat-5v` connector side), VSYS out, battery contacts (six KYOCERA AVX 70-9258-001-120-006 in a window of the pocket floor, face compression; order P+, P+, empty position, mid-cell tap, NTC, P−, P−; BOM line 47) to the pack's terminal board (recessed hard-gold pads, line 46), with a TPD1E10B06 on the mid-cell tap and NTC and a DNP P+ TVS position (line 142); BATP through 100 Ω with 47 nF to GND (line 115); I2C1 (0x6B), INT (wake), STAT; `USB_SRC_ON`, `HAT_SRC_ON` into the TPS2121 OV pins"
+power_domain = "Source of VSYS. Ship FET (line 120) removes the pack"
+measure = "INA236 VSYS channel (10 mΩ, ≥ 1 W, line 54); BQ25798 ADC; flying-probe targets on VBUS_CHG, VSYS, VBAT, the pack side of the fuse and BAT (the insertion measurement, CB-07, PCB-L-09): a passive's pad on each net (PCB-T-02, ADR 0028)"
+absent_state = "Not applicable (never omitted). Battery absent (pack out, contacts open): with no adapter the BQ25798 is unpowered and the ship FET off, so a pack inserted later meets a soft start (ADR 0020 item 6); with an adapter, the BQ25798 keeps SYS regulated, sees the missing NTC, stops charging and reports no battery. Bring-up: a bench terminal board with the pack's pad layout, wired to a bench supply or a protected 2S pack, presses on the same contacts (ADR 0020 item 9); TS window follows the pack NTC"
+software = "`charger` node (the BQ25798); `ti,bq25798`, `ti,bq25792` (DKMS); board description `power` section"
+sheet = "charger.kicad_sch"
+level = "— / Q1 (Q0 for the battery path: contacts, fuse, ship FET, margins; PCB-L-04 to L-09)"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 7
+summary_bound_by = "BRD-007, BRD-049, BRD-050 (must), ADR 0014, ADR 0020"
+switch = "ship FET (BQ25798 SDRV)"
+summary_measure = "VSYS channel"
+variants = { "full" = "fit", "production" = "fit" }
+record = "7"
+record_order = 7
+group = "Power"
+title = "power input, charger and battery path"
+bound_by = "BRD-007, BRD-049, BRD-050 (must), ADR 0014 (decided parts: BQ25798, fuse rating, ship FET), ADR 0020 (battery contacts; replaces ADR 0014's connector family); T1-055, T1-079 (user-replaceable pack, published pack specification)"
+holds = "Holds: BQ25792 (same family, mainline-supported, line 39) on the same land; any pack built to the published pack specification (T1-079). Revision: 1S or 3S+ packs (ADR 0014), another charger family, another contact row (pitch, order or arrangement)"
+alternates = "`bq25792` (line 39); fuse 0451004.MRL only under ADR 0014's condition (line 104); battery contacts: none on the same land; `pogo-contacts`, Mill-Max 0965 or 0990 pogo pins, four per pole on their own land, as the fallback to qualify (line 47; rule 1: a DNP footprint set in this block's sheet, never a land outside it)"
+sub_blocks = "`blk.charger-input`, `blk.charger-core`, `blk.charger-battery` (sheets of this record, each part's `Block` field)"

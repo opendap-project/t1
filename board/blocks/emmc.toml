@@ -1,0 +1,29 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.emmc"
+function = "eMMC"
+requirements = [{ id = "BRD-037", priority = "must" }, { id = "BRD-043", priority = "must" }]
+alternates = [{ name = "emmc-32gb" }, { name = "emmc-16gb" }]
+params = ["capacity_gb"]
+interface = "eMMC 8-bit HS200 (PCB-I-06), RSTn, VCC (vcc3v3_sys), VCCQ (vcc_1v8); the MaskROM pull on D0 belongs to `blk.maskrom`"
+power_domain = "vcc3v3_sys, always on (power tree §6.1: up before the BootROM). No switch; suspend behaviour is an open question (power tree §6.5)"
+measure = "Links #14 (VCC) and #15 (VCCQ)"
+absent_state = "Not applicable for boot (never omitted). With an empty eMMC the BootROM falls through to SD or MaskROM (BRD-043)"
+software = "`sdhci` node, `status = \"okay\"`"
+sheet = "emmc.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 3
+summary_bound_by = "BRD-037, BRD-043 (must)"
+switch = "none (always on)"
+summary_measure = "links #14, #15"
+variants = { "full" = "fit 32 GB", "production" = "open: 16 / 32 GB" }
+record = "3"
+record_order = 3
+group = "Compute and storage"
+title = "internal storage"
+bound_by = "BRD-037 (must: 32 GB prototypes, 16 GB or 32 GB production per ADR 0013), BRD-043"
+holds = "Holds: any JEDEC eMMC 5.1 in the same 153-ball package and capacity. Revision: UFS"
+alternates = "`emmc-32gb` Samsung KLMBG2JETD-B041 (line 10). `emmc-16gb` Samsung KLMAG1JETD-B041 (line 138; ADR 0013 production option; land and height **UNVERIFIED**, G17). Second makers Micron, Kioxia, Longsys (line 10; land **UNVERIFIED**). Parameter: `capacity_gb`"

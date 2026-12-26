@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.fp-controls"
+function = "Faceplate I2C, touch INT/RST, HID_INT, ALS_INT, FP_DET#"
+requirements = [{ id = "BRD-048", priority = "must" }, { id = "T1-023", priority = "must" }, { id = "FPT-021", priority = "must" }]
+interface = "Faceplate I2C (I2C3, 3.3 V, VCCIO5), SPI/DBI, touch INT and RST, `HID_INT`, `ALS_INT` (open drain, 4.7 kΩ pull-ups on FP_3V3; `HID_INT` on a PMUIO1 wake ball, `ALS_INT` on VCCIO5, not a wake source; pinout v1 C4), PDM is in `blk.mic-main`"
+power_domain = "FP_3V3 (faceplate side)"
+measure = "Link #23 (FP_3V3)"
+absent_state = "Faceplate detached or FP_3V3 off: I2C3 pull-ups (2.2 kΩ, sized for 400 kHz with the faceplate's ≤ 100 pF) sit on FP_3V3, not on an always-on rail, so no faceplate part is back-powered; touch INT is the GT911 address strap: a board pull fixes the default address (G9); HID_INT and ALS_INT pulled up on FP_3V3, so they read low while it is off: masked by software then (pinout v1); SPI lines with SoC pulls"
+software = "`i2c3` node (mainline: the faceplate control bus); Board devicetree (t1 faceplate interface v1 §4.1, t1 ADR 0004): the identity node on I2C3, `compatible = \"hid-over-i2c\"`, `reg = <0x2c>`, `hid-descr-addr = <0x0001>`, interrupt `FP_HID_INT_N` level-low (`IRQ_TYPE_LEVEL_LOW`), `vdd-supply` = FP_3V3, `post-power-on-delay-ms = <20>`, wakeup disabled by default (`power/wakeup` off, so `i2c-hid` releases FP_3V3 in suspend). The identity device itself is on the faceplate (faceplate-touch, BC7). Faceplate overlay, selected from the identity: `goodix,gt911`, `vishay,veml6030`"
+sheet = "fp-controls.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 24
+summary_bound_by = "BRD-048, T1-023 (must), FPT-021 (must)"
+switch = "FP_3V3"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "24"
+record_order = 24
+group = "Faceplate interface"
+title = "faceplate control bus and interrupts"
+bound_by = "BRD-048, T1-023, T1-024 (must), FPT-021 (must)"
+holds = "Holds: any controller on I2C/SPI with these interrupts. Revision: a faceplate that needs USB"
+alternates = "—"

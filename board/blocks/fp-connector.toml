@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.fp-connector"
+function = "FH35C, low-speed and DSI ESD, FP_3V3, FP_1V8"
+requirements = [{ id = "BRD-048", priority = "must" }]
+alternates = [{ name = "fh35c-51s-99" }]
+interface = "FH35C-51S, contact positions in pinout v1 §8 (RFC 0001 group order); FP_3V3 ×2, FP_1V8, `FP_DET#`, 2 spare GPIO (expander), 5 reserved, grounds; low-speed ESD (line 75: 5 × TPD4E05U06 for 20 lines and a TPD1E10B06 for `FP_GPIO1`); DSI ESD at the contacts (line 72: 3 × TPD4E05U06 for CLK± and D0–D3±)"
+power_domain = "Current-limited switches (lines 145, 146): TPS22950 for FP_3V3 from vcc3v3_sys (0.22–0.38 A), TPS22945 for FP_1V8 from vcc_1v8 (100–200 mA), `FP_IO_EN` on expander P00. Suspend (T1-060): off by default, the T1 wakes from the body buttons; the expander holds `FP_IO_EN`, so FP_3V3 can stay on for a faceplate that must wake the T1; FP_1V8 follows vcc_1v8"
+measure = "Links #23 (FP_3V3) and #31 (FP_1V8) at the switch outputs"
+absent_state = "Faceplate detached: `FP_DET#` pulled up (reads \"absent\"); FP_3V3 and FP_1V8 off (TPS22950 QOD; the TPS22945 has none, so a 10 kΩ discharge resistor, BOM line 146); spares as SoC/expander inputs with pulls; reserved contacts unconnected"
+software = "Faceplate overlay (H3) selected from the HID identity (T1-020)"
+sheet = "fp-connector.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 21
+summary_bound_by = "BRD-048 (must)"
+switch = "`FP_IO_EN` (TPS22950 FP_3V3, TPS22945 FP_1V8, current-limited)"
+summary_measure = "links #23, #31"
+variants = { "full" = "fit", "production" = "fit" }
+record = "21"
+record_order = 21
+group = "Faceplate interface"
+title = "connector and faceplate logic supplies"
+bound_by = "BRD-048 (must)"
+holds = "Holds: FH35C-51S-0.3SHW(99). Revision: another connector family"
+alternates = "`fh35c-51s-99`"

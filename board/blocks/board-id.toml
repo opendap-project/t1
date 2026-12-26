@@ -1,0 +1,26 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.board-id"
+function = "Board EEPROM"
+interface = "I2C2 at 0x50; VCC on vcca1v8_pmu (line 17)"
+power_domain = "vcca1v8_pmu, always on, like the I2C2 pull-ups, so it is never unpowered on a live bus (line 17)"
+measure = "None needed (µA)"
+absent_state = "0x50 free on I2C2; nothing else"
+software = "`board_id` node (the AT24C02D on I2C2); `atmel,24c02` at 0x50; board description `identity` reads it"
+sheet = "board-id.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 5
+summary_bound_by = "none recorded (BOM Proposed)"
+switch = "none"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "5"
+record_order = 5
+group = "Compute and storage"
+title = "board EEPROM"
+bound_by = "No requirement names it (line 17, Proposed). It stores the board revision, serial and output trim (line 17) and the variant name (§4.1), so Blackbird OS can match the description to the fitted variant (rule 8)"
+holds = "Holds: any 24C02-class EEPROM at 0x50 in SOT23-5. Revision: SO-8 second source (M24C02, other land)"
+alternates = "AT24C02D-STUM-T (line 17)"

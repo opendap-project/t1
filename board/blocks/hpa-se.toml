@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hpa-se"
+function = "2 × OPA1622 for 3.5 mm, networks"
+requirements = [{ id = "BRD-011", priority = "must" }, { id = "BRD-022", priority = "must" }]
+interface = "DAC differential outputs (both groups hang on the same DAC pins), HPA_P6V0, HPA_N6V0, `HPA_SE_EN` (2 packages) or `HPA_BAL_EN` (4 packages), outputs to the jack blocks"
+power_domain = "OPA1622 EN per group (shutdown 5 µA per channel); the rails are shared"
+measure = "One link per group on each rail branch (#7, #8 for 3.5 mm; #9, #10 for 4.4 mm), for idle and loaded current per group"
+absent_state = "EN pulled low; a disabled OPA1622 output is not high-impedance (SBOS727B §7.4.1), so a group is never left fitted but unpowered while the other plays from the same DAC pins without the rails up; a group is left off only with its jack, as its output module (#51, #52); mute shunt footprints DNP (line 100)"
+software = "Part of the card's DAPM widgets; output selection follows jack detection (BRD-052)"
+sheet = "hpa-se.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 33
+summary_bound_by = "BRD-011, BRD-022 (must)"
+switch = "`HPA_SE_EN`"
+summary_measure = "links #7, #8"
+variants = { "full" = "fit", "production" = "fit" }
+record = "33–34"
+record_order = 32
+group = "Audio"
+title = "headphone amplifier groups"
+bound_by = "BRD-011, BRD-022, BRD-024 (balanced), T1-040, T1-049, T1-072 (must); ADR 0012"
+holds = "Holds: OPA1622 replacements on the DRC0010J land. Revision: another topology (parent swap)"
+alternates = "Mute shunt (line 100) as `fit` option"
+sub_blocks = "`blk.hpa-bal-l`, `blk.hpa-bal-r` (sheets of this record, each part's `Block` field)"

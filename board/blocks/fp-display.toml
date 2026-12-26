@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.fp-display"
+function = "DSI lanes, FP_VCI, panel RST/TE (DSI ESD at the connector, `blk.fp-connector`)"
+requirements = [{ id = "BRD-048", priority = "must" }]
+interface = "DSI0 CLK± and D0–D3± (or LVDS0 on the same balls; PCB-I-04), common-mode filter positions (PCB-EMC-01), FP_VCI (RK809 LDO4, 2.8 V DT-adjustable, 100 mA design, through a TPS22945 at 100–200 mA on `FP_IO_EN`: the datasheet gives LDO4 no trip value and the RK809-5 OTP start-up is unknown), panel RST and TE"
+power_domain = "LDO4 over I2C, and its switch on `FP_IO_EN`; FP_1V8 for IOVCC"
+measure = "Link #24 (FP_VCI, LDO4 output)"
+absent_state = "LDO4 off and its switch open (contact 44 dead whatever the RK809-5 OTP does); DSI PHY powered down (vdda_0v9 is shared with USB and PCIe PHYs, so it stays up); panel RST low; TE input pulled down"
+software = "`dsi0` node (mainline); Faceplate overlay: `focuslcds,e35gh-i-mw800cb` (`panel-ilitek-ili9488`) on the touch faceplate"
+sheet = "fp-display.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 22
+summary_bound_by = "BRD-048 (must)"
+switch = "RK809 LDO4, and a TPS22945 on `FP_IO_EN`"
+summary_measure = "link #24"
+variants = { "full" = "fit", "production" = "fit" }
+record = "22"
+record_order = 22
+group = "Faceplate interface"
+title = "display lanes and panel supply"
+bound_by = "BRD-048 (must)"
+holds = "Holds: any panel on DSI 1–4 lanes or LVDS within the faceplate interface. Revision: parallel RGB (not on the RK3566, pin plan §3.1), a second DSI"
+alternates = "Display part belongs to the faceplate"

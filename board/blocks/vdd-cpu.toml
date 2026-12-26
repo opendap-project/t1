@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.vdd-cpu"
+function = "TPS62870Z4 (ADR 0026)"
+requirements = [{ id = "BRD-010", priority = "must" }, { id = "BRD-049", priority = "must" }]
+interface = "I2C0 at 0x42, VSYS_LV in, vdd_cpu out, EN from vcc3v3_pmu, PG to a test pad (monitor only), VOSNS and GOSNS differential sense from the 22 µF at the SoC ([ADR 0026](../adr/0026-vdd-cpu-buck-ti-tps62870z4.md); lines 3, 4, 147)"
+power_domain = "EN from vcc3v3_pmu through 51 kΩ + 100 nF; on in suspend"
+measure = "Link #1 (H5, line 137), inside the sense loop"
+absent_state = "Not applicable"
+software = "`vdd_cpu` node (the regulator of ADR 0026 item 6); `ti,tps62870` (`tps6287x`, mainline since Linux 6.5; not built by Debian: DKMS, OS-023). BRD-049 safety limit (ADR 0026): `regulator-max-microvolt = <1100000>` on `vdd_cpu`, so the OPP core drops the 1800 MHz / 1150 mV point and the top CPU clock is 1608 MHz; documented where the user sees the CPU frequencies, never silent. At this cap a 4.8 A release peaks at 1.149 V with the fitted 45.7 µF effective. Lifted to `<1150000>` at bring-up only if DC top + the measured load-step peak at the SoC stays ≤ 1.170 V (30 mV under the RK3566's 1.2 V absolute maximum, DS 1.1 p. 51) with the capacitors then fitted (ADR 0026 item 7). Forced PWM through the FPWMEN bit (`REGULATOR_MODE_FAST`). The converter's widest range reaches 3.35 V over I2C (SLVSGC5E p. 1), so the kernel and U-Boot constraints are the only ceiling (BOM §8 item 26)"
+sheet = "vdd-cpu.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 13
+summary_bound_by = "BRD-010, BRD-049 (must)"
+switch = "EN from vcc3v3_pmu (RC); on in suspend"
+summary_measure = "link #1 (H5), inside the differential sense loop"
+variants = { "full" = "fit", "production" = "fit" }
+record = "13"
+record_order = 13
+group = "Power"
+title = "CPU core buck"
+bound_by = "BRD-010, BRD-049 (must)"
+holds = "Holds: none recorded on the same land (the TPS62871Z4, 9 A, shares the package). Revision: the 1800 MHz capacitor field of ADR 0026 item 7"
+alternates = "none"

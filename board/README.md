@@ -9,6 +9,7 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
   - `bom/`: BOM data the generator writes into the placed parts: `second-sources.toml`, the second source the BOM names per library part (a BOM choice, so it is not in libs).
   - `lib/`: project-local symbol (`symbols/*.kicad_sym`) and footprint (`footprints/<name>.pretty/`) libraries shared by every project in this folder, referenced from each project's library tables as `${KIPRJMOD}/../lib/…`.
   - libs (the OpenDAP KiCad libraries and rule sets) is the release [`component.toml`](component.toml) pins (`[consumes] libs`). Reference it as `${ODAP_LIBS_DIR}/kicad/…` in library tables, rule manifests and `outputs.toml`, never through a copy or a submodule: tools' electronics wrappers set `ODAP_LIBS_DIR` to the workspace's libs checkout at that tag, and the board's own scripts find it through [`hardware/libsdir.py`](hardware/libsdir.py).
+- `blocks/`: the block catalog as data: one feature block record per block (`opendap.block/v1`), the catalog the variant files (`hardware/variants/*.toml`) name and `odw variant` reads; `render.py` writes the [block catalog page](docs/reference/blocks.md) from it and checks it against the variants and the schematic sheets (`python3 -m unittest discover -s blocks/tests`). The rules are the [feature blocks spec](docs/specs/feature-blocks.md).
 - `hardware/pinout/faceplate-host.toml`: the board's net and source on every FH35C-51S contact of the T1's faceplate interface (the repository's `interfaces/faceplate/`); the generator reads it, and [pinout v1](docs/specs/pinout-v1.md) §8.2 is rendered from both.
 - `interfaces/soc-balls/`: the SoC's ball-side interface data: `expander.toml`, the TCA6416A port map the generator reads; `tests/` checks it and the ball map (`hardware/pinout/pinout-v1.csv`) against their schema and [pinout v1](docs/specs/pinout-v1.md) §3.
 - `power/`: the power tree as data: `rails.toml`, every rail the schematic draws, with the overview table's row and the RK809-5 output map; `tests/` checks it against the schematic and the [power tree](docs/specs/power-tree-v0.md) (`python3 -m unittest discover -s board/power/tests`).
@@ -23,7 +24,7 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
 This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
 
 - Default: **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
-- `hardware/`, `interfaces/`, `power/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`); their Python tools and tests **GNU GPL v3.0 or later**
+- `blocks/`, `hardware/`, `interfaces/`, `power/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`); their Python tools and tests **GNU GPL v3.0 or later**
 - `firmware/`: **MIT** (`MIT`)
 - `sim/`: **GNU GPL v3.0 or later** (`GPL-3.0-or-later`)
 - `export/`: **CERN Open Hardware Licence v2 – Weakly Reciprocal** (`CERN-OHL-W-2.0`)

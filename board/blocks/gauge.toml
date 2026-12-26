@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.gauge"
+function = "BQ28Z610-R1, sense resistor"
+requirements = [{ id = "BRD-049", priority = "must" }]
+interface = "I2C1 at 0x55, VC1 (mid-cell tap), VC2 (BAT+), SRP/SRN, TS1 (board NTC); no alert line: the BQ28Z610-R1 has no alert pin (SLUSE07B p. 3; pinout v1 C25, line 42)"
+power_domain = "Pack, always on"
+measure = "Its own sense resistor (line 43: 3 mΩ, ADR 0017)"
+absent_state = "Not applicable (never omitted)"
+software = "`fuel_gauge` node (the BQ28Z610); `ti,bq28z610` (DKMS); `cc.opendap.Blackbird.Hw.Battery`"
+sheet = "gauge.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 8
+summary_bound_by = "BRD-049 (must), ADR 0014"
+switch = "none (always on)"
+summary_measure = "its own sense resistor"
+variants = { "full" = "fit", "production" = "fit" }
+record = "8"
+record_order = 8
+group = "Power"
+title = "fuel gauge"
+bound_by = "BRD-049 (must), ADR 0014"
+holds = "Holds: BQ28Z610 data-flash variants. Revision: BQ40Z50-R2 (other package, line 42)"
+alternates = "None same-land"

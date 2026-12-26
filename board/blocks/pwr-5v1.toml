@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.pwr-5v1"
+function = "TPS62903 5.1 V buck"
+requirements = [{ id = "BRD-026", priority = "must" }, { id = "BRD-034", priority = "must" }, { id = "BRD-050", priority = "must" }]
+interface = "VSYS in, 5V1_SRC out (1.6 A design), EN = `HAT5V_EN` OR `USB_SRC_ON` (hardware OR), PG"
+power_domain = "Its own EN"
+measure = "INA236 HAT channel at its input (20 mΩ, line 54)"
+absent_state = "EN pulled low; output discharge on (line 91)"
+software = "`vcc5v1` node (the 5.1 V regulator); `regulator-gpio` or fixed regulator with `enable-gpios`"
+sheet = "pwr-5v1.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 14
+summary_bound_by = "BRD-026, BRD-034, BRD-050 (must)"
+switch = "EN = `HAT5V_EN` OR `USB_SRC_ON`"
+summary_measure = "HAT channel (input)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "14"
+record_order = 14
+group = "Power"
+title = "5.1 V source for HAT_5V and USB-C VBUS out"
+bound_by = "BRD-026, BRD-034, BRD-049, BRD-050 (must)"
+holds = "Holds: TPS62903 pin-compatible family members at ≤ 80 % load (TPS62902 fails: 80 %, line 91)"
+alternates = "None checked"

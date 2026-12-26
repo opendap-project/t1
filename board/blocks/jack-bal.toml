@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.jack-bal"
+function = "4.4 mm jack, ESD, detect"
+requirements = [{ id = "BRD-011", priority = "must" }, { id = "BRD-024", priority = "must" }, { id = "BRD-052", priority = "must" }]
+alternates = [{ name = "sj2-35894d" }, { name = "pentaconn" }]
+interface = "Output legs from the amplifier group, REF return, detect switch to the expander (3.3 V port, interrupt); TPD1E10B06 on every leg and detect line"
+power_domain = "Passive"
+measure = "—"
+absent_state = "Nothing plugged: detect reads \"absent\" through its pull-up (on `blk.gpio-expander`, so also with the jack left off). Left off only with its stage, as its output module (#51, #52)"
+software = "Jack detection through the expander GPIO; description `outputs`"
+sheet = "jack-bal.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 36
+summary_bound_by = "BRD-011, BRD-024, BRD-052 (must)"
+switch = "— (passive)"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit" }
+record = "35–36"
+record_order = 33
+group = "Audio"
+title = "headphone jacks"
+bound_by = "BRD-011, BRD-052 (must); BRD-024 (4.4 mm JEITA RC-8141C)"
+holds = "Holds: same-land jacks. Revision: Pentaconn genuine part if its drawing differs (line 31)"
+alternates = "`sj2-35894d` (3.5 mm); `pentaconn` (4.4 mm, land **UNVERIFIED**)"

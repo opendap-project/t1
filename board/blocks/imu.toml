@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.imu"
+function = "LSM6DSV16X"
+requirements = [{ id = "BRD-032", priority = "should" }]
+alternates = [{ name = "lsm6dsox" }]
+interface = "I2C2 at 0x6A, INT1 (`IMU_INT1` on GPIO0_C5, wake on motion), INT2 (unconnected or expander), VDD and VDDIO"
+power_domain = "VDD and VDDIO on vcca1v8_pmu, always on, no switch, so the IMU stays on in suspend as the wake-on-motion source (line 59; power tree §6.5)"
+measure = "Link #32 (L10)"
+absent_state = "Unfitted: INT1 pulled down so the wake line does not float; 0x6A free"
+software = "`imu` node (the LSM6DSV16X); `st,lsm6dsv16x` (`st_lsm6dsx`); description `sensors`"
+sheet = "imu.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 43
+summary_bound_by = "BRD-032 (should)"
+switch = "none (always on, vcca1v8_pmu)"
+summary_measure = "link #32"
+variants = { "full" = "fit", "production" = "fit" }
+record = "43"
+record_order = 41
+group = "Radio and sensors"
+title = "motion sensor"
+bound_by = "BRD-032 (should); BRD-009 wake source"
+holds = "Holds: LSM6DSOXTR (same driver and footprint, line 59)"
+alternates = "`lsm6dsox`"

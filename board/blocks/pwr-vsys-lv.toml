@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.pwr-vsys-lv"
+function = "TPS62136 3.8 V pre-regulator"
+requirements = [{ id = "BRD-049", priority = "must" }]
+alternates = [{ name = "tps62136rgxt" }]
+interface = "VSYS in, VSYS_LV out (3.8 V, 4 A rating), PG"
+power_domain = "EN tied to VSYS: always on"
+measure = "Link #5 (H5) at its output: VSYS_LV feeds the PMIC, vdd_cpu, vcc3v3_sys and most of the audio and display supplies"
+absent_state = "Not applicable"
+software = "`vsys_lv` node (the fixed regulator); Fixed regulator node (`regulator-fixed`, always-on)"
+sheet = "pwr-vsys-lv.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 10
+summary_bound_by = "BRD-049 (must), ADR 0014"
+switch = "none (EN = VSYS)"
+summary_measure = "link #5"
+variants = { "full" = "fit", "production" = "fit" }
+record = "10"
+record_order = 10
+group = "Power"
+title = "3.8 V pre-regulator"
+bound_by = "BRD-049 (must), ADR 0014"
+holds = "Holds: TPS62136RGXT (same part). Revision: TPS62903 (other land, line 113)"
+alternates = "`tps62136rgxt`"

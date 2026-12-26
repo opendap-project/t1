@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.pwr-3v3-sys"
+function = "TPS62826 3.3 V"
+requirements = [{ id = "BRD-049", priority = "must" }]
+alternates = [{ name = "tps62827" }]
+interface = "VSYS_LV in, vcc3v3_sys out (3 A), PG"
+power_domain = "Always on (EN = VSYS_LV)"
+measure = "Link #4 (H5) at the output"
+absent_state = "Not applicable"
+software = "`vcc3v3_sys` node (the fixed regulator); `regulator-fixed`, always-on"
+sheet = "pwr-3v3-sys.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 11
+summary_bound_by = "BRD-049 (must)"
+switch = "none (always on)"
+summary_measure = "link #4"
+variants = { "full" = "fit", "production" = "fit" }
+record = "11"
+record_order = 11
+group = "Power"
+title = "3.3 V system rail"
+bound_by = "BRD-049 (must)"
+holds = "Holds: TPS62827DMQR (4 A, pin- and BOM-compatible, line 6)"
+alternates = "`tps62827`"

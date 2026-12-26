@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.buttons"
+function = "Power, Action, Vol+, Vol−, ESD"
+requirements = [{ id = "BRD-016", priority = "must" }, { id = "BRD-017", priority = "must" }, { id = "BRD-035", priority = "must" }, { id = "BRD-036", priority = "must" }, { id = "T1-022", priority = "must" }]
+interface = "Power → RK809 PWRON; Vol+ → SARADC_VIN0; Vol− → SARADC_VIN1; Action → GPIO0 (wake); TPD1E10B06 per line"
+power_domain = "Passive (pull-ups on vcca1v8_pmu and the SARADC reference)"
+measure = "—"
+absent_state = "Released state through the pulls"
+software = "`adc_keys` node (the volume keys); `rk805-pwrkey`, `adc-keys`, `gpio-keys`; description `controls` with roles"
+sheet = "buttons.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 47
+summary_bound_by = "BRD-016, BRD-017, BRD-035, BRD-036 (must), T1-022 (must)"
+switch = "—"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit" }
+record = "47"
+record_order = 45
+group = "Controls and debug"
+title = "side buttons"
+bound_by = "BRD-016, BRD-017, BRD-035, BRD-036 (must), BRD-056 (should), T1-022 (must, Action travel)"
+holds = "Holds: same-actuation switches on the land. Revision: the Action part (line 76 Open)"
+alternates = "Action: Open"

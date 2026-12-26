@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.gpio-expander"
+function = "TCA6416A"
+requirements = [{ id = "BRD-008" }, { id = "BRD-019" }]
+alternates = [{ name = "pcal6416a" }]
+interface = "I2C2 at 0x21, INT (`EXP_INT_N`, PMUIO0), VCCI (1.8 V), VCCP (vcc3v3_sys); 16 port lines. Port map (pinout v1 §3): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH`, P02 `HAT5V_EN`, P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 spare (no-connect, driven low), P06 `WL_PWR_EN`, P07 `WL_PD_HOLD_N`; P10–P11 jack detects, P12 `FP_DET_N`, P13–P14 faceplate GPIO, P15–P17 eFuse faults (#A, #D, #C)"
+power_domain = "Always on: VCCI on vcca1v8_pmu (line 93), VCCP on vcc3v3_sys. Outputs hold through suspend"
+measure = "None needed"
+absent_state = "Not applicable (never omitted). Every output it drives has a board pull-down to its off state, since the TCA6416A ports power up as inputs"
+software = "`gpio_exp` node (the TCA6416A); `ti,tca6416` (`gpio-pca953x`)"
+sheet = "gpio-expander.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 6
+summary_bound_by = "infrastructure for BRD-008, BRD-019"
+switch = "none (always on)"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "6"
+record_order = 6
+group = "Compute and storage"
+title = "slow enables and detects"
+bound_by = "BRD-008, BRD-019 (must): every enable it holds defaults off with the SoC unconfigured"
+holds = "Holds: PCAL6416A (same driver, line 93). Revision: an expander of another pin count"
+alternates = "`pcal6416a`"

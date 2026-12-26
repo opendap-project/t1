@@ -1,0 +1,29 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.current-monitors"
+function = "5 × INA236 and shunts"
+requirements = [{ id = "T1-026", priority = "must" }]
+params = ["channels", "shunt_mohm"]
+interface = "I2C1 at 0x40, 0x41, 0x43 (INA236A) and 0x48, 0x49 (INA236B; lines 54, 136); five shunts: VSYS 10 mΩ, audio VSYS_LV and VSYS sides 20 mΩ each, display 100 mΩ, HAT 20 mΩ"
+power_domain = "vcc3v3_sys; INA236 power-down mode over I2C"
+measure = "It is the measurement"
+absent_state = "INA236 unfitted: the shunts stay in circuit (power tree §5), or become 0 Ω links in a variant that drops a channel; its address (0x40, 0x41, 0x43, 0x48 or 0x49) free on I2C1"
+software = "`ti,ina236` (IIO `ina2xx-adc`) ×5"
+sheet = "current-monitors.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 18
+summary_bound_by = "T1-026 (must) through BOM lines 54, 136 (Proposed; ADR 0013 keeps them)"
+switch = "INA236 power-down"
+summary_measure = "—"
+variants = { "full" = "fit", "production" = "fit" }
+record = "18"
+record_order = 18
+group = "Power"
+title = "instrumentation"
+bound_by = "T1-026 (must: the tooling to verify promises shall exist); BOM lines 54 and 136 are Proposed, and ADR 0013 keeps the INA236 current monitors in every variant"
+holds = "Holds: INA236 address options. Revision: INA238 (1.2 V I2C, hwmon, other land)"
+alternates = "Parameters per variant: `channels` (fitted INA236 channels; a dropped channel's shunt becomes a 0 Ω link) and `shunt_mohm`"
+text_after = "Channel positions (power tree §4.12): VSYS at the BQ25798 SYS output (0x40, 10 mΩ); the audio block on a dedicated VSYS_LV branch to the TPS65131, TPS62840, TPS7A2031 and DAC_VP switch (0x41, 20 mΩ) and on the LMR33630C VIN from VSYS (0x48, 20 mΩ), since it draws from both; the display at the TPS61160 VIN (0x49, 100 mΩ); the HAT at the 5.1 V buck input (0x43, 20 mΩ)."

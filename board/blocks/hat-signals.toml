@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hat-signals"
+function = "HAT USB port: USB3 HOST1 SuperSpeed pairs with AC caps, `D±`, `CC`; two TPD4E05U06; the HAT connector (DF40C-50DS, flat cable, pogo field; RFC 0015)"
+requirements = [{ id = "BRD-003", priority = "must" }, { id = "BRD-006", priority = "must" }, { id = "BRD-013", priority = "must" }, { id = "BRD-044", priority = "must" }, { id = "HCS-012" }, { id = "HCS-027" }]
+interface = "USB3 HOST1: `SSTX±` (100 nF AC caps, line 70), `SSRX±`, `D±` (2.2 Ω series); `CC` to the port controller in `blk.hat-5v`; `VBUS` and `GND` from `blk.hat-5v`. ESD: one TPD4E05U06 on the SuperSpeed pairs (line 68), one on `D±` and `CC` (line 69), both on the device-side piece at the pogo field. Connector: DF40C-50DS on the board, the [HAT flat cable](../specs/hat-flat-cable.md) (line 102) to the device-side piece with 20 Mill-Max 0965 pogo pins (lines 66, 67; RFC 0015)"
+power_domain = "Signals only; USB3 PHY in SoC `PD_PIPE`"
+measure = "Power is measured in `blk.hat-5v`"
+absent_state = "HAT detached: the USB host sees no attach; `CC` held by the port controller's pull-down. A dangling flat cable without a HAT must not load the USB 3 pairs (AC caps on the board side)"
+software = "`usb_host1_xhci` node (mainline); USB host on HOST1; Blackbird OS reads the HAT's identity capability from its USB descriptors and binds class drivers (interface v2); no devicetree overlay per HAT"
+sheet = "hat-signals.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 19
+summary_bound_by = "BRD-003, BRD-006, BRD-013, BRD-044 (must), HCS-012, HCS-027"
+switch = "none (USB attach)"
+summary_measure = "none"
+variants = { "full" = "fit", "production" = "fit" }
+record = "19"
+record_order = 19
+group = "HAT"
+title = "HAT USB port"
+bound_by = "BRD-003, BRD-006, BRD-013, BRD-044 (must); HCS-012 (must); HCS-027 (HATs reach the device only through USB); hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md) and [ADR 0006](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0006-hats-are-usb-only.md)"
+holds = "Holds: any HAT that meets interface v2 (H4). Revision: none planned"
+alternates = "ESD: TPD1E04U04DPYR per line (line 68)"

@@ -1,0 +1,28 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.hat-5v"
+function = "HAT port `VBUS` source (eFuse #A) and sink (TPS2121 IN2), FUSB302B01MPX port controller (USB PD), `VBUS` TVS, discharge FET"
+requirements = [{ id = "BRD-026", priority = "must" }, { id = "BRD-049" }, { id = "HCS-027" }, { id = "HCS-030" }]
+alternates = [{ name = "tps259472a" }, { name = "tps259474l" }]
+interface = "5V1_SRC in; HAT `VBUS` (board net `HAT_5V`) to the HAT connector (`blk.hat-signals`) and to TPS2121 IN2; `CC` to the port controller; `HAT5V_EN` (= `HAT_SRC_ON`, expander P02), `HAT_VBUS_DISCH` (expander P01), eFuse fault (P15), IMON (SARADC_VIN2), `HAT_PD_INT_N` (AG37), I2C1 0x23. Interface v2: 3.0 A continuous, 4.5 A fault ceiling; eFuse #A trips at 1.589 / 1.783 / 1.981 A (RILM 1.87 kΩ, line 44), the TPS2121 at 2.95 A at most (in); copper class `PWR_HAT5V` (PCB-P-20)"
+power_domain = "Port controller VDD on vcc3v3_pmu (always on); eFuse #A EN"
+measure = "eFuse IMON to SARADC (line 44); the INA236 HAT channel at the 5.1 V buck input sees #A and #C together"
+absent_state = "HAT detached: the port controller presents its sink pull-down on `CC` (also unpowered: dead-battery support), `HAT5V_EN` pulled low, `VBUS` discharged and held by the TVS0500; `HAT_SRC_ON` low releases TPS2121 OV2, so a source HAT can feed the T1"
+software = "`hat_tcpc` node (the HAT port's FUSB302B01); Mainline `fusb302` + `tcpm`: a `usb-c-connector` node with power-role dual, data-role host, `vbus-supply` = a fixed regulator on `HAT5V_EN`; the source offer 5 V 1.5 A, the sink offer 5 V; Blackbird OS PD policy for the HAT port"
+sheet = "hat-5v.kicad_sch"
+level = "— / Q1"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 15
+summary_bound_by = "BRD-026 (must, Draft), BRD-049, HCS-027 to HCS-030"
+switch = "eFuse EN (`HAT5V_EN`, TCPM)"
+summary_measure = "eFuse IMON"
+variants = { "full" = "fit", "production" = "fit" }
+record = "15"
+record_order = 15
+group = "Power"
+title = "HAT port `VBUS` and USB PD"
+bound_by = "BRD-026 (must, Draft), BRD-049, HCS-012, HCS-027 to HCS-030 (USB PD power rules, hats `standard/` interface v2); PCB-P-11 [Q3] second limiter"
+holds = "Holds: TPS259472A / TPS259474L (line 44); FUSB302B10MPX or FUSB302B11MPX (0x24, 0x25; FUSB302B/D Rev. 5 p. 18) on the same land if 0x23 is taken. Revision: PD voltages above 5 V from a HAT (OV2, TVS, `CC` protection); the board accepts 5 V only (OV2 at 5.60–6.31 V)"
+alternates = "`tps259472a`, `tps259474l`; port controller address variants"

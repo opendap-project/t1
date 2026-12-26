@@ -13,7 +13,3 @@ Requirements for the classic faceplate of the OpenDAP T1.
 | FPK-007 | The classic faceplate will most likely use an OLED or AMOLED display, without touch. | should | Confirmed |
 | FPK-008 | Instead of touch, the classic faceplate will most likely use physical controls: buttons, switches or dials. | should | Confirmed |
 | FPK-009 | The classic faceplate's controls shall reach Blackbird OS as standardized binary commands (see the faceplate interface in `t1`), not as raw signals. | must | Confirmed |
-
-## Context
-
-- FPK-001 (maintainers, 2026-10-26): reworded without a product name; the intent is unchanged.

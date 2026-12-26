@@ -1,0 +1,54 @@
+schema = "opendap.requirements/v1"
+
+[[block]]
+markdown = "# Cassette faceplate requirements\n\nRequirements for the cassette faceplate of the OpenDAP T1.\n"
+
+[[block]]
+[[block.requirement]]
+id = "FPC-001"
+text = "The cassette faceplate shall be inspired by cassette Walkmans."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-002"
+text = "The cassette faceplate shall meet the [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) defined in the t1 repository."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-003"
+text = "The cassette faceplate shall keep its own mechanics in this repository."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-004"
+text = "The cassette faceplate shall have a display and an ambient light sensor for dimming it (every faceplate has a display)."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-005"
+text = "The display driver shall be on the cassette faceplate."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-006"
+text = "The cassette faceplate's status LED shall be controllable by developers, like the user LED on development boards."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-007"
+text = "The cassette faceplate will most likely use an OLED or AMOLED display, without touch."
+priority = "should"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-008"
+text = "Instead of touch, the cassette faceplate will most likely use physical controls: buttons, switches or dials."
+priority = "should"
+status = "confirmed"
+[[block.requirement]]
+id = "FPC-009"
+text = "The cassette faceplate's controls shall reach Blackbird OS as standardized binary commands (see the faceplate interface in `t1`), not as raw signals."
+priority = "must"
+status = "confirmed"
+
+[[block]]
+markdown = ""

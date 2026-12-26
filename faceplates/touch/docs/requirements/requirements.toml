@@ -1,0 +1,148 @@
+schema = "opendap.requirements/v1"
+
+[[block]]
+markdown = "# Touch faceplate requirements\n\nRequirements for the touch faceplate, the default faceplate of the OpenDAP T1.\n"
+
+[[block]]
+[[block.requirement]]
+id = "FPT-001"
+text = "The touch faceplate shall be the default faceplate."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-002"
+text = "The touch faceplate shall have a touch display."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-003"
+text = "The touch faceplate shall include a status LED."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-004"
+text = "The touch faceplate shall include a microphone."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-005"
+text = "The touch faceplate shall meet the [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) defined in the t1 repository."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-006"
+text = "The touch faceplate shall keep its own mechanics in this repository."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-007"
+text = "Display: 3.5\" IPS, 480 × 800, MIPI DSI (ST7701S controller), with mainline Linux support."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "FPT-008"
+text = "Touch controller: Goodix GT911 (mainline driver)."
+priority = "should"
+status = "confirmed"
+note = "fixed with the display by ADR 0001"
+[[block.requirement]]
+id = "FPT-009"
+text = "Stack: cover glass, touch and LCD laminated on an aluminum tray with a graphite spreader that also takes heat from the SoC."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "FPT-010"
+text = "Front sensors: ambient light sensor and microphone, next to the status LED."
+priority = "should"
+status = "withdrawn"
+note = "duplicate of FPT-014, FPT-017, FPT-023 and FPT-024"
+[[block.requirement]]
+id = "FPT-011"
+text = "Faceplate outline 53 × 90.5 × 3.6 mm."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "FPT-012"
+text = "The display panel shall already be supported by a mainline Linux panel driver (no kernel patch)."
+priority = "must"
+status = "withdrawn"
+note = "replaced by FPT-018: a mainline driver is preferred, not mandatory"
+[[block.requirement]]
+id = "FPT-013"
+text = "The display shall be a touch panel chosen for the best fit with the project requirements and commercial availability; a 3.5\" IPS panel is the reference, not a fixed size or technology."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-014"
+text = "The touch faceplate shall have a display and an ambient light sensor for dimming it (every faceplate has a display)."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-015"
+text = "The display driver shall be on the touch faceplate."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-016"
+text = "The touch faceplate's status LED shall be controllable by developers, like the user LED on development boards."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-017"
+text = "The main microphone shall be on the touch faceplate."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-018"
+text = "The display panel should have a mainline Linux panel driver. If no suitable panel has one, OpenDAP may add the driver."
+priority = "should"
+status = "confirmed"
+note = "Debian's kernel may also need the driver enabled; asking Debian is the standard path"
+[[block.requirement]]
+id = "FPT-019"
+text = "For the display, availability outranks existing Debian support: choose the panel that is actually available, and provide its driver through DKMS or an upstreamed panel compatible if needed."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-020"
+text = "The display shall keep an aspect ratio in about the same range as the body (height-to-width ≈1.5 to 1.6 in portrait), with **2:3 preferred**."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-021"
+text = "The touch sensor shall be projected-capacitive multi-touch with good palm rejection."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-022"
+text = "The display may need an additional cover glass (lens) so it fits and seals in the case; the stack shall account for it. Prefer the touch module's own cover lens or an off-the-shelf cover glass; a custom cover glass, or a custom touch sensor on the cover lens laminated to the panel, is allowed when it meets [t1 T1-038](../../../../product/docs/requirements/README.md)."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-023"
+text = "Front layout, seen from the front: above the display, the ambient light sensor centered and the status LED to the right, not all the way to the corner."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-024"
+text = "Front layout, seen from the front: the main microphone centered below the display."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-025"
+text = "The status LED should be RGB. If no compliant RGB part fits, a single colour is acceptable."
+priority = "should"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-026"
+text = "The touch sensor should use the best available technology (for example in-cell or on-cell), with glove and wet operation where an available panel offers them (split from FPT-021)."
+priority = "should"
+status = "confirmed"
+[[block.requirement]]
+id = "FPT-027"
+text = "When choosing the display, high peak brightness and a low price come before resolution: a panel shall not be adopted for a higher resolution if it lowers the peak brightness below that of the current panel (800 cd/m², ADR 0001) or raises the cost materially (T1-090)."
+priority = "must"
+status = "confirmed"
+
+[[block]]
+markdown = "\n## Context\n\n- Body outline: the body is **62.5 × 95.0 × 25.0 mm** ([t1 ADR 0006](../../../../product/docs/adr/0006-body-at-the-maximum-width.md), Accepted), which replaces the \"about 59.5 × 91.5 mm\" in the consequences of [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) and the 59.5 × 94.3 mm of t1 ADR 0003; the faceplate outline follows it ([faceplate interface](../../../../product/docs/specs/faceplate-interface.md) §8). The panel choice of ADR 0001 does not depend on the body size. With 1.2 mm case walls the cavity is 60.1 × 92.6 mm ([board ADR 0025](../../../../board/docs/adr/0025-height-zones-in-the-wider-body.md) item 1), so the 54.46 × 82.94 mm display module leaves 2.82 mm per side across and 4.83 mm above and below it if centred (the display's position on the board is **UNVERIFIED**, board placement); FPT-023 and FPT-024 use that room for the ambient light sensor, the status LED and the microphone. FPT-020 holds: the module's 82.94 / 54.46 = 1.52 and the 2:3 panel match the body's 95.0 / 62.5 = 1.52. The display-to-board gap (1.3 mm), the stack above it (lens and OCA 0.9 mm, display 5.5 mm) and the FH35C tail are in interface §8.\n- Display under [t1 T1-090](../../../../product/docs/requirements/README.md) (best display technology that meets the established requirements without a material cost change) and the viability test of [t1 T1-038](../../../../product/docs/requirements/README.md) (FPT-022): [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) stands. No small AMOLED panel with MIPI DSI meets FPT-020 and the module width (the 3.92\" 1080 × 1240 panel is 1.15 in ratio and 67.25 mm wide). The nearest improvement, a 3.5\" 640 × 960 IPS panel on the Sitronix ST7703 (mainline `panel-sitronix-st7703`; bare panel 54.56 × 82.84 × 2.25 mm), is offered as a touch module only with a 61.90 × 96.04 mm lens, which exceeds the body (96.04 > 95.0 mm). With a projected-capacitive GT911 sensor on our own cover lens, fully laminated with OCA, it passes the viability test and every established requirement (ratio, envelope, DSI lanes 0–3, interface rails, no new rail), and would shorten the front stack from about 6.4 mm to about 3.5 mm (**UNVERIFIED** until a drawing). It does not meet T1-090's cost condition, and the maintainers prefer high brightness and a low price (FPT-027; that panel offers about 400–500 cd/m²), so ADR 0001 stands until that is shown. Custom-cut or semi-custom AMOLED panels remain out: re-cutting a panel is a panel-fab step, and none of the candidates' display driver ICs has a public command set for a mainline driver.\n- Mainline-supported panels already used on RK3566 handhelds (for example the Anbernic RG353P panel, `panel-newvision-nv3051d`) show which panels qualify.\n- The concept art (`docs/concept-art/touch-faceplate-three-quarter.png`) shows the status LED above the display on the right and the microphone below it at the center. Use it as a visual reference only.\n- FPT-025: the board BOM proposes an RGB LED (Everlight 19-337/R6GHBHC-A01/2T) on the faceplate, driven from the main board by a TI LP5521 I2C driver whose charge pump gives green and blue their forward voltage with margin at low battery; the faceplate connector carries one line per colour (Proposed, not yet confirmed).\n- FPT-023 and FPT-024 are the preferred layout. If the microphone or the status LED do not fit around the display panel, they may move to other positions (maintainers).\n"

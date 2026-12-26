@@ -1,0 +1,164 @@
+schema = "opendap.requirements/v1"
+
+[[block]]
+markdown = "# Case requirements\n\nRequirements for the physical case of the OpenDAP T1: core with the basic back cover, and the HAT case. Product requirements are in [`t1`](../../../product).\n"
+
+[[block]]
+[[block.requirement]]
+id = "CASE-001"
+text = "The device footprint shall be approximately that of a credit card (ISO/IEC 7810 ID-1: 85.60 × 53.98 mm)."
+priority = "must"
+status = "moved"
+note = "to t1 T1-013"
+[[block.requirement]]
+id = "CASE-002"
+text = "The left edge shall carry the **Action**, **Volume +** and **Volume −** buttons."
+priority = "must"
+status = "moved"
+note = "to t1 T1-014"
+[[block.requirement]]
+id = "CASE-003"
+text = "The right edge shall carry the **Main / Power** button."
+priority = "must"
+status = "moved"
+note = "to t1 T1-015"
+[[block.requirement]]
+id = "CASE-004"
+text = "The bottom edge shall carry, from left to right: a 3.5 mm jack, a 4.4 mm jack, a USB-C port (centered) and the integrated mono speaker (right side)."
+priority = "must"
+status = "moved"
+note = "to t1 T1-016"
+[[block.requirement]]
+id = "CASE-005"
+text = "The Commercial and DIY editions shall use exactly the same design, differing only in manufacturing precision."
+priority = "must"
+status = "moved"
+note = "to t1 T1-004"
+[[block.requirement]]
+id = "CASE-006"
+text = "The basic back cover shall be swappable for a HAT case, following the OpenDAP HAT Standard."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "CASE-007"
+text = "The Commercial edition should reach at least IP65, or the ingress protection standard of its product category."
+priority = "should"
+status = "moved"
+note = "to t1 T1-017"
+[[block.requirement]]
+id = "CASE-008"
+text = "The front shall accept interchangeable faceplates. The default faceplate is the touch faceplate."
+priority = "must"
+status = "moved"
+note = "to t1 T1-003"
+[[block.requirement]]
+id = "CASE-009"
+text = "The case shall define the faceplate interface: flat-cable connector pinout, dimensions and anchoring with screws."
+priority = "must"
+status = "moved"
+note = "to t1 T1-018"
+[[block.requirement]]
+id = "CASE-010"
+text = "Faceplates are not meant to be swapped regularly."
+priority = "must"
+status = "moved"
+note = "to t1 T1-019"
+[[block.requirement]]
+id = "CASE-011"
+text = "Faceplate identification should rely on the faceplate interface pinout; an EEPROM only if the pinout cannot do it."
+priority = "should"
+status = "moved"
+note = "to t1 T1-020"
+[[block.requirement]]
+id = "CASE-012"
+text = "Coordinate system for every mechanical part: origin at the device center, x across the width, y along the length, z through the thickness with +z towards the faceplate. General tolerances ISO 2768-m."
+priority = "must"
+status = "moved"
+note = "to t1 T1-021"
+[[block.requirement]]
+id = "CASE-013"
+text = "Body footprint 92.5 × 55 mm with R 8.5 squircle corners (close to a credit card, CASE-001)."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-014"
+text = "Body thickness about 19 mm."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-015"
+text = "Wall thickness 1.6 mm."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-016"
+text = "Buttons: Action on the left (Ø11, two-stage), Volume +/− as one capsule on the left, Main/Power on the right."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-017"
+text = "Bottom-edge positions: 3.5 mm jack at x −17.3, 4.4 mm jack at x −9.5, USB-C at x 0, speaker from x 8.1 to 16.9."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-018"
+text = "The faceplate shall be held by four M1.6 screws from the back."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-019"
+text = "The battery shall be a catalog Li-Po cell (654060 size, about 1,950 mAh / 7.2 Wh), with its protection on the board."
+priority = "should"
+status = "withdrawn"
+[[block.requirement]]
+id = "CASE-020"
+text = "The first cases shall be made of a polymer (PC or ABS)."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "CASE-021"
+text = "The default finish shall be a graphite-colored polymer with a grip texture."
+priority = "should"
+status = "confirmed"
+note = "should: a colour and texture do not decide the promise"
+[[block.requirement]]
+id = "CASE-022"
+text = "Later material options: crystal clear, carbon and anodized aluminum."
+priority = "should"
+status = "confirmed"
+[[block.requirement]]
+id = "CASE-023"
+text = "The Action button shall have a deeper travel and a clearer click; the other buttons need no special click or travel."
+priority = "must"
+status = "moved"
+note = "to t1 T1-022"
+[[block.requirement]]
+id = "CASE-024"
+text = "The faceplate, the board and the device-side piece of the HAT case (when fitted) shall be screwed in place."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "CASE-025"
+text = "The plain back cover (when no HAT case is fitted) shall snap on."
+priority = "must"
+status = "confirmed"
+[[block.requirement]]
+id = "CASE-026"
+text = "Faceplate controls shall not send raw signals: the faceplate interface shall standardize binary commands that a DAP needs."
+priority = "must"
+status = "moved"
+note = "to t1 T1-023"
+[[block.requirement]]
+id = "CASE-027"
+text = "The command set shall have a well-standardized core that is not minimal, plus reserved space for new commands."
+priority = "must"
+status = "moved"
+note = "to t1 T1-024"
+[[block.requirement]]
+id = "CASE-028"
+text = "All mechanics, materials and finishes shall be producible as prototypes within the processes the prototype fab publishes (CNC machining, 3D printing, sheet metal, injection moulding, anodising and other finishes)."
+priority = "must"
+status = "confirmed"
+
+[[block]]
+markdown = "\n## Open questions\n\n- Device thickness.\n- Final ingress protection target for the Commercial edition.\n\n## Context\n\n- The case repository covers only the physical case; product requirements are in `t1`.\n"

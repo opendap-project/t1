@@ -89,13 +89,13 @@ repos:
         entry: python3 -m unittest discover -s board/power/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/(power/|hardware/t1-main-board/|docs/specs/power-tree-v0\.md)
+        files: ^board/(power/|hardware/t1-main-board/|docs/specs/power-tree\.md)
       - id: board-soc-balls-tests
         name: board SoC ball map checks (unittest)
         entry: python3 -m unittest discover -s board/interfaces/soc-balls/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/(interfaces/|hardware/pinout/|hardware/t1-main-board/|power/rails\.toml|docs/specs/pinout-v1\.md)
+        files: ^board/(interfaces/|hardware/pinout/|hardware/t1-main-board/|power/rails\.toml|docs/specs/pinout\.md)
       - id: board-rules-tests
         name: board PCB constraint data checks (unittest)
         entry: python3 -m unittest discover -s board/hardware/rules/tests -p 'test_*.py'
@@ -119,7 +119,7 @@ repos:
         entry: sh -c 'python3 interfaces/interfaces.py check && python3 -m unittest discover -s interfaces/tests'
         language: system
         pass_filenames: false
-        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout-v1\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/t1-main-board/generator/blocks_faceplate\.py)
+        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/t1-main-board/generator/blocks_faceplate\.py)
       - id: board-blocks-current
         name: board block catalog current (render --check, tests)
         entry: sh -c 'python3 board/blocks/render.py --check && python3 -m unittest discover -s board/blocks/tests'
@@ -131,7 +131,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/bom/tests
         language: system
         pass_filenames: false
-        files: ^board/(hardware/bom/|docs/specs/bom-v1\.md)
+        files: ^board/(hardware/bom/|docs/specs/bom\.md)
       - id: board-bom-check
         name: board BOM lines match the schematic (bom.py check, about 6 s)
         entry: python3 board/hardware/bom/bom.py check
@@ -149,13 +149,25 @@ repos:
         entry: sh -c 'python3 -m unittest discover -s board/hardware/studies/bga-escape/tests && python3 -m unittest discover -s board/hardware/studies/floorplan/tests'
         language: system
         pass_filenames: false
-        files: ^board/(hardware/studies/(bga-escape|floorplan)/|docs/specs/floorplan-v1\.md)
+        files: ^board/(hardware/studies/(bga-escape|floorplan)/|docs/specs/floorplan\.md)
       - id: changelog-current
         name: component CHANGELOGs current (odw docs changelog --check)
         entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette --check
         language: system
         pass_filenames: false
         files: ^(board|case|product|faceplates/(touch|classic|cassette))/(docs/(adr|specs)/|CHANGELOG\.md$)
+      - id: verification-current
+        name: verification, evaluation, compliance and bring-up records rendered (odw verify render --check)
+        entry: sh -c 'for m in board/verification/matrix.toml product/verification/matrix.toml faceplates/touch/verification/matrix.toml product/integration/evaluation.toml product/compliance/matrix.toml board/bringup/checklist.toml; do odw verify render "$m" --check || exit 1; done'
+        language: system
+        pass_filenames: false
+        files: ^(board/(verification|bringup)/|product/(verification|integration|compliance)/|faceplates/touch/verification/)
+      - id: verification-coverage-tests
+        name: verification coverage of the requirements (unittest)
+        entry: python3 -m unittest discover -s product/verification/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^((board|product|faceplates/touch)/(docs/requirements/requirements\.toml|verification/))
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

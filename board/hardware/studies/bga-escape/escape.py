@@ -1394,6 +1394,40 @@ class Study:
                 return True
         return False
 
+    def split_rails(self):
+        """{rail: pieces} for every rail in more than one piece (KiCad connectivity of a saved copy)."""
+        snap = self.snapshot()
+        out = {}
+        for net in sorted(RAILS):
+            if self.pvias.get(net):
+                n = len(self.rail_components(net, snap)[1])
+                if n > 1:
+                    out[net] = n
+        return out
+
+    def join_split_rails(self):
+        """Join split rails. A join on a plane layer cuts the pours of the other rails there once
+        the planes are refilled, so join, refill and look again until no rail is split."""
+        for rnd in range(4):
+            split = 0
+            snap = self.snapshot()
+            for net in sorted(RAILS):
+                if not self.pvias.get(net):
+                    continue
+                vias, comps = self.rail_components(net, snap)
+                if len(comps) > 1:
+                    print("  round %d: %s in %d pieces" % (self.result["join_rounds"] + 1, net, len(comps)), flush=True)
+                for _ in range(4):
+                    if len(comps) < 2:
+                        break
+                    split += 1
+                    self.join_on_l1(net, vias, sorted(comps, key=len, reverse=True))
+                    vias, comps = self.rail_components(net)
+            self.fill()
+            self.result["join_rounds"] += 1
+            if not split:
+                break
+
     def join_on_l1(self, net, vias, comps):
         """Join a rail's separate plane pieces with a track on an inner routing layer, else on
         L1 (the front, where the decoupling sits)."""
@@ -1481,8 +1515,11 @@ class Study:
 
     def stitch_isolated_decaps(self):
         """A capacitor whose ground stack lands on a ground island moves: its stack is removed
-        and placed again farther from the vias that cut the island (up to three rounds)."""
-        moved, left = 0, []
+        and placed again farther from the vias that cut the island (up to three rounds). A new
+        site is kept only if the stack reaches the SoC's ground and no rail is split by it (the
+        stack's L2 clearance cuts the rail pours there: vcc3v3_sys, run of 2026-12-26)."""
+        moved, left, tried = 0, [], 0
+        before = self.split_rails()
         for _ in range(3):
             iso = self.isolated_decaps()
             if not iso:
@@ -1500,17 +1537,25 @@ class Study:
                         x, y = x0 + rad * math.cos(t), y0 + rad * math.sin(t)
                         if abs(x) > BODY_X / 2 or abs(y) > BODY_Y / 2:
                             continue
-                        if self.via_fits(x, y, "mvf", "GND"):
-                            self.via(x, y, "mvf", "GND")
-                            moved += 1
-                            done = True
-                            break
+                        if not self.via_fits(x, y, "mvf", "GND"):
+                            continue
+                        self.rec, tried = [], tried + 1
+                        self.via(x, y, "mvf", "GND")
+                        rec, self.rec = self.rec, None
+                        self.fill()
+                        site = (round(x, 4), round(y, 4))
+                        if site in self.isolated_decaps() or len(self.split_rails()) > len(before):
+                            self.undo(rec)
+                            continue
+                        moved += 1
+                        done = True
+                        break
                     if done:
                         break
             self.fill()
         left = self.isolated_decaps()
-        self.result["decap_relocated"] = {"moved": moved, "still_isolated": len(left)}
-        print("  decoupling ground stacks moved %d, still isolated %d" % (moved, len(left)), flush=True)
+        self.result["decap_relocated"] = {"moved": moved, "still_isolated": len(left), "sites_tried": tried}
+        print("  decoupling ground stacks moved %d (%d sites tried), still isolated %d" % (moved, tried, len(left)), flush=True)
 
     def place_decoupling(self):
         """Decoupling model: one front-side ground microvia stack per capacitor, within 1.0 mm
@@ -1596,30 +1641,18 @@ class Study:
         self.result["ground_through_vias_added"] = repairs
         self.result["ground_islands_left"] = len(self.ground_islands())
         self.result["ground_clusters_kicad"] = self.ground_clusters()
-        # Join split rails. A join on a plane layer cuts the pours of the other rails there once
-        # the planes are refilled, so join, refill and look again until no rail is split.
         self.result["join_rounds"] = 0
-        for rnd in range(4):
-            split = 0
-            snap = self.snapshot()
-            for net in sorted(RAILS):
-                if not self.pvias.get(net):
-                    continue
-                vias, comps = self.rail_components(net, snap)
-                if len(comps) > 1:
-                    print("  round %d: %s in %d pieces" % (rnd + 1, net, len(comps)), flush=True)
-                for _ in range(4):
-                    if len(comps) < 2:
-                        break
-                    split += 1
-                    self.join_on_l1(net, vias, sorted(comps, key=len, reverse=True))
-                    vias, comps = self.rail_components(net)
-            self.fill()
-            self.result["join_rounds"] += 1
-            if not split:
-                break
+        self.join_split_rails()
         if DECAP:
             self.stitch_isolated_decaps()
+            # a relocated ground stack (L1-L3) cuts the L2 pours it lands in: a rail joined above
+            # can be split again (vcc3v3_sys, run of 2026-12-26), so look again and join
+            split = self.split_rails()
+            self.result["rails_split_by_decap_relocation"] = split
+            if split:
+                self.join_split_rails()
+                left = self.isolated_decaps()
+                self.result["decap_relocated"]["still_isolated_after_rejoin"] = len(left)
         rails = {}
         snap = self.snapshot()
         for net in sorted(RAILS):

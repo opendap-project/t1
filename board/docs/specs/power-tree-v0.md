@@ -656,7 +656,6 @@ Datasheets with revision, date and sha256 are listed once, in the [BOM v1 Datash
 - [ADR 0026](../adr/0026-vdd-cpu-buck-ti-tps62870z4.md): TI TPS62870, SLVSGC5E; Coilcraft XEL4012.
 - [ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md) (gauge wiring and storage).
 - Reference designs: Radxa ZERO 3W schematic v1.12 <https://dl.radxa.com/zero3/docs/hw/3w/radxa_zero_3w_v1.12_schematic.pdf> (sheet 14); Radxa ROCK 3C schematic v1.4 (2024-03-05, RK809-5): <https://dl.radxa.com/rock3/docs/hw/3c/v1400/radxa_rock_3c_v1400_schematic.pdf> (sheet 16, PMIC); Pine64 Quartz64-A v2.0 (LPDDR4 sheet); mainline DTs [`rk3566-orangepi-3b.dtsi`](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b.dtsi) (RK809 + SYR827), [`rk3566-anbernic-rgxx3.dtsi`](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rgxx3.dtsi) (RK817 + FAN53555-class vdd_cpu, handheld battery power), [`rk3566-rock-3c.dts`](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-rock-3c.dts) and [`rk3566-odroid-m1s.dts`](https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/rockchip/rk3566-odroid-m1s.dts), read 2026-10-22 and 2026-10-24.
-- Not retrieved: Rockchip RK3566 reference schematic, Pine64 SOQuartz schematic, Cirrus CDB43198 eval board, onsemi FUSB302B app note, Murata Type 2EL hardware guide. Their content is not used above.
 
 ## 8. Open questions
 

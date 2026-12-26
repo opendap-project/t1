@@ -2280,7 +2280,7 @@
 (symbol (lib_id "Connector:TestPoint") (at 262.89 135.89 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bd510d83-1958-580d-a3d6-49a7235d075f")
   (property "Reference" "TP4101" (at 261.62 130.81 0) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Value" "WINDOW_N" (at 261.62 133.35 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "T1_Main_Board:TestPoint_Pad_D0.8mm" (at 262.89 135.89 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "opendap-generic:TestPoint_Pad_D0.8mm" (at 262.89 135.89 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "~" (at 262.89 135.89 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Test pad, 0.8 mm, signal net" (at 262.89 135.89 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.maskrom" (at 262.89 135.89 0) (effects (font (size 1.27 1.27))) (hide yes))

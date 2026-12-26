@@ -6,4 +6,4 @@
 # rule test boards, studies) read ODAP_LIBS_DIR: see hardware/libsdir.py.
 
 [consumes]
-libs = "v0.3.13"
+libs = "v0.3.15"

@@ -68,13 +68,13 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 2 | 1 µH | XGL4015-102MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 40, 92 | `blk.charger`, `blk.pwr-5v1` | yes | L601 L4401 |
 | 1 | 1.5 µH | XGL4020-152MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 114 | `blk.pwr-vsys-lv` | yes | L901 |
 | 2 | 470 nH | XGL4015-471MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 106, 130 | `blk.pwr-3v3-sys`, `blk.radio` | yes | L1001 L5101 |
-| 5 | 470 nH | DFE252012F-R47M | Murata | `T1_Main_Board:L_Murata_DFE252012F` | 5 | `blk.pmic` | yes | L1101 L1102 L1103 L1104 L1105 |
+| 5 | 470 nH | DFE252012F-R47M | Murata | `murata:L_Murata_DFE252012F` | 5 | `blk.pmic` | yes | L1101 L1102 L1103 L1104 L1105 |
 | 1 | 92 nH | XEL4012-920NEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 4 | `blk.vdd-cpu` | yes | L1201 |
-| 1 | 2.2 µH | DFE201610E-2R2M | Murata | `T1_Main_Board:L_Murata_DFE201610E` | 28 | `blk.audio-supply` | yes | L2301 |
-| 1 | 4.7 µH | DFE252012F-4R7M | Murata | `T1_Main_Board:L_Murata_DFE252012F` | 23 | `blk.hpa-rails` | yes | L2801 |
+| 1 | 2.2 µH | DFE201610E-2R2M | Murata | `murata:L_Murata_DFE201610E` | 28 | `blk.audio-supply` | yes | L2301 |
+| 1 | 4.7 µH | DFE252012F-4R7M | Murata | `murata:L_Murata_DFE252012F` | 23 | `blk.hpa-rails` | yes | L2801 |
 | 1 | 2.2 µH | XGL4020-222MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 117 | `blk.hpa-rails` | yes | L2802 |
-| 1 | 3.3 µH | AOTA-B201610S3R3-101-T | Abracon | `T1_Main_Board:L_Abracon_AOTA-B201610` | 13 | `blk.rp2354` | yes | L3501 |
-| 1 | 22 µH | XFL3012-223MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XFL3012` | 52 | `blk.fp-backlight` | yes | L5401 |
+| 1 | 3.3 µH | AOTA-B201610S3R3-101-T | Abracon | `abracon:L_Abracon_AOTA-B201610` | 13 | `blk.rp2354` | yes | L3501 |
+| 1 | 22 µH | XFL3012-223MEC | Coilcraft | `coilcraft:L_Coilcraft_XFL3012` | 52 | `blk.fp-backlight` | yes | L5401 |
 | 1 | IM73D122V01XTMA1 | IM73D122V01XTMA1 | Infineon | `infineon:Infineon_PG-LLGA-5-3_3x4mm_P0.7mm_BottomPort` | 34 | `blk.mic-ambient` | yes | MK3901 |
 | 1 | CSD17575Q3 | CSD17575Q3 | Texas Instruments | `texas-instruments:Texas_Q3_SON-8_3.3x3.3mm_P0.65mm` | 120 | `blk.charger` | yes | Q701 |
 | 4 | DMG1012T | DMG1012T-7 | Diodes Incorporated | `T1_Main_Board:SOT-523` | 35, 119 | `blk.hat-5v`, `blk.hpa-rails`, `blk.maskrom`, `blk.rp2354` | yes | Q2801 Q3501 Q4101 Q4801 |
@@ -92,11 +92,11 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 7 | 100 Ω | RC0201FR-07100RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger`, `blk.gauge`, `blk.microsd` | yes | R701 R801 R804 R805 R806 R807 R6207 |
 | 1 | 5.1 Ω | RC0402FR-075R1L | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.gauge` | yes | R802 |
 | 1 | 10 Ω | RC0201FR-0710RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.gauge` | yes | R803 |
-| 1 | 3 mΩ | WSL12063L000FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL1206_2m-5m9` | — | `blk.gauge` | yes | R808 |
+| 1 | 3 mΩ | WSL12063L000FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_2m-5m9` | — | `blk.gauge` | yes | R808 |
 | 1 | 442 kΩ | RC0201FR-07442KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-vsys-lv` | yes | R901 |
 | 33 | 100 kΩ | RC0201FR-07100KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.buttons`, `blk.cover-detect`, `blk.fp-connector`, `blk.gpio-expander`, `blk.maskrom`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.pwr-5v1`, `blk.pwr-vsys-lv`, `blk.radio`, `blk.soc`, `blk.speaker`, `blk.vdd-cpu` | yes | R902 R1002 R1003 R1103 R1204 R1327 R1328 R1329 R1330 R1331 R1332 R1333 R1334 R1335 R1336 R4101 R4103 R4104 R4105 R4403 R5101 R5102 R5103 R5108 R5302 R5307 R5308 R5501 R5801 R6702 R6703 R6704 R6901 |
 | 1 | 470 kΩ | RC0201FR-07470KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-vsys-lv` | yes | R903 |
-| 5 | 5 mΩ | WSL12065L000FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL1206_2m-5m9` | — | `blk.lpddr4x`, `blk.pwr-3v3-sys`, `blk.pwr-vsys-lv`, `blk.soc`, `blk.vdd-cpu` | yes | R904 R1004 R1203 R1339 R2102 |
+| 5 | 5 mΩ | WSL12065L000FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_2m-5m9` | — | `blk.lpddr4x`, `blk.pwr-3v3-sys`, `blk.pwr-vsys-lv`, `blk.soc`, `blk.vdd-cpu` | yes | R904 R1004 R1203 R1339 R2102 |
 | 1 | 453 kΩ | RC0201FR-07453KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-3v3-sys` | yes | R1001 |
 | 1 | 47 kΩ | RC0201FR-0747KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pmic` | yes | R1101 |
 | 1 | 120 kΩ | RC0201FR-07120KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pmic` | yes | R1102 |
@@ -110,7 +110,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | 120 Ω | RC0201FR-07120RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.soc` | yes | R1320 |
 | 24 | 0 Ω | RC0603JR-070RL | YAGEO | `T1_Main_Board:R_0603_1608Metric` | — | `blk.audio-supply`, `blk.dac-l`, `blk.dac-r`, `blk.emmc`, `blk.fp-connector`, `blk.fp-display`, `blk.haptics`, `blk.imu`, `blk.lpddr4x`, `blk.mclk`, `blk.mic-ambient`, `blk.mic-main`, `blk.microsd`, `blk.nfc-tag`, `blk.rp2354`, `blk.soc`, `blk.speaker`, `blk.status-led`, `blk.tpm` | yes | R1340 R2104 R2301 R2303 R2401 R2402 R2506 R2607 R3511 R3512 R3805 R3806 R3901 R5303 R5304 R5502 R5702 R6002 R6208 R6301 R6401 R6503 R6601 R6801 |
 | 1 | 240 Ω | RC0201FR-07240RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.lpddr4x` | yes | R2101 |
-| 7 | 0 Ω | RC1206JR-070RL | YAGEO | `T1_Main_Board:R_Vishay_WSL1206_6m-200m` | — | `blk.hpa-bal`, `blk.hpa-se`, `blk.lpddr4x`, `blk.radio` | yes | R2103 R3021 R3022 R3101 R3102 R5104 R5111 |
+| 7 | 0 Ω | RC1206JR-070RL | YAGEO | `vishay:R_Vishay_WSL1206_6m-200m` | — | `blk.hpa-bal`, `blk.hpa-se`, `blk.lpddr4x`, `blk.radio` | yes | R2103 R3021 R3022 R3101 R3102 R5104 R5111 |
 | 1 | 4.32 kΩ | RC0402FR-074K32L | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.audio-supply` | yes | R2302 |
 | 23 | 0 Ω | RC0402JR-070RL | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.dac-l`, `blk.dac-r`, `blk.mclk`, `blk.radio`, `blk.rp2354`, `blk.speaker` | yes | R2403 R2405 R2501 R2504 R2505 R2601 R2602 R2603 R2604 R2605 R3504 R3505 R3506 R3507 R3508 R5001 R5002 R5003 R5004 R5005 R5006 R5107 R5503 |
 | 2 | 33 Ω | RC0402FR-0733RL | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.mclk` | yes | R2404 R2406 |
@@ -131,10 +131,10 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 2 | 1 kΩ | RC0201FR-071KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.maskrom`, `blk.rp2354` | yes | R3509 R4106 |
 | 1 | 33 Ω | RC0201FR-0733RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.rp2354` | yes | R3510 |
 | 1 | 280 kΩ | RC0201FR-07280KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.maskrom` | yes | R4102 |
-| 1 | 10 mΩ | WSL2512R0100FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL2512_7m-500m` | — | `blk.current-monitors` | yes | R4201 |
-| 2 | 20 mΩ | WSL1206R0200FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL1206_6m-200m` | — | `blk.current-monitors` | yes | R4202 R4205 |
-| 1 | 100 mΩ | WSL1206R1000FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL1206_6m-200m` | — | `blk.current-monitors` | yes | R4203 |
-| 1 | 20 mΩ | WSL2010R0200FEA | Vishay Dale | `T1_Main_Board:R_Vishay_WSL2010_7m-500m` | — | `blk.current-monitors` | yes | R4204 |
+| 1 | 10 mΩ | WSL2512R0100FEA | Vishay Dale | `vishay:R_Vishay_WSL2512_7m-500m` | — | `blk.current-monitors` | yes | R4201 |
+| 2 | 20 mΩ | WSL1206R0200FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_6m-200m` | — | `blk.current-monitors` | yes | R4202 R4205 |
+| 1 | 100 mΩ | WSL1206R1000FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_6m-200m` | — | `blk.current-monitors` | yes | R4203 |
+| 1 | 20 mΩ | WSL2010R0200FEA | Vishay Dale | `vishay:R_Vishay_WSL2010_7m-500m` | — | `blk.current-monitors` | yes | R4204 |
 | 1 | 95.3 kΩ | RC0201FR-0795K3L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-5v1` | yes | R4401 |
 | 1 | 26.1 kΩ | RC0201FR-0726K1L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-5v1` | yes | R4402 |
 | 1 | 1.47 kΩ | RC0402FR-071K47L | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.usb-vbus-out` | yes | R4501 |
@@ -147,8 +147,8 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | 3.57 kΩ | RC0201FR-073K57L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.fp-connector` | yes | R5301 |
 | 1 | 3.32 Ω | RC0603FR-073R32L | YAGEO | `T1_Main_Board:R_0603_1608Metric` | — | `blk.fp-backlight` | yes | R5401 |
 | 1 | 10 kΩ | NCP15XH103F03RC | Murata | `T1_Main_Board:R_0402_1005Metric` | — | `blk.gauge` | yes | RT801 |
-| 3 | PTS815 | PTS815SJM250SMTRLFS | C&K | `T1_Main_Board:SW_CK_PTS815` | 77 | `blk.buttons` | yes | SW6901 SW6902 SW6903 |
-| 1 | PTS815 400 gf | PTS815SJG250SMTRLFS | C&K | `T1_Main_Board:SW_CK_PTS815` | 76 | `blk.buttons` | yes | SW6904 |
+| 3 | PTS815 | PTS815SJM250SMTRLFS | C&K | `ck:SW_CK_PTS815` | 77 | `blk.buttons` | yes | SW6901 SW6902 SW6903 |
+| 1 | PTS815 400 gf | PTS815SJG250SMTRLFS | C&K | `ck:SW_CK_PTS815` | 76 | `blk.buttons` | yes | SW6904 |
 | 1 | TPS2121RUXR | TPS2121RUXR | Texas Instruments | `texas-instruments:Texas_RUX0012A_VQFN-HR-12_2x2.5mm_P0.5mm` | 45 | `blk.charger` | yes | U501 |
 | 1 | BQ25798RQMR | BQ25798RQMR | Texas Instruments | `texas-instruments:VQFN-HR-29_4x4mm_P0.4mm` | 39 | `blk.charger` | yes | U601 |
 | 1 | BQ28Z610DRZR-R1 | BQ28Z610DRZR-R1 | Texas Instruments | `texas-instruments:VSON-12-1EP_4x2.5mm_P0.4mm_EP2.45x1.95mm_ThermalVias` | 42 | `blk.gauge` | yes | U801 |

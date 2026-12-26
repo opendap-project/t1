@@ -1505,7 +1505,7 @@
 (symbol (lib_id "Device:L") (at 111.76 120.65 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4dff766a-5a7d-5089-810c-e7d40c09c176")
   (property "Reference" "L2301" (at 111.76 118.11 90) (effects (font (size 1.27 1.27))))
   (property "Value" "2.2 µH" (at 111.76 123.19 90) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "T1_Main_Board:L_Murata_DFE201610E" (at 111.76 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "murata:L_Murata_DFE201610E" (at 111.76 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=DFE201610E-2R2M%23" (at 111.76 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Power inductor, 2.2 uH 20 %, 2.0 x 1.6 x 1.0 mm" (at 111.76 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Murata" (at 111.76 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))

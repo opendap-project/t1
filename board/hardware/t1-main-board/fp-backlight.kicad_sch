@@ -1252,7 +1252,7 @@
 (symbol (lib_id "Device:L") (at 157.48 45.72 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "513e18bf-e0c0-57ac-9d2a-9c322956ed58")
   (property "Reference" "L5401" (at 157.48 43.18 90) (effects (font (size 1.27 1.27))))
   (property "Value" "22 µH" (at 157.48 48.26 90) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "T1_Main_Board:L_Coilcraft_XFL3012" (at 157.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "coilcraft:L_Coilcraft_XFL3012" (at 157.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.coilcraft.com/getmedia/f76a3c9b-4fff-4397-8028-ef8e043eb200/xfl3012.pdf" (at 157.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Power inductor, 22 uH +-20 %, 0.63 Ohm max, Isat 0.45 A (20 % drop), 3.0 x 3.0 x 1.3 mm" (at 157.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Coilcraft" (at 157.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))

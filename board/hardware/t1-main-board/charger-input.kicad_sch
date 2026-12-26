@@ -1520,7 +1520,7 @@
 (symbol (lib_id "Connector:TestPoint") (at 34.29 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9ab98376-f593-58e6-b34a-49f8beb01925")
   (property "Reference" "TP501" (at 33.02 144.78 0) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Value" "MUX_ST" (at 33.02 147.32 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "T1_Main_Board:TestPoint_Pad_D0.8mm" (at 34.29 149.86 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "opendap-generic:TestPoint_Pad_D0.8mm" (at 34.29 149.86 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "~" (at 34.29 149.86 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Test pad, 0.8 mm, signal net" (at 34.29 149.86 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.charger-input" (at 34.29 149.86 0) (effects (font (size 1.27 1.27))) (hide yes))

@@ -1676,7 +1676,7 @@
 (symbol (lib_id "Connector:TestPoint") (at 264.16 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "fc457474-a5f7-5ef6-9a23-8ffcc04e0ad0")
   (property "Reference" "TP4401" (at 262.89 40.64 0) (effects (font (size 1.27 1.27)) (justify right)))
   (property "Value" "P5V1_PG" (at 262.89 43.18 0) (effects (font (size 1.27 1.27)) (justify right)))
-  (property "Footprint" "T1_Main_Board:TestPoint_Pad_D0.8mm" (at 264.16 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "opendap-generic:TestPoint_Pad_D0.8mm" (at 264.16 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "~" (at 264.16 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Test pad, 0.8 mm, signal net" (at 264.16 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.pwr-5v1" (at 264.16 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))

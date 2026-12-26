@@ -2734,7 +2734,7 @@
 (symbol (lib_id "Device:L") (at 115.57 156.21 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5cda124b-05b8-5393-97b2-e2db336e3609")
   (property "Reference" "L3501" (at 116.84 154.94 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "3.3 µH" (at 116.84 157.48 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "T1_Main_Board:L_Abracon_AOTA-B201610" (at 115.57 156.21 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "abracon:L_Abracon_AOTA-B201610" (at 115.57 156.21 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf" (at 115.57 156.21 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Inductor, shielded molded, 3.3 uH, 20 %, Isat 2.4 A, 2.0 x 1.6 mm, polarity dot" (at 115.57 156.21 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Abracon" (at 115.57 156.21 0) (effects (font (size 1.27 1.27))) (hide yes))

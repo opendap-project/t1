@@ -171,7 +171,7 @@ def netlist_rows(net_path, data, fp_dirs, zone_of_block, rails):
     rule = data["c0201"][0]
     for ref, c in sorted(nl.components.items()):
         nets = sorted(nlmod.short(n) for n in c.nets)
-        if ref.startswith("TP") and c.footprint.startswith(("TestPoint:TestPoint_Pad_D", "T1_Main_Board:TestPoint_Pad_D")):
+        if ref.startswith("TP") and c.footprint.startswith(("TestPoint:TestPoint_Pad_D", "opendap-generic:TestPoint_Pad_D", "T1_Main_Board:TestPoint_Pad_D")):
             d = float(re.search(r"_D([0-9.]+)mm", c.footprint).group(1))
             power = any(n == "GND" or n in rails for n in nets)
             need = rules["tp_power_min"] if power else rules["tp_signal_min"]

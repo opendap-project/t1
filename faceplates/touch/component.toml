@@ -4,4 +4,4 @@
 # and kicad-drc hooks, the fab package) set it to the workspace's libs checkout, which must be at this tag.
 
 [consumes]
-libs = "v0.3.13"
+libs = "v0.3.15"

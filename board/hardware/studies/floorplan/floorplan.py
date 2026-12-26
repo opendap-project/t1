@@ -29,6 +29,9 @@ import sys
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import libsdir  # noqa: E402  board/hardware: the pinned libs checkout (D-LIBS-PIN)
+
 BOARD_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 DRU = os.path.join(BOARD_REPO, "hardware", "t1-main-board", "t1-main-board.kicad_dru")
 OUT = os.environ.get("FLOORPLAN_OUT", HERE)
@@ -191,34 +194,13 @@ def P(x, y):
 
 
 
-def workspace_root(start):
-    """The nearest folder above start that holds the workspace's repos.tsv (None outside a workspace):
-    the board may sit at any depth (its own repository or a merged root)."""
-    d = os.path.abspath(start)
-    while True:
-        if os.path.isfile(os.path.join(d, "repos.tsv")):
-            return d
-        up = os.path.dirname(d)
-        if up == d:
-            return None
-        d = up
-
-
 def kicad_lib_dir():
-    ws = workspace_root(BOARD_REPO)
-    env = os.environ.get("ODAP_KICAD_LIB_DIR")
-    cands = [env] if env else []
-    tsv = os.path.join(ws, "repos.tsv") if ws else ""
-    if tsv and os.path.exists(tsv):
-        for line in open(tsv):
-            f = line.rstrip("\n").split("\t")
-            if len(f) == 2 and f[1] == "opendap-project/libs":
-                cands.append(os.path.join(ws, f[0], "kicad"))
-    cands.append(os.path.join(BOARD_REPO, "hardware", "lib", "opendap", "kicad"))
-    for c in cands:
-        if c and os.path.exists(os.path.join(c, "footprints", "rockchip.pretty")):
-            return c
-    sys.exit("libs kicad/ not found (set ODAP_KICAD_LIB_DIR)")
+    """libs kicad/: ODAP_KICAD_LIB_DIR (a kicad/ folder), else the libs release board/component.toml pins
+    (hardware/libsdir.py: ODAP_LIBS_DIR, or the workspace's libs checkout at the pinned tag)."""
+    c = os.environ.get("ODAP_KICAD_LIB_DIR") or libsdir.kicad_dir()
+    if os.path.exists(os.path.join(c, "footprints", "rockchip.pretty")):
+        return c
+    sys.exit("libs kicad/ at %s lacks the RK3566 footprint (set ODAP_LIBS_DIR or ODAP_KICAD_LIB_DIR)" % c)
 
 
 def courtyard_mm2(fp):

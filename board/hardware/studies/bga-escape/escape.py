@@ -7,8 +7,8 @@ Run with KiCad's Python (pcbnew, numpy), from any directory, one stack per run:
     $PY hardware/studies/bga-escape/escape.py                    # v3 (default), z8, v1-10l
 
 Inputs (read only):
-- the RK3566 footprint from libs (kicad/; workspace repos.tsv, ODAP_KICAD_LIB_DIR, or the submodule
-  hardware/lib/opendap once it carries the part);
+- the RK3566 footprint from libs kicad/, the release board/component.toml pins (hardware/libsdir.py:
+  ODAP_LIBS_DIR, or the workspace's libs checkout at that tag; ODAP_KICAD_LIB_DIR names a kicad/ folder);
 - the ball nets from hardware/pinout/pinout-v1.csv;
 - the composed T1 rules hardware/t1-main-board/t1-main-board.kicad_dru, copied next to the study
   board as bga-escape-<stack>.kicad_dru.
@@ -48,6 +48,7 @@ import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
+import libsdir  # noqa: E402  board/hardware: the pinned libs checkout (D-LIBS-PIN)
 
 
 BOARD_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -186,35 +187,13 @@ def V(x, y):
 
 
 
-def workspace_root(start):
-    """The nearest folder above start that holds the workspace's repos.tsv (None outside a workspace):
-    the board may sit at any depth (its own repository or a merged root)."""
-    d = os.path.abspath(start)
-    while True:
-        if os.path.isfile(os.path.join(d, "repos.tsv")):
-            return d
-        up = os.path.dirname(d)
-        if up == d:
-            return None
-        d = up
-
-
 def kicad_lib_dir():
-    env = os.environ.get("ODAP_KICAD_LIB_DIR")
-    cands = [env] if env else []
-    ws = workspace_root(BOARD_REPO)
-    tsv = os.path.join(ws, "repos.tsv") if ws else ""
-    if tsv and os.path.exists(tsv):
-        with open(tsv) as fh:
-            for line in fh:
-                f = line.rstrip("\n").split("\t")
-                if len(f) == 2 and f[1] == "opendap-project/libs":
-                    cands.append(os.path.join(ws, f[0], "kicad"))
-    cands.append(os.path.join(BOARD_REPO, "hardware", "lib", "opendap", "kicad"))
-    for c in cands:
-        if c and os.path.exists(os.path.join(c, "footprints", FP_LIB, FP_NAME + ".kicad_mod")):
-            return c
-    sys.exit("RK3566 footprint not found in libs (kicad/) (set ODAP_KICAD_LIB_DIR)")
+    """libs kicad/: ODAP_KICAD_LIB_DIR (a kicad/ folder), else the libs release board/component.toml pins
+    (hardware/libsdir.py: ODAP_LIBS_DIR, or the workspace's libs checkout at the pinned tag)."""
+    c = os.environ.get("ODAP_KICAD_LIB_DIR") or libsdir.kicad_dir()
+    if os.path.exists(os.path.join(c, "footprints", FP_LIB, FP_NAME + ".kicad_mod")):
+        return c
+    sys.exit("libs kicad/ at %s lacks the RK3566 footprint (set ODAP_LIBS_DIR or ODAP_KICAD_LIB_DIR)" % c)
 
 
 # ------------------------------------------------------------------ obstacle model

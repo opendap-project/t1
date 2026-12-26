@@ -17,7 +17,7 @@ K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 $K pcb drc --format json --severity-all -o drc.json hardware/studies/floorplan/floorplan-v1.kicad_pcb
 ```
 
-`FLOORPLAN_OUT=<dir>` writes elsewhere; `FLOORPLAN_LAYERS` sets the copper layer count. libs is read through the workspace `repos.tsv`, `ODAP_KICAD_LIB_DIR` or the `hardware/lib/opendap` submodule.
+`FLOORPLAN_OUT=<dir>` writes elsewhere; `FLOORPLAN_LAYERS` sets the copper layer count. libs is the release `board/component.toml` pins, read through `hardware/libsdir.py` (`ODAP_LIBS_DIR`, or the workspace's libs checkout at that tag); `ODAP_KICAD_LIB_DIR` names a `kicad/` folder instead.
 
 ## What it establishes
 

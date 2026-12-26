@@ -472,7 +472,7 @@ def project_file(classes, patterns, wks, aliases=None, base_variant="full"):
                            "OPENDAP_LICENCE": "CERN-OHL-S-2.0", "OPENDAP_SOURCE": "github.com/opendap-project/t1",
                            "OPENDAP_BASE_VARIANT": base_variant,
                            # libs' footprints name their 3D models through this variable (libs kicad README).
-                           "OPENDAP_KICAD_3DMODELS": "${KIPRJMOD}/../lib/opendap/kicad/3dmodels"},
+                           "OPENDAP_KICAD_3DMODELS": "${ODAP_LIBS_DIR}/kicad/3dmodels"},
         "sheets": [],
         "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
     }
@@ -483,7 +483,7 @@ def _sym_table():
     rows = []
     for nick, (_path, kind) in library.LIBS.items():
         if kind == "opendap":
-            uri, descr = f"${{KIPRJMOD}}/../lib/opendap/kicad/symbols/{nick}.kicad_sym", "libs kicad/"
+            uri, descr = f"${{ODAP_LIBS_DIR}}/kicad/symbols/{nick}.kicad_sym", "libs kicad/"
         elif kind == "local":
             uri, descr = f"${{KIPRJMOD}}/../lib/symbols/{nick}.kicad_sym", "Project-only symbols, written by generator/"
         else:
@@ -502,7 +502,7 @@ FP_STOCK = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "TestPoi
 
 
 def _fp_table():
-    rows = [f'  (lib (name "{n}")(type "KiCad")(uri "${{KIPRJMOD}}/../lib/opendap/kicad/footprints/{n}.pretty")(options "")(descr "libs kicad/"))'
+    rows = [f'  (lib (name "{n}")(type "KiCad")(uri "${{ODAP_LIBS_DIR}}/kicad/footprints/{n}.pretty")(options "")(descr "libs kicad/"))'
             for n in FP_OPENDAP]
     rows.append('  (lib (name "T1_Main_Board")(type "KiCad")(uri "${KIPRJMOD}/../lib/footprints/T1_Main_Board.pretty")'
                 '(options "")(descr "Project-only footprints, written by generator/"))')

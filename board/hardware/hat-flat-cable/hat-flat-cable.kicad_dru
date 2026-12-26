@@ -2,7 +2,7 @@
 # Composed by `odapkit dru` from hardware/hat-flat-cable/hat-flat-cable.dru.toml. Do not edit by hand:
 # edit the sources and run `odapkit dru compose hardware/hat-flat-cable/hat-flat-cable.dru.toml`.
 
-# Source: hardware/lib/opendap/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru
+# Source: ${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru
 # sha256: d3368d5f56e8a9e5c22b2426937df5c2ca4a082ea58a2c36e0bed8cbaff16f95
 
 # OpenDAP fab rules: PCBWay flexible PCB (FPC)
@@ -77,7 +77,7 @@
 	(constraint edge_clearance (min 0.2mm))
 )
 
-# Source: hardware/lib/opendap/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru
+# Source: ${ODAP_LIBS_DIR}/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru
 # sha256: dc2f7c4d381c7ee5ae92a74da4803bc7e357880a7b074dc1209520667dc01fc4
 
 # OpenDAP craft rules: the part of the OpenDAP PCB craft standard that KiCad DRC can check

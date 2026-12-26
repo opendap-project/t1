@@ -5,12 +5,16 @@ board."""
 
 import csv
 import os
+import sys
 import tomllib
 import unittest
 
 HW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
+sys.path.insert(0, HW)
+import libsdir  # noqa: E402  the pinned libs checkout (D-LIBS-PIN)
+
 PINOUT = os.path.join(HW, "pinout", "pinout-v1.csv")
-BGA = os.path.join(HW, "lib", "opendap", "kicad", "generator", "bga", "rockchip")
+BGA = os.path.join(libsdir.kicad_dir(), "generator", "bga", "rockchip")
 
 
 def lib_pins():

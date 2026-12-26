@@ -6,9 +6,13 @@ import glob
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.abspath(os.path.join(HERE, ".."))
+sys.path.insert(0, os.path.abspath(os.path.join(PROJECT, "..")))
+import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR, D-LIBS-PIN)
+
 KICAD_SHARED = os.environ.get("KICAD_SHARED", "/Applications/KiCad/KiCad.app/Contents/SharedSupport")
 
 _LIB = re.compile(r'\(lib \(name "([^"]+)"\)\(type "[^"]+"\)\(uri "([^"]+)"\)')
@@ -30,7 +34,10 @@ def expand(uri: str, project: str = PROJECT) -> str:
     }
     env.update(_project_vars(project))
     sub = lambda text: re.sub(r"\$\{([^}]+)\}", lambda m: env.get(m.group(1), m.group(0)), text)
-    return os.path.normpath(sub(sub(uri)))  # twice: a project variable may itself use ${KIPRJMOD}
+    out = sub(sub(uri))  # twice: a project variable may itself use ${KIPRJMOD} or ${ODAP_LIBS_DIR}
+    if "${ODAP_LIBS_DIR}" in out:
+        out = out.replace("${ODAP_LIBS_DIR}", libsdir.libs_dir())
+    return os.path.normpath(out)
 
 
 def read(path: str = os.path.join(PROJECT, "fp-lib-table"), project: str = PROJECT) -> dict:

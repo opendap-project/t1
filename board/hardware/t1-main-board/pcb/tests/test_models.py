@@ -6,7 +6,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import plan
 
-LIBS_MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "lib", "opendap", "kicad", "3dmodels")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+import libsdir  # noqa: E402  the pinned libs checkout (D-LIBS-PIN)
+
+LIBS_MODELS = os.path.join(libsdir.kicad_dir(), "3dmodels")
 
 
 class ModelFor(unittest.TestCase):
@@ -33,7 +36,7 @@ class ModelFor(unittest.TestCase):
         for p in sorted(paths):
             with self.subTest(model=p):
                 f = p.replace("${OPENDAP_KICAD_3DMODELS}", LIBS_MODELS)
-                self.assertTrue(os.path.exists(f), "missing %s: bump the libs submodule" % f)
+                self.assertTrue(os.path.exists(f), "missing %s: bump the libs pin in board/component.toml" % f)
 
 
 if __name__ == "__main__":

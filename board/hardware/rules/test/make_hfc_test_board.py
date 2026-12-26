@@ -1,12 +1,13 @@
 """Build test/hat-flat-cable-rules-test.kicad_pcb: one failing and one passing object per rule of
-hat-flat-cable.kicad_dru, on libs' kicad/ TestBoard (design-rules/tools/testboard.py, through the submodule).
-Every value is read from the rules file, so the board follows it.
+hat-flat-cable.kicad_dru, on libs' kicad/ TestBoard (design-rules/tools/testboard.py, in the libs release
+../../component.toml pins, through hardware/libsdir.py). Every value is read from the rules file, so the board follows it.
 
-Run with KiCad's Python, from any directory:
+Run with KiCad's Python, from the component folder (board/); ODAP_LIBS_DIR is the pinned libs checkout
+(python3 <tools>/electronics/pcb/consumes.py libs-dir .), needed for the check below:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
       hardware/rules/test/make_hfc_test_board.py
 Then check it with:
-  python3 hardware/lib/opendap/kicad/design-rules/tools/check_drc.py \
+  python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" \
       hardware/rules/test/hat-flat-cable-rules-test.kicad_pcb
 """
 
@@ -16,8 +17,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "hat-flat-cable.kicad_dru"))
-sys.path.insert(0, os.path.normpath(
-    os.path.join(HERE, "..", "..", "lib", "opendap", "kicad", "design-rules", "tools")))
+sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
+import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR, D-LIBS-PIN)
+
+sys.path.insert(0, os.path.join(libsdir.kicad_dir(), "design-rules", "tools"))
 
 import pcbnew  # noqa: E402
 from testboard import TEST_BOARD_IGNORED_CHECKS, TestBoard  # noqa: E402

@@ -1,0 +1,9 @@
+# The T1 main board as a component: the releases it consumes, each pinned to a tag (D-LIBS-PIN).
+# Its KiCad projects reach libs through the path variable ${ODAP_LIBS_DIR} (library tables, 3D models, drawing
+# sheet) and its rule manifests and outputs.toml through "${ODAP_LIBS_DIR}/..."; tools' electronics wrappers
+# (odw dru, odw render, the craft check, odw variant, the kicad-erc and kicad-drc hooks, the fab package) set it to
+# the workspace's libs checkout, which must be at this tag. The board's own scripts (generator, placement tool,
+# rule test boards, studies) read ODAP_LIBS_DIR: see hardware/libsdir.py.
+
+[consumes]
+libs = "v0.3.13"

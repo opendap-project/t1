@@ -13,4 +13,6 @@ Tool: [KiCad](https://www.kicad.org) 10.
 
 Reference `lib/` from each project's library tables with `${KIPRJMOD}/../lib/…`, so the projects work on any machine.
 
+libs (the OpenDAP KiCad libraries and rule sets) is the release [`../component.toml`](../component.toml) pins (`[consumes] libs`). Reference it as `${ODAP_LIBS_DIR}/kicad/…` in library tables, rule manifests and `../outputs.toml`, never through a copy or a submodule: tools' electronics wrappers set `ODAP_LIBS_DIR` to the workspace's libs checkout at that tag, and the board's own scripts find it through [`libsdir.py`](libsdir.py).
+
 Generated outputs (Gerbers, drill files, BOM, renders) go to `<project>/fab/`, which is not committed. Generate them with `kicad-cli`.

@@ -2,16 +2,17 @@
 
 The product rules use net classes, named rule areas, footprint references,
 footprint fields and pad fabrication properties, so this board extends
-libs' kicad/ TestBoard (design-rules/tools/testboard.py, through the
-submodule) with nets in those classes, rule areas, footprints with
+libs' kicad/ TestBoard (design-rules/tools/testboard.py, in the libs release
+../../component.toml pins, through hardware/libsdir.py) with nets in those classes, rule areas, footprints with
 courtyards, holes, zones, and rows of any height. Every value is read from
 the rules file, so the board follows it.
 
-Run with KiCad's Python, from any directory:
+Run with KiCad's Python, from the component folder (board/); ODAP_LIBS_DIR is the pinned libs checkout
+(python3 <tools>/electronics/pcb/consumes.py libs-dir .), needed for the check below:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
       hardware/rules/test/make_test_board.py
 Then check it with:
-  python3 hardware/lib/opendap/kicad/design-rules/tools/check_drc.py \
+  python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" \
       hardware/rules/test/t1-main-board-rules-test.kicad_pcb
 """
 
@@ -22,8 +23,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "t1-main-board.kicad_dru"))
-sys.path.insert(0, os.path.normpath(
-    os.path.join(HERE, "..", "..", "lib", "opendap", "kicad", "design-rules", "tools")))
+sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
+import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR, D-LIBS-PIN)
+
+sys.path.insert(0, os.path.join(libsdir.kicad_dir(), "design-rules", "tools"))
 
 import pcbnew  # noqa: E402
 import testboard as tbm  # noqa: E402

@@ -4,8 +4,8 @@
  "sources": [
   {
    "inputs": {
-    "hardware/lib/opendap/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
-    "hardware/lib/opendap/kicad/drawing-sheets/opendap.kicad_wks": "013c8148b3539627b41840bc7bcf30aac0e42814670a2004f33825be393ecfe7",
+    "${ODAP_LIBS_DIR}/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
+    "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks": "013c8148b3539627b41840bc7bcf30aac0e42814670a2004f33825be393ecfe7",
     "hardware/t1-main-board/antennas.kicad_sch": "50e2ed176be9c9dfd667c54a92a03d9ce40fbc2f49b9889ecc65307bef56284d",
     "hardware/t1-main-board/audio-supply.kicad_sch": "4d2683be26cfe2646b8c0040a3a86b40d84a5210b21106b59c93be1ee03c6ff0",
     "hardware/t1-main-board/audio.kicad_sch": "f3acb84981c03f9d561e75378aa3e6f62df9c55e2d55a1d6e8e7e8115b365e71",
@@ -70,7 +70,7 @@
     "hardware/t1-main-board/soc.kicad_sch": "6961bf7d76a1dfa96201ed86bd49dc085e80b41abe2ff2e07b2bc1988890d55e",
     "hardware/t1-main-board/speaker.kicad_sch": "3a51c7667d6059483a7b07f95a67fee998375d6505e8ab69d1a5783cbe11545a",
     "hardware/t1-main-board/status-led.kicad_sch": "59b0f04c67457daf65b7c3fd5e3e2a6ec307432dd6d7a6d1f278998d6f177acc",
-    "hardware/t1-main-board/t1-main-board.kicad_pro": "6ff2d48bcad69d2fdc138076be879bdc275e79c86b078a3799ce5f78ab313416",
+    "hardware/t1-main-board/t1-main-board.kicad_pro": "a84845531cae2327b1938153f503496b88f2bd8e3d83e8b1e7c1a55dd7419eab",
     "hardware/t1-main-board/t1-main-board.kicad_sch": "1e6896e87ac6a1417357230181d7c35e68b6d4240ca36454188844d93929d45b",
     "hardware/t1-main-board/tpm.kicad_sch": "5df537fdd9192cf1ab7e38849a4636dc80abcc66ede279994b58af85917ed5b9",
     "hardware/t1-main-board/usb-c.kicad_sch": "18d1864b391909c3e881a8869afb55dc2fd61525136288060d68614c891cc31e",
@@ -78,7 +78,7 @@
     "hardware/t1-main-board/vdd-cpu.kicad_sch": "13e4ad37933442556265b3ae574a01aebf52bd2a5ce3b9003f50bc6fb94f6539"
    },
    "name": "t1-main-board",
-   "options": "064709ea8b5ae02cd39c84ed1c6d67736ce24caeda1c97b1d5b14d7c0c0f2d54",
+   "options": "c6e6236ba5eb9946697aca11b68b496e7e2913bc0637c6a001df0a11b9d29e24",
    "outputs": {
     "t1-main-board/schematic.pdf": "09cc72d9c3a66d8dc79e5df4cdaffe4c5312a14edad2fbb89d6e03dd79aa4e90",
     "t1-main-board/schematic/3-3-v-system-rail.svg": "7b1db93b7286c049bac49535786db1f711d3dfac92abf976048ae5bfc69d52fa",
@@ -172,6 +172,7 @@
     "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
     "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
     "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step": "ded342cdb394fb45395227beaaa75cc390613cf2581b29cd6d22c12abd6103b2",
+    "${ODAP_LIBS_DIR}/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
     "${OPENDAP_KICAD_3DMODELS}/abracon.3dshapes/L_Abracon_AOTA-B201610.step": "91b8afa1c92b8ba94adfd379de4ba6b639693c80d1583a5785da094eecb6cc55",
     "${OPENDAP_KICAD_3DMODELS}/analog-devices.3dshapes/Analog_DD_DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm.step": "b4f4787a00c704cbef4c531b1ec19ccf297ddbfe0533bc2e46358f8ed7e28181",
     "${OPENDAP_KICAD_3DMODELS}/analog-devices.3dshapes/Analog_DD_DFN-12-1EP_3x3mm_P0.45mm_EP1.65x2.38mm.step": "c28476069469e17e2015edfa1c4d041a7a9dc131369892bad7dc13014a2053de",
@@ -244,12 +245,11 @@
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL1206.step": "97e25e99828b2fda311c5b3ade2631da866c8b7c4945e7f3bc62f8421ef080bb",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2010.step": "c5f192e5d7884c5d28390e3d959f2db9c66f749aea7b67e9733b9885da8a76aa",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2512.step": "4f3cb0bdf876bba43d6d6341fbd6a2fce724ce611f7e22dd432baa5a2db4e0c1",
-    "hardware/lib/opendap/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
     "hardware/t1-main-board/t1-main-board.kicad_pcb": "3f2b06ea5e084660ff1d8a105b81303f8a428621beec9d3e8d1312a3136e290b",
-    "hardware/t1-main-board/t1-main-board.kicad_pro": "6ff2d48bcad69d2fdc138076be879bdc275e79c86b078a3799ce5f78ab313416"
+    "hardware/t1-main-board/t1-main-board.kicad_pro": "a84845531cae2327b1938153f503496b88f2bd8e3d83e8b1e7c1a55dd7419eab"
    },
    "name": "t1-main-board-pcb",
-   "options": "a59b42f8b633aa0c99964bcf53e9229ecd2130de91ed8dca0da735203aa39a8a",
+   "options": "d05d718789e0067016fc00c69e0a7956fbc4c83f1a171b16afa1fe43171ec086",
    "outputs": {
     "t1-main-board-pcb/pcb/B_Cu.svg": "e8a3265e671b3351404ee7da38801db19133d300de44b8c8397228724092e8c3",
     "t1-main-board-pcb/pcb/B_Fab.svg": "41bc135cf55ac8de7dd37fc82f11430a58462c59f2aca125815038e0e5a989f4",

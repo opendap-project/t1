@@ -1,10 +1,11 @@
-"""Symbol libraries the T1 schematic draws from: libs kicad/ (the pinned submodule), KiCad's stock
+"""Symbol libraries the T1 schematic draws from: libs kicad/ (the release board/component.toml pins), KiCad's stock
 libraries and the project-local library. Gives each symbol's embeddable text and its pin geometry."""
 
 from __future__ import annotations
 
 import math
 import os
+import sys
 import tomllib
 
 from sexpr import balanced, kid, kids, parse, val
@@ -12,7 +13,10 @@ from sexpr import balanced, kid, kids, parse, val
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)                      # hardware/t1-main-board
 HW = os.path.dirname(PROJECT)                        # hardware
-KICAD_LIB = os.path.join(HW, "lib", "opendap", "kicad")  # libs submodule, kicad/ folder
+sys.path.insert(0, HW)
+import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR)
+
+KICAD_LIB = libsdir.kicad_dir()                      # libs kicad/ at the pinned tag
 LOCAL_LIB = os.path.join(HW, "lib", "symbols")
 KICAD_APP = os.environ.get("KICAD_APP", "/Applications/KiCad/KiCad.app")
 STOCK = os.environ.get("KICAD10_SYMBOL_DIR", os.path.join(KICAD_APP, "Contents", "SharedSupport", "symbols"))

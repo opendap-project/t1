@@ -1,3 +1,0 @@
-[submodule "board/hardware/lib/opendap"]
-	path = board/hardware/lib/opendap
-	url = https://github.com/opendap-project/libs.git

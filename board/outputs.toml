@@ -5,10 +5,10 @@ schema = "opendap.outputs/v1"
 type = "kicad-sch"
 path = "hardware/t1-main-board/t1-main-board.kicad_sch"
 name = "t1-main-board"
-kicad_theme = "hardware/lib/opendap/kicad/colour-themes/opendap.json"
+kicad_theme = "${ODAP_LIBS_DIR}/kicad/colour-themes/opendap.json"
 
 [[source]]
 type = "kicad-pcb"
 path = "hardware/t1-main-board/t1-main-board.kicad_pcb"
 name = "t1-main-board-pcb"
-kicad_theme = "hardware/lib/opendap/kicad/colour-themes/opendap.json"
+kicad_theme = "${ODAP_LIBS_DIR}/kicad/colour-themes/opendap.json"

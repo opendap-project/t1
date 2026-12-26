@@ -4,7 +4,7 @@ The T1 main board's own design rules, from the [PCB design constraints](../../do
 
 - `t1-main-board.kicad_dru`: the product rules. Each rule is named after the constraint it enforces and the lowest quality level at which it is mandatory ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): `T1 PCB-H-01 [Q1]: …`.
 - `netclasses.toml`: the net classes the rules and the schematic share, with their constraint IDs, design currents and impedance targets.
-- `test/`: a test board with one failing and one passing object per rule, built by `make_test_board.py` on libs' `kicad/` test-board tools (submodule `../lib/opendap`).
+- `test/`: a test board with one failing and one passing object per rule, built by `make_test_board.py` on libs' `kicad/` test-board tools (the release `../../component.toml` pins, through `../libsdir.py`).
 
 The KiCad project's rules, [`../t1-main-board/t1-main-board.kicad_dru`](../t1-main-board/), are the composition of the PCBWay HDI fab rules (libs `kicad/` `design-rules/pcbway-hdi`), the OpenDAP craft rules (libs `kicad/` `design-rules/opendap-craft`) and these product rules, in that order, made and checked with `odapkit dru` from `t1-main-board.dru.toml`.
 
@@ -60,9 +60,10 @@ The rules find objects by reference prefix, footprint field, pad fabrication pro
 ## Check
 
 ```sh
+export ODAP_LIBS_DIR="$(python3 <tools>/electronics/pcb/consumes.py libs-dir .)"   # libs at the pinned tag
 PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 $PY hardware/rules/test/make_test_board.py
-python3 hardware/lib/opendap/kicad/design-rules/tools/check_drc.py hardware/rules/test/t1-main-board-rules-test.kicad_pcb
+python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" hardware/rules/test/t1-main-board-rules-test.kicad_pcb
 ```
 
 Every rule fires exactly once in the FAIL column and nothing fires in the PASS column.

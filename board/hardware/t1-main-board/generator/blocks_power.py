@@ -6,6 +6,7 @@ from __future__ import annotations
 import library
 from draw import corner_notes, decouple, gnd, hpart, link, link_variants, tp, two_pin_h, two_pin_v, vpart
 from parts import PARTS, fields
+from powerdata import BUCKS, LDOS  # power/rails.toml
 
 
 def _inductor(s, key, x, y, net_l, net_r):
@@ -295,18 +296,6 @@ def draw_vdd_cpu(s, variants):
 def sheet_pmic(proj):
     return proj.sheet("pmic.kicad_sch", "blk.pmic", "PMIC",
                       "RK809-5: five bucks, nine LDOs and a switch for the RK3566 domains; RTC, power key, reset", "A3")
-
-
-BUCKS = [  # (n, SW pin, FB pin, output net, FB net, output capacitors)
-    (1, "12", "13", "VDD_LOGIC_SRC", "vdd_logic", ["C_10u_0603", "C_22u_0603"]),
-    (2, "9", "8", "vdd_gpu", "vdd_gpu", ["C_10u_0603", "C_22u_0603"]),
-    (3, "25", "27", "VCC_DDR_SRC", "VCC_DDR_FB", ["C_22u_0603"]),
-    (4, "65", "64", "vdd_npu", "vdd_npu", ["C_10u_0603", "C_22u_0603"]),
-    (5, "53", "59", "vcc_1v8", "vcc_1v8", ["C_10u_0603", "C_22u_0603_10V"]),
-]
-LDOS = {"23": "vdda0v9_image", "21": "vdda_0v9", "20": "vdda0v9_pmu", "28": "FP_VCI_SRC", "29": "vccio_sd",
-        "31": "vcc3v3_pmu", "3": "vcca_1v8", "5": "vcca1v8_pmu", "6": "vcca1v8_image", "55": None,
-        "58": "vcc3v3_sd"}
 
 
 def draw_pmic(s, variants):

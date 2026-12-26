@@ -1,0 +1,571 @@
+# Rails of the T1 main board: every power net the schematic draws with a power symbol, in the
+# generator's order. The overview sheet's rail table reads the `table` rows; RK809-5 outputs are in [pmic].
+# Sources: power tree v0 (docs/specs/power-tree-v0.md) §2, §3, §4.12; the values are checked against it
+# and against the schematic's power symbols (power/tests/test_rails.py).
+
+schema = "opendap.t1.rails/v1"
+
+[[rail]]
+name = "GND"
+group = "core"
+
+[[rail]]
+name = "VSYS"
+group = "core"
+table = 5
+voltage = "6.0-8.8 V"
+source = "BQ25798 SYS (VSYS_SRC) through the 10 mΩ shunt"
+enable = "ship FET"
+loads = "TPS62136, TPS62903, LMR33630C"
+net_class = "PWR_VSYS"
+measure = "INA236 0x40"
+
+[[rail]]
+name = "VSYS_LV"
+group = "core"
+table = 9
+voltage = "3.8 V"
+source = "TPS62136 (blk.pwr-vsys-lv)"
+enable = "always on (EN = VSYS)"
+loads = "RK809 VCC1-4, TPS62870Z4, TPS62827, audio, display"
+net_class = "-"
+measure = "H5 link"
+
+[[rail]]
+name = "vcc3v3_sys"
+group = "core"
+table = 12
+voltage = "3.3 V"
+source = "TPS62827 (blk.pwr-3v3-sys)"
+enable = "always on (EN = VSYS_LV)"
+loads = "RK809 VCC5-9, eMMC VCC, SoC VCCIO1/5/7, USB"
+net_class = "-"
+measure = "H5 link"
+
+[[rail]]
+name = "vdd_cpu"
+group = "core"
+table = 13
+voltage = "0.85-1.10 V"
+source = "TPS62870Z4 (blk.vdd-cpu)"
+enable = "EN from vcc3v3_pmu; I2C DVS"
+loads = "SoC CPU"
+net_class = "-"
+measure = "H5 link"
+
+[[rail]]
+name = "vdd_logic"
+group = "core"
+table = 14
+voltage = "0.90 V"
+source = "RK809 BUCK1 (blk.pmic)"
+enable = "off in suspend"
+loads = "SoC logic"
+net_class = "-"
+measure = "H5 link (blk.soc)"
+
+[[rail]]
+name = "vdd_gpu"
+group = "core"
+table = 15
+voltage = "0.90 V"
+source = "RK809 BUCK2"
+enable = "DT regulator"
+loads = "SoC GPU"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vdd_npu"
+group = "core"
+table = 17
+voltage = "0.90 V"
+source = "RK809 BUCK4"
+enable = "off by default"
+loads = "SoC NPU"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcc_ddr"
+group = "core"
+table = 16
+voltage = "1.113 V"
+source = "RK809 BUCK3 (47k / 120k)"
+enable = "on in suspend"
+loads = "DRAM VDD2, SoC DDR_VDDQ, TPS7A1006"
+net_class = "-"
+measure = "H5 link (blk.lpddr4x)"
+
+[[rail]]
+name = "vcc0v6_ddr"
+group = "core"
+table = 20
+voltage = "0.60 V"
+source = "TPS7A1006 (blk.lpddr4x)"
+enable = "EN = vcc_ddr"
+loads = "DRAM VDDQ, SoC DDR_VDDQL"
+net_class = "-"
+measure = "H20 link"
+
+[[rail]]
+name = "vcc1v8_ddr"
+group = "core"
+table = 21
+voltage = "1.80 V"
+source = "vcca1v8_pmu through a link"
+enable = "always on"
+loads = "DRAM VDD1, TPS7A1006 BIAS"
+net_class = "-"
+measure = "M link"
+
+[[rail]]
+name = "vcc_1v8"
+group = "core"
+table = 18
+voltage = "1.80 V"
+source = "RK809 BUCK5"
+enable = "off in suspend"
+loads = "SoC VCCIO2/4, eMMC VCCQ, vccio6_1v8"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vccio6_1v8"
+group = "core"
+table = 19
+voltage = "1.80 V"
+source = "vcc_1v8 through a 0 Ω link"
+enable = "follows vcc_1v8"
+loads = "SoC VCCIO6"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vdda0v9_image"
+group = "core"
+table = 22
+voltage = "0.9 V"
+source = "RK809 LDO1"
+enable = "unused (RFC 0014)"
+loads = "none: CSI RX has no consumer"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vdda_0v9"
+group = "core"
+table = 23
+voltage = "0.9 V"
+source = "RK809 LDO2"
+enable = "on"
+loads = "SoC USB/PCIe/DSI PHY"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vdda0v9_pmu"
+group = "core"
+table = 24
+voltage = "0.9 V"
+source = "RK809 LDO3"
+enable = "always on"
+loads = "SoC PMU"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "FP_VCI"
+group = "core"
+table = 26
+voltage = "2.8 V"
+source = "TPS22945 from FP_VCI_SRC"
+enable = "FP_IO_EN"
+loads = "panel VCI (contact 44)"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vccio_sd"
+group = "core"
+table = 27
+voltage = "1.8/3.3 V"
+source = "RK809 LDO5"
+enable = "SD driver"
+loads = "SoC VCCIO3"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcc3v3_pmu"
+group = "core"
+table = 28
+voltage = "3.3 V"
+source = "RK809 LDO6"
+enable = "always on"
+loads = "SoC PMUIO1, FUSB302B, TPS62870Z4 EN"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcca_1v8"
+group = "core"
+table = 29
+voltage = "1.8 V"
+source = "RK809 LDO7"
+enable = "on"
+loads = "SoC PLL and PHY analog"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcca1v8_pmu"
+group = "core"
+table = 30
+voltage = "1.8 V"
+source = "RK809 LDO8"
+enable = "always on"
+loads = "SoC PMUIO0/2, vcc1v8_ddr, pull-ups"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcca1v8_image"
+group = "core"
+table = 31
+voltage = "1.8 V"
+source = "RK809 LDO9"
+enable = "unused (RFC 0014)"
+loads = "none: CSI RX has no consumer"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "vcc3v3_sd"
+group = "core"
+table = 32
+voltage = "3.3 V"
+source = "RK809 SWOUT2"
+enable = "RK809 I2C"
+loads = "microSD VDD"
+net_class = "-"
+measure = "M link"
+
+[[rail]]
+name = "DAC_VP"
+group = "audio"
+
+[[rail]]
+name = "DAC_DIG_1V8"
+group = "audio"
+
+[[rail]]
+name = "AUDIO_2V2"
+group = "audio"
+
+[[rail]]
+name = "DAC1_VA"
+group = "audio"
+
+[[rail]]
+name = "DAC2_VA"
+group = "audio"
+
+[[rail]]
+name = "MCLK_3V1"
+group = "audio"
+
+[[rail]]
+name = "MCLK_1V8"
+group = "audio"
+
+[[rail]]
+name = "AUDIO_P7V0"
+group = "audio"
+
+[[rail]]
+name = "AUDIO_N7V0"
+group = "audio"
+
+[[rail]]
+name = "HPA_P6V0"
+group = "audio"
+
+[[rail]]
+name = "HPA_N6V0"
+group = "audio"
+
+[[rail]]
+name = "USBC_VBUS"
+group = "input"
+table = 1
+voltage = "5-12 V"
+source = "USB-C sink; eFuse #C source (blk.usb-vbus-out)"
+enable = "PD contract; USB_SRC_ON"
+loads = "TPS2121 IN1, FUSB302B"
+net_class = "PWR_VBUS"
+measure = "eFuse #C IMON"
+
+[[rail]]
+name = "HAT_5V"
+group = "input"
+table = 2
+voltage = "5 V"
+source = "HAT port: eFuse #A source, or a source HAT"
+enable = "HAT5V_EN (TCPM)"
+loads = "TPS2121 IN2, FUSB302B01"
+net_class = "PWR_HAT5V"
+measure = "eFuse #A IMON"
+
+[[rail]]
+name = "VBUS_CHG"
+group = "input"
+table = 3
+voltage = "5-12 V"
+source = "TPS2121 (blk.charger-input)"
+enable = "input priority"
+loads = "BQ25798 VBUS"
+net_class = "PWR_VBUS"
+measure = "-"
+
+[[rail]]
+name = "VBAT"
+group = "input"
+table = 4
+voltage = "6.0-8.4 V"
+source = "BQ25798 BAT, 2S pack (blk.charger-core)"
+enable = "ship FET to the pack"
+loads = "BQ25798 BATFET, gauge PACK"
+net_class = "PWR_BAT"
+measure = "gauge (blk.gauge)"
+
+[[rail]]
+name = "BAT_N"
+group = "input"
+
+[[rail]]
+name = "FP_3V3"
+group = "faceplate"
+table = 35
+voltage = "3.3 V"
+source = "TPS22950 from vcc3v3_sys (blk.fp-connector)"
+enable = "FP_IO_EN"
+loads = "faceplate logic, pull-ups"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "FP_1V8"
+group = "faceplate"
+table = 36
+voltage = "1.80 V"
+source = "TPS22945 from vcc_1v8 (blk.fp-connector)"
+enable = "FP_IO_EN"
+loads = "faceplate IOVCC"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "MIC_1V8"
+group = "faceplate"
+table = 37
+voltage = "1.80 V"
+source = "TPS22945 from vcc_1v8 (blk.mic-main)"
+enable = "MIC_EN"
+loads = "both microphone branches"
+net_class = "-"
+measure = "-"
+
+[[rail]]
+name = "FP_VCI_SRC"
+group = "faceplate"
+table = 25
+voltage = "2.8 V"
+source = "RK809 LDO4"
+enable = "RK809 I2C"
+loads = "FP_VCI switch (blk.fp-display)"
+net_class = "-"
+measure = "M link"
+
+[[rail]]
+name = "vcc3v3_wl"
+group = "radio"
+table = 33
+voltage = "3.3 V"
+source = "TPS22916C from vcc3v3_sys (blk.radio-power)"
+enable = "WL_PWR_EN"
+loads = "Type 2EL AVDD33, AVDD18 buck EN"
+net_class = "-"
+measure = "H20 link #11"
+
+[[rail]]
+name = "vcc1v8_wl"
+group = "radio"
+table = 34
+voltage = "1.80 V"
+source = "TPS62826 from VSYS_LV (blk.radio-power)"
+enable = "EN from vcc3v3_wl"
+loads = "Type 2EL AVDD18"
+net_class = "-"
+measure = "H20 link #12"
+
+[[rail]]
+name = "RP_3V3"
+group = "coprocessor"
+
+[[rail]]
+name = "RP_IOVDD_1V8"
+group = "coprocessor"
+
+[[rail]]
+name = "VSYS_SRC"
+group = "branch"
+table = 6
+voltage = "6.0-8.8 V"
+source = "BQ25798 SYS (blk.charger-core)"
+enable = "-"
+loads = "VSYS shunt 10 mΩ (blk.current-monitors)"
+net_class = "PWR_VSYS"
+measure = "INA236 0x40 (IN+)"
+
+[[rail]]
+name = "VSYS_LV_AUDIO"
+group = "branch"
+table = 10
+voltage = "3.8 V"
+source = "VSYS_LV through 20 mΩ (blk.current-monitors)"
+enable = "-"
+loads = "DAC_VP switch, TPS62840, link #27, TPS65131"
+net_class = "-"
+measure = "INA236 0x41"
+
+[[rail]]
+name = "VSYS_AUDIO"
+group = "branch"
+table = 7
+voltage = "6.0-8.8 V"
+source = "VSYS through 20 mΩ (blk.current-monitors)"
+enable = "-"
+loads = "LMR33630C and its EN shifter (blk.hpa-rails-pre)"
+net_class = "PWR_VSYS"
+measure = "INA236 0x48"
+
+[[rail]]
+name = "VSYS_LV_BL"
+group = "branch"
+table = 11
+voltage = "3.8 V"
+source = "VSYS_LV through 100 mΩ (blk.current-monitors)"
+enable = "-"
+loads = "TPS61160 VIN (blk.fp-backlight)"
+net_class = "-"
+measure = "INA236 0x49"
+
+[[rail]]
+name = "VSYS_P5V1"
+group = "branch"
+table = 8
+voltage = "6.0-8.8 V"
+source = "VSYS through 20 mΩ (blk.current-monitors)"
+enable = "-"
+loads = "TPS62903 VIN (blk.pwr-5v1)"
+net_class = "PWR_VSYS"
+measure = "INA236 0x43"
+
+[[rail]]
+name = "MIC_1V8_FP"
+group = "branch"
+table = 38
+voltage = "1.80 V"
+source = "MIC_1V8 through link #34 (blk.mic-main)"
+enable = "MIC_EN"
+loads = "faceplate microphone (contact 40)"
+net_class = "-"
+measure = "L10 link #34"
+
+[pmic]
+part = "rockchip/RK809-5"
+
+[[pmic.buck]]
+number = 1
+sw_pin = "12"
+fb_pin = "13"
+output = "VDD_LOGIC_SRC"
+feedback = "vdd_logic"
+output_caps = ["C_10u_0603", "C_22u_0603"]
+
+[[pmic.buck]]
+number = 2
+sw_pin = "9"
+fb_pin = "8"
+output = "vdd_gpu"
+feedback = "vdd_gpu"
+output_caps = ["C_10u_0603", "C_22u_0603"]
+
+[[pmic.buck]]
+number = 3
+sw_pin = "25"
+fb_pin = "27"
+output = "VCC_DDR_SRC"
+feedback = "VCC_DDR_FB"
+output_caps = ["C_22u_0603"]
+
+[[pmic.buck]]
+number = 4
+sw_pin = "65"
+fb_pin = "64"
+output = "vdd_npu"
+feedback = "vdd_npu"
+output_caps = ["C_10u_0603", "C_22u_0603"]
+
+[[pmic.buck]]
+number = 5
+sw_pin = "53"
+fb_pin = "59"
+output = "vcc_1v8"
+feedback = "vcc_1v8"
+output_caps = ["C_10u_0603", "C_22u_0603_10V"]
+
+[[pmic.ldo]]
+pin = "23"
+rail = "vdda0v9_image"
+
+[[pmic.ldo]]
+pin = "21"
+rail = "vdda_0v9"
+
+[[pmic.ldo]]
+pin = "20"
+rail = "vdda0v9_pmu"
+
+[[pmic.ldo]]
+pin = "28"
+rail = "FP_VCI_SRC"
+
+[[pmic.ldo]]
+pin = "29"
+rail = "vccio_sd"
+
+[[pmic.ldo]]
+pin = "31"
+rail = "vcc3v3_pmu"
+
+[[pmic.ldo]]
+pin = "3"
+rail = "vcca_1v8"
+
+[[pmic.ldo]]
+pin = "5"
+rail = "vcca1v8_pmu"
+
+[[pmic.ldo]]
+pin = "6"
+rail = "vcca1v8_image"
+
+[[pmic.ldo]]
+pin = "55"
+unused = true
+
+[[pmic.ldo]]
+pin = "58"
+rail = "vcc3v3_sd"

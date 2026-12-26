@@ -5,7 +5,7 @@ Run from anywhere with Python 3.11 or later:
 
     python3 hardware/t1-main-board/generator/generate.py
 
-Inputs: the pinout (hardware/pinout/pinout-v1.csv), the net classes (hardware/rules/netclasses.toml), the
+Inputs: the pinout (hardware/pinout/pinout-v1.csv), the rails (power/rails.toml), the net classes (hardware/rules/netclasses.toml), the
 variant files (hardware/variants/*.toml), libs kicad/ (the release ../component.toml pins, through ODAP_LIBS_DIR:
 hardware/libsdir.py) and the block definitions in this folder (blocks_*.py, parts.py), whose values cite the board documents and data sheets. Outputs, written into hardware/t1-main-board/:
 the .kicad_pro, every .kicad_sch, sym-lib-table, fp-lib-table, the [schematic] table of

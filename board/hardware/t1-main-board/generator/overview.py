@@ -6,50 +6,9 @@ import os
 
 from sch import RAILS as RAILS_ORDER, snap
 from draw import corner_notes
+from powerdata import RAIL_ROWS  # power/rails.toml
 from sexpr import n, q
 from sch import uid
-
-# Power tree v0.12 (§2 tree, §3 rail table, §4.12 links) for the rails drawn so far.
-RAIL_ROWS = [
-    ["USBC_VBUS", "5-12 V", "USB-C sink; eFuse #C source (blk.usb-vbus-out)", "PD contract; USB_SRC_ON", "TPS2121 IN1, FUSB302B", "PWR_VBUS", "eFuse #C IMON"],
-    ["HAT_5V", "5 V", "HAT port: eFuse #A source, or a source HAT", "HAT5V_EN (TCPM)", "TPS2121 IN2, FUSB302B01", "PWR_HAT5V", "eFuse #A IMON"],
-    ["VBUS_CHG", "5-12 V", "TPS2121 (blk.charger-input)", "input priority", "BQ25798 VBUS", "PWR_VBUS", "-"],
-    ["VBAT", "6.0-8.4 V", "BQ25798 BAT, 2S pack (blk.charger-core)", "ship FET to the pack", "BQ25798 BATFET, gauge PACK", "PWR_BAT", "gauge (blk.gauge)"],
-    ["VSYS", "6.0-8.8 V", "BQ25798 SYS (VSYS_SRC) through the 10 mΩ shunt", "ship FET", "TPS62136, TPS62903, LMR33630C", "PWR_VSYS", "INA236 0x40"],
-    ["VSYS_SRC", "6.0-8.8 V", "BQ25798 SYS (blk.charger-core)", "-", "VSYS shunt 10 mΩ (blk.current-monitors)", "PWR_VSYS", "INA236 0x40 (IN+)"],
-    ["VSYS_AUDIO", "6.0-8.8 V", "VSYS through 20 mΩ (blk.current-monitors)", "-", "LMR33630C and its EN shifter (blk.hpa-rails-pre)", "PWR_VSYS", "INA236 0x48"],
-    ["VSYS_P5V1", "6.0-8.8 V", "VSYS through 20 mΩ (blk.current-monitors)", "-", "TPS62903 VIN (blk.pwr-5v1)", "PWR_VSYS", "INA236 0x43"],
-    ["VSYS_LV", "3.8 V", "TPS62136 (blk.pwr-vsys-lv)", "always on (EN = VSYS)", "RK809 VCC1-4, TPS62870Z4, TPS62827, audio, display", "-", "H5 link"],
-    ["VSYS_LV_AUDIO", "3.8 V", "VSYS_LV through 20 mΩ (blk.current-monitors)", "-", "DAC_VP switch, TPS62840, link #27, TPS65131", "-", "INA236 0x41"],
-    ["VSYS_LV_BL", "3.8 V", "VSYS_LV through 100 mΩ (blk.current-monitors)", "-", "TPS61160 VIN (blk.fp-backlight)", "-", "INA236 0x49"],
-    ["vcc3v3_sys", "3.3 V", "TPS62827 (blk.pwr-3v3-sys)", "always on (EN = VSYS_LV)", "RK809 VCC5-9, eMMC VCC, SoC VCCIO1/5/7, USB", "-", "H5 link"],
-    ["vdd_cpu", "0.85-1.10 V", "TPS62870Z4 (blk.vdd-cpu)", "EN from vcc3v3_pmu; I2C DVS", "SoC CPU", "-", "H5 link"],
-    ["vdd_logic", "0.90 V", "RK809 BUCK1 (blk.pmic)", "off in suspend", "SoC logic", "-", "H5 link (blk.soc)"],
-    ["vdd_gpu", "0.90 V", "RK809 BUCK2", "DT regulator", "SoC GPU", "-", "-"],
-    ["vcc_ddr", "1.113 V", "RK809 BUCK3 (47k / 120k)", "on in suspend", "DRAM VDD2, SoC DDR_VDDQ, TPS7A1006", "-", "H5 link (blk.lpddr4x)"],
-    ["vdd_npu", "0.90 V", "RK809 BUCK4", "off by default", "SoC NPU", "-", "-"],
-    ["vcc_1v8", "1.80 V", "RK809 BUCK5", "off in suspend", "SoC VCCIO2/4, eMMC VCCQ, vccio6_1v8", "-", "-"],
-    ["vccio6_1v8", "1.80 V", "vcc_1v8 through a 0 Ω link", "follows vcc_1v8", "SoC VCCIO6", "-", "-"],
-    ["vcc0v6_ddr", "0.60 V", "TPS7A1006 (blk.lpddr4x)", "EN = vcc_ddr", "DRAM VDDQ, SoC DDR_VDDQL", "-", "H20 link"],
-    ["vcc1v8_ddr", "1.80 V", "vcca1v8_pmu through a link", "always on", "DRAM VDD1, TPS7A1006 BIAS", "-", "M link"],
-    ["vdda0v9_image", "0.9 V", "RK809 LDO1", "unused (RFC 0014)", "none: CSI RX has no consumer", "-", "-"],
-    ["vdda_0v9", "0.9 V", "RK809 LDO2", "on", "SoC USB/PCIe/DSI PHY", "-", "-"],
-    ["vdda0v9_pmu", "0.9 V", "RK809 LDO3", "always on", "SoC PMU", "-", "-"],
-    ["FP_VCI_SRC", "2.8 V", "RK809 LDO4", "RK809 I2C", "FP_VCI switch (blk.fp-display)", "-", "M link"],
-    ["FP_VCI", "2.8 V", "TPS22945 from FP_VCI_SRC", "FP_IO_EN", "panel VCI (contact 44)", "-", "-"],
-    ["vccio_sd", "1.8/3.3 V", "RK809 LDO5", "SD driver", "SoC VCCIO3", "-", "-"],
-    ["vcc3v3_pmu", "3.3 V", "RK809 LDO6", "always on", "SoC PMUIO1, FUSB302B, TPS62870Z4 EN", "-", "-"],
-    ["vcca_1v8", "1.8 V", "RK809 LDO7", "on", "SoC PLL and PHY analog", "-", "-"],
-    ["vcca1v8_pmu", "1.8 V", "RK809 LDO8", "always on", "SoC PMUIO0/2, vcc1v8_ddr, pull-ups", "-", "-"],
-    ["vcca1v8_image", "1.8 V", "RK809 LDO9", "unused (RFC 0014)", "none: CSI RX has no consumer", "-", "-"],
-    ["vcc3v3_sd", "3.3 V", "RK809 SWOUT2", "RK809 I2C", "microSD VDD", "-", "M link"],
-    ["vcc3v3_wl", "3.3 V", "TPS22916C from vcc3v3_sys (blk.radio-power)", "WL_PWR_EN", "Type 2EL AVDD33, AVDD18 buck EN", "-", "H20 link #11"],
-    ["vcc1v8_wl", "1.80 V", "TPS62826 from VSYS_LV (blk.radio-power)", "EN from vcc3v3_wl", "Type 2EL AVDD18", "-", "H20 link #12"],
-    ["FP_3V3", "3.3 V", "TPS22950 from vcc3v3_sys (blk.fp-connector)", "FP_IO_EN", "faceplate logic, pull-ups", "-", "-"],
-    ["FP_1V8", "1.80 V", "TPS22945 from vcc_1v8 (blk.fp-connector)", "FP_IO_EN", "faceplate IOVCC", "-", "-"],
-    ["MIC_1V8", "1.80 V", "TPS22945 from vcc_1v8 (blk.mic-main)", "MIC_EN", "both microphone branches", "-", "-"],
-    ["MIC_1V8_FP", "1.80 V", "MIC_1V8 through link #34 (blk.mic-main)", "MIC_EN", "faceplate microphone (contact 40)", "-", "L10 link #34"],
-]
 
 
 def draw_power(s):

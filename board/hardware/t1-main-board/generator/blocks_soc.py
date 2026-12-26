@@ -176,11 +176,11 @@ def _soc_vccio_a(s, y0, variants):
 
 
 def _soc_vccio_b(s, y0, variants):
-    import blocks_audio
+    import blocks_audio_jacks
     # each group starts below the units above its own span (the group title clears them)
     def below(x0, x1):
         return snap(max([b[3] for b in s.unit_boxes if b[0] < x1 and x0 < b[2]] + [30.48]) + 12.7)
-    blocks_audio.draw_host(s, below(25.4, 157.48), variants, y_right=below(170.18, 396.24))
+    blocks_audio_jacks.draw_host(s, below(25.4, 157.48), variants, y_right=below(170.18, 396.24))
     corner_notes(s, [
         "1. Function: RK3566 IO banks VCCIO5 (3.3 V, faceplate), VCCIO6 (vccio6_1v8, audio) and VCCIO7",
         "   (3.3 V, audio clock and amplifier enables) (pinout v1 §1). HATs are USB only (RFC 0014):",

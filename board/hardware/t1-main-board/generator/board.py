@@ -169,6 +169,10 @@ def build(proj, api):
                   catalog=types.SimpleNamespace(parts=parts.PARTS, fields=parts.fields, compact=parts.compact),
                   layout_debug=bool(os.environ.get("T1_LAYOUT_DEBUG")))
     import blocks_audio
+    import blocks_audio_jacks
+    import blocks_audio_rails
+    import blocks_audio_source
+    import blocks_audio_stage
     import blocks_charger
     import blocks_faceplate
     import blocks_instr
@@ -249,19 +253,19 @@ def build(proj, api):
     blocks_mem.draw_lpddr4x(ddr, variants)
     blocks_mem.draw_emmc(emmc, variants)
     blocks_audio.draw_parent(audio)
-    blocks_audio.draw_supply(akids["audio-supply"], variants)
-    blocks_audio.draw_mclk(akids["mclk"], variants)
-    blocks_audio.draw_dac(akids["dac-l"], variants, "L")
-    blocks_audio.draw_dac(akids["dac-r"], variants, "R")
-    blocks_audio.draw_rails_parent(akids["hpa-rails"])
-    blocks_audio.draw_rails(akids["hpa-rails-pre"], variants)
-    blocks_audio.draw_ldos(akids["hpa-rails-ldo"], variants)
-    blocks_audio.draw_stage(akids["hpa-se"], variants, "se")
-    blocks_audio.draw_bal_parent(akids["hpa-bal"], variants)
-    blocks_audio.draw_stage(akids["hpa-bal-l"], variants, "bal", "L")
-    blocks_audio.draw_stage(akids["hpa-bal-r"], variants, "bal", "R")
-    blocks_audio.draw_jack_se(jse, variants)
-    blocks_audio.draw_jack_bal(jbal, variants)
+    blocks_audio_source.draw_supply(akids["audio-supply"], variants)
+    blocks_audio_source.draw_mclk(akids["mclk"], variants)
+    blocks_audio_source.draw_dac(akids["dac-l"], variants, "L")
+    blocks_audio_source.draw_dac(akids["dac-r"], variants, "R")
+    blocks_audio_rails.draw_rails_parent(akids["hpa-rails"])
+    blocks_audio_rails.draw_rails(akids["hpa-rails-pre"], variants)
+    blocks_audio_rails.draw_ldos(akids["hpa-rails-ldo"], variants)
+    blocks_audio_stage.draw_stage(akids["hpa-se"], variants, "se")
+    blocks_audio_stage.draw_bal_parent(akids["hpa-bal"], variants)
+    blocks_audio_stage.draw_stage(akids["hpa-bal-l"], variants, "bal", "L")
+    blocks_audio_stage.draw_stage(akids["hpa-bal-r"], variants, "bal", "R")
+    blocks_audio_jacks.draw_jack_se(jse, variants)
+    blocks_audio_jacks.draw_jack_bal(jbal, variants)
     blocks_usb.draw_pwr_5v1(p5v1, variants)
     blocks_usb.draw_usbc(usbc, variants)
     blocks_usb.draw_usb_vbus_out(vout, variants)

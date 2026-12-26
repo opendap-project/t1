@@ -17,7 +17,11 @@
 
 ## 2. Bill of materials
 
+The lines are data: [`hardware/bom/lines.toml`](../../hardware/bom/lines.toml), one entry per line, from which these tables are rendered (`python3 hardware/bom/bom.py render`). Each entry names in `mpns` the orderable parts the schematic places for it. The BOM of each variant, the schematic's parts with the variant file applied and each part's line, is generated into [`docs/reference/`](../reference/) ([full](../reference/bom-full.md), [production](../reference/bom-production.md)); `bom.py check` fails when a page is stale or when the schematic places a part, other than a generic capacitor or resistor (§5), that no line names.
+
 ### 2.1 Core
+
+<!-- generated:bom-2.1:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +43,11 @@
 | 16 | Core | RTC 32.768 kHz crystal (RK809) | Seiko SC-32S 32.768 kHz 20 ppm, 7 pF | 1 | Proposed | none | SC-32S 12.5 pF; Epson FC-135 | Load capacitance to match the RK809 oscillator (**UNVERIFIED**) |
 | 17 | Core | Board-ID / calibration EEPROM (2 kbit) | Microchip AT24C02D-STUM-T | 1 | Proposed | mainline + Debian (`at24`, `EEPROM_AT24=m`) | ST M24C02-RMN6TP (SO-8, different footprint) | On I2C2 (1.8 V; AT24C02D runs 1.7–3.6 V) at **0x50**: the SOT23 part has no A0–A2 pins and answers only at 0x50. VCC from vcca1v8_pmu (always on, like the I2C2 pull-ups), so the EEPROM is never unpowered on a live bus (G19). Board revision, serial, headphone-output trim; not used for faceplate ID (T1-020) |
 
+<!-- generated:bom-2.1:end -->
+
 ### 2.2 Audio
+
+<!-- generated:bom-2.2:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -64,7 +72,11 @@
 | 36 | Audio | Headphone output ESD (L±, R± on 4.4 mm; L, R on 3.5 mm; 2 detect lines) | TI TPD1E10B06DPYR (bidirectional, 12 pF, ±5.5 V) | 8 | Proposed | none | onsemi ESD9B5.0ST5G | Bidirectional because outputs swing both ways: ≈ ±4.1 V at full scale on the ±6 V rails, ±5.2 V at most with no load (0.8 V headroom, SBOS727B §6.5), below the ±5.5 V working voltage; leakage at 5.2 V **UNVERIFIED**. Placed at the jack pads; its voltage-dependent capacitance sits outside the OPA1622 feedback loop. Clone parts not allowed in the Commercial edition |
 | 37 | Audio | HP-amp difference-amplifier resistors (12 networks, one per OPA1622 half): R1 = R3 = 1.00 kΩ, R2 = R4 = 1.62 kΩ, gain 1.62 (+4.2 dB) | Yageo RT0603BRD071KL (1.00 kΩ) ×24, Yageo RT0603BRD071K62L (1.62 kΩ) ×24 (0603, 0.1 %, 25 ppm/°C, thin film) | 48 | Proposed (ADR 0012) | none | Panasonic ERA-3AEB102V / ERA-3AEB1621V; Susumu RG1608 | ADR 0012: CS43198 at `+1dB_EN` = 0 (1.73 Vrms full scale, −115 dB THD+N typ, DS1156F2 Table 3-4) and the level from the amplifier gain. Values doubled against the TI network so two networks in parallel load each DAC pin as one TI network. Both outputs' networks hang on the same DAC pins; the DAC loading with SE and balanced connected is **UNVERIFIED** (simulation). Caps on line 108, ballast on line 107 |
 
+<!-- generated:bom-2.2:end -->
+
 ### 2.3 Power
+
+<!-- generated:bom-2.3:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -86,7 +98,11 @@
 | 53 | Power | Backlight rectifier 60 V 1 A | Nexperia PMEG6010CEH,115 (SOD123F) | 1 | Proposed | none | Nexperia PMEG6010CEJ,115 | VR 60 V, IF 1 A, VF ≤ 660 mV at 1 A (datasheet Rev 02). With the TPS61160 it sees ≤ 27 V (45 % of 60 V). Pin genuine Nexperia C-codes (clones listed under the same name) |
 | 54 | Power | Current monitors (VSYS, audio block, HAT; the display channel is on line 136) | TI INA236AIDDFR | 3 | Proposed | mainline + Debian (IIO `ina2xx-adc`, `ti,ina236`, `INA2XX_ADC=m`) | TI INA238 (1.2 V I2C, hwmon, DKMS). INA226 not usable: VIH = 0.7 × VS cannot meet a 1.8 V bus | On I2C1 (1.8 V) at 0x40, 0x41, 0x43; the display channel is an INA236BIDDFR at 0x49 with A0 = VS (line 136). No address uses A0 = SDA: SBOSA81D p. 16 asks 100 ns of extra hold on the address MSB in that case; the RK3566 I2C controller sets its SDA hold by `data_upd_st`, Thold = (n + 1) × Tclk_i2c (RK3568 TRM Part 1 V1.1, RKI2C_CON bits 10:8); Linux's `i2c-rk3x` programs it from the bus timing (about 600 ns at 400 kHz, v6.12 `rk3x_i2c_v1_calc_timings`), but U-Boot's `rk_i2c` writes RKI2C_CON without it (v2025.10), so before the kernel the hold is one controller clock. Positions (power tree §4.12): **VSYS** 10 mΩ ≥ 1 W (2512): 0.36 W at the BQ25798's 6 A continuous rating (36 %), 1.82 A at the full budget (33 mW, 3 %); **audio** on a dedicated VSYS_LV branch feeding the TPS65131, TPS62840, TPS7A2031 and the DAC_VP switch, 20 mΩ WSL1206R0200FEA (the boost draws ≈ 1.5 A at the positive LDO pair's maximum trip, beyond the 0.82 A full scale of 100 mΩ; 20 mΩ gives 4.1 A); **HAT** 20 mΩ ≥ 0.5 W at the 5.1 V buck input, ≈ 1.3 A at 6.6 V (est.), 35 mW; **display** (line 136) on the TPS61160 VIN (line 51), 100 mΩ (0.33 A max = 40 % of full scale). Bus voltage up to 8.8 V is inside the INA236 range. The LMR33630C input has its own monitor (line 136). For T1-026 instrumentation. Fitted in every variant (ADR 0013) |
 
+<!-- generated:bom-2.3:end -->
+
 ### 2.4 Connectivity and sensors
+
+<!-- generated:bom-2.4:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -97,7 +113,11 @@
 | 59 | Sensors | IMU | ST LSM6DSV16XTR | 1 | Proposed | mainline + Debian | LSM6DSOXTR (same driver and footprint) | I2C2 at 0x6A, INT1 to 0_C5 for wake-on-motion. VDD and VDDIO on **vcca1v8_pmu** (always on, also in suspend, as the wake-on-motion source; G1) through a 10 Ω measurement link (line 137): 0.65 mA maximum mode → 6.5 mV; Vdd 1.71–3.6 V (DS13510 Table 4) |
 | 60 | Sensors | Ambient light sensor (on the faceplate) | Vishay VEML6030 | 1 | Proposed | mainline + Debian | LTR-303ALS-01 | VDD 2.5–3.6 V from FP_3V3; I2C3 at 3.3 V (VCCIO5) at 0x10; the interrupt is `FP_ALS_INT_N` on GPIO3_B2 (VCCIO5, 3.3 V) with a 4.7 kΩ pull-up on FP_3V3 (pinout v1 C4); not a standby wake source |
 
+<!-- generated:bom-2.4:end -->
+
 ### 2.5 Connectors, protection and interfaces
+
+<!-- generated:bom-2.5:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -117,7 +137,11 @@
 | 74 | Protection | Button ESD (Power, Action, Vol+, Vol−) | TI TPD1E10B06DPYR | 4 | Proposed | none | onsemi ESD9B5.0ST5G | At the button pads |
 | 75 | Interfaces | Faceplate low-speed ESD (I2C, SPI/DBI, INT/RST, TE, LED, PDM, detect, spares) | TI TPD4E05U06DQAR ×5; TI TPD1E10B06DPYR ×1 (`FP_GPIO1`) | 6 | Proposed | none | TPD1E04U04DPYR per line | 21 lines (pinout v1 §8.2: I2C 2, SPI/DBI 5, touch 2, panel 2, interrupts 2, LED 3, PDM 2, detect 1, spare GPIO 2): 20 on the 20 channels of five arrays, and `FP_GPIO1`, a static spare GPIO, on a single-line TPD1E10B06 (the line 36 part, bidirectional, ±5.5 V, 12 pF). LED outputs ≤ 4.55 V, below the 5.5 V VRWM (SLVSBO7O p. 7). The faceplate bank is 3.3 V (VCCIO5); faceplates translate on their own side (pin plan §5.1) |
 
+<!-- generated:bom-2.5:end -->
+
 ### 2.6 Mechanical and miscellaneous
+
+<!-- generated:bom-2.6:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -137,7 +161,11 @@
 | 89 | Misc | RP2354A SWD pads | bare pads | 3 | Proposed | none | — | Blackbird OS can also flash over USB (BRD-015) |
 | 90 | Misc | Shielding cans: SoC + LPDDR4X; radio module | **Made to order**: photo-etched two-piece frame (soldered) and lid (clipped), to the drawing `hardware/t1-main-board/shields.toml` (to publish); A5901 SOC 34.15 × 19.75 mm, A5902 RADIO 13.3 × 11.1 mm land outside, 1.5 mm with the lid | 2 frames + 2 lids | Accepted (T1-038 amended) | none | — | DNP in both variants; fit only if EMC or audio measurements require. Frames on the back, under the battery pocket (PCB-Z-01: 1.5 mm with the can; none under the display, PCB-Z-03); PCB-T-06 asks for frames around the SoC and DDR (the SoC frame encloses the RK3566 and the LPDDR4X with 0.5 mm) and around the radio. No frame over the DACs and the headphone stage (maintainer decision 2026-10-28, board area): most of the stage stands on the front, where PCB-Z-03 allows no can; PCB-EMC-03's headphone-stage frame is withdrawn with that decision. The catalog two-piece cans read start at 2 mm (Würth WE-SHC: 2, 3, 4.88 and 5.8 mm; 0.89 mm only as a one-piece can, which CRAFT-37's probing and rework exclude), so each frame and lid is etched to the board's outline under the amended T1-038: photo-etching needs no hard tool, and the flat pattern with its fold lines is the project's own drawing. Geometry: land 0.4 mm, keep-out 0.5 mm outside (PCB-T-06) and 0.3 mm inside, lid 0.1 mm and 0.1 mm clearance, so parts up to 1.3 mm stand inside; lid, clearance, land and inner keep-out are **UNVERIFIED** until a maker's drawing. Schematic `blk.shields` (A5901, A5902, `Alternate` shield-fit) |
 
+<!-- generated:bom-2.6:end -->
+
 ### 2.7 Added by the cross-validation
+
+<!-- generated:bom-2.7:start -->
 
 | # | Subsystem | Function | Part (MPN) | Qty | Status | Driver path | Second source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -199,6 +227,8 @@
 | 146 | Power | FP_1V8, MIC_1V8 and FP_VCI current-limited switches (faceplate interface v1 ADR 0005: ≤ 0.2 A each) | TI TPS22945DCKR (SC70-5) | 3 | Proposed | none | MIC_1V8: TPS22946YZPR, CL low, 70–120 mA characterised at 1.8 V (SLVS984B §6.5) | Current limit **100–200 mA** (SLVS832D §7.5, VIN 3.3 V), 10 ms blanking, 80 ms auto-restart, active-high ON, 1.62–5.5 V: maximum = 100 % of the 0.2 A ceiling; minimum = the FP_1V8 and FP_VCI budgets (100 mA) and 5 × the MIC_1V8 budget. Limit at 1.8 V and 2.8 V **UNVERIFIED** (TI specifies 3.3 V only). rON ≤ 1.1 Ω at 1.8 V (110 mV at 100 mA). FP_1V8 from vcc_1v8, ON = `FP_IO_EN`; MIC_1V8 from vcc_1v8, ON = `MIC_EN`; FP_VCI between RK809 LDO4 and contact 44, ON = `FP_IO_EN` (line 99). Outputs: 1 µF 6.3 V X5R 0201 (GRM033R60J105MEA2D) on FP_1V8_SRC and MIC_1V8, 0.41 µF effective against ≥ 0.1 µF (SLVS832D §9.1.5). No output discharge and no reverse-current blocking (SLVS832D §9.1.3): a 10 kΩ discharge resistor on each output (τ ≤ 47 ms with the faceplate's ≤ 4.7 µF; 0.18 mA at 1.8 V, 0.28 mA at 2.8 V while on), and Blackbird OS opens each switch before its source rail goes down (FP_VCI before LDO4, FP_1V8 and MIC_1V8 before vcc_1v8 in suspend). Blocks `blk.fp-connector`, `blk.mic-main`, `blk.fp-display` |
 | 147 | Core | vdd_cpu buck passives (line 3; ADR 0026 items 3–5) | Input per VIN pin (2): GRM188R60J476ME15D 47 µF 6.3 V X5R 0603 + 100 nF 0201; converter-side output 1 × 22 µF 6.3 V 0603 (the SoC carries 3 × 22 µF + 2 × 4.7 µF, §5); compensation RZ 82.5 Ω 1 %, CC 5.6 nF C0G 0402 (GRM1555C1H562JE01D), CC2 22 pF C0G; EN 51 kΩ from vcc3v3_pmu + 100 nF 0201; PG 100 kΩ pull-up to vcca1v8_pmu; net ties for VOSNS and GOSNS at the SoC capacitor; test pads PG and VOS | 7 C + 3 R + 2 NT + 2 TP | Proposed (ADR 0026) | none | — | Effective values by the DC-bias method: 47 µF 0603 8.65 µF at 3.8 V against 5 µF per VIN pin (SLVSGC5E p. 9); output 45.7 µF at 1.1 V (4 × 10.25 + 2 × 2.37 µF) against 40 µF (p. 9) and the 44.5 µF Eq. 15 asks at RZ 82.5 Ω; one 22 µF sits at the SoC (load ≥ 2 × device, p. 54). CC from Eq. 24 with the inner-loop bandwidth at 116.9 µF (97.4 µF nominal + 20 %): 5.16 nF; CC2 per p. 48. Compensation to GOSNS, never PGND (p. 54). Sourcing check (T1-029) of the GRM188R60J476ME15D: passed, 2026-10-28. Every variant |
 | 148 | Power | Radio PDn hold translator (`WL_PDN_HOLD`, expander P07 3.3 V → module PDn on `vcc1v8_wl`) | TI SN74AXC1T45DCKR | 1 | Proposed | none | TI TXU0202 family (as line 96) | A = expander 3.3 V, B = `vcc1v8_wl`, DIR high; PDn holds through suspend (GPIO2_B7 loses its state in Rockchip's standby, HDG p. 35, and stays a spare); with the radio rail off the B port is unpowered and Ioff protects it (SCES882E; pinout v1 P07). Line 96 is the faceplate's own translator. Block `blk.radio`; every variant that fits the radio |
+
+<!-- generated:bom-2.7:end -->
 
 ## 3. Debian driver status of the new lines
 

@@ -1,0 +1,1893 @@
+# The T1 main board and touch faceplate bill of materials, one entry per BOM line (opendap.t1.bom-lines/v1).
+# BOM v1 §2 is rendered from it, and the per-variant BOMs in docs/reference/ are generated from the schematic
+# (python3 hardware/bom/bom.py render | check, from the board folder). `mpns` names the orderable parts the
+# schematic places for the line: every part the schematic places, other than a generic capacitor or resistor
+# (footprint C_* or R_*, BOM v1 §5), is in the `mpns` of a line or in [[unlisted]] with its reason.
+
+schema = "opendap.t1.bom-lines/v1"
+
+[sections]
+"2.1" = "Core"
+"2.2" = "Audio"
+"2.3" = "Power"
+"2.4" = "Connectivity and sensors"
+"2.5" = "Connectors, protection and interfaces"
+"2.6" = "Mechanical and miscellaneous"
+"2.7" = "Added by the cross-validation"
+
+[[line]]
+line = 1
+section = "2.1"
+subsystem = "Core"
+function = "SoC"
+part = "Rockchip RK3566"
+qty = "1"
+status = "Decided (ADR 0003)"
+driver = "mainline + Debian"
+second_source = "Upgrades: RK3576, i.MX 8M Plus"
+notes = "—"
+mpns = ["RK3566"]
+
+[[line]]
+line = 2
+section = "2.1"
+subsystem = "Core"
+function = "PMIC"
+part = "Rockchip RK809-5"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian (`rk8xx`, `rk808-regulator`, `rtc-rk808`, `clk-rk808`)"
+second_source = "RK817-5"
+notes = "Rail map from the Radxa ROCK 3C v1.4 schematic (RK809-5) and the mainline Orange Pi 3B, ROCK 3C and ODROID-M1S device trees (power tree §3): VCC1–VCC4 (BUCK1–4) from VSYS_LV 3.8 V (line 113; the 2.7–5.5 V input cannot take a 2S VSYS), VCC5–VCC9 (LDO1–9, BUCK5, SWOUT1, SWOUT2) from vcc3v3_sys. RK809-5 OTP defaults **UNVERIFIED** (not public). Codec and class-D unused (the RK817 codec driver is Debian `=m`, an option for the speaker); per pinout v1 B12 and HDG p. 73: MCLK, BCLK, LRCLK, SDI, PDMCLK and HP_SNS tied to ground; SDO/PDMDATA, CPn/CPp, VCC_CPVDD/CPVSS, HPL/HPR_OUT, SPK_OUTn/p and MIC1p/n may float. SWOUT1 is unused (radio AVDD33 is on a line 50 switch)."
+mpns = ["RK809-5"]
+
+[[line]]
+line = 3
+section = "2.1"
+subsystem = "Core"
+function = "vdd_cpu buck (I2C DVS)"
+part = "TI TPS62870Z4WRXSR (TPS6287x, 6 A, VQFN-FCRLF-16 RXS0016A 2.55 × 3.55 × 1.05 mm)"
+qty = "1"
+status = "Decided (ADR 0026)"
+driver = "mainline (`tps6287x`, `ti,tps62870`, since Linux 6.5); Debian arm64 does not set `CONFIG_REGULATOR_TPS6287X`: DKMS module (OS-023)"
+second_source = "None on the same land recorded (TPS62871Z4WRXSR, 9 A, shares the package)"
+notes = "On I2C0 (PMUIO2, 1.8 V) at **0x42**; VSEL and FSEL to VIN: 0.875 V start-up, 3 MHz (SLVSGC5E pp. 5, 22); VIN from VSYS_LV 3.8 V (line 113), ±1 % over TJ −40–125 °C with VIN ≥ VOUT + 1.4 V (pp. 2, 11); differential remote sense (VOSNS, GOSNS) from the 22 µF at the SoC. EN from vcc3v3_pmu through 51 kΩ (≥ 15 kΩ, p. 6) + 100 nF; vdd_cpu stays on in suspend (registers kept with EN low, p. 20). MODE/SYNC to ground, forced PWM by the FPWMEN bit. PG to a test pad only. Device tree cap `regulator-max-microvolt = <1100000>` (BRD-049) until the bring-up check of ADR 0026 item 7; a 4.8 A release at the 1.1 V cap peaks at 1.149 V (51 mV under the 1.2 V absolute maximum). Passives: line 147. BRD-049: 4.8 A worst-case step = 80 % of 6 A; limiter trip 16.6 A worst case = 69 % of the inductor's 24 A. Quiescent 1.75 mA typical while enabled (p. 9)"
+mpns = ["TPS62870Z4WRXSR"]
+
+[[line]]
+line = 4
+section = "2.1"
+subsystem = "Core"
+function = "vdd_cpu inductor (92 nH)"
+part = "Coilcraft XEL4012-920NEC (XEL4012-920NE in SLVSGC5E Table 9-2; 92 nH, Isat 24 A at 25 °C, 5.2 mΩ typical, 4 × 4 × 1.2 mm)"
+qty = "1"
+status = "Decided (ADR 0026)"
+driver = "none"
+second_source = "None on the same land recorded"
+notes = "55–330 nH at fsw ≥ 2.25 MHz (SLVSGC5E p. 9). BRD-049: worst-case limiter trip 16.6 A (14 A + VIN / L × 50 ns at L − 20 %, p. 26) = 69 % of Isat. 1.2 mm inside the 1.5 mm back zone (PCB-Z-01). On the 4020-family land (**UNVERIFIED** against the XEL4012 drawing, §7 item 56). Sourcing check (T1-029): not passed, 2026-10-28; see risk 7"
+mpns = ["XEL4012-920NEC"]
+
+[[line]]
+line = 5
+section = "2.1"
+subsystem = "Core"
+function = "PMIC buck inductors (BUCK1–5)"
+part = "Murata DFE252012F-R47M (0.47 µH)"
+qty = "5"
+status = "Proposed"
+driver = "none"
+second_source = "TDK TFM252012ALMAR47MTAA, Changjiang FPA252012D-R47MT0"
+notes = "RK809 datasheet application circuit: 0.47 µH, 4 A (BUCK1, 2, 5) and 3 A (BUCK3, 4). Murata saturation rating against 4 A **UNVERIFIED**"
+mpns = ["DFE252012F-R47M"]
+
+[[line]]
+line = 6
+section = "2.1"
+subsystem = "Core"
+function = "3.3 V system buck (vcc3v3_sys, always on: RK809 VCC5–VCC9, eMMC, RP2354A, FP_3V3, radio AVDD33 switch)"
+part = "TI TPS62827DMQR (4 A, VSON-HR 1.5 × 1.5 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TPS62826DMQR (3 A, same land and pins; only while the summed peak stays ≤ 2.4 A)"
+notes = "BRD-049 (power tree §4.10): estimated peak **2.45 A** (BUCK5 input 0.40, RK809 LDOs 0.30, radio AVDD33 1.05, SWOUT2 0.20, eMMC 0.25, haptic driver 0.10, rest 0.15) = 82 % of the TPS62826's 3 A, **61 %** of 4 A. Inductor (line 106) peak 2.45 + 0.21 A (half the 0.42 A ripple at VIN 3.8 V, 0.47 µH, 2.2 MHz; SLVSEF9I Eq. 6) = 2.66 A = 55 % of the 4.8 A minimum high-side limit (SLVSEF9I p. 6); the 6.4 A maximum limit is 61 % of the line 106 inductor's rating (≤ 100 % limiter rule). TPS62827 (SLVSEF9I pp. 4–6, 13–14): VIN ≥ 2.5 V (VSYS_LV is 3.8 V); soft start 1.75 ms (first power-up only); COUT ≥ 20 µF effective: 22 µF + 10 µF, effective value at 3.3 V on the maker's curve at schematic capture (**UNVERIFIED**). 100 % mode holds 3.3 V at 2.45 A down to VIN = 3.3 + 2.45 × (26 + 14) mΩ = 3.40 V (Eq. 3, 14 mΩ inductor DCR), below VSYS_LV. 4 µA Iq, PG output. EN tied to VSYS_LV (always on). Playback load ≈ 0.15 A (est.)"
+mpns = ["TPS62827DMQR"]
+
+[[line]]
+line = 7
+section = "2.1"
+subsystem = "Core"
+function = "(removed: was the HAT 3.3 V buck inductor, Coilcraft XGL4020-102MEC)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "Follows line 38"
+
+[[line]]
+line = 8
+section = "2.1"
+subsystem = "Core"
+function = "LPDDR4X 4 GB"
+part = "Micron MT53E1G32D2FW-046 IT:C (32 Gb, two 16 Gb dies, one per channel, single rank, 200-ball TFBGA 10 × 14.5 mm)"
+qty = "1"
+status = "Decided (ADR 0022)"
+driver = "none (rkbin DDR blob ≥ v1.26)"
+second_source = "**CXMT CXDB5CBAM-MA-B** on the same land (one die per channel, one rank, RK3566 T/A): fitted after one qualification build (DDR blob training log, a long memory test). Same-land grades: WT:C accepted; AAT:C for prototypes once its automotive data sheet confirms the FW package (**UNVERIFIED**)"
+notes = "Rockchip *DDR SDRAM Support List* Ver 2.65 lists IT:C T/A on RK3566 (p. 20). VDD1 1.70–1.95 V, VDD2 1.06–1.17 V, VDDQ 0.57–0.65 V, −40 to +95 °C (z42n Rev. C pp. 1, 4, 21–22, 26, 43). Board rails inside the windows: vcc_ddr 1.083–1.143 V worst case (line 49), vcc0v6_ddr 0.591–0.609 V (TPS7A1006 ± 1.5 %), vcc1v8_ddr 1.79 V nominal at 100 mA through the 0.1 Ω link of line 132 (the LDO8 output tolerance is **UNVERIFIED**; power tree §4.8). **Single rank:** the RK3566 CS1, CKE1 and ODT1_CA outputs of both channels are not connected (pinout v1), and ball A8 gets no resistor; one ZQ resistor, 240 Ω ± 1 % from ball A5 to VDDQ. The land takes single-rank parts only; a dual-rank part would need a new decision. **Land:** libs `kicad/` `Micron:LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD`, one land for both makers, NSMD pads **0.30 mm**, sized for both ball diameters (Micron 0.436 mm, CXMT 0.31 mm), so the DRAM fan-out is checked against the DRU (0.35 mm copper gap, 0.25 mm mask web at the 0.65 mm pitch). **Height:** 1.0 ± 0.1 mm (1.10 mm in Micron's part chart), to check against the case's back clearance"
+mpns = ["MT53E1G32D2FW-046 IT:C"]
+
+[[line]]
+line = 9
+section = "2.1"
+subsystem = "Core"
+function = "LPDDR4X VDDQ 0.6 V LDO"
+part = "TI TPS7A1006PDSER"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TPS7A1006PDQNR (X2SON)"
+notes = "VIN = vcc_ddr 1.1 V; **BIAS = vcc1v8_ddr** (= vcca1v8_pmu, line 132): vcc_1v8 is off in suspend, and without BIAS the 0.6 V VDDQ would drop during self-refresh (power tree §4.8). Need from Radxa ZERO 3W v1.12 DDR table (LPDDR4X VDDQL 0.60 V); current **UNVERIFIED**. BIAS needs ≥ VOUT + 1.05 V = 1.65 V for full regulation (SBVS314B §9): met at 1.8 V. EN tied to vcc_ddr. Measurement link 20 mΩ (line 137). Block `blk.lpddr4x`; fitted in every variant"
+mpns = ["TPS7A1006PDSER"]
+
+[[line]]
+line = 10
+section = "2.1"
+subsystem = "Core"
+function = "eMMC 32 GB"
+part = "Samsung KLMBG2JETD-B041"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Micron, Kioxia, Longsys FORESEE"
+notes = "16 GB option on line 138 (G17)"
+mpns = ["KLMBG2JETD-B041"]
+
+[[line]]
+line = 11
+section = "2.1"
+subsystem = "Core"
+function = "microSD socket"
+part = "Hirose DM3AT-SF-PEJM5"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Molex 104031-0811"
+notes = "VDD from RK809 SWOUT2 (3 A switch, VCC8 = vcc3v3_sys), signalling from LDO5 (1.8/3.3 V)"
+mpns = ["DM3AT-SF-PEJM5"]
+
+[[line]]
+line = 12
+section = "2.1"
+subsystem = "Core"
+function = "Coprocessor"
+part = "Raspberry Pi RP2354A (RP2350 with flash)"
+qty = "1"
+status = "Decided family (ADR 0004); part Proposed"
+driver = "none (flashed from Blackbird OS)"
+second_source = "RP2350A + QSPI flash"
+notes = "IOVDD at 1.8 V (RP_IOVDD_1V8) so it can tap the 1.8 V I2S lines without translators. QSPI_IOVDD (internal flash, 3.3 V as DS Table 1688 requires), USB_OTP_VDD, VREG_VIN with VREG_AVDD (ramp together), and ADC_AVDD on RP_3V3 (DS Table 1688, §6.1.8). Supply pins per DS Figure 152 (Release 8): IOVDD 1, 11, 20, 30, 38, 45; QSPI_IOVDD 54; USB_OTP_VDD 53; ADC_AVDD 44; VREG_AVDD 46; VREG_PGND 47; VREG_LX 48; VREG_VIN 49; VREG_FB 50; DVDD 6, 23, 39 (Table 1679 lists 54 under IOVDD and leaves out pin 1, which has no other function in Tables 1674–1679: the figure stands). Firmware sets bank-0 VOLTAGE_SELECT = 1 at boot (DS §6.1.1). BOOTSEL is the QSPI chip select, powered from QSPI_IOVDD = RP_3V3; the SoC pulls it low through an N-FET (DMG1012T-7, line 35) whose gate is `RP_BOOTSEL_DRV` (GPIO3_C6, 1.8 V), so no 3.3 V reaches a 1.8 V ball. RUN has a 4.7 kΩ pull-up to RP_IOVDD_1V8 and the SoC pulls it low (GPIO4_C1, open drain) (pinout v1 C6, C20, B15). UART0 and `RP_IRQ` use FT GPIO0–25. USB to the SoC at full speed (RP2350 USB 1.1 PHY, DS §12.7), each driver's series resistor next to it: 27 Ω at the RP2354A pins (DS Table 1678), 2.2 Ω at the SoC balls (HDG 1.1 p. 59)"
+mpns = ["RP2354A"]
+
+[[line]]
+line = 13
+section = "2.1"
+subsystem = "Core"
+function = "RP2350 core-regulator inductor"
+part = "Abracon AOTA-B201610S3R3-101-T (3.3 µH)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "none (Raspberry Pi requires this polarity-marked part)"
+notes = "Hardware design with RP2350, §\"Core voltage regulator\""
+mpns = ["AOTA-B201610S3R3-101-T"]
+
+[[line]]
+line = 14
+section = "2.1"
+subsystem = "Core"
+function = "RP2350 12 MHz clock (oscillator into XIN)"
+part = "ECS ECS-2016MV-120-BN-TR (2016, 12 MHz, ±50 ppm, 1.6–3.6 V)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "ABM8-272-T3 crystal with a re-tuned XOUT resistor, after qualification over temperature (HDG §4)"
+notes = "The Raspberry Pi crystal circuit is tuned for IOVDD = 3.3 V only (HDG §4.1). The XO runs from RP_IOVDD_1V8 and drives XIN (1–50 MHz square wave allowed, DS Table 1686); XOUT open; tri-state pin open (active)"
+mpns = ["ECS-2016MV-120-BN-TR"]
+
+[[line]]
+line = 15
+section = "2.1"
+subsystem = "Core"
+function = "SoC 24 MHz crystal"
+part = "NDK NX3225GA-24MHZ-STD-CRG-2 (3225, 24 MHz, CL 8 pF, ESR 50 Ω max)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "none recorded on the same land"
+notes = "NDK 2008E_NX3225GA: CL 8 pF, ESR 50 Ω maximum for 20–50 MHz, drive 10 µW (200 µW maximum); pads #1 and #3 the crystal, #2 and #4 to ground on the 3225 four-pad land. Load capacitors 2 × 10 pF C0G (GRM1555C1H100JA01D): C1 = C2 = 2 × (CL − Cstray) = 2 × (8 − 3) = 10 pF with 3 pF of board and ball stray (estimate, **UNVERIFIED**: the RK3566 XIN/XOUT capacitance is not published); bring-up measures the 24 MHz error and trims C (8.2 or 12 pF on the same land). 1 MΩ and 22 Ω (HDG 1.1 pp. 16–17). Sourcing check (T1-029): not passed, 2026-10-28; see risk 7"
+mpns = ["NX3225GA-24MHZ-STD-CRG-2"]
+
+[[line]]
+line = 16
+section = "2.1"
+subsystem = "Core"
+function = "RTC 32.768 kHz crystal (RK809)"
+part = "Seiko SC-32S 32.768 kHz 20 ppm, 7 pF"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "SC-32S 12.5 pF; Epson FC-135"
+notes = "Load capacitance to match the RK809 oscillator (**UNVERIFIED**)"
+mpns = ["SC-32S 32.768kHz 20ppm 7pF"]
+
+[[line]]
+line = 17
+section = "2.1"
+subsystem = "Core"
+function = "Board-ID / calibration EEPROM (2 kbit)"
+part = "Microchip AT24C02D-STUM-T"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian (`at24`, `EEPROM_AT24=m`)"
+second_source = "ST M24C02-RMN6TP (SO-8, different footprint)"
+notes = "On I2C2 (1.8 V; AT24C02D runs 1.7–3.6 V) at **0x50**: the SOT23 part has no A0–A2 pins and answers only at 0x50. VCC from vcca1v8_pmu (always on, like the I2C2 pull-ups), so the EEPROM is never unpowered on a live bus (G19). Board revision, serial, headphone-output trim; not used for faceplate ID (T1-020)"
+mpns = ["AT24C02D-STUM-T"]
+
+[[line]]
+line = 18
+section = "2.2"
+subsystem = "Audio"
+function = "DAC ×2 (dual mono)"
+part = "Cirrus Logic CS43198-CNZR"
+qty = "2"
+status = "Decided family (ADR 0001); part Proposed"
+driver = "DKMS (`SND_SOC_CS43130` off in Debian)"
+second_source = "None. DSD128 cap in the driver (blackbird-os ADR 0006)"
+notes = "Rails: VA, VCP, VD, VL 1.8 V; VP 3.0–5.25 V; 26.1 mW each in playback"
+mpns = ["CS43198-CNZR"]
+
+[[line]]
+line = 19
+section = "2.2"
+subsystem = "Audio"
+function = "Headphone amp ×6"
+part = "TI OPA1622IDRCR"
+qty = "6"
+status = "Proposed (ADR 0012)"
+driver = "none"
+second_source = "None"
+notes = "ADR 0012 (BRD-022 amended): every package runs both halves in parallel, each half its own difference amplifier (line 37) driving the output through a 1.0 Ω ballast resistor outside the loop (line 107). 4.4 mm: one package per leg (L+, L−, R+, R−), 4 packages; 3.5 mm: one package per channel, 2 packages. EN per output: 8 halves enabled for balanced, 4 for SE; a disabled package's outputs are not high-impedance (SBOS727B §7.4.1). Expected (desk estimate, ADR 0012): ≈ 240 mW SE and ≈ 640 mW balanced (490–760 mW) into 32 Ω. Current sharing between paralleled halves and stability with the ballast resistors **UNVERIFIED** until simulated and measured"
+mpns = ["OPA1622IDRCR"]
+
+[[line]]
+line = 20
+section = "2.2"
+subsystem = "Audio"
+function = "MCLK 44.1 kHz family: 45.1584 MHz, divided by two to 22.5792 MHz (line 139)"
+part = "NDK NSC5083D-45.158M (NZ2520SDA, 3.3 V), [ADR 0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md)"
+qty = "1"
+status = "Decided (ADR 0019; amends ADR 0010)"
+driver = "none"
+second_source = "A 3.3 V CMOS tri-state oscillator at 45.1584 MHz meeting the §4.3 criteria (none qualified)"
+notes = "On MCLK_3V1 (3.1 V). Both oscillators share one net, 33 Ω in series at each output, 100 kΩ pull-down at the dividers (line 140); one runs at a time, ST pulled down so both are tri-stated from power-up. Net load 13.7 pF against the 15 pF rating ([`sim/mclk-divider`](../../sim/mclk-divider/README.md)). The 40–60 % symmetry does not reach the DAC: the divider sets the duty. NDK catalogues phase noise at 49.152 MHz, not at 45.1584 MHz, and the exact 45.1584 MHz value is shown by distributor listings (\"45.158 MHz\"), not by an NDK document (**UNVERIFIED**, ADR 0019)"
+mpns = ["NSC5083D-45.158M"]
+
+[[line]]
+line = 21
+section = "2.2"
+subsystem = "Audio"
+function = "MCLK 48 kHz family: 49.152 MHz, divided by two to 24.576 MHz (line 139)"
+part = "NDK NSC5083D-49.152M (NZ2520SDA, 3.3 V; −158 dBc/Hz at 1 kHz, −172 dBc/Hz at 100 kHz, 43 fs 12 kHz–20 MHz), [ADR 0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md)"
+qty = "1"
+status = "Decided (ADR 0019; amends ADR 0010)"
+driver = "none"
+second_source = "As line 20"
+notes = "Same 2520 land and net as line 20. After an ideal division by two: −164 / −178 dBc/Hz at 1 kHz / 100 kHz (ADR 0019, `sim/mclk-divider/budget.py`)"
+mpns = ["NSC5083D-49.152M"]
+
+[[line]]
+line = 22
+section = "2.2"
+subsystem = "Audio"
+function = "HP-amp +7.0 V pre-rail (boost half only)"
+part = "TI TPS65131RGER"
+qty = "1"
+status = "Proposed (ADR 0012, [ADR 0015](../adr/0015-amplifier-rails-from-vsys.md))"
+driver = "none"
+second_source = "No pin-compatible part"
+notes = "Makes **AUDIO_P7V0 only** (ADR 0015), from VSYS_LV (3.8 V, line 113); −7 V comes from the LMR33630C (line 116). Boost: 1 µA shutdown, PSP power-save; divider and output capacitors on line 111. The full-scale sine makes each rail draw a full-wave rectified current with a **433 mA peak** (≈ 288 mA average) ([output-stage simulation](../../sim/output-stage/README.md)). Boost switch at **56–78 %** of the 1.8 A minimum limit in operation; ≈ 99 % (worst-case parameters) only when the positive LDO pair trips at its maximum limit (0.65 A), inside the ≤ 100 % rule for a limiting case: bench confirmation before freeze (ADR 0015; power tree §4.10.1). **Inverter half unused** ([output-stage simulation](../../sim/output-stage/README.md)): ENN and PSN to GND (PMOS off, no DC path, SLVS493E §7.3.4), INN on VIN with its input capacitor, VNEG and FBN to AGND, OUTN open; L2, D2, its output capacitors, R3/R4, C10 and CN not fitted. SLVS493E gives no single-output connection: **UNVERIFIED**, confirm with TI before layout. Single-output boosts were compared on BRD-049 switch margin, fixed-frequency PWM, evidence on the audio rails, area and sourcing (T1-029): the TI TPS61372 (synchronous, 3.28 A minimum limit in forced PWM, SLVSEE7B §6.5; DSBGA-16 1.57 × 1.52 mm, no Schottky; about 20 mm² less) has no simulation on the audio rails, and its sourcing check (T1-029) did not pass on 2026-10-28; the TPS61086 and LMR62421 lack a published minimum limit or a forced-PWM mode on the pages read and save less. Revisit the TPS61372 with a switch-level model in `sim/output-stage` and a new sourcing check before the board freezes"
+mpns = ["TPS65131RGER"]
+
+[[line]]
+line = 23
+section = "2.2"
+subsystem = "Audio"
+function = "TPS65131 boost inductor"
+part = "Murata DFE252012F-4R7M (4.7 µH)"
+qty = "1"
+status = "Proposed (ADR 0015)"
+driver = "none"
+second_source = "TDK VLS/TFM 4.7 µH 2520"
+notes = "Datasheet example uses 4.7 µH. One part: the inverter half is unused (ADR 0015). The 2.2 A maximum switch limit exceeds the 2.1 A (−30 %) rating (D31): at the boost's limiting case (≈ 99 % of the 1.8 A minimum, line 22) the inductor runs near −30 % inductance; bench item with line 22"
+mpns = ["DFE252012F-4R7M"]
+
+[[line]]
+line = 24
+section = "2.2"
+subsystem = "Audio"
+function = "TPS65131 boost rectifier"
+part = "Nexperia PMEG2010AEH (20 V, 1 A)"
+qty = "1"
+status = "Proposed (ADR 0015)"
+driver = "none"
+second_source = "onsemi MBRM120LT1G"
+notes = "288 mA average (full-scale sine, [output-stage simulation](../../sim/output-stage/README.md)) = 29 % of 1 A; the boost diode sees ≤ 7 V reverse. Ratings from the MPN and listing (datasheet not downloaded, HTTP 403)"
+mpns = ["PMEG2010AEH"]
+
+[[line]]
+line = 25
+section = "2.2"
+subsystem = "Audio"
+function = "+6.0 V HP-amp LDOs (HPA_P6V0), two in parallel"
+part = "ADI LT3045EDD#TRPBF (500 mA, DFN-10 3 × 3 mm)"
+qty = "2"
+status = "Proposed (ADR 0012, ADR 0015)"
+driver = "none"
+second_source = "None recorded in the same footprint"
+notes = "LT3045 Rev. D, paralleled as the datasheet describes (p. 21, Figure 7): SET pins tied, RSET 2 × 60.4 kΩ (200 µA × 30.2 kΩ = 6.04 V), CSET 2 × 0.47 µF (tSS ≈ 65 ms), IN tied, each OUT through a **20 mΩ ballast** (PCB trace, per the datasheet; better than 20 % sharing at full load). **RILIM 523 Ω per device** → 287 mA nominal, 258–315 mA (est. ±10 %); pair limit **516–631 mA** against the 457 mA design peak (OPA1622 clip point, +13 %) ([output-stage simulation](../../sim/output-stage/README.md), lines 109–110). Per device: 165 mA continuous (33 % of 500 mA), 315 mA at the maximum trip (63 %). Headroom at the peak, worst corner: 0.50 V against ≤ 350 mV maximum dropout (+0.15 V, §5.4). ≈ 0.20–0.25 W per device → +7 to +9 °C (θJA 34 °C/W). Noise falls by √2. Exposed pad = GND. EN/UV 1.24 V threshold, driven by `HPA_LDO_EN`"
+mpns = ["LT3045EDD#TRPBF"]
+
+[[line]]
+line = 26
+section = "2.2"
+subsystem = "Audio"
+function = "−6.0 V HP-amp LDOs (HPA_N6V0), two in parallel"
+part = "ADI LT3094EDD#TRPBF (−500 mA, DFN-12 3 × 3 mm)"
+qty = "2"
+status = "Proposed (ADR 0012, ADR 0015)"
+driver = "none"
+second_source = "LT3094EDD#PBF (same part, tube)"
+notes = "LT3094 Rev. B, paralleled as the datasheet describes (p. 25, Figure 15): SET tied, RSET 2 × 60.4 kΩ → −6.04 V, CSET 2 × 0.47 µF, IN tied, each OUT through a **20 mΩ ballast**. **RILIM 13.0 kΩ per device** → 288 mA nominal, 260–323 mA (−10 / +12 %, est.); pair limit **519–646 mA** (+14 % over 457 mA); ILIM must not float. Per device: 165 mA continuous (33 %), 323 mA at the maximum trip (65 %). Headroom at the peak, worst corner 0.65 V against ≈ 350 mV dropout (+0.30 V, [output-stage simulation](../../sim/output-stage/README.md)). PSRR ≈ 68 dB at the LMR33630C's 1.8–2.4 MHz (curve G47). **Exposed pad is IN (−7 V)**, not ground. Positive EN/UV threshold 1.26 V, so `HPA_LDO_EN` drives it directly. VIOC floated. Same tSS law as line 25"
+mpns = ["LT3094EDD#TRPBF"]
+
+[[line]]
+line = 27
+section = "2.2"
+subsystem = "Audio"
+function = "Audio 2.2 V pre-buck"
+part = "TI TPS62840DLCR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TPS62A01"
+notes = "60 nA Iq; saves ~42 mW vs. LDOs from VSYS (power tree §4.3). Input on VSYS_LV 3.8 V (line 113); its 1.8–6.5 V input range cannot take a 2S VSYS"
+mpns = ["TPS62840DLCR"]
+
+[[line]]
+line = 28
+section = "2.2"
+subsystem = "Audio"
+function = "TPS62840 inductor"
+part = "Murata DFE201610E-2R2M (2.2 µH)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "DFE201610E-1R0M if the datasheet allows 1 µH"
+notes = "—"
+mpns = ["DFE201610E-2R2M"]
+
+[[line]]
+line = 29
+section = "2.2"
+subsystem = "Audio"
+function = "Low-noise LDOs: DAC1 VA and DAC2 VA (1.8 V), MCLK_1V8 (1.8 V, MCLK dividers), MCLK_3V1 (3.1 V from VSYS_LV)"
+part = "TI TPS7A2018PDBVR ×3, TI TPS7A2031PDBVR ×1"
+qty = "4"
+status = "Proposed (ADR 0019)"
+driver = "none"
+second_source = "TPS7A2018PDQNR (X2SON-4, once its land is in libs `kicad/`); TI LP5907-1.8; TPS7A2033PDBVR only if VSYS stays ≥ 3.6 V"
+notes = "7 µVrms, 95 dB PSRR at 1 kHz, 6.5 µA Iq; noise budget in power tree §4.3. Pre-buck at 2.2 V for the VA LDOs. MCLK_3V1 (ADR 0010's MCLK_3V3): 3.1 V ±1.5 % sits in the NSC5083D 2.97–3.63 V range; the input is VSYS_LV, a fixed 3.8 V (line 113): 0.7 V headroom against the recommended 0.3 V (SBVS338H §7.3), inside the 1.6–6.0 V input range. NDK phase noise is characterised at 3.3 V, so the 3.1 V figure is **UNVERIFIED** until measured. The third TPS7A2018 makes **MCLK_1V8** for the two dividers (line 139) from AUDIO_2V2, **EN tied to DAC_DIG_1V8**, so the dividers run only while the DACs' VL is up (ADR 0019); ≈ 8.9 mA typical (Cpd 44 pF, SCES537D p. 5) = 3 % of 300 mA, from 2.2 V in (0.4 V headroom). Measurement link 36 at its input (line 137). TPS7A20 IN and OUT capacitors: 2.2 µF 16 V X5R 0402 (GRM155R61C225KE11D), 1.03 µF effective at 3.8 V to 1.32 µF at 1.8 V by the DC-bias method, against ≥ 0.47 µF effective (SBVS338H §5.3 notes 2, 3). The SOT-23-5 part stays: the TPS7A2018DQNR has no active discharge (SBVS338H §6.3.7: P versions only), which the power-gating map relies on (MCLK_1V8 falls with DAC_DIG_1V8, PCB-P-19; VA does not outlast VP, CS43198 DS1156F2 §5.2); the onsemi NCP163AMX180TBG (XDFN4 1 × 1) needs 2.2 V at its input (NCP163/D Rev. 16 p. 1), the rail's nominal value. Sourcing check (T1-029) of the TPS7A2018PDBVR: passed, 2026-10-28"
+mpns = ["TPS7A2018PDBVR", "TPS7A2031PDBVR"]
+
+[[line]]
+line = 30
+section = "2.2"
+subsystem = "Audio"
+function = "3.5 mm jack"
+part = "Same Sky SJ2-35954D-SMT-TR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "SJ2-35894D-SMT-TR"
+notes = "Detect switch through the TCA6416A expander (pin plan §2.1); `gpio-keys`/`simple-audio-card` jack via the expander's GPIO"
+mpns = ["SJ2-35954D-SMT-TR"]
+
+[[line]]
+line = 31
+section = "2.2"
+subsystem = "Audio"
+function = "4.4 mm balanced jack"
+part = "G-Switch GT-3321667P-01 (primary); genuine Pentaconn (NDICS) as made-to-order upgrade on a shared land if the drawings match"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Pentaconn (NDICS Hong Kong/Shenzhen)"
+notes = "Primary under T1-029. G-Switch drawing, contact plating and detect switch **UNVERIFIED**; confirm 5-pole JEITA RC-8141C before layout"
+mpns = ["GT-3321667P-01"]
+
+[[line]]
+line = 32
+section = "2.2"
+subsystem = "Audio"
+function = "Speaker amp"
+part = "ADI MAX98357AETE+T"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian"
+second_source = "MAX98360A (same driver)"
+notes = "VDD = VSYS_LV 3.8 V (line 113; 2.5–5.5 V supply range); gated by SD_MODE. Limit gain: speaker is 0.7 W"
+mpns = ["MAX98357AETE+T"]
+
+[[line]]
+line = 33
+section = "2.2"
+subsystem = "Audio"
+function = "Speaker"
+part = "Same Sky CMS-151125-078S-67"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "PUI AS01508MR-6-R"
+notes = "Spring contacts on gold pads; no connector. MAX98357A gain and Blackbird OS limiter must keep it at its 0.7 W rating"
+
+[[line]]
+line = 34
+section = "2.2"
+subsystem = "Audio"
+function = "Microphones ×2 (main on faceplate, ambient-noise on the body)"
+part = "Infineon IM73D122V01XTMA1 (PDM)"
+qty = "2"
+status = "Proposed"
+driver = "mainline + Debian"
+second_source = "Infineon IM72D128"
+notes = "One on the main board (MK3901, `blk.mic-ambient`); the main microphone is a faceplate part. VDD 1.62–3.6 V on gated MIC_1V8"
+mpns = ["IM73D122V01XTMA1"]
+
+[[line]]
+line = 35
+section = "2.2"
+subsystem = "Audio"
+function = "Logic-level N-MOSFETs (LMR33630C EN level shifter, RP2354A BOOTSEL driver, MaskROM FET, HAT `VBUS` discharge)"
+part = "Diodes DMG1012T-7 (N-MOSFET, VGS(th) ≤ 1.0 V)"
+qty = "4"
+status = "Proposed"
+driver = "none"
+second_source = "Nexperia/onsemi logic-level SOT-523 FET"
+notes = "The count on the schematic: Q2801 (LMR33630C EN level shifter, line 119), Q3501 (RP2354A BOOTSEL driver, line 12), Q4101 (MaskROM FET, line 97), Q4801 (HAT `VBUS` discharge). The microphone supply is the TPS22945 of line 146, so no FET on the main board serves the mic power or the privacy-LED gate. MaskROM FET ([VSYS buck and MaskROM simulations](../../sim/README.md)): drives eMMC_D0 through **1 kΩ**, placed on the D0 trace with a stub ≤ 3 mm (HS200 margin loss 0.04 V; D0 still forced to ≤ 0.32 V against a 4.7 kΩ pull-up), and its gate has a **100 kΩ pull-down** to GND (holds it off while vcca1v8_pmu is down). BOOTSEL FET: pulls the RP2354A QSPI_SS low (line 12); gate from `RP_BOOTSEL_DRV` (1.8 V ball, VGS(th) ≤ 1.0 V) with a board pull-down (line 141). HAT `VBUS` discharge FET: gate `HAT_VBUS_DISCH` (expander P01, pull-down), driven through TCPM after the source turns off, with a series resistor to GND whose value is **UNVERIFIED** (§7 item 47)"
+mpns = ["DMG1012T-7"]
+
+[[line]]
+line = 36
+section = "2.2"
+subsystem = "Audio"
+function = "Headphone output ESD (L±, R± on 4.4 mm; L, R on 3.5 mm; 2 detect lines)"
+part = "TI TPD1E10B06DPYR (bidirectional, 12 pF, ±5.5 V)"
+qty = "8"
+status = "Proposed"
+driver = "none"
+second_source = "onsemi ESD9B5.0ST5G"
+notes = "Bidirectional because outputs swing both ways: ≈ ±4.1 V at full scale on the ±6 V rails, ±5.2 V at most with no load (0.8 V headroom, SBOS727B §6.5), below the ±5.5 V working voltage; leakage at 5.2 V **UNVERIFIED**. Placed at the jack pads; its voltage-dependent capacitance sits outside the OPA1622 feedback loop. Clone parts not allowed in the Commercial edition"
+mpns = ["TPD1E10B06DPYR"]
+
+[[line]]
+line = 37
+section = "2.2"
+subsystem = "Audio"
+function = "HP-amp difference-amplifier resistors (12 networks, one per OPA1622 half): R1 = R3 = 1.00 kΩ, R2 = R4 = 1.62 kΩ, gain 1.62 (+4.2 dB)"
+part = "Yageo RT0603BRD071KL (1.00 kΩ) ×24, Yageo RT0603BRD071K62L (1.62 kΩ) ×24 (0603, 0.1 %, 25 ppm/°C, thin film)"
+qty = "48"
+status = "Proposed (ADR 0012)"
+driver = "none"
+second_source = "Panasonic ERA-3AEB102V / ERA-3AEB1621V; Susumu RG1608"
+notes = "ADR 0012: CS43198 at `+1dB_EN` = 0 (1.73 Vrms full scale, −115 dB THD+N typ, DS1156F2 Table 3-4) and the level from the amplifier gain. Values doubled against the TI network so two networks in parallel load each DAC pin as one TI network. Both outputs' networks hang on the same DAC pins; the DAC loading with SE and balanced connected is **UNVERIFIED** (simulation). Caps on line 108, ballast on line 107"
+
+[[line]]
+line = 38
+section = "2.3"
+subsystem = "Power"
+function = "(removed: was the HAT 3.3 V buck, TI TPS62903RPJR)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "Hats `standard/` interface v2 has no 3.3 V rail; line 91 keeps the TPS62903 part number"
+
+[[line]]
+line = 39
+section = "2.3"
+subsystem = "Power"
+function = "Charger / power path (2S, NVDC)"
+part = "TI BQ25798RQMR (1–4S buck-boost, VQFN-HR-29 4 × 4 mm)"
+qty = "1"
+status = "Decided (ADR 0014)"
+driver = "DKMS: mainline `bq257xx` (MFD and charger) binds `ti,bq25703a` and `ti,bq25792`; the BQ25798 matches the BQ25792 for every register the driver uses and takes `compatible = \"ti,bq25798\", \"ti,bq25792\"`, a binding in linux-next (`c3746b35b050`, not yet in master, checked 2026-10-24), so no driver ID is needed (ADR 0014 item 5). `MFD_BQ257XX` not set in Debian: DKMS until Debian enables it (OS-023)"
+second_source = "TI BQ25792RQMR (mainline-supported, same family without MPPT and backup mode)"
+notes = "SLUSDV2C (June 2026). VBUS 3.6–24 V, IVBUS ≤ 3.3 A, ISW ≤ 5 A, charge ≤ 5 A, battery discharge 6 A RMS continuous and 10 A for ≤ 1 s (§6.3); IBAT_OCP 9.3 A min, BATFET 11 mΩ (§6.5). I2C1 (1.8 V) at 0x6B (§7.5); VIH_SDA 1.3 V with a 1.8 V pull-up (§6.5). 2S: VREG 8.40 V for 4.2 V cells, 10 mV steps up to 2 × 4.40 V for LiHV (ADR 0008); VSYS 6.0–8.8 V on battery. 1.5 MHz with the 1 µH inductor (line 40); the PROG resistor sets the power-on defaults. Charge current per pack (0.5C of the made-to-order pack, est.). **OTG not used** (cannot run while charging; the HAT/USB-C source is line 91). VAC1 and VAC2 tied to VBUS and ACDRV1/2 to GND: no input FETs, the TPS2121 stays the input mux (line 45). BC1.2 detection on D+/D− disabled so it does not disturb USB 2 enumeration (register mapping **UNVERIFIED**). BRD-049: 1.82 A battery discharge at the full output budget = 30 % of 6 A, 3.2 A at ADR 0014's design point = 53 %; IINLIM ≤ 2.0 A = 61 % of 3.3 A; VBUS × IINLIM ≤ 15 W, so ISW ≤ 15 W × 0.9 / 6.0 V = 2.25 A on adapter (45 % of 5 A). IINDPM is set to **1.9 A** whenever VBUS ≤ 5.5 V, so the TPS2121 (1.94 A minimum limit, line 45) never limits during normal charging: IINDPM regulates at or below its setting (1.80–1.96 A at a 2.0 A setting, SLUSDV2C §6.5, measured at 9 V), ≈ 1.86 A maximum at 1.9 A (scaled, est.), 96 % of the mux minimum; 9 V PD input 1.67 A (15 W). TS to the pack NTC on the battery contacts (line 47, ADR 0020). Battery-only quiescent 17 µA typ, 24 µA max (BATFET on, ADC off); 11 µA in ship mode. Passives on line 115"
+mpns = ["BQ25798RQMR"]
+
+[[line]]
+line = 40
+section = "2.3"
+subsystem = "Power"
+function = "Charger inductor (1 µH at 1.5 MHz)"
+part = "Coilcraft XGL4015-102MEC (1.0 µH, 4.0 × 4.0 × 1.5 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Coilcraft XGL4012-102MEC (1.2 mm) or XGL4020-102MEC (2.1 mm, Isat 8.8 A at 30 % drop, in a band), same land; Würth 74438357010"
+notes = "SLUSDV2C §8.2.2.2: 1.5 MHz works only with 1 µH (750 kHz only with 2.2 µH); Isat must exceed the maximum converter current plus half the ripple, and be at least 2 A for PFM pulses. TI's EVM uses a TDK SPM6530T-1R0M120. Coilcraft Document 1660-1: Isat 7.3 A at 30 % drop, Irms 6.5 A. Worst case at the 5 A ISW rating: ripple at D = 0.5 (VBUS 12.6 V, the TPS2121 OV1 maximum; VSYS 6.3 V; L −20 %) = 6.3 V × 0.5 / (0.8 µH × 1.5 MHz) = 2.6 A, so the peak is 5 + 1.3 = 6.3 A = 86 % of Isat. At the T1 design point (IINLIM 2.0 A, ≤ 15 W) the peak is ≈ 3.5 A (48 %). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7"
+mpns = ["XGL4015-102MEC"]
+
+[[line]]
+line = 41
+section = "2.3"
+subsystem = "Power"
+function = "USB-PD controllers: main USB-C and the HAT port"
+part = "onsemi FUSB302BMPX (main, 0x22) and FUSB302B01MPX (HAT port, 0x23)"
+qty = "1 + 1"
+status = "Proposed (RFC 0014)"
+driver = "mainline + Debian"
+second_source = "Richtek RT1715"
+notes = "VDD from vcc3v3_pmu (2.7–5.5 V, p. 14 Table 8; always on); both on I2C1 (PMUIO2, vcca1v8_pmu, 1.8 V pull-ups), which stays up in suspend. Main: 0x22, INT to 0_C4. HAT port: FUSB302B01MPX, the same die and package at **0x23** (FUSB302B/D Rev. 5 p. 18, Table 15; ordering information p. 2), INT_N to AG37 `HAT_PD_INT_N` (GPIO0_A5, PMUIO1, wake-capable) with a 4.7 kΩ pull-up; mainline `fusb302` and `tcpm`, a second `usb-c-connector` with power role dual and data role host; `vbus-supply` is a fixed regulator on `HAT5V_EN`. Dead battery: with no VDD the part presents its sink pull-down on `CC` (p. 1; VUFPDB ≤ 2.18 V, p. 15), so a source HAT can power a flat T1 through TPS2121 IN2. `CC` pins: 6.0 V absolute maximum (p. 14, Table 7). I2C VIH 1.32 V (p. 16, §4.2). Source role on battery per power tree §4.6 (1.5 A advertised while the HAT `VBUS` is idle)"
+mpns = ["FUSB302B01MPX", "FUSB302BMPX"]
+
+[[line]]
+line = 42
+section = "2.3"
+subsystem = "Power"
+function = "Fuel gauge (2S; gauge only, the pack carries primary protection and balancing)"
+part = "TI BQ28Z610DRZR-R1 (1–2S Impedance Track, VSON-12 2.5 × 4 mm)"
+qty = "1"
+status = "Decided (ADR 0014)"
+driver = "mainline `bq27xxx_battery` (compatible `ti,bq28z610`); `BATTERY_BQ27XXX=m`, but `BATTERY_BQ27XXX_I2C` is explicitly not set in Debian's config and arm64 does not override it: DKMS (ADR 0014 item 5, OS-023)"
+second_source = "TI BQ40Z50-R2 (1–4S, `sbs-battery`, Debian `=m`; datasheet not read)"
+notes = "SLUSE07B (January 2022). Supply (VC2, PBI) 2.2–26 V. **Wiring ([ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md)):** VC2 and PBI on the pack side of the ship FET (line 120), after the 5 A fuse; VC1 to the mid-cell tap through the battery contacts (line 47, ADR 0020), both through the SLUSE07B Figure 9-1 RC filters, for per-cell voltage; SRP/SRN across the sense resistor (line 43; coulomb counter ±100 mV, §7.11); TS1 to the board NTC (line 48); **PACK on the BQ25798 BAT node** (the switched side of the ship FET), through the Figure 9-1 PACK network: when the ship FET opens, PACK falls below the 3.0 V Charger Present Threshold and the gauge can shut down. CHG and DSG open, PBI 2.2 µF to VSS. No alert line: the BQ28Z610-R1 has no alert pin (SLUSE07B p. 3, Figure 6-1); the gauge is read over I2C1 and charger events arrive on `CHG_INT_N` (pinout v1 C25, B7). I2C1 (1.8 V): VIH = 0.7 × VREG, with the internal LDO at 1.6–2.0 V: 1.12–1.40 V (§7.9, §7.26), met by a 1.8 V pull-up with ≥ 0.4 V margin; 7-bit address 0x55 (TRM SLUUC81 §12.1, p. 57). 250 µA normal, 100 µA sleep, 0.5–2 µA shutdown (§7.5). **Gauge-only data flash** (SLUUC81, January 2020): Mfg Status init 0x0008 (GAUGE_EN = 1, FET_EN = 0, PF_EN = 0; gauging is off by default), I2C Configuration 0x00 (the default BCAST = 1 would broadcast as a bus master), Balancing Configuration 0x00, firmware protections and PF disabled, CC Gain calibrated per board. Storage and critical-battery power-off (Blackbird OS, no adapter present): gauge MAC 0x0010 twice, then BQ25798 SDRV_CTRL = 01 (shutdown mode, wake on adapter): board drain ≈ 1 µA typical, 4.7 µA maximum (ADR 0017 item 3). Golden image (ADR 0017 item 5): the three conflicting TRM fields set explicitly after a read-back check (Enabled Protections C with PTO and CTO cleared, AFE Protection Control RSNS = 0 with RSTRIM as read, IT Gauging Configuration functional bits 0x14CE), DA Configuration 0x19, Power Configuration 0x00, Charger Present Threshold 3000 mV, Shutdown Voltage 2300 mV / 10 s, Ship FET Off Time 10 s and Delay 20 s, Sleep Current 10 mA, Bus Timeout 5 s, AOLD Threshold 0xF4 (6.5 A at 3 mΩ). Chemistry ID and design capacity per pack (golden image, production step)"
+mpns = ["BQ28Z610DRZR-R1"]
+
+[[line]]
+line = 43
+section = "2.3"
+subsystem = "Power"
+function = "Gauge sense resistor 3 mΩ 1 %"
+part = "Vishay WSL12063L000FEA (1206 metal strip, 0.25 W)"
+qty = "1"
+status = "Decided ([ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md))"
+driver = "none"
+second_source = "Vishay WSL12063L000FEA18"
+notes = "ADR 0017 §2 and Vishay doc 30100 (Rev. 23-Nov-2023), pad table row 0.002–0.0059 Ω (project land, line 137). 3 mΩ is the largest value inside the 1–3 mΩ SLUSE07B recommends (§8.4.2.3 p. 22, §11.1 p. 27, Figure 9-1). 3.2 A worst case → 9.6 mV, **31 mW (12 %** of 0.25 W); 5 A fuse rating → 75 mW (30 %); full scale ±33 A (±100 mV coulomb counter, §7.11); maximum offset 2.6 mA. Component TCR ±150 ppm/°C, above TI's 50 ppm/°C guidance, accepted (ADR 0017 §2: ±0.38 % over 25 K, below the uncalibrated gain error; CC Gain and Capacity Gain calibrated per board at 1–2 A). AOLD at the default setting sits at 6.5 A, above the 5 A fuse, so load peaks do not block SLEEP. Low side, in the P− return: SRP/SRN within ±0.2 V of the gauge VSS (SLUSE07B §7.3). Kelvin traces to SRP/SRN (doc 30100 p. 2)"
+
+[[line]]
+line = 44
+section = "2.3"
+subsystem = "Power"
+function = "eFuse ×3 (#A HAT `VBUS` out, #C USB-C VBUS out, #D shared 5.1 V limiter)"
+part = "TI TPS259470ARPWR"
+qty = "3"
+status = "Proposed"
+driver = "none"
+second_source = "TPS259472A / TPS259474L"
+notes = "#D sits between the TPS62903 5.1 V buck (line 91) and the inputs of #A and #C. **#A and #C, RILM 1.87 kΩ 1 %:** 1.589 / 1.783 / 1.981 A min / typ / max (SLVSFC9C Equation 7 ± 10 % above 1 A; the datasheet row at 1.65 kΩ, 1.800 / 2.028 / 2.200 A, §6.5, matches it): each port's 1.5 A offer is 94 % of the minimum trip; #A maximum 44 % of the 4.5 A HAT `VBUS` fault ceiling and 66 % of its 3.0 A continuous rating (interface v2); #C 40 % of the 5.00 A of the USB4105's VBUS pins (GCT drawing); switch 36 % of 5.5 A. #A is the HAT `VBUS` source under TCPM (`HAT5V_EN`). Both block reverse current while off (SLVSFC9C, \"true reverse current blocking\"), so a source HAT's `VBUS` never reaches the buck. **#D (BRD-049), RILM 1.47 kΩ 1 %:** 2.021 / 2.268 / 2.520 A. With both ports at their maximum trip the buck carries at most 2.52 A, 84 % of its 3 A rating and 63 % of its 4.0 A minimum high-side limit (SLVSES3A §6.5); #D's minimum trip is above #A's and #C's maximum (1.981 A, 98 %), so an overload on one port while the other is idle is cut by that port's own eFuse; #D acts on the sum. 1.6 A design = 79 % of #D's minimum trip; switch 46 % of 5.5 A; 72 mW at 1.6 A (RON 28.3 mΩ). A failed-short #D leaves each port limited by its own eFuse. #D is enabled with the buck's output (UVLO divider from its input); its fault goes to expander P16 (`EFUSE_5V_FLT_N`). IMON: #A SARADC_VIN2, #C SARADC_VIN3, #D a test pad; the INA236 HAT channel at the buck input sees the sum. ITIMER open on #A, so current above ILIM passes only for the device's minimum response (SLVSFC9C §7.3.5); the 2 × ILIM scalable fast trip bounds that transient. SLVSFC9C describes no output discharge, so the HAT `VBUS` has a discharge FET (line 35). On battery Blackbird OS budgets the sum (power tree §4.6)"
+mpns = ["TPS259470ARPWR"]
+
+[[line]]
+line = 45
+section = "2.3"
+subsystem = "Power"
+function = "Power mux (USB-C IN1 priority, HAT `VBUS` IN2)"
+part = "TI TPS2121RUXR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "OV1 divider R1 1.02 MΩ / R2 100 kΩ (1 %) → 11.9 V typ, 11.1–12.6 V over VREF 1.01–1.1 V; one value in both documents (power tree §4.7). Worst-case RON 100 mΩ → 0.40 W at 2 A, +29 °C at RθJA 72.2 °C/W. **RILM 45.3 kΩ 0.1 %:** ILM = 65.2 / R^0.861 (Equation 2) = 2.45 A typical, **2.95 A maximum**, 1.94 A minimum, taking TI's ±0.5 A spread (SLVSEA3F §7.5) at 45.3 kΩ (**UNVERIFIED**: TI has no row at that value; measure on the first boards); the BQ25798 IINDPM is 1.9 A at VBUS ≤ 5.5 V so the mux never limits in normal charging (line 39). Fast trip ≈ 2.4 × ILM for ≤ 1 µs (§9.3.3). OV1 forced high by `USB_SRC_ON` while the T1 sources USB-C VBUS; OV2 forced high by `HAT_SRC_ON` while it sources the HAT `VBUS` (hardware OR from the 5.1 V buck and eFuse enables, not software order), so the T1 never sources and sinks the HAT port at once; a power-role swap through TCPM drops one direction before it enables the other (power tree). IN2 is `VBUS` in from a source or dual-role HAT under USB PD; 2.95 A maximum = 66 % of the interface v2 fault ceiling (4.5 A). **5 V only from a HAT** (RFC 0015): OV2 divider **R1 464 kΩ / R2 100 kΩ (1 %)** → 5.98 V typ, **5.60–6.31 V** over VREF 1.01–1.1 V: above the 5.5 V vSafe5V maximum, below the TVS0500's 7.5 V minimum breakdown (84 %). The HAT input path is rated for 5 V: TVS0500 5 V stand-off and 7.5 V minimum breakdown (SLVSED2C), FUSB302B `CC` 6.0 V absolute maximum (FUSB302B/D Rev. 5 p. 14), TPD4E05U06 5.5 V stand-off (SLVSBO7O). The HAT port controller's sink capabilities list vSafe5V only"
+mpns = ["TPS2121RUXR"]
+
+[[line]]
+line = 46
+section = "2.3"
+subsystem = "Power"
+function = "Battery"
+part = "**Made-to-order 2S1P Li-ion pack** (two catalog pouch cells; PCM with over-charge, over-discharge, over-current 4.0–5.0 A and short-circuit protection, and cell balancing; terminal board with recessed hard-gold pads, ADR 0020 item 8); maker not chosen"
+qty = "1"
+status = "Decided (ADR 0014, supersedes ADR 0011; the pack is a T1-038 exception; terminal board: ADR 0020 item 8); pack **Open**"
+driver = "none (charge voltage per pack in DT; gauge chemistry and capacity per pack)"
+second_source = "An off-the-shelf pack meeting the same criteria replaces the made-to-order one (ADR 0014 item 2)"
+notes = "Acceptance criteria (ADR 0014 item 2): continuous discharge ≥ 4.0 A (3.2 A at 80 %); PCM trip 4.0–5.0 A; contact interface ≥ 4.6 A per pole (3.2 A at 70 %; ADR 0020 item 3); sized for the worst continuous case, ≈ 3.2 A at VSYS 6.6 V (full HAT and USB-C budget, full-scale balanced headphones and a 3 W system at once); the largest energy that fits the battery pocket of t1 ADR 0003 (10.9 × 50.5 × 63.8 mm for the tentative body, two ≈ 5 mm cells stacked); UN 38.3, and IEC 62133-2 for the Commercial edition; 4.2 V or LiHV cells (ADR 0008); two independent makers. No off-the-shelf 2S pack meets them. Bring-up uses a bench supply or a protected 2S pack on the bench (ADR 0014 item 4). BRD-050 is met once a compliant pack is fitted. **Terminal board ([ADR 0020](../adr/0020-battery-connected-through-contacts.md) item 8)** at the PCM end: seven positions at 3.5 mm pitch (P+, P+, no pad, mid-cell tap, NTC, P−, P−); pads ≥ 4.0 × 2.5 mm (the contact's mating pad, drawing 70-9258-001-1X0-00XS sheet 2), lengthened by the pack's position tolerance, gaps ≥ 1.0 mm; electrolytic hard gold ≥ 0.76 µm over nickel, no ENIG or immersion gold in the contact area (nickel thickness **UNVERIFIED**); power pads recessed 0.2 mm and signal pads 0.4 mm, walled so a flat metal object cannot touch two pads; keyed by an asymmetric terminal end matching the pocket and polarity-marked (IEC 62133-2 clause 5.5); each power pad and its copper ≥ 5 A continuous; the PCM's short-circuit threshold and delay stated, and a pulse of ≈ 63 A for ≈ 2 µs (est., the adapter-present insertion) shown not to trip it, or its behaviour stated; UN 38.3 (T.5 at the pads) and IEC 62133-2 (7.3.2) on the pack as shipped with exposed pads; a terminal cover or separating packaging for spares; Art. 13 and WEEE marks, polarity at the pads and the specification identifier (T1-080); the full specification published (T1-079). The pocket carries no lead-exit allowance (§7 item 42). Full list: [battery pack specification](battery-pack.md) §1"
+
+[[line]]
+line = 47
+section = "2.3"
+subsystem = "Power"
+function = "Battery contacts (P+ ×2, P− ×2, mid-cell tap, NTC; face compression through a window of the pocket floor at the pocket's bottom end)"
+part = "KYOCERA AVX 70-9258-001-120-006 (spring-finger contact, 6 A, working height 1.6–2.8 mm, 0.4 µm gold over nickel, 2,500 cycles, SMT)"
+qty = "6"
+status = "Decided ([ADR 0020](../adr/0020-battery-connected-through-contacts.md))"
+driver = "none"
+second_source = "None on the same land. Mill-Max 0965-0-15-20-80-14-11-0 or 0990-0-15-20-76-14-11-0 pogo pins, 2 A each, four per pole on their own land, to qualify"
+notes = "TDS-BTB-0026 Rev 1 and drawing 70-9258-001-1X0-00XS Rev F (libs parts manifest). Order at 3.5 mm pitch: P+, P+, empty position (no copper, PCB-L-04), mid-cell tap, NTC, P−, P−: a pack displaced by one pitch joins P+ only to the empty position, the tap only to the NTC (≤ 4.45 V into TS, under its 6 V absolute maximum) and the NTC only to P−. Pads 7.00 × 2.70 mm (drawing sheet 2). Working height 2.1 mm nominal (1.5 mm component zone + 0.4 mm floor + 0.2 mm pad recess), ± 0.3 mm assumed until the case tolerance stack: 1.8–2.4 mm. The contact window takes about 24.5 × 9 mm (arithmetic) from the zone under the pocket (RK3566, LPDDR4X, eMMC), with an insulating liner; the six contact forces are an input to the back cover's foam preload. **BRD-049** (power tree §4.7.1): two contacts per pole, sharing factor 1.25 assumed until CB-01: 3.2 A worst continuous → 2.0 A on the hotter contact = **33 %** of 6 A (≤ 70 % contact rule); 1.82 A full budget → 19 %; 5 A protective limit → 3.1 A = 52 % (≤ 100 % trip rule); pole rating 0.8 × 2 × 6 A = 9.6 A against ADR 0014's ≥ 4.6 A per pole; one contact of a pole not touching (a fault, not a design case): 53 % at 3.2 A, 83 % at 5 A. End-of-life resistance ≤ 20 mΩ per contact **UNVERIFIED**: 80 mV and ≈ 0.26 W in total at 3.2 A, 0.08 W on the hotter contact; 0.19 W and ≈ 0.63 W at 5 A for the PCM's trip time only; temperature rise **UNVERIFIED** (CB-02). Path resistance ≈ 65 mΩ at end of life (est.): the cell pair holds ≈ 6.8 V for VSYS = 6.6 V at 3.2 A. Contact force, resistance and the rating's basis are in KYOCERA AVX product specification 201-01-252, not obtained (§7 item 42). No Kelvin contacts: the coulomb counter is on line 43, outside the contacts; cell voltages read ≤ 40 mV low per cell at 3.2 A, zero at rest (ADR 0020 item 4). Gold on both sides; the part's tin is on its solder base only (drawing note 2). Keying is the pack's terminal end and the pocket (case input). Board copper: P+ through the fuse (line 104) to the BQ25798 BAT pins, P− through the sense resistor (line 43) to ground, sized for the 5 A fuse; each pole's two contacts in a symmetric pour (PCB-L-07)"
+mpns = ["70-9258-001-120-006"]
+
+[[line]]
+line = 48
+section = "2.3"
+subsystem = "Power"
+function = "Board-side battery NTC 10 kΩ"
+part = "Murata NCP15XH103F03RC"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Pressed against the pocket floor. To the BQ28Z610-R1 TS1 (line 42) for the gauge; the charger TS takes the pack NTC through the battery contacts (line 47). B = 3380 K. The charge window follows the pack specification (ADR 0014 item 2); BQ25798 TS thresholds for the pack NTC **UNVERIFIED** until the pack NTC type is fixed (§7 item 25)"
+
+[[line]]
+line = 49
+section = "2.3"
+subsystem = "Power"
+function = "vdd_npu, vdd_gpu, vdd_logic, vcc_ddr, vcc_1v8, LDO1–9, RTC"
+part = "(inside RK809-5, line 2)"
+qty = "—"
+status = "Proposed"
+driver = "—"
+second_source = "—"
+notes = "Rail map in power tree §3. vcc_ddr (BUCK3, external divider, VFB3 0.784 / 0.800 / 0.816 V, RK809 Rev 1.01 p. 17) at **47 kΩ / 120 kΩ 1 %** as on the ROCK 3C → 1.113 V nominal, 1.083–1.143 V worst case; the RK3566 needs 1.10 V on DDR_VDDQ with LPDDR4X (HDG 1.1 p. 23)"
+mpns = ["RK809-5"]
+
+[[line]]
+line = 50
+section = "2.3"
+subsystem = "Power"
+function = "Load switches (DAC_VP, DAC_DIG_1V8, RP_3V3, RP_IOVDD_1V8, vcc3v3_wl; FP_3V3, FP_1V8 and MIC_1V8 are on current-limited switches, lines 145, 146)"
+part = "TI TPS22916CYFPR (WCSP-4)"
+qty = "5"
+status = "Proposed"
+driver = "none"
+second_source = "TI TPS22919DCKR (SC-70-6, its own land)"
+notes = "TPS22916C: 2 A, 70 mΩ typical at 3.6 V, QOD 150 Ω, slow turn-on (SLVSDO5F §6.5, §6.6); it blocks reverse current and has no output current limit, which no position relies on (the upstream converters limit). Land, symbol and model from libs `kicad/` v0.3.1 (TI example land YFP0004, SLVSDO5F pp. 24–26). Per position (power tree v0.9): **DAC_VP** from VSYS_LV 3.8 V (1.6–5.5 V rating; CS43198 VP 3.0–5.25 V), 2 × CS43198 VP at 0.06 mA, rise 900 µs and turn-on 1700 µs, VP stays last off (CS43198 DS1156F2 §5.2); **DAC_DIG_1V8** from vcc_1v8, 13.2 mA, 1400 / 3000 µs, ordered by the driver before VP; **RP_3V3**, **RP_IOVDD_1V8** from vcc3v3_sys and vcc_1v8, 900 / 1400 µs, VREG_VIN and VREG_AVDD share RP_3V3 and ramp together (RP2350 DS §6.1.8); **vcc3v3_wl** (Type 2EL AVDD33, line 55) from vcc3v3_sys, ON from expander P06 `WL_PWR_EN` (holds through suspend; pull-down: off by default), 1.05 A peak = 53 % of 2 A, ≤ 158 mV drop at 150 mΩ maximum, rise 900 µs inside the 40 µs–100 ms window of the module carrier (AVDD33 range **UNVERIFIED**, line 55); quick output discharge empties the rail at switch-off (G13). Enables from the TCA6416A or SoC GPIO (power tree §5). vcc3v3_wl: block `blk.radio`, fit in every variant"
+mpns = ["TPS22916CYFPR"]
+
+[[line]]
+line = 51
+section = "2.3"
+subsystem = "Power"
+function = "Backlight LED driver"
+part = "TI TPS61160DRVR (WSON-6 2 × 2 mm)"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian (`pwm-backlight` on CTRL, `BACKLIGHT_PWM=m`)"
+second_source = "None with an open-LED threshold ≤ 30 V found yet"
+notes = "On the main board: BL_LEDA/BL_LEDK cross the faceplate FPC. BL_LEDA ≤ 30 V in every state (t1 faceplate interface v1 §2.3, t1 ADR 0005, BC4): open-LED threshold 25 / 26 / 27 V at SW (SLVS791E §6.5), so an open string holds ≤ 27 V on contact 46; a faceplate string's forward voltage stays ≤ 22 V at its maximum current (the 25 V minimum threshold less 3 V). VIN = VSYS_LV 3.8 V (2.7–18 V rating). RSET 3.32 Ω for 60.2 mA (VREF 196–204 mV). Switch limit 0.56–0.84 A at Dmax; the worst-case maximum output with the line 52 inductor is in line 52. Rectifier on line 53; output capacitor ≥ 35 V (a 50 V part). PWM 5–100 kHz on CTRL (§6.3)"
+mpns = ["TPS61160DRVR"]
+
+[[line]]
+line = 52
+section = "2.3"
+subsystem = "Power"
+function = "Backlight inductor 22 µH"
+part = "Coilcraft XFL3012-223MEC (3.0 × 3.0 × 1.3 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "None on the same land recorded (Coilcraft LPS3015-223MRC, ferrite, Isat 0.48 A at 10 %, 0.825 Ω, on another land)"
+notes = "TI recommends 10–22 µH for the TPS61160 (SLVS791E §8.2.1.2.2, −40 % already allowed); with 10 µH the worst-case maximum output at VIN 3.8 V is 51 mA, below the 60 mA full scale. Document 747-1 (revised 03/10/26): 22 µH ± 20 %, DCR 0.630 Ω maximum, Isat 0.32 / 0.45 / 0.52 A at 10 / 20 / 30 % drop, Irms 0.58 A (20 °C rise); land two pads 1.0 × 2.90 mm with 2.03 mm between them. The worst-case peak of 0.44 A (power tree, 16.5 V string) is just under the 20 % point. With the inductance at −20 % at the peak, the worst-case maximum output (SLVS791E Equations 3–4, ILIM 0.56 A, 500 kHz, η 0.85 est.) is 77 mA at a 16.5 V string (60 mA = 78 %), 70 mA at 18 V (86 %), 56 mA at 22 V: the 80 % guideline holds to 16.5 V, not to 18 V, until a faceplate declares its string (power tree §8). Composite core: soft saturation, as the 0.84 A switch limit wants at start-up into a fault. The start lead (dot) is pad 1, on `BL_SW` (the sheet's \"connect high dv/dt here\"). Sourcing check (T1-029): not passed, 2026-10-28; see risk 7"
+mpns = ["XFL3012-223MEC"]
+
+[[line]]
+line = 53
+section = "2.3"
+subsystem = "Power"
+function = "Backlight rectifier 60 V 1 A"
+part = "Nexperia PMEG6010CEH,115 (SOD123F)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Nexperia PMEG6010CEJ,115"
+notes = "VR 60 V, IF 1 A, VF ≤ 660 mV at 1 A (datasheet Rev 02). With the TPS61160 it sees ≤ 27 V (45 % of 60 V). Pin genuine Nexperia C-codes (clones listed under the same name)"
+mpns = ["PMEG6010CEH,115"]
+
+[[line]]
+line = 54
+section = "2.3"
+subsystem = "Power"
+function = "Current monitors (VSYS, audio block, HAT; the display channel is on line 136)"
+part = "TI INA236AIDDFR"
+qty = "3"
+status = "Proposed"
+driver = "mainline + Debian (IIO `ina2xx-adc`, `ti,ina236`, `INA2XX_ADC=m`)"
+second_source = "TI INA238 (1.2 V I2C, hwmon, DKMS). INA226 not usable: VIH = 0.7 × VS cannot meet a 1.8 V bus"
+notes = "On I2C1 (1.8 V) at 0x40, 0x41, 0x43; the display channel is an INA236BIDDFR at 0x49 with A0 = VS (line 136). No address uses A0 = SDA: SBOSA81D p. 16 asks 100 ns of extra hold on the address MSB in that case; the RK3566 I2C controller sets its SDA hold by `data_upd_st`, Thold = (n + 1) × Tclk_i2c (RK3568 TRM Part 1 V1.1, RKI2C_CON bits 10:8); Linux's `i2c-rk3x` programs it from the bus timing (about 600 ns at 400 kHz, v6.12 `rk3x_i2c_v1_calc_timings`), but U-Boot's `rk_i2c` writes RKI2C_CON without it (v2025.10), so before the kernel the hold is one controller clock. Positions (power tree §4.12): **VSYS** 10 mΩ ≥ 1 W (2512): 0.36 W at the BQ25798's 6 A continuous rating (36 %), 1.82 A at the full budget (33 mW, 3 %); **audio** on a dedicated VSYS_LV branch feeding the TPS65131, TPS62840, TPS7A2031 and the DAC_VP switch, 20 mΩ WSL1206R0200FEA (the boost draws ≈ 1.5 A at the positive LDO pair's maximum trip, beyond the 0.82 A full scale of 100 mΩ; 20 mΩ gives 4.1 A); **HAT** 20 mΩ ≥ 0.5 W at the 5.1 V buck input, ≈ 1.3 A at 6.6 V (est.), 35 mW; **display** (line 136) on the TPS61160 VIN (line 51), 100 mΩ (0.33 A max = 40 % of full scale). Bus voltage up to 8.8 V is inside the INA236 range. The LMR33630C input has its own monitor (line 136). For T1-026 instrumentation. Fitted in every variant (ADR 0013)"
+mpns = ["INA236AIDDFR"]
+
+[[line]]
+line = 55
+section = "2.4"
+subsystem = "Connectivity"
+function = "Wi-Fi 6 + BT 5.4 (pre-certified)"
+part = "Murata LBES5PL2EL-923 (Type 2EL, NXP IW612)"
+qty = "1"
+status = "Proposed"
+driver = "DKMS (`nxpwifi` arrives in 7.3; `BT_NXPUART` off)"
+second_source = "u-blox MAYA-W271-00B (same chip)"
+notes = "SDIO 3.0 on `sdmmc1`, BT on UART1 M0 with RTS/CTS. BT audio over HCI (ADR 0006). Supplies by pin (E2B-09-1413 Figure 5): **AVDD33** (pins 12–13) on vcc3v3_wl, the line 50 switch on expander P06 `WL_PWR_EN`, ≈ 240 mA typical transmit, peaks above 1 A (EA M.2 PA4, carrier); **AVDD18** (pins 30–31) on **vcc1v8_wl** from its own buck (lines 129–131), which follows vcc3v3_wl, 390 mA typical; **VIO** (54) and **SD_VIO** (40) on vcc_1v8, the VCCIO4 domain (pinout v1). Module supply ranges and sequencing between the rails **UNVERIFIED** (datasheet not obtained). One measurement link per rail (line 137). The module can stay powered in suspend for Bluetooth item tracking (decision 2026-10-24; BRD-030, T1-069): default off in suspend, on only while the listener enables tracking, and then vcc_1v8 (VIO, SD_VIO, the VCCIO4 bank) stays on in suspend too (RK809 sleep configuration), so no module output drives an unpowered VCCIO4 pad. Suspend draw **UNVERIFIED** until measured on M-RF. Module PDn from expander P07 `WL_PDN_HOLD` through line 148, which holds through suspend. The 802.15.4 SPI (pins 4–8) stays unconnected: the SPI2 M0 balls are unassigned spares reserved for a variant (T1-077 keeps 802.15.4 disabled while not wired). Block `blk.radio`: fitted in every variant"
+mpns = ["LBES5PL2EL-923"]
+
+[[line]]
+line = 56
+section = "2.4"
+subsystem = "Connectivity"
+function = "Antenna connector (ANT0 pin 15, ANT1 pin 23)"
+part = "Hirose U.FL-R-SMT-1(10)"
+qty = "2 (ANT0 fitted; ANT1 fitted in `full` only)"
+status = "Proposed ([ADR 0018](../adr/0018-antennas-and-certification-route.md))"
+driver = "none"
+second_source = "Hirose U.FL-R-SMT-1(80)"
+notes = "ANT0 pin 15, ANT1 pin 23 (E2B-54-1953 Table 3). ANT0 carries the shared Wi-Fi/Bluetooth antenna (line 57). The ANT1 footprint is kept: **variant field (RFC 0011):** `full` fits it for the dedicated-configuration experiment; `production` DNP unless ADR 0018 decision 2 changes (coexistence gate). Both in the top band near the top wall, ≥ 0.8 mm keep-out under each (E2B-09-1413 Figure 13). Block `blk.antennas`"
+mpns = ["U.FL-R-SMT-1"]
+
+[[line]]
+line = 57
+section = "2.4"
+subsystem = "Connectivity"
+function = "Antenna (Wi-Fi 2.4/5 GHz and Bluetooth, shared configuration on ANT0)"
+part = "Molex 146153-0050 (flexible dipole, 34.9 × 9.0 mm, U.FL, 50 mm class)"
+qty = "1"
+status = "Decided ([ADR 0018](../adr/0018-antennas-and-certification-route.md))"
+driver = "none"
+second_source = "Molex 219611-0050 (listed for FCC, ISED and Japan; needs 15.4 mm of wall height); Japan only: Molex 146187-0050"
+notes = "On Murata's FCC (CER-0248 Table 20) and ISED (Table 36) lists and Japan Table 56. Mounted inside the top wall, long axis along the width, away from the microSD corner; radiating element ≥ 5 mm from metal (provisional, **UNVERIFIED** until measured). Shared configuration (10 pF pin 18–pin 23, line 58). A second antenna only under the dedicated option (prototype experiment: Inventek W24P-U, 2.4 GHz, listed in all three). Regional routes and TX-power tables per variant: ADR 0018 decision 3. Block `blk.antennas`. Variant: fit in every variant"
+
+[[line]]
+line = 58
+section = "2.4"
+subsystem = "Connectivity"
+function = "RF matching network (ANT0 and ANT1 paths, Murata's copy)"
+part = "0603 positions as Murata's reference (LQP03 / GRM03 class, E2B-09-1413 Figures 9–10): 0 Ω series fitted, shunts DNP; **10 pF C0G link pin 18–pin 23** (fitted for the shared configuration); dedicated-configuration positions (BT_15.4_IN termination per Figure 10, ANT1 path) DNP"
+qty = "3 per path + 1 link + dedicated set"
+status = "Proposed ([ADR 0018](../adr/0018-antennas-and-certification-route.md))"
+driver = "none"
+second_source = "—"
+notes = "Tuned on the final enclosure. Murata's reference uses 0603 parts; the layout holds both configurations without a respin (ADR 0018 decision 4). Dedicated-configuration values transcribed from a drawing: **UNVERIFIED**. Variant: shared set fitted in every variant; dedicated set fitted only if ADR 0018 decision 2 switches"
+
+[[line]]
+line = 59
+section = "2.4"
+subsystem = "Sensors"
+function = "IMU"
+part = "ST LSM6DSV16XTR"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian"
+second_source = "LSM6DSOXTR (same driver and footprint)"
+notes = "I2C2 at 0x6A, INT1 to 0_C5 for wake-on-motion. VDD and VDDIO on **vcca1v8_pmu** (always on, also in suspend, as the wake-on-motion source; G1) through a 10 Ω measurement link (line 137): 0.65 mA maximum mode → 6.5 mV; Vdd 1.71–3.6 V (DS13510 Table 4)"
+mpns = ["LSM6DSV16XTR"]
+
+[[line]]
+line = 60
+section = "2.4"
+subsystem = "Sensors"
+function = "Ambient light sensor (on the faceplate)"
+part = "Vishay VEML6030"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian"
+second_source = "LTR-303ALS-01"
+notes = "VDD 2.5–3.6 V from FP_3V3; I2C3 at 3.3 V (VCCIO5) at 0x10; the interrupt is `FP_ALS_INT_N` on GPIO3_B2 (VCCIO5, 3.3 V) with a 4.7 kΩ pull-up on FP_3V3 (pinout v1 C4); not a standby wake source"
+
+[[line]]
+line = 61
+section = "2.5"
+subsystem = "Interfaces"
+function = "Main USB-C (USB 2.0 OTG + PD)"
+part = "GCT USB4105-GF-A"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Amphenol 12402012E212A. IP67 option for the Commercial edition: GCT USB4730-GF-A"
+notes = "—"
+mpns = ["USB4105-GF-A"]
+
+[[line]]
+line = 62
+section = "2.5"
+subsystem = "Protection"
+function = "USB ESD (D+/D−)"
+part = "TI TPD4E05U06DQAR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Tech Public, MSKSEMI"
+notes = "0.42–0.5 pF"
+mpns = ["TPD4E05U06DQAR"]
+
+[[line]]
+line = 63
+section = "2.5"
+subsystem = "Protection"
+function = "CC/SBU protection"
+part = "TI TPD8S300ARUKR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TPD4S311A"
+notes = "Dead-battery Rd included"
+mpns = ["TPD8S300ARUKR"]
+
+[[line]]
+line = 64
+section = "2.5"
+subsystem = "Protection"
+function = "USB-C VBUS TVS (22 V flat clamp)"
+part = "TI TVS2200DRVR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Littelfuse/MDD SMBJ24A (softer clamp)"
+notes = "Clamp coordination is a risk (power tree §4.7)"
+mpns = ["TVS2200DRVR"]
+
+[[line]]
+line = 65
+section = "2.5"
+subsystem = "Protection"
+function = "HAT `VBUS` TVS (5 V flat clamp)"
+part = "TI TVS0500DRVR"
+qty = "1"
+status = "Proposed (RFC 0014)"
+driver = "none"
+second_source = "MDD SMF5.0A"
+notes = "On the HAT `VBUS`, on the device-side piece at the pogo field, where a discharge or hot-plug transient enters; ground through the piece's DF40 `GND` contacts (RFC 0015). 5 V stand-off, 7.5 V minimum breakdown (SLVSED2C §7.4, §7.6). The T1 accepts 5 V only from a HAT (line 45): the 5.1 V source is 2 % above the stand-off; OV2 turns IN2 off at 6.31 V at most, 84 % of the 7.5 V minimum breakdown"
+
+[[line]]
+line = 66
+section = "2.5"
+subsystem = "Interfaces"
+function = "HAT flat-cable connector on the board and on the device-side piece, signals and power (the mating headers are on the cable, line 102)"
+part = "Hirose DF40C-50DS-0.4V(51) receptacle"
+qty = "1 per end: board and device-side piece"
+status = "Proposed (picked, ADR 0009; hats `standard/` interface v2 §9.2, [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md))"
+driver = "none"
+second_source = "FH35C-61S rejected; micro-coax assemblies rejected (made to order, T1-038)"
+notes = "ADR 0002, BRD-013. The HAT connector is the pogo field (hats `standard/` ADR 0001, RFC 0015), so the cable reaches the device-side piece. Receptacle on the board and on the piece, headers on the cable (Hirose recommends the header on the FPC, DF40 catalog p. 19; HAT flat cable §2). DF40C-50DS: 12.6 × 3.38 mm, **1.45 ± 0.15 mm** high, stack 1.5 mm; lands 0.2 ± 0.02 mm at 0.4 mm, outer edge to edge 3.78 mm, inner 2.38 mm, span 9.6 mm (catalog 2019 p. 4). The 50-position size has the locking feature the 100-position size lacks (catalog p. 1, p. 10 note 2). **Contact allocation: hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md) §9.2**: the four corner contacts are metal fittings (p. 10 note 3), **42 of 46 usable positions** used, 4 spare (8.7 %). Power at 0.3 A per contact: `VBUS` × 15 and `GND` × 15 at 67 % continuous (3.0 A) and 100 % at the 4.5 A fault ceiling; at the T1's own trips `VBUS` 44 % out (eFuse #A 1.981 A) and 66 % in (TPS2121 2.95 A). The 50-position part stays (maintainer decision 2026-10-28): at the 2.95 A TPS2121 IN2 trip, BRD-049's 70 % rule needs 15 contacts per power rail (0.3 A each, DF40 catalog 2020 p. 2); the 40-position part would need the HAT sink held near 2 A in hardware, which would lower charging from a source HAT from about 15 W to about 10 W. Not polarized (p. 10 note 5): both cable ends keyed by the case. 5 Gb/s rating **UNVERIFIED** (no catalog figure): the coupon before freeze"
+mpns = ["DF40C-50DS-0.4V(51)"]
+
+[[line]]
+line = 67
+section = "2.5"
+subsystem = "Interfaces"
+function = "HAT pogo pins (20, 2 × 10 field at 2.54 mm, on the device-side piece)"
+part = "Mill-Max 0965-0-15-20-80-14-11-0"
+qty = "20"
+status = "Proposed (device-side piece; hats `standard/` ADR 0004, [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md))"
+driver = "none"
+second_source = "Harwin P70-1000045R on the same HAT pads, with its own piece land (Ø 2.20 mm) and hard-stop height (2.85 mm)"
+notes = "On the device-side piece (ADR 0002, hats `standard/` scope); listed here for traceability. Interface v2 §9.1: 20 contacts, 22.86 × 2.54 mm span. 0965: 2 A, working height 1.93–2.54 mm (hard stops at 2.24 mm), 30 gf initial and 115 gf at mid stroke, 1,000,000 cycles, Ø 1.83 mm land (Mill-Max product data, read 2026-10-22). Spring force 22.6 N (P70 alternate: 17.6 N, 11.8–23.4 N). BRD-049: `VBUS` × 4 and returns × 4 at 3.0 A = 0.75 A per contact (38 %), 50 % with one open, 75 % at the 4.5 A ceiling with one open (interface v2 §5.1). Voltage rating not published for either part: the T1 applies 5 V only (line 45)"
+
+[[line]]
+line = 68
+section = "2.5"
+subsystem = "Protection"
+function = "HAT high-speed ESD (USB 3 `SSTX±`, `SSRX±`)"
+part = "TI TPD4E05U06DQAR"
+qty = "1"
+status = "Proposed (RFC 0014)"
+driver = "none"
+second_source = "TI TPD1E04U04DPYR per line (0.5 pF)"
+notes = "4 lines on 4 channels. 0.42–0.5 pF meets the 5 Gb/s budget (§4.1). On the device-side piece at the pogo field, the point of entry; no second ESD on the board side of the cable (RFC 0015)"
+mpns = ["TPD4E05U06DQAR"]
+
+[[line]]
+line = 69
+section = "2.5"
+subsystem = "Protection"
+function = "HAT `D±` and `CC` ESD"
+part = "TI TPD4E05U06DQAR"
+qty = "1"
+status = "Proposed (RFC 0014)"
+driver = "none"
+second_source = "TPD1E04U04DPYR per line"
+notes = "3 lines (`D+`, `D−`, `CC`) on 4 channels, on the device-side piece at the pogo field (RFC 0015). 5.5 V stand-off (SLVSBO7O). 5 V only on `VBUS` (line 45): a `CC`-to-`VBUS` short reaches at most 5.5 V (vSafe5V), 100 % of the 5.5 V stand-off and 92 % of the FUSB302B `CC` 6.0 V absolute maximum (FUSB302B/D Rev. 5 p. 14)"
+mpns = ["TPD4E05U06DQAR"]
+
+[[line]]
+line = 70
+section = "2.5"
+subsystem = "Interfaces"
+function = "HAT USB 3 AC-coupling caps (`SSTX±`)"
+part = "100 nF X7R 0201"
+qty = "2"
+status = "Proposed (RFC 0014)"
+driver = "none"
+second_source = "—"
+notes = "75–265 nF window (USB 3); on the board side of the HAT connector"
+
+[[line]]
+line = 71
+section = "2.5"
+subsystem = "Interfaces"
+function = "Faceplate FPC connector"
+part = "Hirose FH35C-51S-0.3SHW(50)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "FH35C-51S-0.3SHW(99); FH26W 51-pin **UNVERIFIED**"
+notes = "46 used + 5 spare (9.8 %, at the ADR 0006 \"about 10 %\" floor): the RGB status LED takes LED_R, LED_G, LED_B. Carries DSI ×4 lanes, I2C, SPI/DBI, INT/RST, TE, status LED (3), PDM, detect, BL_LEDA/LEDK, FP_3V3 ×2, FP_1V8, FP_VCI, MIC_1V8. 0.2 A per contact, 0.14 A with all contacts loaded (FH35C catalog p. 2): FP_VCI 0.1 A on one contact = 71 % of the derated figure, the LED lines ≤ 17.5 mA. Contact positions in pinout v1 §8 (RFC 0001 group order) and in the t1 faceplate interface spec"
+mpns = ["FH35C-51S-0.3SHW"]
+
+[[line]]
+line = 72
+section = "2.5"
+subsystem = "Protection"
+function = "Faceplate DSI ESD (CLK, D0–D3: 10 lines)"
+part = "TI TPD4E05U06DQAR"
+qty = "3"
+status = "Proposed"
+driver = "none"
+second_source = "Tech Public / BORN clones (not in the Commercial edition)"
+notes = "On `blk.fp-connector` next to the FH35C contacts (U5306–U5308; BRD-007): D0± and D1± on one array, D2± and D3± on the next, CLK± on the third with two channels open, each pair on the two channels of one side as the flow-through pins run. 12 channels for 10 lines; faceplate is service-replaceable"
+mpns = ["TPD4E05U06DQAR"]
+
+[[line]]
+line = 73
+section = "2.5"
+subsystem = "Protection"
+function = "microSD ESD (CLK, CMD, D0–D3)"
+part = "TI TPD4E05U06DQAR"
+qty = "2"
+status = "Proposed"
+driver = "none"
+second_source = "TPD1E04U04DPYR per line"
+notes = "UHS-I at 1.8 V: 0.5 pF keeps SDR104 edges. 8 channels for 6 lines"
+mpns = ["TPD4E05U06DQAR"]
+
+[[line]]
+line = 74
+section = "2.5"
+subsystem = "Protection"
+function = "Button ESD (Power, Action, Vol+, Vol−)"
+part = "TI TPD1E10B06DPYR"
+qty = "4"
+status = "Proposed"
+driver = "none"
+second_source = "onsemi ESD9B5.0ST5G"
+notes = "At the button pads"
+mpns = ["TPD1E10B06DPYR"]
+
+[[line]]
+line = 75
+section = "2.5"
+subsystem = "Interfaces"
+function = "Faceplate low-speed ESD (I2C, SPI/DBI, INT/RST, TE, LED, PDM, detect, spares)"
+part = "TI TPD4E05U06DQAR ×5; TI TPD1E10B06DPYR ×1 (`FP_GPIO1`)"
+qty = "6"
+status = "Proposed"
+driver = "none"
+second_source = "TPD1E04U04DPYR per line"
+notes = "21 lines (pinout v1 §8.2: I2C 2, SPI/DBI 5, touch 2, panel 2, interrupts 2, LED 3, PDM 2, detect 1, spare GPIO 2): 20 on the 20 channels of five arrays, and `FP_GPIO1`, a static spare GPIO, on a single-line TPD1E10B06 (the line 36 part, bidirectional, ±5.5 V, 12 pF). LED outputs ≤ 4.55 V, below the 5.5 V VRWM (SLVSBO7O p. 7). The faceplate bank is 3.3 V (VCCIO5); faceplates translate on their own side (pin plan §5.1)"
+mpns = ["TPD1E10B06DPYR", "TPD4E05U06DQAR"]
+
+[[line]]
+line = 76
+section = "2.6"
+subsystem = "Controls"
+function = "Action button (deeper travel, clear click)"
+part = "C&K PTS815SJG250SMTRLFS (PTS815, G force code 400 gf **UNVERIFIED**)"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian (`gpio-keys`)"
+second_source = "—"
+notes = "Line 77's family and land (one land, one plunger design for the four side buttons), with the G force code: 400 gf against the M code's 180 gf, for the clearer click (the ordering table as reproduced by distributors; C&K's site refused the download on 2026-10-28, so the force is **UNVERIFIED** against C&K's sheet). Travel 0.2 mm as line 77, so T1-022's deeper travel is the case cap's free travel (t1 CB-08), checked at sampling with the case plunger"
+mpns = ["PTS815SJG250SMTRLFS"]
+
+[[line]]
+line = 77
+section = "2.6"
+subsystem = "Controls"
+function = "Power (also MaskROM), Vol+, Vol−"
+part = "C&K PTS815SJM250SMTRLFS"
+qty = "3"
+status = "Proposed"
+driver = "mainline + Debian (`rk805-pwrkey`; Vol+ and Vol− on `adc-keys`, `KEYBOARD_ADC=m`)"
+second_source = "Same-actuation (top) second source only; Panasonic EVQ-P7 and Alps SKRP not usable (different actuation/footprint, **UNVERIFIED**)"
+notes = "Power → RK809 PWRON. Vol+ on SARADC_VIN0 (recovery key, BRD-017), **Vol− on its own SARADC_VIN1 node** so the MaskROM circuit can sense it (line 97). Actuation direction vs. side-edge buttons (T1-014/015) to be fixed with the case"
+mpns = ["PTS815SJM250SMTRLFS"]
+
+[[line]]
+line = 78
+section = "2.6"
+subsystem = "Controls"
+function = "MaskROM: PWRON isolation diode"
+part = "Nexperia BAT54,215"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "onsemi BAT54LT1G"
+notes = "Cathode on PWRON, anode on the NOR input with a **100 kΩ** pull-up to vcca1v8_pmu: the pressed level is 261 mV at −20 °C against the 350 mV SN74LVC1G57 VT− minimum, 89 mV margin ([VSYS buck and MaskROM simulations](../../sim/README.md)). RK809 PWRON idle voltage: In2 stays above VT+ maximum for any VCC_RTC ≥ 0.6 V (same simulation)"
+mpns = ["BAT54,215"]
+
+[[line]]
+line = 79
+section = "2.6"
+subsystem = "Faceplate"
+function = "Status LED, RGB (developer-controllable)"
+part = "Everlight 19-337/R6GHBHC-A01/2T (1.6 × 1.6 mm; R AlGaInP 624 nm, G InGaN 525 nm, B InGaN 470 nm; six pins, each die isolated)"
+qty = "1"
+status = "Proposed"
+driver = "mainline `leds-lp5521` (line 105; DKMS on Debian)"
+second_source = "Everlight 19-337/R6GHBHC-M01/2T (other intensity binning, same drawing, **UNVERIFIED**)"
+notes = "FPT-003, FPT-016, FPT-025. DSE-0002657 Rev. 4: IF 25 mA max; VF R 1.7–2.4 V, G and B 2.7–3.8 V at 20 mA (±0.1 V); ESD 150 V HBM for G and B, so the faceplate ESD array (line 75) is needed. Anodes on LED_R/G/B from the LP5521 current sources over the faceplate FPC, cathodes to faceplate GND. DT caps each channel at 17.5 mA (`led-max-microamp = <17500>`, 70 % of IF max), the current at which the LP5521 specifies its saturation voltage (SNVS441I p. 7, line 105); 2–5 mA is the expected indicator level (**UNVERIFIED** until seen through the case window)"
+
+[[line]]
+line = 80
+section = "2.6"
+subsystem = "Faceplate"
+function = "Microphone privacy LED"
+part = "Everlight 19-217/R6C-AL1M2VY/6T (red, 0603)"
+qty = "1"
+status = "Proposed"
+driver = "none (hardware-tied to mic power)"
+second_source = "Kento KT-0603R"
+notes = "BRD-027: gate on MIC_1V8, so the LED cannot light without mic power; anode from FP_3V3, not 1.8 V (a red LED needs ≈ 2 V)"
+
+[[line]]
+line = 81
+section = "2.6"
+subsystem = "Faceplate"
+function = "Display"
+part = "Focus LCDs E35GH-I-MW800-CB (3.5\" 320×480 IPS, MIPI DSI, 1 lane, ILI9488)"
+qty = "1"
+status = "Decided (faceplate-touch ADR 0001)"
+driver = "mainline since v7.3 (`panel-ilitek-ili9488`, `DRM_PANEL_ILITEK_ILI9488`, compatible `focuslcds,e35gh-i-mw800cb`); DKMS on Debian 7.2"
+second_source = "Displaytech DT035CTFT-IPS-SHB-PTS (RGB + SPI, ST7796, no mainline driver)"
+notes = "Spec rev 1.0: VCI 2.5–3.3 V (absolute maximum 3.3 V; FP_VCI 2.8 V), IOVCC 1.65–3.3 V, backlight 10 LEDs 60 mA, VF 14–16.5 V. Binding requires `vci-supply`, `iovcc-supply`, `reset-gpios`; no TE pin on the panel tail. Driver mode: 1 lane, RGB666, 14.4 MHz pixel clock, 60 Hz (≈ 337 Mb/s per lane after the Rockchip DSI margin, inside the RK3566 Inno DSI PHY range; a 1-lane RK3566 board running it is **UNVERIFIED** by example)"
+
+[[line]]
+line = 82
+section = "2.6"
+subsystem = "Faceplate"
+function = "Touch controller"
+part = "Goodix GT911 (on the display module)"
+qty = "1"
+status = "Decided with the display"
+driver = "mainline + Debian"
+second_source = "Best available touch technology (FPT-021)"
+notes = "VDD from FP_3V3 (2.8–3.3 V); I2C3 3.3 V at 0x5D/0x14; INT is the address strap, so it stays a real SoC GPIO (3_B3)"
+
+[[line]]
+line = 83
+section = "2.6"
+subsystem = "Faceplate"
+function = "Cover glass (lens)"
+part = "Custom, optically bonded"
+qty = "1"
+status = "Open"
+driver = "none"
+second_source = "—"
+notes = "FPT-022"
+
+[[line]]
+line = 84
+section = "2.6"
+subsystem = "Faceplate"
+function = "Display FPC mating connector (on the faceplate flex)"
+part = "Hirose FH12-20S-0.5SH(55)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Named by the Focus spec for the TFT tail. Sits on the faceplate flex's FR-4-stiffened component area outside the display footprint, not in the 1.3 mm gap under the display (ADR 0016; faceplate flex F3); the FH12 is 2 mm high (FH12 catalog p. 4)"
+
+[[line]]
+line = 85
+section = "2.6"
+subsystem = "Faceplate"
+function = "Touch FPC mating connector"
+part = "Hirose FH12-6S-0.5SH(55)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "The Focus spec names no CTP connector, but its outline drawing (rev 1.0, p. 3) gives the CTP tail as 6 contacts at P 0.50 mm, W 0.30 mm, tail width 3.50 ± 0.1 mm, 0.30 mm thick, which is the FH12 6-contact FPC geometry (3.5 mm wide, 0.3 mm thick). Conductor width 0.30 mm against the FH12 0.35 ± 0.03 mm recommendation and the contact side: check on a sample before the faceplate flex is released. On the faceplate flex's FR-4-stiffened component area outside the display footprint, as line 84"
+
+[[line]]
+line = 86
+section = "2.6"
+subsystem = "Misc"
+function = "Test points (PG, enables, status and sense lines, spares, ground)"
+part = "bare pads, Ø 0.8–1.0 mm"
+qty = "46"
+status = "Proposed (ADR 0028)"
+driver = "none"
+second_source = "—"
+notes = "44 signal pads of 0.8 mm (power-good, enable, status and sense lines and the spare GPIOs) for every line that has no other access, and two 1.0 mm ground pads. The rails, the battery path and the measurement links carry no pad: a passive's pad on the net is their flying-probe target (PCB-T-02, [ADR 0028](../adr/0028-flying-probe-targets-on-passive-pads.md)). The board carries 61 test pads in all: lines 86 to 88 and the contact pads of the speaker, LRA, NFC tag and cover detect"
+
+[[line]]
+line = 87
+section = "2.6"
+subsystem = "Misc"
+function = "Early-boot UART pads (TX, RX, GND)"
+part = "bare pads"
+qty = "3"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "BRD-047; UART2 M0 on PMUIO2 = **1.8 V** pads (needs a 1.8 V USB-UART adapter)"
+
+[[line]]
+line = 88
+section = "2.6"
+subsystem = "Misc"
+function = "I2S/DSD test pads (SCLK, also the DSD clock, LRCK, SDO0, DSDA L, DSDA R; GND from line 86)"
+part = "bare pads"
+qty = "5"
+status = "Proposed (ADR 0028)"
+driver = "none"
+second_source = "—"
+notes = "BRD-040; RP2354A taps the same nets passively (BRD-041). CS43198 takes DSD on dedicated DSDCLK/DSDA/DSDB pins (DS1156F2 pin table), so the DSD clock is its own net"
+
+[[line]]
+line = 89
+section = "2.6"
+subsystem = "Misc"
+function = "RP2354A SWD pads"
+part = "bare pads"
+qty = "3"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Blackbird OS can also flash over USB (BRD-015)"
+
+[[line]]
+line = 90
+section = "2.6"
+subsystem = "Misc"
+function = "Shielding cans: SoC + LPDDR4X; radio module"
+part = "**Made to order**: photo-etched two-piece frame (soldered) and lid (clipped), to the drawing `hardware/t1-main-board/shields.toml` (to publish); A5901 SOC 34.15 × 19.75 mm, A5902 RADIO 13.3 × 11.1 mm land outside, 1.5 mm with the lid"
+qty = "2 frames + 2 lids"
+status = "Accepted (T1-038 amended)"
+driver = "none"
+second_source = "—"
+notes = "DNP in both variants; fit only if EMC or audio measurements require. Frames on the back, under the battery pocket (PCB-Z-01: 1.5 mm with the can; none under the display, PCB-Z-03); PCB-T-06 asks for frames around the SoC and DDR (the SoC frame encloses the RK3566 and the LPDDR4X with 0.5 mm) and around the radio. No frame over the DACs and the headphone stage (maintainer decision 2026-10-28, board area): most of the stage stands on the front, where PCB-Z-03 allows no can; PCB-EMC-03's headphone-stage frame is withdrawn with that decision. The catalog two-piece cans read start at 2 mm (Würth WE-SHC: 2, 3, 4.88 and 5.8 mm; 0.89 mm only as a one-piece can, which CRAFT-37's probing and rework exclude), so each frame and lid is etched to the board's outline under the amended T1-038: photo-etching needs no hard tool, and the flat pattern with its fold lines is the project's own drawing. Geometry: land 0.4 mm, keep-out 0.5 mm outside (PCB-T-06) and 0.3 mm inside, lid 0.1 mm and 0.1 mm clearance, so parts up to 1.3 mm stand inside; lid, clearance, land and inner keep-out are **UNVERIFIED** until a maker's drawing. Schematic `blk.shields` (A5901, A5902, `Alternate` shield-fit)"
+mpns = ["T1-SHIELD-RADIO", "T1-SHIELD-SOC"]
+
+[[line]]
+line = 91
+section = "2.7"
+subsystem = "Power"
+function = "HAT `VBUS` / USB-C source 5.1 V buck from VSYS"
+part = "TI TPS62903RPJR (3 A)"
+qty = "1"
+status = "Decided (ADR 0014)"
+driver = "none"
+second_source = "None checked: TPS62902 (2 A) would run at 80 %"
+notes = "SLVSES3A. A boost cannot work from a 2S VSYS (VIN above VOUT), so the 5.1 V source is a buck. FB/VSET 95.3 kΩ → 5.1 V (Table 7-2); MODE/S-CONF 26.1 kΩ (VSET, 2.5 MHz, auto PFM/PWM with AEE, output discharge on, Table 7-1). Design output 1.6 A: the full output budget, 1.5 A shared by the HAT `VBUS` and the USB-C source, on adapter and on battery (ADR 0014, power tree §4.6). BRD-049: 1.6 A = 53 % of 3 A. eFuse #D (line 44) limits both ports together to 2.520 A at most: **84 %** of the 3 A rating and 63 % of the 4.0 A minimum high-side limit in the double-fault case; inductor peak 2.52 + 0.54 = 3.06 A against the 7.3 A Isat of line 92. 100 % mode: holds 5.1 V at 1.6 A down to VIN ≈ 5.1 + 1.6 × (111 mΩ maximum RDS(on) + 9 mΩ DCR) = 5.29 V, below the 6.0 V VSYS minimum. The output does not follow VIN when disabled. Thermal: ≈ 0.6 W loss at 8.16 W out (η 0.93, est.) → ≈ +44 °C at the EVM's 73.5 °C/W (97.2 °C/W JEDEC, §6.4): copper and placement to be checked in the board thermal model (§7 item 24). CIN one 22 µF 25 V X5R 0805 and COUT two (line 121): 13.5 µF effective at 5.1 V against ≥ 12 µF (SLVSES3A §6.3 minimum 10 µF). Phase margin at VSYS 6.0 V ≈ 38–40° (generic model corrected, est.): bench item (§7 item 27). EN from `HAT5V_EN` OR `USB_SRC_ON`; `HAT5V_EN` is the HAT port's TCPM `vbus-supply` enable. Inductor on line 92"
+mpns = ["TPS62903RPJR"]
+
+[[line]]
+line = 92
+section = "2.7"
+subsystem = "Power"
+function = "5.1 V buck inductor (line 91, 1 µH)"
+part = "Coilcraft XGL4015-102MEC (1.0 µH, 4.0 × 4.0 × 1.5 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Coilcraft XGL4012-102MEC (1.2 mm) or XGL4020-102MEC (2.1 mm, in a band), same land"
+notes = "TPS62903 nominal 1 µH, listed in SLVSES3A Table 8-4. Coilcraft Document 1660-1: Isat 7.3 A at 30 % drop, Irms 6.5 A. Peak at 1.6 A, VIN 8.8 V, L −20 %, 2.5 MHz: ΔIL = 5.1 × (1 − 5.1 / 8.8) / (0.8 µH × 2.5 MHz) = 1.07 A → 2.14 A = 29 % of Isat; the ≈ 5.7 A maximum dynamic limit = 78 %. Sourcing check (T1-029): not passed, 2026-10-27; see risk 7"
+mpns = ["XGL4015-102MEC"]
+
+[[line]]
+line = 93
+section = "2.7"
+subsystem = "Interfaces"
+function = "GPIO expander (slow enables, detects)"
+part = "TI TCA6416ARTWR"
+qty = "1"
+status = "Proposed"
+driver = "mainline + Debian (`gpio-pca953x`)"
+second_source = "NXP PCAL6416A (same driver)"
+notes = "Pin plan §3.11. VCCI on **vcca1v8_pmu** (I2C2, 1.8 V; G15: vcc_1v8 is off in suspend while the expander holds enables), VCCP 3.3 V; 0x21. Power-up defaults keep every enable off (BRD-019). Debian `GPIO_PCA953X=y`. Port map (pinout v1 §3, B11): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH` (HAT `VBUS` discharge gate), P02 `HAT5V_EN` (= `HAT_SRC_ON`, the HAT port's TCPM `vbus-supply` enable), P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 spare, P06 `WL_PWR_EN` (radio power), P07 `WL_PDN_HOLD` (line 148); P10 `HP_DET_SE`, P11 `HP_DET_BAL`, P12 `FP_DET_N`, P13 `FP_GPIO0`, P14 `FP_GPIO1`, P15 eFuse #A fault, P16 `EFUSE_5V_FLT_N` (eFuse #D), P17 eFuse #C fault. Outputs P00–P06 carry board pull-downs to their off state; `EXP_INT_N` on GPIO0_D6 (PMUIO0). Every output holds through suspend. The ports are 3.3 V, so 1.8 V-only pins are driven from native 1.8 V GPIO or through a translator (line 148)"
+mpns = ["TCA6416ARTWR"]
+
+[[line]]
+line = 94
+section = "2.7"
+subsystem = "Interfaces"
+function = "(removed: was the HAT ID I2C translator, TI PCA9306DCUR)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "A HAT's identity is in its USB descriptors (interface v2)"
+
+[[line]]
+line = 95
+section = "2.7"
+subsystem = "Interfaces"
+function = "(removed: were the HAT audio translators, SN74AXC4T774PWR and SN74AXC8T245PWR)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "HAT audio is a USB device with its own clock (interface v2)"
+
+[[line]]
+line = 96
+section = "2.7"
+subsystem = "Faceplate"
+function = "Panel RST translator on the touch faceplate (3.3 V bank → IOVCC 1.8 V)"
+part = "TI SN74AXC1T45DCKR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TXU0202 family (direction mapping **UNVERIFIED**)"
+notes = "The faceplate translates for its own panel (pin plan §4.1 notes). One, for `LCD_RST#` out (A on FP_3V3, B on FP_1V8 = IOVCC; faceplate-touch [faceplate flex](../../../faceplates/touch/docs/specs/faceplate-flex.md) F2); the E35GH panel tail has no TE pin (line 81), so the TE contact stays unconnected on the touch faceplate. A later faceplate whose panel has TE fits its own TE translator"
+mpns = ["SN74AXC1T45DCKR"]
+
+[[line]]
+line = 97
+section = "2.7"
+subsystem = "Controls"
+function = "MaskROM combo (Power + Vol− at power-on, ADR 0009): boot-window supervisor"
+part = "TI TPS3808G01DBVR (adjustable, SOT-23-6)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TPS3808G01DBVT (250-piece reel)"
+notes = "SBVS050N (Aug 2026). VDD and SENSE on **vcca1v8_pmu** (always on, also in suspend), SENSE divider **280 kΩ / 100 kΩ** (1 %) → trip at 0.405 V × 3.8 = 1.54 V; **CT 390 nF** X7R ±10 % → td = CT / 175 nF + 0.5 ms = 2.23 s typ. SBVS050N §7.3.2 sets td by a 220 nA source charging CT to 1.23 V, linear in CT up to 10 s, and its two specified rows (130 pF, 180 nF) carry the same −40 / +40 % spread: 1.34–3.12 s at 390 nF, **1.21–3.43 s** with CT ± 10 %. RESET open-drain with a **100 kΩ** pull-up to vcca1v8_pmu; MR open (internal 90 kΩ pull-up). VDD minimum 1.7 V (−40 to 125 °C): vcca1v8_pmu at −5 % is 1.71 V. Simulated ([VSYS buck and MaskROM simulations](../../sim/README.md)): D0 held 1.20–3.42 s after RESETB, never at resume, normal boot untouched. **Consequence:** MaskROM through the buttons needs a full power-off (a warm restart keeps vcca1v8_pmu up and does not reopen the window) and an empty or unbootable SD slot (a bootable SD precedes USB download; BootROM order **UNVERIFIED**); software can still reboot into the loader (t1 controls spec §1.2)"
+mpns = ["TPS3808G01DBVR"]
+
+[[line]]
+line = 98
+section = "2.7"
+subsystem = "Controls"
+function = "MaskROM combo: Schmitt-trigger logic (2 gates)"
+part = "TI SN74LVC1G57DCKR (NOR) + TI SN74LVC1G58DCKR (AND with inverted input)"
+qty = "1 + 1"
+status = "Proposed"
+driver = "none"
+second_source = "Nexperia 74LVC1G57GW / 74LVC1G58GW"
+notes = "Schmitt inputs, ΔVT 0.30–0.62 V at VCC 1.65 V (SCES414P, SCES415N), so slow button and supervisor edges are allowed. Gate 1 (1G57): In2 = PWRON_N (through line 78, 100 kΩ pull-up), In1 = GND, In0 = VOLDN_N → BOTH = high when both are pressed. Gate 2 (1G58): In2 = WINDOW_N, In1 = VCC, In0 = BOTH → high only inside the window → DMG1012T (line 35) pulls eMMC_D0 to GND through 1 kΩ. Both on vcca1v8_pmu, same SC70-6 land"
+mpns = ["SN74LVC1G57DCKR", "SN74LVC1G58DCKR"]
+
+[[line]]
+line = 99
+section = "2.7"
+subsystem = "Power"
+function = "Faceplate panel VCI rail"
+part = "RK809 LDO4 (inside line 2)"
+qty = "—"
+status = "Proposed"
+driver = "—"
+second_source = "—"
+notes = "FP_VCI 2.8 V, adjustable per faceplate in DT (BRD-048). LDO4 is 400 mA in the RK809 DC table and 100 mA in Table 4-1: design to 100 mA. The datasheet gives no LDO4 trip value (only `LDO4_IMAX`, normal or 130 % of nominal, register 0x00D2), so FP_VCI passes a TPS22945 (100–200 mA, line 146) between LDO4 and contact 44, ON from `FP_IO_EN` (t1 faceplate interface v1, BC3). Power-up: RK809-1 OTP starts LDO4 at 3.0 V in slot 5 (Table 4-1); RK809-5 OTP unknown (D19); the switch keeps contact 44 dead until `FP_IO_EN`"
+
+[[line]]
+line = 100
+section = "2.7"
+subsystem = "Audio"
+function = "Headphone output mute shunt (pop insurance)"
+part = "DNP footprint, logic-level N-MOSFET per output leg"
+qty = "0 (DNP ×6)"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Fitted only if measurement shows audible pops with OPA1622 EN sequencing and Popguard (power tree §6.2)"
+
+[[line]]
+line = 101
+section = "2.7"
+subsystem = "Power"
+function = "(removed: was the optional MAX17055 TH thermistor)"
+part = "—"
+qty = "0"
+status = "Removed (ADR 0014)"
+driver = "—"
+second_source = "—"
+notes = "The BQ28Z610-R1 has one temperature input (TS1), which takes the board NTC of line 48"
+
+[[line]]
+line = 102
+section = "2.7"
+subsystem = "Interfaces"
+function = "HAT flat cable"
+part = "Fabricated 4-layer polyimide FPC (the fab standard 4-layer FPC, 0.268 mm) with a Hirose DF40C-50DP-0.4V(51) header at each end on a 0.2 mm stainless-steel stiffener"
+qty = "1 cable (2 headers)"
+status = "Proposed ([HAT flat cable](hat-flat-cable.md) spec v1, interface v2, [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md))"
+driver = "none"
+second_source = "—"
+notes = "BRD-013. Reference: [HAT flat cable](hat-flat-cable.md) spec (Draft v1). Not a catalog part: same category as the PCB (T1-038 interpretation for the maintainers, §7 item 9). Conductor map: interface v2 §9.2 (one USB port). USB pairs (`SSTX±`, `SSRX±`, `D±`) on L2 as 90 Ω striplines between the L1 and L4 ground planes, 72.5 / 100 µm (89.9 Ω, 75.9–104.4 Ω at the corners, `odapkit stackup`; confirmed only by the coupon). `VBUS` on L3, **≥ 18.2 mm** (18.5 mm used), return on the L1 and L4 planes, sized by IPC-2221B for a 10 °C rise at the 4.5 A fault ceiling, ≈ 4 °C at 3.0 A; drop ≤ 102 mV (2.0 %) at 3.0 A over 100 mm with both DF40 pairs at their maximum contact resistance. Body 22.5 mm wide (case input), length ≤ 100 mm, static bend only, inside radius ≥ 4.0 mm, never below 2.7 mm"
+
+[[line]]
+line = 103
+section = "2.7"
+subsystem = "Connectivity"
+function = "Item tracking over Bluetooth (BRD-030)"
+part = "**Baseline:** the Type 2EL (line 55) kept powered in suspend while the listener enables tracking; no extra part. Option kept: a pre-certified BLE module on the always-on rail, only if tracking with the T1 off is required"
+qty = "0"
+status = "Proposed (decision 2026-10-24); tracking with the T1 off stays Open (§7 item 4)"
+driver = "—"
+second_source = "—"
+notes = "BRD-030 (should) through the radio in suspend; T1-069 protections in Blackbird OS. Rails: line 50 (vcc3v3_wl) and line 129 (vcc1v8_wl), both from expander P06 `WL_PWR_EN`; vcc_1v8 kept on in suspend while tracking. Feasibility of IW612 advertising in suspend and its draw **UNVERIFIED** until measured on M-RF"
+
+[[line]]
+line = 104
+section = "2.7"
+subsystem = "Power"
+function = "Battery fuse (BAT+, between the battery contacts and the BQ25798 BAT pins; ADR 0020)"
+part = "Littelfuse 0451005.MRL (NANO2 451, 5 A, 125 V, very fast-acting)"
+qty = "1"
+status = "Decided rating (ADR 0014: 5 A); part Proposed"
+driver = "none"
+second_source = "0451004.MRL (4 A, same footprint) only if the design point ever drops below 3.2 A (80 % at 3.2 A: fails the 75 % rule)"
+notes = "Littelfuse 451/453 datasheet (Revised 06/15/17): cold resistance 0.0125 Ω, melting I²t 5.566 A²s at 8 ms, 125 V; interrupting rating 300 A at 32 V DC (read as the 3.00–5.00 A group of the ratings table). BRD-049 (ADR 0014, worst continuous case ≈ 3.2 A at VSYS 6.6 V: full HAT and USB-C budget, full-scale balanced headphones and a 3 W system at once): 3.2 A = 64 % of 5 A (≤ 75 % rule, the datasheet's 25 % standard derating); 1.82 A without the headphone term (power tree §4.7) = 36 %. 3.2 A × 0.0125 Ω = 40 mV, 0.13 W (cold resistance; hot value **UNVERIFIED**). Opening is guaranteed only at 200 % (10 A within 5 s): the fuse is the short-circuit protection; a sustained overload is bounded by the pack PCM (trip 4.0–5.0 A, ADR 0014 item 2) and the BQ25798 IBAT_OCP (9.3 A minimum)"
+mpns = ["0451005.MRL"]
+
+[[line]]
+line = 105
+section = "2.7"
+subsystem = "Faceplate"
+function = "RGB status LED driver (on the main board)"
+part = "TI LP5521YQX/NOPB (3 channels, 25.5 mA each, adaptive 1×/1.5× charge pump, I2C, WQFN-24 5 × 4 mm)"
+qty = "1"
+status = "Proposed"
+driver = "mainline `leds-lp5521` (`LEDS_LP55XX_COMMON`, `LEDS_LP5521`, compatible `national,lp5521`); not set in Debian 7.2, so DKMS"
+second_source = "LP5521TMX/NOPB (DSBGA, same die). Rejected: LP5009/LP5012 and LP5812 (mainline `leds-lp50xx` / `leds-lp5812`, but plain current sinks, so green and blue at VF 3.8 V cannot run from a supply near 3.3 V with margin); LP5813 (integrated boost, no mainline driver); LP5562 (no charge pump)"
+notes = "FPT-025, FPT-016. SNVS441I (Nov 2016): VDD 2.7–5.5 V, from VSYS_LV 3.8 V (line 113). Charge pump output 4.55 V at VDD 3.6 V (no load), VOUT = 1.5 × VDD − IOUT × 3.5 Ω below regulation: ≥ 4.29 V even at VDD 3.0 V with 3 × 20 mA; minus VSAT 0.1 V max leaves 0.29 V over the LED's 3.9 V worst VF (3.8 V + 0.1 V tolerance), with more headroom at 3.8 V. The 3.5 Ω pump resistance has no maximum and VSAT 0.1 V is specified at 17.5 mA; so each channel is capped at 17.5 mA (`led-max-microamp = <17500>`), inside that condition (SNVS441I p. 7: VSAT 100 mV maximum at IOUT 17.5 mA). R channel on VDD (`R_TO_BATT`). I2C levels follow the EN pin: EN tied to vcca1v8_pmu, on I2C2 (1.8 V) at 0x32 (ADDR_SEL = 00). Standby 1 µA with EN high and CHIP_EN = 0; internal clock (CLK_32K to GND). Developer access through the Linux LED class (FPT-016); multicolor grouping in the lp55xx binding **UNVERIFIED**. PWM9 M0 (3_B2) is free"
+mpns = ["LP5521YQX/NOPB"]
+
+[[line]]
+line = 106
+section = "2.7"
+subsystem = "Core"
+function = "vcc3v3_sys inductor (line 6)"
+part = "Coilcraft XGL4015-471MEC (0.47 µH, 4.0 × 4.0 × 1.5 mm, KiCad XxL4020 land)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Würth Elektronik 744373240047 (WE-LHMI, 0.47 µH, 4.45 × 4.06 × 1.8 mm, its own land; on TI's list, SLVSEF9I Table 8-5: 0.47 µH, 6.8 A); Coilcraft XFL4015-471MEC (1.6 mm, over PCB-Z-01; Coilcraft Doc 769-1)"
+notes = "Coilcraft Document 1660-1: Isat 10.5 A at 30 % drop, Irms 9.6 A. With the TPS62827 (line 6): the 2.66 A design peak = 25 % of Isat; the 6.4 A maximum switch limit = 61 % (BRD-049: the limiter's worst-case trip ≤ the inductor rating). 0.47 µH with 22 µF + 10 µF is in SLVSEF9I Table 8-3. Würth alternate (product page, read 2026-10-22; datasheet PDF not downloaded, HTTP 403): IR 8.7 A (ΔT 40 K), Isat 10.4 A (10 % drop), 19.6 A (30 % drop), RDC 14 mΩ max (TI's table gives the typical 11.2 mΩ). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7"
+mpns = ["XGL4015-471MEC"]
+
+[[line]]
+line = 107
+section = "2.7"
+subsystem = "Audio"
+function = "HP-amp ballast resistors (one per OPA1622 half, outside the loop)"
+part = "Yageo RC0603FR-071RL (1.0 Ω, 1 %, 0603)"
+qty = "12"
+status = "Proposed (ADR 0012)"
+driver = "none"
+second_source = "Panasonic ERJ-3RQF1R0V"
+notes = "0.5–1 Ω range. Feedback taken before the ballast; output impedance ≈ 0.5 Ω per paralleled pair. Offset circulation ≤ 2 × 500 µV × noise gain 2.6 / 2 Ω ≈ 1.3 mA (est.). ≈ 100 mA peak per half at the 16 Ω limit → ≈ 5 mW (5 % of 100 mW). Value **UNVERIFIED** until current sharing and stability with 400 pF loads are simulated"
+
+[[line]]
+line = 108
+section = "2.7"
+subsystem = "Audio"
+function = "HP-amp difference-amplifier capacitors (C1 = C2 per network)"
+part = "100 pF C0G 0603, 50 V"
+qty = "24"
+status = "Proposed (ADR 0012)"
+driver = "none"
+second_source = "—"
+notes = "Across R2 and R4 (1.62 kΩ): pole at 982 kHz, the ≈ 1 MHz of the TI network (SBOS727B Eq. 9–11)"
+
+[[line]]
+line = 109
+section = "2.7"
+subsystem = "Audio"
+function = "HP-amp LDO set and limit resistors (lines 25–26)"
+part = "RSET: Yageo RT0603BRD0760K4L (60.4 kΩ, 0.1 %, thin film) ×4 (2 per rail, in parallel); RILIM: Yageo RC0603FR-07523RL (523 Ω, 1 %) ×2 (LT3045), Yageo RC0603FR-0713KL (13.0 kΩ, 1 %) ×2 (LT3094)"
+qty = "8"
+status = "Proposed (D30; ADR 0015)"
+driver = "none"
+second_source = "Panasonic ERA-3AEB6042V"
+notes = "VOUT = 200 µA × (60.4 kΩ ∥ 60.4 kΩ) = ±6.04 V (LT3045 Rev. D p. 21; LT3094 Rev. B p. 25). ILIM = 150 mA·kΩ / 523 Ω = 287 mA (LT3045 p. 20); 3.75 A·kΩ / 13.0 kΩ = 288 mA (LT3094 p. 5) per device. Spread at these values not tabulated: ±10 % (LT3045) and −10 / +12 % (LT3094) assumed (est.). Guard ring around SET (LT3045 p. 16)"
+
+[[line]]
+line = 110
+section = "2.7"
+subsystem = "Audio"
+function = "HP-amp LDO capacitors (lines 25–26)"
+part = "CSET 0.47 µF (low-leakage, non-piezoelectric preferred: C0G or film) ×4 (2 per rail); COUT 3 × 22 µF 16 V X5R 0805 (Murata GRM219R61C226ME15L, 1.0 mm high at most) per device ×4; CIN 4.7 µF X7R (LT3045) ×2 and 3 × 22 µF GRM219R61C226ME15L (LT3094) ×2"
+qty = "18"
+status = "Proposed (D30; ADR 0015). The quantity counts the GRM219R61C226ME15L: 3 × 4 COUT + 3 × 2 LT3094 CIN = 18, C2902–C2922 on `blk.hpa-rails-ldo`; CSET and the LT3045 CIN are counted per position on the schematic"
+driver = "none"
+second_source = "—"
+notes = "LT3045 Rev. D p. 16–21; LT3094 Rev. B p. 15, 20–25: a minimum 10 µF output capacitance is the stability condition (LT3045 p. 16: ESR < 20 mΩ, ESL < 2 nH; LT3094 p. 15 for the output, p. 20 for the IN pin: < 30 mΩ, < 1.5 nH), and X5R and X7R are named as suitable (LT3045 p. 17, LT3094 p. 19). Effective by the DC-bias method: three GRM219R61C226ME15L keep 13.4 µF at ±6.04 V and 11.3 µF at −7.06 V against ≥ 11.0 µF (10 µF with 10 %); every 10 µF X7R in 0805 or 1206 keeps 3.9–4.9 µF, and Murata publishes no curve at this level for the 0805 X7R 10 µF parts in production. The 1.0 mm parts may stand on either side (placement v1 decision 14). Soft start tSS ≈ 2.3 × 30.2 kΩ × 0.94 µF ≈ 65 ms on both rails (fast start-up disabled: PGFB tied to IN; sequencing uses a fixed delay); equal SET networks give equal ramps, the CSET tolerance sets the residual mismatch (bring-up measurement). Per-device COUT and CIN count per the datasheet paralleling figures (**UNVERIFIED** whether one shared output capacitor bank suffices)"
+
+[[line]]
+line = 111
+section = "2.7"
+subsystem = "Audio"
+function = "TPS65131 feedback and output network (line 22)"
+part = "R1 475 kΩ, R2 100 kΩ (VPOS = 1.213 V × (1 + R1/R2) = 6.97 V), 1 %, 0603 (Yageo RC0603FR-07475KL, RC0603FR-07100KL); feed-forward C9 15 pF C0G; output 4 × 4.7 µF 25 V X7R; CP 10 nF C0G, VREF 220 nF. The inverter network is not fitted with the unused inverter half (line 22; keeping CN is allowed, simulation §5.5)"
+qty = "2 R + 1 C + 4 C + 2 C"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "SLVS493E Eq. 1–2 (R2 < 200 kΩ), Eq. 11–12 (C9 = 6.8 pF·MΩ / R1 = 14.3 pF), §8.2.2.6.2 (CP). Output capacitance for 10 mV ripple at 275 mA, VIN 3.0 V: ≥ 12.6 µF effective (boost, Eq. 7); the datasheet's 4 × 4.7 µF 25 V X7R after DC-bias derating at 7 V is **UNVERIFIED**"
+
+[[line]]
+line = 112
+section = "2.7"
+subsystem = "Interfaces"
+function = "(removed: was the HAT `I2S_MCLK` buffer, Open)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "No HAT audio port; the DAC master-clock net has no HAT tap"
+
+[[line]]
+line = 113
+section = "2.7"
+subsystem = "Power"
+function = "Pre-regulator VSYS → VSYS_LV 3.8 V (feeds RK809-5 VCC1–VCC4, TPS62870Z4, TPS62827, TPS62826 of line 129, TPS65131, TPS61160, LP5521, MAX98357A, DAC_VP switch, TPS62840, TPS7A2031)"
+part = "TI TPS62136RGXR (4 A, 3–17 V in, VQFN-HR-11 3 × 2 mm)"
+qty = "1"
+status = "Decided (ADR 0014)"
+driver = "none"
+second_source = "TPS62136RGXT (250-piece reel of the same part); TPS62903 (3 A, 4 µA IQ: 67 % at the 2 A peak)"
+notes = "SLVSDV2 (March 2017). Every part on this rail is rated ≤ 5.5 V (6.5 V for the TPS62840), below the 2S VSYS (6.0–8.8 V, OVP up to ≈ 9.9 V): VFB 0.7 V; R1 = R2 × (3.8 / 0.7 − 1) (Eq. 8): 442 kΩ / 100 kΩ → 3.794 V; VSEL/FB2 unused. 1 MHz DCS-Control, 100 % mode, PG, output discharge. Load (est.): ≈ 1.6 A continuous, 2 A peak; with a 3 W system load and the full-scale balanced 32 Ω sine ≈ 2.05 A (power tree §4.7) = 51 % of 4 A; high-side limit 4.8 / 5.6 / 6.5 A (§7.5). IQ 18 µA typ, 46 µA max; 1 µA shutdown. Always on (vcc3v3_sys and the PMIC hang on it): EN tied to VSYS. RθJA 38.4 °C/W: ≈ 0.5 W at the 6 W peak system load (est.) → ≈ +19 °C. CIN one 22 µF 25 V X5R 0805 (line 121), COUT 2 × 22 µF (Table 2: 1.5 µH with 47 µF is the standard); inductor on line 114"
+mpns = ["TPS62136RGXR"]
+
+[[line]]
+line = 114
+section = "2.7"
+subsystem = "Power"
+function = "Pre-regulator inductor (line 113, 1.5 µH)"
+part = "Coilcraft XGL4020-152MEC (4.0 × 4.0 × 2.1 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Coilcraft XEL4020-152MEC (in TI's list, SLVSDV2 Table 3; Isat 7.4 A, Irms 5.2 A at 20 °C rise, Doc 1302; same land pattern)"
+notes = "SLVSDV2 §10.1.3: nominal 1.5 µH (0.7–2.9 µH effective, §7.3); saturation current above IL(max) with about 20 % margin (Eq. 9–10). The XGL4020-152 is not in TI's Table 3; it has the body and land pattern of the listed XEL4020-152 (Coilcraft Doc 1529-3, Doc 1302-3: 0.98 × 3.4 mm pads, 2.37 mm apart) and more current rating. Doc 1529-1: DCR 13.0 / 14.3 mΩ, Isat 3.2 / 5.3 / 7.5 A at 10 / 20 / 30 % drop, Irms 8.0 A (20 °C rise). Ripple ([VSYS buck and MaskROM simulations](../../sim/README.md)): the on-time of Eq. 1 (250 ns × VIN / (VIN − VOUT)) gives ΔIL = 250 ns × VIN / L, confirmed by TI's TPS62136 model (Eq. 10, with 100 ns, understates it). Peak at 2.0 A, VSYS 9.9 V (OVP), L −20 %: ΔIL = 2.06 A → **3.03 A** = **63 %** of the 4.8 A minimum high-side limit and **40 %** of 7.5 A Isat (30 % drop; 57 % of 5.3 A at 20 %); the 6.5 A maximum high-side limit stays below 7.5 A. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
+mpns = ["XGL4020-152MEC"]
+
+[[line]]
+line = 115
+section = "2.7"
+subsystem = "Power"
+function = "Passives of the power stages (lines 39, 91, 113)"
+part = "X7R/X5R ceramic capacitors and 1 % resistors per the datasheet applications"
+qty = "—"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "BQ25798 (SLUSDV2C Table 5-1, §8.2.2): VBUS 2 × 10 µF + 0.1 µF and PMID 3 × 10 µF + 0.1 µF (25 V or higher), SYS 5 × 10 µF + 0.1 µF (16 V or higher at 2S), BAT 2 × 10 µF, REGN 4.7 µF 10 V, BTST1/BTST2 47 nF 10 V, BATP 100 Ω series and 47 nF to GND (ADR 0020 item 6: TI's hot-plug recommendation, SLUSDV2C Figure 8-2 note 2), PROG and ILIM_HIZ resistors, 10 kΩ pull-ups on INT and STAT; SDRV drives the ship FET of line 120 (the 1 nF to GND applies only when no ship FET is fitted). The VBUS (C605, C606) and SYS (C612–C616) 10 µF are 25 V X5R 0603 (Murata GRM188R61E106MA73D, 1.0 mm high at most); by the DC-bias method at 9.45 V (9 V PD + 5 %) and 8.8 V they keep 2.69 µF against ≥ 2 µF and 7.30 µF against ≥ 6 µF (SLUSDV2C §6.3). PMID (C608–C610, ≥ 4 µF) and BAT (C618, C619, ≥ 3 µF) keep 0805 parts (5.17 µF and 3.71 µF effective). TPS62136 (SLVSDV2 Table 1, Table 2): CIN 22 µF 25 V (line 121), COUT 2 × 22 µF 16 V, CSS per the sequencing, R1/R2 442 kΩ / 100 kΩ, PG pull-up. TPS62903 (SLVSES3A Table 8-1, Table 8-3): CIN 22 µF 25 V and COUT 2 × 22 µF (line 121), VSET 95.3 kΩ (5.1 V), MODE/S-CONF 26.1 kΩ. Ripple-current derating is checked in the schematic"
+
+[[line]]
+line = 116
+section = "2.7"
+subsystem = "Audio"
+function = "HP-amp −7.0 V pre-rail (AUDIO_N7V0): inverting buck-boost from VSYS"
+part = "TI LMR33630CRNXR (3 A, 2.1 MHz, VQFN-HR-12 2 × 3 mm)"
+qty = "1"
+status = "Decided (ADR 0015)"
+driver = "none"
+second_source = "TI LMR33620CRNXR (2 A, same package and pins): 83 % of its 2.9 A high-side minimum at the 0.78 A limit case, 54–63 % at the audio peak ([output-stage simulation](../../sim/output-stage/README.md))"
+notes = "SNVSAN3F (Nov 2020) in the inverting buck-boost topology of TI SNVA856B (Oct 2022). VIN to VSYS; AGND and PGND to −7 V; inductor (line 117) from SW to system ground. VIN-to-IC-ground stress up to 9.9 + 7.24 = 17.1 V = **48 %** of the 36 V recommended (45 % of 38 V absolute). Feedback 100 kΩ / 16.5 kΩ → −7.06 V (VFB 0.985–1.015 V), 22 pF feed-forward. C version (2.1 MHz, 1.8–2.4 MHz) keeps its beat with the TPS65131 (1.25–1.5 MHz) ≥ 0.3 MHz, out of the audio band. Simulated (TI model SNVMBG5, VSYS 6.0 V): full-scale sine (peak 433 mA) inductor peak **1.80 A = 47 %** of the 3.85 A high-side minimum; LDO current-limit case (0.78 A DC) 2.13 A = **55 %**, valley 1.39 A = 48 % of 2.9 A; 6 mVpp ripple; SNVA856B Eq. 6 cross-check ≤ 63 %. Light load runs in PFM: burst frequency possibly in the audio band (**UNVERIFIED**; LDOs reject ≥ 100 dB at 1 kHz). Loss 0.4–0.9 W at 0.78 A (est.). IQ 24 µA, shutdown 5 µA (SNVSAN3F §7.5). EN through the level shifter of line 119 (EN referenced to the −7 V IC ground, ≤ VIN + 0.3 V); PG unused (would need its own level shifter)"
+mpns = ["LMR33630CRNXR"]
+
+[[line]]
+line = 117
+section = "2.7"
+subsystem = "Audio"
+function = "LMR33630C inductor (line 116, 2.2 µH)"
+part = "Coilcraft XGL4020-222MEC (2.2 µH ±20 %, 4.0 × 4.0 × 2.1 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Coilcraft XAL4020-222MEC (same land): Isat 5.6 A, 38.7 mΩ ([output-stage simulation](../../sim/output-stage/README.md))"
+notes = "The part the simulation used. Coilcraft Doc 1529-1: DCR 19.5 / 21.5 mΩ, Isat 2.7 / 4.4 / 6.2 A at 10 / 20 / 30 % drop, Irms 6.7 A (20 °C rise). Peak 1.80 A (sine) / 2.13 A (limit case) = 29 % / 34 % of 6.2 A, 41 % / 48 % of 4.4 A; the 5.05 A maximum high-side limit stays below the 30 % point, so a fault saturates it softly. XGL4020-222MEC is primary (simulated, lower DCR, higher Isat), XAL4020-222MEC the second source. Same land as lines 40, 92 and 114. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
+mpns = ["XGL4020-222MEC"]
+
+[[line]]
+line = 118
+section = "2.7"
+subsystem = "Audio"
+function = "LMR33630C passives (line 116)"
+part = "Feedback 100 kΩ (ground to FB) / 16.5 kΩ (FB to −7 V) 1 %, 22 pF C0G feed-forward; CIN 2 × 10 µF from VIN to −7 V (≥ 25 V: 17.1 V stress) and 4.7 µF from VIN to GND (≥ 16 V); COUT 3 × 22 µF 16 V X7R (≈ 30 µF effective at 7 V, est.); CBOOT 100 nF; CVCC 1 µF"
+qty = "2 R + 1 C + 7 C"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "[output-stage simulation](../../sim/output-stage/README.md), after SNVA856B Figure 3-1 and §5. Output and input capacitor DC-bias derating to confirm on the makers' curves in the schematic (**UNVERIFIED**)"
+
+[[line]]
+line = 119
+section = "2.7"
+subsystem = "Audio"
+function = "LMR33630C EN level shifter (`HPA_RAIL_EN`, 3.3 V logic → EN referenced to −7 V)"
+part = "Diodes DMG1012T-7 (N-FET, line 35 part) + Diodes DMP3099L-7 (P-FET, −30 V, ±20 V VGS, SOT-23) + 4 × 100 kΩ 1 %"
+qty = "1 + 1 + 4 R"
+status = "Proposed"
+driver = "none"
+second_source = "Any −30 V, ±20 V VGS logic-level P-FET in SOT-23"
+notes = "The two-transistor circuit of SNVA856B §7.1, Figure 7-1 (right): no current from the logic, no hysteresis. `HPA_RAIL_EN` drives the DMG1012T gate; its drain pulls a 100 kΩ pull-up (to VSYS) on the DMP3099L gate low; the DMP3099L (source at VSYS) drives a 100 kΩ / 100 kΩ divider to −7 V whose midpoint is EN. DMP3099L ratings (DS36081 Rev. 5, May 2025): VDS −30 V, VGS ±20 V, VGS(th) −1.0 to −2.1 V. Stress: VDS up to 17.1 V (57 %), VGS −6.0 to −9.9 V (≤ 50 % of ±20 V). EN sits at (VSYS + 7.06) / 2 ≈ 6.5–8.5 V above the IC ground, below VIN + 0.3 V and far above the 1.26 V maximum EN threshold; no Zener needed (EN rated to VIN + 0.3 V, SNVSAN3F §7.1). Divider current ≈ 33–43 µA while on. The DMG1012T drain sees up to 9.9 V (50 % of its 20 V VDS). Sequencing: `HPA_RAIL_EN` enables the TPS65131 boost and, through this shifter, the LMR33630C; `HPA_LDO_EN` follows ≥ 10 ms later; the OPA1622 EN last (power tree §6.2)"
+mpns = ["DMG1012T-7", "DMP3099L-7"]
+
+[[line]]
+line = 120
+section = "2.7"
+subsystem = "Power"
+function = "BQ25798 external ship FET (SFET, BAT to the pack, ADR 0014 item 6)"
+part = "TI CSD17575Q3 (30 V N-channel NexFET, 1.9 / 2.6 mΩ at VGS 10 / 4.5 V, VSON-CLIP-8 3.3 × 3.3 mm)"
+qty = "1"
+status = "Decided (ADR 0014 item 6); part Proposed"
+driver = "none"
+second_source = "CSD17575Q3T (same die, small reel)"
+notes = "**Source:** the ship FET (Q5) of TI's BQ25798EVM, user guide SLUUCB5E (July 2022), BOM p. 22. SLUSDV2C §7.3.12: SDRV is a 100 nA charge pump driving the gate to ≈ 5 V above VBAT; the FET removes the battery leakage in ship and shutdown modes and enables IBAT_OCP (SFET_PRESENT, which the mainline driver sets). CSD17575Q3 (SLPS489A, Aug 2014): VDS 30 V (2S pack ≤ 8.8 V: 29 %), VGS ±20 V (≈ 5 V drive: 25 %), ID 60 A package limit, 27 A continuous at RθJA 45 °C/W; RDS(on) 3.2 mΩ max at 4.5 V. Current margin: 27 A continuous is **6.8×** the 4 A of the brief and 8.4× the 3.2 A worst case (≥ 2× required); 3.2 A → 33 mW at 3.2 mΩ. IGSS ≤ 100 nA, IDSS ≤ 1 µA at 24 V. The ship FET also switches the gauge's PACK sense (line 42, [ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md)); only the gauge (VC1, VC2, PBI, SRP/SRN), the BQ25798 BATP sense and this FET sit on its pack side. Storage and critical-battery power-off use the charger's **shutdown mode** (SDRV_CTRL = 01, ISD_BAT 0.5 / 0.7 µA), not ship mode (SDRV_CTRL = 10, 11 / 16 µA); IDSS ≤ 1 µA counts in the ≈ 1 / 4.7 µA storage drain"
+mpns = ["CSD17575Q3"]
+
+[[line]]
+line = 121
+section = "2.7"
+subsystem = "Power"
+function = "22 µF 25 V capacitors: TPS62903 5.1 V output (line 91; C4403, C4404) and the TPS62136 and TPS62903 inputs (C901, C4402)"
+part = "Murata GRM21BR61E226ME44L (22 µF, 25 V, X5R, 0805, 1.45 mm high at most)"
+qty = "4"
+status = "Proposed"
+driver = "none"
+second_source = "Samsung CL32B226KAJNNNE (22 µF 25 V X7R 1210)"
+notes = "Effective by the DC-bias method: at the 5.1 V output two keep 13.5 µF against ≥ 12 µF effective with 10 % to spare ([VSYS buck and MaskROM simulations](../../sim/README.md); SLVSES3A §6.3 minimum 10 µF); at each input one keeps 3.89 µF at 8.8 V (the worst case at −20 °C, tolerance included) against the 3 µF effective minimum of SLVSDV2 §7.3 and SLVSES3A §6.3 with 10 % to spare. Rating 25 V (PCB-P-15: ceramic input capacitors ring up to twice the 8.8 V battery). On the back outside the pocket; each stands within its capacitor-proximity bound of the pins it serves (placement v1 decision 14). Sourcing check (T1-029): passed, 2026-10-27"
+
+[[line]]
+line = 122
+section = "2.7"
+subsystem = "Core"
+function = "Hardware key holder for the keystore (BRD-059, OS-032): TPM 2.0"
+part = "Infineon OPTIGA TPM SLB9673XU20FW2613XTMA1 (I2C, PG-UQFN-32, 5 × 5 mm, 0.5 mm pitch, 0.6 mm max height, exposed pad 3.6 × 3.6 mm: DS p. 16, Figure 4)"
+qty = "1"
+status = "Proposed"
+driver = "DKMS: mainline `tpm_tis_i2c` (`infineon,slb9673`, `tcg,tpm-tis-i2c`); Debian arm64 leaves `TCG_TIS_I2C` unset"
+second_source = "ST ST33KTPM2 I2C build (`st,st33ktpm2xi2c` + `tcg,tpm-tis-i2c`): not pin-compatible, dual footprint or revision"
+notes = "The only I2C TPM named in mainline `tpm_tis_i2c`. Secure elements (NXP SE050, Microchip ATECC608B) were not chosen: no kernel interface, vendor middleware only, whereas a TPM works with the standard Debian tooling. It backs the keystore of OS-032 (blackbird-os ADR 0013). I2C2 M0 at 1.8 V, address 0x2E (TCG default, **UNVERIFIED** in the datasheet); runs fully from 1.8 V per the distributor's parametric data. Standby current **UNVERIFIED**: measure before layout. Userspace: tpm2-tss, systemd, tpm2-pkcs11 through `/dev/tpmrm0`. VDD from **vcca1v8_pmu** through a 0.1 Ω measurement link (line 137; G5): on in suspend, so the TPM keeps its state and is never unpowered on I2C2; current allowance 30 mA (est., **UNVERIFIED**). Reset and PIRQ on native 1.8 V GPIO, reset with a pull to inactive (pinout v1: GPIO0_D3 on PMUIO0 and GPIO1_D2 on VCCIO2; the expander ports are 3.3 V). Block `blk.tpm`: fitted in every variant"
+mpns = ["SLB9673XU20FW2613XTMA1"]
+
+[[line]]
+line = 123
+section = "2.7"
+subsystem = "Controls"
+function = "Haptic driver (BRD-058), LRA closed loop with auto-resonance"
+part = "TI DRV2605LDGSR (VSSOP-10, 3 × 4.9 mm)"
+qty = "1"
+status = "Proposed"
+driver = "DKMS: mainline `drv260x` (`ti,drv2605l`); Debian leaves `INPUT_DRV260X_HAPTICS` unset"
+second_source = "Renesas DA7280-00FV2 (`dlg,da7280`, 0x4A): not pin-compatible"
+notes = "Mainline since v4.0 or earlier; DRV2624/2625 have no mainline driver, and the CS40L50 needs firmware outside linux-firmware. I2C2 M0, 0x5A, 1.8 V-compatible I/O (TI); VDD from vcc3v3_sys through a 0.1 Ω measurement link (line 137); EN from the expander line `HAPTIC_EN` (line 93) with a pull-down (G20). Kept away from the audio block; a bench check that driving the LRA adds nothing audible to either headphone output is required. Block `blk.haptics`: fitted in `full` and `production`"
+mpns = ["DRV2605LDGSR"]
+
+[[line]]
+line = 124
+section = "2.7"
+subsystem = "Controls"
+function = "Haptic actuator (BRD-058)"
+part = "Vybronics VG1040003D (coin LRA, Z axis, Ø 10 × 4.0 mm, 170 Hz, 1.5 Grms)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Precision Microdrives C10-100 (Ø 10 × 3.7 mm, 175 Hz)"
+notes = "Driven by line 123. Mounted to the case, not the board, for a felt click; placement with `case`. An in-plane (X-axis) LRA gives a crisper click: later upgrade"
+
+[[line]]
+line = 125
+section = "2.7"
+subsystem = "Connectivity"
+function = "NFC dynamic tag for tap-to-pair (BRD-057): readable by phones, written by the T1, works with the T1 off"
+part = "NXP NT3H2111W0FHKH (NTAG I2C plus 1k, Type 2 tag, XQFN-8 1.6 × 1.6 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none (i2c-dev; NDEF written by Blackbird OS)"
+second_source = "ST ST25DV04KC / 64KC (Type 5, 0x53/0x57): different footprint and tag type"
+notes = "No driver, readable with the T1 off, nothing transmitting near the audio chain. The tag carries tap-to-pair and hand-off, read by the other device; T1-to-T1 hand-off over NFC is not offered (it needs a reader on one side; BRD-057, t1 T1-077). Mainline Linux has no NFC card emulation, so the tag is the phone path. I2C2 M0, 0x55 (free on I2C2; 0x55 is taken on I2C1 by the fuel gauge). Field-detect pin to a wake-capable 1.8 V GPIO (pinout v1: GPIO0_D4, PMUIO0). Carries the pairing link (RFC 0004 §5) as an NDEF URI; iOS background reading needs a universal-link URI, Type 5 background reading **UNVERIFIED**. VCC from **vcca1v8_pmu** through a 10 Ω measurement link (line 137; G6), so the tag is never unpowered on the live I2C2; supply range and current **UNVERIFIED** (NXP data sheet not retrieved: nxp.com answered 404 to non-browser fetches on 2026-10-24). Block `blk.nfc-tag`: fitted in every variant"
+mpns = ["NT3H2111W0FHKH"]
+
+[[line]]
+line = 126
+section = "2.7"
+subsystem = "Connectivity"
+function = "NFC antenna (the tag's, line 125)"
+part = "PCB or FPC loop, about 20 × 30 mm, with a ferrite sheet over the battery"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Placement and tuning in the real case with `case` (the back cover's material near the loop is **UNVERIFIED**); read range to be measured with phones"
+
+[[line]]
+line = 127
+section = "2.7"
+subsystem = "Connectivity"
+function = "**Withdrawn** (maintainer decision 2026-10-27, board area). Was: NFC reader controller (BRD-057)"
+part = "NXP PN7160A1HN/C100E"
+qty = "0"
+status = "Withdrawn"
+driver = "—"
+second_source = "—"
+notes = "The reader, its front end, its antenna contacts, the NFC_VBAT switch and its measurement link are not on the board in any model; the tag (line 125) carries tap-to-pair"
+
+[[line]]
+line = 128
+section = "2.7"
+subsystem = "Connectivity"
+function = "**Withdrawn** with line 127. Was: NFC controller matching, EMC filter and 27.12 MHz clock"
+part = "—"
+qty = "0"
+status = "Withdrawn"
+driver = "—"
+second_source = "—"
+notes = "—"
+
+[[line]]
+line = 129
+section = "2.7"
+subsystem = "Power"
+function = "Radio AVDD18 buck (vcc1v8_wl, 1.8 V for the Type 2EL AVDD18 pins 30–31)"
+part = "TI TPS62826DMQR (3 A, 2.4–5.5 V in, VSON-HR 1.5 × 1.5 mm)"
+qty = "1"
+status = "Proposed"
+driver = "none (`regulator-fixed`, enabled through vcc3v3_wl)"
+second_source = "TI TPS62827DMQR (4 A, pin-compatible, line 6)"
+notes = "SLVSEF9I. VIN = VSYS_LV 3.8 V (line 113). R1 200 kΩ / R2 100 kΩ 1 % → 0.6 V × 3 = 1.80 V (Eq. 4; VFB 594–606 mV → 1.78–1.82 V before resistor tolerance), C3 120 pF (12 µ / R2, Eq. 5). Load (E2B-09-1413 Tables 18–21): 390 mA typical (802.15.4 TX 13 dBm), 323–345 mA (Bluetooth TX), 255 mA (Wi-Fi 5 GHz TX); start-up calibration peak above 1 A (EA M.2 PA4 pp. 8, 22, carrier): **1.05 A design peak**. BRD-049: 390 mA = 13 % of 3 A; 1.05 A peak = 35 %. Ripple at 1.8 V / 3.8 V, 0.47 µH, 2.2 MHz: ΔIL = 1.8 × (1 − 1.8 / 3.8) / (0.47 µH × 2.2 MHz) = 0.92 A → peak 1.51 A = **41 %** of the 3.7 A minimum high-side limit. **EN tied to vcc3v3_wl** (the line 50 switch on expander P06 `WL_PWR_EN`; EN VIH 1.0 V, rated to 6 V), so AVDD33 and AVDD18 switch together on one control, and stay on together in suspend when tracking is enabled; a DNP 0 Ω from a GPIO allows separate control if the module datasheet asks for an order (AVDD33/AVDD18 sequencing **UNVERIFIED**). Output discharge on EN low (75 / 400 mA through SW, VIN present). Not on vcc_1v8: radio bursts would load BUCK5, which feeds the DAC VD/VL/VCP switch and is off in suspend. Block `blk.radio`. Variant: fit in `full` and `production`"
+mpns = ["TPS62826DMQR"]
+
+[[line]]
+line = 130
+section = "2.7"
+subsystem = "Power"
+function = "Radio AVDD18 buck inductor (line 129, 0.47 µH)"
+part = "Coilcraft XGL4015-471MEC (the line 106 part)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Würth Elektronik 744373240047 (the line 106 alternate, its own land). Not qualified: the XFL4015-471MEC (3.5 A at 10 % drop) and the DFE252012F-R47M (4.9 A) sit below the TPS62826's 5.0 A maximum switch limit"
+notes = "Same sizing rule as line 106 (BRD-049: the limiter's worst-case trip ≤ the inductor rating): the 1.51 A design peak = 14 % of the 10.5 A Isat; the 5.0 A maximum limit = 48 %. 0.47 µH with 22 µF is TI's standard pair (SLVSEF9I Table 8-3). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7. Block `blk.radio`. Variant: fit in every variant"
+mpns = ["XGL4015-471MEC"]
+
+[[line]]
+line = 131
+section = "2.7"
+subsystem = "Power"
+function = "Radio rail passives and discharge footprints (lines 129, 55; G13)"
+part = "AVDD18: R1 200 kΩ, R2 100 kΩ 1 % 0603, C3 120 pF C0G, CIN 10 µF 10 V X7R, COUT 22 µF 6.3 V X7R, EN 0 Ω from vcc3v3_wl (fitted) and from a GPIO (DNP), 100 kΩ EN pull-down; module decoupling 10 µF on AVDD33, AVDD18 and SD_VIO (E2B-09-1413 Figure 5); **discharge footprints** on vcc3v3_wl and vcc3v3_sd (1 kΩ 0603, DNP)"
+qty = "6 R + 6 C"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "G13: fit a 1 kΩ only if bring-up shows the rail holding up after switch-off (3.3 mA, 11 mW while on); the RK809 SWOUT2 discharge of vcc3v3_sd is **UNVERIFIED**. vcc3v3_wl discharging also pulls the line 129 EN low. Blocks `blk.radio`, `blk.microsd`. Variant: as their blocks"
+
+[[line]]
+line = 132
+section = "2.7"
+subsystem = "Power"
+function = "LPDDR4X VDD1 supply (vcc1v8_ddr, always on)"
+part = "Measurement link from **vcca1v8_pmu** (line 137, 0.1 Ω in `full`, 0 Ω in `production`), and a DNP dedicated-LDO option: TI TPS7A2018PDBVR (the line 29 part) from vcc3v3_sys with EN on vcc3v3_pmu, output joined through a DNP 0 Ω"
+qty = "1 link + 1 LDO (DNP)"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Every RK3566 reference keeps VDD1 always on: Radxa ZERO 3W v1.12 VCC1V8_DDR = VCCA1V8_PMU through R123 0 Ω; Pine64 Quartz64-A v2.0 through R3807 0.1 Ω; Radxa ROCK 3C v1.4 from a PT5108E23E-18 LDO (VCC3V3_SYS in, EN = VCC3V3_PMU) with the VCCA1V8_PMU link (R123) unfitted. Mainline DTs keep vcca1v8_pmu on in suspend and turn vcc_1v8 off (`rk3566-rock-3c.dts`, read 2026-10-24), so VDD1 on vcc_1v8 would lose DRAM contents at every suspend. The T1 follows the ZERO 3W. Also feeds the TPS7A1006 BIAS (line 9). VDD1 current: the Micron IDD tables are not yet transcribed (§7 item 33); allowance 100 mA (est.) in the vcca1v8_pmu budget (power tree §4.13); if measurement exceeds it, fit the LDO (300 mA) and remove the link. HDG 1.1 p. 34 order: VCCA1V8_PMU before VCC_DDR, so VDD1 rises before VDD2 (RK809-5 OTP order **UNVERIFIED**). Block `blk.lpddr4x`. Variant: link fitted in every variant; LDO DNP in every variant"
+mpns = ["TPS7A2018PDBVR"]
+
+[[line]]
+line = 133
+section = "2.7"
+subsystem = "Audio"
+function = "DAC control-bus isolation (I2C2 SDA/SCL to both CS43198; G2)"
+part = "TI SN74LVC2G66DCUR (dual SPST bilateral analog switch, VSSOP-8)"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "Nexperia 74LVC2G66DC,125 (pin-compatibility **UNVERIFIED** until its data sheet is read); SN74LVC2G66DCTR"
+notes = "SCES325N (Aug 2018): VCC 1.65–5.5 V; ron at VCC 1.65 V, 4 mA: 12.5 typ / 30 Ω max, peak 85 typ / 120 Ω max; control VIH 0.65 × VCC. **VCC on vcca1v8_pmu, both control inputs on DAC_DIG_1V8**: the switch closes only while the DACs are powered, and opens with no software step. 4.7 kΩ pull-ups on the DAC side (DAC_DIG_1V8). A DAC pulling the bus low through the switch carries the bus pull-up current: with I2C2's 2.2 kΩ (§5) that is 0.82 mA × 120 Ω = 98 mV on top of the DAC's VOL, a thin margin to VIL = 0.3 × 1.8 V = 0.54 V (CS43198 VOL at that current not checked, **UNVERIFIED**); with 4.7 kΩ bus pull-ups it is 46 mV. The I2C2 pull-up value is set at schematic capture against the bus rise time (§7 item 34). The TCA9406 needs VCCB ≥ 2.3 V (its data sheet, pin table) and cannot isolate 1.8 V to 1.8 V. **0 Ω bypass footprints** (DNP) across both switches: fit them, and leave the switch off, only if the CS43198 control pins prove fail-safe unpowered (**UNVERIFIED**). DAC_INT pull-up on DAC_DIG_1V8, never on an always-on rail. Block: host side of `blk.audio` (absent-state parts live outside the block). Variant: fit in every variant"
+mpns = ["SN74LVC2G66DCUR"]
+
+[[line]]
+line = 134
+section = "2.7"
+subsystem = "Audio"
+function = "I2S series-resistor footprints at the DAC end and at the RP2354A tap branch (G2, G4, G21)"
+part = "0 Ω 0402 (Yageo RC0402JR-070RL class), value at bring-up"
+qty = "~16"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "At the DAC end of SDO0–SDO2, SCLK, LRCK, DSD clock, DSDA L/R (8) and at the start of the RP2354A tap branch (8, stub ≤ 1 mm, PCB-A-12). With 0 Ω fitted the hardware is unchanged; a series value bounds injection into an unpowered DAC if bring-up shows it (driver rule stays: park I2S low before DAC_DIG_1V8 drops, power tree §5). RP2350 FT GPIO absolute maximum is 3.63 V with IOVDD = 0 V (RP2350 datasheet), so 1.8 V taps into an unpowered RP2354A stay inside it if the taps use GPIO0–GPIO25 (FT), never GPIO26–29 (pinout v1 G4 confirms it); injection current into an unpowered FT pad is not specified (**UNVERIFIED**). Blocks: host side of `blk.audio`, `blk.rp2354`. Variant: fit (0 Ω) in every variant"
+
+[[line]]
+line = 135
+section = "2.7"
+subsystem = "Interfaces"
+function = "Logic gate: MCLK interlock (G3)"
+part = "TI SN74LVC1G57DCKR (the line 98 part) wired as a 2-input AND (SCES414P p. 8)"
+qty = "1"
+status = "Proposed (RFC 0014)"
+driver = "none"
+second_source = "Nexperia 74LVC1G57GW (line 98)"
+notes = "**G3:** VCC vcca1v8_pmu; inputs `AUDIO_LN_EN` and DAC_DIG_1V8; output to the TPS7A2031 EN only (the VA LDOs and TPS62840 keep `AUDIO_LN_EN`): MCLK_3V1 cannot rise without the DAC's VL, and falls with it (TPS7A20 smart pull-down). The dividers' MCLK_1V8 LDO (line 29) takes DAC_DIG_1V8 on its EN directly, so neither the oscillators nor the dividers run without the DACs' VL (ADR 0019). Schmitt inputs; Ioff covers a powered-down side. The 1G58 has no plain 2-input AND (SCES415N Function Selection Table); the 1G57 does. Block `blk.mclk`. Variant: fit in every variant"
+mpns = ["SN74LVC1G57DCKR"]
+
+[[line]]
+line = 136
+section = "2.7"
+subsystem = "Power"
+function = "Current monitors: LMR33630C input (VSYS, −7 V audio rail; G11) and the display channel (TPS61160 VIN)"
+part = "TI INA236BIDDFR (address option B, 0x48–0x4B)"
+qty = "2"
+status = "Proposed"
+driver = "mainline + Debian (as line 54, `ti,ina236`)"
+second_source = "INA236AIDDFR is not usable here (its addresses are taken by line 54 or need A0 = SDA)"
+notes = "On I2C1 at **0x48** (A0 = GND) for the LMR33630C input and **0x49** (A0 = VS) for the display (option B, SBOSA81D p. 16, Table 7-1; free on I2C1; no A0 = SDA, line 54). LMR33630C input: shunt WSL1206R0200FEA 20 mΩ (Vishay doc 30100): 0.35 A at the full-scale sine (2.12 W at VSYS 6.0 V) → 2.5 mW; ≈ 1.0 A in the LDO-trip case → 20 mW (8 % of 0.25 W); full scale 4.1 A. Bus voltage ≤ 9.9 V inside the INA236 range. With line 54's audio branch this attributes the whole audio block. Display: line 54. Block `blk.current-monitors`. Variant: fit in every variant (ADR 0013 keeps the monitors)"
+mpns = ["INA236BIDDFR"]
+
+[[line]]
+line = 137
+section = "2.7"
+subsystem = "Misc"
+function = "Block measurement links (G10, G11, G12): one per block supply; the link's own two pads are its Kelvin points and the rail's flying-probe target ([ADR 0028](../adr/0028-flying-probe-targets-on-passive-pads.md))"
+part = "`full`: **H5** Vishay WSL12065L000FEA 5 mΩ 1206 ×5; **H20** Vishay WSL1206R0200FEA 20 mΩ 1206 ×7; **M** Yageo RL0603FR-070R1L 0.1 Ω 0603 ×11; **L1** Yageo RC0603FR-071RL 1.0 Ω (line 107 part) ×8; **L10** Yageo RC0603FR-0710RL 10 Ω ×4. `production`: Yageo RC1206JR-070RL (H20) and RC0603JR-070RL (M, L) 0 Ω jumpers; H5 keeps its 5 mΩ"
+qty = "35"
+status = "Proposed"
+driver = "none"
+second_source = "WSL12065L000FEA18 / WSL1206R0200FEA18 (same Vishay parts, other packaging)"
+notes = "Rule (feature blocks G12): a 0603 (or 1206 above 0.5 A) link on the block side of its switch or at its own regulator's input, shunt in `full`, 0 Ω in `production` ([RFC 0011](https://github.com/opendap-project/rfcs/blob/main/text/0011-feature-blocks-and-variants.md) rule 3, `[instrumentation] links`). Positions, values, drop and dissipation per block: power tree §4.12 (drop ≤ 1.2 % of the rail at the design current, dissipation ≤ 18 % of the part rating). Regulator feedback is taken on the load side of H5 links (RK809 FB1/FB3); the vdd_cpu link sits inside the converter's remote-sense loop (line 3), so its drop is regulated out. The H5 positions keep the 5 mΩ shunt in `production` because a 1206 jumper's current rating (≈ 2 A per Yageo's RC series, **UNVERIFIED**, data sheet not retrieved) is below vdd_cpu's 3 A. **Lands:** every WSL position (lines 43, 54, 136, 137) uses a project land drawn from the Vishay doc 30100 pad table (Rev. 23-Nov-2023, p. 2) by model and resistance range: WSL1206 2–5.9 mΩ (a 1.78, b 1.93, l 1.55 mm: the 3 mΩ gauge sense, the five 5 mΩ H5 links), WSL1206 6–200 mΩ (a 1.65, b 1.93, l 1.80: the 20 and 100 mΩ positions), WSL2010 7–500 mΩ (a 1.40, b 3.05, l 3.30), WSL2512 7–500 mΩ (a 1.65, b 3.68, l 4.06); the `production` 0 Ω jumpers take the same land. Height 0.89 mm maximum (H 0.025 ± 0.010 in). Variant: per position as above"
+
+[[line]]
+line = 138
+section = "2.7"
+subsystem = "Core"
+function = "eMMC 16 GB (production option, G17)"
+part = "Samsung KLMAG1JETD-B041"
+qty = "0 in `full` (alternate on the line 10 land)"
+status = "Proposed"
+driver = "none"
+second_source = "Micron MTFC16GAPALBH-IT"
+notes = "Same Samsung eMMC 5.1 family and B041 package suffix as line 10. Package, ball map and height **UNVERIFIED** (Samsung datasheets under NDA, as for line 10); the 153-ball eMMC ball-out is a JEDEC standard (JESD84-B51, not retrieved). Block `blk.emmc`, param `capacity_gb = 16`. Variant: `full` 32 GB (line 10); `production` open between 16 and 32 GB (BRD-037, ADR 0013)"
+mpns = ["KLMAG1JETD-B041"]
+
+[[line]]
+line = 139
+section = "2.7"
+subsystem = "Audio"
+function = "MCLK dividers, one per CS43198: divide by two (Q̅ to D, PRE̅ high, Q through 27 Ω to XTI/MCLK)"
+part = "TI SN74AUC1G74DCUR (D flip-flop with clear and preset, VSSOP-8)"
+qty = "2"
+status = "Decided ([ADR 0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md))"
+driver = "none (`fixed-clock`, or `gpio-gate-clock` with ST and `MCLK_DIV_RUN`)"
+second_source = "None with a comparable datasheet bound; the same die in YZPR and RSER (812), other lands"
+notes = "SCES537D: VCC 0.8–2.7 V; VI ≤ 3.6 V at any VCC (p. 3), so the 3.1 V oscillator drives CLK directly; Ioff. CLK → Q 1.0–1.7 ns into 15 pF (p. 4) bounds the duty at 50 ± 1.7 % (24.576 MHz) and 50 ± 1.6 % (22.5792 MHz); simulated at XTI: 45.08–54.35 %, 1.737–1.889 V high, ≤ 0.023 V low ([`sim/mclk-divider`](../../sim/mclk-divider/README.md), 20 checks). VCC on MCLK_1V8 (line 29), 100 nF each (line 140). Both CLK on the oscillator net; both CLR̅ on `MCLK_DIV_RUN` (GPIO4_C4, pinout v1 §3; 100 kΩ pull-down: dividers held at reset). One part per DAC: one output cannot hold the duty into two 10 pF pins. Layout: oscillators and dividers in one cluster, oscillator-to-divider ≤ 10 mm, each divider-to-XTI ≤ 15 mm. ≈ 4.45 mA each at 1.8 V (typical Cpd, est.). Additive phase noise and supply sensitivity are not published (**UNVERIFIED**; ADR 0019 estimates leave 55.9 / 43.0 dB under the CS43198 mask at 1 kHz / 100 kHz). Block `blk.mclk`. Variant: fit in every variant"
+mpns = ["SN74AUC1G74DCUR"]
+
+[[line]]
+line = 140
+section = "2.7"
+subsystem = "Audio"
+function = "MCLK divider passives (ADR 0019)"
+part = "33 Ω ×2 (one at each oscillator output), 27 Ω ×2 (each divider Q to its XTI), 100 kΩ ×2 (oscillator-net pull-down at the dividers; `MCLK_DIV_RUN` pull-down), 100 nF ×2 (divider VCC); MCLK_1V8 LDO input and output capacitors as the other line 29 LDOs (SBVS338H); 1 % thick film"
+qty = "6 R + 4 C"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "ADR 0019 decisions 1–3; values as simulated in `sim/mclk-divider`. Block `blk.mclk`. Variant: fit in every variant"
+
+[[line]]
+line = 141
+section = "2.7"
+subsystem = "Misc"
+function = "Pinout v1 support parts (B1, B8–B10): audio IO-bank supply link, straps, pulls, series resistors, divider"
+part = "`vccio6_1v8`: 0603 0 Ω link fitted (ferrite-bead option) and 100 nF at balls 1L4 and 1L5; 0 Ω footprints on `MCLK441_EN` and `MCLK48_EN`; MAX98357A SD_MODE select resistor 634 kΩ 1 %; `USB_OTG0_VBUSDET` divider (2 R); the pulls of pinout v1 B9 and the series parts of B10"
+qty = "≈ 9 + ≈ 44 pulls + ≈ 28 series and strap R, ≈ 10 C (est.)"
+status = "Proposed"
+driver = "none"
+second_source = "—"
+notes = "Pinout v1 §9.2. **B1:** VCCIO6 (I2S1, PDM) on its own branch of vcc_1v8; a bead replaces the 0 Ω link only if bring-up measures more than ±5 % ripple on the bank (HDG p. 32); bead part and value **UNVERIFIED**. **B8:** SD_MODE: RLARGE = 222.2 × 3.3 − 100 kΩ = 633 kΩ selects (L+R)/2 from a 3.3 V ball (MAX98357A Rev 11 p. 17, Table 6), and with the 92–108 kΩ internal pull-down SD_MODE sits at 0.40–0.50 V for 3.3 V ± 5 %, inside the 0.355–0.65 V band; the VBUS divider follows HDG p. 59 Table 2-13, and its values and the pin rating against VBUS up to 12.6 V (TPS2121 OV1 maximum, line 45) are **UNVERIFIED**. **B9:** a pull-down on every enable driven by a SoC ball and on expander P00–P06 (PCB-P-18); pull-ups ≤ 4.7 kΩ on `HAT_PD_INT_N`, `FP_HID_INT_N` and `FP_ALS_INT_N` (on FP_3V3), `ACTION_BTN_N`, `CHG_INT_N`, `USBC_INT_N`, `NFC_FD_N`, `EXP_INT_N`, `DAC_INT_N` (on DAC_DIG_1V8), `TPM_PIRQ_N` (on vcc_1v8), `CLK32K_PMIC`; 2.2 kΩ on `TPM_RST_N`; 4.7 kΩ on `RP_RUN`; `FLASH_VOL_SEL` pull-up to vcc3v3_pmu; pull-downs on `RP_IRQ`, `FP_TP_INT`, `FP_LCD_TE` and the BOOTSEL FET gate; `FP_SPI_CS_N` pull-up to FP_3V3. **B10:** 22 Ω on I2S3 SCLK and LRCK, PDM CLK0 and CLK1, SDMMC0 D0–D3, CMD and CLK, SDMMC1 CLK, eMMC CLK, and on BCLK and LRCK at the DAC (the source, HDG p. 70; the line 134 positions); 100 Ω on `SD_DET_N`; 2.2 Ω on six USB 2 lines; 120 Ω 1 % `DDR_RZQ`; 24 MHz network (2 × 10 pF C0G, line 15; 22 Ω; 1 MΩ); 100 nF on nPOR; 1 nF on SARADC VIN0–3 and 10 kΩ on VIN0; eMMC 10 kΩ on D0 and CMD and a DS pull-down (HDG pp. 16–17, 25–26, 52, 54, 59–60, 70–72). Most of these are inside the §5 estimate. Blocks: host side of each block. Variant: fit in every variant"
+
+[[line]]
+line = 142
+section = "2.7"
+subsystem = "Protection"
+function = "Battery-contact ESD (mid-cell tap, NTC) and a P+ TVS position (ADR 0020 item 6)"
+part = "TI TPD1E10B06DPYR (bidirectional, 12 pF, ±5.5 V) ×2, fitted; P+ TVS footprint, part to choose (standoff ≥ 9 V, clamp < 20 V), DNP"
+qty = "2 + 1 DNP"
+status = "Proposed"
+driver = "none"
+second_source = "onsemi ESD9B5.0ST5G (as line 74); TVS: none chosen"
+notes = "ADR 0020 item 6. Within 3 mm of each contact (**UNVERIFIED** distance, as PCB-E-01), ground at the pad (PCB-L-08, PCB-E-04); footprint field `ESD` = `battery` for the DRC rule. The contacts are reachable only with the cover off, during a replacement. The mid-cell tap is one cell, ≤ 4.45 V, under the ±5.5 V working voltage; the NTC node's maximum against 5.5 V is **UNVERIFIED** until the TS network is drawn. The power contacts sit on low-impedance nodes; the P+ TVS stays DNP until CB-07 (insertion) and CB-10 (ESD) show it is needed, and must clamp below BAT and BATP's 20 V absolute maximum. Block `blk.charger`; variant field: fitted (TVS DNP) in `full` and `production`"
+mpns = ["TPD1E10B06DPYR"]
+
+[[line]]
+line = 143
+section = "2.7"
+subsystem = "Power"
+function = "Cover detect (should; ADR 0020 item 7): an input that changes state when the back cover is lifted"
+part = "Board-edge contact pad (ENIG) for the case's actuator; 100 kΩ 1 % pull-up from 3.3 V (0402); TI TPD1E10B06DPYR"
+qty = "1 pad + 1 R + 1"
+status = "Proposed"
+driver = "mainline + Debian (`gpio-keys`, as the Action button)"
+second_source = "onsemi ESD9B5.0ST5G"
+notes = "ADR 0020 item 7. Blackbird OS syncs storage and powers off (the ADR 0017 item 3 sequence when no adapter is present) before the pack can be reached. It protects data, not safety: no safety function depends on it (T1-086). GPIO0_A6 (pinout v1 §7); actuator and its travel are case inputs. Pull-up: the RK3566 3.3 V GPIO leaks at most 10 µA (RK3568 DS V1.0 Table 3-4, Ii and Iil; the RK3566 DS 1.1 gives the same VIH 2.0 V and 16–43 kΩ pulls, Table 3-3), the TPD1E10B06 at most 100 nA (SLLSEB1G §5.6): the open input stays at 3.3 − 10.1 µA × 101 kΩ = 2.28 V, above VIH 2.0 V down to a 3.02 V supply. Block `blk.cover-detect` (should, feature blocks #50); variant field per RFC 0011: fit in `full` and `production`. Level Q2 (PCB-L-10)"
+mpns = ["TPD1E10B06DPYR"]
+
+[[line]]
+line = 144
+section = "2.7"
+subsystem = "Interfaces"
+function = "(removed: was the HAT extension switch, 2 × TI TMUXHS4412IRUAR)"
+part = "—"
+qty = "0"
+status = "Removed (RFC 0014)"
+driver = "—"
+second_source = "—"
+notes = "No PCIe or CSI-2 to the HAT"
+
+[[line]]
+line = 145
+section = "2.7"
+subsystem = "Power"
+function = "FP_3V3 current-limited switch (faceplate interface v1 ADR 0005: 200 mA budget, ≤ 0.4 A fault ceiling)"
+part = "TI TPS22950YBHR (WCSP-6 0.7 × 1.1 mm), RILIM 3.57 kΩ 1 %"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TPS22950C is not usable (ILIM range from 0.5 A, SLVSFJ2B Table 5-1)"
+notes = "From vcc3v3_sys, ON = `FP_IO_EN` (expander P00, pull-down). ILIM 0.30 A typical (Equation 1), **0.22–0.38 A** with ±26 % interpolated between TI's 2.21 kΩ and 19.2 kΩ rows and the resistor tolerance (**UNVERIFIED** at 3.57 kΩ): maximum 96 % of 0.4 A, minimum above the 200 mA budget. 62 mΩ max at 3.3 V; reverse-current blocking; QOD 150 Ω; auto-retry. Capacitance on the faceplate ≤ 10 µF (faceplate interface §2.2) inside its soft start: 10 µF × 3.3 V / 320 µs (tR typical, §7.6) = 0.10 A of inrush, below the 0.22 A minimum limit. Block `blk.fp-connector`"
+mpns = ["TPS22950YBHR"]
+
+[[line]]
+line = 146
+section = "2.7"
+subsystem = "Power"
+function = "FP_1V8, MIC_1V8 and FP_VCI current-limited switches (faceplate interface v1 ADR 0005: ≤ 0.2 A each)"
+part = "TI TPS22945DCKR (SC70-5)"
+qty = "3"
+status = "Proposed"
+driver = "none"
+second_source = "MIC_1V8: TPS22946YZPR, CL low, 70–120 mA characterised at 1.8 V (SLVS984B §6.5)"
+notes = "Current limit **100–200 mA** (SLVS832D §7.5, VIN 3.3 V), 10 ms blanking, 80 ms auto-restart, active-high ON, 1.62–5.5 V: maximum = 100 % of the 0.2 A ceiling; minimum = the FP_1V8 and FP_VCI budgets (100 mA) and 5 × the MIC_1V8 budget. Limit at 1.8 V and 2.8 V **UNVERIFIED** (TI specifies 3.3 V only). rON ≤ 1.1 Ω at 1.8 V (110 mV at 100 mA). FP_1V8 from vcc_1v8, ON = `FP_IO_EN`; MIC_1V8 from vcc_1v8, ON = `MIC_EN`; FP_VCI between RK809 LDO4 and contact 44, ON = `FP_IO_EN` (line 99). Outputs: 1 µF 6.3 V X5R 0201 (GRM033R60J105MEA2D) on FP_1V8_SRC and MIC_1V8, 0.41 µF effective against ≥ 0.1 µF (SLVS832D §9.1.5). No output discharge and no reverse-current blocking (SLVS832D §9.1.3): a 10 kΩ discharge resistor on each output (τ ≤ 47 ms with the faceplate's ≤ 4.7 µF; 0.18 mA at 1.8 V, 0.28 mA at 2.8 V while on), and Blackbird OS opens each switch before its source rail goes down (FP_VCI before LDO4, FP_1V8 and MIC_1V8 before vcc_1v8 in suspend). Blocks `blk.fp-connector`, `blk.mic-main`, `blk.fp-display`"
+mpns = ["TPS22945DCKR"]
+
+[[line]]
+line = 147
+section = "2.7"
+subsystem = "Core"
+function = "vdd_cpu buck passives (line 3; ADR 0026 items 3–5)"
+part = "Input per VIN pin (2): GRM188R60J476ME15D 47 µF 6.3 V X5R 0603 + 100 nF 0201; converter-side output 1 × 22 µF 6.3 V 0603 (the SoC carries 3 × 22 µF + 2 × 4.7 µF, §5); compensation RZ 82.5 Ω 1 %, CC 5.6 nF C0G 0402 (GRM1555C1H562JE01D), CC2 22 pF C0G; EN 51 kΩ from vcc3v3_pmu + 100 nF 0201; PG 100 kΩ pull-up to vcca1v8_pmu; net ties for VOSNS and GOSNS at the SoC capacitor; test pads PG and VOS"
+qty = "7 C + 3 R + 2 NT + 2 TP"
+status = "Proposed (ADR 0026)"
+driver = "none"
+second_source = "—"
+notes = "Effective values by the DC-bias method: 47 µF 0603 8.65 µF at 3.8 V against 5 µF per VIN pin (SLVSGC5E p. 9); output 45.7 µF at 1.1 V (4 × 10.25 + 2 × 2.37 µF) against 40 µF (p. 9) and the 44.5 µF Eq. 15 asks at RZ 82.5 Ω; one 22 µF sits at the SoC (load ≥ 2 × device, p. 54). CC from Eq. 24 with the inner-loop bandwidth at 116.9 µF (97.4 µF nominal + 20 %): 5.16 nF; CC2 per p. 48. Compensation to GOSNS, never PGND (p. 54). Sourcing check (T1-029) of the GRM188R60J476ME15D: passed, 2026-10-28. Every variant"
+
+[[line]]
+line = 148
+section = "2.7"
+subsystem = "Power"
+function = "Radio PDn hold translator (`WL_PDN_HOLD`, expander P07 3.3 V → module PDn on `vcc1v8_wl`)"
+part = "TI SN74AXC1T45DCKR"
+qty = "1"
+status = "Proposed"
+driver = "none"
+second_source = "TI TXU0202 family (as line 96)"
+notes = "A = expander 3.3 V, B = `vcc1v8_wl`, DIR high; PDn holds through suspend (GPIO2_B7 loses its state in Rockchip's standby, HDG p. 35, and stays a spare); with the radio rail off the B port is unpowered and Ioff protects it (SCES882E; pinout v1 P07). Line 96 is the faceplate's own translator. Block `blk.radio`; every variant that fits the radio"
+mpns = ["SN74AXC1T45DCKR"]
+
+[[unlisted]]
+mpn = "BAT54J,115"
+reason = "TPS2121 OVx forcing diode: a capture choice in the BAT54 family of line 78 (generator parts.py, D_BAT54J)"

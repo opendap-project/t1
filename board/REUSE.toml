@@ -50,7 +50,7 @@ SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
 
 [[annotations]]
-path = ["blocks/*.py", "blocks/tests/*.py", "interfaces/*/tests/*.py", "power/tests/*.py"]
+path = ["blocks/*.py", "blocks/tests/*.py", "hardware/bom/*.py", "hardware/bom/tests/*.py", "interfaces/*/tests/*.py", "power/tests/*.py"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"

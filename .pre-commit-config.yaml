@@ -138,6 +138,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(hardware/bom/|hardware/variants/|hardware/t1-main-board/.*\.kicad_sch)
+      - id: board-generator-golden
+        name: main board generator reproduces its golden (unittest, pinned libs)
+        entry: python3 -m unittest discover -s board/hardware/t1-main-board/generator/tests
+        language: system
+        pass_filenames: false
+        files: ^(board/(hardware/|power/|interfaces/|component\.toml)|interfaces/)
+      - id: board-studies-tests
+        name: board BGA escape and floorplan study tests (unittest)
+        entry: sh -c 'python3 -m unittest discover -s board/hardware/studies/bga-escape/tests && python3 -m unittest discover -s board/hardware/studies/floorplan/tests'
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/studies/(bga-escape|floorplan)/|docs/specs/floorplan-v1\.md)
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

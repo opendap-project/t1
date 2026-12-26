@@ -9,7 +9,7 @@ from draw import corner_notes
 from sexpr import n, q
 from sch import uid
 
-# Power tree v0.6 (§2 tree, §3 rail table, §4.12 links) for the rails drawn so far.
+# Power tree v0.12 (§2 tree, §3 rail table, §4.12 links) for the rails drawn so far.
 RAIL_ROWS = [
     ["USBC_VBUS", "5-12 V", "USB-C sink; eFuse #C source (blk.usb-vbus-out)", "PD contract; USB_SRC_ON", "TPS2121 IN1, FUSB302B", "PWR_VBUS", "eFuse #C IMON"],
     ["HAT_5V", "5 V", "HAT port: eFuse #A source, or a source HAT", "HAT5V_EN (TCPM)", "TPS2121 IN2, FUSB302B01", "PWR_HAT5V", "eFuse #A IMON"],

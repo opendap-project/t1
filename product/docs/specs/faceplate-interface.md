@@ -121,10 +121,10 @@ Budgets are continuous maxima for the whole faceplate, at about 70 % of the dera
 
 | Rail | Contacts | Voltage | Faceplate budget | Fault ceiling (body) | Body source today | Capacitance on the faceplate | Notes |
 |---|---|---|---|---|---|---|---|
-| FP_3V3 | 42, 43 | 3.3 V | 200 mA | ≤ 0.4 A | TPS22919 from vcc3v3_sys, `FP_IO_EN` | ≤ 10 µF | Identity and HID controller, touch, ALS, logic, the microphone privacy indicator. One contact open still keeps 200 mA at the 0.2 A rating |
-| FP_1V8 | 41 | 1.8 V | 100 mA | ≤ 0.2 A | TPS22919 from vcc_1v8, `FP_IO_EN` | ≤ 4.7 µF | Panel IOVCC, translators. Follows vcc_1v8, which is off in suspend |
-| MIC_1V8 | 40 | 1.8 V | 20 mA | ≤ 0.2 A | TPS22919 from vcc_1v8, `MIC_EN` | ≤ 4.7 µF | Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power (BRD-027, Draft) |
-| FP_VCI | 44 | 2.8 V default; the faceplate's overlay may set 0.6–3.4 V (RK809 LDO4 range) | 100 mA | ≤ 0.2 A | RK809 LDO4 | ≤ 4.7 µF | Panel analog supply |
+| FP_3V3 | 42, 43 | 3.3 V | 200 mA | ≤ 0.4 A | TPS22950 (current limit 0.22–0.38 A) from vcc3v3_sys, `FP_IO_EN` | ≤ 10 µF | Identity and HID controller, touch, ALS, logic, the microphone privacy indicator. One contact open still keeps 200 mA at the 0.2 A rating |
+| FP_1V8 | 41 | 1.8 V | 100 mA | ≤ 0.2 A | TPS22945 (current limit 100–200 mA) from vcc_1v8, `FP_IO_EN` | ≤ 4.7 µF | Panel IOVCC, translators. Follows vcc_1v8, which is off in suspend |
+| MIC_1V8 | 40 | 1.8 V | 20 mA | ≤ 0.2 A | TPS22945 (current limit 100–200 mA) from vcc_1v8, `MIC_EN` | ≤ 4.7 µF | Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power (BRD-027, Draft) |
+| FP_VCI | 44 | 2.8 V default; the faceplate's overlay may set 0.6–3.4 V (RK809 LDO4 range) | 100 mA | ≤ 0.2 A | RK809 LDO4 through a TPS22945 (current limit 100–200 mA), `FP_IO_EN` | ≤ 4.7 µF | Panel analog supply |
 | BL_LEDA | 46 | String voltage, ≤ 30 V in every state (§2.3) | 60 mA full scale | ≤ 0.2 A | TPS61169 boost | — | String anode |
 | BL_LEDK | 45 | ≈ 0.2 V (feedback) | as BL_LEDA | as BL_LEDA | TPS61169 feedback | — | String cathode only |
 
@@ -463,7 +463,7 @@ Values are given in the T1 coordinate system (T1-021: origin at the device centr
 
 ## 9. Conformance
 
-The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 quality level at which it becomes mandatory; a faceplate's build declares its target level and passes every row at or below it. Fixtures: `faceplate-emu` (UHID) at L1; a reference body or a faceplate test fixture with per-rail current measurement at L3 and above.
+The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 quality level at which it becomes mandatory; a faceplate's build declares its target level and passes every row at or below it. Fixtures, by verification level ([RFC 0018](https://github.com/opendap-project/rfcs/blob/main/text/0018-digital-thread.md) §7): `faceplate-emu` (UHID) on the virtual T1 at V2; a faceplate test fixture with per-rail current measurement on dev-kit hardware at V3, or a reference body on the T1 prototype at V4.
 
 | ID | Level | Area | Test | Pass |
 |---|---|---|---|---|
@@ -482,7 +482,7 @@ The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 qua
 | FI-P01 | Q1 | Protocol | HID descriptor at 0x2C, register 0x0001 | 30 bytes, `wHIDDescLength` 30, `bcdVersion` 0x0100 |
 | FI-P02 | Q1 | Protocol | Report descriptor | Parses (kernel and `hid-tools`); collections and report IDs per §4.2; identity collection present |
 | FI-P03 | Q1 | Protocol | Usages | Only core-set usages on pages 0x0C and 0x01, and page 0xFF00; nothing else |
-| FI-P04 | Q1 | Protocol | Each declared control | The declared Linux event, once per action (L1 through UHID, L3 on real `i2c-hid`) |
+| FI-P04 | Q1 | Protocol | Each declared control | The declared Linux event, once per action (V2 through UHID on the virtual T1; real `i2c-hid` at V3 on dev-kit hardware and at V4 on the T1 prototype) |
 | FI-P05 | Q1 | Protocol | RESET | Acknowledged within 50 ms with a zero-length input report |
 | FI-P06 | Q1 | Protocol | Ready after power-up; resume with SET_POWER ON only, no RESET | Descriptor readable ≤ 20 ms; reports flow after resume |
 | FI-P07 | Q1 | Protocol | Interrupt behaviour | Level low while a report is pending, released after it is read; no assertion without a report |

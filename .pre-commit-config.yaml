@@ -168,6 +168,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^((board|product|faceplates/touch)/(docs/requirements/requirements\.toml|verification/))
+      - id: touch-blocks-valid
+        name: touch faceplate block records valid (odw variant catalog --check)
+        entry: odw variant catalog faceplates/touch/blocks --check
+        language: system
+        pass_filenames: false
+        files: ^faceplates/touch/blocks/
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

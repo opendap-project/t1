@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import glob
 import os
+import posixpath
 import sys
 import tomllib
 import types
@@ -321,6 +322,7 @@ def build(proj, api):
         akids["hpa-rails"].child(akids[k], 0, 0, w=50.8)
     for k in blocks_audio.BAL_KIDS:
         akids["hpa-bal"].child(akids[k], 0, 0, w=50.8)
+    block_folders(root, (power, inter))
     proj.resolve()
     proj.apply_aliases()
     auto_sides(proj, root, soc, [ddr, emmc])
@@ -397,13 +399,26 @@ def zone_patterns(proj):
     for s in proj.sheets:
         for pl in s.placed:
             units[pl.ref] = units.get(pl.ref, 0) + 1
-    for s, zs in sorted(zones_of.items(), key=lambda kv: kv[0].name):
+    for s, zs in sorted(zones_of.items(), key=lambda kv: kv[0].key):
         for ref in sorted({pl.ref for pl in s.placed if not pl.ref.startswith("#")}):
             sep = ("-", ".") if units[ref] > 1 else ("-",)    # a unit of a multi-unit part: `U1101.Codec-…`
             for z in sorted(zs):
                 for head in ("Net-(", "unconnected-("):
                     out.setdefault("ZONE_" + z, []).extend(head + ref + c + "*" for c in sep)
     return out
+
+
+def block_folders(root, overviews):
+    """Each block on the root keeps its sheet and every sheet under it in a folder named after the block's sheet
+    (charger/charger.kicad_sch, charger/charger-core.kicad_sch); the root and the overviews stay at the top. A
+    sheet's uuids derive from its file's name, so the folder changes only where the files are."""
+    def tree(s):
+        return [s] + [d for cs in s.children for d in tree(cs.sheet)]
+    for cs in root.children:
+        if cs.sheet not in overviews and cs.sheet.children:
+            folder = posixpath.splitext(cs.sheet.name)[0]
+            for s in tree(cs.sheet):
+                s.name = f"{folder}/{posixpath.basename(s.name)}"
 
 
 SOC_RIGHT = {"{DEBUG}", "PDM_CLK1", "PDM_DATA1"}

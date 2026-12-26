@@ -9,7 +9,7 @@ power_domain = "RK809-5 sequence (power tree §6.1); vdd_cpu from `blk.vdd-cpu`"
 measure = "VSYS channel; link #2 (H5) on vdd_logic at the BUCK1 output and link #1 on vdd_cpu (`blk.vdd-cpu`); the SoC draw is a bring-up item (T1-039)"
 absent_state = "Not applicable: no variant of this board omits the SoC. A different SoC is a different H0/H1 board (RFC 0011 §3)"
 software = "Mainline `rk3566.dtsi` (H0); board devicetree (H1)"
-sheet = "soc.kicad_sch"
+sheet = "soc/soc.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

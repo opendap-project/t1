@@ -10,7 +10,7 @@ power_domain = "Source of VSYS. Ship FET (line 120) removes the pack"
 measure = "INA236 VSYS channel (10 mΩ, ≥ 1 W, line 54); BQ25798 ADC; flying-probe targets on VBUS_CHG, VSYS, VBAT, the pack side of the fuse and BAT (the insertion measurement, CB-07, PCB-L-09): a passive's pad on each net (PCB-T-02, ADR 0028)"
 absent_state = "Not applicable (never omitted). Battery absent (pack out, contacts open): with no adapter the BQ25798 is unpowered and the ship FET off, so a pack inserted later meets a soft start (ADR 0020 item 6); with an adapter, the BQ25798 keeps SYS regulated, sees the missing NTC, stops charging and reports no battery. Bring-up: a bench terminal board with the pack's pad layout, wired to a bench supply or a protected 2S pack, presses on the same contacts (ADR 0020 item 9); TS window follows the pack NTC"
 software = "`charger` node (the BQ25798); `ti,bq25798`, `ti,bq25792` (DKMS); board description `power` section"
-sheet = "charger.kicad_sch"
+sheet = "charger/charger.kicad_sch"
 level = "— / Q1 (Q0 for the battery path: contacts, fuse, ship FET, margins; PCB-L-04 to L-09)"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

@@ -8,7 +8,7 @@ power_domain = "OPA1622 EN per group (shutdown 5 µA per channel); the rails are
 measure = "One link per group on each rail branch (#7, #8 for 3.5 mm; #9, #10 for 4.4 mm), for idle and loaded current per group"
 absent_state = "EN pulled low; a disabled OPA1622 output is not high-impedance (SBOS727B §7.4.1), so a group is never left fitted but unpowered while the other plays from the same DAC pins without the rails up; a group is left off only with its jack, as its output module (#51, #52); mute shunt footprints DNP (line 100)"
 software = "Part of the card's DAPM widgets; output selection follows jack detection (BRD-052)"
-sheet = "hpa-se.kicad_sch"
+sheet = "audio/hpa-se.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

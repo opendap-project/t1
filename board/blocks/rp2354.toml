@@ -10,7 +10,7 @@ power_domain = "RP_3V3 and RP_IOVDD_1V8 (2 × TPS22916C, `RP_PWR_EN`; default an
 measure = "Links #21 (RP_3V3) and #30 (RP_IOVDD_1V8)"
 absent_state = "Unfitted or off: the I2S taps reach FT pins only (G4); UART0 TX from the SoC parked; IRQ pulled down on the host side (`blk.soc-vccio-b`, \"no wake\"); RUN open drain with 4.7 kΩ to RP_IOVDD_1V8; BOOTSEL (QSPI_SS, on RP_3V3) pulled low only through an N-FET whose gate is a 1.8 V ball with a pull-down on the host side (pinout v1 C6, line 35)"
 software = "`uart0` node (mainline: the coprocessor link); Flashed from Blackbird OS (BRD-015); serial node on UART0; description component"
-sheet = "rp2354.kicad_sch"
+sheet = "rp2354/rp2354.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

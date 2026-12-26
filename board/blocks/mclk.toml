@@ -8,7 +8,7 @@ power_domain = "`AUDIO_LN_EN` AND DAC_DIG_1V8 (oscillators), DAC_DIG_1V8 (divide
 measure = "Links 27 (TPS7A2031 input) and 36 (MCLK_1V8 LDO input), power tree §4.12"
 absent_state = "Both ST pins pulled down (outputs tri-stated); `MCLK_DIV_RUN` pulled down (dividers held). Neither the oscillators nor the dividers can run without DAC_DIG_1V8, so no clock reaches an unpowered XTI (line 135); with MCLK_3V1 off and an ST line high, the 3.3 V logic drives an unpowered oscillator (pull-down, series footprint and ordering rule; ST rating **UNVERIFIED**, pinout O11)"
 software = "`fixed-clock` nodes gated by GPIO (`gpio-gate-clock` with ST and `MCLK_DIV_RUN`), selected by the card driver per rate family; the CS43198 still sees 22.5792 or 24.576 MHz"
-sheet = "mclk.kicad_sch"
+sheet = "audio/mclk.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

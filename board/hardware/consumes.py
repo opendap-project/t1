@@ -110,8 +110,8 @@ def dir(name):  # noqa: A001  the module's one question: consumes.dir("libs"), c
 
 
 def core_kicad(module):
-    """A module of tools' core/kicad (sexpr, sexpr_write, kicadcli) from the pinned tools checkout, loaded from
-    its file under a private name: the board's own modules of the same name are never shadowed."""
+    """A module of tools' core/kicad (sexpr, sexpr_write, kicadcli, sheettree) from the pinned tools checkout,
+    loaded from its file under a private name: the board's own modules of the same name are never shadowed."""
     import importlib.util
     path = os.path.join(dir("tools"), "core", "kicad", module + ".py")
     if not _owned(path):

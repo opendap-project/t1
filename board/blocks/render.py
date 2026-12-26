@@ -120,13 +120,20 @@ def variant_states():
 
 
 def sheet_blocks():
+    """{block ID: its sheet's path in the project} for every sheet the root reaches whose title block names a
+    block (a block drawn over sub-sheets keeps them in a folder of its own; tools' core/kicad/sheettree.py walks
+    them)."""
+    sys.path.insert(0, os.path.join(BOARD, "hardware"))
+    try:
+        import consumes
+    finally:
+        sys.path.pop(0)
     out = {}
-    for f in sorted(os.listdir(SHEETS)):
-        if f.endswith(".kicad_sch"):
-            with open(os.path.join(SHEETS, f), encoding="utf-8") as fh:
-                m = re.search(r'\(comment 1 "(blk\.[a-z0-9-]+)"\)', fh.read())
-            if m:
-                out[m.group(1)] = f
+    for f in consumes.core_kicad("sheettree").files(os.path.join(SHEETS, "t1-main-board.kicad_sch")):
+        with open(os.path.join(SHEETS, f), encoding="utf-8") as fh:
+            m = re.search(r'\(comment 1 "(blk\.[a-z0-9-]+)"\)', fh.read())
+        if m:
+            out[m.group(1)] = f
     return out
 
 

@@ -36,14 +36,14 @@ def draw_power(s):
         x, y = 279.4 + lvl * 12.7, 38.1 + i * 20.32
         pos.append((x, y))
         s.add(f"(rectangle (start {n(x)} {n(y)}) (end {n(x + 55.88)} {n(y + 12.7)}) (stroke (width 0) (type solid)) "
-              f"(fill (type none)) (uuid {q(uid(s.name, 'pbox', a))}))")
+              f"(fill (type none)) (uuid {q(uid(s.key, 'pbox', a))}))")
         s.text(a, x + 2.54, y + 5.08)
         s.text(b, x + 2.54, y + 10.16)
         if parent is not None:
             px, py = pos[parent]
             s.add(f"(polyline (pts (xy {n(px + 6.35)} {n(py + 12.7)}) (xy {n(px + 6.35)} {n(y + 6.35)}) "
                   f"(xy {n(x)} {n(y + 6.35)})) (stroke (width 0) (type solid)) "
-                  f"(fill (type none)) (uuid {q(uid(s.name, 'parrow', i))}))")
+                  f"(fill (type none)) (uuid {q(uid(s.key, 'parrow', i))}))")
     corner_notes(s, [
         "1. Rail names are the power tree's; every power symbol on every sheet names one (CRAFT-84, -85).",
         "2. Only the rails of the blocks drawn so far are listed; the rest join with their blocks.",

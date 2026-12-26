@@ -10,7 +10,7 @@ power_domain = "vcc3v3_wl from a TPS22916C (line 50), vcc1v8_wl following it; bo
 measure = "Links 11 (vcc3v3_wl) and 12 (vcc1v8_wl), power tree §4.12"
 absent_state = "Module unfitted or off: PDn pulled low; host-wake lines pulled to \"no wake\"; SDIO and UART lines with SoC pulls and parked low before VBAT is removed (module sequencing **UNVERIFIED**: datasheet not retrieved)"
 software = "`sdmmc1` node (mainline: Wi-Fi on SDIO); `nxpwifi` on SDMMC1 (DKMS until 7.3), `btnxpuart` serdev node (DKMS); iwd and BlueZ"
-sheet = "radio.kicad_sch"
+sheet = "radio/radio.kicad_sch"
 level = "— / Q1 (Q2 items PCB-R-04, PCB-R-05)"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

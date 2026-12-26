@@ -5,7 +5,6 @@ Run: python3 -m unittest discover -s board/power/tests
 
 from __future__ import annotations
 
-import glob
 import os
 import re
 import sys
@@ -16,6 +15,11 @@ sys.path.insert(0, os.path.join(BOARD, "hardware", "t1-main-board", "generator")
 
 import powerdata  # noqa: E402
 
+sys.path.insert(0, os.path.join(BOARD, "hardware"))
+import consumes  # noqa: E402  board/hardware: the releases the board pins
+
+sheettree = consumes.core_kicad("sheettree")   # the sheets the root reaches, block folders included
+
 PROJECT = os.path.join(BOARD, "hardware", "t1-main-board")
 POWER_TREE = os.path.join(BOARD, "docs", "specs", "power-tree.md")
 POWER_SYMBOL = re.compile(r'\(lib_id "power:(?:VCC|GND)"\).*?\(property "Value" "([^"]*)"', re.S)
@@ -23,8 +27,8 @@ POWER_SYMBOL = re.compile(r'\(lib_id "power:(?:VCC|GND)"\).*?\(property "Value" 
 
 def schematic_rails():
     names = set()
-    for path in glob.glob(os.path.join(PROJECT, "*.kicad_sch")):
-        with open(path, encoding="utf-8") as fh:
+    for rel in sheettree.files(os.path.join(PROJECT, "t1-main-board.kicad_sch")):
+        with open(os.path.join(PROJECT, rel), encoding="utf-8") as fh:
             names.update(POWER_SYMBOL.findall(fh.read()))
     return names
 

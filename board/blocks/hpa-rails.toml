@@ -10,7 +10,7 @@ power_domain = "TPS65131 ENP; LMR33630C EN through its level shifter; LDO EN/UV"
 measure = "INA236 0x48 on the LMR33630C VIN (VSYS) and 0x41 on the VSYS_LV audio branch (TPS65131); links #7–#10 on the ±6 V branches of the two groups"
 absent_state = "Both enables pulled low on the host side (`blk.soc-vccio-b`, PCB-A-13); LDO EN/UV low; OPA1622 EN low first"
 software = "Regulators with `enable-gpios` and fixed delays, consumed by the output nodes"
-sheet = "hpa-rails.kicad_sch"
+sheet = "audio/hpa-rails.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

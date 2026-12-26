@@ -8,7 +8,7 @@ power_domain = "Its children's switches; off in suspend (power tree §6.5)"
 measure = "INA236 audio channels 0x41 (VSYS_LV branch) and 0x48 (LMR33630C VIN)"
 absent_state = "Not omitted in any product variant (T1-040). Unpowered: every enable pulled to off (PCB-A-13 [Q1]); I2S SDO lines parked low before power-down (power tree §5) and isolated from the unpowered DACs by hardware (line 133, G2)"
 software = "`sound` node (the card); `simple-audio-card` or audio-graph card (board devicetree); `cc.opendap.Blackbird.Hw.Audio.Dac`, `.Output`; description `audio` and `outputs` sections"
-sheet = "audio.kicad_sch"
+sheet = "audio/audio.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

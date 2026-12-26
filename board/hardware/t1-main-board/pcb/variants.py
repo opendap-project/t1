@@ -9,9 +9,14 @@ exactly the schematic's data, so a rerun with the same inputs writes the same by
 
 from __future__ import annotations
 
-import glob
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import consumes  # noqa: E402  board/hardware: the releases the board pins
+
+sheettree = consumes.core_kicad("sheettree")   # the sheets a root reaches, a block's folder included
 
 
 def _close(text, i):
@@ -93,8 +98,9 @@ def write_pcb(text, data, descriptions):
 
 def apply(pcb_path, project_dir, descriptions):
     texts = []
-    for p in sorted(glob.glob(os.path.join(project_dir, "*.kicad_sch"))):
-        with open(p, encoding="utf-8") as fh:
+    root = os.path.join(project_dir, os.path.basename(pcb_path)[:-len(".kicad_pcb")] + ".kicad_sch")
+    for rel in sheettree.files(root):      # every sheet the root reaches, a block's folder included
+        with open(os.path.join(project_dir, rel), encoding="utf-8") as fh:
             texts.append(fh.read())
     data = sch_variants(texts)
     with open(pcb_path, encoding="utf-8") as fh:

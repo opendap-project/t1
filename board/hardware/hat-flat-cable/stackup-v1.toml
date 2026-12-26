@@ -1,10 +1,9 @@
 # OpenDAP T1 HAT flat cable: stack-up v1 (machine-readable).
 #
-# For the board's docs/specs/hat-flat-cable.md (BRD-013, HFC-02). v1 (2026-12-22) replaces v0
-# (stackup-v0.toml): the adhesive between L1 and the L1-L2 polyimide is 20 um instead of 13 um,
-# so the D90 pairs are drawn 85 um wide, above the fab rule set's 3 mil (76.2 um) track minimum
-# with margin for the etch, instead of v0's 72.5 um. On v0's stack a 90 ohm pair cannot be drawn
-# wider than about 81 um at any gap (odw stackup design, 2026-12-22).
+# For the board's docs/specs/hat-flat-cable.md (BRD-013, HFC-02). The adhesive between L1 and the
+# L1-L2 polyimide is 20 um, so the D90 pairs are drawn 85 um wide, above the fab rule set's 3 mil
+# (76.2 um) track minimum with margin for the etch; with a 13 um adhesive a 90 ohm pair cannot be
+# drawn wider than about 81 um at any gap (odw stackup design, 2026-12-22).
 # Every thickness and Dk is the fab's published FPC stack-ups (Stack-up for FPC page, fetched
 # 2026-10-24 and 2026-12-22): the 4-layer 0.268 mm stack, with the 20 um adhesive of the fab's
 # 2-layer 0.156 mm stack (libs kicad/stackups/pcbway-flex-2l-0.156.toml); or a stated assumption:

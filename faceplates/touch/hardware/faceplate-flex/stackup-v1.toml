@@ -1,8 +1,7 @@
 # OpenDAP T1 touch faceplate flex: stack-up v1 (machine-readable).
 #
-# For docs/specs/faceplate-flex.md (FFX-11 to FFX-17, FFX-18 to FFX-22). v1 (2026-12-24) replaces v0
-# (stackup-v0.toml) with the same layers in format v2: the coverlay is pressed onto L1, filling the gaps
-# between the traces (v0 modelled it as a conformal mask), and the adhesives are kept apart. Every thickness and
+# For docs/specs/faceplate-flex.md (FFX-11 to FFX-17, FFX-18 to FFX-22). Format v2: the coverlay is pressed
+# onto L1, filling the gaps between the traces, and the adhesives are kept apart. Every thickness and
 # Dk is the prototype fab's published standard 2-layer FPC stack-up D4, 0.156 mm (Stack-up for FPC page, fetched
 # 2026-10-24 and 2026-12-22; libs kicad/stackups/pcbway-flex-2l-0.156.toml), or a stated assumption: the
 # adhesive Dk (3.5) and the etch are not published (UNVERIFIED). DSI on L1 over the L2 ground plane.

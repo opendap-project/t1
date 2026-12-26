@@ -10,7 +10,7 @@ Faceplate controls (buttons, switches, dials) must reach Blackbird OS as standar
 ## Decision
 
 - Each faceplate exposes its controls as an **HID-over-I2C** device, read by the mainline `i2c-hid` driver. No OpenDAP kernel driver is needed.
-- Commands are **usages from the USB-IF HID Usage Tables**. The core set is defined in the [faceplate interface](../specs/faceplate-interface.md#control-commands).
+- Commands are **usages from the USB-IF HID Usage Tables**. The core set is defined in the [faceplate interface](../specs/faceplate-interface.md#43-core-set).
 - New commands go in an **OpenDAP vendor-defined usage page**, read by Blackbird OS services through `hidraw`.
 - The faceplate's HID descriptor (vendor ID, product ID, version) identifies the faceplate and its controls.
 

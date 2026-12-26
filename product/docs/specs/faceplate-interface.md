@@ -109,7 +109,7 @@ Levels are the body's: 3.3 V for the low-speed groups, 1.8 V for PDM. A faceplat
 | TP_RST#, LCD_RST# | Out | 3.3 V CMOS, active low | Board holds them low while the faceplate rails are off |
 | LCD_TE | In | 3.3 V CMOS | Pulled down on the board |
 | HID_INT#, ALS_INT# | In | Open drain, active low, 4.7 kΩ pull-up to FP_3V3 on the board | Faceplate sinks ≥ 1 mA at ≤ 0.4 V. HID_INT# is level-triggered (§4.1) |
-| LED_R, LED_G, LED_B | Out (current) | Constant-current sources, ≤ 20 mA per channel (device-tree cap), compliance up to 4.55 V | A passive LED with its cathode to faceplate ground; forward voltage ≤ 3.8 V at the declared current. The body may light it with every faceplate rail off (charging in suspend) |
+| LED_R, LED_G, LED_B | Out (current) | Constant-current sources, ≤ 17.5 mA per channel (device-tree cap), compliance up to 4.55 V | A passive LED with its cathode to faceplate ground; forward voltage ≤ 3.8 V at the declared current. The body may light it with every faceplate rail off (charging in suspend) |
 | PDM_CLK | Out | 1.8 V CMOS, about 3 MHz (pinout v1 §8.1) | The microphone declares the clock range it accepts in the description |
 | PDM_DATA | In | 1.8 V CMOS | |
 | FP_DET# | In | Ground on the faceplate (≤ 100 Ω to GND); pull-up on the board | High = no faceplate |
@@ -125,8 +125,8 @@ Budgets are continuous maxima for the whole faceplate, at about 70 % of the dera
 | FP_1V8 | 41 | 1.8 V | 100 mA | ≤ 0.2 A | TPS22945 (current limit 100–200 mA) from vcc_1v8, `FP_IO_EN` | ≤ 4.7 µF | Panel IOVCC, translators. Follows vcc_1v8, which is off in suspend |
 | MIC_1V8 | 40 | 1.8 V | 20 mA | ≤ 0.2 A | TPS22945 (current limit 100–200 mA) from vcc_1v8, `MIC_EN` | ≤ 4.7 µF | Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power (BRD-027, Draft) |
 | FP_VCI | 44 | 2.8 V default; the faceplate's overlay may set 0.6–3.4 V (RK809 LDO4 range) | 100 mA | ≤ 0.2 A | RK809 LDO4 through a TPS22945 (current limit 100–200 mA), `FP_IO_EN` | ≤ 4.7 µF | Panel analog supply |
-| BL_LEDA | 46 | String voltage, ≤ 30 V in every state (§2.3) | 60 mA full scale | ≤ 0.2 A | TPS61169 boost | — | String anode |
-| BL_LEDK | 45 | ≈ 0.2 V (feedback) | as BL_LEDA | as BL_LEDA | TPS61169 feedback | — | String cathode only |
+| BL_LEDA | 46 | String voltage, ≤ 30 V in every state (§2.3) | 60 mA full scale | ≤ 0.2 A | TPS61160 boost (open-LED threshold 25–27 V) | — | String anode |
+| BL_LEDK | 45 | ≈ 0.2 V (feedback) | as BL_LEDA | as BL_LEDA | TPS61160 feedback | — | String cathode only |
 
 Capacitance limits keep the switches' inrush within their soft start; they are provisional until measured on the M-UI module.
 
@@ -134,9 +134,9 @@ The body sets the backlight current (60 mA full scale, dimmed by scaling the ref
 
 ### 2.3 Backlight voltage against the connector rating
 
-The FH35C is rated **30 V AC rms** (Hirose FH35C catalog, edition 2013.11, p. 2, Ratings). The touch faceplate's string runs at 14–16.5 V, inside it. The fault case is not: with the TPS61169, an open string drives BL_LEDA to the over-voltage threshold, 36–39 V (SNVSA40B p. 5), and the output capacitor holds it on contact 46 after the driver shuts down. The catalog does not say whether its AC rms figure applies to DC (**UNVERIFIED**).
+The FH35C is rated **30 V AC rms** (Hirose FH35C catalog, edition 2013.11, p. 2, Ratings); the catalog does not say whether that figure applies to DC (**UNVERIFIED**). Interface v1 therefore caps **BL_LEDA at 30 V in every state, fault included**, and a faceplate's string forward voltage at **22 V** at its maximum current.
 
-Interface v1 therefore caps **BL_LEDA at 30 V in every state, fault included**, and a faceplate's string forward voltage at **22 V** at its maximum current (provisional: the chosen driver's minimum threshold less 3 V). Two ways to close it, for the board owner: a backlight driver whose maximum over-voltage threshold is at most 30 V (recommended; the BOM's alternate TPS61160 is listed with a 26 V threshold, limits and land **UNVERIFIED**), or a written DC rating of at least 40 V from Hirose, after which a later ADR may relax the cap.
+The body meets the cap with a TPS61160 boost: an open string stops at its open-LED threshold, 25 / 26 / 27 V (minimum / typical / maximum at SW, SLVS791E §6.5; board BOM line 51), so contact 46 never holds more than 27 V, and 22 V is that threshold's minimum less 3 V. The touch faceplate's string runs at 14–16.5 V. A written DC rating of at least 40 V from Hirose would let a later ADR relax the cap.
 
 ### 2.4 ESD
 
@@ -162,7 +162,7 @@ MIC_1V8 rises only while a microphone is in use.
 
 **Power-down:** the reverse. The backlight goes off first, then the panel sleeps, then FP_VCI and `FP_IO_EN` go off; the switches discharge their outputs.
 
-**Faceplate tolerance:** a faceplate works with its rails rising in any order and with any subset present, without latch-up, back-powering or drawing above its budget. In particular, FP_VCI may be present before FP_3V3 and FP_1V8 while the RK809's start-up sequence runs, because the RK809-5 OTP defaults are **UNVERIFIED**.
+**Faceplate tolerance:** a faceplate works with its rails rising in any order and with any subset present, without latch-up, back-powering or drawing above its budget. In particular, FP_VCI may be present before FP_3V3 and FP_1V8 (decision D7). The body keeps contact 44 dead until `FP_IO_EN`, whatever the RK809-5 OTP state of LDO4 (BC3), and enables the three rails together; no order between them is guaranteed.
 
 ### 2.6 Suspend and wake
 
@@ -383,7 +383,7 @@ What a faceplate carries is declared once, in its device description (system [ha
 | Backlight | `display` | String: present or none, maximum current (≤ 60 mA), forward voltage at that current (≤ 22 V) | None (an emissive display): the body keeps the backlight driver off |
 | Touch | `touch` | `resolution_x`, `resolution_y`, `contacts`; the overlay names the controller and its address | Touch input profile not offered |
 | Controls | `controls` | Per control: kind, HID usage and the Linux code it produces, semantic role, wake-capable or not, position, size, shape and tactile marks | Only the body buttons |
-| Status LED | `indicators` | Role `status`, RGB or one colour, which LED contacts are connected, maximum current per channel (≤ 20 mA), forward voltage | The body's LED driver stays off (FPT-003 requires one on the touch faceplate) |
+| Status LED | `indicators` | Role `status`, RGB or one colour, which LED contacts are connected, maximum current per channel (≤ 17.5 mA), forward voltage | The body's LED driver stays off (FPT-003 requires one on the touch faceplate) |
 | Ambient light | `sensors` | Kind `ambient-light`, the IIO device name, whether ALS_INT# is connected | Fixed brightness curve, user-set |
 | Microphone | `audio` | Per microphone: PDM, the clock range it accepts, its position; the privacy indicator tied to MIC_1V8 | Recording sources from the body only |
 | Spare GPIO | `controls` or `indicators`, by function | What GPIO0 and GPIO1 do, if anything | Inputs with pulls on the body |
@@ -547,8 +547,6 @@ All decided on 2026-10-24.
 ## 12. Open items
 
 - The pid.codes PIDs: the request, under the project's name, is the maintainers' (and, if declined, the choice of fallback).
-- FH35C DC voltage rating, and the backlight driver change (BC4).
-- The RK809 LDO4 current limit and the RK809-5 OTP defaults (BC3).
 - The highest DSI lane rate and SPI clock the connector and flex carry: measured on the M-UI module.
 - Rail capacitance limits: confirmed against the chosen current-limited switches.
 - Contact 1 side and row assignment from the Hirose drawing.

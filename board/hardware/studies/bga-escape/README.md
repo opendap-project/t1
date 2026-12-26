@@ -5,6 +5,7 @@ A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escape
 | File | What it is |
 |---|---|
 | `escape.py` | Builds the study board for one stack (`ESCAPE_STACK`: `v3` stackup v3, the default; `z8` the superseded stackup v2; `v1-10l` stackup v1). Run with KiCad's Python |
+| `escape_study/` | The study as a package: `config.py` (inputs, stacks, rules, rails, decoupling list), `grid.py` (routing grid and A*), `study.py` (the `Study` class: board, router state, the escape run), and its steps as mixins: `route.py`, `vias.py`, `planes.py`, `connect.py`, `decap.py`, `output.py` |
 | `ring.py` | The escape class of every used signal ball outside the LPDDR4X interface (core, outer, inner behind a gap, inner behind an outer pad), from the footprint's pad positions and the pinout CSV; `--check` compares the counts with pinout v1 §6. Any Python 3.11; fixture tests in `tests/` (`python3 -m unittest discover -s hardware/studies/bga-escape/tests`) |
 
 What it writes, generated and not committed (`.gitignore`): the board `bga-escape-<stack>.kicad_pcb` with its `.kicad_pro` and rule copy `.kicad_dru`, and `bga-escape-<stack>.result.json` (escaped balls per layer, via counts, decoupling ground stacks, ground clusters, joins, neck reliefs, DRC summary, and per rail its plane layers, vias, pieces and feed width at the package edge). Copper plots, when needed, are exported from the board (below) into `plots/`, also ignored.

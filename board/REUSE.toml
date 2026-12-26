@@ -44,13 +44,13 @@ SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
-path = "power/**"
+path = ["interfaces/**", "power/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
 
 [[annotations]]
-path = "power/tests/*.py"
+path = ["interfaces/*/tests/*.py", "power/tests/*.py"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"

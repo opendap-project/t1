@@ -9,6 +9,7 @@ blocks records 4-6, 37, 43; TI SCPS194F (TCA6416A), Microchip 8871F (AT24C02D), 
 from __future__ import annotations
 
 from blocks_audio import grp, ic_group, link_group, tvs_group, two_pin_box
+import pinout
 from draw import Flow, Group, corner_notes, part, prow, tp
 from sch import snap, snap_up
 
@@ -34,17 +35,15 @@ def sheets(proj):
 
 # ---------------------------------------------------------------------- blk.gpio-expander
 
-PORTS = {"P00": "FP_IO_EN", "P01": "HAT_VBUS_DISCH", "P02": "HAT5V_EN", "P03": "USB_SRC_ON", "P04": "HAPTIC_EN",
-         "P05": None, "P06": "WL_PWR_EN", "P07": "WL_PD_HOLD_N", "P10": "HP_DET_SE", "P11": "HP_DET_BAL",
-         "P12": "FP_DET_N", "P13": "FP_GPIO0", "P14": "FP_GPIO1", "P15": "EFUSE_HAT5V_FLT_N",
-         "P16": "EFUSE_5V_FLT_N", "P17": "EFUSE_VBUS_FLT_N"}
+EXPANDER = pinout.expander()   # interfaces/soc-balls/expander.toml
 
 
 def draw_expander(s, variants):
     f = Flow(s)
-    pins = dict(PORTS)
-    pins.update({"SCL": "I2C2_SCL", "SDA": "I2C2_SDA", "INT": "EXP_INT_N", "RESET": "EXP_RESET_N",
-                 "ADDR": "vcc3v3_sys", "VCCI": "vcca1v8_pmu", "VCCP": "vcc3v3_sys", "GND": "GND", "EP": "GND"})
+    e = EXPANDER
+    pins = dict(e["ports"])
+    pins.update({"SCL": f"{e['bus']}_SCL", "SDA": f"{e['bus']}_SDA", "INT": e["interrupt"], "RESET": "EXP_RESET_N",
+                 "ADDR": e["vccp"], "VCCI": e["vcci"], "VCCP": e["vccp"], "GND": "GND", "EP": "GND"})
     grp(f, lambda: ic_group(
         s, "TCA6416A at I2C2 0x21 (BOM v1 line 93)", "texas-instruments", "TCA6416ARTWR", pins,
         rows=[[("C_100n_0402", "vcca1v8_pmu", "GND"), ("C_100n_0402", "vcc3v3_sys", "GND"),

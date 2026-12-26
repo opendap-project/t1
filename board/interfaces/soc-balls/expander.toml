@@ -1,0 +1,123 @@
+# The TCA6416A I/O expander's ports (BOM v1 line 93; pinout v1 §3 "Expander lines", which gives the reason
+# for each). blk.gpio-expander reads the port nets from here; tests/test_soc_balls.py checks this file
+# against the pinout table and the generator.
+
+schema = "opendap.t1.expander/v1"
+part = "texas-instruments/TCA6416ARTWR"
+bus = "I2C2"
+address = "0x21"
+interrupt = "EXP_INT_N"
+vcci = "vcca1v8_pmu"
+vccp = "vcc3v3_sys"
+
+[[port]]
+port = "P00"
+net = "FP_IO_EN"
+direction = "out"
+default = "low (off)"
+block = "blk.fp-connector"
+
+[[port]]
+port = "P01"
+net = "HAT_VBUS_DISCH"
+direction = "out"
+default = "low (off)"
+block = "blk.hat-5v"
+
+[[port]]
+port = "P02"
+net = "HAT5V_EN"
+alias = "HAT_SRC_ON"
+direction = "out"
+default = "low (off)"
+block = "blk.hat-5v"
+
+[[port]]
+port = "P03"
+net = "USB_SRC_ON"
+direction = "out"
+default = "low (off)"
+block = "blk.usb-vbus-out"
+
+[[port]]
+port = "P04"
+net = "HAPTIC_EN"
+direction = "out"
+default = "low (off)"
+block = "blk.haptics"
+
+[[port]]
+port = "P05"
+spare = true
+direction = "out"
+default = "low (driver)"
+
+[[port]]
+port = "P06"
+net = "WL_PWR_EN"
+direction = "out"
+default = "low (radio off)"
+block = "blk.radio"
+
+[[port]]
+port = "P07"
+net = "WL_PD_HOLD_N"
+direction = "out"
+default = "low (power-down)"
+block = "blk.radio"
+
+[[port]]
+port = "P10"
+net = "HP_DET_SE"
+direction = "in"
+default = "jack switch pull-up"
+block = "blk.jack-se"
+
+[[port]]
+port = "P11"
+net = "HP_DET_BAL"
+direction = "in"
+default = "jack switch pull-up"
+block = "blk.jack-bal"
+
+[[port]]
+port = "P12"
+net = "FP_DET_N"
+direction = "in"
+default = "pull-up (absent)"
+block = "blk.fp-connector"
+
+[[port]]
+port = "P13"
+net = "FP_GPIO0"
+direction = "in/out"
+default = "pull-down"
+block = "blk.fp-connector"
+
+[[port]]
+port = "P14"
+net = "FP_GPIO1"
+direction = "in/out"
+default = "pull-down"
+block = "blk.fp-connector"
+
+[[port]]
+port = "P15"
+net = "EFUSE_HAT5V_FLT_N"
+direction = "in"
+default = "pull-up"
+block = "blk.hat-5v"
+
+[[port]]
+port = "P16"
+net = "EFUSE_5V_FLT_N"
+direction = "in"
+default = "pull-up"
+block = "blk.usb-vbus-out"
+
+[[port]]
+port = "P17"
+net = "EFUSE_VBUS_FLT_N"
+direction = "in"
+default = "pull-up"
+block = "blk.usb-vbus-out"

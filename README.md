@@ -7,6 +7,7 @@
 | [`faceplates/cassette/`](faceplates/cassette/README.md) | Cassette faceplate, inspired by cassette Walkmans |
 | [`faceplates/classic/`](faceplates/classic/README.md) | Classic faceplate, inspired by classic portable music players |
 | [`faceplates/touch/`](faceplates/touch/README.md) | Touch faceplate, the default faceplate: touch display, status LED, microphone |
+| [`interfaces/`](interfaces/README.md) | The interfaces the T1 owns, as data: the faceplate interface's contact map, rendered into the specifications that use it |
 | [`product/`](product/README.md) | Product integration of the OpenDAP T1: product requirements, the complete assembly and system simulations, built from the exports of every component |
 
 Each folder keeps its own `README.md`, `CLAUDE.md` and `REUSE.toml`; the licence texts are in `LICENSES/`. The folders came from the former `board`, `case`, `faceplate-cassette`, `faceplate-classic`, `faceplate-touch` and `t1` repositories with their history ([RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md)).

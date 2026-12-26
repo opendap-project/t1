@@ -1,0 +1,30 @@
+# The T1 faceplate interface: the connection between the T1 body and any faceplate (product faceplate interface).
+# The t1 repository owns it; its contact map is contacts.toml. The specification's prose stays in
+# product/docs/specs/faceplate-interface.md; its §1.1 table is rendered from the data here.
+
+schema = "opendap.interface/v1"
+id = "faceplate"
+name = "T1 faceplate interface"
+owner = "t1"
+revision = "1"
+pinout = "v1"
+spec = "product/docs/specs/faceplate-interface.md"
+contacts = "contacts.toml"
+
+[connector]
+body = "hirose/FH35C-51S-0.3SHW"
+contacts = 51
+pitch_mm = 0.3
+numbering = "Hirose drawing; contact 1's side and the row of each contact are on the drawing for approval (UNVERIFIED)"
+
+# The documents that carry the contact map and the role each plays.
+[[implementation]]
+side = "body"
+component = "board"
+map = "board/hardware/pinout/faceplate-host.toml"
+doc = "board/docs/specs/pinout-v1.md"
+
+[[implementation]]
+side = "faceplate"
+component = "faceplates/touch"
+doc = "faceplates/touch/docs/specs/faceplate-flex.md"

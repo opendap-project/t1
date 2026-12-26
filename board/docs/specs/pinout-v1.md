@@ -443,7 +443,7 @@ G11–G13 and G17–G19 need no SoC ball.
 
 ## 8. Faceplate contact positions on the FH35C-51S
 
-The t1 faceplate interface carries these positions (its §1.1, with the Contact, Line and Group columns only); the board nets and SoC balls stay here.
+The contact, line and group of each position are the T1's faceplate interface data ([`interfaces/faceplate/contacts.toml`](../../../interfaces/faceplate/contacts.toml), rendered in its §1.1); the board net and source of each are the board's map of it ([`hardware/pinout/faceplate-host.toml`](../../hardware/pinout/faceplate-host.toml)), which `blk.fp-connector` reads. The §8.2 table is rendered from both (`python3 interfaces/interfaces.py render`, from the t1 root).
 
 ### 8.1 Rules
 
@@ -454,6 +454,8 @@ The t1 faceplate interface carries these positions (its §1.1, with the Contact,
 - Contact numbering follows the Hirose drawing; the land pattern decides how the 0.3 mm contacts escape on the board.
 
 ### 8.2 Positions
+
+<!-- generated:faceplate-host:start -->
 
 | Contact | Line | Group | Board net | Board source |
 |---|---|---|---|---|
@@ -490,13 +492,13 @@ The t1 faceplate interface carries these positions (its §1.1, with the Contact,
 | 31 | LED_G | Status LED | `LED_G` | LP5521 G output |
 | 32 | LED_B | Status LED | `LED_B` | LP5521 B output |
 | 33 | GND | Ground | GND | — |
-| 34 | PDM_CLK | Microphone | `PDM_CLK0` | AL2 (GPIO3_D6, PDM_CLK0_M1, 1.8 V) |
+| 34 | PDM_CLK | Microphone | `PDM_CLK0_FP` | AL2 (GPIO3_D6, PDM_CLK0_M1, 1.8 V) through 22 Ω |
 | 35 | PDM_DATA | Microphone | `PDM_DATA0` | AL1 (GPIO3_D7, PDM_SDI0_M1, 1.8 V) |
 | 36 | FP_DET# | Detect | `FP_DET_N` | Expander P12 |
 | 37 | GPIO0 | Spare GPIO | `FP_GPIO0` | Expander P13 |
 | 38 | GPIO1 | Spare GPIO | `FP_GPIO1` | Expander P14 |
 | 39 | GND | Ground | GND | — |
-| 40 | MIC_1V8 | Power | `MIC_1V8` | TPS22945 (`MIC_EN`) |
+| 40 | MIC_1V8 | Power | `MIC_1V8_FP` | TPS22945 (`MIC_EN`) through link #34 |
 | 41 | FP_1V8 | Power | `FP_1V8` | TPS22945 (`FP_IO_EN`) |
 | 42 | FP_3V3 | Power | `FP_3V3` | TPS22950 (`FP_IO_EN`) |
 | 43 | FP_3V3 | Power | `FP_3V3` | as 42 |
@@ -505,6 +507,8 @@ The t1 faceplate interface carries these positions (its §1.1, with the Contact,
 | 46 | BL_LEDA | Power | `BL_LEDA` | TPS61160 output, ≤ 27 V open string |
 | 47 | Reserved | Reserved | NC | Never a logic line (next to BL_LEDA) |
 | 48–51 | Reserved | Reserved | NC | — |
+
+<!-- generated:faceplate-host:end -->
 
 Counts: 10 DSI + 21 low-speed signals + 7 power + 8 ground + 5 reserved = 51 (RFC 0001: 46 used, 5 reserved). Current per contact stays as BOM line 71 computed (FP_3V3 on two contacts, FP_VCI 0.1 A on one); the contact voltage rating for BL_LEDA is RFC 0001's open question (O8).
 

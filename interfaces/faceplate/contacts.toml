@@ -1,0 +1,269 @@
+# The T1 faceplate interface's contacts on the FH35C-51S: contact, line and group (faceplate interface §1.1).
+# The owner of the contact map: the faceplate interface §1.1 and board pinout v1 §8.2 tables are rendered from it,
+# the main board generator and the touch faceplate flex map are checked against it
+# (python3 interfaces/interfaces.py render | check).
+
+schema = "opendap.interface-contacts/v1"
+interface = "faceplate"
+
+[[contact]]
+contact = 1
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 2
+line = "DSI_D3+"
+group = "Display"
+
+[[contact]]
+contact = 3
+line = "DSI_D3−"
+group = "Display"
+
+[[contact]]
+contact = 4
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 5
+line = "DSI_D2+"
+group = "Display"
+
+[[contact]]
+contact = 6
+line = "DSI_D2−"
+group = "Display"
+
+[[contact]]
+contact = 7
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 8
+line = "DSI_D1+"
+group = "Display"
+
+[[contact]]
+contact = 9
+line = "DSI_D1−"
+group = "Display"
+
+[[contact]]
+contact = 10
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 11
+line = "DSI_D0+"
+group = "Display"
+
+[[contact]]
+contact = 12
+line = "DSI_D0−"
+group = "Display"
+
+[[contact]]
+contact = 13
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 14
+line = "DSI_CLK+"
+group = "Display"
+
+[[contact]]
+contact = 15
+line = "DSI_CLK−"
+group = "Display"
+
+[[contact]]
+contact = 16
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 17
+line = "I2C_SCL"
+group = "I2C"
+identity_core = true
+
+[[contact]]
+contact = 18
+line = "I2C_SDA"
+group = "I2C"
+identity_core = true
+
+[[contact]]
+contact = 19
+line = "SPI_SCLK"
+group = "SPI/DBI"
+
+[[contact]]
+contact = 20
+line = "SPI_MOSI"
+group = "SPI/DBI"
+
+[[contact]]
+contact = 21
+line = "SPI_MISO"
+group = "SPI/DBI"
+
+[[contact]]
+contact = 22
+line = "SPI_CS#"
+group = "SPI/DBI"
+
+[[contact]]
+contact = 23
+line = "DBI_D/C"
+group = "SPI/DBI"
+
+[[contact]]
+contact = 24
+line = "TP_INT"
+group = "Touch"
+
+[[contact]]
+contact = 25
+line = "TP_RST#"
+group = "Touch"
+
+[[contact]]
+contact = 26
+line = "LCD_RST#"
+group = "Panel"
+
+[[contact]]
+contact = 27
+line = "LCD_TE"
+group = "Panel"
+
+[[contact]]
+contact = 28
+line = "HID_INT#"
+group = "Interrupts"
+identity_core = true
+
+[[contact]]
+contact = 29
+line = "ALS_INT#"
+group = "Interrupts"
+
+[[contact]]
+contact = 30
+line = "LED_R"
+group = "Status LED"
+
+[[contact]]
+contact = 31
+line = "LED_G"
+group = "Status LED"
+
+[[contact]]
+contact = 32
+line = "LED_B"
+group = "Status LED"
+
+[[contact]]
+contact = 33
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 34
+line = "PDM_CLK"
+group = "Microphone"
+
+[[contact]]
+contact = 35
+line = "PDM_DATA"
+group = "Microphone"
+
+[[contact]]
+contact = 36
+line = "FP_DET#"
+group = "Detect"
+identity_core = true
+
+[[contact]]
+contact = 37
+line = "GPIO0"
+group = "Spare GPIO"
+
+[[contact]]
+contact = 38
+line = "GPIO1"
+group = "Spare GPIO"
+
+[[contact]]
+contact = 39
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 40
+line = "MIC_1V8"
+group = "Power"
+
+[[contact]]
+contact = 41
+line = "FP_1V8"
+group = "Power"
+
+[[contact]]
+contact = 42
+line = "FP_3V3"
+group = "Power"
+identity_core = true
+
+[[contact]]
+contact = 43
+line = "FP_3V3"
+group = "Power"
+identity_core = true
+
+[[contact]]
+contact = 44
+line = "FP_VCI"
+group = "Power"
+
+[[contact]]
+contact = 45
+line = "BL_LEDK"
+group = "Power"
+
+[[contact]]
+contact = 46
+line = "BL_LEDA"
+group = "Power"
+
+[[contact]]
+contact = 47
+line = "Reserved"
+group = "Reserved"
+note = "never a logic line (next to BL_LEDA)"
+
+[[contact]]
+contact = 48
+line = "Reserved"
+group = "Reserved"
+
+[[contact]]
+contact = 49
+line = "Reserved"
+group = "Reserved"
+
+[[contact]]
+contact = 50
+line = "Reserved"
+group = "Reserved"
+
+[[contact]]
+contact = 51
+line = "Reserved"
+group = "Reserved"

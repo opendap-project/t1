@@ -37,7 +37,9 @@ Defined by function ([RFC 0001](https://github.com/opendap-project/rfcs/blob/mai
 
 ### 1.1 Contact positions, pinout v1
 
-RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the clock. Numbering follows the Hirose drawing (contact 1's side and the top/bottom row assignment are on the drawing for approval, **UNVERIFIED**).
+RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the clock. Numbering follows the Hirose drawing (contact 1's side and the top/bottom row assignment are on the drawing for approval, **UNVERIFIED**). The contact map is data, owned by the t1 repository: [`interfaces/faceplate/contacts.toml`](../../../interfaces/faceplate/contacts.toml); this table is rendered from it (`python3 interfaces/interfaces.py render`), and `interfaces.py check` fails when this page, the board's pinout or the touch faceplate's flex map disagrees with it.
+
+<!-- generated:faceplate-contacts:start -->
 
 | Contact | Line | Group |
 |---|---|---|
@@ -89,6 +91,8 @@ RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the
 | 46 | BL_LEDA | Power |
 | 47 | Reserved | Reserved |
 | 48–51 | Reserved | Reserved |
+
+<!-- generated:faceplate-contacts:end -->
 
 Contact 47, next to BL_LEDA, stays reserved or becomes a ground; it never carries a logic line.
 

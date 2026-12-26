@@ -1,0 +1,245 @@
+# The main board's side of the faceplate interface: the board net and its source on every FH35C-51S
+# contact. The contact, line and group of each come from the T1's interface data (interfaces/faceplate/contacts.toml);
+# blk.fp-connector reads the nets from here, and board pinout v1 §8.2 is rendered from both files
+# (python3 interfaces/interfaces.py render, from the t1 root).
+
+schema = "opendap.t1.faceplate-host/v1"
+interface = "faceplate"
+connector = "hirose/FH35C-51S-0.3SHW"
+
+[[contact]]
+contact = 1
+net = "GND"
+
+[[contact]]
+contact = 2
+net = "FP_DSI_D3_P"
+source = "AR26"
+
+[[contact]]
+contact = 3
+net = "FP_DSI_D3_N"
+source = "AP26"
+
+[[contact]]
+contact = 4
+net = "GND"
+
+[[contact]]
+contact = 5
+net = "FP_DSI_D2_P"
+source = "AP27"
+
+[[contact]]
+contact = 6
+net = "FP_DSI_D2_N"
+source = "AR27"
+
+[[contact]]
+contact = 7
+net = "GND"
+
+[[contact]]
+contact = 8
+net = "FP_DSI_D1_P"
+source = "AR29"
+
+[[contact]]
+contact = 9
+net = "FP_DSI_D1_N"
+source = "AP29"
+
+[[contact]]
+contact = 10
+net = "GND"
+
+[[contact]]
+contact = 11
+net = "FP_DSI_D0_P"
+source = "AP30"
+
+[[contact]]
+contact = 12
+net = "FP_DSI_D0_N"
+source = "AR30"
+
+[[contact]]
+contact = 13
+net = "GND"
+
+[[contact]]
+contact = 14
+net = "FP_DSI_CLK_P"
+source = "1V16"
+
+[[contact]]
+contact = 15
+net = "FP_DSI_CLK_N"
+source = "1V15"
+
+[[contact]]
+contact = 16
+net = "GND"
+
+[[contact]]
+contact = 17
+net = "FP_I2C_SCL"
+source = "1T4 (GPIO3_B5, I2C3_SCL_M1)"
+
+[[contact]]
+contact = 18
+net = "FP_I2C_SDA"
+source = "1V2 (GPIO3_B6, I2C3_SDA_M1)"
+
+[[contact]]
+contact = 19
+net = "FP_SPI_SCLK"
+source = "AR2 (GPIO3_C3, SPI1_CLK_M1)"
+
+[[contact]]
+contact = 20
+net = "FP_SPI_MOSI"
+source = "AP4 (GPIO3_C1)"
+
+[[contact]]
+contact = 21
+net = "FP_SPI_MISO"
+source = "AP3 (GPIO3_C2)"
+
+[[contact]]
+contact = 22
+net = "FP_SPI_CS_N"
+source = "1U5 (GPIO3_A1, SPI1_CS0_M1)"
+
+[[contact]]
+contact = 23
+net = "FP_DBI_DC"
+source = "AR10 (GPIO3_A2)"
+
+[[contact]]
+contact = 24
+net = "FP_TP_INT"
+source = "AP6 (GPIO3_B3)"
+
+[[contact]]
+contact = 25
+net = "FP_TP_RST_N"
+source = "1U3 (GPIO3_B4)"
+
+[[contact]]
+contact = 26
+net = "FP_LCD_RST_N"
+source = "1V3 (GPIO3_A7)"
+
+[[contact]]
+contact = 27
+net = "FP_LCD_TE"
+source = "AR7 (GPIO3_B0)"
+
+[[contact]]
+contact = 28
+net = "FP_HID_INT_N"
+source = "1P18 (GPIO0_A0, PMUIO1, wake)"
+
+[[contact]]
+contact = 29
+net = "FP_ALS_INT_N"
+source = "AR6 (GPIO3_B2)"
+
+[[contact]]
+contact = 30
+net = "LED_R"
+source = "LP5521 R output"
+
+[[contact]]
+contact = 31
+net = "LED_G"
+source = "LP5521 G output"
+
+[[contact]]
+contact = 32
+net = "LED_B"
+source = "LP5521 B output"
+
+[[contact]]
+contact = 33
+net = "GND"
+
+[[contact]]
+contact = 34
+net = "PDM_CLK0_FP"
+source = "AL2 (GPIO3_D6, PDM_CLK0_M1, 1.8 V) through 22 Ω"
+
+[[contact]]
+contact = 35
+net = "PDM_DATA0"
+source = "AL1 (GPIO3_D7, PDM_SDI0_M1, 1.8 V)"
+
+[[contact]]
+contact = 36
+net = "FP_DET_N"
+source = "Expander P12"
+
+[[contact]]
+contact = 37
+net = "FP_GPIO0"
+source = "Expander P13"
+
+[[contact]]
+contact = 38
+net = "FP_GPIO1"
+source = "Expander P14"
+
+[[contact]]
+contact = 39
+net = "GND"
+
+[[contact]]
+contact = 40
+net = "MIC_1V8_FP"
+source = "TPS22945 (`MIC_EN`) through link #34"
+
+[[contact]]
+contact = 41
+net = "FP_1V8"
+source = "TPS22945 (`FP_IO_EN`)"
+
+[[contact]]
+contact = 42
+net = "FP_3V3"
+source = "TPS22950 (`FP_IO_EN`)"
+
+[[contact]]
+contact = 43
+net = "FP_3V3"
+source = "as 42"
+
+[[contact]]
+contact = 44
+net = "FP_VCI"
+source = "RK809 LDO4 through a TPS22945 (`FP_IO_EN`)"
+
+[[contact]]
+contact = 45
+net = "BL_LEDK"
+source = "TPS61160 FB side"
+
+[[contact]]
+contact = 46
+net = "BL_LEDA"
+source = "TPS61160 output, ≤ 27 V open string"
+
+[[contact]]
+contact = 47
+
+[[contact]]
+contact = 48
+
+[[contact]]
+contact = 49
+
+[[contact]]
+contact = 50
+
+[[contact]]
+contact = 51

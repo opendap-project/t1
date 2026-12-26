@@ -3,10 +3,14 @@ blk.fp-backlight (#23), blk.fp-controls (#24) and blk.mic-main (#26).
 
 Sources: t1 faceplate interface v1 and t1 ADR 0005 (supply classes and fault ceilings); BOM v1
 lines 51-53, 71, 75, 145, 146 and the v1.11 changes (BC4); power tree v0 §2, §3, §4.5; pinout v1
-§3 (Faceplate, expander P00, P12-P14) and §8.2 (contact positions); feature blocks records 21-26;
+§3 (Faceplate, expander P00, P12-P14), the faceplate interface data (interfaces/faceplate/) and the board's
+map of it (hardware/pinout/faceplate-host.toml); feature blocks records 21-26;
 TI SLVS791E (TPS61160), SLVSFJ2B (TPS22950), SLVS832D (TPS22945); the libs generator data."""
 
 from __future__ import annotations
+
+import os
+import sys
 
 from blocks_audio import grp, ic_group, link_group, two_pin_box
 from draw import Flow, Group, corner_notes, ic, part, prow, side_collector, tp
@@ -27,18 +31,15 @@ def sheets(proj):
     return conn, disp, bl, ctl, mic
 
 
-# Contacts of the FH35C-51S (pinout v1 §8.2): contact -> net (None: reserved, no-connect)
-CONTACTS = {
-    1: "GND", 2: "FP_DSI_D3_P", 3: "FP_DSI_D3_N", 4: "GND", 5: "FP_DSI_D2_P", 6: "FP_DSI_D2_N", 7: "GND",
-    8: "FP_DSI_D1_P", 9: "FP_DSI_D1_N", 10: "GND", 11: "FP_DSI_D0_P", 12: "FP_DSI_D0_N", 13: "GND",
-    14: "FP_DSI_CLK_P", 15: "FP_DSI_CLK_N", 16: "GND", 17: "FP_I2C_SCL", 18: "FP_I2C_SDA", 19: "FP_SPI_SCLK",
-    20: "FP_SPI_MOSI", 21: "FP_SPI_MISO", 22: "FP_SPI_CS_N", 23: "FP_DBI_DC", 24: "FP_TP_INT", 25: "FP_TP_RST_N",
-    26: "FP_LCD_RST_N", 27: "FP_LCD_TE", 28: "FP_HID_INT_N", 29: "FP_ALS_INT_N", 30: "LED_R", 31: "LED_G",
-    32: "LED_B", 33: "GND", 34: "PDM_CLK0_FP", 35: "PDM_DATA0", 36: "FP_DET_N", 37: "FP_GPIO0", 38: "FP_GPIO1",
-    39: "GND", 40: "MIC_1V8_FP", 41: "FP_1V8", 42: "FP_3V3", 43: "FP_3V3", 44: "FP_VCI", 45: "BL_LEDK",
-    46: "BL_LEDA", 47: None, 48: None, 49: None, 50: None, 51: None,
-}
-LOW_SPEED = [CONTACTS[c] for c in range(17, 39) if CONTACTS[c] not in ("GND",)]   # 21 lines (BOM v1 line 75)
+# Contacts of the FH35C-51S: contact -> board net (None: reserved, no-connect), from the board's map
+# (hardware/pinout/faceplate-host.toml), checked against the T1's faceplate interface data (interfaces/faceplate/)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4, "interfaces"))
+import interfaces  # noqa: E402  (t1 interfaces/interfaces.py: the faceplate contact map and its checks)
+
+CONTACTS = interfaces.host_nets()
+GROUP = {c["contact"]: c["group"] for c in interfaces.load()["contacts"]}
+LOW_SPEED = [CONTACTS[c] for c in sorted(CONTACTS)                                # 21 lines (BOM v1 line 75)
+             if GROUP[c] not in ("Display", "Ground", "Power", "Reserved")]
 LOW_SPEED_ARRAY = [n for n in LOW_SPEED if n != "FP_GPIO1"]                       # 20 lines on 5 arrays
 
 

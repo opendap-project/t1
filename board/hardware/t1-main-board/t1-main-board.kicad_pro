@@ -713,8 +713,192 @@
         "pattern": "HAT_5V"
       },
       {
+        "netclass": "PWR_AMP",
+        "pattern": "AUDIO_P7V0"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "AUDIO_N7V0"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_P6V0*"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_N6V0*"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_P6_A"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_P6_B"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_N6_A"
+      },
+      {
+        "netclass": "PWR_AMP",
+        "pattern": "*HPA_N6_B"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "DAC1_VA"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "DAC2_VA"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "DAC_VP"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "DAC_DIG_1V8"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "AUDIO_2V2"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "MCLK_3V1"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "MCLK_1V8"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "*DAC?_VA_IN"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "*MCLK3V1_IN"
+      },
+      {
+        "netclass": "PWR_AUDIO",
+        "pattern": "*MCLK1V8_IN"
+      },
+      {
         "netclass": "SW_NODE",
         "pattern": "*_SW"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*DAC?_AOUT_?"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*HPS_*"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*HPB_*"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*HPSE_L"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*HPSE_R"
+      },
+      {
+        "netclass": "AUDIO_ANALOG",
+        "pattern": "*HPBAL_?_?"
+      },
+      {
+        "netclass": "AUDIO_REF",
+        "pattern": "*HPSE_REF_?"
+      },
+      {
+        "netclass": "MCLK_50SE",
+        "pattern": "*MCLK_OSC"
+      },
+      {
+        "netclass": "MCLK_50SE",
+        "pattern": "*MCLK_L"
+      },
+      {
+        "netclass": "MCLK_50SE",
+        "pattern": "*MCLK_R"
+      },
+      {
+        "netclass": "MCLK_50SE",
+        "pattern": "*DIV?_Q"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*I2S_BCLK"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*I2S_LRCK"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*I2S_SDO0"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*DAC?_SCLK"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*DAC?_LRCK"
+      },
+      {
+        "netclass": "I2S_50SE",
+        "pattern": "*DAC?_SDIN"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*USBC_DP"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*USBC_DM"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*USBC_DP_C"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*USBC_DM_C"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*HAT_USB3_DP"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*HAT_USB3_DM"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*HAT_DP_C"
+      },
+      {
+        "netclass": "USB2_90D",
+        "pattern": "*HAT_DM_C"
+      },
+      {
+        "netclass": "USB3_90D",
+        "pattern": "*HAT_USB3_SS*"
+      },
+      {
+        "netclass": "USB3_90D",
+        "pattern": "*HAT_SSTX_C_?"
+      },
+      {
+        "netclass": "MIPI_100D",
+        "pattern": "*FP_DSI_*"
       },
       {
         "netclass": "DDR_50SE",
@@ -813,46 +997,6 @@
         "pattern": "SD_D?_C"
       },
       {
-        "netclass": "USB2_90D",
-        "pattern": "*USBC_DP"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*USBC_DM"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*USBC_DP_C"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*USBC_DM_C"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*HAT_USB3_DP"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*HAT_USB3_DM"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*HAT_DP_C"
-      },
-      {
-        "netclass": "USB2_90D",
-        "pattern": "*HAT_DM_C"
-      },
-      {
-        "netclass": "USB3_90D",
-        "pattern": "*HAT_USB3_SS*"
-      },
-      {
-        "netclass": "USB3_90D",
-        "pattern": "*HAT_SSTX_C_?"
-      },
-      {
         "netclass": "RF_50SE",
         "pattern": "*WL_ANT?"
       },
@@ -863,150 +1007,6 @@
       {
         "netclass": "RF_50SE",
         "pattern": "*WL_BT_IN"
-      },
-      {
-        "netclass": "MIPI_100D",
-        "pattern": "*FP_DSI_*"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "AUDIO_P7V0"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "AUDIO_N7V0"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_P6V0*"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_N6V0*"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_P6_A"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_P6_B"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_N6_A"
-      },
-      {
-        "netclass": "PWR_AMP",
-        "pattern": "*HPA_N6_B"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "DAC1_VA"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "DAC2_VA"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "DAC_VP"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "DAC_DIG_1V8"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "AUDIO_2V2"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "MCLK_3V1"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "MCLK_1V8"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "*DAC?_VA_IN"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "*MCLK3V1_IN"
-      },
-      {
-        "netclass": "PWR_AUDIO",
-        "pattern": "*MCLK1V8_IN"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*DAC?_AOUT_?"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*HPS_*"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*HPB_*"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*HPSE_L"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*HPSE_R"
-      },
-      {
-        "netclass": "AUDIO_ANALOG",
-        "pattern": "*HPBAL_?_?"
-      },
-      {
-        "netclass": "AUDIO_REF",
-        "pattern": "*HPSE_REF_?"
-      },
-      {
-        "netclass": "MCLK_50SE",
-        "pattern": "*MCLK_OSC"
-      },
-      {
-        "netclass": "MCLK_50SE",
-        "pattern": "*MCLK_L"
-      },
-      {
-        "netclass": "MCLK_50SE",
-        "pattern": "*MCLK_R"
-      },
-      {
-        "netclass": "MCLK_50SE",
-        "pattern": "*DIV?_Q"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*I2S_BCLK"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*I2S_LRCK"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*I2S_SDO0"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*DAC?_SCLK"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*DAC?_LRCK"
-      },
-      {
-        "netclass": "I2S_50SE",
-        "pattern": "*DAC?_SDIN"
       },
       {
         "netclass": "ZONE_CORE",

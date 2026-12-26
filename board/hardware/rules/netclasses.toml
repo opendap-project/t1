@@ -16,7 +16,9 @@
 # In1.Cu..In4.Cu, L6 = B.Cu.
 # Zone classes (ZONE_<NAME>, ZONE_SHARED, end of file) are assigned to every
 # net besides its signal class (floorplan v1 §4, PCB-S-17).
-# The KiCad project's net classes are generated from this file.
+# The KiCad project's net classes are generated from this file; `patterns`
+# (KiCad net-name wildcards) assign the drawn nets to a class, and the zone
+# classes get theirs from the schematic's sheets.
 # Rules also rely on footprint references, fields, pad properties and rule
 # areas; those conventions are in README.md ("Conventions the rules rely on").
 #
@@ -31,61 +33,92 @@ name = "PWR_BAT"
 signals = "Battery contacts P+ (two contacts) through the fuse to the BQ25798 BAT pins; P- (two contacts) through the sense resistor to GND (ADR 0020)"
 design_current_a = 5.0
 constraints = ["PCB-P-01", "PCB-L-02", "PCB-L-05", "PCB-L-07"]
+patterns = ["VBAT", "*BAT_F", "*BAT_P", "BAT_N"]
 
 [[class]]
 name = "BAT_SENSE"
 signals = "Battery contacts mid-cell tap (to the BQ28Z610-R1 VC1 filter) and pack NTC (to the BQ25798 TS network), up to their series parts and ESD diodes (ADR 0020)"
 constraints = ["PCB-L-02", "PCB-L-05", "PCB-L-08", "PCB-P-17"]
+patterns = ["*BAT_MID", "*BAT_NTC"]
 
 [[class]]
 name = "PWR_VSYS"
 signals = "VSYS 6.0-8.8 V trunk from the BQ25798 SYS pins"
 design_current_a = 3.2
 constraints = ["PCB-P-02"]
+patterns = ["VSYS", "VSYS_SRC", "VSYS_AUDIO", "VSYS_P5V1"]
 
 [[class]]
 name = "PWR_VBUS"
 signals = "USB-C VBUS through the TVS2200 and the TPS2121 to the BQ25798 VBUS; outer layers only in the I/O zone (PCB-P-22)"
 design_current_a = 3.0
 constraints = ["PCB-P-03", "PCB-P-22"]
+patterns = ["USBC_VBUS", "VBUS_CHG", "*CHG_PMID"]
 
 [[class]]
 name = "PWR_5V1"
 signals = "5.1 V TPS62903 output to eFuse #D (shared limiter), #D to the eFuse #A and #C inputs, and the eFuse #C output (USB-C source); HAT_5V is PWR_HAT5V"
 design_current_a = 2.52
 constraints = ["PCB-P-04", "PCB-P-22"]
+patterns = ["*P5V1_SRC", "*P5V1_LIM"]
 
 [[class]]
 name = "PWR_HAT5V"
 signals = "HAT_5V: VBUS of the HAT USB port in both directions under USB PD: eFuse #A output (source), the TPS2121 IN2 branch (sink) and the HAT connector VBUS contacts (hats standard/ interface v2: 3.0 A continuous, 4.5 A fault ceiling; RFC 0014); outer pours only in the I/O zone (PCB-P-22)"
 design_current_a = 4.5
 constraints = ["PCB-P-20", "PCB-P-22"]
+patterns = ["HAT_5V"]
 
 [[class]]
 name = "PWR_AMP"
 signals = "Amplifier pre-rails +7 V / -7 V and the +6 V / -6 V LDO outputs; tracks, not pours, under AUDIO_ANALOG (PCB-A-20)"
 design_current_a = 0.3
 constraints = ["PCB-P-06", "PCB-A-07", "PCB-A-20"]
+patterns = [
+    "AUDIO_P7V0",
+    "AUDIO_N7V0",
+    "*HPA_P6V0*",
+    "*HPA_N6V0*",
+    "*HPA_P6_A",
+    "*HPA_P6_B",
+    "*HPA_N6_A",
+    "*HPA_N6_B",
+]
 
 [[class]]
 name = "PWR_AUDIO"
 signals = "Audio-zone rails other than the amplifier rails: CS43198 VA and VCP, the MCLK oscillator supplies, the audio LDO outputs; tracks, not pours, under AUDIO_ANALOG (PCB-A-20)"
 constraints = ["PCB-A-07", "PCB-A-20"]
+patterns = [
+    "DAC1_VA",
+    "DAC2_VA",
+    "DAC_VP",
+    "DAC_DIG_1V8",
+    "AUDIO_2V2",
+    "MCLK_3V1",
+    "MCLK_1V8",
+    "*DAC?_VA_IN",
+    "*MCLK3V1_IN",
+    "*MCLK1V8_IN",
+]
 
 [[class]]
 name = "SW_NODE"
 signals = "Switch node of every converter (BQ25798, TPS62136, TPS62827, TPS62903, TPS62870Z4, LMR33630C, TPS65131 boost, RK809, TPS62840, TPS62826, TPS61160, RP2354A core regulator)"
 constraints = ["PCB-P-07", "PCB-P-08", "PCB-A-06"]
+patterns = ["*_SW"]
 
 [[class]]
 name = "AUDIO_ANALOG"
 signals = "CS43198 analog outputs, OPA1622 inputs and outputs, output networks, jack signal pins"
 constraints = ["PCB-A-06", "PCB-A-07", "PCB-A-10"]
+patterns = ["*DAC?_AOUT_?", "*HPS_*", "*HPB_*", "*HPSE_L", "*HPSE_R", "*HPBAL_?_?"]
 
 [[class]]
 name = "AUDIO_REF"
 signals = "CS43198 REFA and REFB, routed independently to each headphone connector's ground pin"
 constraints = ["PCB-A-03", "PCB-A-07"]
+patterns = ["*HPSE_REF_?"]
 
 [[class]]
 name = "MCLK_50SE"
@@ -95,6 +128,7 @@ stackup = "stackup-v3"
 width_inner_um = 102.5
 layers = ["L4"]
 constraints = ["PCB-I-09", "PCB-S-14"]
+patterns = ["*MCLK_OSC", "*MCLK_L", "*MCLK_R", "*DIV?_Q"]
 
 [[class]]
 name = "I2S_50SE"
@@ -105,6 +139,7 @@ width_outer_um = 188.0
 width_inner_um = 102.5
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-08", "PCB-A-12", "PCB-S-14"]
+patterns = ["*I2S_BCLK", "*I2S_LRCK", "*I2S_SDO0", "*DAC?_SCLK", "*DAC?_LRCK", "*DAC?_SDIN"]
 
 [[class]]
 name = "USB2_90D"
@@ -117,6 +152,16 @@ width_inner_um = 97.0
 gap_inner_um = 150.0
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-01", "PCB-I-10", "PCB-S-14"]
+patterns = [
+    "*USBC_DP",
+    "*USBC_DM",
+    "*USBC_DP_C",
+    "*USBC_DM_C",
+    "*HAT_USB3_DP",
+    "*HAT_USB3_DM",
+    "*HAT_DP_C",
+    "*HAT_DM_C",
+]
 
 [[class]]
 name = "USB3_90D"
@@ -129,6 +174,7 @@ width_inner_um = 97.0
 gap_inner_um = 150.0
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-02", "PCB-I-10", "PCB-S-14"]
+patterns = ["*HAT_USB3_SS*", "*HAT_SSTX_C_?"]
 
 [[class]]
 name = "MIPI_100D"
@@ -141,6 +187,7 @@ width_inner_um = 89.0
 gap_inner_um = 250.0
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-04", "PCB-I-10", "PCB-S-14"]
+patterns = ["*FP_DSI_*"]
 
 [[class]]
 name = "DDR_50SE"
@@ -152,6 +199,15 @@ width_inner_um = 102.5
 spacing_inner_um = 307.5
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-05", "PCB-S-14", "PCB-S-24"]
+patterns = [
+    "*DDR_DQ?_?",
+    "*DDR_DQ??_?",
+    "*DDR_DM?_?",
+    "*DDR_A?_?",
+    "*DDR_CS0_?_N",
+    "*DDR_CKE0_?",
+    "*DDR_ODT0_CA_?",
+]
 
 [[class]]
 name = "DDR_100D"
@@ -165,6 +221,7 @@ gap_inner_um = 250.0
 spacing_inner_um = 307.5
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-05", "PCB-S-14", "PCB-S-24"]
+patterns = ["*DDR_DQS?P_?", "*DDR_DQS?N_?", "*DDR_CLKP_?", "*DDR_CLKN_?"]
 
 [[class]]
 name = "EMMC_SD_50SE"
@@ -175,6 +232,21 @@ width_outer_um = 188.0
 width_inner_um = 102.5
 layers = ["L1", "L4", "L6"]
 constraints = ["PCB-I-06", "PCB-S-14"]
+patterns = [
+    "*EMMC_CLK*",
+    "*EMMC_CMD*",
+    "*EMMC_D?",
+    "*EMMC_DS",
+    "*SD_CLK",
+    "*SD_CMD",
+    "*SD_D?",
+    "*SD_CLK_M",
+    "*SD_CMD_M",
+    "*SD_D?_M",
+    "SD_CLK_C",
+    "SD_CMD_C",
+    "SD_D?_C",
+]
 
 [[class]]
 name = "RF_50SE"
@@ -189,6 +261,7 @@ constraints = ["PCB-I-07", "PCB-R-01", "PCB-R-03", "PCB-S-14"]
 # Zone classes (floorplan v1 §2, §4): every net carries one of them besides its
 # signal class. A track of a net is allowed in a zone only with that zone's
 # class or ZONE_SHARED, or wholly inside a corridor (PCB-S-17).
+patterns = ["*WL_ANT?", "*WL_ANT?_J", "*WL_BT_IN"]
 
 [[class]]
 name = "ZONE_CORE"

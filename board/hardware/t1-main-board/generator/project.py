@@ -395,10 +395,16 @@ ERC_ERRORS = ["endpoint_off_grid", "four_way_junction", "pin_not_connected", "la
               "ground_pin_not_ground"]
 
 
-def netclasses(toml_path, patterns):
-    """Project net classes from hardware/rules/netclasses.toml, and their assignment patterns."""
+def netclasses(toml_path, extra_patterns):
+    """Project net classes from hardware/rules/netclasses.toml, and their assignment patterns: each
+    class's `patterns` there (only nets drawn today are assigned; a class without patterns gets them
+    with its blocks), then `extra_patterns` (class name to patterns: the zone classes, derived from
+    the sheets)."""
     with open(toml_path, "rb") as fh:
         data = tomllib.load(fh)
+    patterns = {c["name"]: c["patterns"] for c in data.get("class", []) if c.get("patterns")}
+    for cls, plist in extra_patterns.items():
+        patterns.setdefault(cls, []).extend(plist)
     classes = []
     for i, c in enumerate(data.get("class", [])):
         k = {"name": c["name"], "priority": i, "schematic_color": "rgba(0, 0, 0, 0.000)",

@@ -44,34 +44,6 @@ from library import HW, PROJECT as PROJECT_DIR  # noqa: E402
 from project import FP_TABLE, SYM_TABLE, Project, netclasses, project_file  # noqa: E402
 from sch import RAILS, snap  # noqa: E402
 
-# Net-class assignment patterns, per class of hardware/rules/netclasses.toml. Only nets drawn today
-# are assigned; the other classes exist in the project and get their patterns with their blocks.
-PATTERNS = {
-    "PWR_BAT": ["VBAT", "*BAT_F", "*BAT_P", "BAT_N"],
-    "BAT_SENSE": ["*BAT_MID", "*BAT_NTC"],
-    "PWR_VSYS": ["VSYS", "VSYS_SRC", "VSYS_AUDIO", "VSYS_P5V1"],
-    "PWR_VBUS": ["USBC_VBUS", "VBUS_CHG", "*CHG_PMID"],
-    "PWR_5V1": ["*P5V1_SRC", "*P5V1_LIM"],
-    "PWR_HAT5V": ["HAT_5V"],
-    "SW_NODE": ["*_SW"],
-    "DDR_50SE": ["*DDR_DQ?_?", "*DDR_DQ??_?", "*DDR_DM?_?", "*DDR_A?_?", "*DDR_CS0_?_N", "*DDR_CKE0_?",
-                 "*DDR_ODT0_CA_?"],
-    "DDR_100D": ["*DDR_DQS?P_?", "*DDR_DQS?N_?", "*DDR_CLKP_?", "*DDR_CLKN_?"],
-    "EMMC_SD_50SE": ["*EMMC_CLK*", "*EMMC_CMD*", "*EMMC_D?", "*EMMC_DS", "*SD_CLK", "*SD_CMD", "*SD_D?", "*SD_CLK_M", "*SD_CMD_M", "*SD_D?_M", "SD_CLK_C", "SD_CMD_C", "SD_D?_C"],
-    "USB2_90D": ["*USBC_DP", "*USBC_DM", "*USBC_DP_C", "*USBC_DM_C", "*HAT_USB3_DP", "*HAT_USB3_DM", "*HAT_DP_C",
-                 "*HAT_DM_C"],
-    "USB3_90D": ["*HAT_USB3_SS*", "*HAT_SSTX_C_?"],
-    "RF_50SE": ["*WL_ANT?", "*WL_ANT?_J", "*WL_BT_IN"],
-    "MIPI_100D": ["*FP_DSI_*"],
-    "PWR_AMP": ["AUDIO_P7V0", "AUDIO_N7V0", "*HPA_P6V0*", "*HPA_N6V0*", "*HPA_P6_A", "*HPA_P6_B", "*HPA_N6_A",
-                "*HPA_N6_B"],
-    "PWR_AUDIO": ["DAC1_VA", "DAC2_VA", "DAC_VP", "DAC_DIG_1V8", "AUDIO_2V2", "MCLK_3V1", "MCLK_1V8",
-                  "*DAC?_VA_IN", "*MCLK3V1_IN", "*MCLK1V8_IN"],
-    "AUDIO_ANALOG": ["*DAC?_AOUT_?", "*HPS_*", "*HPB_*", "*HPSE_L", "*HPSE_R", "*HPBAL_?_?"],
-    "AUDIO_REF": ["*HPSE_REF_?"],
-    "MCLK_50SE": ["*MCLK_OSC", "*MCLK_L", "*MCLK_R", "*DIV?_Q"],
-    "I2S_50SE": ["*I2S_BCLK", "*I2S_LRCK", "*I2S_SDO0", "*DAC?_SCLK", "*DAC?_LRCK", "*DAC?_SDIN"],
-}
 
 
 def ddr_order():
@@ -342,10 +314,8 @@ def main():
     for s in proj.sheets:
         with open(os.path.join(PROJECT_DIR, s.name), "w", encoding="utf-8") as fh:
             fh.write(proj.render(s))
-    pats_all = dict(PATTERNS)
-    pats_all.update(zone_patterns(proj))
     classes, pats = netclasses(os.environ.get("T1_NETCLASSES") or os.path.join(HW, "rules", "netclasses.toml"),
-                               pats_all)
+                               zone_patterns(proj))
     with open(os.path.join(PROJECT_DIR, "t1-main-board.kicad_pro"), "w", encoding="utf-8") as fh:
         fh.write(project_file(classes, pats, "${KIPRJMOD}/../lib/opendap/kicad/drawing-sheets/opendap.kicad_wks",
                               proj.aliases, base_variant()))

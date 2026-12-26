@@ -70,7 +70,7 @@
     "hardware/t1-main-board/soc.kicad_sch": "6961bf7d76a1dfa96201ed86bd49dc085e80b41abe2ff2e07b2bc1988890d55e",
     "hardware/t1-main-board/speaker.kicad_sch": "3a51c7667d6059483a7b07f95a67fee998375d6505e8ab69d1a5783cbe11545a",
     "hardware/t1-main-board/status-led.kicad_sch": "59b0f04c67457daf65b7c3fd5e3e2a6ec307432dd6d7a6d1f278998d6f177acc",
-    "hardware/t1-main-board/t1-main-board.kicad_pro": "f726a4294066ecea992f2a9bb7b549fcbe02b0723d09a3f7532b549de784e52a",
+    "hardware/t1-main-board/t1-main-board.kicad_pro": "6ff2d48bcad69d2fdc138076be879bdc275e79c86b078a3799ce5f78ab313416",
     "hardware/t1-main-board/t1-main-board.kicad_sch": "1e6896e87ac6a1417357230181d7c35e68b6d4240ca36454188844d93929d45b",
     "hardware/t1-main-board/tpm.kicad_sch": "5df537fdd9192cf1ab7e38849a4636dc80abcc66ede279994b58af85917ed5b9",
     "hardware/t1-main-board/usb-c.kicad_sch": "18d1864b391909c3e881a8869afb55dc2fd61525136288060d68614c891cc31e",
@@ -246,7 +246,7 @@
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2512.step": "4f3cb0bdf876bba43d6d6341fbd6a2fce724ce611f7e22dd432baa5a2db4e0c1",
     "hardware/lib/opendap/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
     "hardware/t1-main-board/t1-main-board.kicad_pcb": "3f2b06ea5e084660ff1d8a105b81303f8a428621beec9d3e8d1312a3136e290b",
-    "hardware/t1-main-board/t1-main-board.kicad_pro": "f726a4294066ecea992f2a9bb7b549fcbe02b0723d09a3f7532b549de784e52a"
+    "hardware/t1-main-board/t1-main-board.kicad_pro": "6ff2d48bcad69d2fdc138076be879bdc275e79c86b078a3799ce5f78ab313416"
    },
    "name": "t1-main-board-pcb",
    "options": "a59b42f8b633aa0c99964bcf53e9229ecd2130de91ed8dca0da735203aa39a8a",

@@ -120,6 +120,24 @@ repos:
         language: system
         pass_filenames: false
         files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout-v1\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/t1-main-board/generator/blocks_faceplate\.py)
+      - id: board-blocks-current
+        name: board block catalog current (render --check, tests)
+        entry: sh -c 'python3 board/blocks/render.py --check && python3 -m unittest discover -s board/blocks/tests'
+        language: system
+        pass_filenames: false
+        files: ^board/(blocks/|hardware/variants/|docs/reference/blocks\.md|hardware/t1-main-board/.*\.kicad_sch)
+      - id: board-bom-tests
+        name: board BOM line tests (unittest)
+        entry: python3 -m unittest discover -s board/hardware/bom/tests
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/bom/|docs/specs/bom-v1\.md)
+      - id: board-bom-check
+        name: board BOM lines match the schematic (bom.py check, about 6 s)
+        entry: python3 board/hardware/bom/bom.py check
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/bom/|hardware/variants/|hardware/t1-main-board/.*\.kicad_sch)
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

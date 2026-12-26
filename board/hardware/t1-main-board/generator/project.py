@@ -462,7 +462,7 @@ def project_file(classes, patterns, wks, aliases=None, base_variant="full"):
             "meta": {"version": 1},
             "bus_aliases": {k: list(v) for k, v in (aliases or {}).items()},
         },
-        # The board is at its placement stage (pcb/, docs/specs/placement-v1.md): nothing is routed, so
+        # The board is at its placement stage (pcb/, docs/specs/placement.md): nothing is routed, so
         # KiCad's unconnected-items check reports every connection. It is a warning until routing
         # starts, so DRC errors stay the placement's own; the routing stage sets it back to error.
         "board": {"design_settings": {"rule_severities": {"unconnected_items": "warning"}}},

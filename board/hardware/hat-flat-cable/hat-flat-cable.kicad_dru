@@ -261,7 +261,7 @@
 )
 
 # Source: hardware/rules/hat-flat-cable.kicad_dru
-# sha256: 76b527bf5b67c1d811e94994c3e76928e430e866ed803593d012fce53867d697
+# sha256: 7505b7129b1f0cb813c46e1cdee0c6fcfc5df9f931703f9466c401d4b262b4a2
 
 # OpenDAP T1 HAT flat cable: product rules
 #
@@ -273,7 +273,7 @@
 # ../hat-flat-cable/hat-flat-cable.dru.toml. Net classes:
 # hat-flat-cable-netclasses.toml; conventions: README.md, "HAT flat cable".
 #
-# Layers (4-layer flex, stack-up v1, hardware/hat-flat-cable/stackup-v1.toml):
+# Layers (4-layer flex, stack-up v1, hardware/hat-flat-cable/stackup.toml):
 # L1 = F.Cu ground, L2 = In1.Cu the pairs, L3 = In2.Cu the VBUS pour (voided
 # under the pairs), L4 = B.Cu ground. Rule area HFC_CONNECTOR covers each DF40
 # and its stiffened area, where the pairs and VBUS reach their pads through

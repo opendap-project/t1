@@ -3,7 +3,7 @@
 The touch faceplate flex's product rules, from the [faceplate flex specification](../../docs/specs/faceplate-flex.md) (FFX rows; its §12 maps each row to what enforces it):
 
 - `faceplate-flex.kicad_dru`: the rules, named `T1-FFX FFX-12 [Q1]: …`, with the main board's severity convention (a Q0 or Q1 rule with a sourced value is an error, an **UNVERIFIED** value a warning).
-- `faceplate-flex-netclasses.toml`: the classes `MIPI_100D` (89 µm / 150 µm on L1, from [`../faceplate-flex/stackup-v1.toml`](../faceplate-flex/stackup-v1.toml)), `PWR_FP_3V3`, `PWR_0V3`, `PWR_BL_30V`, `PWR_MIC` and `LS`.
+- `faceplate-flex-netclasses.toml`: the classes `MIPI_100D` (89 µm / 150 µm on L1, from [`../faceplate-flex/stackup.toml`](../faceplate-flex/stackup.toml)), `PWR_FP_3V3`, `PWR_0V3`, `PWR_BL_30V`, `PWR_MIC` and `LS`.
 - `test/make_ffx_test_board.py` builds `test/faceplate-flex-rules-test.kicad_pcb` (two copper layers) and copies the rules beside it; libs `check_drc.py` on it: 8/8 rules fire once in the FAIL column, nothing in the PASS column.
 - [`../faceplate-flex/faceplate-flex.dru.toml`](../faceplate-flex/faceplate-flex.dru.toml) composes libs `pcbway-flex`, `opendap-craft` (with the CRAFT-205 bend-zone rules) and these rules into `../faceplate-flex/faceplate-flex.kicad_dru`.
 

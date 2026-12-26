@@ -1,4 +1,4 @@
-"""The SoC ball map (hardware/pinout/pinout-v1.csv) and the expander map (expander.toml) agree with their
+"""The SoC ball map (hardware/pinout/pinout.csv) and the expander map (expander.toml) agree with their
 schema, with pinout v1 §3 and with the generator.
 
 Run: python3 -m unittest discover -s board/interfaces/soc-balls/tests
@@ -20,7 +20,7 @@ import pinout  # noqa: E402
 
 COLUMNS = ["ball", "pad", "function", "domain", "voltage", "net", "block", "reset_state", "notes"]
 BALL = re.compile(r"1?[A-Z]{1,2}\d{1,2}")
-PINOUT_DOC = os.path.join(BOARD, "docs", "specs", "pinout-v1.md")
+PINOUT_DOC = os.path.join(BOARD, "docs", "specs", "pinout.md")
 RAILS = os.path.join(BOARD, "power", "rails.toml")
 EXPANDER_SHEET = os.path.join(BOARD, "hardware", "t1-main-board", "gpio-expander.kicad_sch")
 

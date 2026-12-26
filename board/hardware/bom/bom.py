@@ -26,7 +26,7 @@ import tomllib
 
 BOARD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LINES = os.path.join(BOARD, "hardware", "bom", "lines.toml")
-SPEC = os.path.join(BOARD, "docs", "specs", "bom-v1.md")
+SPEC = os.path.join(BOARD, "docs", "specs", "bom.md")
 REF = os.path.join(BOARD, "docs", "reference")
 VARIANTS = os.path.join(BOARD, "hardware", "variants")
 HEAD = ("#", "Subsystem", "Function", "Part (MPN)", "Qty", "Status", "Driver path", "Second source", "Notes")
@@ -106,7 +106,7 @@ def variant_page(doc, variant, bom):
            f"# Main board BOM, variant `{variant}`", "",
            f"The parts the schematic places, with the variant file `hardware/variants/{variant}.toml` applied "
            "(DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of "
-           "[BOM v1](../specs/bom-v1.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none "
+           "[BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none "
            f"(BOM v1 §5). {len(rows)} rows, {fitted} parts fitted, {dnp} not fitted.", "",
            "| Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |",
            "|---|---|---|---|---|---|---|---|---|"]

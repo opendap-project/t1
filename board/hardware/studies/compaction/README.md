@@ -1,6 +1,6 @@
 # T1 main board compaction study
 
-The matrix tool behind [placement v1](../../../docs/specs/placement-v1.md) §4 decision 12 and [BOM v1.15](../../../docs/specs/bom-v1.md): which parts of the placed board can be lower or smaller without giving up a margin, checked against the design's stresses.
+The matrix tool behind [placement v1](../../../docs/specs/placement.md) §4 decision 12 and [BOM v1.15](../../../docs/specs/bom.md): which parts of the placed board can be lower or smaller without giving up a margin, checked against the design's stresses.
 
 | File | What it is |
 |---|---|

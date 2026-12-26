@@ -1,6 +1,6 @@
 # T1 main board floorplan study
 
-A KiCad study board for [floorplan v1](../../../docs/specs/floorplan-v1.md): the outline, the zones and corridors as named rule areas (`ZONE_<NAME>`, `ZONE_CORRIDOR`), the height and battery areas, the mounting holes and every part whose position the product fixes, placed from libs footprints, checked with the composed T1 rules (KiCad 10.0.7).
+A KiCad study board for [floorplan v1](../../../docs/specs/floorplan.md): the outline, the zones and corridors as named rule areas (`ZONE_<NAME>`, `ZONE_CORRIDOR`), the height and battery areas, the mounting holes and every part whose position the product fixes, placed from libs footprints, checked with the composed T1 rules (KiCad 10.0.7).
 
 | File | What it is |
 |---|---|

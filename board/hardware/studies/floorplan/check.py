@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a floorplan study run against floorplan v1 (docs/specs/floorplan-v1.md).
+"""Check a floorplan study run against floorplan v1 (docs/specs/floorplan.md).
 
 Run with any Python 3.11 or later, after floorplan.py:
 
@@ -23,7 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
-SPEC = os.path.normpath(os.path.join(HERE, "..", "..", "..", "docs", "specs", "floorplan-v1.md"))
+SPEC = os.path.normpath(os.path.join(HERE, "..", "..", "..", "docs", "specs", "floorplan.md"))
 RESULT = os.path.join(os.environ.get("FLOORPLAN_OUT", HERE), "floorplan-v1.result.json")
 ZONES = ("CORE", "AUDIO", "POWER", "IO", "RADIO", "FACEPLATE")
 

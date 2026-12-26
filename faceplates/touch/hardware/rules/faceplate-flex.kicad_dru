@@ -10,7 +10,7 @@
 # component pins (../../component.toml). Net classes:
 # faceplate-flex-netclasses.toml; conventions: README.md.
 #
-# Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup-v1.toml):
+# Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup.toml):
 # L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
 # GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
 # its escape, where lines reach pads at the connector's pitch.

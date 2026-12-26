@@ -22,7 +22,7 @@ numbering = "Hirose drawing; contact 1's side and the row of each contact are on
 side = "body"
 component = "board"
 map = "board/hardware/pinout/faceplate-host.toml"
-doc = "board/docs/specs/pinout-v1.md"
+doc = "board/docs/specs/pinout.md"
 
 [[implementation]]
 side = "faceplate"

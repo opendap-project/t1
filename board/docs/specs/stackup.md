@@ -1,9 +1,9 @@
-# Stackup v3 of the T1 main board
+# Stackup of the T1 main board
 
 - **Status:** Draft v3 (2026-10-25). **Approved by the maintainers on 2026-10-25**, with the nine trades of §0.1. The maintainers' rule for the layer count: *fewer layers is better; the layers that are needed in the end are fine* (PCB-S-03). **The stack is to be confirmed by the fab's DFM review**; nothing here is laid out or measured.
 - **Version:** 3
 - **Machine-readable copy:** [`../../hardware/stackup/stackup-v3.toml`](../../hardware/stackup/stackup-v3.toml), computed and checked with `odapkit stackup design`, `check` and `coupling` ([tools/electronics](https://github.com/opendap-project/tools/tree/main/electronics), [stackup method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)); a change edits the TOML, reruns the check and then this page.
-- **Inputs:** [floorplan v1](floorplan-v1.md) (zones; its layer references follow this page); [PCB design constraints](pcb-design-constraints.md) v0.15; the [BGA escape study](../../hardware/studies/bga-escape/README.md) (escape, decoupling and core planes on this stack); the fab's published stack-up, material and capability data ([Sources](#sources)).
+- **Inputs:** [floorplan v1](floorplan.md) (zones; its layer references follow this page); [PCB design constraints](pcb-design-constraints.md) v0.15; the [BGA escape study](../../hardware/studies/bga-escape/README.md) (escape, decoupling and core planes on this stack); the fab's published stack-up, material and capability data ([Sources](#sources)).
 
 ## 0. Summary
 
@@ -56,7 +56,7 @@ Laminate 1.006 mm, finished 1.046 mm with 20 µm mask per side (assumed). The 0.
 
 ## 3. Layer roles per zone
 
-Zones as [floorplan v1](floorplan-v1.md) §2. F fast routing (every neighbour ground), G ground, P power plane or pour.
+Zones as [floorplan v1](floorplan.md) §2. F fast routing (every neighbour ground), G ground, P power plane or pour.
 
 | Zone | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|

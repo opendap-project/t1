@@ -5,7 +5,7 @@
 
 ## Context
 
-The RK3566 pin allocation (pin plan v0, now [pinout v1](../specs/pinout-v1.md)) left open questions. Relevant rules: display flexibility without board changes (BRD-048, T1-036), no unusual switches or tricks, standard Linux software (T1-011), the main/power button is also the boot-mode button (BRD-035).
+The RK3566 pin allocation (pin plan v0, now [pinout v1](../specs/pinout.md)) left open questions. Relevant rules: display flexibility without board changes (BRD-048, T1-036), no unusual switches or tricks, standard Linux software (T1-011), the main/power button is also the boot-mode button (BRD-035).
 
 ## Decision
 

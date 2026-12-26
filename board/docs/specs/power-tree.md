@@ -1,9 +1,9 @@
-# Power tree v0
+# Power tree
 
-- **Status:** Draft. Desk design: nothing here has been built or measured. Simulated: the amplifier rails ([output-stage simulation](../../sim/output-stage/README.md)), the VSYS bucks and the MaskROM entry ([VSYS buck and MaskROM simulations](../../sim/README.md)); netlists in `sim/`. Every part is *Proposed* unless [BOM v1](bom-v1.md) says *Decided*.
+- **Status:** Draft. Desk design: nothing here has been built or measured. Simulated: the amplifier rails ([output-stage simulation](../../sim/output-stage/README.md)), the VSYS bucks and the MaskROM entry ([VSYS buck and MaskROM simulations](../../sim/README.md)); netlists in `sim/`. Every part is *Proposed* unless [BOM v1](bom.md) says *Decided*.
 - **Version:** 0.12
-- **Companion:** [BOM v1](bom-v1.md) (parts, datasheet links and hashes).
-- **Inputs:** [board requirements](../requirements/README.md) (BRD-001 to BRD-050); board ADRs [0012](../adr/0012-headphone-output-stage.md), [0014](../adr/0014-two-cell-battery.md), [0015](../adr/0015-amplifier-rails-from-vsys.md), [0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md), [0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md), [0020](../adr/0020-battery-connected-through-contacts.md), [0024](../adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md), [0026](../adr/0026-vdd-cpu-buck-ti-tps62870z4.md); the output-stage and VSYS buck simulations; touch-faceplate ADR 0001 (Focus E35GH); hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md); T1 and HAT Case Standard requirements; blackbird-os ADRs 0006–0008. [Pinout v1](pinout-v1.md) gives the balls (§3.1). GPIO names below are net names.
+- **Companion:** [BOM v1](bom.md) (parts, datasheet links and hashes).
+- **Inputs:** [board requirements](../requirements/README.md) (BRD-001 to BRD-050); board ADRs [0012](../adr/0012-headphone-output-stage.md), [0014](../adr/0014-two-cell-battery.md), [0015](../adr/0015-amplifier-rails-from-vsys.md), [0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md), [0019](../adr/0019-master-clock-divided-from-twice-the-frequency.md), [0020](../adr/0020-battery-connected-through-contacts.md), [0024](../adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md), [0026](../adr/0026-vdd-cpu-buck-ti-tps62870z4.md); the output-stage and VSYS buck simulations; touch-faceplate ADR 0001 (Focus E35GH); hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md); T1 and HAT Case Standard requirements; blackbird-os ADRs 0006–0008. [Pinout v1](pinout.md) gives the balls (§3.1). GPIO names below are net names.
 - **Method:** datasheets were downloaded and read (revision and sha256 in the BOM's Datasheets table); the RK809 rail mapping follows the Radxa ROCK 3C v1.4 schematic (PMIC marked RK809-5) and the mainline device trees of RK3566 + RK809 boards (Orange Pi 3B, ROCK 3C, ODROID-M1S), with Anbernic RG353 (RK817) and the Radxa ZERO 3W schematic v1.12 for the rest. Calculations are shown inline.
 - **Conventions:** **UNVERIFIED** = no primary source found. "Est." = engineering estimate, to be replaced by measurement (T1-026).
 
@@ -132,7 +132,7 @@ VBUS_CHG --> BQ25798 (2S buck-boost charger 1.5 MHz, NVDC; OTG NOT used; VAC1/VA
 
 ### 3.1 IO-domain rails
 
-From [pinout v1](pinout-v1.md) §1. A domain's supply and its software setting must match: a 1.8 V setting on a 3.3 V supply damages the pads over time, a 3.3 V setting on a 1.8 V supply makes them misbehave (HDG pp. 30–31; IO domain guide p. 2). Each supply ball takes at least one 100 nF capacitor and ±5 % ripple (HDG p. 32). I2C0, I2C1 and I2C2 are on PMUIO2 at 1.8 V (the CS43198 control port shares the bank and is 1.8 V-only); the faceplate bank VCCIO5 is at 3.3 V.
+From [pinout v1](pinout.md) §1. A domain's supply and its software setting must match: a 1.8 V setting on a 3.3 V supply damages the pads over time, a 3.3 V setting on a 1.8 V supply makes them misbehave (HDG pp. 30–31; IO domain guide p. 2). Each supply ball takes at least one 100 nF capacitor and ±5 % ripple (HDG p. 32). I2C0, I2C1 and I2C2 are on PMUIO2 at 1.8 V (the CS43198 control port shares the bank and is 1.8 V-only); the faceplate bank VCCIO5 is at 3.3 V.
 
 | Domain | Supply balls | Rail | Voltage | `pmu_io_domains` |
 |---|---|---|---|---|
@@ -551,7 +551,7 @@ VDD1 dominates and is the least known. If the BOM line 137 link (0.1 Ω, 10 mV a
 
 ## 5. Power-gating map
 
-Default state is the state with no software running (pull resistors). "SoC GPIO" means a RK3566 GPIO; the balls and their domains are in [pinout v1](pinout-v1.md) §3 (1.8 V unless noted).
+Default state is the state with no software running (pull resistors). "SoC GPIO" means a RK3566 GPIO; the balls and their domains are in [pinout v1](pinout.md) §3 (1.8 V unless noted).
 
 | Block | Rail(s) | Switch / enable | Control | Default | Discharge | Notes |
 |---|---|---|---|---|---|---|
@@ -627,7 +627,7 @@ Under hats `standard/` interface v2 (RFC 0014):
 
 ## 7. References
 
-Datasheets with revision, date and sha256 are listed once, in the [BOM v1 Datasheets table](bom-v1.md#datasheets). The ones used for calculations here:
+Datasheets with revision, date and sha256 are listed once, in the [BOM v1 Datasheets table](bom.md#datasheets). The ones used for calculations here:
 
 - TI OPA1622, SBOS727B (May 2016): <https://www.ti.com/lit/ds/symlink/opa1622.pdf>
 - Cirrus Logic CS43198, DS1156F2 (Dec 2022): <https://www.cirrus.com/docs/ds/cs43198-datasheet.pdf>
@@ -653,7 +653,7 @@ Datasheets with revision, date and sha256 are listed once, in the [BOM v1 Datash
 - Focus LCDs E35GH-I-MW800-CB spec rev 1.0: <https://focuslcds.com/wp-content/uploads/2025/09/E35GH-I-MW800-CB_Spec.pdf>
 - Raspberry Pi, Hardware design with RP2350 (build 2026-08-20): <https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf>
 - Murata E2B-09-1413 Rev. 9.0 and Embedded Artists 2EL/2DL M.2 datasheet PA4; TI SN74LVC2G66, SCES325N (Aug 2018); TI SN74LVC1G58, SCES415N (Dec 2013)
-- Rockchip RK3566 Hardware Design Guide V1.1.0 (2022-02-06) pp. 17, 19, 23, 30–32, 34–36, 38–41, 53, 59; RK3566 DS 1.1 pp. 51–52, Tables 3-2, 3-3; [pinout v1](pinout-v1.md)
+- Rockchip RK3566 Hardware Design Guide V1.1.0 (2022-02-06) pp. 17, 19, 23, 30–32, 34–36, 38–41, 53, 59; RK3566 DS 1.1 pp. 51–52, Tables 3-2, 3-3; [pinout v1](pinout.md)
 - [ADR 0020](../adr/0020-battery-connected-through-contacts.md): KYOCERA AVX TDS-BTB-0026 Rev 1 (9258-100, 2025-09-10) and drawing 70-9258-001-1X0-00XS Rev F; TI SLUSDV2C §6.5, §7.3.12, Figure 8-2 notes; TI SLUUCB5E §1; TI SLPS489A p. 2. KYOCERA AVX product specification 201-01-252 not obtained.
 - [ADR 0024](../adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md): Micron z42n LPDDR4X/LPDDR4 data sheet Rev. C (Feb 2023); CXMT CXDB5CBAM-MA-B datasheet Version 1.0 (2024-04-17).
 - [ADR 0026](../adr/0026-vdd-cpu-buck-ti-tps62870z4.md): TI TPS62870, SLVSGC5E; Coilcraft XEL4012.

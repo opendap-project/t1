@@ -2,7 +2,7 @@
 
 # Main board BOM, variant `full`
 
-The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom-v1.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 205 rows, 809 parts fitted, 10 not fitted.
+The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 205 rows, 809 parts fitted, 10 not fitted.
 
 | Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |
 |---|---|---|---|---|---|---|---|---|

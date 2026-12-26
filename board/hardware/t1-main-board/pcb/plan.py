@@ -1,10 +1,10 @@
 """Placement plan of the T1 main board: zones per block, fixed parts, targets and the placement
 decisions taken at this stage (pure Python data).
 
-Sources: floorplan v1 (docs/specs/floorplan-v1.md) for the zones, the fixed parts and the
+Sources: floorplan v1 (docs/specs/floorplan.md) for the zones, the fixed parts and the
 corridors; ADR 0016 for the sides and heights; ADR 0018 for the antenna feeds; ADR 0020 for the
 battery contacts; the BGA escape study for the SoC's position and its decoupling under the ball
-field. Every change against floorplan v1 is a row of DELTAS with its reason; docs/specs/placement-v1.md
+field. Every change against floorplan v1 is a row of DELTAS with its reason; docs/specs/placement.md
 records them as decisions.
 """
 
@@ -115,7 +115,7 @@ POCKET_RELIEFS = {
 # Battery contacts (ADR 0020 item 2, PCB-L-04): P+, P+, empty, mid-cell tap, NTC, P-, P-
 CONTACT_ORDER = {"BAT_P": [0, 1], "BAT_MID": [3], "BAT_NTC": [4], "BAT_N": [5, 6]}
 
-# ---- placement deltas against floorplan v1 (each recorded in docs/specs/placement-v1.md)
+# ---- placement deltas against floorplan v1 (each recorded in docs/specs/placement.md)
 # (zone, rect, layers, reason): area added to a zone on those copper layers (floorplan v1's layer
 # sets: None every layer, "front" F.Cu and In1.Cu, "back" B.Cu); the same rect leaves every other
 # zone on those layers.

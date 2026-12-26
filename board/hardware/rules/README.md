@@ -13,7 +13,7 @@ Impedance-controlled net classes are named `<name>_<ohms>D` (differential) or `<
 
 ## Layers
 
-The board is the 6-layer [stackup v3](../../docs/specs/stackup-v3.md), with layer roles by zone (its §3). The rules name KiCad's layers:
+The board is the 6-layer [stackup v3](../../docs/specs/stackup.md), with layer roles by zone (its §3). The rules name KiCad's layers:
 
 | Stackup | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ The rules find objects by reference prefix, footprint field, pad fabrication pro
 | Analog audio | Rule area `AUDIO_ANALOG` (existing) | PCB-A-07, A-20 |
 | Differential pair | Net names ending in `_P` / `_N` (or `+` / `-`), so KiCad couples the pair | PCB-I-01, I-02, I-04, I-05 (pair gap) |
 | RF ground cut-out | Rule area `RF_CUTOUT`: the L2 (L5) cut-out under the RF line, 1.6 mm wide and 0.6 mm past each end, on the cut layer and the pour layer of the line's side only (`In1.Cu` + `In2.Cu` for an L1 line, `In4.Cu` + `In3.Cu` for L6), with "keep out copper fills" set so the plane's fill stays out | PCB-R-03 |
-| Zones | Rule areas `ZONE_CORE`, `ZONE_AUDIO`, `ZONE_POWER`, `ZONE_IO`, `ZONE_RADIO`, `ZONE_FACEPLATE` (one or more per zone, an area may cover only some layers) and `ZONE_CORRIDOR` ([floorplan v1](../../docs/specs/floorplan-v1.md)) | PCB-S-14 by zone, S-17, S-18, S-25, P-22 |
+| Zones | Rule areas `ZONE_CORE`, `ZONE_AUDIO`, `ZONE_POWER`, `ZONE_IO`, `ZONE_RADIO`, `ZONE_FACEPLATE` (one or more per zone, an area may cover only some layers) and `ZONE_CORRIDOR` ([floorplan v1](../../docs/specs/floorplan.md)) | PCB-S-14 by zone, S-17, S-18, S-25, P-22 |
 | Zone of a net | Net class `ZONE_<NAME>` or `ZONE_SHARED` besides the signal class (`netclasses.toml`) | PCB-S-17 |
 
 ## Check
@@ -122,7 +122,7 @@ Checklist wording; the level is the lowest at which the item is mandatory.
 The HAT flat cable's product rules, from the [HAT flat cable specification](../../docs/specs/hat-flat-cable.md) (HFC rows; its §18 maps each row to what enforces it):
 
 - `hat-flat-cable.kicad_dru`: the rules, named `T1-HFC HFC-02 [Q1]: …`, with the main board's severity convention.
-- `hat-flat-cable-netclasses.toml`: the classes `USB3_90D`, `USB2_90D` (85 µm / 140 µm on L2, from [`../hat-flat-cable/stackup-v1.toml`](../hat-flat-cable/stackup-v1.toml)), `LS` and `PWR_VBUS`.
+- `hat-flat-cable-netclasses.toml`: the classes `USB3_90D`, `USB2_90D` (85 µm / 140 µm on L2, from [`../hat-flat-cable/stackup.toml`](../hat-flat-cable/stackup.toml)), `LS` and `PWR_VBUS`.
 - `test/make_hfc_test_board.py` builds `test/hat-flat-cable-rules-test.kicad_pcb` (four copper layers) and copies the rules beside it; `check_drc.py` on it: 6/6 rules fire once in the FAIL column, nothing in the PASS column.
 - [`../hat-flat-cable/hat-flat-cable.dru.toml`](../hat-flat-cable/hat-flat-cable.dru.toml) composes `pcbway-flex`, `opendap-craft` (with the CRAFT-205 bend-zone rules) and these rules into `../hat-flat-cable/hat-flat-cable.kicad_dru`.
 

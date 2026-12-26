@@ -1,8 +1,8 @@
 # OpenDAP T1 main board: stackup v1 (machine-readable).
 #
-# Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup-v3.md): a ten-layer HDI 2+6+2
+# Not the board's stack-up (that is stackup-v3.toml, docs/specs/stackup.md): a ten-layer HDI 2+6+2
 # candidate, kept as an input of the layer-count studies. Every thickness, copper weight and Dk here
-# is the fab's published data or a stated assumption (sources: docs/specs/stackup-v3.md, Sources).
+# is the fab's published data or a stated assumption (sources: docs/specs/stackup.md, Sources).
 # Checked with tools' hardware/ `odapkit stackup check hardware/stackup/stackup-v1.toml`;
 # format in tools hardware/ docs/specs/stackup-method.md.
 #

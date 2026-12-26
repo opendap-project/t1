@@ -4,7 +4,7 @@
 # Second_Source on its symbols). generator/sch.py writes the string into the Second_Source field of
 # every placed unit of the symbol, unless the block gives the part its own Second_Source; the
 # generator refuses an entry whose symbol the board does not place. The lines cited are those of
-# docs/specs/bom-v1.md, which holds the decision and its basis.
+# docs/specs/bom.md, which holds the decision and its basis.
 
 schema = "opendap.board-second-sources/v1"
 board = "t1-main-board"

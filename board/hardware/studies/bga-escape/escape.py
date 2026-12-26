@@ -9,14 +9,14 @@ Run with KiCad's Python (pcbnew, numpy), from any directory, one stack per run:
 Inputs (read only):
 - the RK3566 footprint from libs kicad/, the release board/component.toml pins (hardware/libsdir.py:
   ODAP_LIBS_DIR, or the workspace's libs checkout at that tag; ODAP_KICAD_LIB_DIR names a kicad/ folder);
-- the ball nets from hardware/pinout/pinout-v1.csv;
+- the ball nets from hardware/pinout/pinout.csv;
 - the composed T1 rules hardware/t1-main-board/t1-main-board.kicad_dru, copied next to the study
   board as bga-escape-<stack>.kicad_dru.
 
 The SoC sits on the back of the board (ADR 0016), so the study places the footprint flipped on
 B.Cu. Study layer index k counts from the SoC side: k = 0 is the back (B.Cu, the board's last
 layer), k = n - 1 is L1 (F.Cu, the front). STACKS below gives each candidate's roles inside the
-core zone; the zone maps of the whole board are in docs/specs/stackup-v3.md §3.
+core zone; the zone maps of the whole board are in docs/specs/stackup.md §3.
 
 Writes bga-escape-<stack>.kicad_pcb / .kicad_pro / .kicad_dru and bga-escape-<stack>.result.json
 in this folder (ESCAPE_OUT=<dir> writes elsewhere). The method, the assumptions and the results are

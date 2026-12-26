@@ -4,7 +4,7 @@ The interfaces the T1 owns, as data. Each folder holds one interface: `interface
 
 | Interface | Data | Specification | Implemented by |
 |---|---|---|---|
-| `faceplate/` | `contacts.toml`: contact, line and group of the 51 FH35C-51S contacts, the identity-core flags | [Faceplate interface](../product/docs/specs/faceplate-interface.md) | The main board ([`board/hardware/pinout/faceplate-host.toml`](../board/hardware/pinout/faceplate-host.toml), read by the generator, rendered in [pinout v1](../board/docs/specs/pinout-v1.md) §8.2); the touch faceplate ([faceplate flex](../faceplates/touch/docs/specs/faceplate-flex.md) §2.3, §4) |
+| `faceplate/` | `contacts.toml`: contact, line and group of the 51 FH35C-51S contacts, the identity-core flags | [Faceplate interface](../product/docs/specs/faceplate-interface.md) | The main board ([`board/hardware/pinout/faceplate-host.toml`](../board/hardware/pinout/faceplate-host.toml), read by the generator, rendered in [pinout v1](../board/docs/specs/pinout.md) §8.2); the touch faceplate ([faceplate flex](../faceplates/touch/docs/specs/faceplate-flex.md) §2.3, §4) |
 
 ## Tool
 

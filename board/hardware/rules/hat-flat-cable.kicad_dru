@@ -9,7 +9,7 @@
 # ../hat-flat-cable/hat-flat-cable.dru.toml. Net classes:
 # hat-flat-cable-netclasses.toml; conventions: README.md, "HAT flat cable".
 #
-# Layers (4-layer flex, stack-up v1, hardware/hat-flat-cable/stackup-v1.toml):
+# Layers (4-layer flex, stack-up v1, hardware/hat-flat-cable/stackup.toml):
 # L1 = F.Cu ground, L2 = In1.Cu the pairs, L3 = In2.Cu the VBUS pour (voided
 # under the pairs), L4 = B.Cu ground. Rule area HFC_CONNECTOR covers each DF40
 # and its stiffened area, where the pairs and VBUS reach their pads through

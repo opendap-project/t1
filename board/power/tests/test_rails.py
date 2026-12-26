@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(BOARD, "hardware", "t1-main-board", "generator")
 import powerdata  # noqa: E402
 
 PROJECT = os.path.join(BOARD, "hardware", "t1-main-board")
-POWER_TREE = os.path.join(BOARD, "docs", "specs", "power-tree-v0.md")
+POWER_TREE = os.path.join(BOARD, "docs", "specs", "power-tree.md")
 POWER_SYMBOL = re.compile(r'\(lib_id "power:(?:VCC|GND)"\).*?\(property "Value" "([^"]*)"', re.S)
 
 

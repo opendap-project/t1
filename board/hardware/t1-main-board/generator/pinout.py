@@ -1,4 +1,4 @@
-"""The RK3566 ball-to-net map from pinout v1 (hardware/pinout/pinout-v1.csv) and the I/O expander's port map
+"""The RK3566 ball-to-net map from pinout v1 (hardware/pinout/pinout.csv) and the I/O expander's port map
 (interfaces/soc-balls/expander.toml)."""
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ import tomllib
 
 HW = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # board/hardware
 
-CSV = os.path.join(HW, "pinout", "pinout-v1.csv")
+CSV = os.path.join(HW, "pinout", "pinout.csv")
 EXPANDER = os.path.join(HW, "..", "interfaces", "soc-balls", "expander.toml")
 EXPANDER_SCHEMA = "opendap.t1.expander/v1"
 

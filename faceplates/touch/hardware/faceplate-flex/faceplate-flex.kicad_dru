@@ -261,7 +261,7 @@
 )
 
 # Source: hardware/rules/faceplate-flex.kicad_dru
-# sha256: d6d4f290784b56a2e829a605f03dcfc2989ce33d74c7982cebaf08b2c98daf17
+# sha256: e3f54cea166eb659eb6fec006aaaf4a7b306807861c82e1bb86840a0af9bdbca
 
 # OpenDAP T1 touch faceplate flex: product rules
 #
@@ -274,7 +274,7 @@
 # component pins (../../component.toml). Net classes:
 # faceplate-flex-netclasses.toml; conventions: README.md.
 #
-# Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup-v1.toml):
+# Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup.toml):
 # L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
 # GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
 # its escape, where lines reach pads at the connector's pitch.

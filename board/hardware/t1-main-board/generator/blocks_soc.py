@@ -1,6 +1,6 @@
 """blk.soc: the RK3566, drawn as one parent sheet and one sub-sheet per IO domain or function.
 
-Every ball takes the net of pinout v1 (hardware/pinout/pinout-v1.csv); unused balls take a
+Every ball takes the net of pinout v1 (hardware/pinout/pinout.csv); unused balls take a
 no-connect flag. Support parts that set an absent state or a strap sit here, on the host side
 (feature-blocks spec §1)."""
 

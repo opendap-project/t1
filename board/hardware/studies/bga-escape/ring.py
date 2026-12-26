@@ -7,7 +7,7 @@ Run with any Python 3.11 or later, from any directory:
     python3 hardware/studies/bga-escape/ring.py --check    # exit 1 unless pinout v1 §6 states these counts
 
 Inputs (read only): the RK3566 footprint from libs kicad/ (the release board/component.toml pins, through
-hardware/libsdir.py), for the pad positions; hardware/pinout/pinout-v1.csv through the generator's
+hardware/libsdir.py), for the pad positions; hardware/pinout/pinout.csv through the generator's
 pinout.load(), for the balls the schematic connects. A ball counts when it carries a net (not NC, not
 RSVD_*, not a spare left without a pad), is not a supply or ground ball and is not in the DDR PHY domain.
 
@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 FP = os.path.join("footprints", "rockchip.pretty",
                   "Rockchip_FCCSP-565L_15.5x14.4mm_P0.4mm_P0.65mm_Ball0.25mm_Pad0.25mm_NSMD.kicad_mod")
-PINOUT_DOC = os.path.join(BOARD, "docs", "specs", "pinout-v1.md")
+PINOUT_DOC = os.path.join(BOARD, "docs", "specs", "pinout.md")
 CLASSES = ("core", "outer", "inner-gap", "inner-behind")
 PAD = re.compile(r'\(pad "([^"]+)" smd circle \(at (-?[\d.]+) (-?[\d.]+)')
 

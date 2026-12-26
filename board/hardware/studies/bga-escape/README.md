@@ -1,6 +1,6 @@
 # RK3566 BGA escape and core-plane study
 
-A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escapes on the T1 main board and how its power and ground planes connect under it, on the six-layer [stackup v3](../../../docs/specs/stackup-v3.md) (stack `v3`), with the composed T1 rules (KiCad 10.0.7). The SoC sits on the back (L6, ADR 0016) and its decoupling on the front under it (PCB-P-10). A grid router places and routes every used ball of `hardware/pinout/pinout-v1.csv`; the script places a ground microvia stack for every decoupling capacitor, draws one plane zone per rail on its plane layer, lets KiCad fill them, repairs cut-off ground, joins split rails, and KiCad's DRC is the judge.
+A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escapes on the T1 main board and how its power and ground planes connect under it, on the six-layer [stackup v3](../../../docs/specs/stackup.md) (stack `v3`), with the composed T1 rules (KiCad 10.0.7). The SoC sits on the back (L6, ADR 0016) and its decoupling on the front under it (PCB-P-10). A grid router places and routes every used ball of `hardware/pinout/pinout.csv`; the script places a ground microvia stack for every decoupling capacitor, draws one plane zone per rail on its plane layer, lets KiCad fill them, repairs cut-off ground, joins split rails, and KiCad's DRC is the judge.
 
 | File | What it is |
 |---|---|

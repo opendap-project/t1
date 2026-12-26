@@ -7,7 +7,7 @@ Run with KiCad's Python, from any directory:
     $PY hardware/studies/floorplan/floorplan.py
 
 Writes, in this folder (FLOORPLAN_OUT=<dir> writes elsewhere):
-- floorplan-v1.result.json: the area budget per zone and side (docs/specs/floorplan-v1.md §2);
+- floorplan-v1.result.json: the area budget per zone and side (docs/specs/floorplan.md §2);
 - floorplan-v1.kicad_pcb / .kicad_pro / .kicad_dru: the outline, the zones and corridors as named
   rule areas, the height and battery areas, the mounting holes and the parts whose position is
   fixed by the product (edge connectors, battery contacts, faceplate connector, SoC, memory, radio

@@ -10,7 +10,7 @@ The faceplate interface (interfaces/faceplate/) owns the FH35C-51S contact map: 
 Rendered from it, between <!-- generated:<block>:start --> and <!-- generated:<block>:end --> markers:
 
 - product/docs/specs/faceplate-interface.md §1.1 (block faceplate-contacts): contact, line, group;
-- board/docs/specs/pinout-v1.md §8.2 (block faceplate-host): the same with the board net and source of
+- board/docs/specs/pinout.md §8.2 (block faceplate-host): the same with the board net and source of
   board/hardware/pinout/faceplate-host.toml, the map the main board generator reads.
 
 Checked against it: the identity-core paragraph of faceplate-interface §1.1, the pairs named in the touch faceplate
@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FACEPLATE = ROOT / "interfaces" / "faceplate"
 HOST = ROOT / "board" / "hardware" / "pinout" / "faceplate-host.toml"
 IFACE_SPEC = ROOT / "product" / "docs" / "specs" / "faceplate-interface.md"
-PINOUT_SPEC = ROOT / "board" / "docs" / "specs" / "pinout-v1.md"
+PINOUT_SPEC = ROOT / "board" / "docs" / "specs" / "pinout.md"
 FLEX_SPEC = ROOT / "faceplates" / "touch" / "docs" / "specs" / "faceplate-flex.md"
 GROUPS = ("Ground", "Display", "I2C", "SPI/DBI", "Touch", "Panel", "Interrupts", "Status LED", "Microphone",
           "Detect", "Spare GPIO", "Power", "Reserved")

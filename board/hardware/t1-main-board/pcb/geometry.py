@@ -4,7 +4,7 @@ Device frame of PCB-M-04: origin at the board centre, x across, y along, +y towa
 millimetres. KiCad draws the board centre at (100, 100) mm with its y pointing down
 (KiCad y = 100 - device y). "Front" is F.Cu (towards the display), "back" is B.Cu (towards the
 battery). Every value cites its source; values the case has not fixed are marked UNVERIFIED.
-The zones and corridors are floorplan v1's (docs/specs/floorplan-v1.md §2, §4), the same rectangles
+The zones and corridors are floorplan v1's (docs/specs/floorplan.md §2, §4), the same rectangles
 as the floorplan study (hardware/studies/floorplan/floorplan.py).
 """
 

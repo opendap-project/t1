@@ -2,7 +2,7 @@
 #
 # The contract between the flex's schematic and its product rules
 # (faceplate-flex.kicad_dru). IDs refer to docs/specs/faceplate-flex.md.
-# DSI geometry from hardware/faceplate-flex/stackup-v1.toml (odw stackup), to be
+# DSI geometry from hardware/faceplate-flex/stackup.toml (odw stackup), to be
 # confirmed by the fab's DFM review. KiCad layers of the 2-layer flex:
 # L1 = F.Cu, L2 = B.Cu (the GND plane).
 
@@ -11,7 +11,7 @@ version = 1
 [[class]]
 name = "MIPI_100D"
 signals = "DSI_CLK+/-, DSI_D0+/- (faceplate interface §2.1)"
-stackup = "hardware/faceplate-flex/stackup-v1.toml"
+stackup = "hardware/faceplate-flex/stackup.toml"
 width_outer_um = 89
 gap_outer_um = 150
 layers = ["F.Cu"]

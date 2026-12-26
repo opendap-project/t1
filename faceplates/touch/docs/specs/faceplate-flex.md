@@ -3,8 +3,8 @@
 - **Status:** Draft. Nothing here is built or measured; the impedance, loss, coupling and conductor figures are computed (`odw stackup`) and are confirmed only by the coupons (§11).
 - **Version:** 0
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
-- **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom-v1.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); parts-lib sheets `Hirose/FH35C-51S-0.3SHW.md`, `Hirose/FH12-20S-0.5SH.md`, `Hirose/FH12-6S-0.5SH.md`, `Focus-LCDs/E35GH-I-MW800-CB.md`; the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
-- **Computation:** impedance, loss, coupling, the EMI-film comparison and the conductor sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup-v1.toml`](../../hardware/faceplate-flex/stackup-v1.toml).
+- **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); parts-lib sheets `Hirose/FH35C-51S-0.3SHW.md`, `Hirose/FH12-20S-0.5SH.md`, `Hirose/FH12-6S-0.5SH.md`, `Focus-LCDs/E35GH-I-MW800-CB.md`; the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
+- **Computation:** impedance, loss, coupling, the EMI-film comparison and the conductor sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup.toml`](../../hardware/faceplate-flex/stackup.toml).
 - **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the mechanics* = a value this repository's faceplate mechanics or the case sets. Rule IDs `FFX-nn` carry their RFC 0010 quality level; an untagged item is Q1. Contact numbers are the faceplate interface's (FH35C contact numbers).
 
 ## Summary
@@ -165,7 +165,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | FFX-22 [Q0] | BL_LEDA, BL_LEDK | 46, 45 | 60 mA (set by the body) | ≤ 0.2 A | **0.3 mm** each | ≈ 0.76 A | 12 mV |
 | FFX-23 [Q0] | `GND` | 8 contacts | all returns | — | L2 plane | — | — |
 
-- The minimum width for 0.4 A at 10 °C is 0.124 mm on the 24 µm finished copper, 0.17 mm on the 18 µm base copper (`odw stackup conductor`, which sizes on the base); at their fault ceilings the drawn widths rise 0.8–1.6 °C (`stackup-v1.toml`, `[[conductor]]`). 80 mm is an assumed upper length (input from the mechanics). The FH35C adds ≤ 100 mΩ per contact, conductor included (catalog p. 2): 10 mV on FP_3V3 at 200 mA over its two contacts.
+- The minimum width for 0.4 A at 10 °C is 0.124 mm on the 24 µm finished copper, 0.17 mm on the 18 µm base copper (`odw stackup conductor`, which sizes on the base); at their fault ceilings the drawn widths rise 0.8–1.6 °C (`stackup.toml`, `[[conductor]]`). 80 mm is an assumed upper length (input from the mechanics). The FH35C adds ≤ 100 mΩ per contact, conductor included (catalog p. 2): 10 mV on FP_3V3 at 200 mA over its two contacts.
 - **Backlight lines (FFX-24 [Q0]):** BL_LEDA and BL_LEDK run side by side from contacts 45, 46 to FH12-20S contacts 2 and 4, keeping the string's current loop small. BL_LEDA is a 30 V class line (interface §2.3): ≥ 0.2 mm from every other conductor (a design choice above the 3 mil fab rule). BL_LEDK never touches `GND`: it is the driver's feedback, and grounding it drives the string to the over-voltage threshold (interface §2.7).
 - **Decoupling on the faceplate** stays within interface §2.2's capacitance limits: FP_3V3 ≤ 10 µF, FP_1V8, MIC_1V8 and FP_VCI ≤ 4.7 µF each, placed at the FH12 and at each part.
 - **No back-powering** (interface §2.7): no faceplate output drives a contact while its rail is off; the translator's A side is on FP_3V3 and its B side on FP_1V8, both from the body.
@@ -217,7 +217,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | F5 | Faceplate mechanics (this repository) | All inputs of §9 |
 | F6 | Fab DFM review | Mating-area thickness 0.200 ± 0.03 mm with the PI stiffener; gold thickness on flex; flex assembly; stiffener adhesive |
 | F7 | Focus LCDs | Master drawing: tail lengths, TFT tail pitch, contact side |
-| F8 | Faceplate-touch | Replace the assumed DK and etch in `stackup-v1.toml` with the fab's answer and rerun `odw stackup check` |
+| F8 | Faceplate-touch | Replace the assumed DK and etch in `stackup.toml` with the fab's answer and rerun `odw stackup check` |
 | F9 | Faceplate-touch | Identity controller part (interface BC7) and microphone pins |
 | F10 | Faceplate-touch | The KiCad project in `hardware/faceplate-flex/`, once the outline of §9 exists: the 2-layer stack-up of §3, `pcbway-flex` rules plus the `MIPI_100D` class (89 / 150 µm), the FH35C tail as a footprint drawn from catalog p. 5 and the drawing for approval, the FH12-20S and FH12-6S footprints, the parts of §4, and the stiffener and bend areas on user layers |
 
@@ -263,7 +263,7 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 
 ## 13. KiCad project
 
-`hardware/faceplate-flex/` holds the stack-up file (`stackup-v1.toml`) and the rule manifest with its composed rules (`faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru`); the product rules, net classes and test board are in `hardware/rules/`. The flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
+`hardware/faceplate-flex/` holds the stack-up file (`stackup.toml`) and the rule manifest with its composed rules (`faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru`); the product rules, net classes and test board are in `hardware/rules/`. The flex needs the mechanics' outline (§9) before a KiCad project is more than a placeholder. What the project contains is item F10 of §10.
 
 ## 14. Sources
 
@@ -272,4 +272,4 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 - The prototype fab's published 2-layer FPC stack-up, fetched 2026-10-24; [P5] its published flexible-PCB capabilities, [P8] its published assembly capabilities and [P13] its FPC stiffener and copper options, as cited by the kicad-lib `pcbway-flex` rule set.
 - Board [ADR 0027](../../../../board/docs/adr/0027-flying-probe-test-for-prototypes-and-first-runs.md): flying-probe test for prototypes and first runs.
 - IPC-2221B, conductor current-carrying design equation.
-- `odw stackup` (tools `7352750`: `check`, `loss`, `coupling`, `conductor`) on `hardware/faceplate-flex/stackup-v1.toml`, run 2026-12-24; the FFX-17 film case with tools `ee555de` (the coverlay under the film modelled as dielectric), run 2026-12-26. The independent finite-difference figures of §3 come from the board's 2D finite-difference study, run 2026-10-24, whose cases are tools' stackup test fixtures.
+- `odw stackup` (tools `7352750`: `check`, `loss`, `coupling`, `conductor`) on `hardware/faceplate-flex/stackup.toml`, run 2026-12-24; the FFX-17 film case with tools `ee555de` (the coverlay under the film modelled as dielectric), run 2026-12-26. The independent finite-difference figures of §3 come from the board's 2D finite-difference study, run 2026-10-24, whose cases are tools' stackup test fixtures.

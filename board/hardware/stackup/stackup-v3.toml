@@ -1,15 +1,15 @@
 # OpenDAP T1 main board: stackup v3 (machine-readable).
 #
 # Approved by the maintainers on 2026-10-25: six layers, HDI 2+2+2, one full-layer ground (L5),
-# zone-local grounds on L2 and L3, with the trades listed in docs/specs/stackup-v3.md §0.
-# Explained in docs/specs/stackup-v3.md; replaces stackup v2 (eight layers). To be confirmed by
+# zone-local grounds on L2 and L3, with the trades listed in docs/specs/stackup.md §0.
+# Explained in docs/specs/stackup.md; replaces stackup v2 (eight layers). To be confirmed by
 # the fab's DFM review: every thickness, copper weight and Dk here is the fab's published data or
 # a stated assumption. Checked with tools' hardware/
 # `odapkit stackup check hardware/stackup/stackup-v3.toml`; format in tools hardware/
 # docs/specs/stackup-method.md.
 #
 # Layers top (front, faceplate side, +z) to bottom (back, battery side, the SoC). Thicknesses in
-# µm: dielectrics as pressed, copper as finished. Roles vary by zone (docs/specs/stackup-v3.md §3);
+# µm: dielectrics as pressed, copper as finished. Roles vary by zone (docs/specs/stackup.md §3);
 # the role below is the layer's role where impedance classes route.
 
 version = 1

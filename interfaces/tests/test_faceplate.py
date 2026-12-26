@@ -15,7 +15,7 @@ import interfaces  # noqa: E402
 
 FILES = ("interfaces/faceplate/interface.toml", "interfaces/faceplate/contacts.toml",
          "board/hardware/pinout/faceplate-host.toml", "product/docs/specs/faceplate-interface.md",
-         "board/docs/specs/pinout-v1.md", "faceplates/touch/docs/specs/faceplate-flex.md")
+         "board/docs/specs/pinout.md", "faceplates/touch/docs/specs/faceplate-flex.md")
 
 
 class Tree:

@@ -4,7 +4,7 @@
 # (t1-main-board.kicad_dru): a net in one of these classes gets the
 # constraints listed with it. IDs refer to docs/specs/pcb-design-constraints.md.
 # Impedance-controlled classes get their widths and gaps from
-# hardware/stackup/stackup-v3.toml (stackup v3, docs/specs/stackup-v3.md §5),
+# hardware/stackup/stackup-v3.toml (stackup v3, docs/specs/stackup.md §5),
 # to be confirmed by the fab's DFM review. Keys: `stackup` names the stack;
 # `width_outer_um` / `gap_outer_um` hold for L1 and L6, `width_inner_um` /
 # `gap_inner_um` for L4 (drawn width; gap edge to edge within a pair);

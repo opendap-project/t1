@@ -1,7 +1,7 @@
 # OpenDAP T1 main board: dual-stripline coupling case on stackup v2's dielectrics.
 #
 # A layer-count study input; nothing reads it for the board (its stack-up is stackup-v3.toml,
-# docs/specs/stackup-v3.md).
+# docs/specs/stackup.md).
 #
 # Not a stackup of the board: stackup v2's cross-section with L3 and L4 both as routing layers
 # between the L2 and L5 grounds (a dual stripline, the zoned method's role D), solved with

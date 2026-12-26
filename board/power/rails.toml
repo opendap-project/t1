@@ -1,6 +1,6 @@
 # Rails of the T1 main board: every power net the schematic draws with a power symbol, in the
 # generator's order. The overview sheet's rail table reads the `table` rows; RK809-5 outputs are in [pmic].
-# Sources: power tree v0 (docs/specs/power-tree-v0.md) §2, §3, §4.12; the values are checked against it
+# Sources: power tree v0 (docs/specs/power-tree.md) §2, §3, §4.12; the values are checked against it
 # and against the schematic's power symbols (power/tests/test_rails.py).
 
 schema = "opendap.t1.rails/v1"

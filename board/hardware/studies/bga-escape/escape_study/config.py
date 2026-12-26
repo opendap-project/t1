@@ -12,7 +12,7 @@ import libsdir  # noqa: E402  board/hardware: the pinned libs checkout (D-LIBS-P
 
 
 BOARD_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-PINOUT = os.path.join(BOARD_REPO, "hardware", "pinout", "pinout-v1.csv")
+PINOUT = os.path.join(BOARD_REPO, "hardware", "pinout", "pinout.csv")
 DRU = os.path.join(BOARD_REPO, "hardware", "t1-main-board", "t1-main-board.kicad_dru")
 FP_LIB = "rockchip.pretty"
 FP_NAME = "Rockchip_FCCSP-565L_15.5x14.4mm_P0.4mm_P0.65mm_Ball0.25mm_Pad0.25mm_NSMD"
@@ -44,7 +44,7 @@ S = 0.025                    # router grid step
 
 # Candidate stacks, by study index k from the SoC side (k = 0 is the SoC's outer layer, the
 # back of the board; k = n - 1 is L1, the front). Inside the core zone only: other zones use the
-# same physical layers for other roles (docs/specs/stackup-v3.md §3).
+# same physical layers for other roles (docs/specs/stackup.md §3).
 #   roles     per layer: SIG routing, GND ground, PWR power plane (rails of the "core" or "sys"
 #             group, see RAILS)
 #   signals   escape layers after the SoC's own, in order of preference; k = 2 is reached by the
@@ -60,7 +60,7 @@ STACKS = {
     # (over the L3 ground), L1 the front decoupling with joins
     "z8": dict(roles=["SIG", "GND", "SIG", "GND", "PWR", "GND", "PWR", "SIG"],
                signals=[2, 7], core=4, sys=6),
-    # stackup v3: 6 layers, HDI 2+2+2, core-zone map P P G F G F (L1..L6; docs/specs/stackup-v3.md):
+    # stackup v3: 6 layers, HDI 2+2+2, core-zone map P P G F G F (L1..L6; docs/specs/stackup.md):
     # L2 (k = 4) carries the SoC core and the system rails, paired with the L3 ground across 90 µm;
     # the core rails also pour on L1 between the decoupling capacitors (front_feed); L4 the inner
     # routing layer; split rails are joined on L4, on the L2 plane through other rails' pours
@@ -99,7 +99,7 @@ DECAPS = {"vdd_cpu": 3, "vdd_logic": 5, "vdd_gpu": 3, "vdd_npu": 2, "vcc_ddr": 5
           "vcc_1v8": 1, "vccio_sd": 1, "vcc3v3_sys": 1, "vcc3v3_pmu": 1}
 
 # Power rails under the core: group and design current (A), from the rail table of power tree
-# v0.6 (docs/specs/power-tree-v0.md): the regulator ratings, and for vdd_cpu its 3 A design
+# v0.6 (docs/specs/power-tree.md): the regulator ratings, and for vdd_cpu its 3 A design
 # estimate (the TPS6286910C is rated 6 A). The RK3566 design guide (HDG 1.1) gives no per-supply
 # current, so these are UNVERIFIED as the SoC's own draw. Rails marked "est" are estimates of the
 # SoC's share of a shared rail (UNVERIFIED). "core": the SoC core and LPDDR4X rails; "sys": the

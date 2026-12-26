@@ -343,7 +343,7 @@
 )
 
 # Source: hardware/rules/t1-main-board.kicad_dru
-# sha256: 5d45398accc26fe22a736e338c8b0b136fd8b0e91f33346aa72494999f00b5dc
+# sha256: 113202a964cfacd4c0e02ecb860b9465008a78e6edf302a85ffe0a5944b5f023
 
 # OpenDAP T1 main board: product rules
 #
@@ -571,7 +571,7 @@
 )
 
 
-# --- Zones (PCB-S-16 to PCB-S-18; floorplan v1, docs/specs/floorplan-v1.md) ---
+# --- Zones (PCB-S-16 to PCB-S-18; floorplan v1, docs/specs/floorplan.md) ---
 # The board is divided into zones that share the physical layers, each using
 # the layers under it for its own roles (stackup v3 §3). Each zone is one or
 # more rule areas ZONE_<NAME>; the declared crossings are rule areas
@@ -665,7 +665,7 @@
 
 
 # --- Stackup layers and impedance classes (PCB-S-14, PCB-I, PCB-R-03) ---
-# Stackup v3 (docs/specs/stackup-v3.md, hardware/stackup/stackup-v3.toml):
+# Stackup v3 (docs/specs/stackup.md, hardware/stackup/stackup-v3.toml):
 # six copper layers, roles by zone. KiCad names: L1 = F.Cu, L2 = In1.Cu,
 # L3 = In2.Cu, L4 = In3.Cu, L5 = In4.Cu, L6 = B.Cu. Routing layers L1, L4, L6;
 # L5 a full-layer ground; L2 and L3 ground by zone (L2 the core and system

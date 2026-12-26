@@ -1,4 +1,4 @@
-"""Pinout v1 against the library: every RK3566 ball's pad name in hardware/pinout/pinout-v1.csv equals the
+"""Pinout v1 against the library: every RK3566 ball's pad name in hardware/pinout/pinout.csv equals the
 name of that ball in the pinned libs pin list (kicad/generator/bga/rockchip/RK3566-pins.csv, transcribed
 from the RK3566 datasheet Table 2-1). The board reads the library's output; the library never reads the
 board."""
@@ -13,7 +13,7 @@ HW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
 sys.path.insert(0, HW)
 import libsdir  # noqa: E402  the pinned libs checkout (D-LIBS-PIN)
 
-PINOUT = os.path.join(HW, "pinout", "pinout-v1.csv")
+PINOUT = os.path.join(HW, "pinout", "pinout.csv")
 BGA = os.path.join(libsdir.kicad_dir(), "generator", "bga", "rockchip")
 
 

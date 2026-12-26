@@ -1,0 +1,10 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-als"
+function = "Ambient light sensor for display dimming, centred above the display; part open"
+requirements = [{ id = "FPT-014", priority = "must" }, { id = "FPT-023", priority = "must" }]
+interface = "Faceplate I2C; ALS_INT# (open drain, active low, not a wake source) (faceplate interface §2, §3)"
+power_domain = "FP_3V3"
+absent_state = "Not applicable on this faceplate"
+software = "Declared in the description under `sensors` (kind `ambient-light`, IIO device name, ALS_INT# connected or not)"

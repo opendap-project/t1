@@ -1,0 +1,10 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-microphone"
+function = "Main microphone, PDM, centred below the display, with its privacy indicator; part open"
+requirements = [{ id = "FPT-004", priority = "must" }, { id = "FPT-017", priority = "must" }, { id = "FPT-024", priority = "must" }]
+interface = "PDM_CLK (1.8 V, about 3 MHz) and PDM_DATA (contacts 34, 35) (faceplate interface §2, §3)"
+power_domain = "MIC_1V8, only while a microphone is in use; the privacy indicator is tied to MIC_1V8 so it cannot light without microphone power"
+absent_state = "Not applicable on this faceplate"
+software = "Declared in the description under `audio` (PDM, accepted clock range, position)"

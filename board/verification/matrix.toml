@@ -1,0 +1,523 @@
+# Verification matrix of the T1 main board: every must requirement (confirmed or draft) of
+# docs/requirements/requirements.toml, with how it is verified and what covers it. Built on 2026-12-26 from
+# the requirements, the evaluation rows of product/integration/evaluation.toml that name it and the design
+# documents and data that cite it; kept by hand from here. product/verification/tests checks that every
+# must requirement has a case. Rendered by odw verify into matrix.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "Verification matrix: T1 main board"
+intro = "One case per must requirement: the evaluation rows that verify it on hardware (product integration, levels I0 to I6) and the design documents and data that state how the design meets it. Nothing is built yet, so no case is verified; a case with neither rows nor design is open."
+status_note = "A case's conditions name its verification methods: analysis (a spec, ADR, block or design data states how the design meets it), simulation (a study computes it), check (an automated check proves it on every commit) and test (an evaluation row measures it on hardware)."
+level_note = "where a requirement is checked: D at the desk, I0 to I6 the product integration levels."
+done_label = "verified"
+done = ["verified"]
+
+[[matrix.status]]
+id = "verified"
+meaning = "every row that verifies it has passed, with evidence"
+
+[[matrix.status]]
+id = "planned"
+meaning = "evaluation rows verify it; not run yet"
+
+[[matrix.status]]
+id = "designed"
+meaning = "design documents or data state how it is met; no evaluation row yet"
+
+[[matrix.status]]
+id = "open"
+meaning = "nothing covers it yet"
+
+[[matrix.level]]
+id = "D"
+meaning = "desk: a spec, ADR, block, study or check states or computes how the design meets it"
+
+[[matrix.level]]
+id = "I0"
+meaning = "part (product integration)"
+
+[[matrix.level]]
+id = "I1"
+meaning = "circuit block (product integration)"
+
+[[matrix.level]]
+id = "I2"
+meaning = "domain module (product integration)"
+
+[[matrix.level]]
+id = "I3"
+meaning = "domain pair (product integration)"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated board (product integration)"
+
+[[matrix.level]]
+id = "I5"
+meaning = "product assembly (product integration)"
+
+[[matrix.level]]
+id = "I6"
+meaning = "product in use (product integration)"
+
+[[case]]
+id = "brd-001"
+area = "board"
+case = "Evaluation rows: V2-I03 (I2). Design: board/docs/specs/power-tree.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0001-cirrus-logic-dac-family.md (ADR), board/docs/adr/0003-rockchip-rk3566-soc.md (ADR)."
+conditions = ["analysis", "test"]
+expected = "Every component shall have a Linux driver that Blackbird OS ships without a custom kernel: a mainline driver first, built as a DKMS module when Debian does not enable it; a vendor driver as a DKMS module only when mainline has none. A board device tree and overlays are acceptable."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-001"]
+
+[[case]]
+id = "brd-002"
+area = "board"
+case = "Design: board/docs/adr/0003-rockchip-rk3566-soc.md (ADR), board/blocks/soc.toml (block)."
+conditions = ["analysis"]
+expected = "The SoC shall meet the project requirements without raising the product price significantly."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-002"]
+
+[[case]]
+id = "brd-003"
+area = "board"
+case = "Design: board/blocks/hat-signals.toml (block), board/blocks/soc.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The board shall be a general-purpose Linux platform, not a DAP-only design, able to serve the HAT ecosystem and on-board AI uses."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-003"]
+
+[[case]]
+id = "brd-004"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/soc.toml (block)."
+conditions = ["analysis"]
+expected = "The SoC shall reach every chip on the board directly, and every chip on an attached HAT through the HAT's USB port, for debugging, flashing and operation."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-004"]
+
+[[case]]
+id = "brd-005"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/blocks/rp2354.toml (block), board/hardware/t1-main-board/generator/blocks_should.py (design data)."
+conditions = ["analysis"]
+expected = "Helper microcontrollers may assist and orchestrate, but shall never sit in a data path or limit capabilities."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-005"]
+
+[[case]]
+id = "brd-006"
+area = "board"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), board/blocks/hat-signals.toml (block), board/blocks/soc.toml (block)."
+conditions = ["analysis"]
+expected = "The HAT interface shall be one USB port (USB 3 SuperSpeed, USB 2.0 and CC with USB Power Delivery), wired directly from the SoC's USB controller and PHYs."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-006"]
+
+[[case]]
+id = "brd-007"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/charger.toml (block), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis"]
+expected = "The board shall include protection and safety mechanisms."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-007"]
+
+[[case]]
+id = "brd-008"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/blocks/gpio-expander.toml (block)."
+conditions = ["analysis"]
+expected = "The board shall power down specific hardware blocks when they are not in use."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-008"]
+
+[[case]]
+id = "brd-009"
+area = "board"
+case = "Design: board/blocks/imu.toml (block), board/blocks/pmic.toml (block)."
+conditions = ["analysis"]
+expected = "The board shall support a low-power mode."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-009"]
+
+[[case]]
+id = "brd-010"
+area = "board"
+case = "Design: board/docs/adr/0021-vdd-cpu-buck-ti-tps62869.md (ADR), board/docs/adr/0023-vdd-cpu-buck-ti-tps62869-restated.md (ADR), board/docs/adr/0026-vdd-cpu-buck-ti-tps62870z4.md (ADR), board/blocks/pmic.toml (block), board/blocks/vdd-cpu.toml (block)."
+conditions = ["analysis"]
+expected = "The board shall monitor CPU and temperature."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-010"]
+
+[[case]]
+id = "brd-011"
+area = "board"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), board/blocks/hp-out-bal.toml (block), board/blocks/hp-out-se.toml (block), board/blocks/hpa-bal.toml (block), and 4 more."
+conditions = ["analysis"]
+expected = "The board shall provide a 3.5 mm and a 4.4 mm headphone output."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-011"]
+
+[[case]]
+id = "brd-012"
+area = "board"
+case = "Design: board/blocks/speaker.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The integrated mono speaker shall be driven independently of the DAC."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-012"]
+
+[[case]]
+id = "brd-013"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/hat-flat-cable.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/hat-signals.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/hat-flat-cable/stackup.toml (design data)."
+conditions = ["analysis"]
+expected = "The board repository shall own the specification of the flat cable that carries the HAT port (USB 3, USB 2.0, CC, VBUS and GND) from the board to the HAT case side."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-013"]
+
+[[case]]
+id = "brd-015"
+area = "board"
+case = "Evaluation rows: V2-I01 (I2). Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0004-rp2350-coprocessor.md (ADR), board/blocks/rp2354.toml (block), board/hardware/bom/lines.toml (design data), and 1 more."
+conditions = ["analysis", "test"]
+expected = "Blackbird OS shall be able to flash and update the RP coprocessor."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-015"]
+
+[[case]]
+id = "brd-016"
+area = "board"
+case = "Evaluation rows: V2-C03 (I2). Design: board/docs/specs/pinout.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/buttons.toml (block), board/hardware/t1-main-board/generator/blocks_io.py (design data)."
+conditions = ["analysis", "test"]
+expected = "The board shall provide a MaskROM button for recovery flashing."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-016"]
+
+[[case]]
+id = "brd-017"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pinout.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/blocks/buttons.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/pinout/pinout.csv (design data)."
+conditions = ["analysis"]
+expected = "The board shall provide a recovery key."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-017"]
+
+[[case]]
+id = "brd-018"
+area = "board"
+case = "Design: board/blocks/usb-c.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The board shall provide USB-C OTG, so it can be flashed over USB."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-018"]
+
+[[case]]
+id = "brd-019"
+area = "board"
+case = "Evaluation rows: V2-I01 (I2). Design: board/docs/specs/bom.md (spec), board/docs/specs/feature-blocks.md (spec), board/docs/specs/pinout.md (spec), board/docs/specs/power-tree.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0004-rp2350-coprocessor.md (ADR), and 5 more."
+conditions = ["analysis", "test"]
+expected = "The SoC shall boot without the RP coprocessor firmware."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-019"]
+
+[[case]]
+id = "brd-020"
+area = "board"
+case = "Design: board/blocks/pmic.toml (block)."
+conditions = ["analysis"]
+expected = "The PMIC shall be the Rockchip RK809, the companion PMIC of the RK3566."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-020"]
+
+[[case]]
+id = "brd-022"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0012-headphone-output-stage.md (ADR), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), board/blocks/dac-l.toml (block), and 6 more."
+conditions = ["analysis"]
+expected = "The audio stage shall use two Cirrus Logic CS43198 DACs in dual mono, followed by six OPA1622 headphone amplifiers (both halves of one package in parallel on each balanced leg), sized for full-scale output into low-impedance headphones (ADR 0012)."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-022"]
+
+[[case]]
+id = "brd-023"
+area = "board"
+case = "Evaluation rows: V2-A06 (I2). Design: board/docs/adr/0009-bom-v1-decisions.md (ADR), board/docs/adr/0010-audio-master-clock-source.md (ADR), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), board/blocks/mclk.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "The audio stage shall have two master clocks, 22.5792 MHz and 24.576 MHz (44.1 kHz and 48 kHz families) at the CS43198's 1.8 V clock input, with the DAC as clock master, so every sample rate plays bit-perfect without resampling."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-023"]
+
+[[case]]
+id = "brd-024"
+area = "board"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), board/blocks/hp-out-bal.toml (block), board/blocks/hp-out-se.toml (block), board/blocks/hpa-bal.toml (block), board/blocks/hpa-se.toml (block), board/blocks/jack-bal.toml (block), and 2 more."
+conditions = ["analysis"]
+expected = "The 3.5 mm output shall be single-ended and the 4.4 mm output balanced, on the 5-pole 4.4 mm connector of JEITA RC-8141C (the format known by the Pentaconn brand). The part is chosen in the BOM."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-024"]
+
+[[case]]
+id = "brd-025"
+area = "board"
+case = "Evaluation rows: V2-R02 (I2). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/blocks/antennas.toml (block), board/blocks/radio.toml (block)."
+conditions = ["analysis", "test"]
+expected = "Every radio (Wi-Fi, Bluetooth and any other) shall prioritize certified or pre-certified modules."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-025"]
+
+[[case]]
+id = "brd-026"
+area = "board"
+case = "Evaluation rows: V2-H02 (I2). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/hat-5v.toml (block), board/blocks/pwr-5v1.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "The HAT port's VBUS shall be sourced through an eFuse and sunk through the power mux, with its power role, voltage and current set over USB Power Delivery."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-026"]
+
+[[case]]
+id = "brd-027"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/mic-ambient.toml (block), and 4 more."
+conditions = ["analysis"]
+expected = "The microphone privacy LED shall be wired to the microphone power, so it cannot be lit independently of the microphone."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-027"]
+
+[[case]]
+id = "brd-029"
+area = "board"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), board/blocks/antennas.toml (block), board/blocks/radio.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The T1 shall have Wi-Fi and Bluetooth."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-029"]
+
+[[case]]
+id = "brd-034"
+area = "board"
+case = "Design: board/blocks/pwr-5v1.toml (block), board/blocks/usb-c.toml (block), board/blocks/usb-vbus-out.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The main USB-C port shall support as much as possible: OTG, flashing, debugging, working with the device, file transfer, charging, and acting as a host when needed."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-034"]
+
+[[case]]
+id = "brd-035"
+area = "board"
+case = "Design: board/docs/specs/pinout.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0006-pin-plan-decisions.md (ADR), board/docs/adr/0009-bom-v1-decisions.md (ADR), board/blocks/buttons.toml (block), and 4 more."
+conditions = ["analysis", "simulation"]
+expected = "The main / power button shall also be the boot-mode (MaskROM) button."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-035"]
+
+[[case]]
+id = "brd-036"
+area = "board"
+case = "Design: board/docs/specs/pinout.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/buttons.toml (block), board/hardware/pinout/pinout.csv (design data)."
+conditions = ["analysis"]
+expected = "The Action button shall be accessible to developers."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-036"]
+
+[[case]]
+id = "brd-037"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/feature-blocks.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/blocks/emmc.toml (block), board/blocks/lpddr4x.toml (block), board/hardware/bom/lines.toml (design data), and 3 more."
+conditions = ["analysis"]
+expected = "Memory: 4 GB of RAM; storage 16 GB eMMC in production with 32 GB as a population option, prototypes 32 GB (ADR 0013)."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-037"]
+
+[[case]]
+id = "brd-038"
+area = "board"
+case = "Design: product/docs/specs/case-board-interface.md (spec), board/docs/adr/0025-height-zones-in-the-wider-body.md (ADR), board/blocks/microsd.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The T1 shall have an SD/TF card slot; the more storage, the better."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-038"]
+
+[[case]]
+id = "brd-039"
+area = "board"
+case = "Design: board/blocks/usb-c.toml (block)."
+conditions = ["analysis"]
+expected = "The early serial console shall follow the same path as the main USB-C port."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-039"]
+
+[[case]]
+id = "brd-040"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/pinout.md (spec), board/docs/adr/0028-flying-probe-targets-on-passive-pads.md (ADR), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), and 7 more."
+conditions = ["analysis"]
+expected = "The board shall expose test pads on the I2S/DSD lines to the DAC, so the digital audio stream can be captured passively."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-040"]
+
+[[case]]
+id = "brd-042"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/hat-flat-cable.md (spec), board/blocks/soc.toml (block)."
+conditions = ["analysis"]
+expected = "Nothing in the high-speed paths shall limit or interfere with the most the hardware can offer, and every function shall be offered in a standard way, with standard parts and protocols and no odd tricks. A standard switch or multiplexer is acceptable when it keeps the full rate with margin."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-042"]
+
+[[case]]
+id = "brd-043"
+area = "board"
+case = "Evaluation rows: V2-C03 (I2). Design: board/docs/specs/pinout.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/emmc.toml (block), board/blocks/maskrom.toml (block), board/blocks/microsd.toml (block), and 2 more."
+conditions = ["analysis", "test"]
+expected = "Recovery flashing shall also work by booting from the SD/TF card, which then flashes the internal storage, besides MaskROM over the main USB-C."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-043"]
+
+[[case]]
+id = "brd-044"
+area = "board"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), board/blocks/hat-signals.toml (block), board/blocks/usb-c.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The single USB 3 lane shall go to the HAT only; the main USB-C carries USB 2.0 (OTG0: MaskROM, gadget, host) and USB-PD."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-044"]
+
+[[case]]
+id = "brd-047"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/pinout.md (spec), board/docs/specs/placement.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0027-flying-probe-test-for-prototypes-and-first-runs.md (ADR), and 5 more."
+conditions = ["analysis"]
+expected = "UART test pads shall exist for bring-up of the earliest boot stages (BootROM, TPL/SPL), which cannot use USB."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-047"]
+
+[[case]]
+id = "brd-048"
+area = "board"
+case = "Design: board/docs/specs/bom.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/faceplate-interface.md (spec), board/docs/adr/0006-pin-plan-decisions.md (ADR), board/blocks/fp-backlight.toml (block), board/blocks/fp-connector.toml (block), and 4 more."
+conditions = ["analysis"]
+expected = "The board shall route enough dedicated signals to the faceplate for almost any display and touch connection standard, so that a change of display or touch part needs no board redesign."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-048"]
+
+[[case]]
+id = "brd-049"
+area = "board"
+case = "Evaluation rows: V1-01 (I1), V2-C06 (I2), V2-P02 (I2), V2-P06 (I2), V2-H02 (I2). Design: board/docs/specs/battery-pack.md (spec), board/docs/specs/bom.md (spec), board/docs/specs/feature-blocks.md (spec), board/docs/specs/hat-flat-cable.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/placement.md (spec), and 34 more."
+conditions = ["analysis", "simulation", "test"]
+expected = "Power safety comes first: every rail, converter, connector and cable shall run with margin below its rating and shall be protected. A safer power design is preferred over a smaller or cheaper one."
+status = "planned"
+levels = ["D", "I1", "I2"]
+verifies = ["BRD-049"]
+
+[[case]]
+id = "brd-050"
+area = "board"
+case = "Evaluation rows: V2-P02 (I2). Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0011-battery-path-rated-for-the-full-output-budget.md (ADR), board/docs/adr/0014-two-cell-battery.md (ADR), board/blocks/charger.toml (block), and 3 more."
+conditions = ["analysis", "test"]
+expected = "The battery path shall carry enough current for the full HAT and USB-C output budget on battery, with a more robust battery connection if the off-the-shelf lead or connector cannot."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-050"]
+
+[[case]]
+id = "brd-051"
+area = "board"
+case = "Evaluation rows: V2-I02 (I2). Design: board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/pinout.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/microsd.toml (block), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "The microSD/TF slot shall run in the fastest mode the SoC supports, for performance: UHS-I SDR104 on the RK3566 (SD 3.0), with 1.8 V signalling."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["BRD-051"]
+
+[[case]]
+id = "brd-052"
+area = "board"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/pinout.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/audio.toml (block), board/blocks/hp-out-bal.toml (block), board/blocks/hp-out-se.toml (block), and 5 more."
+conditions = ["analysis"]
+expected = "Both headphone jacks shall detect plug insertion and removal, so playback can pause when headphones are unplugged and never move to the speaker unasked."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-052"]
+
+[[case]]
+id = "brd-053"
+area = "board"
+case = "Design: board/docs/specs/feature-blocks.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/hardware/rules/constraints.toml (design data), board/hardware/t1-main-board/generator/blocks_should.py (design data), and 1 more."
+conditions = ["analysis"]
+expected = "The board shall support assembly variants: prototypes populate every option to validate the full functionality, and production variants may leave optional parts unpopulated (DNP) or fit lower-cost equivalents on the same footprint, without a board respin. Every optional part is marked as such in the BOM, with its variant."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-053"]
+
+[[case]]
+id = "brd-054"
+area = "board"
+case = "Design: board/docs/adr/0016-front-side-height-under-the-display.md (ADR)."
+conditions = ["analysis"]
+expected = "The main board may use every technique that gets the most from the device: HDI (laser microvias, via-in-pad), both sides populated, as many inner layers as the routing and signal integrity need, and shielding cans."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-054"]
+
+[[case]]
+id = "brd-055"
+area = "board"
+case = "Design: board/docs/specs/hat-flat-cable.md (spec)."
+conditions = ["analysis"]
+expected = "Every board, flat cable (FPC and rigid-flex) and assembly shall be producible as a prototype within the published processes of the prototype fab (fabrication, HDI, flex, stencils, SMT and BGA assembly) that the libs `kicad/` fab rule sets implement."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-055"]
+
+[[case]]
+id = "brd-060"
+area = "board"
+case = "Design: board/docs/specs/hat-flat-cable.md (spec), board/hardware/rules/constraints.toml (design data)."
+conditions = ["analysis"]
+expected = "The board shall have a PCB design-constraints specification derived from the product, part and fab requirements, and its own design rules composed on top of the fab's, so DRC enforces every constraint a tool can check."
+status = "designed"
+levels = ["D"]
+verifies = ["BRD-060"]

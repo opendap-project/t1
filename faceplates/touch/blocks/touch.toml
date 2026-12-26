@@ -1,0 +1,10 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-touch"
+function = "Goodix GT911 projected-capacitive touch controller, part of the E35GH display module (ADR 0001)"
+requirements = [{ id = "FPT-021", priority = "must" }, { id = "FPT-008", priority = "should" }]
+interface = "Faceplate I2C at 0x5D or 0x14; TP_INT (bidirectional: the GT911 samples it as an address strap at reset); TP_RST# held low by the body while the faceplate rails are off (faceplate interface §3)"
+power_domain = "FP_3V3"
+absent_state = "Not applicable on this faceplate"
+software = "`goodix,gt911` (`goodix`, mainline)"

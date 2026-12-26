@@ -1,0 +1,209 @@
+# Compliance map of the T1: each compliance requirement (T1-071 to T1-086, product requirements) with its
+# RFC 0010 quality level, the evaluation rows that verify it (product/integration/evaluation.toml) and the
+# board's compliance constraints (board PCB design constraints spec) that name it. Built on
+# 2026-12-26 from those sources; kept by hand from here. Rendered by odw verify into matrix.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "T1 compliance map"
+intro = "Each compliance requirement of the T1 (T1-071 to T1-086) with its quality level, the compliance constraints of the main board that name it and the evaluation rows that verify it. The declared markets, the test labs and the technical file are not chosen yet: no regime is assessed, so no case is met. The constraints that cite the compliance requirements only as a group are listed in one case of their own."
+status_note = "A case's conditions give the RFC 0010 quality level at which it becomes mandatory."
+done_label = "met"
+done = ["met"]
+
+[[matrix.status]]
+id = "met"
+meaning = "assessed and passed, with the report in the technical file"
+
+[[matrix.status]]
+id = "planned"
+meaning = "evaluation rows or design constraints cover it; not assessed yet"
+
+[[matrix.status]]
+id = "open"
+meaning = "nothing covers it yet"
+
+[[matrix.level]]
+id = "D"
+meaning = "design: a board PCB design constraint, a spec or an ADR"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated board (product integration)"
+
+[[matrix.level]]
+id = "I5"
+meaning = "product assembly (product integration)"
+
+[[matrix.level]]
+id = "I6"
+meaning = "product in use (product integration)"
+
+[[case]]
+id = "t1-071"
+area = "must"
+conditions = ["Q3"]
+case = "Specs and ADRs: board/docs/specs/pcb-design-constraints.md. Evaluation rows: V6-07 (I6)."
+expected = "The T1 shall meet every mandatory regime of each market it is declared for, in the configurations listed in its technical file (faceplates, representative HATs, charging, USB device mode). Level Q3."
+status = "planned"
+levels = ["D", "I6"]
+verifies = ["T1-071"]
+
+[[case]]
+id = "t1-072"
+area = "must"
+conditions = ["Q2"]
+case = "Design: PCB-A-13 [Q1]. Specs and ADRs: board/docs/specs/pcb-design-constraints.md. Evaluation rows: V4-10 (I4), V6-04 (I6)."
+expected = "Both analog headphone outputs shall implement sound-dose management per EN 50332-3 through IEC 62368-1 clause 10.6: power-on level at or below RS1; a warning when the momentary level exceeds RS2 and at every 100 % of the seven-day dose; the listener's acknowledgement gives the full hardware output; without it the level lowers gradually to RS1; dose, thresholds and every reduction are visible (SYS-012). Level Q2."
+status = "planned"
+levels = ["D", "I4", "I6"]
+verifies = ["T1-072"]
+
+[[case]]
+id = "t1-073"
+area = "must"
+conditions = ["Q1"]
+case = "Evaluation rows: V6-04 (I6)."
+expected = "Dose metering shall be passive: it never changes samples and acts only on the DAC volume, so bit-perfect playback (OS-020) and USB DAC mode (T1-054) are unchanged; the dose also runs in USB DAC mode. Level Q1."
+status = "planned"
+levels = ["I6"]
+verifies = ["T1-073"]
+
+[[case]]
+id = "t1-074"
+area = "must"
+conditions = ["Q2"]
+case = "Evaluation rows: V4-10 (I4)."
+expected = "The maximum wide-band output voltage of each headphone output, at each gain and into 16 Ω, 32 Ω, 300 Ω and open circuit, shall be measured per EN 50332-2 and published. Level Q2."
+status = "planned"
+levels = ["I4"]
+verifies = ["T1-074"]
+
+[[case]]
+id = "t1-075"
+area = "must"
+conditions = ["Q2"]
+case = "Design: PCB-R-04 [Q2]. Specs and ADRs: board/docs/adr/0018-antennas-and-certification-route.md, board/docs/specs/pcb-design-constraints.md, product/docs/specs/experience-budgets.md. Evaluation rows: V4-09 (I4), V6-06 (I6)."
+expected = "The T1 shall apply the radio regulatory domain of the country it is in, with the certified transmit power per band; access-point mode is offered only on channels the radio is certified for without radar detection. Level Q2."
+status = "planned"
+levels = ["D", "I4", "I6"]
+verifies = ["T1-075"]
+
+[[case]]
+id = "t1-076"
+area = "must"
+conditions = ["Q3"]
+case = "Design: PCB-R-05 [Q2]. Evaluation rows: V5-06 (I5)."
+expected = "The handheld T1 shall pass RF exposure evaluation as a portable device (FCC 2.1093, EN 50566, RSS-102), body-worn and extremity, with Wi-Fi and Bluetooth transmitting together and the representative HAT. Level Q3."
+status = "planned"
+levels = ["D", "I5"]
+verifies = ["T1-076"]
+
+[[case]]
+id = "t1-077"
+area = "must"
+conditions = ["Q3"]
+case = "Design: PCB-R-04 [Q2]. Specs and ADRs: board/docs/adr/0018-antennas-and-certification-route.md, board/docs/specs/bom.md, board/docs/specs/pcb-design-constraints.md."
+expected = "A certified variant shall contain no transmitter without a grant for its declared markets, and 802.15.4 stays disabled while it is not wired. Level Q3."
+status = "planned"
+levels = ["D"]
+verifies = ["T1-077"]
+
+[[case]]
+id = "t1-078"
+area = "must"
+conditions = ["Q3"]
+case = "Evaluation rows: V6-05 (I6)."
+expected = "The T1 shall meet EN 18031-1 and EN 18031-2, and EN 18031-3 before any payment function is enabled (T1-067). Level Q3."
+status = "planned"
+levels = ["I6"]
+verifies = ["T1-078"]
+
+[[case]]
+id = "t1-079"
+area = "must"
+conditions = ["Q2 and Q3"]
+case = "Specs and ADRs: board/docs/adr/0020-battery-connected-through-contacts.md, board/docs/specs/battery-pack.md, board/docs/specs/bom.md."
+expected = "Every battery pack shipped, in any edition, shall hold a UN 38.3 test summary (Q2) and an IEC 62133-2 report (Q3); the pack specification (cells, PCM, connector, label) shall be published so any maker can build a replacement."
+status = "planned"
+levels = ["D"]
+verifies = ["T1-079"]
+
+[[case]]
+id = "t1-080"
+area = "must"
+conditions = ["Q3"]
+case = "Specs and ADRs: board/docs/adr/0020-battery-connected-through-contacts.md, board/docs/specs/battery-pack.md, board/docs/specs/bom.md. Evaluation rows: V5-09 (I5)."
+expected = "The pack and the product shall carry the labels of Regulation (EU) 2023/1542 Article 13 and the WEEE mark; replacing the battery shall need commercially available tools only (T1-055). Level Q3."
+status = "planned"
+levels = ["D", "I5"]
+verifies = ["T1-080"]
+
+[[case]]
+id = "t1-081"
+area = "must"
+conditions = ["Q3"]
+case = "Evaluation rows: V4-13 (I4)."
+expected = "The T1 shall carry the charging-power label and the charger pictogram of Directive (EU) 2022/2380, charge at full speed from any compliant USB PD charger and at reduced speed from any 5 V USB Type-C source, with or without the OS running. Level Q3."
+status = "planned"
+levels = ["I4"]
+verifies = ["T1-081"]
+
+[[case]]
+id = "t1-082"
+area = "must"
+conditions = ["Q2 and Q3"]
+case = "Design: PCB-T-07 [Q2]. Specs and ADRs: board/docs/specs/pcb-design-constraints.md."
+expected = "Every build that leaves the lab shall use RoHS-compliant parts and lead-free assembly (Q2); the technical file holds a RoHS, REACH and Proposition 65 declaration per BOM line (Q3)."
+status = "planned"
+levels = ["D"]
+verifies = ["T1-082"]
+
+[[case]]
+id = "t1-083"
+area = "must"
+conditions = ["Q2"]
+case = "Evaluation rows: V5-08 (I5)."
+expected = "Accessible surfaces shall stay within the IEC 62368-1 TS1 touch-temperature limits in the worst case: 15 W charging, full-scale headphone output, a HAT at its full budget and Wi-Fi transmitting. Level Q2."
+status = "planned"
+levels = ["I5"]
+verifies = ["T1-083"]
+
+[[case]]
+id = "t1-084"
+area = "should"
+conditions = ["Q3"]
+case = "Nothing covers it yet."
+expected = "A regulatory-information screen should show the certification identifiers and marks the authorities accept as an electronic label. Level Q3."
+status = "open"
+levels = []
+verifies = ["T1-084"]
+
+[[case]]
+id = "t1-085"
+area = "must"
+conditions = ["Q3"]
+case = "Nothing covers it yet."
+expected = "The HAT standard shall state host and accessory compliance responsibilities: limited-power host outputs under USB PD, ESD at the HAT port contacts, the emission budget of the HAT link, the antenna keep-out, and that each HAT carries its own declaration. Level Q3."
+status = "open"
+levels = []
+verifies = ["T1-085"]
+
+[[case]]
+id = "t1-086"
+area = "must"
+conditions = ["Q2"]
+case = "Specs and ADRs: board/docs/adr/0020-battery-connected-through-contacts.md, board/docs/specs/bom.md, board/docs/specs/pcb-design-constraints.md. Evaluation rows: V4-11 (I4)."
+expected = "No safety function shall depend on software alone (battery charging, acoustic output at power-on); the hazard analysis shows it. Level Q2."
+status = "planned"
+levels = ["D", "I4"]
+verifies = ["T1-086"]
+
+[[case]]
+id = "group"
+area = "must"
+case = "Compliance constraints that cite T1-071 to T1-086 as a group: PCB-EMC-01 [Q1]: Common-mode filter positions (0 Ω fitted by default) on the USB-C USB 2 pair, the faceplate DSI and the HAT high-speed entry, placed per each class's signal-integrity rules; PCB-EMC-02 [Q1]: Ferrite positions on the HAT `VBUS` (`HAT_5V`) and the faceplate supplies at their connectors; PCB-EMC-03 [Q1]: Shield-can frame footprints (DNP first) around the switching converters near the radio, besides PCB-T-06; no frame around the headphone stage (maintainer decision for board area, placement v1 decision 16: most of the stage is on the front, where PCB-Z-03 allows no can); PCB-E-04 [Q1]: Each connector shell and each ESD diode (TVS) ground pad reaches the ground plane through its own vias directly at the pad, at least two (count **UNVERIFIED** for the TVS); no stub on the protected line; no ESD return shares a path with an audio ground return. Merges gap G-25; PCB-P-11 [Q3]: The HAT `VBUS` source (`HAT_5V`) and the USB-C source output each have a second, independent limiter (fuse or PTC) so the available power after 3 s stays ≤ 15 W with the eFuse shorted (IEC 62368-1 PS1); PCB-S-09 [Q3]: Laminate and solder mask flammability V-0, with recognition evidence from the fab."
+expected = "Each constraint is met by the board layout and checked by the board rules where they enforce it."
+status = "planned"
+levels = ["D"]

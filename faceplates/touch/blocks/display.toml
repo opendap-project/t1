@@ -1,0 +1,11 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-display"
+function = "Focus LCDs E35GH-I-MW800-CB: 3.5-inch IPS, 320 × 480 (2:3), 800 nit, 1-lane MIPI DSI, with its backlight string (ADR 0001); second source Displaytech DT035CTFT-IPS-SHB-PTS"
+requirements = [{ id = "FPT-002", priority = "must" }, { id = "FPT-013", priority = "must" }, { id = "FPT-015", priority = "must" }, { id = "FPT-020", priority = "must" }, { id = "FPT-018", priority = "should" }]
+alternates = [{ name = "dt035ctft-ips-shb-pts" }]
+interface = "DSI lane 0 and clock; LCD_RST# (contact 26, held low by the body while the faceplate rails are off); backlight string on BL_LEDA and BL_LEDK, driven by the body (faceplate interface §2, §3)"
+power_domain = "FP_VCI (panel), FP_1V8 (IOVCC); the backlight from the body's boost"
+absent_state = "Not applicable on this faceplate (every faceplate has a display, FPT-014)"
+software = "Faceplate overlay: `focuslcds,e35gh-i-mw800cb` (`panel-ilitek-ili9488`), mainline, shipped through DKMS (ADR 0001)"

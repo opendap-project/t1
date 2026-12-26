@@ -14,6 +14,8 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
 - `interfaces/soc-balls/`: the SoC's ball-side interface data: `expander.toml`, the TCA6416A port map the generator reads; `tests/` checks it and the ball map (`hardware/pinout/pinout.csv`) against their schema and [pinout v1](docs/specs/pinout.md) §3.
 - `power/`: the power tree as data: `rails.toml`, every rail the schematic draws, with the overview table's row and the RK809-5 output map; `tests/` checks it against the schematic and the [power tree](docs/specs/power-tree.md) (`python3 -m unittest discover -s board/power/tests`).
 - `sim/`: the board's simulation studies, one folder per study with its `README.md`.
+- `verification/matrix.toml`: every must requirement with how it is verified and what covers it (`opendap.verification/v1`, rendered with `odw verify render` into [`matrix.md`](verification/matrix.md)).
+- `bringup/checklist.toml`: every check the specs, ADRs and schematic notes leave to the first boards, with its source (rendered into [`checklist.md`](bringup/checklist.md)).
 - `export/`
 - `outputs/`: the [committed visual outputs](outputs/README.md) of the main board (RFC [0021](https://github.com/opendap-project/rfcs/blob/main/text/0021-committed-visual-outputs.md)): the schematic as PDF and one SVG per sheet, one SVG per board layer, 3D renders from four fixed views. Declared in `outputs.toml`; `odw render update .` regenerates them, never by hand
 - `outputs.toml`

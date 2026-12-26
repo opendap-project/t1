@@ -1,0 +1,783 @@
+# The T1's electronics evaluation rows, levels I0 to I6 (product electronics integration and verification
+# spec, §1 levels and §4): one case per row, as data. The method, modules, interaction matrix and gates stay in
+# the spec; this file holds the rows and their results. Rendered by odw verify into evaluation.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "T1 electronics evaluation rows (I0 to I6)"
+intro = "Every evaluation row of the T1's electronics integration, from one part against its datasheet (I0) to the product in use (I6), with what is expected, what was observed and the evidence. A row's conditions give its RFC 0010 quality level (Q1 unless marked) and, at I2 and I3, its module or pair. Observed and evidence are filled when the level runs; a result without evidence counts as not run (the spec's principle 5)."
+level_note = "(the spec's §1): where a row runs; at I4 every I2 and I3 row runs again on the board."
+done_label = "passed"
+done = ["passed"]
+
+[[matrix.status]]
+id = "open"
+meaning = "not run yet"
+
+[[matrix.status]]
+id = "passed"
+meaning = "run, within the expected values, evidence stored"
+
+[[matrix.status]]
+id = "failed"
+meaning = "run, outside the expected values; the fix is recorded"
+
+[[matrix.status]]
+id = "not-representative"
+meaning = "the level cannot reproduce the mechanism (the spec's principle 1)"
+
+[[matrix.status]]
+id = "blocked"
+meaning = "cannot be run yet, with the reason"
+
+[[matrix.level]]
+id = "I0"
+meaning = "part against its datasheet"
+
+[[matrix.level]]
+id = "I1"
+meaning = "circuit block (board sim/ studies)"
+
+[[matrix.level]]
+id = "I2"
+meaning = "domain module on its own test board"
+
+[[matrix.level]]
+id = "I3"
+meaning = "two or more modules through the core module"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated main board"
+
+[[matrix.level]]
+id = "I5"
+meaning = "product assembly in the case"
+
+[[matrix.level]]
+id = "I6"
+meaning = "product in use"
+
+[[case]]
+id = "v0-01"
+area = "I0 part"
+conditions = ["Q1"]
+case = "Footprint against the manufacturer's drawing (pads, courtyard, pin 1, 3D model height)"
+expected = "Matches; reviewed by a second reading"
+status = "open"
+levels = ["I0"]
+
+[[case]]
+id = "v0-02"
+area = "I0 part"
+conditions = ["Q1"]
+case = "Symbol pin map against the datasheet pin table"
+expected = "Matches; Manufacturer and MPN fields (PCB-T-05)"
+status = "open"
+levels = ["I0"]
+
+[[case]]
+id = "v0-03"
+area = "I0 part"
+conditions = ["Q1"]
+case = "Lifecycle and second source recorded"
+expected = "In the part's libs generator data (PLIB-003) and its board BOM line; T1-028, T1-029"
+status = "open"
+levels = ["I0"]
+verifies = ["PLIB-003", "T1-028", "T1-029"]
+
+[[case]]
+id = "v0-04"
+area = "I0 part"
+conditions = ["Q1"]
+case = "Simulation model available and its hash recorded"
+expected = "`odapkit sim fetch` succeeds or the block's checks are marked blocked"
+status = "open"
+levels = ["I0"]
+
+[[case]]
+id = "v1-01"
+area = "I1 block"
+conditions = ["Q1"]
+case = "Converter stability over line, load and temperature corners"
+expected = "Phase margin ≥ 45° (board sims), peak currents ≤ 80 % continuous and ≤ 100 % at a limiter trip (BRD-049)"
+status = "open"
+levels = ["I1"]
+verifies = ["BRD-049"]
+
+[[case]]
+id = "v1-02"
+area = "I1 block"
+conditions = ["Q1"]
+case = "MaskROM entry and normal boot over corners"
+expected = "`sim/maskrom` checks"
+status = "open"
+levels = ["I1"]
+
+[[case]]
+id = "v1-03"
+area = "I1 block"
+conditions = ["Q1"]
+case = "Master clock levels, duty and edges into the CS43198"
+expected = "`sim/mclk-attenuator` checks"
+status = "open"
+levels = ["I1"]
+
+[[case]]
+id = "v1-04"
+area = "I1 block"
+conditions = ["Q1"]
+case = "Headphone stage at full scale into 16 and 32 Ω, both outputs"
+expected = "ADR 0012 and 0015 figures; rail headroom"
+status = "open"
+levels = ["I1"]
+
+[[case]]
+id = "v1-05"
+area = "I1 block"
+conditions = ["Q1"]
+case = "Every block reviewed against its datasheet application circuit"
+expected = "Checklist item per part, deviations justified"
+status = "open"
+levels = ["I1"]
+
+[[case]]
+id = "v2-c01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "Power-up sequence captured on every rail"
+expected = "Matches the RK809-5 defaults recorded for the board; rails within RK3566 recommended ranges"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-c02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "LPDDR4X memory test at the highest supported rate, hot and cold"
+expected = "No errors over the test duration; eye or margin data where the SoC exposes it"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-c03"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "eMMC HS200 and boot; MaskROM and SD recovery"
+expected = "BRD-016, BRD-043; boot every time over 100 power cycles"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-016", "BRD-043"]
+
+[[case]]
+id = "v2-c04"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "SoC and memory power per mode (idle, playback-equivalent load, suspend)"
+expected = "Feeds the battery-life model; T1-039 thresholds evaluated with the measured draw"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-039"]
+
+[[case]]
+id = "v2-c05"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "Impedance coupon on the same panel"
+expected = "PCB-I classes within the fab's ±10 % or the standard's window"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-c06"
+area = "I2 domain modules"
+conditions = ["Q1", "M-CORE"]
+case = "vdd_cpu: the CPU cluster's release step (all cores loaded to idle) on the H5 link and the peak at the SoC capacitor at 1150 mV, forced PWM, cold and hot ([board ADR 0026](../../board/docs/adr/0026-vdd-cpu-buck-ti-tps62870z4.md) item 7)"
+expected = "1800 MHz enabled (`regulator-max-microvolt` 1150000) only if DC top + measured peak ≤ 1.170 V (30 mV under the RK3566's 1.2 V absolute maximum, BRD-049) with the capacitors and compensation then fitted; otherwise the 1608 MHz cap stays, visible to the user"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-049"]
+
+[[case]]
+id = "v2-p01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "Charge from USB-C PD and from a HAT source, every transition"
+expected = "No brown-out of VSYS_LV; TPS2121 interlock holds (power tree finding 10)"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-p02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "Full output budget on battery: 5.1 V source 1.5 A (HAT `VBUS` or USB-C) + headphone full scale"
+expected = "VSYS ≥ 6.6 V shed point respected; every part within 70–80 % of its rating (BRD-049, BRD-050)"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-049", "BRD-050"]
+
+[[case]]
+id = "v2-p03"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "Converter load steps and Bode plots"
+expected = "Phase margin ≥ 45°, closes BOM §7.27"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-p04"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "eFuse limits, short circuit, inrush with 470 µF"
+expected = "ILIM within the RILM tolerance; no upstream disturbance"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-p05"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "VBUS surge and ESD at the connector"
+expected = "No damage; downstream absolute maxima respected (power tree risk 5)"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-p06"
+area = "I2 domain modules"
+conditions = ["Q1", "M-PWR"]
+case = "Thermal at the full budget, 30 min"
+expected = "Part temperatures within ratings with margin (BRD-049); measured, not simulated"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-049"]
+
+[[case]]
+id = "v2-a01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Noise floor, both outputs, into 16 Ω and 32 Ω and open"
+expected = "Sets the T1-048 thresholds (experience budgets §Audio output) from ADR 0012's design figures"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-048"]
+
+[[case]]
+id = "v2-a02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "THD+N and output power versus level and load"
+expected = "ADR 0012 and 0015 figures"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-a03"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Output impedance"
+expected = "≤ 0.5 Ω ideal, > 2 Ω hard limit (experience budgets)"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-a04"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Channel balance at low volume, volume step"
+expected = "≤ 0.1 dB ideal / > 1 dB hard; ≤ 0.5 dB step (T1-050)"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-050"]
+
+[[case]]
+id = "v2-a05"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Pops at power, play, pause, seek, rate change, PCM/DSD change, output change, gain change, plug and unplug"
+expected = "None audible (T1-049); measured peak at the jack recorded"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-049"]
+
+[[case]]
+id = "v2-a06"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Both clock families, every sample rate, PCM and DSD"
+expected = "Bit-perfect (OS-020); DAC locked; no resampling (BRD-023)"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-023", "OS-020"]
+
+[[case]]
+id = "v2-a07"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "Boost, inverter and LDO bench items"
+expected = "Closes BOM §7.29–§7.31"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-a08"
+area = "I2 domain modules"
+conditions = ["Q1", "M-AUD"]
+case = "The output stage's 0603 resistors (RT0603 thin film) and 100 pF C0G capacitors against the same values in 0402 (RT0402, GRM155 C0G), on two M-AUD boards or one board reworked: THD+N and noise at full output into 16 Ω and 32 Ω, both outputs, after an audio review of the 0402 parts' ratings"
+expected = "No difference above the measurement's repeatability; gates the 0402 swap of board ADR 0025 item 6 (T1-040), which stays unapplied until it passes"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-040"]
+
+[[case]]
+id = "v2-r01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-RF"]
+case = "Throughput, range and Bluetooth audio stability per band, shared and dedicated antenna configurations"
+expected = "The Radio targets of the [experience budgets](../docs/specs/experience-budgets.md#radio); the measured configuration decides board ADR 0018's production choice"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-r02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-RF"]
+case = "Layout against Murata's reference design"
+expected = "No deviation (BRD-025)"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-025"]
+
+[[case]]
+id = "v2-u01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-UI"]
+case = "Display at full frame rate, touch report rate and latency"
+expected = "T1-056 and the experience budgets"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-056"]
+
+[[case]]
+id = "v2-u02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-UI"]
+case = "Faceplate identification, controls over HID, LED states"
+expected = "Faceplate interface v0, controls and status LED spec"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-i01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-IO"]
+case = "Coprocessor flashed and updated from the SoC; SoC boots without it"
+expected = "BRD-015, BRD-019"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-015", "BRD-019"]
+
+[[case]]
+id = "v2-i02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-IO"]
+case = "microSD at SDR104"
+expected = "BRD-051; sustained read rate recorded"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-051"]
+
+[[case]]
+id = "v2-i03"
+area = "I2 domain modules"
+conditions = ["Q1", "M-IO"]
+case = "Every peripheral bound by its mainline or DKMS driver"
+expected = "BRD-001"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-001"]
+
+[[case]]
+id = "v2-h01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-HAT"]
+case = "USB 3 Gen 1 and USB 2.0 through DF40C-50, FPC and pogo field: eye or link margin, error rate"
+expected = "hat-standard ADR 0004 coupon criteria"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v2-h02"
+area = "I2 domain modules"
+conditions = ["Q1", "M-HAT"]
+case = "USB PD on the HAT port: sink HAT at Default and 1.5 A, source HAT at 5 V, power-role swap, dead battery, attach and detach, `VBUS` discharge to vSafe0V, eFuse #A and #D trips, OV2 above vSafe5V"
+expected = "Interface v2 §5–§6; never sources and sinks at once (OV2 interlock); 5 V only accepted; BRD-026, BRD-049"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-026", "BRD-049"]
+
+[[case]]
+id = "v2-s01"
+area = "I2 domain modules"
+conditions = ["Q1", "M-SI"]
+case = "TDR per impedance class, microvia cross-section"
+expected = "PCB-I targets; the fab's acceptance class"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "v3-01"
+area = "I3 domain pairs"
+conditions = ["Q1", "PWR + CORE"]
+case = "DVFS and load steps from the SoC with the real converters"
+expected = "VSYS_LV and vdd_cpu within range; no reset"
+status = "open"
+levels = ["I3"]
+
+[[case]]
+id = "v3-02"
+area = "I3 domain pairs"
+conditions = ["Q1", "PWR + CORE"]
+case = "Suspend, resume, shutdown, battery cut-off, ship mode"
+expected = "Resume state kept (T1-051); no rail left floating"
+status = "open"
+levels = ["I3"]
+verifies = ["T1-051"]
+
+[[case]]
+id = "v3-03"
+area = "I3 domain pairs"
+conditions = ["Q1", "PWR + AUD"]
+case = "Converters running at worst load while measuring V2-A01 and V2-A02"
+expected = "No degradation beyond the I2 values; spurs listed with their frequency (upper bound for I4)"
+status = "open"
+levels = ["I3"]
+
+[[case]]
+id = "v3-04"
+area = "I3 domain pairs"
+conditions = ["Q1", "CORE + AUD"]
+case = "Playback of every rate and format from Blackbird OS; rate changes; pause and seek"
+expected = "Bit-perfect; no pops (T1-049); latency within T1-057 budgets"
+status = "open"
+levels = ["I3"]
+verifies = ["T1-049", "T1-057"]
+
+[[case]]
+id = "v3-05"
+area = "I3 domain pairs"
+conditions = ["Q1", "CORE + RF"]
+case = "Wi-Fi and Bluetooth under SDIO and DDR load"
+expected = "Throughput within 10 % of V2-R01 **UNVERIFIED** threshold"
+status = "open"
+levels = ["I3"]
+
+[[case]]
+id = "v3-06"
+area = "I3 domain pairs"
+conditions = ["Q1", "CORE + UI"]
+case = "Interface at full frame rate during library scan and DSD playback"
+expected = "T1-056"
+status = "open"
+levels = ["I3"]
+verifies = ["T1-056"]
+
+[[case]]
+id = "v3-07"
+area = "I3 domain pairs"
+conditions = ["Q1", "CORE + HAT"]
+case = "USB 3 and USB 2.0 devices on the test HAT, identity read, a HAT chip reflashed over USB (DFU), remote wakeup, hot-plug"
+expected = "Links train at full rate; no error growth over 1 h; identity verified before the HAT's software loads; recovery with no working HAT firmware (HCS-031)"
+status = "open"
+levels = ["I3"]
+verifies = ["HCS-031"]
+
+[[case]]
+id = "v3-08"
+area = "I3 domain pairs"
+conditions = ["Q1", "CORE + IO"]
+case = "Every I2C peripheral on its bus at once; coprocessor flashing during playback"
+expected = "No bus errors; audio unaffected"
+status = "open"
+levels = ["I3"]
+
+[[case]]
+id = "v3-09"
+area = "I3 domain pairs"
+conditions = ["Q1", "Full stack"]
+case = "Blackbird OS running every domain at once for 24 h"
+expected = "No resets, no driver errors, no memory growth (T1-047)"
+status = "open"
+levels = ["I3"]
+verifies = ["T1-047"]
+
+[[case]]
+id = "v4-01"
+area = "I4 integrated board"
+conditions = ["Q1"]
+case = "Audio noise and THD+N with every other domain active (radio transmitting, display on, HAT loaded, charging)"
+expected = "Within the T1-048 thresholds set at I2; no spur above the warning value"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-048"]
+
+[[case]]
+id = "v4-02"
+area = "I4 integrated board"
+conditions = ["Q1"]
+case = "Radio sensitivity with the board's own noise (desense), per band, in both antenna configurations"
+expected = "Desense ≤ the budget set at I2; the Radio targets of the experience budgets still met on the board"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "v4-03"
+area = "I4 integrated board"
+conditions = ["Q1"]
+case = "Thermal map at the full budget and at playback"
+expected = "Measured part temperatures; data handed to the out-of-scope thermal work"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "v4-04"
+area = "I4 integrated board"
+conditions = ["Q1"]
+case = "Power by use case on the board"
+expected = "Updates the battery-life model; T1-039 evaluated"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-039"]
+
+[[case]]
+id = "v4-05"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "ESD at every connector on the bare board"
+expected = "±4 kV contact, ±8 kV air (IEC 61000-4-2): no damage, criterion B"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "v4-06"
+area = "I4 integrated board"
+conditions = ["Q1"]
+case = "USB DAC mode connected to a computer"
+expected = "Bit-perfect, no added noise (T1-054); ground-loop noise recorded"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-054"]
+
+[[case]]
+id = "v4-07"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "Near-field scan and radiated pre-scan, every domain active; spread spectrum on and off; harmonics of every switching frequency listed against the radio bands"
+expected = "Peaks recorded; no harmonic in a radio channel above the desense budget of V4-02"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "v4-09"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "Conducted transmit power per band, rate and regulatory domain with the shipped driver and firmware"
+expected = "At or below Murata's certified values for each domain (T1-075)"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-075"]
+
+[[case]]
+id = "v4-10"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "Maximum wide-band output voltage per EN 50332-2 on each output, gain and load; 1 kHz full-scale sine for reference"
+expected = "Recorded; sets the dose calibration (T1-072, T1-074)"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-072", "T1-074"]
+
+[[case]]
+id = "v4-11"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "Battery single faults: charger misprogrammed, pack NTC open and shorted, cell imbalance, output short"
+expected = "Cell limits never exceeded; the PCM or charger hardware stops each fault (T1-086)"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-086"]
+
+[[case]]
+id = "v4-12"
+area = "I4 integrated board"
+conditions = ["Q3"]
+case = "HAT and USB-C source outputs with the eFuse shorted"
+expected = "Available power after 3 s ≤ 15 W (PCB-P-11)"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "v4-13"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "USB Type-C and PD with a PD analyser: 5 V and 9 V sink, 5 V 1.5 A source, dead battery, OS not running, hot plug, legacy and non-PD chargers"
+expected = "Charges in every case; no back-feed (T1-081)"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-081"]
+
+[[case]]
+id = "v5-01"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q1"]
+case = "Radio range, throughput, latency and Bluetooth dropouts in the case, on body and through walls, on the radio courses of the experience budgets (LOS, W1, W2, BODY, COEX)"
+expected = "The Radio targets of the experience budgets; each must also beat the measured benchmark median"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v5-02"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "ESD at the product surface (cover, buttons, jacks, USB-C)"
+expected = "±4 kV contact, ±8 kV air, criterion B; no audible event beyond a recovery"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v5-03"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q1"]
+case = "Audio rows of I4 with the final jacks and ground"
+expected = "No change beyond measurement repeatability"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v6-01"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q1"]
+case = "Core audiophile session autonomy"
+expected = "T1-039: > 12 h ideal, < 8 h warning, < 6 h hard limit"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-039"]
+
+[[case]]
+id = "v6-02"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q1"]
+case = "Endurance and scale"
+expected = "T1-046, T1-047, experience budgets"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-046", "T1-047"]
+
+[[case]]
+id = "v6-03"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Compliance pre-scans repeated on each release candidate in the V5-04 configurations"
+expected = "No regression beyond 2 dB from the last pass"
+status = "open"
+levels = ["I6"]
+
+[[case]]
+id = "v5-04"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Radiated emissions pre-scan in the case, 30 MHz–6 GHz: no HAT, representative HAT, charging, USB device mode, playback on both jacks, radios transmitting"
+expected = "≥ 6 dB below FCC 15.109 / CISPR 32 Class B in every configuration"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v5-05"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Headphone output during ESD at every discharge point, with a sensitive IEM load (±8 / ±15 kV at Q4)"
+expected = "No transient above the RS2 equivalent (value set with the lab)"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v5-06"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "RF exposure pre-assessment with and without the representative HAT"
+expected = "Below the FCC, EU and ISED limits with margin; fixes PCB-R-05 (T1-076)"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-076"]
+
+[[case]]
+id = "v5-07"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Radiated spurious emissions of the radio in the case"
+expected = "≥ 6 dB margin"
+status = "open"
+levels = ["I5"]
+
+[[case]]
+id = "v5-08"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Surface temperatures in the worst case of T1-083, 2 h at 25 °C"
+expected = "Within the IEC 62368-1 TS1 limits"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-083"]
+
+[[case]]
+id = "v5-09"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q3"]
+case = "Battery replacement with the manual and commercially available tools"
+expected = "Completed without heat, solvents or special tools; time recorded (T1-055, T1-080)"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-055", "T1-080"]
+
+[[case]]
+id = "v6-04"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Sound dose against EN 50332-3 test signals; warnings; gradual return to RS1; persistence across power-off, crash and battery cut-off; every output and USB DAC mode"
+expected = "Within the standard's tolerance (T1-072, T1-073)"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-072", "T1-073"]
+
+[[case]]
+id = "v6-05"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q3"]
+case = "EN 18031-1/-2 assessment"
+expected = "Every applicable requirement met (T1-078)"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-078"]
+
+[[case]]
+id = "v6-06"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Regulatory domain: a country change applies channels, power and access-point restrictions, and shows the domain"
+expected = "As T1-075"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-075"]
+
+[[case]]
+id = "v6-07"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q3"]
+case = "Formal tests at accredited labs for the declared markets"
+expected = "Passed; reports in the technical file (T1-071)"
+status = "open"
+levels = ["I6"]
+verifies = ["T1-071"]

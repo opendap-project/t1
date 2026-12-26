@@ -1,0 +1,10 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-identity"
+function = "Identity controller: HID over I2C, presents the vendor collection alone (the touch faceplate has no controls); part open (faceplate interface BC7)"
+requirements = [{ id = "FPT-005", priority = "must" }]
+interface = "Faceplate I2C at 0x2C; HID_INT# (contact 28, open drain, active low, level-triggered, wake source); FP_DET# (faceplate interface §4)"
+power_domain = "FP_3V3 only; ready <= 20 ms after FP_3V3 is in regulation"
+absent_state = "Not allowed: every faceplate has one"
+software = "`hid-over-i2c` node in the body's devicetree, enabled when FP_DET# reads present (product ADR 0004); Linux creates only a hidraw node"

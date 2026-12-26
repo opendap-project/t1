@@ -1,0 +1,10 @@
+# A feature block record of the touch faceplate (opendap.block/v1), from the faceplate interface spec (t1 product) and
+# this faceplate's requirements and ADRs. The faceplate has no schematic yet: no record names a sheet.
+schema = "opendap.block/v1"
+id = "blk.fpt-status-led"
+function = "Status LED, RGB preferred (one colour accepted), above the display to the right; controllable by developers; part open"
+requirements = [{ id = "FPT-003", priority = "must" }, { id = "FPT-016", priority = "must" }, { id = "FPT-023", priority = "must" }, { id = "FPT-025", priority = "should" }]
+interface = "LED_R, LED_G, LED_B anodes from the body's constant-current sources (<= 17.5 mA per channel), cathodes to faceplate ground; forward voltage <= 3.8 V at the declared current (faceplate interface §3)"
+power_domain = "The body's LED driver"
+absent_state = "Not applicable on this faceplate"
+software = "Declared in the description under `indicators` (role `status`)"

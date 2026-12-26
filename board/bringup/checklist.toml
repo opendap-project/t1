@@ -1,0 +1,202 @@
+# Bring-up checklist of the T1 main board: each check the specs, ADRs and schematic notes leave to the first
+# boards, with its source. Built on 2026-12-26 from those sources; kept by hand from here, as each check runs.
+# Rendered by odw verify into checklist.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "T1 main board bring-up checklist"
+intro = "Every check the board's specs, ADRs and schematic notes leave to bring-up, with what is expected and where it comes from. Observed values and evidence are filled as each check runs on the first modules or boards; a value decided at bring-up goes back to the document named as its source."
+done_label = "done"
+done = ["done"]
+
+[[matrix.status]]
+id = "done"
+meaning = "run, value recorded, its source document updated"
+
+[[matrix.status]]
+id = "open"
+meaning = "not run yet"
+
+[[matrix.level]]
+id = "I2"
+meaning = "domain module (product integration)"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated main board (product integration)"
+
+[[case]]
+id = "power-source"
+area = "setup"
+case = "Power the first boards from a bench supply or a protected 2S pack, through a bench terminal board with the pack's pad layout so prototype 1 runs through the same contacts"
+expected = "No unprotected pack on the bench"
+evidence = "Source: ADR 0014 item 4; ADR 0020 item 9"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "debug-uart"
+area = "boot"
+case = "First boot stages (BootROM, TPL/SPL) over the debug UART test pads"
+expected = "Boot log readable before USB is up"
+evidence = "Source: BRD-047; blk.debug"
+status = "open"
+levels = ["I4"]
+verifies = ["BRD-047"]
+
+[[case]]
+id = "pmic-start"
+area = "power"
+case = "The RK809-5 starts when VSYS_LV first rises (VDC divider 100k / 22k: 0.69 V > 0.55 V)"
+expected = "PMIC starts on the first rise"
+evidence = "Source: blk.pmic schematic note 5"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "power-up-sequence"
+area = "power"
+case = "Power-up sequence captured on every rail"
+expected = "Matches the RK809-5 defaults recorded for the board; rails within RK3566 recommended ranges"
+evidence = "Source: evaluation row V2-C01"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "vdd-cpu-1800"
+area = "power"
+case = "vdd_cpu: the CPU cluster's release step (all cores loaded to idle) on the H5 link and the peak at the SoC capacitor at 1150 mV, forced PWM, cold and hot"
+expected = "regulator-max-microvolt raised to 1150000 only if DC top + measured peak <= 1.170 V; until then the 1608 MHz cap holds"
+evidence = "Source: ADR 0026 item 7; BOM §8 item 43; evaluation row V2-C06"
+status = "open"
+levels = ["I2"]
+verifies = ["BRD-049"]
+
+[[case]]
+id = "vdd-cpu-step"
+area = "power"
+case = "vdd_cpu load step at the SoC (0 to 3 A estimate) with the remote sense and the H5 link"
+expected = "Ripple <= 60 mV (HDG 1.1 p. 36); vdd_cpu ready before the SoC needs it"
+evidence = "Source: BOM §8 item 43"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "vccio6-ripple"
+area = "power"
+case = "Ripple on the audio IO bank vccio6_1v8 (balls 1L4, 1L5)"
+expected = "Within ±5 % (HDG p. 32); above it a ferrite bead replaces the 0 Ω link (bead part and value UNVERIFIED)"
+evidence = "Source: pinout B1; BOM line 141"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "discharge-g13"
+area = "power"
+case = "vcc3v3_sd and vcc3v3_wl after switch-off; radio module sequencing"
+expected = "Fit the 1 kΩ discharge (DNP) only if a rail holds up after switch-off; the RK809 SWOUT2 discharge of vcc3v3_sd is UNVERIFIED"
+evidence = "Source: feature blocks gap G13; BOM lines 129, 131"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "crystal-trim"
+area = "clock"
+case = "24 MHz crystal frequency error"
+expected = "Load capacitors (2 × 10 pF for CL 8 pF) trimmed against the measured error"
+evidence = "Source: blk.soc-pmuio schematic note; BOM line 15"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "lpddr4x-training"
+area = "memory"
+case = "The DDR blob's training log for each LPDDR4X part (Micron and the CXMT second source)"
+expected = "Type, capacity and maker ID recorded per part"
+evidence = "Source: ADR 0024 Boot"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "lpddr4x-rank"
+area = "memory"
+case = "Effect of the single-rank LPDDR4X on the experience budgets"
+expected = "Measured against T1-046 and T1-047"
+evidence = "Source: BOM §8 item 44; ADR 0024"
+status = "open"
+levels = ["I4"]
+verifies = ["T1-046", "T1-047"]
+
+[[case]]
+id = "self-refresh"
+area = "memory"
+case = "Suspend and resume with memory intact (VDD1 and the VDDQ bias on the always-on vcca1v8_pmu)"
+expected = "Self-refresh holds across suspend"
+evidence = "Source: power tree risk 17; BOM §8 item 22"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "i2s-parking"
+area = "audio"
+case = "Driver sequence: the I2S lines are parked before DAC_DIG_1V8 is removed"
+expected = "No drive into an unpowered CS43198"
+evidence = "Source: feature blocks gap G21"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "series-values"
+area = "signal"
+case = "Series values at the DAC end of the I2S lines, the RP2354A tap branch and the SDIO lines"
+expected = "0 Ω unless a measurement asks for damping"
+evidence = "Source: BOM line 134; blk.radio-module note 4; blk.rp2354-core schematic note 2"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "cs43198-unpowered"
+area = "audio"
+case = "CS43198 pins while the DAC is unpowered"
+expected = "Behaviour recorded (UNVERIFIED in the datasheet)"
+evidence = "Source: board README open items (blk.dac-l, blk.dac-r)"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "charger-st"
+area = "power"
+case = "TPS2121 ST pin at its test pad, read with a pull-up on the probe"
+expected = "High when IN1 (USB-C) feeds the output"
+evidence = "Source: blk.charger-input schematic note 4"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "gauge"
+area = "power"
+case = "Fuel gauge on the first M-PWR module: storage drain at the pack, SHUTDOWN after the sequence of item 3 and wake on adapter plug-in, whether RPACK(PD) is permanently connected, the three read-back values"
+expected = "Storage drain <= 5 µA; values recorded in the parts-lib sheet; CC Gain calibration and the golden image per pack stay open"
+evidence = "Source: ADR 0017 item 6; BOM §7 item 22"
+status = "open"
+levels = ["I2"]
+
+[[case]]
+id = "forced-off"
+area = "power"
+case = "RK809 long PWRON press time for the forced power-off"
+expected = "Register value fixed (UNVERIFIED)"
+evidence = "Source: product controls and status LED spec §2"
+status = "open"
+levels = ["I4"]
+
+[[case]]
+id = "soc-draw"
+area = "power"
+case = "SoC draw per mode on the VSYS channel and the vdd_logic and vdd_cpu links"
+expected = "Feeds the battery-life model (T1-039)"
+evidence = "Source: blk.soc measure; evaluation row V2-C04"
+status = "open"
+levels = ["I2"]
+verifies = ["T1-039"]

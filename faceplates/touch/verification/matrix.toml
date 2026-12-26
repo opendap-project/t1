@@ -1,0 +1,243 @@
+# Verification matrix of the touch faceplate: every must requirement (confirmed or draft) of
+# docs/requirements/requirements.toml, with how it is verified and what covers it. Built on 2026-12-26 from
+# the requirements, the evaluation rows of product/integration/evaluation.toml that name it and the design
+# documents and data that cite it; kept by hand from here. product/verification/tests checks that every
+# must requirement has a case. Rendered by odw verify into matrix.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "Verification matrix: touch faceplate"
+intro = "One case per must requirement: the evaluation rows that verify it on hardware (product integration, levels I0 to I6) and the design documents and data that state how the design meets it. Nothing is built yet, so no case is verified; a case with neither rows nor design is open."
+status_note = "A case's conditions name its verification methods: analysis (a spec, ADR, block or design data states how the design meets it), simulation (a study computes it), check (an automated check proves it on every commit) and test (an evaluation row measures it on hardware)."
+level_note = "where a requirement is checked: D at the desk, I0 to I6 the product integration levels."
+done_label = "verified"
+done = ["verified"]
+
+[[matrix.status]]
+id = "verified"
+meaning = "every row that verifies it has passed, with evidence"
+
+[[matrix.status]]
+id = "planned"
+meaning = "evaluation rows verify it; not run yet"
+
+[[matrix.status]]
+id = "designed"
+meaning = "design documents or data state how it is met; no evaluation row yet"
+
+[[matrix.status]]
+id = "open"
+meaning = "nothing covers it yet"
+
+[[matrix.level]]
+id = "D"
+meaning = "desk: a spec, ADR, block, study or check states or computes how the design meets it"
+
+[[matrix.level]]
+id = "I0"
+meaning = "part (product integration)"
+
+[[matrix.level]]
+id = "I1"
+meaning = "circuit block (product integration)"
+
+[[matrix.level]]
+id = "I2"
+meaning = "domain module (product integration)"
+
+[[matrix.level]]
+id = "I3"
+meaning = "domain pair (product integration)"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated board (product integration)"
+
+[[matrix.level]]
+id = "I5"
+meaning = "product assembly (product integration)"
+
+[[matrix.level]]
+id = "I6"
+meaning = "product in use (product integration)"
+
+[[case]]
+id = "fpt-001"
+area = "touch"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The touch faceplate shall be the default faceplate."
+status = "open"
+levels = []
+verifies = ["FPT-001"]
+
+[[case]]
+id = "fpt-002"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), faceplates/touch/blocks/display.toml (block)."
+conditions = ["analysis"]
+expected = "The touch faceplate shall have a touch display."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-002"]
+
+[[case]]
+id = "fpt-003"
+area = "touch"
+case = "Design: board/docs/specs/bom.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/status-led.toml (block), faceplates/touch/blocks/status-led.toml (block), and 2 more."
+conditions = ["analysis"]
+expected = "The touch faceplate shall include a status LED."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-003"]
+
+[[case]]
+id = "fpt-004"
+area = "touch"
+case = "Design: faceplates/touch/blocks/microphone.toml (block)."
+conditions = ["analysis"]
+expected = "The touch faceplate shall include a microphone."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-004"]
+
+[[case]]
+id = "fpt-005"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), faceplates/touch/blocks/identity.toml (block)."
+conditions = ["analysis"]
+expected = "The touch faceplate shall meet the [faceplate interface](../../../product/docs/specs/faceplate-interface.md) defined in the t1 repository."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-005"]
+
+[[case]]
+id = "fpt-006"
+area = "touch"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The touch faceplate shall keep its own mechanics in this repository."
+status = "open"
+levels = []
+verifies = ["FPT-006"]
+
+[[case]]
+id = "fpt-013"
+area = "touch"
+case = "Design: faceplates/touch/blocks/display.toml (block)."
+conditions = ["analysis"]
+expected = "The display shall be a touch panel chosen for the best fit with the project requirements and commercial availability; a 3.5\" IPS panel is the reference, not a fixed size or technology."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-013"]
+
+[[case]]
+id = "fpt-014"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/faceplate-interface.md (spec), faceplates/touch/blocks/als.toml (block), faceplates/touch/blocks/display.toml (block)."
+conditions = ["analysis"]
+expected = "The touch faceplate shall have a display and an ambient light sensor for dimming it (every faceplate has a display)."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-014"]
+
+[[case]]
+id = "fpt-015"
+area = "touch"
+case = "Design: faceplates/touch/blocks/display.toml (block)."
+conditions = ["analysis"]
+expected = "The display driver shall be on the touch faceplate."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-015"]
+
+[[case]]
+id = "fpt-016"
+area = "touch"
+case = "Design: board/docs/specs/bom.md (spec), faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/status-led.toml (block), faceplates/touch/blocks/status-led.toml (block), and 2 more."
+conditions = ["analysis"]
+expected = "The touch faceplate's status LED shall be controllable by developers, like the user LED on development boards."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-016"]
+
+[[case]]
+id = "fpt-017"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), faceplates/touch/blocks/microphone.toml (block)."
+conditions = ["analysis"]
+expected = "The main microphone shall be on the touch faceplate."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-017"]
+
+[[case]]
+id = "fpt-019"
+area = "touch"
+case = "Nothing covers it yet."
+conditions = []
+expected = "For the display, availability outranks existing Debian support: choose the panel that is actually available, and provide its driver through DKMS or an upstreamed panel compatible if needed."
+status = "open"
+levels = []
+verifies = ["FPT-019"]
+
+[[case]]
+id = "fpt-020"
+area = "touch"
+case = "Design: faceplates/touch/docs/adr/0001-focus-lcds-e35gh-display.md (ADR), faceplates/touch/blocks/display.toml (block)."
+conditions = ["analysis"]
+expected = "The display shall keep an aspect ratio in about the same range as the body (height-to-width ≈1.5 to 1.6 in portrait), with **2:3 preferred**."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-020"]
+
+[[case]]
+id = "fpt-021"
+area = "touch"
+case = "Design: board/docs/specs/bom.md (spec), board/blocks/fp-controls.toml (block), faceplates/touch/blocks/touch.toml (block), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis"]
+expected = "The touch sensor shall be projected-capacitive multi-touch with good palm rejection."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-021"]
+
+[[case]]
+id = "fpt-022"
+area = "touch"
+case = "Design: board/docs/specs/bom.md (spec), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis"]
+expected = "The display may need an additional cover glass (lens) so it fits and seals in the case; the stack shall account for it. Prefer the touch module's own cover lens or an off-the-shelf cover glass; a custom cover glass, or a custom touch sensor on the cover lens laminated to the panel, is allowed when it meets [t1 T1-038](../../../product/docs/requirements/README.md)."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-022"]
+
+[[case]]
+id = "fpt-023"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), faceplates/touch/blocks/als.toml (block), faceplates/touch/blocks/status-led.toml (block), product/renders/web/concept.html (other)."
+conditions = ["analysis"]
+expected = "Front layout, seen from the front: above the display, the ambient light sensor centered and the status LED to the right, not all the way to the corner."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-023"]
+
+[[case]]
+id = "fpt-024"
+area = "touch"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), faceplates/touch/blocks/microphone.toml (block), product/renders/web/concept.html (other)."
+conditions = ["analysis"]
+expected = "Front layout, seen from the front: the main microphone centered below the display."
+status = "designed"
+levels = ["D"]
+verifies = ["FPT-024"]
+
+[[case]]
+id = "fpt-027"
+area = "touch"
+case = "Nothing covers it yet."
+conditions = []
+expected = "When choosing the display, high peak brightness and a low price come before resolution: a panel shall not be adopted for a higher resolution if it lowers the peak brightness below that of the current panel (800 cd/m², ADR 0001) or raises the cost materially (T1-090)."
+status = "open"
+levels = []
+verifies = ["FPT-027"]

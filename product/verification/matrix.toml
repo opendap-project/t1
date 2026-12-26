@@ -1,0 +1,863 @@
+# Verification matrix of the T1 product: every must requirement (confirmed or draft) of
+# docs/requirements/requirements.toml, with how it is verified and what covers it. Built on 2026-12-26 from
+# the requirements, the evaluation rows of product/integration/evaluation.toml that name it and the design
+# documents and data that cite it; kept by hand from here. product/verification/tests checks that every
+# must requirement has a case. Rendered by odw verify into matrix.md.
+
+schema = "opendap.verification/v1"
+
+[matrix]
+title = "Verification matrix: T1 product"
+intro = "One case per must requirement: the evaluation rows that verify it on hardware (product integration, levels I0 to I6) and the design documents and data that state how the design meets it. Nothing is built yet, so no case is verified; a case with neither rows nor design is open."
+status_note = "A case's conditions name its verification methods: analysis (a spec, ADR, block or design data states how the design meets it), simulation (a study computes it), check (an automated check proves it on every commit) and test (an evaluation row measures it on hardware)."
+level_note = "where a requirement is checked: D at the desk, I0 to I6 the product integration levels."
+done_label = "verified"
+done = ["verified"]
+
+[[matrix.status]]
+id = "verified"
+meaning = "every row that verifies it has passed, with evidence"
+
+[[matrix.status]]
+id = "planned"
+meaning = "evaluation rows verify it; not run yet"
+
+[[matrix.status]]
+id = "designed"
+meaning = "design documents or data state how it is met; no evaluation row yet"
+
+[[matrix.status]]
+id = "open"
+meaning = "nothing covers it yet"
+
+[[matrix.level]]
+id = "D"
+meaning = "desk: a spec, ADR, block, study or check states or computes how the design meets it"
+
+[[matrix.level]]
+id = "I0"
+meaning = "part (product integration)"
+
+[[matrix.level]]
+id = "I1"
+meaning = "circuit block (product integration)"
+
+[[matrix.level]]
+id = "I2"
+meaning = "domain module (product integration)"
+
+[[matrix.level]]
+id = "I3"
+meaning = "domain pair (product integration)"
+
+[[matrix.level]]
+id = "I4"
+meaning = "integrated board (product integration)"
+
+[[matrix.level]]
+id = "I5"
+meaning = "product assembly (product integration)"
+
+[[matrix.level]]
+id = "I6"
+meaning = "product in use (product integration)"
+
+[[case]]
+id = "t1-001"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1 shall be a Digital Audio Player that is fully Open Source and Open Hardware, and runs 100% on Linux."
+status = "open"
+levels = []
+verifies = ["T1-001"]
+
+[[case]]
+id = "t1-002"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1 shall also be a general-purpose Linux gadget, extensible with HATs mounted on its back."
+status = "open"
+levels = []
+verifies = ["T1-002"]
+
+[[case]]
+id = "t1-003"
+area = "product"
+case = "Design: product/docs/specs/faceplate-interface.md (spec)."
+conditions = ["analysis"]
+expected = "The T1 shall accept interchangeable faceplates. The default is the touch faceplate."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-003"]
+
+[[case]]
+id = "t1-004"
+area = "product"
+case = "Design: board/docs/specs/feature-blocks.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/hardware/variants/production.toml (design data)."
+conditions = ["analysis"]
+expected = "The T1 shall come in a Commercial and a DIY edition built from exactly the same design, differing only in manufacturing precision."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-004"]
+
+[[case]]
+id = "t1-005"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The Commercial edition shall be assembled."
+status = "open"
+levels = []
+verifies = ["T1-005"]
+
+[[case]]
+id = "t1-006"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The DIY edition shall be a kit the user builds."
+status = "open"
+levels = []
+verifies = ["T1-006"]
+
+[[case]]
+id = "t1-007"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The complete product shall be assembled and simulated from the exports of its components, each acting as a single unit."
+status = "open"
+levels = []
+verifies = ["T1-007"]
+
+[[case]]
+id = "t1-008"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "Audio quality is a top priority: the T1 shall maximize sound quality and offer the features with real impact for audiophiles."
+status = "open"
+levels = []
+verifies = ["T1-008"]
+
+[[case]]
+id = "t1-009"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "Battery autonomy is a top priority: power management shall maximize battery life."
+status = "open"
+levels = []
+verifies = ["T1-009"]
+
+[[case]]
+id = "t1-010"
+area = "product"
+case = "Design: case/docs/specs/industrial-design.md (spec), board/docs/adr/0021-vdd-cpu-buck-ti-tps62869.md (ADR), board/docs/adr/0023-vdd-cpu-buck-ti-tps62869-restated.md (ADR)."
+conditions = ["analysis"]
+expected = "Hardware shall prefer commercial, highly available, easy-to-source parts."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-010"]
+
+[[case]]
+id = "t1-011"
+area = "product"
+case = "Design: board/docs/adr/0006-pin-plan-decisions.md (ADR), product/docs/adr/0002-faceplate-controls-use-hid-over-i2c.md (ADR), product/docs/adr/0004-faceplate-identity-and-hid-transport.md (ADR)."
+conditions = ["analysis"]
+expected = "Software shall prefer the most standard Linux, open-source, trick-less option."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-011"]
+
+[[case]]
+id = "t1-012"
+area = "product"
+case = "Design: board/docs/adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md (ADR)."
+conditions = ["analysis"]
+expected = "The battery shall be a standard commercial cell, not custom, with at least 2,000 mAh."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-012"]
+
+[[case]]
+id = "t1-014"
+area = "product"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/case-board-interface.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/hardware/bom/lines.toml (design data), and 1 more."
+conditions = ["analysis"]
+expected = "The left edge shall carry the **Action**, **Volume +** and **Volume −** buttons."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-014"]
+
+[[case]]
+id = "t1-015"
+area = "product"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/hardware/t1-main-board/generator/blocks_io.py (design data)."
+conditions = ["analysis"]
+expected = "The right edge shall carry the **Main / Power** button."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-015"]
+
+[[case]]
+id = "t1-016"
+area = "product"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/case-board-interface.md (spec), board/docs/adr/0025-height-zones-in-the-wider-body.md (ADR), product/renders/web/concept.html (other)."
+conditions = ["analysis"]
+expected = "The bottom edge shall carry, from left to right: a 3.5 mm jack, a 4.4 mm jack, a USB-C port (centered) and the integrated mono speaker (right side)."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-016"]
+
+[[case]]
+id = "t1-018"
+area = "product"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/faceplate-interface.md (spec), product/docs/adr/0001-faceplate-interface-lives-in-t1.md (ADR)."
+conditions = ["analysis"]
+expected = "The faceplate interface (`docs/specs/faceplate-interface.md`) shall define: flat-cable connector pinout, dimensions and anchoring with screws."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-018"]
+
+[[case]]
+id = "t1-019"
+area = "product"
+case = "Design: faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/faceplate-interface.md (spec), product/docs/adr/0001-faceplate-interface-lives-in-t1.md (ADR)."
+conditions = ["analysis"]
+expected = "Faceplates are not meant to be swapped regularly."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-019"]
+
+[[case]]
+id = "t1-021"
+area = "product"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/case-board-interface.md (spec), product/docs/specs/faceplate-interface.md (spec), product/docs/adr/0006-body-at-the-maximum-width.md (ADR), product/renders/web/concept.html (other)."
+conditions = ["analysis"]
+expected = "Coordinate system for every mechanical part: origin at the device center, x across the width, y along the length, z through the thickness with +z towards the faceplate. General tolerances ISO 2768-m."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-021"]
+
+[[case]]
+id = "t1-022"
+area = "product"
+case = "Design: board/docs/specs/bom.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/case-board-interface.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/blocks/buttons.toml (block), board/hardware/bom/lines.toml (design data), and 2 more."
+conditions = ["analysis"]
+expected = "The Action button shall have a deeper travel and a clearer click; the other buttons need no special click or travel."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-022"]
+
+[[case]]
+id = "t1-023"
+area = "product"
+case = "Design: product/docs/specs/faceplate-interface.md (spec), product/docs/adr/0001-faceplate-interface-lives-in-t1.md (ADR), product/docs/adr/0002-faceplate-controls-use-hid-over-i2c.md (ADR), board/blocks/fp-controls.toml (block)."
+conditions = ["analysis"]
+expected = "Faceplate controls shall not send raw signals: the faceplate interface shall standardize binary commands that a DAP needs."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-023"]
+
+[[case]]
+id = "t1-024"
+area = "product"
+case = "Design: product/docs/specs/faceplate-interface.md (spec), product/docs/adr/0001-faceplate-interface-lives-in-t1.md (ADR), product/docs/adr/0002-faceplate-controls-use-hid-over-i2c.md (ADR), board/blocks/fp-controls.toml (block)."
+conditions = ["analysis"]
+expected = "The command set shall have a well-standardized core that is not minimal, plus reserved space for new commands."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-024"]
+
+[[case]]
+id = "t1-025"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1 shall have an ADB-style command-line tool for advanced users (specified in `toolkit`)."
+status = "open"
+levels = []
+verifies = ["T1-025"]
+
+[[case]]
+id = "t1-026"
+area = "product"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), board/blocks/current-monitors.toml (block), board/blocks/debug.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/t1-main-board/generator/blocks_instr.py (design data)."
+conditions = ["analysis"]
+expected = "Every technical promise shall be verified at least in software (or simulation) until it can be measured on hardware, and the tooling to debug it shall exist."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-026"]
+
+[[case]]
+id = "t1-027"
+area = "product"
+case = "Design: board/docs/adr/0021-vdd-cpu-buck-ti-tps62869.md (ADR), board/docs/adr/0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md (ADR), board/docs/adr/0023-vdd-cpu-buck-ti-tps62869-restated.md (ADR), board/docs/adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md (ADR)."
+conditions = ["analysis"]
+expected = "Hardware parts shall be the most recent generation available (for example the latest Wi-Fi and Bluetooth versions) as long as they stay compatible with the project: mainline Linux support, interfaces the SoC provides, and commercial availability."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-027"]
+
+[[case]]
+id = "t1-028"
+area = "product"
+case = "Evaluation rows: V0-03 (I0). Design: board/docs/adr/0005-battery-approach.md (ADR), board/docs/adr/0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md (ADR), board/docs/adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md (ADR), faceplates/touch/docs/adr/0001-focus-lcds-e35gh-display.md (ADR)."
+conditions = ["analysis", "test"]
+expected = "Among compatible parts, prefer the ones with the best availability; when a part is not available, look for the best commercially available alternative."
+status = "planned"
+levels = ["D", "I0"]
+verifies = ["T1-028"]
+
+[[case]]
+id = "t1-029"
+area = "product"
+case = "Evaluation rows: V0-03 (I0). Design: board/docs/specs/bom.md (spec), board/docs/specs/placement.md (spec), board/docs/adr/0005-battery-approach.md (ADR), board/docs/adr/0021-vdd-cpu-buck-ti-tps62869.md (ADR), board/docs/adr/0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md (ADR), board/docs/adr/0023-vdd-cpu-buck-ti-tps62869-restated.md (ADR), and 7 more."
+conditions = ["analysis", "simulation", "test"]
+expected = "Every hardware part shall be validated against real availability before it is adopted, and replaced by a part with availability when it has none."
+status = "planned"
+levels = ["D", "I0"]
+verifies = ["T1-029"]
+
+[[case]]
+id = "t1-030"
+area = "product"
+case = "Design: faceplates/touch/docs/adr/0001-focus-lcds-e35gh-display.md (ADR)."
+conditions = ["analysis"]
+expected = "Displays shall fit the product's dimensions; the product is never resized to fit a display."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-030"]
+
+[[case]]
+id = "t1-031"
+area = "product"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/case-board-interface.md (spec), product/docs/specs/faceplate-interface.md (spec), board/docs/adr/0016-front-side-height-under-the-display.md (ADR), board/docs/adr/0025-height-zones-in-the-wider-body.md (ADR), faceplates/touch/docs/adr/0001-focus-lcds-e35gh-display.md (ADR), and 3 more."
+conditions = ["analysis"]
+expected = "Maximum device dimensions, excluding the side buttons and add-on HATs: 62.5 mm wide × 95 mm tall × 25 mm thick."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-031"]
+
+[[case]]
+id = "t1-035"
+area = "product"
+case = "Design: board/docs/adr/0005-battery-approach.md (ADR), board/docs/adr/0007-off-the-shelf-battery.md (ADR), product/docs/adr/0003-tentative-body-size.md (ADR)."
+conditions = ["analysis"]
+expected = "Battery capacity shall be as large as fits the defined dimensions."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-035"]
+
+[[case]]
+id = "t1-036"
+area = "product"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/faceplate-interface.md (spec), board/docs/adr/0006-pin-plan-decisions.md (ADR)."
+conditions = ["analysis"]
+expected = "The faceplate interface shall carry the signals for almost any display and touch connection standard, so that faceplates can change display or touch parts without changing the board."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-036"]
+
+[[case]]
+id = "t1-038"
+area = "product"
+case = "Design: board/docs/specs/battery-pack.md (spec), board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/placement.md (spec), board/docs/specs/power-tree.md (spec), board/docs/adr/0007-off-the-shelf-battery.md (ADR), and 7 more."
+conditions = ["analysis"]
+expected = "Catalog parts come first. A custom or made-to-order part is allowed only when a small independent project can obtain it: minimum orders, tooling and process within its reach, its drawing and specification documented and publishable, and a second maker able to build it where possible. It is rejected when it needs an industrial barrier the project cannot overcome, such as minimum orders or tooling only volume brands can meet, a factory relationship, a closed process or an NDA. The display cover glass and the battery pack, a 2S pack made of catalog cells ([board ADR 0014](../../board/docs/adr/0014-two-cell-battery.md)), are examples that meet it."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-038"]
+
+[[case]]
+id = "t1-039"
+area = "product"
+case = "Evaluation rows: V2-C04 (I2), V4-04 (I4), V6-01 (I6). Design: board/docs/specs/pcb-design-constraints.md (spec), board/docs/specs/power-tree.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/experience-budgets.md (spec), board/docs/adr/0012-headphone-output-stage.md (ADR), board/docs/adr/0014-two-cell-battery.md (ADR), and 4 more."
+conditions = ["analysis", "test"]
+expected = "Audiophile-session autonomy thresholds: **6 h is the red line** (minimum admissible); below 8 h is a warning; 8 h or more is fine; more than 12 h is ideal. They also bound how far the body may shrink (T1-037)."
+status = "planned"
+levels = ["D", "I2", "I4", "I6"]
+verifies = ["T1-039"]
+
+[[case]]
+id = "t1-040"
+area = "product"
+case = "Evaluation rows: V2-A08 (I2). Design: board/docs/specs/bom.md (spec), board/docs/specs/feature-blocks.md (spec), product/docs/specs/case-board-interface.md (spec), board/docs/adr/0009-bom-v1-decisions.md (ADR), board/docs/adr/0025-height-zones-in-the-wider-body.md (ADR), product/docs/adr/0006-body-at-the-maximum-width.md (ADR), and 14 more."
+conditions = ["analysis", "simulation", "test"]
+expected = "The audiophile experience is the one thing that is never sacrificed: it is required at 100 %. This is an OpenDAP."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["T1-040"]
+
+[[case]]
+id = "t1-041"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "Everything else is balanced by cost and benefit, with concessions where they give the best possible product and make the most of the hardware."
+status = "open"
+levels = []
+verifies = ["T1-041"]
+
+[[case]]
+id = "t1-042"
+area = "product"
+case = "Design: product/docs/adr/0003-tentative-body-size.md (ADR)."
+conditions = ["analysis"]
+expected = "No decision shall depend on obtaining a development kit (for example a Radxa ZERO 3); kits only refine estimates when available."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-042"]
+
+[[case]]
+id = "t1-043"
+area = "product"
+case = "Design: product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec)."
+conditions = ["analysis"]
+expected = "The T1 shall define a standard set of button combinations for system functions (power, power menu, restart, boot modes, screenshots and others), inspired by Android's conventions; for example, Volume − + Main held opens the power/restart menu and Main held powers on."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-043"]
+
+[[case]]
+id = "t1-044"
+area = "product"
+case = "Design: product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec)."
+conditions = ["analysis"]
+expected = "The T1 shall define a status LED code with at least a base set of states, based on existing standards where possible."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-044"]
+
+[[case]]
+id = "t1-045"
+area = "product"
+case = "Design: board/docs/specs/power-tree.md (spec), product/docs/specs/experience-budgets.md (spec), product/docs/specs/faceplate-interface.md (spec), board/docs/adr/0011-battery-path-rated-for-the-full-output-budget.md (ADR), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0014-two-cell-battery.md (ADR), and 2 more."
+conditions = ["analysis"]
+expected = "The T1 shall always use 100 % of its hardware: software never locks, caps or hides a capability the hardware has. Limits exist only for safety or because spectrum law requires them (radio power per country, DFS, indoor-only bands), and they are documented and visible to the user."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-045"]
+
+[[case]]
+id = "t1-046"
+area = "product"
+case = "Evaluation rows: V6-02 (I6). Design: board/docs/specs/bom.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/experience-budgets.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md (ADR), board/docs/adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md (ADR), and 1 more."
+conditions = ["analysis", "test"]
+expected = "Scale shall never degrade the experience: no fixed limit on library size or indexing, and no glitches, stalls or lost data with large libraries, long playlists, large files or many installed capabilities."
+status = "planned"
+levels = ["D", "I6"]
+verifies = ["T1-046"]
+
+[[case]]
+id = "t1-047"
+area = "product"
+case = "Evaluation rows: V3-09 (I3), V6-02 (I6). Design: board/docs/specs/bom.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/experience-budgets.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md (ADR), board/docs/adr/0024-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source-restated.md (ADR), and 1 more."
+conditions = ["analysis", "test"]
+expected = "Long sessions shall never degrade the experience: the T1 shall stay as fast and stable after days of use without a restart as after a fresh boot, with no growing memory use, slowdowns or accumulated glitches."
+status = "planned"
+levels = ["D", "I3", "I6"]
+verifies = ["T1-047"]
+
+[[case]]
+id = "t1-048"
+area = "product"
+case = "Evaluation rows: V2-A01 (I2), V4-01 (I4). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/experience-budgets.md (spec), board/hardware/rules/constraints.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "Every experience metric (start-up, responsiveness, library scale, audio output, power, endurance, radio) shall have three fixed thresholds: an ideal value, a warning value and a hard limit. Targets always aim at what the hardware allows; a release that crosses a hard limit does not ship."
+status = "planned"
+levels = ["D", "I2", "I4"]
+verifies = ["T1-048"]
+
+[[case]]
+id = "t1-049"
+area = "product"
+case = "Evaluation rows: V2-A05 (I2), V3-04 (I3). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), board/blocks/hpa-bal.toml (block), board/blocks/hpa-rails.toml (block), and 3 more."
+conditions = ["analysis", "test"]
+expected = "The T1 shall produce no audible click or pop at power on or off, play, pause, seek, track change, sample-rate or PCM/DSD change, output change or gain change."
+status = "planned"
+levels = ["D", "I2", "I3"]
+verifies = ["T1-049"]
+
+[[case]]
+id = "t1-050"
+area = "product"
+case = "Evaluation rows: V2-A04 (I2). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec)."
+conditions = ["analysis", "test"]
+expected = "Volume shall be set inside the DAC in fine steps, with identical left and right attenuation, a level remembered per output, and a safe level after a power cycle."
+status = "planned"
+levels = ["D", "I2"]
+verifies = ["T1-050"]
+
+[[case]]
+id = "t1-051"
+area = "product"
+case = "Evaluation rows: V3-02 (I3)."
+conditions = ["test"]
+expected = "The T1 shall resume exactly where the user left off (queue, shuffle order, repeat mode, track and position) after a pause, a power-off, a crash or a battery cut-off."
+status = "planned"
+levels = ["I3"]
+verifies = ["T1-051"]
+
+[[case]]
+id = "t1-052"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The first library import shall work without extra software or manual steps: music copied to the device or a microSD card is found, indexed in the background and playable while indexing continues."
+status = "open"
+levels = []
+verifies = ["T1-052"]
+
+[[case]]
+id = "t1-053"
+area = "product"
+case = "Design: product/docs/specs/electronics-integration-verification.md (spec)."
+conditions = ["analysis"]
+expected = "Unplugging headphones shall pause playback, and music shall never move to the speaker unless the user chooses it."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-053"]
+
+[[case]]
+id = "t1-054"
+area = "product"
+case = "Evaluation rows: V4-06 (I4). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/hardware/rules/constraints.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "As a USB DAC for a computer or phone, the T1 shall deliver the same audio quality as in standalone playback, bit-perfect and without added noise or delay."
+status = "planned"
+levels = ["D", "I4"]
+verifies = ["T1-054"]
+
+[[case]]
+id = "t1-055"
+area = "product"
+case = "Evaluation rows: V5-09 (I5). Design: board/docs/adr/0020-battery-connected-through-contacts.md (ADR), board/blocks/charger.toml (block)."
+conditions = ["analysis", "test"]
+expected = "The battery shall be replaceable by the user with common tools and a standard part."
+status = "planned"
+levels = ["D", "I5"]
+verifies = ["T1-055"]
+
+[[case]]
+id = "t1-056"
+area = "product"
+case = "Evaluation rows: V2-U01 (I2), V3-06 (I3). Design: product/docs/specs/experience-budgets.md (spec), board/docs/adr/0013-production-variant.md (ADR)."
+conditions = ["analysis", "test"]
+expected = "The interface shall always be very fluid: every animation and scroll at the display's full frame rate and every touch or button answered within the experience budgets, at all times, including during library scans, downloads, updates, high-rate or DSD playback and low battery."
+status = "planned"
+levels = ["D", "I2", "I3"]
+verifies = ["T1-056"]
+
+[[case]]
+id = "t1-057"
+area = "product"
+case = "Evaluation rows: V3-04 (I3). Design: product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/experience-budgets.md (spec)."
+conditions = ["analysis", "test"]
+expected = "The device shall react as fluidly as its interface: the audible and physical effect of every action (volume, play, pause, seek, track change, output or gain change) follows the input within the experience budgets, and what the interface shows always matches what the device is doing."
+status = "planned"
+levels = ["D", "I3"]
+verifies = ["T1-057"]
+
+[[case]]
+id = "t1-058"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The Commercial edition shall include the HAT device-side piece, fitted. In the DIY edition it is an optional accessory."
+status = "open"
+levels = []
+verifies = ["T1-058"]
+
+[[case]]
+id = "t1-059"
+area = "product"
+case = "Design: case/docs/specs/industrial-design.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), product/renders/web/concept.html (other)."
+conditions = ["analysis"]
+expected = "The physical controls follow the concept art: on the left edge, the Action button is a round disc at the top, subtly concave, and the only control in the orange brand accent; Volume + and Volume − below it are two half-capsules: together they form one capsule split across the middle, each half with a rounded outer end and a flat inner edge at the split, operated as two separate buttons. On the right edge, Main (power) is a taller capsule with horizontal ribs for touch identification. Volume and Main are silver-finished plastic; Action is the only orange control."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-059"]
+
+[[case]]
+id = "t1-060"
+area = "product"
+case = "Design: board/docs/specs/power-tree.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/electronics-integration-verification.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/fp-connector.toml (block)."
+conditions = ["analysis"]
+expected = "The body buttons shall work with the screen off, with the same response as with the screen on."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-060"]
+
+[[case]]
+id = "t1-061"
+area = "product"
+case = "Design: product/docs/specs/controls-and-status-led.md (spec)."
+conditions = ["analysis"]
+expected = "A short press of Action shall perform the current screen's primary action (with the screen off: play / pause of the active media); a long press shall perform a direct action the user chooses."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-061"]
+
+[[case]]
+id = "t1-062"
+area = "product"
+case = "Design: product/docs/specs/controls-and-status-led.md (spec)."
+conditions = ["analysis"]
+expected = "A press of Volume + / − shall change the volume by one step while sound plays, the active activity asks for the volume or the screen is off, and otherwise move the focus (Volume − to the next element, Volume + to the previous); held, it shall keep doing so; while they are the volume, a double press shall go to the next / previous track, taking back the first press's step, with the screen on or off."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-062"]
+
+[[case]]
+id = "t1-063"
+area = "product"
+case = "Design: product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec)."
+conditions = ["analysis"]
+expected = "No press of Action or the volume buttons shall wait for a later press: a single press acts at once. Action shall have no double or triple press; the volume buttons' only one is the track (T1-062)."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-063"]
+
+[[case]]
+id = "t1-064"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1 shall offer audio profiles, from a monitor profile for neutral, reference listening to personal audiophile sessions with a custom profile that shapes the sound's colour and texture."
+status = "open"
+levels = []
+verifies = ["T1-064"]
+
+[[case]]
+id = "t1-065"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "Connected by USB to a computer, the T1 shall appear by default as a standard USB storage device with an organised directory tree, so music is copied as ordinary files from any host with no extra software; OpenDAP Desktop and the `opendap` CLI are the recommended way to manage it."
+status = "open"
+levels = []
+verifies = ["T1-065"]
+
+[[case]]
+id = "t1-066"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1 shall be fully useful without OpenDAP Desktop: music bought as files (for example FLAC) and loaded onto it by any means plays like the rest of the library."
+status = "open"
+levels = []
+verifies = ["T1-066"]
+
+[[case]]
+id = "t1-068"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "OpenDAP shall have a phone app. OpenDAP Desktop comes first."
+status = "open"
+levels = []
+verifies = ["T1-068"]
+
+[[case]]
+id = "t1-069"
+area = "product"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), board/blocks/radio.toml (block), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis"]
+expected = "If the T1 offers Bluetooth item tracking (BRD-030), it shall implement the cross-platform unwanted-tracking protections (Detecting Unwanted Location Trackers) from the first release: rotating identifiers, detection by phones of both major platforms, sound on demand, and no stable identifier in clear."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-069"]
+
+[[case]]
+id = "t1-070"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "OpenDAP shall publish a dated support commitment for the T1 and an end-of-life procedure, whose last step unlocks rather than disables anything."
+status = "open"
+levels = []
+verifies = ["T1-070"]
+
+[[case]]
+id = "t1-071"
+area = "product"
+case = "Evaluation rows: V6-07 (I6). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec)."
+conditions = ["analysis", "test"]
+expected = "The T1 shall meet every mandatory regime of each market it is declared for, in the configurations listed in its technical file (faceplates, representative HATs, charging, USB device mode). Level Q3."
+status = "planned"
+levels = ["D", "I6"]
+verifies = ["T1-071"]
+
+[[case]]
+id = "t1-072"
+area = "product"
+case = "Evaluation rows: V4-10 (I4), V6-04 (I6). Design: board/docs/specs/pcb-design-constraints.md (spec), board/blocks/audio-supply.toml (block), board/blocks/audio.toml (block), board/blocks/hpa-bal.toml (block), board/blocks/hpa-se.toml (block), board/hardware/rules/constraints.toml (design data), and 1 more."
+conditions = ["analysis", "test"]
+expected = "Both analog headphone outputs shall implement sound-dose management per EN 50332-3 through IEC 62368-1 clause 10.6: power-on level at or below RS1; a warning when the momentary level exceeds RS2 and at every 100 % of the seven-day dose; the listener's acknowledgement gives the full hardware output; without it the level lowers gradually to RS1; dose, thresholds and every reduction are visible (SYS-012). Level Q2."
+status = "planned"
+levels = ["D", "I4", "I6"]
+verifies = ["T1-072"]
+
+[[case]]
+id = "t1-073"
+area = "product"
+case = "Evaluation rows: V6-04 (I6)."
+conditions = ["test"]
+expected = "Dose metering shall be passive: it never changes samples and acts only on the DAC volume, so bit-perfect playback (OS-020) and USB DAC mode (T1-054) are unchanged; the dose also runs in USB DAC mode. Level Q1."
+status = "planned"
+levels = ["I6"]
+verifies = ["T1-073"]
+
+[[case]]
+id = "t1-074"
+area = "product"
+case = "Evaluation rows: V4-10 (I4)."
+conditions = ["test"]
+expected = "The maximum wide-band output voltage of each headphone output, at each gain and into 16 Ω, 32 Ω, 300 Ω and open circuit, shall be measured per EN 50332-2 and published. Level Q2."
+status = "planned"
+levels = ["I4"]
+verifies = ["T1-074"]
+
+[[case]]
+id = "t1-075"
+area = "product"
+case = "Evaluation rows: V4-09 (I4), V6-06 (I6). Design: board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/experience-budgets.md (spec), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/hardware/rules/constraints.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "The T1 shall apply the radio regulatory domain of the country it is in, with the certified transmit power per band; access-point mode is offered only on channels the radio is certified for without radar detection. Level Q2."
+status = "planned"
+levels = ["D", "I4", "I6"]
+verifies = ["T1-075"]
+
+[[case]]
+id = "t1-076"
+area = "product"
+case = "Evaluation rows: V5-06 (I5)."
+conditions = ["test"]
+expected = "The handheld T1 shall pass RF exposure evaluation as a portable device (FCC 2.1093, EN 50566, RSS-102), body-worn and extremity, with Wi-Fi and Bluetooth transmitting together and the representative HAT. Level Q3."
+status = "planned"
+levels = ["I5"]
+verifies = ["T1-076"]
+
+[[case]]
+id = "t1-077"
+area = "product"
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/blocks/radio.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/rules/constraints.toml (design data), and 1 more."
+conditions = ["analysis"]
+expected = "A certified variant shall contain no transmitter without a grant for its declared markets, and 802.15.4 stays disabled while it is not wired. Level Q3."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-077"]
+
+[[case]]
+id = "t1-078"
+area = "product"
+case = "Evaluation rows: V6-05 (I6)."
+conditions = ["test"]
+expected = "The T1 shall meet EN 18031-1 and EN 18031-2, and EN 18031-3 before any payment function is enabled (T1-067). Level Q3."
+status = "planned"
+levels = ["I6"]
+verifies = ["T1-078"]
+
+[[case]]
+id = "t1-079"
+area = "product"
+case = "Design: board/docs/specs/battery-pack.md (spec), board/docs/specs/bom.md (spec), board/docs/adr/0020-battery-connected-through-contacts.md (ADR), board/blocks/charger.toml (block), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis"]
+expected = "Every battery pack shipped, in any edition, shall hold a UN 38.3 test summary (Q2) and an IEC 62133-2 report (Q3); the pack specification (cells, PCM, connector, label) shall be published so any maker can build a replacement."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-079"]
+
+[[case]]
+id = "t1-080"
+area = "product"
+case = "Evaluation rows: V5-09 (I5). Design: board/docs/specs/battery-pack.md (spec), board/docs/specs/bom.md (spec), board/docs/adr/0020-battery-connected-through-contacts.md (ADR), board/hardware/bom/lines.toml (design data)."
+conditions = ["analysis", "test"]
+expected = "The pack and the product shall carry the labels of Regulation (EU) 2023/1542 Article 13 and the WEEE mark; replacing the battery shall need commercially available tools only (T1-055). Level Q3."
+status = "planned"
+levels = ["D", "I5"]
+verifies = ["T1-080"]
+
+[[case]]
+id = "t1-081"
+area = "product"
+case = "Evaluation rows: V4-13 (I4)."
+conditions = ["test"]
+expected = "The T1 shall carry the charging-power label and the charger pictogram of Directive (EU) 2022/2380, charge at full speed from any compliant USB PD charger and at reduced speed from any 5 V USB Type-C source, with or without the OS running. Level Q3."
+status = "planned"
+levels = ["I4"]
+verifies = ["T1-081"]
+
+[[case]]
+id = "t1-082"
+area = "product"
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), board/hardware/rules/constraints.toml (design data)."
+conditions = ["analysis"]
+expected = "Every build that leaves the lab shall use RoHS-compliant parts and lead-free assembly (Q2); the technical file holds a RoHS, REACH and Proposition 65 declaration per BOM line (Q3)."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-082"]
+
+[[case]]
+id = "t1-083"
+area = "product"
+case = "Evaluation rows: V5-08 (I5)."
+conditions = ["test"]
+expected = "Accessible surfaces shall stay within the IEC 62368-1 TS1 touch-temperature limits in the worst case: 15 W charging, full-scale headphone output, a HAT at its full budget and Wi-Fi transmitting. Level Q2."
+status = "planned"
+levels = ["I5"]
+verifies = ["T1-083"]
+
+[[case]]
+id = "t1-085"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The HAT standard shall state host and accessory compliance responsibilities: limited-power host outputs under USB PD, ESD at the HAT port contacts, the emission budget of the HAT link, the antenna keep-out, and that each HAT carries its own declaration. Level Q3."
+status = "open"
+levels = []
+verifies = ["T1-085"]
+
+[[case]]
+id = "t1-086"
+area = "product"
+case = "Evaluation rows: V4-11 (I4). Design: board/docs/specs/bom.md (spec), board/docs/specs/pcb-design-constraints.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/docs/adr/0020-battery-connected-through-contacts.md (ADR), board/blocks/cover-detect.toml (block), board/hardware/bom/lines.toml (design data), and 1 more."
+conditions = ["analysis", "test"]
+expected = "No safety function shall depend on software alone (battery charging, acoustic output at power-on); the hazard analysis shows it. Level Q2."
+status = "planned"
+levels = ["D", "I4"]
+verifies = ["T1-086"]
+
+[[case]]
+id = "t1-088"
+area = "product"
+case = "Design: board/docs/adr/0020-battery-connected-through-contacts.md (ADR)."
+conditions = ["analysis"]
+expected = "The battery pack shall connect to the T1 through contacts, with no cable, cable connector or solder joint between pack and device, so the listener replaces it by opening the battery cover with commercially available tools, lifting the pack out and placing a new one; a pack built to the published specification (T1-079) shall fit and work without any other part. Level Q1."
+status = "designed"
+levels = ["D"]
+verifies = ["T1-088"]
+
+[[case]]
+id = "t1-089"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The T1's Wi-Fi and Bluetooth shall beat the typical commercial Digital Audio Player in Bluetooth audio stability and range (on the body, in line of sight and through walls), Wi-Fi throughput at range and radio latency, measured with OpenDAP's radio performance method against a dated benchmark set, and shall get there through engineering (antennas and their placement, receiver path, desense, coexistence, link adaptation and codecs) within each market's certified transmit power (T1-045, T1-075). Thresholds: experience budgets, \"Radio\". Level Q2 (hard limits), Q3 (warnings), Q4 (ideal). Level Q3."
+status = "open"
+levels = []
+verifies = ["T1-089"]
+
+[[case]]
+id = "t1-090"
+area = "product"
+case = "Nothing covers it yet."
+conditions = []
+expected = "The display of each faceplate shall use the best display technology available that meets the established product requirements (dimensions, T1-030 to T1-033; fluidity, T1-056; power and autonomy, T1-039) without a material change to the product cost."
+status = "open"
+levels = []
+verifies = ["T1-090"]

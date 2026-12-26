@@ -1,0 +1,1310 @@
+# The main board PCB design constraints as data: one record per constraint of
+# docs/specs/pcb-design-constraints.md (BRD-060), with its quality level, how it is enforced and, for DRC,
+# where: its own rules in t1-main-board.kicad_dru ("rules"), its net class in netclasses.toml ("netclass"),
+# rule areas drawn on the board ("rule-area"), other constraints' rules ("via", drc_via) or KiCad's own
+# checks and the composed fab rules ("kicad"). `open` names the spec's §9 open items that hold it.
+# tests/test_constraints.py checks this file against the spec, the .kicad_dru and netclasses.toml.
+
+schema = "opendap.t1.pcb-constraints/v1"
+
+[[constraint]]
+id = "PCB-M-01"
+section = "1"
+title = "Body the board lives in"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-M-02"
+section = "1"
+title = "Board outline inside the cavity"
+enforced_by = ["DRC", "REV"]
+drc = "kicad"
+drc_note = "board edge clearance (KiCad board setup and the composed fab rules)"
+open = [5]
+
+[[constraint]]
+id = "PCB-M-03"
+section = "1"
+title = "Board outline tolerance"
+enforced_by = ["fab-notes"]
+
+[[constraint]]
+id = "PCB-M-04"
+section = "1"
+title = "Coordinate system"
+enforced_by = ["export", "grid-origin"]
+
+[[constraint]]
+id = "PCB-M-05"
+section = "1"
+title = "Edge connectors on the bottom edge, left to right"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-M-06"
+section = "1"
+title = "Side buttons"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-M-07"
+section = "1"
+title = "Battery contacts in a window of the pocket floor at the pocket's bottom end"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-M-08"
+section = "1"
+title = "Mounting holes"
+enforced_by = ["DRC", "REV"]
+drc = "via"
+drc_via = ["PCB-H-01", "PCB-H-02", "PCB-H-03", "PCB-H-04", "PCB-H-05", "PCB-H-06"]
+open = [5]
+
+[[constraint]]
+id = "PCB-M-09"
+section = "1"
+title = "Fiducials"
+enforced_by = ["DRC", "REV", "CHK"]
+drc = "via"
+drc_via = ["PCB-D-02", "PCB-D-03", "PCB-D-04"]
+
+[[constraint]]
+id = "PCB-H-01"
+level = "Q1"
+section = "1.1"
+title = "No part under the screw head or washer: courtyards from the hole edge"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-H-02"
+level = "Q1"
+section = "1.1"
+title = "No copper of another net under the head, outer layers"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-H-03"
+level = "Q2"
+section = "1.1"
+title = "A plated mounting hole is on GND"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-H-04"
+level = "Q1"
+section = "1.1"
+title = "Mounting hole to board edge"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-H-05"
+level = "Q1"
+section = "1.1"
+title = "MLCC (C) courtyard to the hole edge"
+enforced_by = ["DRC", "REV"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-H-06"
+level = "Q2"
+section = "1.1"
+title = "BGA balls to the hole edge"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-B-01"
+level = "Q1"
+section = "1.2"
+title = "Courtyard to board edge, except edge parts J and SW"
+enforced_by = ["DRC", "REV"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-B-02"
+level = "Q1"
+section = "1.2"
+title = "Copper to the edge at a break tab"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-B-03"
+level = "Q1"
+section = "1.2"
+title = "MLCC courtyard to a broken edge"
+enforced_by = ["DRC", "REV"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-Z-01"
+section = "2"
+title = "Back, under the battery pocket footprint (RK3566, LPDDR4X, eMMC here)"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-Z-02"
+section = "2"
+title = "Back, bottom band (jacks, USB-C, speaker shelf) 17.75 mm and top band (microSD, antenna feed) 7.75 mm from the inner wall"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-Z-03"
+section = "2"
+title = "Front, under the display module"
+enforced_by = ["CHK"]
+open = [1]
+
+[[constraint]]
+id = "PCB-Z-04"
+section = "2"
+title = "Front, outside the display footprint"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-Z-05"
+section = "2"
+title = "Tallest known parts and their zone"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-Z-06"
+section = "2"
+title = "Case interface (decided, ADR 0025): pocket relief at the 4.4 mm jack J4001"
+enforced_by = ["CHK", "case"]
+open = [5]
+
+[[constraint]]
+id = "PCB-Z-07"
+section = "2"
+title = "Case interface (decided, ADR 0025): pocket relief at the microSD socket J6201 (DM3AT-SF-PEJM5, push-push, kept)"
+enforced_by = ["CHK", "case"]
+open = [5]
+
+[[constraint]]
+id = "PCB-Z-08"
+section = "2"
+title = "Case interface (decided, ADR 0025): side strips at the side buttons SW6901–SW6904"
+enforced_by = ["CHK", "case"]
+open = [5]
+
+[[constraint]]
+id = "PCB-Z-09"
+section = "2"
+title = "Case interface (decided, ADR 0025): the speaker on a case shelf above the bottom band"
+enforced_by = ["CHK", "case"]
+open = [5]
+
+[[constraint]]
+id = "PCB-S-01"
+section = "3"
+title = "Board thickness"
+enforced_by = ["fab-notes", "export"]
+
+[[constraint]]
+id = "PCB-S-02"
+section = "3"
+title = "Build"
+enforced_by = ["DRC", "stackup"]
+drc = "kicad"
+drc_note = "via types (the composed fab rules)"
+
+[[constraint]]
+id = "PCB-S-03"
+level = "Q0"
+section = "3"
+title = "Layer count: the minimum that meets every must constraint. Maintainers' rule (2026-10-25): fewer layers is better; the layers that are needed in the end are fine. A layer is added only when a must constraint fails without it, and the failing constraint is named"
+enforced_by = ["REV", "stackup"]
+
+[[constraint]]
+id = "PCB-S-04"
+section = "3"
+title = "Reference planes"
+enforced_by = ["DRC", "REV", "stackup"]
+drc = "via"
+drc_via = ["PCB-S-14", "PCB-S-25"]
+
+[[constraint]]
+id = "PCB-S-05"
+section = "3"
+title = "Dielectric"
+enforced_by = ["stackup"]
+
+[[constraint]]
+id = "PCB-S-06"
+section = "3"
+title = "Material"
+enforced_by = ["stackup"]
+open = [12]
+
+[[constraint]]
+id = "PCB-S-07"
+section = "3"
+title = "Finish"
+enforced_by = ["fab-notes"]
+
+[[constraint]]
+id = "PCB-S-08"
+section = "3"
+title = "Acceptance class"
+enforced_by = ["fab-notes"]
+
+[[constraint]]
+id = "PCB-S-10"
+level = "Q1"
+section = "3"
+title = "Ground stitching via at every signal via that changes reference between ground planes, symmetric for pairs"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-S-11"
+level = "Q1"
+section = "3"
+title = "Layer change that swaps the reference between ground and a power plane gets a stitching capacitor; classes PCB-I-01 to I-06 and I-09 never reference a power plane. With stackup v3 no impedance class routes next to a power area (PCB-S-14 by zone); the stitching capacitor applies to low-speed routes on L1 over the core zone's L2 rail plane"
+enforced_by = ["REV", "CHK"]
+
+[[constraint]]
+id = "PCB-S-12"
+level = "Q1"
+section = "3"
+title = "Every signal layer adjacent to ground in its zone (PCB-S-04 extended); SoC core and LPDDR4X supply plane paired with an adjacent ground across a laser-class prepreg, on the side nearer the front decoupling (ADR 0016)"
+enforced_by = ["REV", "SIM", "stackup"]
+open = [12]
+
+[[constraint]]
+id = "PCB-S-13"
+level = "Q2"
+section = "3"
+title = "Ground planes stitched by a via grid, with an edge fence"
+enforced_by = ["CHK"]
+open = [8, 12]
+
+[[constraint]]
+id = "PCB-S-14"
+level = "Q1"
+section = "3"
+title = "Impedance-controlled classes (_<ohms>D, _<ohms>SE) route only on L1, L4 and L6, and only where the layer's references are ground in its zone: not on L1 in the core zone, not on L4 in the power and radio zones; MCLK_50SE on L4 only (PCB-I-09), RF_50SE on L1/L6 only (PCB-I-07). KiCad layers: L1 F.Cu, L4 In3.Cu, L6 B.Cu"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [12]
+
+[[constraint]]
+id = "PCB-S-15"
+level = "Q1"
+section = "3"
+title = "A matched group that changes layers is matched in delay, not in length"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-S-16"
+level = "Q1"
+section = "3"
+title = "Zones: every block of the feature-blocks catalog in exactly one zone of the floorplan; zones and corridors drawn as rule areas ZONE_<NAME> and ZONE_CORRIDOR; every net carries its zone class (ZONE_<NAME> or ZONE_SHARED) besides its signal class"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-S-17"
+level = "Q1"
+section = "3"
+title = "A track of another zone's net is allowed in a zone only wholly inside a corridor; GND and ZONE_SHARED nets everywhere"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-S-18"
+level = "Q1"
+section = "3"
+title = "Under a corridor the references of the routing layers (L2, L3, L5) carry only ground, so a crossing changes no reference"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-S-19"
+level = "Q2"
+section = "3"
+title = "Every zone-local ground (L2, L3, and L4 under an L6 RF line, where they are ground) stitched to the full-layer L5 ground on the PCB-S-13 grid and along every edge of its area; no slot along a zone boundary (PCB-A-01)"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-S-20"
+level = "Q1"
+section = "3"
+title = "Core zone: the SoC core and LPDDR4X rails and the system rails share one plane layer, L2, paired with the L3 ground (PCB-S-12); the core rails also pour on L1 between the decoupling capacitors, from their regulators to the package edge, so every core rail has at least its IPC-2221 inner width (ΔT 10 °C) of copper at the package edge (trade 1)"
+enforced_by = ["REV", "SIM"]
+
+[[constraint]]
+id = "PCB-S-21"
+level = "Q1"
+section = "3"
+title = "The interleaved analog rails vcca_1v8 and vdda_0v9 (and any rail left in pieces on L2) are joined by short tracks on L4, on L2 through the other rails' pours (never through a core rail's feed), or on L1; each join is drawn as one track, with no neck where two joins meet (PCB-W-01); rails that do not reach the package edge on L2 (vcc0v6_ddr, vccio6_1v8, vccio_sd, vdda_0v9) are fed by a track (trade 2)"
+enforced_by = ["DRC", "REV"]
+drc = "via"
+drc_via = ["PCB-W-01"]
+
+[[constraint]]
+id = "PCB-S-22"
+level = "Q1"
+section = "3"
+title = "The core zone routes on L4 and L6, with low-speed nets on L1 between the decoupling; there is no spare routing layer and no fallback layer. A routing shortfall found at placement goes back to the maintainers as a stackup question, under PCB-S-03 (trade 8)"
+enforced_by = ["REV"]
+open = [12]
+
+[[constraint]]
+id = "PCB-S-23"
+level = "Q2"
+section = "3"
+title = "Heat spreading under the SoC with six copper layers checked against the SoC's and the board's thermal limits (trade 9)"
+enforced_by = ["SIM", "verification"]
+open = [12]
+
+[[constraint]]
+id = "PCB-S-24"
+level = "Q1"
+section = "3"
+title = "LPDDR4X (DDR_50SE, DDR_100D) on L4 keeps 3 × W from every other net, the two halves of a DQS or CK pair excepted: L4 lies 430 µm under L3 and 90 µm over L5, so its edge coupling is higher (trade 7)"
+enforced_by = ["DRC", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-S-25"
+level = "Q1"
+section = "3"
+title = "The ground layers of each zone carry only ground (tracks and fills; vias pass): L5 under every zone; L2 in every zone but the core; L3 in every zone but the power zone"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-01"
+level = "Q1"
+section = "4"
+title = "Track and space, general"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-02"
+level = "Q1"
+section = "4"
+title = "Track and space inside the RK3566 courtyard"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-03"
+level = "Q1"
+section = "4"
+title = "Laser microvia"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-04"
+level = "Q1"
+section = "4"
+title = "Mechanical via (outside the BGA)"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-05"
+level = "Q1"
+section = "4"
+title = "Copper to board edge"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-G-06"
+section = "4"
+title = "Courtyard clearance"
+enforced_by = ["DRC"]
+drc = "kicad"
+drc_note = "courtyard overlap (KiCad's own check)"
+
+[[constraint]]
+id = "PCB-G-07"
+section = "4"
+title = "Thermal relief on plane connections of hand-reworkable parts"
+enforced_by = ["DRC"]
+drc = "kicad"
+drc_note = "zone thermal-relief settings"
+
+[[constraint]]
+id = "PCB-G-08"
+section = "4"
+title = "Silkscreen"
+enforced_by = ["DRC"]
+drc = "kicad"
+drc_note = "silkscreen line and text (the composed fab rules)"
+
+[[constraint]]
+id = "PCB-G-09"
+level = "Q1"
+section = "4"
+title = "Balanced copper on both pads of every 0201 and 0402 part; where a decoupling capacitor needs a solid connection for inductance, both pads get it the same way"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-G-10"
+level = "Q1"
+section = "4"
+title = "Via treatment: a via in a pad is filled and capped (IPC-4761 type VII); exposed-pad thermal vias filled, plugged or tented per the fab's process. Every decoupling capacitor reaches its plane through a copper-filled microvia in its pad, the build's own laser via (stackup v3 §1), not a via beside the pad (routing stage)"
+enforced_by = ["DRC", "REV", "fab-notes"]
+drc = "via"
+drc_via = ["PCB-D-10"]
+
+[[constraint]]
+id = "PCB-G-11"
+level = "Q1"
+section = "4"
+title = "Mechanical hole to inner-layer copper"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-V-01"
+level = "Q1"
+section = "4.1"
+title = "Pad on an outer layer to copper of another net, pads of one footprint excepted, outside BGA_ESCAPE"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-V-02"
+level = "Q1"
+section = "4.1"
+title = "VBUS pad to copper of another net"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-W-01"
+level = "Q1"
+section = "4.2"
+title = "No copper neck or sliver narrower than the narrowest track"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-W-02"
+level = "Q2"
+section = "4.2"
+title = "Teardrops enabled on every via"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-W-03"
+level = "Q2"
+section = "4.2"
+title = "Vias per line: USB 3 ≤ 2, MIPI ≤ 4, USB 2 ≤ 6"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-01"
+level = "Q1"
+section = "5"
+title = "USB2_90D"
+enforced_by = ["DRC", "CHK", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-02"
+level = "Q1"
+section = "5"
+title = "USB3_90D"
+enforced_by = ["DRC", "CHK", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-04"
+level = "Q1"
+section = "5"
+title = "MIPI_100D"
+enforced_by = ["DRC", "CHK", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-05"
+level = "Q1"
+section = "5"
+title = "DDR_50SE, DDR_100D"
+enforced_by = ["DRC", "CHK", "SIM", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-06"
+level = "Q1"
+section = "5"
+title = "EMMC_SD_50SE"
+enforced_by = ["DRC", "CHK", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-07"
+level = "Q1"
+section = "5"
+title = "RF_50SE"
+enforced_by = ["DRC", "REV", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-08"
+level = "Q1"
+section = "5"
+title = "I2S_50SE"
+enforced_by = ["DRC", "CHK", "NC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-I-09"
+level = "Q1"
+section = "5"
+title = "MCLK_50SE"
+enforced_by = ["DRC", "REV", "CHK", "SIM", "NC"]
+drc = "rules"
+open = [9]
+
+[[constraint]]
+id = "PCB-I-10"
+level = "Q1"
+section = "5"
+title = "USB2_90D, USB3_90D, MIPI_100D"
+enforced_by = ["DRC", "CHK"]
+drc = "rule-area"
+
+[[constraint]]
+id = "PCB-I-11"
+level = "Q1"
+section = "5"
+title = "Connector pin maps"
+enforced_by = ["REV", "interface-files"]
+
+[[constraint]]
+id = "PCB-I-14"
+level = "Q1"
+section = "5"
+title = "— (no impedance class)"
+enforced_by = ["REV", "CHK"]
+
+[[constraint]]
+id = "PCB-P-01"
+level = "Q0"
+section = "6"
+title = "Battery: battery contacts → fuse → BQ25798 BAT; P− contacts → sense resistor → GND"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-02"
+level = "Q0"
+section = "6"
+title = "VSYS (6.0–8.8 V) trunk"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-03"
+level = "Q0"
+section = "6"
+title = "VBUS → TPS2121 → BQ25798"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-04"
+level = "Q0"
+section = "6"
+title = "5.1 V source: TPS62903 output to eFuse #D, #D to the eFuse #A and #C inputs, eFuse #C output (USB-C source)"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-20"
+level = "Q0"
+section = "6"
+title = "HAT VBUS (board net HAT_5V) in both directions under USB PD: eFuse #A output (source path), the TPS2121 IN2 branch (sink path, from a source or dual-role HAT) and the HAT connector's VBUS contacts"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-21"
+level = "Q0"
+section = "6"
+title = "HAT ground return: the HAT connector's GND contacts to the ground planes"
+enforced_by = ["REV", "CHK"]
+
+[[constraint]]
+id = "PCB-P-06"
+level = "Q1"
+section = "6"
+title = "Amplifier rails ±7 V / ±6 V"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-07"
+section = "6"
+title = "Switching loops (BQ25798, TPS62136, TPS62827, TPS62903, TPS62870Z4, LMR33630C, TPS65131 boost half, RK809, TPS62840, TPS62826, TPS61160, RP2354A core regulator: the converters whose switch nodes are on the board)"
+enforced_by = ["REV", "CHK", "placement"]
+
+[[constraint]]
+id = "PCB-P-08"
+section = "6"
+title = "Switch-node copper"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-P-09"
+section = "6"
+title = "Vias per amp of plane change"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-P-22"
+level = "Q0"
+section = "6"
+title = "I/O zone: no inner layer carries power (L2, L3, L5 ground, L4 the fast layer), so HAT VBUS (PWR_HAT5V), USB-C VBUS (PWR_VBUS) and the 5.1 V source (PWR_5V1) run as outer pours there (trade 3)"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-P-23"
+level = "Q0"
+section = "6"
+title = "Power zone: the battery path and VSYS pour on the two inner pour layers L3 and L4, with L1 and L6 copper where the width asks for it; L2 and L5 stay ground under the switch nodes (PCB-P-08) (trade 4)"
+enforced_by = ["DRC", "CHK"]
+drc = "via"
+drc_via = ["PCB-S-25"]
+
+[[constraint]]
+id = "PCB-P-10"
+section = "6"
+title = "Decoupling"
+enforced_by = ["REV", "CHK", "placement"]
+
+[[constraint]]
+id = "PCB-P-12"
+level = "Q1"
+section = "6"
+title = "A board frequency plan: every converter's frequency range and light-load mode (BQ25798, TPS62136, TPS62903, LMR33630C, TPS65131, RK809-5, TPS62870Z4, TPS62840, TPS61160), the beats between any two, and the harmonics in 2.4 and 5 GHz; no beat in the audio band during playback"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-P-13"
+level = "Q1"
+section = "6"
+title = "Light-load mode of every converter feeding audio. TPS65131: power-save disabled during playback if its pin allows (pin behaviour UNVERIFIED, SLVS493E). LMR33630C: no forced PWM, so its idle bursts are measured at the amplifier output (ADR 0015); if one falls in the audio band above the T1-048 warning, a minimum load on AUDIO_N7V0 (footprint reserved, DNP, value UNVERIFIED) or another part follows"
+enforced_by = ["REV", "verification"]
+open = [8]
+
+[[constraint]]
+id = "PCB-P-14"
+level = "Q1"
+section = "6"
+title = "The LMR33630C follows SNVA856B's inverting buck-boost layout, not the buck layout of its datasheet: the input capacitors from VIN to the −7 V IC ground form the hot loop and sit closest"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-P-15"
+level = "Q0"
+section = "6"
+title = "Insertion transients checked against the absolute maximum of every part on BAT, VSYS, VBUS and the HAT VBUS (HAT_5V, both directions), with ceramic input capacitors ringing up to twice the source voltage: battery 2 × 8.8 V = 17.6 V worst case (arithmetic), unless damped"
+enforced_by = ["REV", "SIM"]
+
+[[constraint]]
+id = "PCB-P-16"
+level = "Q0"
+section = "6"
+title = "The 5 A board fuse's voltage rating and breaking capacity cover the 2S pack's short-circuit current, and the pack PCM's short-circuit trip acts first; pack current from the pack makers"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-P-17"
+level = "Q0"
+section = "6"
+title = "The six battery contacts (P+ ×2, P− ×2, mid-cell tap, NTC; ADR 0020) are safe in any mating order, a tilted pack included: series resistance or clamping on the mid-tap and NTC lines per the BQ28Z610-R1 and BQ25798 TS datasheets (UNVERIFIED until read)"
+enforced_by = ["REV", "schematic"]
+open = [8]
+
+[[constraint]]
+id = "PCB-P-18"
+level = "Q0"
+section = "6"
+title = "Every rail enable, amplifier enable, external-source enable and boot strap has a resistor default that keeps it off (or safe) while its driver is unpowered or in reset: HPA_RAIL_EN, HPA_LDO_EN, OPA1622 EN, HAT5V_EN, USB_SRC_ON, FP_3V3, the oscillator ST pins (extends PCB-A-13)"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-P-19"
+level = "Q0"
+section = "6"
+title = "No back-powering: a table of every net crossing between separately powered domains (faceplate, HAT, DAC VL, coprocessor, radio) with the sequencing or isolation that keeps it inside the receiver's absolute maximum"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-L-01"
+level = "Q0"
+section = "6.1"
+title = "No heat source (footprint field Thermal = hot) over the battery pocket: rule area BATTERY_POCKET = pocket footprint + 3 mm margin (UNVERIFIED, no cell-maker distance retrieved)"
+enforced_by = ["DRC", "REV"]
+drc = "rules"
+open = [7, 13]
+
+[[constraint]]
+id = "PCB-L-02"
+level = "Q0"
+section = "6.1"
+title = "Only battery nets (PWR_BAT: P+, P−; BAT_SENSE: mid-cell tap, NTC) and GND tracks and vias in the battery contact area (unfused copper), rule area BATTERY_CONNECTOR (geometry: PCB-L-05)"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-L-03"
+level = "Q2"
+section = "6.1"
+title = "A device-level sustained power budget: the dissipation the body can shed at a surface-temperature target, against which the per-part thermal data and V4-03 are checked. ≈ 0.19 W/K (est.; arithmetic: h ≈ 10 W/m²·K × 0.0189 m² body surface), so 3 W → ≈ 16 K mean rise; surface target from the IEC 62368-1 touch-temperature table (UNVERIFIED value)"
+enforced_by = ["REV", "verification"]
+open = [8]
+
+[[constraint]]
+id = "PCB-L-04"
+level = "Q0"
+section = "6.1"
+title = "Battery contact row in the pocket-floor window at the pocket's bottom end: seven positions at 3.5 mm pitch, order P+, P+, empty, mid-cell tap, NTC, P−, P−; six KYOCERA AVX 70-9258-001-120-006 on 7.00 × 2.70 mm pads; the empty position carries no copper (rule area BATTERY_CONTACT_EMPTY)"
+enforced_by = ["DRC", "REV", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-L-05"
+level = "Q0"
+section = "6.1"
+title = "Rule area BATTERY_CONNECTOR is the contact window plus 1 mm; inside it only pads, tracks and vias of the battery nets and GND (pads with no net allowed); zone exception to PCB-Z-01 for the contacts (free height 3.3 mm)"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-L-06"
+level = "Q0"
+section = "6.1"
+title = "Board top to pack pad 2.1 mm nominal (1.5 mm component zone + 0.4 mm floor + 0.2 mm pad recess), inside the contact's 1.6–2.8 mm working range over the tolerance stack (± 0.3 mm assumed, UNVERIFIED until the case tolerance stack; input to the case: floor standoff, floor thickness, pack recess); ≥ 1.0 mm from any contact and its travel to the metal floor's window edge, which carries an insulating liner (UNVERIFIED distance, estimate)"
+enforced_by = ["REV", "case"]
+open = [10]
+
+[[constraint]]
+id = "PCB-L-07"
+level = "Q1"
+section = "6.1"
+title = "Each pole's two contacts joined in a symmetric pour: equal copper length from each contact to the fuse (P+) or to the sense resistor (P−), so the sharing factor stays near the assumed 1.25 or below; ≥ 4 vias per contact pad to the pour (count UNVERIFIED, to replace by the IPC-2152 via calculation of PCB-P-09)"
+enforced_by = ["REV", "CHK"]
+open = [10]
+
+[[constraint]]
+id = "PCB-L-08"
+level = "Q1"
+section = "6.1"
+title = "One TPD1E10B06 on each of the mid-cell tap and NTC lines, within 3 mm of the contact (UNVERIFIED, as PCB-E-01), ground at the pad (PCB-E-04); a TVS position on P+ at the contacts (standoff ≥ 9 V, clamp < 20 V), DNP until CB-07 and CB-10. Footprint field ESD = battery on the two diodes; rule area BATTERY_ESD = the contact pads grown by 3 mm"
+enforced_by = ["DRC", "REV", "schematic"]
+drc = "rules"
+open = [10]
+
+[[constraint]]
+id = "PCB-L-09"
+level = "Q0"
+section = "6.1"
+title = "BATP: 100 Ω in series at the pin and 47 nF to GND (SLUSDV2C pin table, Figure 8-2 note 2); test points on the pack side of the fuse and on BAT for the insertion measurement (CB-07)"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-L-10"
+level = "Q2"
+section = "6.1"
+title = "Cover detect (should): one input with a pull-up and a TPD1E10B06, a contact pad at the board edge for the case's actuator; the GPIO is chosen in the pinout"
+enforced_by = ["REV", "schematic"]
+open = [10]
+
+[[constraint]]
+id = "PCB-A-01"
+section = "7"
+title = "One ground. No split planes; the analog section is partitioned by placement, and return currents of digital and switching circuits never cross it"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-02"
+section = "7"
+title = "DAC exposed pad to ground through a via array to inner ground planes"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-03"
+section = "7"
+title = "REFA and REFB routed independently to each headphone connector's ground pin"
+enforced_by = ["REV", "NC"]
+
+[[constraint]]
+id = "PCB-A-04"
+section = "7"
+title = "FILT+ capacitor short to VA, FILT− to −VA; VCP_FILT± capacitors short to GNDCP"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-05"
+section = "7"
+title = "VA and VCP from independent clean supplies; VL and VD may share the logic supply"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-A-06"
+level = "Q1"
+section = "7"
+title = "Distance from any switch node or inductor to the DAC analog pins, FILT±, the OPA1622 inputs and the headphone traces"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-A-07"
+level = "Q1"
+section = "7"
+title = "No digital or switching trace on any layer under the analog section's area (DAC analog side, amplifiers, output network, jack traces)"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-A-08"
+section = "7"
+title = "OPA1622 thermal pad to V−, per TI example layout DRC0010J"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-09"
+section = "7"
+title = "Paralleled OPA1622 halves: symmetric layout of the two halves and their output resistors per leg"
+enforced_by = ["REV", "SIM"]
+
+[[constraint]]
+id = "PCB-A-10"
+section = "7"
+title = "Left/right and leg symmetry of the headphone paths: equal length and topology"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-A-11"
+section = "7"
+title = "Jack detect lines kept away from the audio paths and ESD-protected at the jack"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-12"
+section = "7"
+title = "I2S/DSD test pads on the DAC side, stub ≤ 1 mm, passive (no series parts)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-14"
+level = "Q1"
+section = "7"
+title = "Each OPA1622's rail decoupling capacitors return to the output stage's power ground point, not to the difference-amplifier reference resistors' ground (BOM line 37) and not to the CS43198 REF nets"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-15"
+level = "Q1"
+section = "7"
+title = "Amplifier rail traces and headphone load-current paths do not run parallel to, or under, the difference-amplifier input and feedback traces; separation UNVERIFIED (set at the M-AUD layout, checked by V2 THD+N at full output)"
+enforced_by = ["REV"]
+open = [8]
+
+[[constraint]]
+id = "PCB-A-16"
+level = "Q1"
+section = "7"
+title = "One reference point per single-ended output through the whole chain: the single-ended difference amplifiers' reference resistors return to the same 3.5 mm jack ground sense as REFA/REFB (PCB-A-03), or the schematic states why not"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-A-17"
+level = "Q2"
+section = "7"
+title = "Copper resistance of any return shared by both channels between the reference point and the 3.5 mm sleeve pin ≤ 5 mΩ, UNVERIFIED target (arithmetic: 5 mΩ / 16 Ω → −70 dB crosstalk from the board alone), to align with a T1-048 crosstalk threshold"
+enforced_by = ["REV", "CHK"]
+open = [8]
+
+[[constraint]]
+id = "PCB-A-18"
+level = "Q2"
+section = "7"
+title = "The ground current between USB-C and the headphone jacks (USB DAC mode to a computer, T1-054) runs in a defined path along the bottom edge, outside the DAC and amplifier reference region; the USB-C shield termination is decided in the schematic"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-A-19"
+level = "Q2"
+section = "7"
+title = "RF filter footprints at each headphone output near the jack: a series element (ferrite or 0 Ω) and a shunt capacitor to the jack ground, DNP by default; the OPA1622 with its 1 Ω ballast checked stable with the shunt fitted. Values UNVERIFIED (simulation for stability, V4-01 with the radio transmitting)"
+enforced_by = ["REV", "SIM"]
+open = [8]
+
+[[constraint]]
+id = "PCB-A-20"
+level = "Q1"
+section = "7"
+title = "Under AUDIO_ANALOG there is no audio power layer: the audio rails (PWR_AMP, PWR_AUDIO) run as tracks (PCB-P-06) on L1, L4 or L6; L2, L3 and L5 stay ground (PCB-S-25); L4 carries only the zone's analog, reference, MCLK and DAC serial-port nets and the audio rails; no inner layer carries a pour of any net but ground (trade 5). The partition rules PCB-A-01 and A-07 apply"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-R-01"
+section = "8"
+title = "Radio module land, ground and keep-out per Murata's Type 2EL hardware application note E2B-09-1413 Rev. 9.0 and footprint drawing; the datasheet (supply ranges, sequencing, keep-out under the module) is still UNVERIFIED (Murata's link refused)"
+enforced_by = ["DRC", "REV"]
+drc = "rule-area"
+
+[[constraint]]
+id = "PCB-R-02"
+section = "8"
+title = "Both antenna paths as Murata's copy: ANT0 (pin 15) and ANT1 (pin 23), each with a U.FL in the top band near the top wall and 0603 matching positions, the 10 pF link from pin 18 to pin 23 (shared configuration, fitted) and the dedicated-configuration positions (DNP), so either configuration needs no respin"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-03"
+level = "Q1"
+section = "8"
+title = "RF trace: a copy of Murata's U.FL layout. 50 Ω microstrip over a solid ground 230–240 µm below it (inner-plane cut-outs in the HDI stack, never over a change of dielectric or ground), width within ±0.25 mm of Murata's, 7–25 mm long; ≥ 0.8 mm copper keep-out under the U.FL. Stackup v3: 235 µm (L1→L3, L6→L4), width 391 µm (Murata's rule W = 1.8 × H gives 423 µm, within ±0.25 mm); rule area RF_CUTOUT marks the L2 (L5) void and the L3 (L4) pour"
+enforced_by = ["DRC", "REV"]
+drc = "rules"
+open = [12]
+
+[[constraint]]
+id = "PCB-R-04"
+level = "Q2"
+section = "8"
+title = "Antenna: Molex 146153-0050 (on Murata's FCC, ISED and Japan lists), shared by Wi-Fi and Bluetooth; prototypes may use any available antenna that fits (RFC 0011 §4); each certified variant carries the TX-power table and the SAR report of its grant (T1-075, T1-077)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-05"
+level = "Q2"
+section = "8"
+title = "Antenna feeds and radiators at the board edges or in the top band, away from the body-facing surface and from HAT metal; the distance is fixed by the SAR pre-assessment"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-06"
+level = "Q2"
+section = "8"
+title = "Antennas, U.FL feeds and RF traces kept away from the USB 3 routes, the HAT connector and the HAT flat cable; the cable's fast pairs have ground on both sides of the flex. Distance UNVERIFIED (from the M-RF and M-HAT modules, V3-05, V3-07 with the radio on)"
+enforced_by = ["DRC", "REV"]
+drc = "rule-area"
+open = [8]
+
+[[constraint]]
+id = "PCB-R-07"
+level = "Q2"
+section = "8"
+title = "Input to the case: the antenna on the inside of the top wall (≈ 60.1 × 14.2 mm area with 1.2 mm walls), its radiating element ≥ 5 mm from any metal (battery, metal pocket floor, microSD shell, screw inserts, display frame, HAT metal), the zone uncoated; 5 mm is UNVERIFIED until the prototype's measurement"
+enforced_by = ["case", "verification"]
+
+[[constraint]]
+id = "PCB-R-08"
+level = "Q1"
+section = "8"
+title = "Every radiator, antenna feed and tuning part lives in the main body (board and case core), never in the faceplate; the faceplate interface carries no RF. Antenna zones in order of preference: the core's top wall and upper side walls, the board's top edge; the back cover only as a flagged last resort (HAT cases replace it and HAT metal detunes it)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-09"
+level = "Q1"
+section = "8"
+title = "Case-antenna feed option on ANT0: after Murata's copied line (PCB-R-03, unchanged), one series position on a pad shared by the U.FL direction and the case-antenna branch, so the unfitted direction is an open at the pad, not a trace stub; whether Murata accepts the shared junction for the Class I documentation is UNVERIFIED"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-10"
+level = "Q1"
+section = "8"
+title = "Case-antenna branch: 50 Ω line from the junction to an ENIG spring-contact feed pad at the board's top edge near the top wall, with a series DC-block position, a pi matching network of three 0603 positions, a shunt-inductor position to ground at the pad (ESD DC path and tuning) and a low-capacitance ESD diode position (≤ 0.2 pF at 2.5–6 GHz, IEC 61000-4-2 ±8 kV contact or better; for example Infineon ESD904-B1-W0201, 0.1 pF); values set on the metal-core prototype (UNVERIFIED)"
+enforced_by = ["REV", "CHK"]
+open = [8]
+
+[[constraint]]
+id = "PCB-R-11"
+level = "Q1"
+section = "8"
+title = "Case-ground contact pads (ENIG, spring contacts) at both top corners and on the left and right board edges in the top band, plus the four mounting bosses on GND (PCB-H-03); each pad to the ground plane through its own vias at the pad (≥ 2, count UNVERIFIED), its ESD current returned locally and never through the audio reference region (PCB-E-04, PCB-E-05)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-R-12"
+level = "Q1"
+section = "8"
+title = "Antenna-path assembly variants (BRD-053): every position of PCB-R-09 to R-11 carries its variant: polymer (U.FL and 146153 fitted, branch DNP), metal with end cap (as polymer, matching retuned), metal frame (branch fitted, U.FL DNP); the variant data names the fitted path so Blackbird OS loads its calibration and the variant's SAR-capped TX-power table"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-R-13"
+level = "Q2"
+section = "8"
+title = "No metal part (microSD shell, shield frame, screw insert) between the feed and ground contact pads and the top wall, and the ≥ 5 mm provisional keep-out of PCB-R-07 applied to a case antenna's radiating part; 5 mm is UNVERIFIED until the metal-core prototype is measured"
+enforced_by = ["REV", "verification"]
+
+[[constraint]]
+id = "PCB-EMC-01"
+level = "Q1"
+section = "8"
+title = "Common-mode filter positions (0 Ω fitted by default) on the USB-C USB 2 pair, the faceplate DSI and the HAT high-speed entry, placed per each class's signal-integrity rules"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-EMC-02"
+level = "Q1"
+section = "8"
+title = "Ferrite positions on the HAT VBUS (HAT_5V) and the faceplate supplies at their connectors"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-EMC-03"
+level = "Q1"
+section = "8"
+title = "Shield-can frame footprints (DNP first) around the switching converters near the radio, besides PCB-T-06; no frame around the headphone stage (maintainer decision for board area, placement v1 decision 16: most of the stage is on the front, where PCB-Z-03 allows no can)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-E-01"
+section = "8"
+title = "ESD protection at every external connector (USB-C, jacks, the HAT connector, faceplate FH35C, microSD), placed between the connector and everything else, ≤ 3 mm from the connector pins UNVERIFIED"
+enforced_by = ["REV", "CHK"]
+open = [10]
+
+[[constraint]]
+id = "PCB-E-02"
+section = "8"
+title = "USB-C VBUS: TVS2200 at the connector, TPS2121 next"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-E-03"
+section = "8"
+title = "HAT VBUS behind a limiter in each direction: eFuse #A out, TPS2121 IN2 in (interface v2 §5.3; RFC 0014)"
+enforced_by = ["schematic"]
+
+[[constraint]]
+id = "PCB-E-04"
+level = "Q1"
+section = "8"
+title = "Each connector shell and each ESD diode (TVS) ground pad reaches the ground plane through its own vias directly at the pad, at least two (count UNVERIFIED for the TVS); no stub on the protected line; no ESD return shares a path with an audio ground return. Merges gap G-25"
+enforced_by = ["REV"]
+open = [8]
+
+[[constraint]]
+id = "PCB-E-05"
+level = "Q2"
+section = "8"
+title = "An ESD return region at the bottom edge: each TVS at USB-C and the jacks grounds into a locally stitched ground at the connector; no analog reference sense (REFA/REFB, gain-network references) and no clock in that region. Size UNVERIFIED (set at placement, checked by V4-05)"
+enforced_by = ["DRC", "REV"]
+drc = "rule-area"
+open = [8]
+
+[[constraint]]
+id = "PCB-P-11"
+level = "Q3"
+section = "8"
+title = "The HAT VBUS source (HAT_5V) and the USB-C source output each have a second, independent limiter (fuse or PTC) so the available power after 3 s stays ≤ 15 W with the eFuse shorted (IEC 62368-1 PS1)"
+enforced_by = ["schematic", "verification"]
+
+[[constraint]]
+id = "PCB-A-13"
+level = "Q1"
+section = "8"
+title = "Amplifier enables and the DAC reset default to off at power-up and reset (hardware pull), so no output is driven before the OS sets a level (T1-049, T1-072)"
+enforced_by = ["REV", "schematic"]
+
+[[constraint]]
+id = "PCB-S-09"
+level = "Q3"
+section = "8"
+title = "Laminate and solder mask flammability V-0, with recognition evidence from the fab"
+enforced_by = ["fab-notes"]
+
+[[constraint]]
+id = "PCB-T-07"
+level = "Q2"
+section = "8"
+title = "Every BOM line carries its RoHS and REACH status and a supplier declaration reference (T1-082)"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-T-01"
+section = "8"
+title = "UART test pads for BootROM / TPL / SPL"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-T-02"
+section = "8"
+title = "A flying-probe target on every regulated rail and on VSYS, VSYS_LV, VBAT, the battery path and both sides of every measurement link: a test pad or the pad of a resistor, capacitor, inductor, fuse or net tie on that net, and for a hand probe on prototypes a test pad or the pad of a passive whose land is at least a 0402's on an outer layer (a pad under a shield frame's removable lid counts); a rail without one keeps a 0.8 mm test pad"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-T-03"
+section = "8"
+title = "SWD pads for the RP2354A"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-T-04"
+section = "8"
+title = "Assembly variants: every optional part has its variant field, DNP parts keep their footprint"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-T-05"
+section = "8"
+title = "Every part has Manufacturer and MPN fields"
+enforced_by = ["CHK"]
+
+[[constraint]]
+id = "PCB-T-06"
+section = "8"
+title = "Shielding-can frames (DNP first) around the SoC/DDR and the radio, with a 0.5 mm frame keep-out UNVERIFIED"
+enforced_by = ["DRC", "REV"]
+drc = "rule-area"
+
+[[constraint]]
+id = "PCB-T-08"
+level = "Q1"
+section = "8"
+title = "A rail isolation link at every converter and LDO output (0201 or 0402 0 Ω, or a solder jumper), fitted on prototypes, so each rail can be brought up alone; one per regulated rail in the power tree"
+enforced_by = ["REV", "CHK"]
+
+[[constraint]]
+id = "PCB-T-09"
+level = "Q1"
+section = "8"
+title = "Test points on SoC reset, PMIC power-on, sleep and interrupt, the MaskROM window (WINDOW_N), boot-mode nets, the coprocessor's RUN and BOOTSEL (QSPI_SS); one spare SoC GPIO and one spare RP2354A GPIO on pads"
+enforced_by = ["REV", "CHK"]
+
+[[constraint]]
+id = "PCB-T-10"
+level = "Q1"
+section = "8"
+title = "Scope ground points next to each converter cluster, the audio section and the clocks, sized for a probe ground spring (pad size UNVERIFIED)"
+enforced_by = ["REV"]
+open = [8]
+
+[[constraint]]
+id = "PCB-T-11"
+level = "Q1"
+section = "8"
+title = "Board revision in copper on an inner or outer layer, besides the EEPROM (BOM line 17)"
+enforced_by = ["REV"]
+
+[[constraint]]
+id = "PCB-T-12"
+level = "Q1"
+section = "8"
+title = "Rework keep-out around the RK3566, LPDDR4X and eMMC (distance in PCB-D-01); the decoupling under them on the opposite side (ADR 0016) recorded as an accepted rework cost"
+enforced_by = ["DRC", "REV"]
+drc = "via"
+drc_via = ["PCB-D-01"]
+
+[[constraint]]
+id = "PCB-D-01"
+level = "Q1"
+section = "8.1"
+title = "Rework clearance around a BGA (Rework = BGA), courtyard to courtyard"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-D-02"
+level = "Q1"
+section = "8.1"
+title = "Fiducial size, round"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-03"
+level = "Q1"
+section = "8.1"
+title = "Fiducial clear area: nothing within 1.0 mm of the dot"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-04"
+level = "Q2"
+section = "8.1"
+title = "Fiducial to board edge"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-05"
+level = "Q2"
+section = "8.1"
+title = "Silkscreen to board edge"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-D-06"
+level = "Q2"
+section = "8.1"
+title = "Test pad size, by net (the pads that remain: no power net carries one, PCB-T-02)"
+enforced_by = ["DRC", "CHK"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-07"
+level = "Q2"
+section = "8.1"
+title = "Test pad spacing (2.54 mm pitch, 1.0 mm pads, edge to edge, arithmetic)"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-08"
+level = "Q2"
+section = "8.1"
+title = "Test pad to other parts' pads"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-09"
+level = "Q2"
+section = "8.1"
+title = "Test pad to board edge"
+enforced_by = ["DRC"]
+drc = "rules"
+
+[[constraint]]
+id = "PCB-D-10"
+level = "Q1"
+section = "8.1"
+title = "Open via hole to an SMD pad; a filled and capped via (IPC-4761 type VII) may sit in the pad"
+enforced_by = ["DRC"]
+drc = "rules"
+open = [7]
+
+[[constraint]]
+id = "PCB-D-11"
+level = "Q1"
+section = "8.1"
+title = "Test-pad side"
+enforced_by = ["REV", "placement"]

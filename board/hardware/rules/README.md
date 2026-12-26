@@ -3,6 +3,7 @@
 The T1 main board's own design rules, from the [PCB design constraints](../../docs/specs/pcb-design-constraints.md) (BRD-060). The sources of the manufacturing, assembly and reliability values are keyed at the end of this file.
 
 - `t1-main-board.kicad_dru`: the product rules. Each rule is named after the constraint it enforces and the lowest quality level at which it is mandatory ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): `T1 PCB-H-01 [Q1]: …`.
+- `constraints.toml`: the constraints of the spec as data, one record per ID: its level, how it is enforced and, for DRC, where (its own rules here, a net class, rule areas, other constraints' rules, or KiCad's own checks and the composed fab rules), and the spec's open items that hold it. `tests/test_constraints.py` checks it against the spec's tables, every rule name in `t1-main-board.kicad_dru` (ID and level) and `netclasses.toml` (`python3 -m unittest discover -s board/hardware/rules/tests`).
 - `netclasses.toml`: the net classes the rules and the schematic share, with their constraint IDs, design currents and impedance targets.
 - `test/`: a test board with one failing and one passing object per rule, built by `make_test_board.py` on libs' `kicad/` test-board tools (the release `../../component.toml` pins, through `../libsdir.py`); each script copies the product rules beside its test board as `<test>.kicad_dru`, the file KiCad and `check_drc.py` read, which is generated and not committed.
 

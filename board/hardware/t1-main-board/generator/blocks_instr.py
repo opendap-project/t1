@@ -86,7 +86,7 @@ def draw_current_monitors(s, variants):
         "   VS, SBOSA81D §6.5), VS on vcc3v3_sys; positions and shunts per power tree §4.12 (G11).",
         "2. Absent state: an INA236 unfitted leaves its shunt in circuit and its address free (power tree",
         "   §5). The parts power up converting (MODE 111b, 0.3 mA each): Blackbird OS writes power-down.",
-        "3. Shunts (Vishay WSL, doc 30100): 10 mΩ 2512 1 W (VSYS: 58 mW at 2.4 A, 0.36 W at the 6 A",
+        "3. Shunts (Vishay WSL, doc 30100): 10 mΩ 2512 1 W (VSYS: 33 mW at 1.82 A, 0.36 W at the 6 A",
         "   BATFET rating); 20 mΩ 2010 0.5 W (HAT, line 54 asks for 0.5 W or more); 20 mΩ 1206 (audio);",
         "   100 mΩ 1206 (display: 11 mW at 0.33 A). Full scale 81.92 mV / R: 8.2, 4.1, 0.82 A.",
         "4. A0 (SBOSA81D Table 7-1): GND, VS, SCL for 0x40, 0x41, 0x43; INA236B GND, VS for 0x48, 0x49.",
@@ -154,7 +154,7 @@ def draw_status_led(s, variants):
         "   VSYS_LV 3.8 V through link #22, 0.1 Ω (power tree §4.12: 0.1 A est., 10 mV).",
         "4. Internal clock: CLK_32K to GND; TRIG to GND (SNVS441I §7.3.5.3, §7.3.5.5); INT and GPO",
         "   open (no SoC line in pinout v1). The R channel runs from VDD (R_TO_BATT, BOM line 105).",
-        "5. Each channel is capped at 20 mA in the devicetree (80 % of the LED's 25 mA IF, line 79).",
+        "5. Each channel is capped at 17.5 mA in the devicetree, where SNVS441I specifies VSAT (line 79).",
     ])
 
 

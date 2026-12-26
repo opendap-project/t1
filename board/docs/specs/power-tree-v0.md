@@ -70,7 +70,7 @@ VBUS_CHG --> BQ25798 (2S buck-boost charger 1.5 MHz, NVDC; OTG NOT used; VAC1/VA
           |     |                  +--> 6x OPA1622 V+ (selected output only: 2 packages SE, 4 balanced)
           |     +--> MAX98357A speaker amp (VDD = VSYS_LV, SD_MODE shutdown)
           |     +--> TPS61160 backlight boost, LEDA up to 16.5 V, <= 27 V open string, ILED 60 mA max (5S2P, 10 LEDs)
-          |     +--> LP5521 RGB status LED driver (VDD = VSYS_LV, 1.5x charge pump ~4.5 V, 3 x <= 20 mA) --> faceplate RGB LED
+          |     +--> LP5521 RGB status LED driver (VDD = VSYS_LV, 1.5x charge pump ~4.5 V, 3 x <= 17.5 mA) --> faceplate RGB LED
           +--> LMR33630C inverting buck-boost (ADR 0015): AUDIO_N7V0 -7.06 V (IC ground = -7 V; EN via level shifter)
           |         +--> 2x LT3094 in parallel, HPA_N6V0 -6.04 V, RILIM 13.0 kohm each, pair limit 519-646 mA
           |                  +--> 6x OPA1622 V-   (rail peak 433 mA, ~288 mA average at full-scale sine)
@@ -119,7 +119,7 @@ VBUS_CHG --> BQ25798 (2S buck-boost charger 1.5 MHz, NVDC; OTG NOT used; VAC1/VA
 | HPA_N6V0 | 2 × LT3094 in parallel | −6.04 V | 2 × 0.5 A; pair limit 519–646 mA (RILIM 13.0 kΩ each) | as HPA_P6V0 | `HPA_LDO_EN` | OPA1622 V− |
 | BL_LEDA | TPS61160 | 13–16.5 V on the touch faceplate; ≤ 27 V open string; strings ≤ 22 V | 60 mA | 0 (screen off) | `BL_PWM` (CTRL, 1 µA off) | panel LED string |
 | HAT_5V (out): HAT port `VBUS` | TPS62903 5.1 V (VSYS) → TPS259470 #D → #A | 5.1 V | 1.5 A offered over USB PD; trip 1.589 / 1.783 / 1.981 A at RILM 1.87 kΩ; on battery the full budget with a compliant pack (§4.6) | 0 | `HAT5V_EN` (expander P02) as the TCPM `vbus-supply` of the HAT port; also forces TPS2121 OV2 | A sink HAT (interface v2) |
-| LED_R/G/B | LP5521 current sources (VDD = VSYS_LV) | ≤ 4.55 V (charge pump) | 25.5 mA per channel, 20 mA DT cap | 0 (LED off) | LP5521 CHIP_EN (I2C) | faceplate RGB status LED |
+| LED_R/G/B | LP5521 current sources (VDD = VSYS_LV) | ≤ 4.55 V (charge pump) | 25.5 mA per channel, 17.5 mA DT cap | 0 (LED off) | LP5521 CHIP_EN (I2C) | faceplate RGB status LED |
 | USB-C VBUS (out) | TPS62903 5.1 V → TPS259470 #D → #C | 5.1 V | 1.5 A offered; trip 1.589 / 1.783 / 1.981 A at RILM 1.87 kΩ; on battery 1.5 A advertised with a compliant pack while HAT_5V is idle (§4.6) | 0 | TCPM source role → `USB_SRC_ON` (also forces OV1) | USB host mode |
 | USB PHY 3.3 V | vcc3v3_sys (assumed) | 3.30 V | mA class (**UNVERIFIED**) | — | always on with vcc3v3_sys | SoC `USB_AVDD1_3V3`, `USB_AVDD2_3V3` supply balls (pinout v1 CSV, B16); the rail the Rockchip reference schematic uses is **UNVERIFIED** |
 
@@ -255,7 +255,7 @@ The HAT port has one power net, `VBUS` (board net `HAT_5V`), under USB Power Del
 
 TPS259470 (SLVSFC9C): 2.7–23 V, RON 28.3 mΩ, ILIM set by RILM (1.65 kΩ → 2.03 A, 3.32 kΩ → 1.007 A, so ILIM ≈ 3,350 Ω·A / RILM; Equation 7 gives 3,334), true reverse-current blocking, IMON.
 
-**Source.** A **TPS62903 buck from VSYS** (6.0–8.8 V) feeds eFuse #D and behind it #A and #C at 5.1 V (VSET 95.3 kΩ), because the BQ25798 OTG converter cannot run while charging, so a sink HAT keeps 5 V while the T1 charges. Design output 1.6 A at 5.1 V = 53 % of the 3 A rating. Inductor peak at 1.6 A, VIN 8.8 V, 1 µH − 20 %, 2.5 MHz: ΔIL = 5.1 × (1 − 5.1 / 8.8) / (0.8 µH × 2.5 MHz) = 1.07 A, peak 2.14 A, 24 % of the BOM line 92 inductor's 8.8 A (30 % drop). The buck's high-side limit is 4.0 / 4.6 / 5.5 A (SLVSES3A §6.5); the 5.5 A maximum plus its 50 ns overshoot (≈ 5.7 A) stays below the inductor's 8.8 A. 100 % mode keeps 5.1 V at 1.6 A down to VSYS ≈ 5.29 V, below the 6.0 V minimum. On adapter power only HAT_5V can be sourced (the USB-C port is then the input).
+**Source.** A **TPS62903 buck from VSYS** (6.0–8.8 V) feeds eFuse #D and behind it #A and #C at 5.1 V (VSET 95.3 kΩ), because the BQ25798 OTG converter cannot run while charging, so a sink HAT keeps 5 V while the T1 charges. Design output 1.6 A at 5.1 V = 53 % of the 3 A rating. Inductor peak at 1.6 A, VIN 8.8 V, 1 µH − 20 %, 2.5 MHz: ΔIL = 5.1 × (1 − 5.1 / 8.8) / (0.8 µH × 2.5 MHz) = 1.07 A, peak 2.14 A, 29 % of the BOM line 92 inductor's 7.3 A (XGL4015-102MEC, 30 % drop; Coilcraft Document 1660-1, revised 02/19/26). The buck's high-side limit is 4.0 / 4.6 / 5.5 A (SLVSES3A §6.5); the 5.5 A maximum plus its 50 ns overshoot (≈ 5.7 A) stays below the inductor's 7.3 A (78 %). 100 % mode keeps 5.1 V at 1.6 A down to VSYS ≈ 5.29 V, below the 6.0 V minimum. On adapter power only HAT_5V can be sourced (the USB-C port is then the input).
 
 **eFuse #A (HAT `VBUS` out) and #C (USB-C source): RILM 1.87 kΩ 1 %**, so the 1.5 A both ports offer sits below the minimum trip (SLVSFC9C Equation 7, ±10 % above 1 A):
 
@@ -292,7 +292,7 @@ Datasheet cross-check: the 1.65 kΩ row gives 1.800 / 2.028 / 2.200 A (SLVSFC9C 
 | #D failed short, one port at its maximum | #A or #C | ≤ 1.981 A | 66 % | 50 % |
 | #D failed short and both ports at their maximum (two independent faults) | the buck's high-side limit | ≤ 3.96 A | 132 % | 99 % |
 
-Every single-fault case stays at or below 84 % of the buck's rating. Inductor peak in the worst single fault: 2.520 + 0.535 = 3.06 A, 35 % of the 8.8 A Isat; in the double fault 3.96 A + ΔIL / 2 = 4.5 A, 51 %. #D: switch 2.520 A = 46 % of 5.5 A; conduction 28.3 mΩ × 1.6² = 72 mW at the design load, 180 mW at its maximum trip. The added drop at 1.5 A is 42 mV (RON 28.3 mΩ), so a port sees 5.1 − 2 × 0.042 = 5.02 V nominal at 1.5 A, inside vSafe5V (4.75–5.5 V). EN from the buck's output (UVLO divider); fault on expander P16 (`EFUSE_5V_FLT_N`); IMON to a test pad. The fast trips of #D (2 × ILIM) and of #A and #C coordinate on the bench (V2-P04).
+Every single-fault case stays at or below 84 % of the buck's rating. Inductor peak in the worst single fault: 2.520 + 0.535 = 3.06 A, 42 % of the 7.3 A Isat; in the double fault 3.96 A + ΔIL / 2 = 4.5 A, 62 % (still under the 5.0 A at 20 % drop). #D: switch 2.520 A = 46 % of 5.5 A; conduction 28.3 mΩ × 1.6² = 72 mW at the design load, 180 mW at its maximum trip. The added drop at 1.5 A is 42 mV (RON 28.3 mΩ), so a port sees 5.1 − 2 × 0.042 = 5.02 V nominal at 1.5 A, inside vSafe5V (4.75–5.5 V). EN from the buck's output (UVLO divider); fault on expander P16 (`EFUSE_5V_FLT_N`); IMON to a test pad. The fast trips of #D (2 × ILIM) and of #A and #C coordinate on the bench (V2-P04).
 
 **HAT `VBUS` source.** eFuse #A is enabled by `HAT5V_EN` (expander P02), which the port controller's TCPM source path drives as the `vbus-supply` regulator of the HAT `usb-c-connector`. The offer is 5 V at 1.5 A, shared with the USB-C source (one 5.1 V converter, 1.6 A design).
 
@@ -325,7 +325,7 @@ Every single-fault case stays at or below 84 % of the buck's rating. Inductor pe
   | System, screen on with CPU load, through the TPS62136 | 3.0 W (est.) | 0.92 (est.) | 3.26 W |
   | **Total** | | | **12.0 W → 1.82 A at 6.6 V** |
 
-  Every element of the battery chain is sized for the worst continuous case of ≈ 3.2 A (ADR 0014): pack ≥ 4.0 A continuous (80 %), PCM trip 4.0–5.0 A, contact interface ≥ 4.6 A per pole (70 %; ADR 0020); on the board, two 6 A contacts per pole (33 % on the hotter contact, §4.7.1), the 5 A fuse (64 %, 0451005.MRL), the BQ25798 battery discharge rating 6 A (53 %; IBAT_OCP 9.3 A minimum), the 10 mΩ VSYS shunt (0.10 W) and the 3 mΩ gauge sense resistor (31 mW, 12 % of 0.25 W; [ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md)). Rows below that quote a 2.4 A full budget use ADR 0014's sizing figure, above the 1.82 A here, as a conservative case. Path resistance ≈ 65 mΩ (est.: BATFET 11 mΩ, fuse 12.5 mΩ cold, sense 3 mΩ, shunt 10 mΩ, ship FET 3.2 mΩ max, battery contacts ≈ 25 mΩ for both poles at end of life, **UNVERIFIED**) → ≈ 0.16 V and ≈ 0.37 W at 2.4 A, ≈ 0.21 V and ≈ 0.66 W at 3.2 A. The cell pair must hold ≈ 6.8 V under load for VSYS = 6.6 V.
+  Every element of the battery chain is sized for the worst continuous case of ≈ 3.2 A (ADR 0014): pack ≥ 4.0 A continuous (80 %), PCM trip 4.0–5.0 A, contact interface ≥ 4.6 A per pole (70 %; ADR 0020); on the board, two 6 A contacts per pole (33 % on the hotter contact, §4.7.1), the 5 A fuse (64 %, 0451005.MRL), the BQ25798 battery discharge rating 6 A (53 %; IBAT_OCP 9.3 A minimum), the 10 mΩ VSYS shunt (0.10 W) and the 3 mΩ gauge sense resistor (31 mW, 12 % of 0.25 W; [ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md)). The 3.2 A design point is ADR 0014's and is kept on purpose: it sits above the ≈ 2.56 A this tree computes for the full budget with full-scale headphones (next item) and the 1.82 A without them, so the battery chain keeps margin for the system estimate (T1-026). The rows below quote both the 1.82 A full budget and the 3.2 A design point. Path resistance ≈ 65 mΩ (est.: BATFET 11 mΩ, fuse 12.5 mΩ cold, sense 3 mΩ, shunt 10 mΩ, ship FET 3.2 mΩ max, battery contacts ≈ 25 mΩ for both poles at end of life, **UNVERIFIED**) → ≈ 0.12 V and ≈ 0.22 W at 1.82 A, ≈ 0.21 V and ≈ 0.66 W at 3.2 A. The cell pair must hold ≈ 6.8 V under load for VSYS = 6.6 V.
 - **Headphones on top of the full budget ([ADR 0015](../adr/0015-amplifier-rails-from-vsys.md), [ADR 0014](../adr/0014-two-cell-battery.md)).** The 3.0 W system term includes no full-scale headphone stage. At the full-scale balanced 32 Ω sine the −7 V rail draws 2.12 W from VSYS through the LMR33630C (simulated at VSYS 6.0 V, ≈ 288 mA average per rail); the +7 V rail on the TPS65131 boost from VSYS_LV draws 7 V × 0.288 A / 0.8 ≈ 2.52 W, ≈ 2.74 W from VSYS. Headphones ≈ 4.86 W from VSYS; everything together 8.77 + 3.26 + 4.86 ≈ **16.9 W → ≈ 2.56 A at 6.6 V**, inside the 3.2 A design point and the 5 A fuse. The pre-regulator carries (3.0 + 2.52) W / 3.8 V ≈ 1.45 A (36 % of 4 A). A fault that holds both LDO pairs at their maximum trip (≈ 0.65 A per rail: LMR33630C ≈ 5.9 W in, boost ≈ 6.2 W from VSYS) is not a continuous case; with everything else at full budget it would reach ≈ 4.2 A (84 % of the fuse), where the pack PCM (4.0–5.0 A) may act, as intended. No output limit follows from the battery (§4.11).
 - **Storage and the off state ([ADR 0017](../adr/0017-fuel-gauge-wiring-sense-resistor-and-configuration.md)).** The gauge's PACK pin sits on the BQ25798 BAT node, on the switched side of the ship FET (BOM line 120); VC2, PBI, VC1 and the 3 mΩ sense resistor stay on the pack side. For storage and at a critical-battery power-off, Blackbird OS (no adapter present) sends gauge MAC 0x0010 twice and then sets BQ25798 SDRV_CTRL = 01 (shutdown mode, wake on adapter): **board drain ≈ 1 µA typical, 4.7 µA maximum** (gauge SHUTDOWN 0.5 / 2 µA, charger ISD_BAT 0.5 / 0.7 µA, ship FET IDSS ≤ 1 µA, PACK leakage ≤ 1 µA), against a target of ≤ 5 µA and a hard limit of 15 µA (ADR 0017 §1). Ship mode (SDRV_CTRL = 10) costs up to 20 µA and is not used for storage. With the T1 off but not in storage (ship FET on, charger idle), the gauge sits in SLEEP at ≈ 100 µA typical (≈ 0.74 mW at 7.4 V), plus RPACK(PD) (30–50 kΩ) if it is connected permanently (**UNVERIFIED**, ADR 0017 item 6).
 - **Input limits.** BQ25798 IVBUS is rated 3.3 A and ISW 5 A (SLUSDV2C §6.3). IINLIM ≤ 2.0 A and VBUS × IINLIM ≤ 15 W keep IVBUS at 61 %. At VBUS ≤ 5.5 V IINDPM is 1.9 A, because the TPS2121 minimum is 1.94 A (§4.6); IINDPM regulates at or below its setting (1.80–1.96 A at 2.0 A, SLUSDV2C §6.5), so ≈ 1.86 A at most at 1.9 A (est.); 5 V charging input is 9.5 W. TPS2121 ILM maximum 2.95 A = 89 % of IVBUS. ISW ≤ 15 W × 0.9 / 6.0 V = 2.25 A (45 %). Charging a ≈ 1.5 Ah 2S pack at 0.5C is ≈ 0.75 A × 8.4 V ≈ 6.3 W, inside the 15 W cap with the system load.
@@ -341,7 +341,7 @@ Six KYOCERA AVX **70-9258-001-120-006** spring contacts, two per power pole, one
 
 | Case | Pole current | Hotter contact (× 1.25 / 2) | Use of 6 A | Rule | Verdict |
 |---|---|---|---|---|---|
-| Full output budget (ADR 0014 sizing figure) | 2.4 A | 1.5 A | 25 % | ≤ 70 % | OK |
+| Full output budget (§4.7) | 1.82 A | 1.14 A | 19 % | ≤ 70 % | OK |
 | Worst continuous (headphones at full scale with the full budget) | 3.2 A | 2.0 A | **33 %** | ≤ 70 % | OK |
 | PCM trip upper limit, fuse rating | 5.0 A | 3.1 A | **52 %** | trip ≤ 100 % | OK |
 | ADR 0014 per-pole criterion | ≥ 4.6 A | pole rating 0.8 × 2 × 6 A = 9.6 A | 3.2 A = 33 % of 9.6 A | ≥ 4.6 A | OK |
@@ -400,7 +400,7 @@ Six KYOCERA AVX **70-9258-001-120-006** spring contacts, two per power pole, one
 
 ### 4.10 Power margin check (BOM v1.2)
 
-BRD-049 check of every rail, converter, connector and cable. Rule: continuous load ≤ 80 % of the rating for converters, regulators, switches and diodes (fuses ≤ 75 %), ≤ 70 % for connector contacts with all contacts loaded; the worst-case trip of the protecting limiter ≤ 100 % of the rating. Loads marked est. are estimates (T1-026). "Full" = the full output budget on battery, taken at ADR 0014's 2.4 A sizing figure at VSYS 6.6 V (§4.7).
+BRD-049 check of every rail, converter, connector and cable. Rule: continuous load ≤ 80 % of the rating for converters, regulators, switches and diodes (fuses ≤ 75 %), ≤ 70 % for connector contacts with all contacts loaded; the worst-case trip of the protecting limiter ≤ 100 % of the rating. Loads marked est. are estimates (T1-026). "Full" = the full output budget on battery, 1.82 A at VSYS 6.6 V; "worst case" = ADR 0014's 3.2 A design point (§4.7).
 
 | Item | Rating (source) | Design load | Use | Worst-case ceiling | Verdict |
 |---|---|---|---|---|---|
@@ -408,17 +408,17 @@ BRD-049 check of every rail, converter, connector and cable. Rule: continuous lo
 | TPS2121 power mux | 4.5 A (SLVSEA3F §7.3) | 2.0 A (IINLIM; 1.9 A at 5 V) | 44 % | 2.95 A ILM = 66 % | OK (RILM 45.3 kΩ 0.1 %) |
 | BQ25798 input | IVBUS 3.3 A (SLUSDV2C §6.3) | 2.0 A (IINLIM) | 61 % | ILM 2.95 A = 89 % | OK |
 | BQ25798 SW output (VSYS on adapter) | ISW 5 A (§6.3) | 2.25 A (15 W input cap at VSYS 6.0 V) | 45 % | — | OK |
-| Charger inductor (BOM line 40; 1 µH at 1.5 MHz) | Isat 8.7 A (30 % drop), Irms 6.7 A (20 °C) | ≈ 3.5 A peak at the design point (est.) | 40 % of Isat | 6.3 A peak at the 5 A ISW rating (D = 0.5, L − 20 %) = 72 % | OK |
-| BQ25798 battery discharge | 6 A RMS continuous, 10 A ≤ 1 s, IBAT_OCP 9.3 A min (SLUSDV2C §6.3, §6.5) | 3.2 A worst case (2.4 A full) | 53 % (40 %) | 9.3 A OCP | OK |
-| Battery fuse 0451005.MRL (NANO2) | 5 A | 3.2 A worst case (2.4 A full budget) | 64 % (48 %) | pack PCM trip 4.0–5.0 A | OK (≤ 75 %) |
-| Battery contacts, 2 × KYOCERA AVX 70-9258-001-120-006 per power pole (ADR 0020) | 6 A per contact (TDS-BTB-0026 Rev 1; basis **UNVERIFIED**, spec 201-01-252) | 3.2 A worst case → 2.0 A on the hotter contact, k = 1.25 assumed (2.4 A full → 1.5 A) | 33 % (25 %) | 5 A fuse / PCM trip → 3.1 A = 52 % (≤ 100 % trip rule) | OK (≤ 70 %; §4.7.1) |
+| Charger inductor XGL4015-102MEC (BOM line 40; 1 µH at 1.5 MHz) | Isat 7.3 A (30 % drop), 5.0 A (20 %); Irms 6.5 A (20 °C rise), 8.9 A (40 °C rise) (Coilcraft Document 1660-1, revised 02/19/26) | ≈ 3.5 A peak at the design point (est.); ≤ 2.25 A continuous (ISW on adapter) | 48 % of Isat; 35 % of Irms | 6.3 A peak at the 5 A ISW rating (D = 0.5, L − 20 %) = 86 % of Isat; 5 A continuous = 77 % of Irms | OK (≤ 100 % limiter rule; the 5 A point is the charger's rating, not a current the design commands) |
+| BQ25798 battery discharge | 6 A RMS continuous, 10 A ≤ 1 s, IBAT_OCP 9.3 A min (SLUSDV2C §6.3, §6.5) | 3.2 A worst case (1.82 A full) | 53 % (30 %) | 9.3 A OCP | OK |
+| Battery fuse 0451005.MRL (NANO2) | 5 A | 3.2 A worst case (1.82 A full budget) | 64 % (36 %) | pack PCM trip 4.0–5.0 A | OK (≤ 75 %) |
+| Battery contacts, 2 × KYOCERA AVX 70-9258-001-120-006 per power pole (ADR 0020) | 6 A per contact (TDS-BTB-0026 Rev 1; basis **UNVERIFIED**, spec 201-01-252) | 3.2 A worst case → 2.0 A on the hotter contact, k = 1.25 assumed (1.82 A full → 1.14 A) | 33 % (19 %) | 5 A fuse / PCM trip → 3.1 A = 52 % (≤ 100 % trip rule) | OK (≤ 70 %; §4.7.1) |
 | Pack (made-to-order 2S1P) | ≥ 4.0 A continuous (ADR 0014 item 2 criterion) | 3.2 A worst case | ≤ 80 % | PCM trip 4.0–5.0 A | OK by the criterion; no pack built yet |
-| VSYS INA236 shunt 10 mΩ | ≥ 1 W required | 58 mW at 2.4 A | 6 % | 0.36 W at 6 A | OK |
+| VSYS INA236 shunt 10 mΩ | ≥ 1 W required | 33 mW at 1.82 A; 0.10 W at 3.2 A | 3 % (10 %) | 0.36 W at 6 A | OK |
 | Gauge sense WSL12063L000FEA 3 mΩ (ADR 0017) | 0.25 W at 70 °C (Vishay 30100) | 31 mW at 3.2 A | 12 % | 75 mW at 5 A = 30 % | OK |
 | VSYS_LV pre-regulator TPS62136 | 4 A; high-side limit 4.8 / 5.6 / 6.5 A; VIN ≤ 17 V (SLVSDV2) | 1.6 A continuous, 2 A peak (est.); ≈ 1.45 A with full-scale headphones and a 3 W system; ≈ 2.2 A = 55 % with the vcc1v8_wl buck, the MCLK dividers and the haptic term (est., an upper bound: it includes 0.29 A for an NFC reader the board does not fit) | 36–55 % | VIN ≤ 9.9 V (VSYS OVP) = 58 % of 17 V | OK; loop: 49° phase margin at VSYS 6.0 V, 54° at 8.8 V (TI model, [VSYS buck and MaskROM simulations](../../sim/README.md)) |
 | Pre-regulator inductor XGL4020-152MEC | Isat 7.5 A (30 % drop), 5.3 A (20 %); Irms 8.0 A (20 °C) (Doc 1529) | **3.03 A peak at 2.0 A**, VSYS 9.9 V, L −20 % (ΔIL = 250 ns × VIN / L = 2.06 A; TI model agrees) | 40 % of 7.5 A; switch peak 63 % of the 4.8 A minimum limit | 6.5 A maximum limit < 7.5 A | OK. If the system peak (2.0 A) and the radio calibration peak (0.59 A at the buck input) coincide: ≤ 3.62 A = 75 % of the 4.8 A minimum high-side limit (≈ 0.1 A more with the haptic term, est.), a transient of estimated peaks inside the ≤ 100 % limiter rule |
 | vcc3v3_sys buck TPS62827 | 4 A; high-side limit 4.8 / 5.6 / 6.4 A (SLVSEF9I p. 6) | ≈ 2.45 A peak (est., §3) | **61 %** | inductor peak 2.45 + 0.21 A (half of 0.42 A ripple at VIN 3.8 V) = 2.66 A = 55 % of the 4.8 A minimum limit | OK; the 3 A TPS62826 would be 82 % (fails the 80 % rule) |
-| vcc3v3_sys inductor (BOM line 106; ratings of the Würth 744373240047) | 6.8 A (TI Table 8-5); IR 8.7 A (ΔT 40 K), Isat 10.4 A at 10 % drop (Würth page) | 2.66 A peak | 39 % of 6.8 A | ILIM max 6.4 A = 94 % of 6.8 A, 62 % of the 10.4 A Isat | OK (≤ 100 % limiter rule) |
+| vcc3v3_sys inductor XGL4015-471MEC (BOM line 106) | Isat 10.5 A (30 % drop), 7.3 A (20 %); Irms 9.6 A (20 °C rise) (Coilcraft Document 1660-1, revised 02/19/26) | 2.66 A peak; ≈ 2.45 A (est., §3) | 25 % of Isat; 26 % of Irms | ILIM max 6.4 A = 61 % of Isat (88 % of the 20 % figure) | OK (≤ 100 % limiter rule) |
 | TPS62870Z4 vdd_cpu (ADR 0026) | 6 A (SLVSGC5E p. 1); high-side limit 14 A maximum (p. 11); VIN 6 V recommended maximum | 3 A (est.); 4.8 A worst-case step | 50 % (80 % at the worst-case step); VIN 63 % | peak at the 1.1 V cap for a 4.8 A release 1.149 V, 51 mV under the 1.2 V SoC absolute maximum (ADR 0026 item 4) | OK |
 | vdd_cpu inductor XEL4012-920NEC | Isat 24 A at 25 °C (SLVSGC5E Table 9-2) | 3 A | — | 16.6 A worst-case limiter trip (14 A + VIN / L × 50 ns at L − 20 %) = 69 % of Isat | OK (≤ 100 % limiter rule) |
 | RK809 BUCK1–5 | 2.5 / 2.5 / 1.5 / 1.5 / 2.5 A (RK809 DC table) | play 0.1–0.3 A; peaks **UNVERIFIED** | — | — | Open: measure on a reference board |
@@ -427,7 +427,7 @@ BRD-049 check of every rail, converter, connector and cable. Rule: continuous lo
 | TPS22916C vcc3v3_wl | 2 A (SLVSDO5F §6.1) | 0.24 A typical, 1.05 A peak | 12 % / 53 % | ≤ 158 mV drop at the peak (150 mΩ maximum) | OK |
 | TPS7A1006 vcc0v6_ddr | 0.3 A | 0.2 A (est., **UNVERIFIED**) | 67 % | — | OK pending the IDD transcription (§4.8) |
 | TPS62826 vcc1v8_wl | 3 A; ILIM ≥ 3.7 A (SLVSEF9I) | 0.39 A typical, 1.05 A peak | 13 % / 35 % | inductor peak 1.51 A = 41 % of ILIM min | OK |
-| vcc1v8_wl inductor (BOM line 130; TI figure) | 6.8 A (TI Table 8-5) | 1.51 A peak | 22 % | ILIM max 5.0 A = 74 % | OK |
+| vcc1v8_wl inductor XGL4015-471MEC (BOM line 130) | Isat 10.5 A (30 % drop), 7.3 A (20 %); Irms 9.6 A (20 °C rise) (Coilcraft Document 1660-1, revised 02/19/26) | 1.51 A peak; 1.05 A design peak load | 14 % of Isat; 11 % of Irms | ILIM max 5.0 A = 48 % of Isat (68 % of the 20 % figure) | OK |
 | RK809 LDO8 vcca1v8_pmu | 400 mA (VIN 3.6 V) / 200 mA (VIN 2 V) (RK809 p. 18) | ≈ 157 mA (est., §4.13) | 39 % / 79 % | — | OK on either figure; measure (BOM §7 item 35) |
 | Block measurement links (§4.12) | WSL1206 0.25 W; 0603 thick film 0.1 W (Yageo RC/RL, **UNVERIFIED**, data sheet not read) | per §4.12 | ≤ 18 % | — | OK |
 | TPS22916C load switches | 2 A | ≤ 0.08 A | ≤ 4 % | — | OK |
@@ -444,14 +444,14 @@ BRD-049 check of every rail, converter, connector and cable. Rule: continuous lo
 | Backlight inductor XFL3012-223MEC (BOM line 52) | Isat 0.45 A (20 % drop), 0.52 A (30 %); Irms 0.58 A (Document 747-1) | 0.44 A peak | just under the 20 % Isat | inductance −20 % at the peak: 77 mA available at a 16.5 V string (§4.5) | OK to a 16.5 V string |
 | PMEG6010CEH rectifier | 1 A, 60 V | 0.06 A avg, ≤ 27 V (open-LED threshold maximum) | 6 % / 45 % | — | OK |
 | TPS62903 5.1 V buck | 3 A; high-side limit 4.0 / 4.6 / 5.5 A (SLVSES3A §6.5) | 1.6 A | 53 % | 2.520 A at eFuse #D's maximum trip = 84 % in any single fault; 3.96 A (99 % of the minimum limit) only with #D failed short and both ports at their maximum (§4.6) | OK |
-| 5.1 V buck inductor (BOM line 92) | Isat 8.8 A (30 % drop), 6.3 A (20 %); Irms 8.8 A (20 °C) (Doc 1529) | 2.14 A peak at 1.6 A, VIN 8.8 V | 24 % of 8.8 A | ≈ 5.7 A maximum dynamic limit < 8.8 A | OK |
+| 5.1 V buck inductor XGL4015-102MEC (BOM line 92) | Isat 7.3 A (30 % drop), 5.0 A (20 %); Irms 6.5 A (20 °C rise) (Coilcraft Document 1660-1, revised 02/19/26) | 2.14 A peak at 1.6 A, VIN 8.8 V | 29 % of Isat; 25 % of Irms | ≈ 5.7 A maximum dynamic limit = 78 % of Isat | OK |
 | TPS259470 eFuses #A, #C, #D | 5.5 A switch | 1.5 / 1.5 / 1.6 A | 27 % / 27 % / 29 % | 1.981 A (#A, #C) = 36 %; 2.520 A (#D) = 46 % | OK |
 | DF40C-50, `VBUS` (board net `HAT_5V`; interface v2 §5.1, HAT flat cable spec) | 15 × 0.3 A (DF40 catalog 2020 p. 2) | 3.0 A (interface rating) | 67 % | the T1's trips 1.981 A out (eFuse #A) = 44 %, 2.95 A in (TPS2121 IN2) = 66 %; interface ceiling 4.5 A = 100 % | OK (BRD-049: ≤ 70 % / ≤ 100 %). The 2.95 A input trip needs 15 contacts per rail under the 70 % rule, so the board keeps the DF40C-50 (maintainer decision 2026-10-28): the 40-position part would need the HAT sink capped near 2 A in hardware, cutting charging from a source HAT from about 15 W to about 10 W |
 | DF40C-50, `GND` (power return) | 15 × 0.3 A, plus 5 pair grounds | 3.0 A | 67 % | 2.95 A = 66 %; ceiling 4.5 A = 100 % | OK |
 | HAT flat cable (FPC) power conductors | sized per IPC-2152 for ≤ 10 °C rise | 3.0 A `VBUS` and return | — | 4.5 A interface ceiling | Requirement for the FPC drawing (HAT flat cable spec; widths **UNVERIFIED**) |
 | HAT pogo contacts (device-side piece, Mill-Max 0965 or Harwin P70-1000045R; interface v2 §5.1: `VBUS` ×4, return ×4) | 2.0 A per contact | 3.0 A | 38 %; 50 % with one contact open | 4.5 A ceiling = 56 %; 75 % with one contact open | OK. The `VBUS` TVS sits on the device-side piece at the field |
-| Faceplate FH35C contacts | 0.2 A, 0.14 A all loaded | FP_VCI 0.1 A ×1; FP_3V3 ≈ 0.08 A ×2; BL 60 mA; LED ≤ 20 mA | ≤ 71 % of the derated figure | — | OK |
-| LP5521 outputs / LED | 25.5 mA; LED IF 25 mA | 20 mA DT cap | 78 % / 80 % | — | OK |
+| Faceplate FH35C contacts | 0.2 A, 0.14 A all loaded | FP_VCI 0.1 A ×1; FP_3V3 ≈ 0.08 A ×2; BL 60 mA; LED ≤ 17.5 mA | ≤ 71 % of the derated figure | — | OK |
+| LP5521 outputs / LED | 25.5 mA; LED IF 25 mA | 17.5 mA DT cap (the LP5521's VSAT is specified at 17.5 mA, SNVS441I p. 7) | 69 % / 70 % | — | OK |
 
 ### 4.10.1 Headphone stage margin
 
@@ -521,7 +521,7 @@ Number 18 is not assigned. The DAC VP pair (0.06 mA) and the always-on logic (ex
 
 | Address | Channel | Position | Shunt | Full scale (81.92 mV) | Design load |
 |---|---|---|---|---|---|
-| 0x40 | VSYS | BQ25798 SYS output | 10 mΩ | 8.2 A | 2.4 A (ADR 0014 sizing figure) |
+| 0x40 | VSYS | BQ25798 SYS output | 10 mΩ | 8.2 A | 1.82 A full budget; 3.2 A design point (ADR 0014) |
 | 0x41 | Audio, VSYS_LV side | dedicated VSYS_LV branch to the TPS65131, TPS62840, TPS7A2031 and DAC_VP switch | 20 mΩ | 4.1 A | ≈ 0.71 A at the full-scale sine, ≈ 1.5 A at the positive LDO pair's maximum trip (est.) |
 | 0x49 | Display | TPS61160 VIN; INA236B, A0 = VS (BOM line 54) | 100 mΩ | 0.82 A | 0.33 A |
 | 0x43 | HAT | 5.1 V buck input | 20 mΩ | 4.1 A | ≈ 1.3 A |

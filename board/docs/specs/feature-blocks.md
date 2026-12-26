@@ -425,7 +425,7 @@ The faceplate interface is the t1 [faceplate interface v1](../../../product/docs
 | Field | Content |
 |---|---|
 | Bound by | FPT-003, FPT-016 (must), FPT-025 (should: RGB) |
-| Interface | I2C2 at 0x32, LED_R, LED_G, LED_B (current sources, ≤ 20 mA) to the faceplate, VDD (VSYS_LV), EN (vcca1v8_pmu) |
+| Interface | I2C2 at 0x32, LED_R, LED_G, LED_B (current sources, ≤ 17.5 mA) to the faceplate, VDD (VSYS_LV), EN (vcca1v8_pmu) |
 | Power domain | Always supplied; CHIP_EN bit, charge pump power-save |
 | Measure | Link #22 (VDD, VSYS_LV branch) |
 | Absent state | Faceplate detached: current-source outputs open, no back-powering. LP5521 unfitted: 0x32 free; LED lines open |

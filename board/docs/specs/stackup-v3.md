@@ -7,7 +7,7 @@
 ## 0. Summary
 
 1. **Six layers, HDI 2+2+2, 1.046 mm nominal** (0.946–1.146 mm with the fab's ±0.10 mm), inside PCB-S-01's 1.0–1.2 mm. Dielectrics top to bottom: **2116 / 3313 / core 0.43 mm / 3313 / 2116**. Three routing layers carry impedance classes (L1, L4, L6); **one full-layer ground (L5)**; zone-local grounds on L2 (every zone but the core) and L3 (every zone but the power zone).
-2. **It meets every must constraint** of the constraints set: the RK3566 escape and the core planes close with Rockchip's decoupling under the SoC ([BGA escape study](../../hardware/studies/bga-escape/README.md): 238 balls on L6 and L4, no via in a pad, every rail one piece, DRC 0 errors and 0 unconnected); every impedance class has a geometry at its target (§5); the RF line has its 235 µm ground on both sides (PCB-R-03); MCLK runs between two grounds (PCB-I-09).
+2. **It meets every must constraint** of the constraints set: the RK3566 escape and the core planes close with Rockchip's decoupling under the SoC ([BGA escape study](../../hardware/studies/bga-escape/README.md): 238 balls on L6 and L4, no via in a pad, DRC 0 errors; its 2026-12-26 run leaves vcc3v3_sys in two pieces, one unconnected item the study does not yet close); every impedance class has a geometry at its target (§5); the RF line has its 235 µm ground on both sides (PCB-R-03); MCLK runs between two grounds (PCB-I-09).
 3. **Against stackup v2** it has two copper layers and one lamination cycle fewer, with the same laser levels (four, stacked, copper-filled) and the same through drill.
 
 ### 0.1 Trades accepted by the maintainers (2026-10-25)

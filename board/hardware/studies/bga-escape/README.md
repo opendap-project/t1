@@ -28,13 +28,13 @@ Study roles from the SoC side: L6 signal (the SoC), L5 ground, L4 signal (stacke
 - **Decoupling.** Every capacitor of Rockchip's list near the SoC (HDG 1.1 pp. 35–41: 36 capacitors on 15 rails) gets a front-side ground microvia stack (L1–L2–L3) within 1.0 mm of one of its rail's through vias; its body (0.30 mm wide, 0201) is an obstacle on L1. Ground through vias around the package join the front ground (PCB-S-19). The model has no footprints and one ground stack per capacitor: placement replaces it.
 - **Joins.** A rail left in pieces is joined by a short track on L4, on L2 through the other rails' pours (never on a core rail's feed), or on L1. Where two joins of one rail meet on L2, the rail's fill is kept 0.15 mm off their corner (rule area `NECK_RELIEF`) so it leaves no PCB-W-01 neck.
 
-## What it establishes (pinout v1, stackup v3, 9 mil inner hole-to-copper)
+## What it establishes (pinout v1, stackup v3, 9 mil inner hole-to-copper; run 2026-12-26, KiCad 10.0.7, libs v0.3.13)
 
-1. **Every used signal ball escapes on two layers, L6 and L4**: 238 used signal balls, 136 on L6 and 102 on L4 through stacked microvias. None needs L1, and no ball needs a via in its land.
-2. **The decoupling fits**: one front ground stack for each of the 36 capacitors.
-3. **The planes close**: one ground cluster, no ground island; every rail is one piece after joins on L4, L2 and L1 (vcca_1v8, vdda_0v9, vcc3v3_sys, vcc_1v8 and vcca1v8_pmu need them).
-4. **DRC with the composed rules: 0 errors, 0 unconnected items** at the fab's normal 9 mil hole-to-inner-copper.
-5. **Plane feed at the package edge** against IPC-2221 inner width at ΔT 10 °C on 18 µm for the rail's design current (power tree v0.6; the SoC's own draw per rail **UNVERIFIED**): with the L1 pours between the capacitors, every core rail has more copper than it needs. Four small rails (vcc0v6_ddr, vccio6_1v8, vccio_sd, vdda_0v9; 0.1–0.4 A) do not reach the package edge on their plane and are fed by a track at layout, at the width in the table.
+1. **Every used signal ball escapes on two layers, L6 and L4**: 238 used signal balls, 136 on L6 and 102 on L4 through stacked microvias. None needs L1, and no ball needs a via in its land. The router counts every ball whose CSV row names a signal net: the 154 balls of pinout v1 §6 (`ring.py`), the 68 LPDDR4X balls (domain `DDR PHY`), which §6 leaves out, and 16 reserved or spare balls that the schematic leaves unconnected (A26, A37, B26, B36, B38, C37, AD1, AM1, AM2, 1B13, 1B20, 1C15, 1D19, 1N20, 1R2, 1T1), which §6 does not count and the router still escapes: 154 + 68 + 16 = 238.
+2. **The decoupling fits**: one front ground stack for each of the 36 capacitors (two stacks moved, none left isolated).
+3. **The planes close, except one join of vcc3v3_sys**: one ground cluster, no ground island; vcca_1v8, vdda_0v9, vcc_1v8 and vcca1v8_pmu are one piece after joins on L4, L2 and L1. vcc3v3_sys goes from five pieces to two after three L4 joins and stays split: KiCad reports one unconnected item between two of its 0.46 mm L6 stubs (x 12.6 and 13.9 mm, y 13.3 mm from the package centre). Open: the study does not yet close this rail.
+4. **DRC with the composed rules: 0 errors, 1 unconnected item** (the vcc3v3_sys split of item 3) at the fab's normal 9 mil hole-to-inner-copper.
+5. **Plane feed at the package edge** against IPC-2221 inner width at ΔT 10 °C on 18 µm for the rail's design current (power tree v0.6; the SoC's own draw per rail **UNVERIFIED**): with the L1 pours between the capacitors, every core rail has more copper than it needs. Three small rails (vcc0v6_ddr, vccio_sd, vdda_0v9; 0.1–0.4 A) do not reach the package edge on their plane with the width they need and are fed by a track at layout, at the width in the table.
 
 | Rail | Plane | Design current | Balls | Through vias (PCB-P-09 needs) | Feed at the edge | IPC-2221 width |
 |---|---|---|---|---|---|---|
@@ -44,11 +44,11 @@ Study roles from the SoC side: L6 signal (the SoC), L5 ground, L4 signal (stacke
 | vcc_ddr | L2 + L1 | 1.5 A | 8 | 8 (3) | 21.83 mm | 2.66 mm |
 | vdd_npu | L2 + L1 | 1.5 A | 5 | 5 (3) | 15.85 mm | 2.66 mm |
 | vcca_1v8 | L2 | 0.4 A | 11 | 9 (1) | 10.58 mm | 0.43 mm |
-| vdda_0v9 | L2 | 0.4 A | 10 | 7 (1) | track | 0.43 mm |
+| vdda_0v9 | L2 | 0.4 A | 10 | 7 (1) | 0.12 mm (track) | 0.43 mm |
 | vcc0v6_ddr | L2 + L1 | 0.3 A | 5 | 5 (1) | track | 0.29 mm |
-| vcc3v3_sys | L2 | 0.3 A | 6 | 6 (1) | 6.10 mm | 0.29 mm |
+| vcc3v3_sys | L2 | 0.3 A | 6 | 6 (1) | 9.14 mm (two pieces) | 0.29 mm |
 | vcc_1v8 | L2 | 0.3 A | 2 | 2 (1) | 0.56 mm | 0.29 mm |
-| other PMU and I/O rails | L2 | 0.1 A each | 1–2 | 1–2 (1) | 0–8.25 mm | 0.06 mm |
+| other PMU and I/O rails | L2 | 0.1 A each | 1–2 | 1–2 (1) | 0.12–8.25 mm; vccio_sd track | 0.06 mm |
 
 vdd_logic's balls sit in the middle of the core, surrounded by the other core rails; the script opens feed corridors for it on L2 between the other rails' areas.
 

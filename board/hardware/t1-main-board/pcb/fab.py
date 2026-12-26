@@ -27,6 +27,8 @@ BOARD_DIR = os.path.dirname(HERE)
 PRO = os.path.join(BOARD_DIR, "t1-main-board.kicad_pro")
 STACKUP = os.path.join(BOARD_DIR, "..", "stackup", "stackup-v3.toml")
 NOTES = os.path.join(BOARD_DIR, "fab-notes.toml")
+sys.path.insert(0, os.path.join(BOARD_DIR, ".."))
+import kicadcli  # noqa: E402  board/hardware: KiCad's environment (ODAP_LIBS_DIR at the pinned libs)
 
 
 def tools_dir():
@@ -53,7 +55,7 @@ def main(argv):
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
-    return subprocess.run(command(argv, tools_dir())).returncode
+    return subprocess.run(command(argv, tools_dir()), env=kicadcli.env()).returncode
 
 
 if __name__ == "__main__":

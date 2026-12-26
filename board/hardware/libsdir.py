@@ -65,7 +65,10 @@ def _workspace_libs():
 
 
 def _git(repo, *args):
-    r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
+    # a git hook (pre-commit) runs with GIT_DIR, GIT_INDEX_FILE and the like set for the repository being
+    # committed; they would point `git -C <libs>` at that repository instead
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, env=env)
     return r.stdout.strip() if r.returncode == 0 else ""
 
 

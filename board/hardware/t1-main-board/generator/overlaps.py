@@ -320,7 +320,7 @@ def main(argv):
     else:
         d = tempfile.mkdtemp(prefix="t1-svg-")
         subprocess.run([kicad_cli(), "sch", "export", "svg", "--theme", "OpenDAP", "-o", d, ROOT_SCH],
-                       check=True, capture_output=True)
+                       check=True, capture_output=True, env=kicadcli.env())
     total = 0
     # sheet names: KiCad sets them on the sheet box, they are not the generator's to move
     names = set()

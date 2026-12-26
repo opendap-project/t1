@@ -1680,7 +1680,7 @@ class Study:
         cli = kicadcli.cli() or "kicad-cli"
         out = os.path.join(OUT, "." + name + ".drc.json")
         subprocess.run([cli, "pcb", "drc", "--format", "json", "--severity-all", "-o", out,
-                        os.path.join(OUT, name + ".kicad_pcb")], check=True, capture_output=True)
+                        os.path.join(OUT, name + ".kicad_pcb")], check=True, capture_output=True, env=kicadcli.env())
         with open(out) as fh:
             rep = json.load(fh)
         os.remove(out)

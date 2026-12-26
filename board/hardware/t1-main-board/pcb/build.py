@@ -14,7 +14,8 @@ with KiCad's Python (kicad_write.py); report
 the area budget and occupancy (occupancy.py) in placement-result.json. Nothing here is edited by
 hand: change plan.py or the tools and run again. The same inputs give the same board.
 Environment: kicad-cli is $KICAD_CLI, else KiCad.app's ($KICAD_APP), else PATH (board/hardware/kicadcli.py); KICAD_PY
-overrides KiCad.app's Python.
+overrides KiCad.app's Python. Every KiCad process runs with ODAP_LIBS_DIR at the libs checkout
+board/component.toml pins (kicadcli.env), so the DRC summary in placement-result.json never counts missing libraries.
 """
 
 from __future__ import annotations
@@ -58,7 +59,7 @@ ISSUE_DATE = os.environ.get("T1_ISSUE_DATE", "2026-10-27")
 
 
 def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, env=kicadcli.env())
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
         raise SystemExit("failed: " + " ".join(cmd[:3]))
@@ -379,7 +380,7 @@ def drc():
         out = os.path.join(tmp, "drc.json")
         subprocess.run([KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity",
                         "-o", out, PCB],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, env=kicadcli.env())
         with open(out) as fh:
             d = json.load(fh)
     by = {}

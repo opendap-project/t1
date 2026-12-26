@@ -44,6 +44,45 @@ repos:
     rev: v0.24.0
     hooks:
       - id: markdownlint-cli2
+  # The requirements READMEs are rendered from each folder's requirements.toml (odw req render)
+  - repo: local
+    hooks:
+      - id: requirements-current-board
+        name: board requirements README rendered (odw req render --check)
+        entry: odw req render board/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^board/docs/requirements/
+      - id: requirements-current-case
+        name: case requirements README rendered (odw req render --check)
+        entry: odw req render case/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^case/docs/requirements/
+      - id: requirements-current-product
+        name: product requirements README rendered (odw req render --check)
+        entry: odw req render product/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^product/docs/requirements/
+      - id: requirements-current-faceplate-touch
+        name: faceplates/touch requirements README rendered (odw req render --check)
+        entry: odw req render faceplates/touch/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^faceplates/touch/docs/requirements/
+      - id: requirements-current-faceplate-classic
+        name: faceplates/classic requirements README rendered (odw req render --check)
+        entry: odw req render faceplates/classic/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^faceplates/classic/docs/requirements/
+      - id: requirements-current-faceplate-cassette
+        name: faceplates/cassette requirements README rendered (odw req render --check)
+        entry: odw req render faceplates/cassette/docs/requirements/requirements.toml --check
+        language: system
+        pass_filenames: false
+        files: ^faceplates/cassette/docs/requirements/
 # >>> odapkit sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools

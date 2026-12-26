@@ -5,6 +5,7 @@ A KiCad study board for [floorplan v1](../../../docs/specs/floorplan-v1.md): the
 | File | What it is |
 |---|---|
 | `floorplan.py` | Builds the study board and the area budget. Run with KiCad's Python |
+| `check.py` | Checks a run against floorplan v1: §2.1's table is the result's, and KiCad's DRC reports 0 errors on the study board; `--table` prints §2.1's rows from a run. Any Python 3.11; fixture tests in `tests/` (`python3 -m unittest discover -s hardware/studies/floorplan/tests`) |
 
 What it writes, generated and not committed (`.gitignore`): the board `floorplan-v1.kicad_pcb` with its `.kicad_pro` and `.kicad_dru` (no wiring, only placed parts and rule areas), and `floorplan-v1.result.json`, the area budget per zone and side (courtyards from libs or estimates, the placement factor, the band, back and front use). Floorplan v1 §2.1 states the budget.
 
@@ -15,6 +16,7 @@ PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/C
 $PY hardware/studies/floorplan/floorplan.py            # six layers (stackup v3)
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 $K pcb drc --format json --severity-all -o drc.json hardware/studies/floorplan/floorplan-v1.kicad_pcb
+python3 hardware/studies/floorplan/check.py                # exit 1 unless floorplan v1 §2.1 and DRC 0 errors hold
 ```
 
 `FLOORPLAN_OUT=<dir>` writes elsewhere; `FLOORPLAN_LAYERS` sets the copper layer count. libs is the release `board/component.toml` pins, read through `hardware/libsdir.py` (`ODAP_LIBS_DIR`, or the workspace's libs checkout at that tag); `ODAP_KICAD_LIB_DIR` names a `kicad/` folder instead.

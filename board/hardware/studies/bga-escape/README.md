@@ -6,6 +6,7 @@ A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escape
 |---|---|
 | `escape.py` | Builds the study board for one stack (`ESCAPE_STACK`: `v3` stackup v3, the default; `z8` the superseded stackup v2; `v1-10l` stackup v1). Run with KiCad's Python |
 | `escape_study/` | The study as a package: `config.py` (inputs, stacks, rules, rails, decoupling list), `grid.py` (routing grid and A*), `study.py` (the `Study` class: board, router state, the escape run), and its steps as mixins: `route.py`, `vias.py`, `planes.py`, `connect.py`, `decap.py`, `output.py` |
+| `check.py` | Checks a run's result against this README: the study closes (DRC 0 errors and 0 unconnected, no failed ball, no via in a land, no ground island, every rail one piece), item 1's counts and every rail row of the feed table are the result's. Any Python 3.11; fixture tests in `tests/` |
 | `ring.py` | The escape class of every used signal ball outside the LPDDR4X interface (core, outer, inner behind a gap, inner behind an outer pad), from the footprint's pad positions and the pinout CSV; `--check` compares the counts with pinout v1 §6. Any Python 3.11; fixture tests in `tests/` (`python3 -m unittest discover -s hardware/studies/bga-escape/tests`) |
 
 What it writes, generated and not committed (`.gitignore`): the board `bga-escape-<stack>.kicad_pcb` with its `.kicad_pro` and rule copy `.kicad_dru`, and `bga-escape-<stack>.result.json` (escaped balls per layer, via counts, decoupling ground stacks, ground clusters, joins, neck reliefs, DRC summary, and per rail its plane layers, vias, pieces and feed width at the package edge). Copper plots, when needed, are exported from the board (below) into `plots/`, also ignored.
@@ -17,6 +18,7 @@ PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/C
 $PY hardware/studies/bga-escape/escape.py        # stack v3, about 80 s, then KiCad's DRC
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 $K pcb drc --format json --severity-all -o drc-v3.json hardware/studies/bga-escape/bga-escape-v3.kicad_pcb
+python3 hardware/studies/bga-escape/check.py     # exit 1 unless the result matches What it establishes
 $K pcb export svg --mode-multi --layers B.Cu,In4.Cu,In3.Cu,In1.Cu,F.Cu -o hardware/studies/bga-escape/plots/ hardware/studies/bga-escape/bga-escape-v3.kicad_pcb   # copper plots (L6, L5, L4, L2, L1)
 ```
 
@@ -29,7 +31,7 @@ Study roles from the SoC side: L6 signal (the SoC), L5 ground, L4 signal (stacke
 - **Decoupling.** Every capacitor of Rockchip's list near the SoC (HDG 1.1 pp. 35–41: 36 capacitors on 15 rails) gets a front-side ground microvia stack (L1–L2–L3) within 1.0 mm of one of its rail's through vias; its body (0.30 mm wide, 0201) is an obstacle on L1. Ground through vias around the package join the front ground (PCB-S-19). A stack that lands on a ground island moves to a new site, kept only if it reaches the SoC's ground and splits no rail (its L2 clearance cuts the rail pours it lands in). The model has no footprints and one ground stack per capacitor: placement replaces it.
 - **Joins.** A rail left in pieces is joined by a short track on L4, on L2 through the other rails' pours (never on a core rail's feed), or on L1. Where two joins of one rail meet on L2, the rail's fill is kept 0.15 mm off their corner (rule area `NECK_RELIEF`) so it leaves no PCB-W-01 neck.
 
-## What it establishes (pinout v1, stackup v3, 9 mil inner hole-to-copper; run 2026-12-26, KiCad 10.0.7, libs v0.3.13)
+## What it establishes (pinout v1, stackup v3, 9 mil inner hole-to-copper; run 2026-12-26, KiCad 10.0.7, libs v0.3.15)
 
 1. **Every used signal ball escapes on two layers, L6 and L4**: 238 used signal balls, 136 on L6 and 102 on L4 through stacked microvias. None needs L1, and no ball needs a via in its land. The router counts every ball whose CSV row names a signal net: the 154 balls of pinout v1 §6 (`ring.py`), the 68 LPDDR4X balls (domain `DDR PHY`), which §6 leaves out, and 16 reserved or spare balls that the schematic leaves unconnected (A26, A37, B26, B36, B38, C37, AD1, AM1, AM2, 1B13, 1B20, 1C15, 1D19, 1N20, 1R2, 1T1), which §6 does not count and the router still escapes: 154 + 68 + 16 = 238.
 2. **The decoupling fits**: one front ground stack for each of the 36 capacitors (two stacks moved, three sites tried, none left isolated, no rail split by a move).

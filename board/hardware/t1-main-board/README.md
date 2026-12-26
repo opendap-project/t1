@@ -2,7 +2,7 @@
 
 The KiCad 10 project of the T1 main board. The schematic is captured block by block ([feature-block catalog](../../docs/specs/feature-blocks.md), [RFC 0011](https://github.com/opendap-project/rfcs/blob/main/text/0011-feature-blocks-and-variants.md)); the board is at its placement stage: every part placed, nothing routed ([placement v1](../../docs/specs/placement-v1.md)). Prototype 1 targets quality level Q1 ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)).
 
-The schematic is generated: `generator/` writes every sheet, the project file, the library tables and the project-local library parts from the board's data. Edit the generator and run it again; never edit a generated file by hand. A rerun with no change in its inputs writes byte-identical files (every UUID is derived from a stable key).
+The schematic is generated: `generator/` writes every sheet, the project file, the library tables and the project-local library parts from the board's data. Edit the generator and run it again; never edit a generated file by hand. A rerun with no change in its inputs writes byte-identical files (every UUID is derived from a stable key). `generator/tests/test_golden.py` checks it: it reruns the generator on a copy of the board and fails on any file of `hardware/` that differs, naming each differing sheet (`python3 -m unittest discover -s hardware/t1-main-board/generator/tests`, about 2 s).
 
 ## Layout
 

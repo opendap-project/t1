@@ -33,19 +33,19 @@ The SoC's interfaces set the arrangement: after the flip to the back, its DDR ba
 
 ### 2.1 Area budget per zone and side
 
-Courtyard from libs `kicad/` footprints where a part is placed, estimates otherwise (marked in `floorplan.py`), times 1.7 (1.2 for edge parts); passives shared out by an estimated share. "Band" is the back area outside the pocket (tall and edge parts); "back" counts the band, the ≤ 1.5 mm parts and the ≤ 1.0 mm parts that fit on the back's remainder; the rest of the ≤ 1.0 mm parts go to the front.
+Courtyard from libs `kicad/` footprints where a part is placed, estimates otherwise (marked in `floorplan.py`), times 1.7 (1.2 for edge parts); passives shared out by an estimated share. Figures of the study's run of 2026-12-26 (libs v0.3.15); `check.py` in the study folder checks this table against a run. "Band" is the back area outside the pocket (tall and edge parts); "back" counts the band, the ≤ 1.5 mm parts and the ≤ 1.0 mm parts that fit on the back's remainder; the rest of the ≤ 1.0 mm parts go to the front.
 
 | Zone | Need (mm²) | Back area | Band area | Band use | Back use | Front area | Front use |
 |---|---|---|---|---|---|---|---|
-| CORE | 3,622 | 2,447 | 329 | **205 %** | 100 % | 2,447 | 48 % |
-| AUDIO | 1,349 | 770 | 395 | **115 %** | 100 % | 737 | 79 % |
+| CORE | 3,630 | 2,447 | 329 | **206 %** | 100 % | 2,447 | 48 % |
+| AUDIO | 1,359 | 770 | 395 | **116 %** | 100 % | 737 | 80 % |
 | POWER | 1,597 | 792 | 320 | **139 %** | **108 %** | 662 | **112 %** |
-| IO | 548 | 437 | 280 | 67 % | 100 % | 542 | 20 % |
-| RADIO | 385 | 436 | 216 | 0 % | 88 % | 436 | 0 % |
-| FACEPLATE | 201 | — | — | — | — | 190 | **106 %** |
-| **Board** | **7,701** | | | | | | **77 % of 9,965 mm² (both sides)** |
+| IO | 550 | 437 | 280 | 68 % | 100 % | 542 | 21 % |
+| RADIO | 387 | 436 | 216 | 0 % | 89 % | 436 | 0 % |
+| FACEPLATE | 203 | — | — | — | — | 190 | **107 %** |
+| **Board** | **7,726** | | | | | | **78 % of 9,965 mm² (both sides)** |
 
-The board as a whole fits at 77 %. The tall parts do not fit their bands (§6 items 1–2). The I/O zone dropped from 722 to 548 mm² with RFC 0014 (no extension switches, a 50-position receptacle instead of a 100-position one) and now has room: the power zone's front overflow and the core's band overflow move into the I/O zone and the core's front (48 % used) when placement starts.
+The board as a whole fits at 78 %. The tall parts do not fit their bands (§6 items 1–2). The I/O zone dropped from 722 to 548 mm² with RFC 0014 (no extension switches, a 50-position receptacle instead of a 100-position one; 550 mm² in the run of 2026-12-26) and now has room: the power zone's front overflow and the core's band overflow move into the I/O zone and the core's front (48 % used) when placement starts.
 
 ## 3. Layer roles per zone
 
@@ -97,7 +97,7 @@ The DRC side (rules and test rows in [`hardware/rules/`](../../hardware/rules/))
 
 [Placement v1](placement-v1.md) (2026-10-27) places every part of the schematic on this floorplan, with the board file `hardware/t1-main-board/t1-main-board.kicad_pcb`. Facts it adds here:
 
-- **Real courtyards.** §2.1's method on the real footprints gives a board need of 113 % of both sides (77 % above; 111 % after the part swaps of placement v1 §4 decision 12): core band 227 %, power band 258 %, power back and front 165 %, audio front 254 %, faceplate area 109 % (placement v1 §3.1). The courtyards alone cover 68 % of both sides.
+- **Real courtyards.** §2.1's method on the real footprints gives a board need of 113 % of both sides (78 % above; 111 % after the part swaps of placement v1 §4 decision 12): core band 227 %, power band 258 %, power back and front 165 %, audio front 254 %, faceplate area 109 % (placement v1 §3.1). The courtyards alone cover 68 % of both sides.
 - **Zone changes** (placement v1 §4): the audio zone grows to y 2.4 (every layer) and y 14 (front); the power zone to y 0, to x 4.0 above the contact window, over the HAT strip's front and over part of the I/O column's back; the core takes the top band from x −5.5 to 3; the faceplate area's front is the faceplate zone's alone; the core–audio and core–power corridors move with their boundaries; `blk.audio-supply` (a buck) belongs to the power zone.
 - **Fixed parts moved:** the RK809-5 above the SoC at (−6.0, 25.7), the RP2354A at (−16.0, 24.5), the microSD at x 13.5, the LPDDR4X at x 16.9, the U.FLs at x −14.0 and −8.3.
 - §6 items 1 (band capacity), 2 (4.4 mm jack), 3 (PCB-L-01), 4 (faceplate area), and 5 (mounting holes) stay open, 6 (zone net classes) is closed; placement v1 §5 and §6 give their state.

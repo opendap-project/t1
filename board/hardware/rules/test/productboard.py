@@ -1,4 +1,5 @@
-"""The T1 rules test board's base: libs' kicad/ TestBoard with rows of any height, nets in the T1 net classes,
+"""The T1 rules test board's base: tools' TestBoard (electronics/pcb/dru/testboard.py, at the tools release
+../../component.toml pins, through hardware/consumes.py) with rows of any height, nets in the T1 net classes,
 named rule areas, footprints, holes and zones, and the project file (make_test_board.py builds the rows)."""
 
 import json
@@ -10,9 +11,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "t1-main-board.kicad_dru"))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
-import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR, D-LIBS-PIN)
+import consumes  # noqa: E402  the pinned tools checkout (ODAP_TOOLS_DIR, or tools at the pinned tag; D-LIBS-PIN)
 
-sys.path.insert(0, os.path.join(libsdir.kicad_dir(), "design-rules", "tools"))
+sys.path.insert(0, os.path.join(consumes.dir("tools"), "electronics", "pcb", "dru"))
 
 import pcbnew  # noqa: E402
 import testboard as tbm  # noqa: E402
@@ -106,9 +107,9 @@ class ProductBoard(TestBoard):
         """A GND track on LAYER from the column's GND bus to X2, with the
         via that joins it to the bus."""
         bx = self.gnd_bus_x(x2)
-        self._via(bx, y, 0.2, 0.45, net=self.gnd())
+        self.via(bx, y, 0.2, 0.45, net=self.gnd())
         self._gnd_taps.append((bx, y))
-        return self._track(bx, y, x2, y, width, layer, self.gnd())
+        return self.track(bx, y, x2, y, width, layer, self.gnd())
 
     def gnd(self):
         net = self.board.FindNet("GND")
@@ -140,7 +141,7 @@ class ProductBoard(TestBoard):
         self.board.Add(zone)
 
     def add_row(self, name, height, builder, fires=1):
-        self._label(tbm.LABEL_X, self.y, name)
+        self.label(tbm.LABEL_X, self.y, name)
         builder(tbm.FAIL_X, self.y, True)
         builder(tbm.PASS_X, self.y, False)
         self.expected_rules[name] = self.expected_rules.get(name, 0) + fires
@@ -155,9 +156,9 @@ class ProductBoard(TestBoard):
         """Like _v, with a wider margin for checks KiCad measures coarser."""
         return limit - delta if fail else limit + delta
 
-    def _via(self, x, y, drill, diameter, vtype=None, layers=None, net=None):
+    def via(self, x, y, drill, diameter, vtype=None, layers=None, net=None):
         # PCB-W-02: every via of the board has teardrops enabled.
-        v = super()._via(x, y, drill, diameter, vtype, layers, net)
+        v = super().via(x, y, drill, diameter, vtype, layers, net)
         v.SetTeardropsEnabled(True)
         return v
 
@@ -191,14 +192,14 @@ class ProductBoard(TestBoard):
         """A mounting hole H<n>: NPTH, or plated with a round pad."""
         fp = self.part("H", x, y)
         if plated:
-            self._pad(fp, x, y, pad or drill + 0.6, kind="pth", drill=drill, net=net)
+            self.pad(fp, x, y, pad or drill + 0.6, kind="pth", drill=drill, net=net)
         else:
-            self._pad(fp, x, y, drill, kind="npth", drill=drill)
+            self.pad(fp, x, y, drill, kind="npth", drill=drill)
         return fp
 
     def smd(self, prefix, x, y, size, net=None, prop=None):
         fp = self.part(prefix, x, y)
-        pad = self._pad(fp, x, y, size, net=net if net is not None else self._net())
+        pad = self.pad(fp, x, y, size, net=net if net is not None else self.net())
         if prop is not None:
             pad.SetProperty(prop)
         return pad
@@ -234,9 +235,9 @@ class ProductBoard(TestBoard):
         buses = sorted({bx for bx, _ in self._gnd_taps})
         for bx in buses:
             y0 = min(y for b, y in self._gnd_taps if b == bx)
-            self._track(bx, y0, bx, y_join, 0.2, L5, self.gnd())
+            self.track(bx, y0, bx, y_join, 0.2, L5, self.gnd())
         if len(buses) > 1:
-            self._track(buses[0], y_join, buses[-1], y_join, 0.2, L5, self.gnd())
+            self.track(buses[0], y_join, buses[-1], y_join, 0.2, L5, self.gnd())
 
     def save(self, out_dir, ignore_checks=()):
         self._gnd_bus()
@@ -258,8 +259,8 @@ class ProductBoard(TestBoard):
         self.row = saved_rows
         return pcb
 
-    def _write_project(self, out_dir, ignore_checks):
-        super()._write_project(out_dir, ignore_checks)
+    def write_project(self, out_dir, ignore_checks):
+        super().write_project(out_dir, ignore_checks)
         path = os.path.join(out_dir, f"{self.name}.kicad_pro")
         with open(path, encoding="utf-8") as fh:
             project = json.load(fh)

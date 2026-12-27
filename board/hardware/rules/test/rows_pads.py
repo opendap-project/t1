@@ -15,7 +15,7 @@ class PadRows:
 
         def build(x, y, fail):
             self.smd("FID" if "FIDUCIAL" in str(prop) else "TP", x, y,
-                     self._v(low, fail), prop=prop)
+                     self.v(low, fail), prop=prop)
         self.add_row(name, 2 * FAR, build)
 
     def pad_to_track_row(self, name, pad, prop=None, netclass=None, constraint="clearance",
@@ -24,10 +24,10 @@ class PadRows:
         gap = self.rule(name).value(constraint)
 
         def build(x, y, fail):
-            net = self.class_net(netclass) if netclass else self._net()
+            net = self.class_net(netclass) if netclass else self.net()
             self.smd(prefix, x + pad / 2, y, pad, net=net, prop=prop)
-            ty = y + pad / 2 + self._v(gap, fail) + 0.1
-            self._track(x - 0.5, ty, x + pad + 0.5, ty, 0.2, pcbnew.F_Cu)
+            ty = y + pad / 2 + self.v(gap, fail) + 0.1
+            self.track(x - 0.5, ty, x + pad + 0.5, ty, 0.2, pcbnew.F_Cu)
         self.add_row(name, max(tbm.ROW_H, pad + gap + 2.0, 2 * FAR + pad), build)
 
     def pad_to_pad_row(self, name, pad, prop_a, prop_b, prefix_b):
@@ -35,11 +35,11 @@ class PadRows:
         gap = self.rule(name).value("physical_clearance")
 
         def build(x, y, fail):
-            net = self._net()
+            net = self.net()
             self.smd("TP", x + pad / 2, y, pad, net=net, prop=prop_a)
-            bx = x + pad + self._v(gap, fail) + pad / 2
+            bx = x + pad + self.v(gap, fail) + pad / 2
             self.smd(prefix_b, bx, y, pad, net=net, prop=prop_b)
-            self._track(x + pad / 2, y, bx, y, 0.2, pcbnew.F_Cu, net)
+            self.track(x + pad / 2, y, bx, y, 0.2, pcbnew.F_Cu, net)
             self.widen(bx + pad + FAR)
         self.add_row(name, 2 * FAR + pad, build)
 
@@ -51,12 +51,12 @@ class PadRows:
         assert gap < self.rule(name).value("clearance")
 
         def build(x, y, fail):
-            a, b = self.class_net(netclass), self._net()
+            a, b = self.class_net(netclass), self.net()
             fp = self.part("U", x, y)
-            self._pad(fp, x + pad / 2, y, pad, net=a)
+            self.pad(fp, x + pad / 2, y, pad, net=a)
             bx = x + pad + gap + pad / 2
             fp_b = self.part("U", bx, y) if fail else fp
-            p2 = self._pad(fp_b, bx, y, pad, net=b)
+            p2 = self.pad(fp_b, bx, y, pad, net=b)
             p2.SetNumber("2")
             self.widen(bx + pad + FAR)
         self.add_row(name, 2 * FAR + pad, build)
@@ -66,7 +66,7 @@ class PadRows:
 
         def build(x, y, fail):
             self._cutouts.append((x, y - 0.5, x + 1, y + 0.5))
-            py = y + 0.5 + self._v(gap, fail) + pad / 2
+            py = y + 0.5 + self.v(gap, fail) + pad / 2
             self.smd("FID" if "FIDUCIAL" in str(prop) else "TP", x + 0.5, py, pad,
                      prop=prop)
         self.add_row(name, gap + pad + FAR + SPACE, build)
@@ -76,7 +76,7 @@ class PadRows:
 
         def build(x, y, fail):
             self.smd("R", x + pad / 2, y, pad)
-            sx = x + pad + self._v(gap, fail) + width / 2
+            sx = x + pad + self.v(gap, fail) + width / 2
             self.silk_line(sx, y - pad / 2, sx, y + pad / 2, width)
         self.add_row(name, max(tbm.ROW_H, pad + 2.0), build)
 
@@ -99,16 +99,16 @@ class PadRows:
         gap = self.rule(name).value("physical_hole_clearance")
 
         def build(x, y, fail):
-            net = self._net()
+            net = self.net()
             self.smd("R", x + pad / 2, y, pad, net=net)
-            vx = x + pad + self._v(gap, fail) + drill / 2
-            self._via(vx, y, drill, dia, net=net)
-            self._track(x + pad / 2, y, vx, y, 0.2, pcbnew.F_Cu, net)
+            vx = x + pad + self.v(gap, fail) + drill / 2
+            self.via(vx, y, drill, dia, net=net)
+            self.track(x + pad / 2, y, vx, y, 0.2, pcbnew.F_Cu, net)
             if not fail:
-                net2 = self._net()
+                net2 = self.net()
                 px = vx + 2.0
                 self.smd("R", px, y, pad, net=net2)
-                v = self._via(px, y, drill, dia, net=net2)
+                v = self.via(px, y, drill, dia, net=net2)
                 v.SetFillingMode(pcbnew.FILLING_MODE_FILLED)
                 v.SetCappingMode(pcbnew.CAPPING_MODE_CAPPED)
                 self.widen(px + pad)
@@ -120,12 +120,12 @@ class PadRows:
         def build(x, y, fail):
             import math
             a = math.radians(limit - 1.0 if fail else limit + 1.0)
-            net = self._net()
+            net = self.net()
             x1, y1 = x + length, y + length
-            self._track(x, y1, x1, y1, 0.15, pcbnew.F_Cu, net)
+            self.track(x, y1, x1, y1, 0.15, pcbnew.F_Cu, net)
             # second segment leaving the corner at the interior angle a
             x2, y2 = x1 - length * math.cos(a), y1 - length * math.sin(a)
-            self._track(x1, y1, x2, y2, 0.15, pcbnew.F_Cu, net)
+            self.track(x1, y1, x2, y2, 0.15, pcbnew.F_Cu, net)
         # KiCad reports each acute pair once per order of the two segments.
         self.add_row(name, max(tbm.ROW_H, length + 2.0), build, fires=2)
 
@@ -135,7 +135,7 @@ class PadRows:
         def build(x, y, fail):
             if area:
                 self.area(area, x - 0.5, y - 0.5, x + 7.5, y + 3.5)
-            net = self.class_net(netclass) if netclass else self._net()
+            net = self.class_net(netclass) if netclass else self.net()
             # KiCad only reports a neck more than about 0.01 mm under the limit.
             w = self._vd(neck, fail, 0.02)
             yc = y + 1.5
@@ -150,7 +150,7 @@ class PadRows:
 
     def teardrop_row(self, name):
         def build(x, y, fail):
-            v = self._via(x, y, 0.1, 0.25, pcbnew.VIATYPE_MICROVIA, (pcbnew.F_Cu, pcbnew.In1_Cu))
+            v = self.via(x, y, 0.1, 0.25, pcbnew.VIATYPE_MICROVIA, (pcbnew.F_Cu, pcbnew.In1_Cu))
             v.SetTeardropsEnabled(not fail)
         self.add_row(name, tbm.ROW_H, build)
 
@@ -164,7 +164,7 @@ class PadRows:
             n = limit + 1 if fail else limit
             pitch = 0.8
             for i in range(n):
-                self._via(x + i * pitch, y, 0.2, 0.45, net=net)
-            self._track(x, y, x + (n - 1) * pitch, y, width, L4, net)
+                self.via(x + i * pitch, y, 0.2, 0.45, net=net)
+            self.track(x, y, x + (n - 1) * pitch, y, width, L4, net)
             self.widen(x + n * pitch)
         self.add_row(name, tbm.ROW_H, build)

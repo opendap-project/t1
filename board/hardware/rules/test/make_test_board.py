@@ -2,21 +2,20 @@
 
 The product rules use net classes, named rule areas, footprint references,
 footprint fields and pad fabrication properties, so this board extends
-libs' kicad/ TestBoard (design-rules/tools/testboard.py, in the libs release
-../../component.toml pins, through hardware/libsdir.py) with nets in those classes, rule areas, footprints with
+tools' TestBoard (electronics/pcb/dru/testboard.py, in the tools release
+../../component.toml pins, through hardware/consumes.py) with nets in those classes, rule areas, footprints with
 courtyards, holes, zones, and rows of any height. Every value is read from
 the rules file, so the board follows it.
 
 The board's base is productboard.py (ProductBoard: nets, areas, parts, holes, zones, the project file); the
 row kinds are mixins in rows_physical.py, rows_pads.py and rows_signal.py; this script lays out the rows.
 
-Run with KiCad's Python, from the component folder (board/); ODAP_LIBS_DIR is the pinned libs checkout
-(python3 <tools>/electronics/pcb/consumes.py libs-dir .), needed for the check below:
+Run with KiCad's Python, from the component folder (board/):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
       hardware/rules/test/make_test_board.py
-Then check it with:
-  python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" \
-      hardware/rules/test/t1-main-board-rules-test.kicad_pcb
+Then check it with the pinned tools' DRC check (ODAP_TOOLS_DIR: python3 <tools>/electronics/pcb/consumes.py
+repo-dir tools .):
+  python3 "$ODAP_TOOLS_DIR/electronics/pcb/dru/drctest.py" hardware/rules/test/t1-main-board-rules-test.kicad_pcb
 """
 
 import os

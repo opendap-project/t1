@@ -22,7 +22,7 @@ class PhysicalRows:
             # A wide track's round ends reach w / 2 past its end points: the
             # failing one starts at the FAIL column, the passing one clears it.
             xs = x + w / 2 if fail else max(x, tbm.FAIL_X + 2 * w + 2.0)
-            self._track(xs, cy, xs + 1, cy, self._v(w, fail), layer, net)
+            self.track(xs, cy, xs + 1, cy, self.v(w, fail), layer, net)
             self.widen(xs + 1 + w / 2)
         self.add_row(name, height, build)
 
@@ -37,22 +37,22 @@ class PhysicalRows:
         def build(x, y, fail):
             if area:
                 self.area(area, x - 0.5, y - 0.5, x + 3.5, y + width + wb + gap + 0.5)
-            g = self._v(gap, fail)
+            g = self.v(gap, fail)
             a = self.class_net(net_a) if net_a else None
-            self._track(x, y, x + 3, y, width, layer, a)
+            self.track(x, y, x + 3, y, width, layer, a)
             yb = y + width / 2 + g + wb / 2
             if gnd_b:
                 self.gnd_track(x + 3, yb, wb, layer)
             else:
                 b = self.class_net(net_b) if net_b else None
-                self._track(x, yb, x + 3, yb, wb, layer, b)
+                self.track(x, yb, x + 3, yb, wb, layer, b)
         self.add_row(name, height, build)
 
     def via_diameter_row(self, name, drill, vtype=None, layers=None):
         dia = self.rule(name).value("via_diameter")
 
         def build(x, y, fail):
-            self._via(x, y, drill, self._v(dia, fail), vtype, layers)
+            self.via(x, y, drill, self.v(dia, fail), vtype, layers)
         self.add_row(name, tbm.ROW_H, build)
 
     def edge_row(self, name, width, area=None):
@@ -62,8 +62,8 @@ class PhysicalRows:
             if area:
                 self.area(area, x - 1.5, y - 0.5, x + 2.5, y + 0.5 + gap + width + 0.5)
             self._cutouts.append((x, y - 0.5, x + 1, y + 0.5))
-            ty = y + 0.5 + self._v(gap, fail) + width / 2
-            self._track(x - 1, ty, x + 2, ty, width, pcbnew.F_Cu)
+            ty = y + 0.5 + self.v(gap, fail) + width / 2
+            self.track(x - 1, ty, x + 2, ty, width, pcbnew.F_Cu)
         self.add_row(name, max(tbm.ROW_H, gap + 3.0), build)
 
     def foreign_track_row(self, name, area, allowed, width=0.2):
@@ -71,8 +71,8 @@ class PhysicalRows:
         def build(x, y, fail):
             cy = y + width / 2
             self.area(area, x - 0.5, y - 0.5, x + 3.5, y + width + 0.5)
-            net = self._net() if fail else allowed()
-            self._track(x + width / 2, cy, x + 3 - width / 2, cy,
+            net = self.net() if fail else allowed()
+            self.track(x + width / 2, cy, x + 3 - width / 2, cy,
                         0.2 if fail else width, pcbnew.F_Cu, net)
         self.add_row(name, max(tbm.ROW_H, width + 2.5), build)
 
@@ -83,7 +83,7 @@ class PhysicalRows:
         def build(x, y, fail):
             hx = x + drill / 2
             self.hole(hx, y, drill)
-            cx = hx + drill / 2 + self._v(gap, fail) + CRT / 2
+            cx = hx + drill / 2 + self.v(gap, fail) + CRT / 2
             self.part(prefix, cx, y, CRT)
             self.widen(cx + CRT)
         self.add_row(name, drill + SPACE, build)
@@ -95,8 +95,8 @@ class PhysicalRows:
             hx = x + drill / 2
             self.hole(hx, y, drill)
             fp = self.part("U", hx, y)  # no courtyard: only the pad is tested
-            px = hx + drill / 2 + self._v(gap, fail) + pad / 2
-            self._pad(fp, px, y, pad, bga=True, net=self._net())
+            px = hx + drill / 2 + self.v(gap, fail) + pad / 2
+            self.pad(fp, px, y, pad, bga=True, net=self.net())
             self.widen(px + pad)
         self.add_row(name, max(tbm.ROW_H, drill + 2.0), build)
 
@@ -105,19 +105,19 @@ class PhysicalRows:
 
         def build(x, y, fail):
             self.hole(x + drill / 2, y, drill)
-            ty = y + drill / 2 + self._v(gap, fail) + width / 2
-            self._track(x - 1, ty, x + drill + 1, ty, width, layer)
+            ty = y + drill / 2 + self.v(gap, fail) + width / 2
+            self.track(x - 1, ty, x + drill + 1, ty, width, layer)
         self.add_row(name, max(tbm.ROW_H, drill + gap + 2.0), build)
 
     def plated_hole_net_row(self, name, drill):
         def build(x, y, fail):
-            net = self._net() if fail else self.gnd()
+            net = self.net() if fail else self.gnd()
             hx = x + drill / 2 + 0.3
             self.hole(hx, y, drill, plated=True, net=net)
             if not fail:  # join the GND bus on L5
                 bx = self.gnd_bus_x(hx)
                 self._gnd_taps.append((bx, y))
-                self._track(bx, y, hx, y, 0.2, L5, net)
+                self.track(bx, y, hx, y, 0.2, L5, net)
         self.add_row(name, max(tbm.ROW_H, drill + 2.0), build)
 
     def hole_to_edge_row(self, name, drill):
@@ -125,7 +125,7 @@ class PhysicalRows:
 
         def build(x, y, fail):
             self._cutouts.append((x, y - 0.5, x + 1, y + 0.5))
-            hy = y + 0.5 + EDGE_W / 2 + self._v(gap, fail) + drill / 2
+            hy = y + 0.5 + EDGE_W / 2 + self.v(gap, fail) + drill / 2
             self.hole(x + 0.5, hy, drill)
         self.add_row(name, gap + drill + SPACE, build)
 
@@ -136,7 +136,7 @@ class PhysicalRows:
             if area:
                 self.area(area, x - 1.5, y - 0.5, x + 2.5, y + 0.5 + gap + CRT + 0.5)
             self._cutouts.append((x, y - 0.5, x + 1, y + 0.5))
-            cy = y + 0.5 + EDGE_W / 2 + self._v(gap, fail) + CRT / 2
+            cy = y + 0.5 + EDGE_W / 2 + self.v(gap, fail) + CRT / 2
             self.part(prefix, x + 0.5, cy, CRT)
         self.add_row(name, 2 * gap + CRT + SPACE, build)
 

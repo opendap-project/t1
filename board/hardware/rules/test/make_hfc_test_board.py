@@ -1,14 +1,13 @@
 """Build test/hat-flat-cable-rules-test.kicad_pcb: one failing and one passing object per rule of
-hat-flat-cable.kicad_dru, on libs' kicad/ TestBoard (design-rules/tools/testboard.py, in the libs release
-../../component.toml pins, through hardware/libsdir.py). Every value is read from the rules file, so the board follows it.
+hat-flat-cable.kicad_dru, on tools' TestBoard (electronics/pcb/dru/testboard.py, in the tools release
+../../component.toml pins, through hardware/consumes.py). Every value is read from the rules file, so the board follows it.
 
-Run with KiCad's Python, from the component folder (board/); ODAP_LIBS_DIR is the pinned libs checkout
-(python3 <tools>/electronics/pcb/consumes.py libs-dir .), needed for the check below:
+Run with KiCad's Python, from the component folder (board/):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
       hardware/rules/test/make_hfc_test_board.py
-Then check it with:
-  python3 "$ODAP_LIBS_DIR/kicad/design-rules/tools/check_drc.py" \
-      hardware/rules/test/hat-flat-cable-rules-test.kicad_pcb
+Then check it with the pinned tools' DRC check (ODAP_TOOLS_DIR: python3 <tools>/electronics/pcb/consumes.py
+repo-dir tools .):
+  python3 "$ODAP_TOOLS_DIR/electronics/pcb/dru/drctest.py" hardware/rules/test/hat-flat-cable-rules-test.kicad_pcb
 """
 
 import os
@@ -18,9 +17,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "hat-flat-cable.kicad_dru"))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
-import libsdir  # noqa: E402  the pinned libs checkout (ODAP_LIBS_DIR, D-LIBS-PIN)
+import consumes  # noqa: E402  the pinned tools checkout (ODAP_TOOLS_DIR, or tools at the pinned tag; D-LIBS-PIN)
 
-sys.path.insert(0, os.path.join(libsdir.kicad_dir(), "design-rules", "tools"))
+sys.path.insert(0, os.path.join(consumes.dir("tools"), "electronics", "pcb", "dru"))
 
 import pcbnew  # noqa: E402
 from testboard import TEST_BOARD_IGNORED_CHECKS, TestBoard  # noqa: E402
@@ -58,44 +57,44 @@ class CableTestBoard(TestBoard):
         lo, opt, hi = (r.value("track_width", k) for k in ("min", "opt", "max"))
 
         def build(x, y, fail):
-            widths = (self._v(lo, True), self._v(hi, True, "max")) if fail else (opt,)
+            widths = (self.v(lo, True), self.v(hi, True, "max")) if fail else (opt,)
             for i, w in enumerate(widths):
-                self._track(x, y - 0.5 + i, x + 3, y - 0.5 + i, w, L2, self.class_net(netclass))
+                self.track(x, y - 0.5 + i, x + 3, y - 0.5 + i, w, L2, self.class_net(netclass))
         self.add_row(name, build, name, count=2)
 
     def pair_gap(self, name, netclass, width):
         lo = self.rule(name).value("clearance")
 
         def build(x, y, fail):
-            g = self._v(lo, True) if fail else lo / 0.95
+            g = self.v(lo, True) if fail else lo / 0.95
             p, n = self.pair(netclass)
-            self._track(x, y, x + 3, y, width, L2, p)
-            self._track(x, y + width + g, x + 3, y + width + g, width, L2, n)
+            self.track(x, y, x + 3, y, width, L2, p)
+            self.track(x, y + width + g, x + 3, y + width + g, width, L2, n)
         self.add_row(name, build, name)
 
     def off_layer(self, name, netclass, width, layer):
         """FAIL: the track on LAYER outside HFC_CONNECTOR; PASS: on LAYER inside it."""
         def build(x, y, fail):
             if not fail:
-                self._rule_area("HFC_CONNECTOR", x - 0.5, y - 1.0, x + 3.5, y + 1.0)
-            self._track(x, y, x + 3, y, width, layer, self.class_net(netclass))
+                self.rule_area("HFC_CONNECTOR", x - 0.5, y - 1.0, x + 3.5, y + 1.0)
+            self.track(x, y, x + 3, y, width, layer, self.class_net(netclass))
         self.add_row(name, build, name)
 
     def min_width(self, name, netclass):
         w = self.rule(name).value("track_width")
 
         def build(x, y, fail):
-            self._track(x, y, x + 3, y, self._v(w, fail), pcbnew.F_Cu, self.class_net(netclass))
+            self.track(x, y, x + 3, y, self.v(w, fail), pcbnew.F_Cu, self.class_net(netclass))
         self.add_row(name, build, name)
 
     def ls_to_pair(self, name, ls_width, pair_width):
         gap = self.rule(name).value("clearance")
 
         def build(x, y, fail):
-            g = self._v(gap, fail)
-            self._track(x, y, x + 3, y, ls_width, L2, self.class_net("LS"))
+            g = self.v(gap, fail)
+            self.track(x, y, x + 3, y, ls_width, L2, self.class_net("LS"))
             yy = y + ls_width / 2 + g + pair_width / 2
-            self._track(x, yy, x + 3, yy, pair_width, L2, self.class_net("USB2_90D"))
+            self.track(x, yy, x + 3, yy, pair_width, L2, self.class_net("USB2_90D"))
         self.add_row(name, build, name)
 
 

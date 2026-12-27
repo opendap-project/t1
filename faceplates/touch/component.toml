@@ -2,6 +2,9 @@
 # Its KiCad projects reach libs through the path variable ${ODAP_LIBS_DIR} (library tables, 3D models) and its
 # rule manifests through "${ODAP_LIBS_DIR}/..." sources; tools' electronics wrappers (odw dru, the kicad-erc
 # and kicad-drc hooks, the fab package) set it to the workspace's libs checkout, which must be at this tag.
+# tools is pinned for TestBoard, the base of the rule test board (hardware/rules/test/make_ffx_test_board.py reads
+# ODAP_TOOLS_DIR: tools' consumes.py repo-dir tools . gives this tag's checkout).
 
 [consumes]
 libs = "v0.3.16"
+tools = "v0.5.25"

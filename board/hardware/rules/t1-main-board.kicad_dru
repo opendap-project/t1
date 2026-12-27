@@ -459,8 +459,8 @@
 # minimum of a 5 % band like the widths, never below PCB-G-01's 0.1 mm
 # general space. KiCad's own diff_pair_gap constraint would also check the
 # maximum and give the router its gap, but KiCad 10.0.7 reports it without
-# the rule's name ("(<name> maximum gap ...)"), so check_drc.py cannot
-# attribute it; it waits with diff_pair_uncoupled (README.md). Until then the
+# the rule's name ("(<name> maximum gap ...)"), so the DRC check (drctest)
+# cannot attribute it; it waits with diff_pair_uncoupled (README.md). Until then the
 # maximum gap is a CHK item and the router takes the gap from the KiCad net
 # class.
 

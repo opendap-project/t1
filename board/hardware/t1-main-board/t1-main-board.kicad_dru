@@ -343,7 +343,7 @@
 )
 
 # Source: hardware/rules/t1-main-board.kicad_dru
-# sha256: 69e3bb02eb5b367e9a1af3d9b7a1a4877376935e9a4b2f9df506740078d3ec44
+# sha256: 824751a09a0d94559389546dfde14dd44e8ea925a5d0d0e59913a3c8ddd6880d
 
 # OpenDAP T1 main board: product rules
 #
@@ -805,8 +805,8 @@
 # minimum of a 5 % band like the widths, never below PCB-G-01's 0.1 mm
 # general space. KiCad's own diff_pair_gap constraint would also check the
 # maximum and give the router its gap, but KiCad 10.0.7 reports it without
-# the rule's name ("(<name> maximum gap ...)"), so check_drc.py cannot
-# attribute it; it waits with diff_pair_uncoupled (README.md). Until then the
+# the rule's name ("(<name> maximum gap ...)"), so the DRC check (drctest)
+# cannot attribute it; it waits with diff_pair_uncoupled (README.md). Until then the
 # maximum gap is a CHK item and the router takes the gap from the KiCad net
 # class.
 

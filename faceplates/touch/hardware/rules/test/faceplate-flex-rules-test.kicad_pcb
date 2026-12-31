@@ -89,14 +89,36 @@
 	)
 	(gr_rect
 		(start 0 0)
-		(end 66 38)
+		(end 66 41.5)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "90d2c91f-9caf-4e3b-aa94-78472d3e7017")
+		(uuid "1cc4560f-de30-4127-8a5d-101f88b4ebef")
+	)
+	(gr_rect
+		(start 40 35.5)
+		(end 41 36.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "6dc0670b-63d6-49ea-a0bc-841b086e2ec8")
+	)
+	(gr_rect
+		(start 54 35.5)
+		(end 55 36.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "5416c839-cdbb-479d-b272-86b64f423709")
 	)
 	(gr_text "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)"
 		(at 2 8 0)
@@ -186,6 +208,18 @@
 		(at 2 32.5 0)
 		(layer "Cmts.User")
 		(uuid "f9811e2c-d31f-4478-9954-1b23f1d525be")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+			(justify left)
+		)
+	)
+	(gr_text "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
+		(at 2 36 0)
+		(layer "Cmts.User")
+		(uuid "90d2c91f-9caf-4e3b-aa94-78472d3e7017")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -402,6 +436,53 @@
 		(net "LS_4")
 		(uuid "a8bd858d-ce15-49f7-ad56-8fd757e73f47")
 	)
+	(segment
+		(start 39 36.69)
+		(end 42 36.69)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "N1")
+		(uuid "2ead9f8f-80f9-4a5e-9d11-c6043f7020d0")
+	)
+	(segment
+		(start 53 36.709999)
+		(end 56 36.709999)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "N2")
+		(uuid "301411dd-36bf-4ac0-a05d-43bffd20856d")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "21729ece-822a-4a9c-94d5-4a6353f6496d")
+		(name "FFX_TAIL")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 52.5 35) (xy 57 35) (xy 57 37.5) (xy 52.5 37.5)
+			)
+		)
+	)
 	(zone
 		(layers "F.Cu" "B.Cu")
 		(uuid "4cf6d0f1-db0f-4107-9578-2896cb8214e2")
@@ -461,6 +542,37 @@
 		(polygon
 			(pts
 				(xy 53.5 21) (xy 57.5 21) (xy 57.5 23) (xy 53.5 23)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "c351f495-74e3-4f91-826d-37f8ce3bfd6a")
+		(name "FFX_TAIL")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 38.5 35) (xy 43 35) (xy 43 37.5) (xy 38.5 37.5)
 			)
 		)
 	)

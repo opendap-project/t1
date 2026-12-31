@@ -8,7 +8,7 @@ ODAP_TOOLS_DIR. Run with KiCad's Python, from the component folder (faceplates/t
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \\
       hardware/rules/test/make_ffx_test_board.py
 Then check it with:
-  python3 "$ODAP_TOOLS_DIR/electronics/pcb/dru/drctest.py" hardware/rules/test/faceplate-flex-rules-test.kicad_pcb
+  odw dru test hardware/rules/test/faceplate-flex-rules-test.kicad_pcb
 """
 
 import os
@@ -105,6 +105,18 @@ class FlexTestBoard(TestBoard):
             self.track(x, y, x + 3, y, width, L1, self.class_net(netclass))
         self.add_row(name, build, name)
 
+    def tail_edge(self, name, width):
+        """A 1 mm internal cutout with a track below it, both inside a FFX_TAIL area: their gap around the rule's
+        edge_clearance (the same drawing as TestBoard's edge_clearance row, inside the area)."""
+        gap = self.rule(name).value("edge_clearance")
+
+        def build(x, y, fail):
+            self.rule_area("FFX_TAIL", x - 1.5, y - 1.0, x + 3.0, y + 1.5)
+            self._cutouts.append((x, y - 0.5, x + 1, y + 0.5))
+            ty = y + 0.5 + self.v(gap, fail) + width / 2
+            self.track(x - 1, ty, x + 2, ty, width, L1)
+        self.add_row(name, build, name)
+
 
 def main():
     tb = FlexTestBoard()
@@ -118,6 +130,7 @@ def main():
     tb.min_width(P + "FFX-19 [Q0]: 0.3 mm supply width", "PWR_0V3")
     tb.min_width(P + "FFX-20 [Q0]: MIC_1V8 width", "PWR_MIC")
     tb.spacing(P + "FFX-24 [Q0]: BL_LEDA clearance", "PWR_BL_30V", "LS", 0.3, 0.1)
+    tb.tail_edge(P + "FFX-04 [Q0]: FH35C tail copper to outline", 0.1)
     shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs (not committed)
     print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
 

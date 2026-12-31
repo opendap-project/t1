@@ -43,7 +43,7 @@ From the FH35C catalog; every value is Hirose's.
 |---|---|---|---|
 | FFX-02 [Q0] | Thickness at the mating area | **0.2 ± 0.03 mm**, gold-plated contacts | p. 2 |
 | FFX-03 [Q0] | Outline width F (51 contacts) | **15.6 ± 0.05 mm**; corner radius ≤ 0.2 mm | p. 5 |
-| FFX-04 [Q0] | Contact pads | Two staggered rows, 26 ((n+1)/2) and 25 ((n−1)/2), 0.6 mm pitch within a row, offset 0.3 mm; pad width 0.3 +0.04 / −0.03 mm; position tolerance 0.02 mm to datum Z; first pad edges 0.3 ± 0.07 mm and 0.6 ± 0.07 mm from the outline; spans B 14.4 and C 15 mm | p. 5 |
+| FFX-04 [Q0] | Contact pads | Two staggered rows, 26 ((n+1)/2) and 25 ((n−1)/2), 0.6 mm pitch within a row, offset 0.3 mm; pad width 0.3 +0.04 / −0.03 mm; position tolerance 0.02 mm to datum Z; first pad centres 0.3 ± 0.07 mm and 0.6 ± 0.07 mm from the outline (C = F − 0.6; with 0.3 mm pads, the outer pad edges sit 0.15 mm from the side, the front row 0.2 ± 0.1 mm from the tip); spans B 14.4 and C 15 mm | p. 5 |
 | FFX-05 [Q0] | Pad lengths from the tip | As drawn on p. 5: 0.2 ± 0.1, 0.75 ± 0.1, 0.85 ± 0.1, 1.75 ± 0.3, 2.1 ± 0.1 and 2.25 ± 0.1 mm, the 26-pad row nearest the tip and the 25-pad row behind it with their traces between the front pads | p. 5 (figure) |
 | FFX-06 [Q0] | Stiffener | Stiffener film on the back of the mating area, 2.85 ± 0.3 mm from the tip; overlap N between the coverlay and the stiffener ≥ 0.5 mm | p. 5, note 6 |
 | FFX-07 [Q0] | Back-side copper | None in the mating area (on a double-sided FPC it can unlock the connector) | p. 6 |
@@ -191,9 +191,9 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 
 ## 8. Fab notes
 
-- **Rules:** kicad-lib `pcbway-flex` (3 mil track and gap, 0.15 / 0.35 mm vias, 8 mil coverlay web, 0.20 mm copper to outline **UNVERIFIED** for flex). The DSI class at 89 µm is above the 3 mil default with margin for the etch; nothing needs the 2 mil floor.
-- **FH35C pads:** the coverlay opens over the whole mating area; the 0.3 mm pads at 0.6 mm pitch per row keep a 0.3 mm gap, so the 8 mil web is not needed there (no coverlay between them).
-- **FH12 lands:** 0.3 ± 0.03 mm at 0.5 mm pitch (FH12 catalog p. 10) leave a 0.2 mm gap, below the 8 mil web: one coverlay opening per row, or LPI mask in that area.
+- **Rules:** kicad-lib `pcbway-flex` v2 (libs v0.3.21: 3 mil track and gap, 0.15 / 0.35 mm vias, and the values the fab does not publish taken provisionally from the second fab until the prototype fab's DFM review: 0.30 mm copper to outline, a 0.5 mm coverlay bridge, 0.1 mm coverlay expansion). The FH35C tail's fingers sit closer to the outline than 0.30 mm by the connector's own geometry (FFX-04): a rule area `FFX_TAIL` over the tail's mating area takes 0.15 mm there, a product rule. The DSI class at 89 µm is above the 3 mil default with margin for the etch; nothing needs the 2 mil floor.
+- **FH35C pads:** the coverlay opens over the whole mating area; the 0.3 mm pads at 0.6 mm pitch per row keep a 0.3 mm gap, so no coverlay bridge is needed there (no coverlay between them).
+- **FH12 lands:** 0.3 ± 0.03 mm at 0.5 mm pitch (FH12 catalog p. 10) leave a 0.2 mm gap, below the 0.5 mm bridge: one coverlay opening per row, or LPI mask in that area.
 - **Outline:** laser routed, ±2 mil (±0.05 mm) [P5], the same as Hirose's F tolerance: the tail outline is a stated requirement on the fab drawing.
 - **Finish:** gold per FFX-08 on the FH35C pads; ENIG on the SMT lands (selective finishes, or the gold finish everywhere: DFM).
 - **Assembly:** two FH12, the translator, the identity controller, the sensor, LEDs, microphone and passives on stiffened areas; the fab's flex assembly is "contact us" [P8] (**UNVERIFIED**, DFM).
@@ -247,7 +247,7 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 | Category | Rows | Enforced by |
 |---|---|---|
 | M: where parts sit | FFX-01 | REV (placement against the display footprint) |
-| X: tail and contact fingers | FFX-03, FFX-04, FFX-05, FFX-10 | Footprint; REV (pad order against Hirose's drawing, FFX-10) |
+| X: tail and contact fingers | FFX-03, FFX-04, FFX-05, FFX-10 | Footprint; DRC (copper to outline 0.15 mm in `FFX_TAIL`, FFX-04); REV (pad order against Hirose's drawing, FFX-10) |
 | X: tail thickness and stiffener | FFX-02, FFX-06 | Footprint (stiffener shape, `Stiffener_t`); CHK (CRAFT-202); Fab notes (CRAFT-212); REV (first article: tail thickness) |
 | X: back copper at the tail | FFX-07 | Footprint (`TAIL-NO-BACK-COPPER` keep-out); DRC |
 | X: finish and mating | FFX-08, FFX-09 | Fab notes; REV |

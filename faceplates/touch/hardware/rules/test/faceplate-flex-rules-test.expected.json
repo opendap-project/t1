@@ -2,6 +2,7 @@
   "board_setup_checks": {},
   "pass_column_starts_at_mm": 50.0,
   "rules": {
+    "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline": 1,
     "T1-FFX FFX-12 [Q1]: 100 ohm DSI gap (L1)": 1,
     "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1": 1,
     "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)": 2,

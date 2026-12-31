@@ -3,22 +3,27 @@
 # edit the sources and run `odw dru compose hardware/faceplate-flex/faceplate-flex.dru.toml`.
 
 # Source: ${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru
-# sha256: d3368d5f56e8a9e5c22b2426937df5c2ca4a082ea58a2c36e0bed8cbaff16f95
+# sha256: 17b70e639de167366bba468502775e1ee0706f2e7b424b25bc9f156fc438eb91
 
 # OpenDAP fab rules: PCBWay flexible PCB (FPC)
 #
 # Process: PCBWay FPC, adhesiveless polyimide, 1-12 layers, ENIG, coverlay,
 # stiffeners under connectors. Every rule applies to all copper layers:
 # PCBWay publishes one figure for inner and outer flex layers. See README.md
-# for the stackup, what DRC cannot check (bend radius, coverlay web,
-# stiffeners), and the values still UNVERIFIED.
+# for the stackup, what DRC cannot check (bend radius, stiffeners), the Board
+# Setup values (coverlay opening and bridge) and the provisional values.
 #
-# Every value is a PCBWay published figure, copied in
-# design-rules/pcbway-capabilities.md (pages fetched 2026-10-22) and
-# cited by its source key:
+# Published values are PCBWay figures, copied in
+# design-rules/pcbway-capabilities.md (pages fetched 2026-10-22) and cited by
+# their source key:
 #   [P1]  https://www.pcbway.com/capabilities.html
 #   [P5]  https://www.pcbway.com/fpc-rigid-flex-pcb/flex-pcb.html
 #   [P13] https://www.pcbway.com/flexible.aspx
+# PROVISIONAL rules (2026-12-31) hold a value PCBWay does not publish for flex:
+# the strictest of JLCPCB's published flex figure (design-rules/
+# jlcpcb-capabilities.md, [J1]) and PCBWay's rigid one, until PCBWay's DFM
+# review states its own. Their names say PROVISIONAL.
+#
 # Where PCBWay gives a normal value and a tighter limit, the rule uses the
 # normal value. A product that needs the limit overrides the rule in its own
 # product rules, in a named area or net class.
@@ -44,8 +49,22 @@
 	(constraint track_width (min 3mil))
 )
 
+# Exposed pad to track: 0.15 mm, JLCPCB's exposed pad to trace and coverlay
+# opening to trace. PCBWay publishes no coverlay opening to trace. [J1]
+(rule "PCBWay flex: SMD pad to track (PROVISIONAL)"
+	(condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc'))")
+	(constraint clearance (min 0.15mm))
+)
 
-# --- Holes and pads ---
+
+# --- Holes, vias and pads ---
+
+# Through vias only: neither PCBWay nor JLCPCB publishes blind, buried or
+# laser vias on flex. [J1, P5]
+(rule "PCBWay flex: Through vias only (PROVISIONAL)"
+	(condition "A.Type == 'Via'")
+	(constraint disallow micro_via blind_via buried_via)
+)
 
 # Hole >= 0.15 mm (order form; the page's 4 mil mechanical hole is the floor
 # and stays a product override). Every drilled hole. [P13]
@@ -60,35 +79,68 @@
 	(constraint via_diameter (min 0.35mm))
 )
 
-# Plated-hole pad >= 0.35 mm, the same hole/pad figure applied to
-# through-hole pads. [P13]
-(rule "PCBWay flex: Plated hole pad size"
+# Plated through-hole pad ring >= 0.25 mm: JLCPCB's recommended ring (0.18 mm
+# absolute). It replaces PCBWay's plated-hole pad >= 0.35 mm (hole/pad
+# 0.15/0.35 mm [P13]), which a 0.25 mm ring on a 0.15 mm hole exceeds. Vias
+# keep 0.15/0.35 mm, which both fabs publish. [J1]
+(rule "PCBWay flex: Plated hole annular ring (PROVISIONAL)"
 	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
-	(constraint assertion "A.Size_X >= 0.35mm && A.Size_Y >= 0.35mm")
+	(constraint annular_width (min 0.25mm))
+)
+
+# Hole to copper >= 0.20 mm, every hole: JLCPCB's NPTH to copper; its via
+# ring to trace >= 0.1 mm gives the same figure for a 0.15/0.35 mm via. [J1]
+(rule "PCBWay flex: Hole to copper (PROVISIONAL)"
+	(constraint hole_clearance (min 0.2mm))
+)
+
+# Via hole to hole >= 11 mil: PCBWay's rigid figure for vias <= 0.45 mm;
+# neither fab publishes one for flex. [P1]
+(rule "PCBWay flex: Via hole to hole (PROVISIONAL)"
+	(condition "A.Type == 'Via' && B.Type == 'Via'")
+	(constraint hole_to_hole (min 11mil))
 )
 
 
 # --- Outline ---
 
-# Copper to outline: 0.20 mm. UNVERIFIED for flex: PCBWay publishes no flex
-# value; this is the rigid line-to-milled-edge figure, kept until PCBWay's DFM
-# review answers (capability record, constraint 4). [P1]
-(rule "PCBWay flex: Copper to outline (UNVERIFIED)"
-	(constraint edge_clearance (min 0.2mm))
+# Copper to outline: 0.30 mm, JLCPCB's flex figure (PCBWay publishes only its
+# rigid 0.20 mm). JLCPCB allows 0.20 mm for gold fingers: a connector tail
+# whose maker drawing needs less overrides this in its product rules, in a
+# named tail area. [J1, P1]
+(rule "PCBWay flex: Copper to outline (PROVISIONAL)"
+	(constraint edge_clearance (min 0.3mm))
+)
+
+
+# --- Silkscreen on coverlay ---
+
+# Silkscreen line >= 0.15 mm. [J1; P1 rigid]
+(rule "PCBWay flex: Silkscreen line width (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_thickness (min 0.15mm))
+)
+
+# Silkscreen text height >= 1.0 mm (PCBWay's rigid 0.8 mm). [J1]
+(rule "PCBWay flex: Silkscreen text height (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_height (min 1mm))
 )
 
 # Source: ${ODAP_LIBS_DIR}/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru
-# sha256: dc2f7c4d381c7ee5ae92a74da4803bc7e357880a7b074dc1209520667dc01fc4
+# sha256: 2af9567b7d4ef2b2eff59aea3cf3539a1b1fc4cb54a6e000f13f03c75b558d92
 
 # OpenDAP craft rules: the part of the OpenDAP PCB craft standard that KiCad DRC can check
 #
 # Standard: docs/specs/pcb-craft-standard.md (CRAFT-xx IDs). Every rule name
 # carries its CRAFT ID and its quality level (RFC 0010): Q0-Q1 rules are
 # errors, Q2-Q4 rules are warnings. The rest of the standard is checked by
-# `odapkit craft check` (toolkit-hardware) or by review.
+# `odw craft check` (toolkit-hardware) or by review.
 #
 # Composition: these rules sit after a fab rule set and before the product
-# rules in a board's <project>.dru.toml (odapkit dru compose). They only use
+# rules in a board's <project>.dru.toml (odw dru compose). They only use
 # constraints the fab sets do not use (assertion, silk_clearance, track_angle,
 # track_segment_length), so they never relax a fab limit. KiCad applies every
 # matching assertion, so a product rule cannot relax them either: the
@@ -107,7 +159,7 @@
 # every object instead of reporting an error. track_angle takes bare degrees:
 # "135deg" makes KiCad drop the whole rules file without an error.
 #
-# Use: compose it with odapkit dru, or copy it next to the KiCad project as
+# Use: compose it with odw dru, or copy it next to the KiCad project as
 # <project>.kicad_dru.
 
 
@@ -178,7 +230,7 @@
 # CRAFT-08 (silk 0.5 mm from the board edge) is not here: in kicad-cli
 # 10.0.7, silk_clearance against Edge.Cuts skips silk lines and reports
 # inconsistent distances for text (0.8 to 3.0 mm for the same text-to-cutout
-# geometry). odapkit craft check measures it instead.
+# geometry). odw craft check measures it instead.
 
 # CRAFT-09: silk text keeps 0.15 mm from any other silk, so every character
 # stands alone. KiCad measures text through a polygon approximation: expect
@@ -197,7 +249,7 @@
 # BAT_SENSE are not taken for impedance classes.
 
 # CRAFT-40: every straight segment at a multiple of 45 degrees (0.001 mm
-# tolerance on the coordinates). Arcs are checked by odapkit craft check
+# tolerance on the coordinates). Arcs are checked by odw craft check
 # (CRAFT-42): KiCad DRC gives arcs no property of their own.
 (rule "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees"
 	(severity warning)
@@ -261,7 +313,7 @@
 )
 
 # Source: hardware/rules/faceplate-flex.kicad_dru
-# sha256: e3f54cea166eb659eb6fec006aaaf4a7b306807861c82e1bb86840a0af9bdbca
+# sha256: 4f4275f914b080e090d7ebc7e4f79ffe5cc1ff91e1d34156e561c6eccb8803cb
 
 # OpenDAP T1 touch faceplate flex: product rules
 #
@@ -277,7 +329,8 @@
 # Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup.toml):
 # L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
 # GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
-# its escape, where lines reach pads at the connector's pitch.
+# its escape, where lines reach pads at the connector's pitch; rule area
+# FFX_TAIL covers only the FH35C tail's mating area (its fingers and outline).
 # Names and severities as the main board's rules: "T1-FFX FFX-12 [Q1]: ...";
 # a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
 # warning.
@@ -339,4 +392,15 @@
 (rule "T1-FFX FFX-24 [Q0]: BL_LEDA clearance"
 	(condition "A.hasNetclass('PWR_BL_30V') || B.hasNetclass('PWR_BL_30V')")
 	(constraint clearance (min 0.2mm))
+)
+
+# FFX-04, FFX-05: the FH35C tail's outer fingers sit 0.15 mm from the side of
+# the outline (FH35C catalog p. 5: finger centres 0.3 +/- 0.07 from each side,
+# fingers 0.3 wide) and the front row 0.2 +/- 0.1 from the tip. The connector
+# sets this geometry, so inside FFX_TAIL only, copper to outline is 0.15 mm
+# instead of the fab set's (pcbway-flex "Copper to outline", 0.30 mm
+# provisional): a later rule takes precedence in the composed file.
+(rule "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
+	(condition "A.intersectsArea('FFX_TAIL')")
+	(constraint edge_clearance (min 0.15mm))
 )

@@ -234,8 +234,8 @@ The board sits behind the display and the device-side piece on the back of the b
 
 ## 13. Fab notes
 
-- **Rules:** libs `kicad/` `pcbway-flex` (3 mil track and gap, 0.15 / 0.35 mm vias, 0.20 mm copper to outline **UNVERIFIED** for flex), with the cable's product rules on top: the D90 pairs 85 µm ± 5 % (above the set's 3 mil minimum); `VBUS` ≥ 18.15 mm; HFC-26 keep-outs as rule areas.
-- **Coverlay at the DF40:** the header lands are 0.23 mm at 0.4 mm pitch, a 0.17 mm gap, below the 8 mil coverlay bridge [P5]: one coverlay opening per land row, or LPI solder mask in that area.
+- **Rules:** libs `kicad/` `pcbway-flex` v2 (libs v0.3.21: 3 mil track and gap, 0.15 / 0.35 mm vias; 0.30 mm copper to outline and the other values the fab does not publish, provisional until its DFM review), with the cable's product rules on top: the D90 pairs 85 µm ± 5 % (above the set's 3 mil minimum); `VBUS` ≥ 18.15 mm; HFC-26 keep-outs as rule areas.
+- **Coverlay at the DF40:** the header lands are 0.23 mm at 0.4 mm pitch, a 0.17 mm gap, below the coverlay bridge (8 mil [P5]; 0.5 mm provisional in `pcbway-flex` v2): one coverlay opening per land row, or LPI solder mask in that area.
 - **Finish:** ENIG (soldered lands only). **Outline:** laser routed, ±2 mil [P5]; keying features (§15) in the outline if the case uses them.
 - **Assembly:** DF40 headers placed on the steel-stiffened areas; flex assembly is "contact us" at the fab [P8] (**UNVERIFIED**, DFM). No other part on the cable.
 - **Impedance coupon** on the production panel (§14 member C1).

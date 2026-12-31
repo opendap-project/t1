@@ -13,7 +13,8 @@
 # Layers (2-layer flex, stack-up v1, ../faceplate-flex/stackup.toml):
 # L1 = F.Cu the DSI pairs, low-speed lines, supplies and pads; L2 = B.Cu the
 # GND plane. Rule area FFX_CONNECTOR covers the FH35C tail and each FH12 with
-# its escape, where lines reach pads at the connector's pitch.
+# its escape, where lines reach pads at the connector's pitch; rule area
+# FFX_TAIL covers only the FH35C tail's mating area (its fingers and outline).
 # Names and severities as the main board's rules: "T1-FFX FFX-12 [Q1]: ...";
 # a Q0 or Q1 rule with a sourced value is an error, an UNVERIFIED value a
 # warning.
@@ -75,4 +76,15 @@
 (rule "T1-FFX FFX-24 [Q0]: BL_LEDA clearance"
 	(condition "A.hasNetclass('PWR_BL_30V') || B.hasNetclass('PWR_BL_30V')")
 	(constraint clearance (min 0.2mm))
+)
+
+# FFX-04, FFX-05: the FH35C tail's outer fingers sit 0.15 mm from the side of
+# the outline (FH35C catalog p. 5: finger centres 0.3 +/- 0.07 from each side,
+# fingers 0.3 wide) and the front row 0.2 +/- 0.1 from the tip. The connector
+# sets this geometry, so inside FFX_TAIL only, copper to outline is 0.15 mm
+# instead of the fab set's (pcbway-flex "Copper to outline", 0.30 mm
+# provisional): a later rule takes precedence in the composed file.
+(rule "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
+	(condition "A.intersectsArea('FFX_TAIL')")
+	(constraint edge_clearance (min 0.15mm))
 )

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""The T1 HAT flat cable's fab package: tools' `odw pcb fab` with the cable's arguments.
+
+Usage:
+    python3 board/hardware/hat-flat-cable/pcb/fab.py [--out DIR] [--skip-checks] [--check]
+
+Runs tools' `odw pcb fab` (`electronics/bin/odw-pcb fab`, the `/opendap:electronics-fab-package` tool) on
+`hat-flat-cable.kicad_pro` with `--stackup stackup.toml`, `--notes fab-notes.toml` and the notes' title. The
+craft configuration says `process = "flex"`, so the package also carries the flex outputs (pcb/flexfab.py): a
+Gerber per stiffener and bend-line layer, the flex drawing and the flex fabrication table. The package (default
+`hardware/hat-flat-cable/fab/hat-flat-cable-<git describe>/`; `fab/` is never committed) holds ERC/DRC-checked
+Gerbers and drill, pick-and-place, BOM, PDFs, STEP, IPC-2581, the stack-up drawing and
+`hat-flat-cable-fab-notes.md`, whose Test section is the method of product ADR 0008.
+
+Finds tools as `public/tools` in the workspace, or $ODAP_TOOLS_DIR; KICAD_CLI and KICAD_PYTHON override the
+KiCad 10 paths. Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tomllib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT = os.path.dirname(HERE)
+PRO = os.path.join(PROJECT, "hat-flat-cable.kicad_pro")
+STACKUP = os.path.join(PROJECT, "stackup.toml")
+NOTES = os.path.join(PROJECT, "fab-notes.toml")
+sys.path.insert(0, os.path.join(PROJECT, ".."))
+import kicadcli  # noqa: E402  board/hardware: KiCad's environment (ODAP_LIBS_DIR at the pinned libs)
+
+
+def tools_dir():
+    env = os.environ.get("ODAP_TOOLS_DIR")
+    if env:
+        return env
+    d = PROJECT
+    while d != os.path.dirname(d):
+        if os.path.exists(os.path.join(d, "repos.tsv")) and os.path.isdir(os.path.join(d, "public", "tools")):
+            return os.path.join(d, "public", "tools")
+        d = os.path.dirname(d)
+    raise SystemExit("fab.py: tools not found: set ODAP_TOOLS_DIR")
+
+
+def command(argv, tools):
+    """odw pcb fab's command line: the cable's project, stack-up, notes and title, then argv as given."""
+    with open(NOTES, "rb") as fh:
+        title = tomllib.load(fh)["title"]
+    return [os.path.join(tools, "electronics", "bin", "odw-pcb"), "fab", PRO, "--stackup", STACKUP,
+            "--notes", NOTES, "--title", title] + list(argv)
+
+
+def main(argv):
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    return subprocess.run(command(argv, tools_dir()), env=kicadcli.env()).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

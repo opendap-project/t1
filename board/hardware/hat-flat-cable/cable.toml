@@ -1,0 +1,69 @@
+# The T1 HAT flat cable's geometry, the input of its generator (schematic and PCB). Every value is the spec's
+# (board/docs/specs/hat-flat-cable.md, cited by section), a libs part's, or an assumption that stands in for an
+# input from the case (spec §15) and says so. The conductors come from the T1 HAT mount (interfaces/hat-mount/).
+
+schema = "opendap.t1.flat-cable/v1"
+spec = "board/docs/specs/hat-flat-cable.md"
+
+[connector]
+# §2: the DF40C-50DP-0.4V(51) header at both ends, contact n to contact n (§3), contact 1 on the same cable edge.
+part = "hirose/DF40C-50DP-0.4V(51)"
+symbol = "hirose:DF40C-50DP-0.4V(51)"
+footprint = "hirose:Hirose_DF40C-50DP-0.4V_2x25-1MP_P0.4mm_Vertical"
+references = ["J201", "J301"]            # the board end, the device-side end (the schematic numbers by page)
+face = "front"                           # both headers on L1 (§4: DF40 lands on L1); ASSUMPTION for §15 item 4
+
+[body]
+# §5: across the body from the VBUS edge; §12 HFC-27: length assumed 40-100 mm, input from the case.
+length_mm = 100.0                        # ASSUMPTION (§15 item 2): the longest the spec allows (§7, HFC-08)
+fence_band_mm = 0.6
+power_band_mm = 18.5
+pair_band_mm = 3.0
+corner_radius_mm = 1.0                   # CRAFT-213: inside corners radiused; outer corners too, for the coverlay
+
+[pairs]
+# §5 pair band detail and §6 HFC-02: D90 on L2, 85 / 140 um drawn, 0.35 mm between pairs, 0.65 mm margins.
+width_mm = 0.085
+gap_mm = 0.140
+between_mm = 0.35
+margin_mm = 0.65
+order = ["SSTX", "SSRX", "D"]            # from the VBUS side (§5)
+
+[cc]
+# §5, §6 HFC-04: CC on L2 over the power band, >= 0.10 mm wide, >= 0.4 mm from the pair band.
+width_mm = 0.10
+from_pairs_mm = 0.4
+
+[vias]
+# §13: pcbway-flex v2 vias 0.15 / 0.35 mm, the only size that fans out a 0.4 mm pitch land; §8 HFC-11: fences
+# at <= 2.0 mm pitch, none in a bend zone.
+drill_mm = 0.15
+diameter_mm = 0.35
+fence_pitch_mm = 1.8                     # under the 2.0 mm limit, for margin
+
+[stiffener]
+# §11: stainless steel 0.2 mm under each header, on the opposite face (L4 side), the land pattern and the
+# fan-out zone plus >= 1.0 mm on every side (HFC-18, HFC-19).
+material = "Steel"
+thickness_mm = 0.2
+margin_mm = 1.0
+fanout_mm = 4.0                          # the fan-out zone beyond the header body, along the cable (§5)
+
+[[fold]]
+# §12: one static fold, inside radius >= 4.2 mm (HFC-25). ASSUMPTION (§15 item 1): one 180 degree fold at
+# mid-length; the case sets the count, positions and axes.
+at_mm = 50.0                             # from the J1 end, along the cable
+radius_mm = 4.2
+angle_deg = 180
+
+[nets]
+# The cable's net for each line of the HAT mount's contact map (interfaces/hat-mount/contacts.toml).
+VBUS = "VBUS"
+GND = "GND"
+CC = "CC"
+"SSTX+" = "SSTX_P"
+"SSTX−" = "SSTX_N"
+"SSRX+" = "SSRX_P"
+"SSRX−" = "SSRX_N"
+"D+" = "D_P"
+"D−" = "D_N"

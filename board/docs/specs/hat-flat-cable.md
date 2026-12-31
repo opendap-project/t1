@@ -96,7 +96,7 @@ The fab's standard 4-layer FPC (0.268 mm) with the adhesive between L1 and the f
 
 ## 5. Layer use and cross-section
 
-Across the cable body, from the edge on the `VBUS` side (layout estimate; the KiCad layout checks it):
+Across the cable body, from the edge on the `VBUS` side (the bands of the layout, §19):
 
 | Band | Width | L1 | L2 | L3 | L4 |
 |---|---|---|---|---|---|
@@ -108,7 +108,9 @@ Across the cable body, from the edge on the `VBUS` side (layout estimate; the Ki
 
 Pair band detail (L2): 0.65 mm margin to the `VBUS` pour edge (room for the band's via fence), SSTX, SSRX, `D±` (0.31 mm each), 0.35 mm between pairs, 0.65 mm to the band edge. The L3 pour edge stays ≥ 0.65 mm from the nearest pair trace so it does not change their impedance.
 
-**Fan-out zone.** At the connector the power positions 3–32 sit at one end and the pairs at positions 35–46 at the other, the same order as the body. Inside the stiffened area the `VBUS` pour widens from the connector's ≈ 6 mm to its body width and the pairs move on L2 to the pair band; `CC` (position 34) runs on L2 over the power band. No line crosses a pair outside the stiffened areas.
+As drawn (§19): the edge fences' vias sit 0.5 mm in from each edge (0.30 mm copper to outline plus the via's radius, on the 0.05 mm grid) and the pair band's fence at 19.4 mm; the `VBUS` pour runs from 0.775 mm (the fence via plus 0.1 mm) to the pair band at 19.1 mm, **18.33 mm** wide.
+
+**Fan-out zone.** At the connector the power positions 3–32 sit at one end and the pairs at positions 35–46 at the other, the same order as the body. Inside the stiffened area the `VBUS` pour widens from the connector's ≈ 6 mm to its body width and the pairs move on L2 to the pair band; `CC` (position 34) runs on L2 over the power band. No line crosses a pair outside the stiffened areas. As drawn, each pair land reaches L2 through a via on the header's centre line, between the land rows; the project's README describes the fan-out.
 
 ## 6. Impedance geometry
 
@@ -154,7 +156,7 @@ Sizing rule (BRD-049, as the interface's contacts): each conductor is rated at a
 
 | ID | Rail | Continuous (interface v2) | Fault ceiling | Conductor | Minimum width | Rise at continuous |
 |---|---|---|---|---|---|---|
-| HFC-13 [Q0] | `VBUS`, both directions | 3.0 A (67 % of the ceiling) | 4.5 A | L3 pour, 12 µm | **18.15 mm** (18.5 mm used) | ≈ 4 °C |
+| HFC-13 [Q0] | `VBUS`, both directions | 3.0 A (67 % of the ceiling) | 4.5 A | L3 pour, 12 µm | **18.15 mm** (18.33 mm drawn, §5) | ≈ 4 °C |
 | HFC-15 [Q0] | `GND` return | 3.0 A | 4.5 A | L1 + L4 planes, 18 µm base | 4.65 mm on one outer layer; the planes give about 42 mm | < 1 °C |
 
 ID HFC-14 is retired and not reused.
@@ -213,7 +215,7 @@ Contact margin (BRD-049): DF40 0.3 A per contact (Hirose DF40 catalog Jan. 2025,
 | ID | Item | Value | Source or reason |
 |---|---|---|---|
 | HFC-18 [Q0] | Material and thickness | Stainless steel 0.2 mm, under each DF40 header, on the opposite face | The fab offers 0.1–0.5 mm steel [P13]; FR-4 0.4 mm is the alternative where the case gives more height |
-| HFC-19 [Q0] | Extent | The header's land pattern and the fan-out zone (§5), plus ≥ 1.0 mm on every side (the layout sets it) | Hirose: flatness ≤ 0.02 mm under the connector (p. 16) and enough FPC rigidity (p. 19) |
+| HFC-19 [Q0] | Extent | The header's land pattern and the fan-out zone (§5), plus ≥ 1.0 mm on every side (the layout sets it); where the outline is nearer, the stiffener stops 0.2 mm inside it (edge distance **UNVERIFIED**, fab DFM) | Hirose: flatness ≤ 0.02 mm under the connector (p. 16) and enough FPC rigidity (p. 19) |
 | HFC-20 [Q0] | Bond | Heat-cured adhesive rated for the DF40 reflow (peak 250 °C, two cycles, catalog p. 21); not the tapes the fab marks "not for reflow" | The fab [P13]; which adhesive the fab uses is **UNVERIFIED** (DFM) |
 | HFC-21 [Q1] | Edges | Stiffener edges ≥ 1.0 mm from any bend zone; coverlay overlaps the stiffener edge | Strain relief |
 | HFC-22 [Q1] | Mating surface | The stiffener is the surface the case presses to keep the DF40 mated, on top of its lock (§15) | Catalog p. 16: hold the connector with the case if impact or the FPC's counterforce can unmate it |
@@ -307,7 +309,11 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 
 ## 19. KiCad project
 
-`hardware/hat-flat-cable/` holds the stack-up file (`stackup.toml`) and no KiCad project yet. The KiCad project there carries the stack-up of §4, the D90 and `VBUS` classes, the DF40C-50DP footprint at both ends, the conductor map of §3 as the netlist, the stiffener and bend-zone areas on user layers, and the coupon members C1–C4 as separate boards on the same panel.
+`hardware/hat-flat-cable/` holds the KiCad project, generated from data ([its README](../../hardware/hat-flat-cable/README.md)): the stack-up of §4 (`stackup.toml`), the D90, `LS` and `VBUS` classes, the DF40C-50DP footprint at both ends on the L1 face, the conductor map of §3 as the netlist (from the HAT mount's contact map), the routed fan-outs and body of §5, the planes, pour and via fences of §8 and §9, the stiffeners and the bend zone on the flex role layers, the coverlay figures of §13 and the fab notes, with the test method of product ADR 0008.
+
+It is drawn on the §15 assumptions until the case gives them: 100 mm long (the HFC-27 maximum, the worst case for §7), one static 180° fold at its middle at the 4.2 mm design radius, and both headers mating on the same face. A different length, fold or face is a change of `cable.toml`.
+
+The coupon members C2–C4 are fixture boards and test pieces of their own; they are not drawn yet. C1 is the fab's coupon on the panel.
 
 ## 20. Sources
 

@@ -1,0 +1,19 @@
+# The T1 HAT flat cable's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the plugin,
+# generator/cable.py, which draws the two headers from cable.toml and the T1 HAT mount.
+#   odw sch generate board/hardware/hat-flat-cable/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/cable.py"
+
+[project]
+name = "hat-flat-cable"
+namespace = "8d3c6f1e-2a47-4b9d-a1c5-63e0f4b7d902"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power"]
+local = "T1_Main_Board"
+local_symbols = "../lib/symbols/T1_Main_Board.kicad_sym"
+fp_stock = []

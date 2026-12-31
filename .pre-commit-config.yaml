@@ -116,6 +116,24 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/hardware/main-board/pcb/
+      - id: hat-flat-cable-tests
+        name: HAT flat cable board plan tests (unittest)
+        entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/hat-flat-cable/|interfaces/hat-mount/)
+      - id: hat-flat-cable-schematic-current
+        name: HAT flat cable schematic current (odw sch generate --check)
+        entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable/|rules/hat-flat-cable)|interfaces/hat-mount/|interfaces/hat_mount\.py)
+      - id: hat-flat-cable-board-current
+        name: HAT flat cable board current (pcb/build.py --check, KiCad's Python, a few seconds)
+        entry: python3 board/hardware/hat-flat-cable/pcb/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable/|rules/hat-flat-cable|main-board/pcb/netlist\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py)
       - id: faceplate-interface-current
         name: interface data current, faceplate and HAT mount (interfaces.py check, interfaces tests)
         entry: sh -c 'python interfaces/interfaces.py check && python -m unittest discover -s interfaces/tests'

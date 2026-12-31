@@ -223,7 +223,7 @@ def fmt(value, unit: str = "") -> str:
 
 
 def markdown(result: dict) -> str:
-    lines = [f"Reference: `{result['reference']}`. Level at the drive: 10 cm, at the lower of the amplifier's "
+    lines = ["# Speaker selection matrix", "", f"Reference: `{result['reference']}`. Level at the drive: 10 cm, at the lower of the amplifier's "
              f"{result['amp']['vrms_max']:g} Vrms and the part's rating.", ""]
     head = ("| Home | Part | Outline (mm) | Connection | Rated box (cc) | Vb (cc) | SPL @ drive (dB) | Δ ref (dB) "
             "| Fc in Vb (Hz) | Fit | Back volume | Amplifier | Connection gate | Sound path | DFM prototype "

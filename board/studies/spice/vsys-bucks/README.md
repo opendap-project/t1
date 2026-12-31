@@ -13,7 +13,7 @@ Results are below.
 
 | File | What it is |
 |---|---|
-| `models/dcs-buck-generic.lib` | Open behavioural model of a DCS-Control-class buck (constant on-time, ripple emulation, integrator, current limits, power save), from libs [`spice/`](https://github.com/opendap-project/libs/tree/main/spice) at the release `board/component.toml` pins; `run.py` copies it into `models/` (ignored by git) before each run. Not a TI model. Calibrated against TI's TPS62136 model (`check` group). |
+| `models/dcs-buck-generic.lib` | Open behavioural model of a DCS-Control-class buck (constant on-time, ripple emulation, integrator, current limits, power save), from libs [`spice/`](https://github.com/opendap-project/libs/tree/main/spice) at the release `board/component.toml` pins, declared in `checks.toml` (`source = "libs"`, with its sha256) and placed in `models/` (ignored by git) by `odw sim fetch .`. Not a TI model. Calibrated against TI's TPS62136 model (`check` group). |
 | `tps62903-5v1-step.cir` | TPS62903 load step 0.1 → 1.6 → 0.1 A, generic model. TI's TPS62903 models are encrypted PSpice (SLVMDN8) or SIMPLIS (SLVMDP3) and do not run in ngspice. |
 | `tps62903-5v1-loop.cir` | TPS62903 loop gain at one frequency (voltage injection), generic model. |
 | `tps62136-3v8-step.cir` | TPS62136 load step 0.1 → 2.0 → 0.1 A with TI's transient model. |
@@ -33,7 +33,7 @@ by git); or unzip it by hand. The copy used on
 2026-10-22: `SLVMC09.zip` sha256 `764f65e3e817b73ef0690637fb1a08ab7fa04ec5a1858b203dc7cf555a04ad99`,
 `TPS62136_TRANS.lib` sha256 `252dce79505a414bd31e4bd2209334de90761d277894c759c3f88da003439a56`.
 
-The generic netlists need no vendor file.
+The generic netlists need no vendor file, only the libs model: `odw sim fetch .` places both (`odw sim fetch --dry-run .` names where each comes from).
 
 ## Run
 
@@ -41,6 +41,7 @@ Tools: ngspice 47 or later, Python 3.10+ through `uv`. Run from this folder, so 
 applies:
 
 ```sh
+odw sim fetch .                      # first: the libs model and TI's model into models/
 ngspice -b tps62903-5v1-step.cir     # one case; edit the .param line; writes step.dat
 JOBS=2 uv run run.py step903 loop903 check
 JOBS=2 uv run run.py step136 loop136 # TI model, about 2-4 min per case

@@ -11,6 +11,13 @@ member = "TPS62136_PSPICE_TRANS/TPS62136_TRANS.lib"
 dest = "models/TPS62136_TRANS.lib"
 sha256 = "252dce79505a414bd31e4bd2209334de90761d277894c759c3f88da003439a56"
 
+[[model]]
+id = "dcs-buck-generic"
+source = "libs"                 # the libs release board/component.toml pins
+path = "spice/dcs-buck-generic.lib"
+dest = "models/dcs-buck-generic.lib"
+sha256 = "2d3a2bed1c811c1b6dee4a3e792796940e90aa01ddb7282a1e3e2b290991db8c"
+
 [[check]]
 id = "tps62903-step-il-peak"
 description = "TPS62903 inductor peak in 0.1->1.6 A steps, all corners (generic model)"
@@ -20,6 +27,7 @@ reduce = "all"
 max = 3.2             # 80 % of the 4.0 A minimum high-side limit
 unit = "A"
 source = "BRD-049; SLVSES3A; README Results"
+models = ["dcs-buck-generic"]
 
 [[check]]
 id = "tps62136-step-lowest"

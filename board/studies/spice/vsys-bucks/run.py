@@ -26,10 +26,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
-sys.path.insert(0, str(HERE.parents[2] / "hardware"))  # board/hardware: consumes.py
-import consumes  # noqa: E402
-
-GENERIC = "dcs-buck-generic.lib"   # libs spice/: the generic DCS-Control-class buck model
+GENERIC = "models/dcs-buck-generic.lib"   # libs spice/, placed by `odw sim fetch` (checks.toml [[model]])
+GENERIC_GROUPS = {"step903", "loop903", "check"}   # the groups whose netlists include it
 
 # ---------------------------------------------------------------- cases
 
@@ -96,13 +94,10 @@ GROUPS = {
 
 
 def generic_model():
-    """Copy libs' spice/dcs-buck-generic.lib, from the release board/component.toml pins, into models/ (ignored
-    by git, like the vendor model), where the generic netlists include it."""
-    data = (Path(consumes.dir("libs")) / "spice" / GENERIC).read_bytes()
-    dst = HERE / "models" / GENERIC
-    if not dst.is_file() or dst.read_bytes() != data:
-        dst.parent.mkdir(exist_ok=True)
-        dst.write_bytes(data)
+    """Stop with the command that places it when the generic model is not in models/ yet."""
+    if not (HERE / GENERIC).is_file():
+        sys.exit(f"{GENERIC} is missing: run `odw sim fetch .` in this folder (it copies the model from the libs "
+                 "release board/component.toml pins)")
 
 
 def batch(cases):
@@ -241,7 +236,6 @@ def print_loops(cases):
 
 def main():
     RES.mkdir(exist_ok=True)
-    generic_model()
     args = sys.argv[1:]
     as_json = "--json" in args
     args = [a for a in args if a != "--json"]
@@ -249,6 +243,8 @@ def main():
     if not groups or any(g not in GROUPS for g in groups):
         print(__doc__)
         sys.exit(1)
+    if GENERIC_GROUPS & set(groups):
+        generic_model()
     rows = []
     for g in groups:
         cases = GROUPS[g]()

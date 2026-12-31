@@ -7,8 +7,9 @@
 # (parts/manifest.toml) and runs tools' odw-variant through hardware/consumes.py, at these tags. tools is pinned for
 # the schematic engine (odw sch generate, which reads hardware/main-board/schematic.toml), for tools' core/kicad
 # reader and for TestBoard, the base of the rule test boards (electronics/pcb/dru), which the board's scripts load
-# through hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag).
+# through hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag), and for odw sim, whose
+# checks.toml models from libs (source = "libs") need v0.5.30 or later.
 
 [consumes]
 libs = "v0.3.19"
-tools = "v0.5.28"
+tools = "v0.5.30"

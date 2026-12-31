@@ -58,7 +58,8 @@ def setting(core, p, facts):
                      [front + q["z"][0], front + q["z"][1]])
     hx, hy = s["inner"]
     return {"hard": hard, "soft": soft, "hx": hx, "hy": hy, "ri": p["corner_radius"] - 1.2 if "corner_radius" in p
-            else core_radius(p) - 1.2, "cover": s["cover"], "board_back": p["board"]["back"], "pbox": pbox}
+            else core_radius(p) - 1.2, "cover": s["cover"], "board_back": p["board"]["back"], "pbox": pbox,
+            "board_outline": p["board"]["outline"]}
 
 
 def core_radius(p):
@@ -179,6 +180,45 @@ def chamber(spk, ax, sgn, st, things, w, cl, step=0.25):
     return r
 
 
+def contact_site(ss, st, things, mc, grid=0.5):
+    """Where the module's springs meet the board: a window for the pads (their pitch along x or y) on bare board over
+    the module's footprint, `board_edge_mm` inside the board's outline, outside the keep-out areas, with a tower from the module's top to `clearance` below the
+    lowest thing over the window grown by `clearance`. The site whose springs are shortest, then nearest the module's
+    centre. None when no window fits."""
+    c = ss["contact"]
+    cl = ss["clearance_mm"]
+    n, pad, pitch = c["pads"], c["pad_mm"], c["pitch_mm"]
+    long_ = pad + (n - 1) * pitch
+    edge = c["board_edge_mm"]
+    best = None
+    for wx, wy in ((long_, pad), (pad, long_)):
+        x = mc[0]
+        while x + wx <= mc[3] + 1e-9:
+            y = mc[1]
+            while y + wy <= mc[4] + 1e-9:
+                win = [x, y, x + wx, y + wy]
+                bo = st["board_outline"]
+                if win[0] < bo[0] + edge or win[1] < bo[1] + edge or win[2] > bo[2] - edge or win[3] > bo[3] - edge or any(win[0] < k[2] and k[0] < win[2] and win[1] < k[3] and k[1] < win[3] for k in c["keepout"]):
+                    y += grid
+                    continue
+                col = [win[0], win[1], mc[5], win[2], win[3], st["board_back"]]
+                if any(_hit(col, b) for _, b in things):
+                    y += grid
+                    continue
+                g = [win[0] - cl, win[1] - cl, mc[5], win[2] + cl, win[3] + cl, st["board_back"]]
+                low = min([b[2] for _, b in things if _hit(g, b)] + [st["board_back"] + cl])
+                tower = max(mc[5], low - cl)
+                cand = {"window": [round(v, 3) for v in win], "tower_top": round(tower, 3),
+                        "spring_mm": round(st["board_back"] - tower, 3)}
+                d = abs((win[0] + win[2]) / 2 - (mc[0] + mc[3]) / 2) + abs((win[1] + win[3]) / 2 - (mc[1] + mc[4]) / 2)
+                k = (cand["spring_mm"], round(d, 3))
+                if best is None or k < best[0]:
+                    best = (k, cand)
+                y += grid
+            x += grid
+    return best[1] if best else None
+
+
 def evaluate(core, p, facts, st=None, refused=None):
     ss = core["speaker_search"]
     st = st or setting(core, p, facts)
@@ -217,11 +257,9 @@ def evaluate(core, p, facts, st=None, refused=None):
         room = chamber(spk, ax, sgn, st, things, w, cl)
         vbox = (math.prod(room[i + 3] - room[i] for i in range(3)) - math.prod(spk[i + 3] - spk[i] for i in range(3)))
         mc = [room[i] - w for i in range(3)] + [room[i + 3] + w for i in range(3)]
-        above = [b for _, b in things if all(b[i] < mc[i + 3] and mc[i] < b[i + 3] for i in (0, 1)) and b[2] >= mc[5]]
-        ceiling = min([b[2] for b in above] + [st["board_back"]])
-        bare = not [b for b in above if abs(b[2] - ceiling) < 1e-6]
-        gap = ceiling - mc[5]
-        springs = bare and gap <= ss["spring_reach_mm"] + 1e-9
+        site = contact_site(ss, st, things, mc)
+        springs = site is not None and site["spring_mm"] <= ss["spring_reach_mm"] + 1e-9
+        gap = site["spring_mm"] if site else None
         c = [(m[i] + m[i + 3]) / 2 for i in range(3)]
         ac = [(amp[i] + amp[i + 3]) / 2 for i in range(3)]
         rows.append({
@@ -233,7 +271,7 @@ def evaluate(core, p, facts, st=None, refused=None):
             "antenna_wall": round(st["hy"] - m[4], 1),
             "sensitive": round(min(_dist(m, b) for b in sens), 1),
             "amp_mm": round(abs(c[0] - ac[0]) + abs(c[1] - ac[1]), 1),
-            "connection": "springs" if springs else "flex or wires", "gap_to_board": round(gap, 2)})
+            "connection": "springs" if springs else "flex or wires", "gap_to_board": gap, "pads": site})
     return rows
 
 
@@ -260,6 +298,15 @@ def per_face(rows, rated):
     for r in sorted(rows, key=lambda r: key(r, rated)):
         seen.setdefault(r["face"], r)
     return seen
+
+
+def conn(r):
+    if not r["pads"]:
+        return r["connection"]
+    w = r["pads"]
+    return "%s: pads in x %.2f..%.2f, y %.2f..%.2f; tower to z %.2f, springs %.1f mm or longer" % (
+        r["connection"], w["window"][0], w["window"][2], w["window"][1], w["window"][3], w["tower_top"],
+        w["spring_mm"])
 
 
 def report(core, p, facts):
@@ -290,7 +337,7 @@ def report(core, p, facts):
         out.append("| %s | %s | %d | %s | %s | %s | %.2f | %.1f | %.1f | %.1f | %.1f | %.1f | %.1f | %s | %s |" % (
             names[k[0]]["name"], k[1], len(rs), why, " ".join("%.2f" % v for v in r["speaker"]),
             ", ".join(r["moved"]) or "none", r["back_cc"], r["mic"]["main"], r["mic"]["ambient"], r["radio"],
-            r["antenna_wall"], r["sensitive"], r["amp_mm"], r["connection"], names[k[0]]["note"]))
+            r["antenna_wall"], r["sensitive"], r["amp_mm"], conn(r), names[k[0]]["note"]))
     out.append("| faceplate | top centre | - | last resort | not searched | | | | | | | | | faceplate interface | %s |"
                % ss["faceplate_last_resort"])
     out += ["", "## Design for manufacturing and ingress, per mount", "",
@@ -304,7 +351,7 @@ def report(core, p, facts):
     for i, r in enumerate(best(rows, rated), 1):
         out.append("%d. %s, %s: speaker %s, chamber %s, back volume %.2f cm³, moved %s, %s." % (
             i, names[r["face"]]["name"], r["mount"], r["speaker"], r["chamber"], r["back_cc"],
-            ", ".join(r["moved"]) or "none", r["connection"]))
+            ", ".join(r["moved"]) or "none", conn(r)))
     return "\n".join(out) + "\n", rows
 
 

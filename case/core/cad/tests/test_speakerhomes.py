@@ -58,6 +58,19 @@ class Device(unittest.TestCase):
         self.assertEqual(best["moved"], [])
         self.assertGreaterEqual(best["back_cc"], rated)
 
+    def test_contacts_stay_out_of_the_analog_audio_area_and_on_the_board(self):
+        c = self.core["speaker_search"]["contact"]
+        bo = self.plan["board"]["outline"]
+        for r in self.rows:
+            if not r["pads"]:
+                continue
+            w = r["pads"]["window"]
+            for k in c["keepout"]:
+                self.assertFalse(w[0] < k[2] and k[0] < w[2] and w[1] < k[3] and k[1] < w[3])
+            self.assertTrue(bo[0] < w[0] and w[2] < bo[2] and bo[1] < w[1] and w[3] < bo[3])
+            col = [w[0], w[1], r["pads"]["tower_top"] - 0.01, w[2], w[3], self.plan["board"]["back"]]
+            self.assertFalse([n for n, b in self.st["hard"] if sh._hit(col, b)])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -171,4 +171,8 @@ faceplate_last_resort = "top centre of the faceplate, as a phone earpiece: chang
 # (assessment, provisional).
 dfm = [{ mount = "front", tooling_low = "slots machined or printed in the wall", tooling_high = "wall slots need a side action in the core's mould", assembly_low = "module dropped in, gasket to the wall by hand", assembly_high = "die-cut gasket and membrane placed by fixture", yield = "gasket compression against the wall", repair = "from the back, cover off; a module under board parts needs the board out", ingress = "membrane and gasket on the wall's inner face; land around the slots" },
        { mount = "duct", tooling_low = "one slit machined or printed", tooling_high = "one slit, side action", assembly_low = "module's duct to the slit with a gasket, by hand", assembly_high = "an enclosed side-port speaker box placed by fixture", yield = "duct gasket alignment; a narrow slit clogs with debris", repair = "from the back, cover off: the module sits on the back cover's side of the board", ingress = "membrane over the slit's inner face (land of 1 mm or more around 0.5 x 11 mm); acoustic loss UNVERIFIED" }]
-connection_springs_target = { box = [-27.4, -30.45, -21.3, -28.55], note = "bare back-side board next to U2403, two spring pads of 1.5 x 1.5 mm at 2.5 mm pitch" }
+# The speaker's contacts: springs from the module to two pads on the board's back, outside the analog audio area
+# (no class-D output beside the headphone path: AUDIO_ANALOG, x < -6.2 and y < -14, board floorplan). The pads lie on
+# bare board (no courtyard over them, no cable under them); a tower on the module carries the springs up to
+# `spring_reach_mm` from the board.
+contact = { pads = 2, pad_mm = 1.5, pitch_mm = 2.5, board_edge_mm = 0.5, keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }

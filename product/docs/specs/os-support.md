@@ -7,6 +7,22 @@
 
 What the T1's hardware needs from the image, beyond the generic Blackbird OS. Generic rules (mainline kernel, drivers through DKMS while upstream review runs) are Blackbird OS requirements; this document lists only the T1's parts.
 
+## Component services
+
+The part behind each class of Blackbird OS's component services (Blackbird [hardware support spec](https://github.com/opendap-project/blackbird/blob/main/device/docs/specs/hardware-support.md) §4) on the T1, from the [board BOM](../../../board/docs/specs/bom.md) lines (`board/hardware/bom/lines.toml`):
+
+| Class | T1 part | BOM line |
+|---|---|---|
+| DAC and output stage | Two CS43198 DACs (dual mono) and the board's output stage | 18 |
+| Display | The touch faceplate's ILI9488 panel through DRM | (faceplate) |
+| Controls | `gpio-keys` and the faceplate's HID (T1-020) | (faceplate) |
+| Battery and charging | BQ28Z610-R1 fuel gauge, BQ25798 charger | 42, 39 |
+| Status LED | LP5521 RGB LED driver, on the main board | 105 |
+| Haptics | DRV2605L haptic driver | 123 |
+| Key holder | SLB9673 TPM 2.0 | 122 |
+| NFC | NT3H2111 dynamic tag (no reader) | 125 |
+| Radios | IW612 Wi-Fi 6 and Bluetooth 5.4 module (Murata LBES5PL2EL) | 55 |
+
 ## Kernel modules
 
 DKMS modules ([Blackbird OS ADR 0007](https://github.com/opendap-project/blackbird/blob/main/os/docs/adr/0007-kernel-modules-through-dkms.md)):

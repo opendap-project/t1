@@ -5,6 +5,14 @@ Run from anywhere with Python 3.11 or later (KiCad 10 installed):
 
     python3 hardware/main-board/pcb/build.py            # board + placement-result.json
     python3 hardware/main-board/pcb/build.py --drc      # and KiCad's DRC with the composed rules
+    python3 hardware/main-board/pcb/build.py --incremental [--move REF,REF]   # keep the committed placement
+    python3 hardware/main-board/pcb/build.py --full     # place every part again by the search
+
+Placement mode: incremental (incremental.py) once the board has committed route data (ROUTE_DATA)
+or with --incremental: every part keeps its committed position except the parts the change touches
+(new, removed, or no longer legal where they stand, and those --move names); a part with no room
+stops the build with the smallest set of parts it would have to move. Otherwise, or with --full,
+the search places every part (placement variants below).
 
 Steps: export the netlist with kicad-cli; read every footprint's geometry with KiCad's Python
 (fpgeom.py); take part heights from the 3D models (heights.py); place (placement.py, plan.py);
@@ -33,6 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import incremental  # noqa: E402
 import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
 import checks  # noqa: E402
 import geometry as g  # noqa: E402
@@ -53,6 +62,9 @@ SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
 PCB = os.path.join(PROJECT, NAME + ".kicad_pcb")
 STACKUP = os.path.join(BOARD_REPO, "hardware", "stackup", "stackup-v3.toml")
 RESULT = os.path.join(HERE, "placement-result.json")
+# committed route data: its presence switches the build to incremental placement (an engineering
+# change after routing never re-places a zone)
+ROUTE_DATA = os.path.join(HERE, "..", "route")
 KICAD_CLI = kicadcli.cli() or "kicad-cli"
 KICAD_PY = os.environ.get("KICAD_PY", kicadcli.app() + "/Contents/Frameworks/Python.framework/Versions/Current/bin/python3")
 ISSUE_DATE = os.environ.get("T1_ISSUE_DATE", "2026-10-27")
@@ -170,6 +182,22 @@ def footprint_specs(nl, placed, geom):
 
 # ------------------------------------------------------------------ main
 
+def want_incremental() -> bool:
+    if "--full" in sys.argv:
+        return False
+    return "--incremental" in sys.argv or os.path.exists(ROUTE_DATA)
+
+
+def moves() -> list:
+    """--move REF,REF: parts the incremental placement places again."""
+    if "--move" not in sys.argv:
+        return []
+    i = sys.argv.index("--move")
+    if i + 1 >= len(sys.argv):
+        raise SystemExit("--move needs a comma-separated list of references")
+    return [r for r in sys.argv[i + 1].split(",") if r]
+
+
 def main():
     want_drc = "--drc" in sys.argv
     with tempfile.TemporaryDirectory() as tmp:
@@ -190,7 +218,18 @@ def main():
         # placement variants (placement.Placer.VARIANTS): the first with every part placed and every
         # capacitor within its bound, else the one with the fewest failures, then the fewest beyond
         best = None
-        for k, opts in enumerate(placement.Placer.VARIANTS):
+        report = None
+        if want_incremental():
+            with open(RESULT) as fh:
+                kept = json.load(fh)
+            k = kept["placement_variant"]["index"]
+            pl_ = placement.Placer(nl, geom, hts, placement.Placer.VARIANTS[k])
+            report = incremental.run(pl_, kept, placement.edge_rotations(nl, geom), move=moves())
+            print("incremental placement: %d kept, placed again %s, new %s, removed %s" % (
+                report["kept"], ", ".join("%s (%s)" % kv for kv in sorted(report["placed_again"].items())) or "none",
+                ", ".join(report["new"]) or "none", ", ".join(report["removed"]) or "none"))
+            best = ((len(pl_.failed), 0, 0), k, pl_, dict(pl_.placed), dict(pl_.failed))
+        for k, opts in enumerate(placement.Placer.VARIANTS if best is None else ()):
             pl_ = placement.Placer(nl, geom, hts, opts)
             pd_, fd_ = pl_.run(placement.edge_rotations(nl, geom))
             bad_ = [r for r in proximity.check(nl, pl_.pad_xy, set(pd_), placement.is_switch_node) if not r["ok"]]
@@ -300,6 +339,8 @@ def main():
         },
         "positions": {r: [p.x, p.y, p.rot, p.side, p.zone] for r, p in sorted(placed.items())},
         "placement_variant": {"index": variant, "options": placement.Placer.VARIANTS[variant]},
+        "signatures": incremental.signatures(placer),
+        "placement_mode": {"mode": "incremental", **report} if report else {"mode": "full"},
     }
     if want_drc:
         result["drc"] = drc()

@@ -630,14 +630,8 @@ class Placer:
 
     def place_part(self, ref, target=None, sides=None, zones=None, rots=(0, 90, 180, 270), grow=0.0):
         c = self.nl.components[ref]
-        zone = self.zone_of(c)
         if zones is None:
-            zones = [zone]
-            if ref.startswith("TP"):
-                own = set()
-                for n in c.nets:
-                    own |= self.net_zones.get(n, set())
-                zones = sorted((own or {zone}) - {"FACEPLATE"}) or [zone]
+            zones = self.zones_of(ref)
         sides = sides or self.allowed_sides(ref)
         target = target or self.target_of(ref)
         res = self.search(ref, target, sides, zones, rots, grow=grow)
@@ -648,6 +642,17 @@ class Placer:
         x, y, rot, s = res
         self.commit(ref, x, y, rot, s, zones[0] if len(zones) == 1 else self._zone_at(x, y, s, zones), zones)
         return True
+
+    def zones_of(self, ref):
+        """The zones a part may stand in: its block's, or for a test pad its nets' zones."""
+        c = self.nl.components[ref]
+        zone = self.zone_of(c)
+        if not ref.startswith("TP"):
+            return [zone]
+        own = set()
+        for n in c.nets:
+            own |= self.net_zones.get(n, set())
+        return sorted((own or {zone}) - {"FACEPLATE"}) or [zone]
 
     def _zone_at(self, x, y, side, zones):
         for z in zones:

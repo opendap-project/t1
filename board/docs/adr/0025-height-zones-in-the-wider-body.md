@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2026-10-27).
 - **Supersedes:** [ADR 0016](0016-front-side-height-under-the-display.md)
+- **Amended by:** [ADR 0035](0035-the-speaker-in-its-own-box-under-the-jacks.md) (2026-12-31): item 3's speaker shelf is replaced by the speaker in its own case box under the jacks; PCB-Z-09 is withdrawn.
 - **Date:** 2026-10-27
 - **Basis:** [t1 ADR 0006](../../../product/docs/adr/0006-body-at-the-maximum-width.md) (body at the T1-031 maximum); the board-area result below; T1-040 (audio parts change only after measurement); BRD-038 (microSD); T1-016 (speaker at the bottom edge, right).
 

@@ -9,5 +9,5 @@ files:
   - path: t1-case-core.step
     domain: mechanics
 mechanics:
-  mass_g: 12.2
-  center_of_gravity_mm: [0.327, 1.051, 0.426]
+  mass_g: 12.1
+  center_of_gravity_mm: [0.251, 1.381, 0.425]

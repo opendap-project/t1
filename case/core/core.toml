@@ -58,7 +58,10 @@ candidate_reliefs = [{ id = "radio-lid", box = [-24.1, 26.7, -9.8, 38.8], depth_
 pack_reliefs_source = "CB-06"
 
 # The speaker shelf (CB-05): the floor's plane, over the shelf footprint, with a window at each spring-contact pad.
+# The S9 speaker shelf (board ADR 0025 item 3): replaced by the speaker box (board ADR 0035), no longer built. The
+# HAT route and candidate studies (hatroute.py, hatposes.py) still read it, as the layout ADR 0035 was decided from.
 [shelf]
+built = false
 footprint = [6.0, -45.0, 21.0, -34.0]
 footprint_source = "CB-05"
 pads = [[10.5, -39.5], [16.5, -39.5]]
@@ -134,20 +137,21 @@ speaker_height_mm = 2.7
 speaker_height_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 11 x 2.5 mm, tolerance +-0.2 mm"
 
 # The speaker's homes in the whole device (speakerhomes.py): every pose of the speaker module, scored. The speaker
-# module may move anywhere it serves best (maintainers, 2026-12-31); the outline is today's part, the data sheet's
-# maximum. Values marked provisional are the search's assumptions, not decisions.
+# module may move anywhere it serves best (maintainers, 2026-12-31); the outline is the chosen part's (board ADR 0035),
+# at its maximum. Values marked provisional are the search's assumptions, not decisions.
 [speaker_search]
-outline_mm = [15.0, 11.0, 2.5]
+outline_mm = [20.0, 14.0, 3.7]
 outline_tol_mm = 0.2
-outline_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 11 x 2.5 mm, +-0.2 mm"
+outline_source = "Same Sky CMS-20143-158 data sheet (board ADR 0035): 20 x 14 x 3.7 mm; tolerance UNVERIFIED, 0.2 mm assumed"
 rated_box_cc = 1.0
-rated_box_source = "data sheet rev 1.06: rated in a 1 cc box"
+rated_box_source = "CMS-20143-158 data sheet: rated in a 1 cc box"
 gasket_mm = 0.3
 wall_mm = 0.8
 clearance_mm = 0.2
 spring_reach_mm = 2.0
 duct_front_gap_mm = 0.5
-assumptions_status = "provisional: gasket, module wall, clearance, spring reach and a side-firing module's front gap"
+duct_floor_mm = 1.6
+assumptions_status = "provisional: gasket, module wall, clearance, spring reach, a side-firing module's front gap and its floor under the duct (0.8 mm wall and 0.8 mm more, so the port's membrane has a land of 1 mm or more below the slit)"
 step_mm = 1.0
 # the HAT cable: J4701 today, and the nearest centre whose 22.7 mm cable clears the USB-C (hatposes search)
 cables = [{ id = "today", at = [12.975, -31.0], exit = "-y", width = 22.7, r = 4.2 },
@@ -176,3 +180,17 @@ dfm = [{ mount = "front", tooling_low = "slots machined or printed in the wall",
 # bare board (no courtyard over them, no cable under them); a tower on the module carries the springs up to
 # `spring_reach_mm` from the board. With board_pads set, a home is checked against those pads only.
 contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_pads = [[-4.3, -35.6], [-1.8, -35.6]], board_pads_source = "the board placement: TP5501, TP5502 moved there (1.2 mm pads, their courtyards clear of J4601 and D701)", keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }
+
+# The speaker (board ADR 0035): the CMS-20143-158 in the T1 speaker box, a separate part clipped into the core at the
+# bottom-left corner, under the 3.5 mm and 4.4 mm jacks. The speaker lies flat, front down over a 0.5 mm front gap
+# ducted to a slit through the bottom wall; the box's back chamber runs right under the USB-C; a tower at its right
+# end carries the box's two contacts up to the board's pads (TP5501, TP5502). The values are speakerhomes.py's home
+# for the chosen part ([speaker_search]); a test keeps them equal.
+[speaker]
+box = [-27.55, -46.0, -10.55, 1.25, -28.75, -3.05]
+speaker = [-26.25, -46.0, -9.0, -6.05, -31.8, -4.6]
+back_volume_cc = 1.378
+slit = { x = [-24.15, -8.15], z = [-9.0, -8.5], status = "provisional: length; height is the front gap" }
+membrane_land_mm = 1.0
+tower = [-4.9, -36.2, -1.2, -35.0]
+status = "the box's contacts, clips and front gasket open (board ADR 0035)"

@@ -93,14 +93,18 @@ def plan(core, env, facts):
     pocket = core["floor"]["pocket"]
     feats.append({"id": "floor", "kind": "box", "op": "add", "box": _box(-hx, pocket[1], hx, pocket[3]),
                   "z": [floor_bot, floor_top]})
-    # speaker shelf (CB-05) in the floor's plane, carried to the bottom wall
     s = core["shelf"]
-    fp = s["footprint"]
-    feats.append({"id": "shelf", "kind": "box", "op": "add", "box": _box(fp[0], -hy, fp[2], fp[3]),
-                  "z": [floor_bot, floor_top]})
-    for i, p in enumerate(s["pads"]):
-        feats.append({"id": "shelf-pad-%d" % (i + 1), "kind": "cyl", "op": "cut", "at": [_r(p[0]), _r(p[1])],
-                      "r": _r(s["pad_window_mm"] / 2), "z": [floor_bot, floor_top]})
+    if s.get("built", True):                            # the S9 shelf (CB-05 before board ADR 0035)
+        fp = s["footprint"]
+        feats.append({"id": "shelf", "kind": "box", "op": "add", "box": _box(fp[0], -hy, fp[2], fp[3]),
+                      "z": [floor_bot, floor_top]})
+        for i, p in enumerate(s["pads"]):
+            feats.append({"id": "shelf-pad-%d" % (i + 1), "kind": "cyl", "op": "cut", "at": [_r(p[0]), _r(p[1])],
+                          "r": _r(s["pad_window_mm"] / 2), "z": [floor_bot, floor_top]})
+    if "speaker" in core:                               # board ADR 0035: the speaker box's port through the bottom wall
+        sl = core["speaker"]["slit"]
+        feats.append({"id": "speaker-slit", "kind": "box", "op": "cut",
+                      "box": [_r(sl["x"][0]), _r(-hy - 1.21), _r(sl["x"][1]), _r(-hy + 0.01)], "z": list(sl["z"])})
 
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]

@@ -19,7 +19,7 @@ Product requirements (PRD) for the OpenDAP T1. Component requirements live in ea
 | T1-013 | The device footprint shall be approximately that of a credit card (ISO/IEC 7810 ID-1: 85.60 × 53.98 mm). | must | Withdrawn (replaced by T1-031 (maximum) and T1-032 (ideal)) |
 | T1-014 | The left edge shall carry the **Action**, **Volume +** and **Volume −** buttons. | must | Confirmed |
 | T1-015 | The right edge shall carry the **Main / Power** button. | must | Confirmed |
-| T1-016 | The bottom edge shall carry, from left to right: a 3.5 mm jack, a 4.4 mm jack, a USB-C port (centered) and the integrated mono speaker (right side). | must | Confirmed |
+| T1-016 | The bottom edge shall carry, from left to right: a 3.5 mm jack, a 4.4 mm jack and a USB-C port (centered). The integrated mono speaker shall be audible and unobstructed in use, ported through the bottom, top or left wall, or through the faceplate's top centre only when no wall can take it. | must | Confirmed |
 | T1-017 | The Commercial edition should reach at least IP65, or the ingress protection standard of its product category. | should | Draft |
 | T1-018 | The faceplate interface (`docs/specs/faceplate-interface.md`) shall define: flat-cable connector pinout, dimensions and anchoring with screws. | must | Confirmed |
 | T1-019 | Faceplates are not meant to be swapped regularly. | must | Confirmed |
@@ -97,6 +97,7 @@ Product requirements (PRD) for the OpenDAP T1. Component requirements live in ea
 
 ## Context
 
+- T1-016 (amended 2026-12-31, maintainers): the speaker left its fixed place at the bottom edge's right end when the HAT flat cable needed that corner. Its intent stays an audible, unobstructed speaker; the homes allowed are the bottom, top and left walls, and the faceplate's top centre as a last resort. It is ported through the bottom wall, under the jacks, in its own box ([board ADR 0035](../../../board/docs/adr/0035-the-speaker-in-its-own-box-under-the-jacks.md)).
 - T1-077: for board area, the NFC reader (PN7160) is not on the main board in any model; the NFC dynamic tag stays ([board feature blocks](../../../board/docs/specs/feature-blocks.md) #41, #42).
 - Body size: the T1 body is at the T1-031 maximum, 62.5 × 95.0 × 25.0 mm ([ADR 0006](../adr/0006-body-at-the-maximum-width.md), superseding ADR 0003), because the main board with its real parts needed 111 % of its area in the 59.5 × 94.3 mm body and only removing every should block would have fitted it. T1-031, T1-032 and T1-033 stay as written: T1-031 is met with no margin; **T1-032's card-size ideal is not met** (62.5 mm wide against about 54 mm) and **T1-033's proportion is 1.52** against the card's 1.59. The growth is reversed when area is freed (routing room, later parts, a thinner stack).
 - T1-038 is a viability test: a made-to-order part is accepted when a small independent project can obtain, document and learn it, and rejected when it needs an industrial barrier. Decisions taken under the earlier, stricter rule keep their other reasons; they are re-checked when their component is next revised.

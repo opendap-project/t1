@@ -105,7 +105,7 @@ def poses(core, st):
                     dims = [0, 0, 0]
                     dims[2], dims[ax], dims[others[0]] = t + ss["duct_front_gap_mm"], da, db
                     f0 = hi[ax] - g - da if sgn > 0 else lo[ax] + g
-                    z0 = lo[2] + w
+                    z0 = lo[2] + ss.get("duct_floor_mm", w)
                     u0 = lo[others[0]] + w
                     while u0 + dims[others[0]] + w <= hi[others[0]] + 1e-9:
                         lo3 = [0, 0, 0]

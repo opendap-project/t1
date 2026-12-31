@@ -74,3 +74,35 @@ class Device(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Chosen(unittest.TestCase):
+    """core.toml [speaker] (board ADR 0035) is the tool's home for the chosen part."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core, env, cls.facts = plan.inputs()
+        cls.plan = plan.plan(cls.core, env, cls.facts)
+        cls.st = sh.setting(cls.core, cls.plan, cls.facts)
+        rated = cls.core["speaker_search"]["rated_box_cc"]
+        cls.home = sh.best(sh.evaluate(cls.core, cls.plan, cls.facts, cls.st), rated, n=1)[0]
+        cls.sp = cls.core["speaker"]
+
+    def test_speaker_and_box_are_the_tools(self):
+        self.assertEqual(self.sp["speaker"], self.home["speaker"])
+        w = self.core["speaker_search"]["wall_mm"]
+        box = [round(v - w, 3) for v in self.home["chamber"][:3]] + [round(v + w, 3) for v in self.home["chamber"][3:]]
+        box[1] = self.home["speaker"][1]                  # open at its front, against the bottom wall
+        self.assertEqual(self.sp["box"], box)
+        self.assertAlmostEqual(self.sp["back_volume_cc"], self.home["back_cc"], places=3)
+        self.assertEqual(self.sp["tower"], self.home["pads"]["window"])
+
+    def test_box_meets_nothing_hard(self):
+        self.assertFalse([n for n, b in self.st["hard"] if sh._hit(self.sp["box"], b)])
+
+    def test_slit_has_its_membrane_land_and_faces_the_speaker(self):
+        sl, s = self.sp["slit"], self.sp["speaker"]
+        self.assertGreaterEqual(sl["z"][0] - self.st["cover"], self.sp["membrane_land_mm"])
+        self.assertTrue(s[0] + self.sp["membrane_land_mm"] <= sl["x"][0] and sl["x"][1] <= s[3] -
+                        self.sp["membrane_land_mm"])
+        self.assertIn("speaker-slit", {f["id"] for f in self.plan["features"]})

@@ -15,7 +15,7 @@ Coordinates are in the T1 system (T1-021: origin at the device centre, x across 
 | CB-02 | Keep its walls at 1.2 mm on all four sides | Cavity 60.1 × 92.6 mm | Defined (stiffness, drop and the antenna windows of board ADR 0018 are checked on the case) | PCB-M-02 |
 | CB-03 | Hold the board with 0.5 mm clearance per side | Board outline 59.1 × 91.6 mm, centred; ISO 2768-m ±0.3 mm on the case plus ±0.1 mm on the outline | Clearance **UNVERIFIED** | PCB-M-02, M-03 |
 | CB-04 | Keep the battery pocket where it is | Pocket footprint on the board x −25.65 to 25.65, y −28.55 to 38.55; back bands 17.75 mm (bottom) and 7.75 mm (top) from the inner wall | Defined | PCB-Z-01, Z-02 |
-| CB-05 | Carry the speaker on a shelf above the board's bottom band, right of the USB-C | Shelf footprint x 6.0 to 21.0, y −45.0 to −34.0 (the speaker's 15 × 11 mm outline, BOM v1 line 33); board parts under it up to 1.5 mm until the case sets the shelf clearance; the speaker keeps its acoustic volume and reaches the board's spring-contact pads TP5501 (10.5, −39.5) and TP5502 (16.5, −39.5), or a flex the case routes | Clearance, pad spacing and the contact path **UNVERIFIED** | PCB-Z-09, PCB-M-05 |
+| CB-05 | Carry the speaker box (board ADR 0035) under the 3.5 mm and 4.4 mm jacks, ported through the bottom wall, and leave its contacts their two board pads | Box envelope x −27.55 to 1.25, y −46.0 to −28.75, z −10.55 to −3.05 (CASE-012 frame), clipped into the core, its own floor and walls; port slit x −24.15 to −8.15, z −9.0 to −8.5 through the bottom wall, with a membrane land of 1 mm or more; the box's tower at x −4.9 to −1.2, y −36.2 to −35.0 carries two spring contacts to pads TP5501 (−4.30, −35.60) and TP5502 (−1.80, −35.60), 1.2 × 1.2 mm | Box contacts, clips and front gasket **UNVERIFIED** until the box is designed | PCB-M-05 |
 | CB-06 | Relieve the pocket floor and the pack at the 4.4 mm jack J4001 | Volume x −16.64 to −6.45, y −28.55 to −23.75 (4.79 mm into the pocket footprint), 6.5 mm above the board's back; the jack's mouth at the bottom wall | Defined (no catalog 4.4 mm jack fits 1.5 mm) | PCB-Z-06 |
 | CB-07 | Relieve the pocket floor at the microSD socket J6201 (DM3AT push-push) | Volume x 5.62 to 21.38, y 27.53 to 38.55 (11.02 mm into the pocket footprint), 1.68 mm above the board's back (0.18 mm over PCB-Z-01); the card enters along +y through the top wall and travels with the push-push mechanism | Defined | PCB-Z-07 |
 | CB-08 | Keep a side strip along the pocket's long edges at the side buttons | Left x −29.59 to −25.70 over y 21.50 to 39.72 (Action, Vol+, Vol−; board placement v1.9, all four on the PTS815 land), right x 25.70 to 29.59 over y 26.50 to 32.50 (Main); 2.7 mm (PTS815, 2.5 ± 0.2 mm) high; the courtyards end 0.15 mm outside the pocket footprint; the Action button's deeper travel (T1-022) is the cap's free travel before the switch, so the strip carries the case tolerance; actuators face the side walls | Positions **UNVERIFIED** (controls spec §1.4) | PCB-Z-08 |
@@ -46,10 +46,10 @@ The body's envelope, walls and thickness stack are the record [`product/records/
 ## 2. Checks
 
 - **CHK (3D):** the case STEP against the board's STEP export: every board part inside its height zone or inside a relief of §1. The case publishes no export yet (`case/export/` is empty).
-- **REV:** shelf clearance and speaker contacts (CB-05), the side strips' tolerance (CB-08), the boss positions (CB-09).
+- **REV:** the speaker box's contacts and port (CB-05), the side strips' tolerance (CB-08), the boss positions (CB-09).
 
 ## 3. Open items
 
-1. Shelf clearance, speaker contact path and the speaker's acoustic volume (CB-05).
+1. The speaker box's contacts, clips, front gasket and port membrane (CB-05); its back volume is 1.38 cm³ against the speaker's 1 cm³ rating box.
 2. Corner radii of the board outline (CRAFT-35) and the boss positions (CB-09).
 3. The antenna windows on a 1.2 mm wall (board ADR 0018, PCB-R-07).

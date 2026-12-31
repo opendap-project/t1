@@ -157,7 +157,7 @@ enforced_by = ["CHK"]
 [[constraint]]
 id = "PCB-Z-02"
 section = "2"
-title = "Back, bottom band (jacks, USB-C, speaker shelf) 17.75 mm and top band (microSD, antenna feed) 7.75 mm from the inner wall"
+title = "Back, bottom band (jacks, USB-C) 17.75 mm and top band (microSD, antenna feed) 7.75 mm from the inner wall"
 enforced_by = ["CHK"]
 
 [[constraint]]
@@ -203,9 +203,8 @@ open = [5]
 [[constraint]]
 id = "PCB-Z-09"
 section = "2"
-title = "Case interface (decided, ADR 0025): the speaker on a case shelf above the bottom band"
+title = "Withdrawn (ADR 0035, amending ADR 0025): the speaker is in its own case box under the jacks; the bottom band keeps PCB-Z-02's 14.2 mm"
 enforced_by = ["CHK", "case"]
-open = [5]
 
 [[constraint]]
 id = "PCB-S-01"

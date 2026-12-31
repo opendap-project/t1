@@ -11062,7 +11062,7 @@
    "footprint": "hirose:Hirose_U.FL-R-SMT-1_Vertical",
    "height": 1.25,
    "height_source": "3D model",
-   "mpn": "U.FL-R-SMT-1",
+   "mpn": "U.FL-R-SMT-1(10)",
    "ref": "J5201",
    "rotation": 0.0,
    "side": "back",
@@ -11087,7 +11087,7 @@
    "footprint": "hirose:Hirose_U.FL-R-SMT-1_Vertical",
    "height": 1.25,
    "height_source": "3D model",
-   "mpn": "U.FL-R-SMT-1",
+   "mpn": "U.FL-R-SMT-1(10)",
    "ref": "J5202",
    "rotation": 0.0,
    "side": "back",
@@ -11112,7 +11112,7 @@
    "footprint": "hirose:Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal",
    "height": 1.0,
    "height_source": "FH35C: 0.9 +- 0.1 mm (PCB-Z-03, ADR 0016)",
-   "mpn": "FH35C-51S-0.3SHW",
+   "mpn": "FH35C-51S-0.3SHW(50)",
    "ref": "J5301",
    "rotation": 0.0,
    "side": "front",
@@ -23591,11 +23591,11 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "6edcd9cb353a087c3a61bb4a870be6ba544ed60003998245d2f0db8098b71834"
+  "sha256": "4f6de3a304cf991798653d8201fed6fa2ca9ec7c017c8637c2abe1a57620832d"
  },
  "step": {
   "back_face_z": -0.055,
-  "board_sha256": "6edcd9cb353a087c3a61bb4a870be6ba544ed60003998245d2f0db8098b71834",
+  "board_sha256": "4f6de3a304cf991798653d8201fed6fa2ca9ec7c017c8637c2abe1a57620832d",
   "body_z": [
    0.0,
    0.936

@@ -61,8 +61,8 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | GT-3321667P-01 | GT-3321667P-01 | G-Switch | `g-switch:G_Switch_GT-3321667P-01_Jack_4.4mm_5Pole_Horizontal` | 31 | `blk.jack-bal` | yes | J4001 |
 | 1 | USB4105-GF-A | USB4105-GF-A | GCT | `gct:GCT_USB4105-GF-A_USB-C_Receptacle_USB2.0_Horizontal` | 61 | `blk.usb-c` | yes | J4601 |
 | 1 | DF40C-50DS-0.4V(51) | DF40C-50DS-0.4V(51) | Hirose | `hirose:Hirose_DF40C-50DS-0.4V_2x25_P0.4mm_Vertical` | 66 | `blk.hat-signals` | yes | J4701 |
-| 2 | U.FL-R-SMT-1 | U.FL-R-SMT-1 | Hirose | `hirose:Hirose_U.FL-R-SMT-1_Vertical` | 56 | `blk.antennas` | yes | J5201 J5202 |
-| 1 | FH35C-51S-0.3SHW | FH35C-51S-0.3SHW | Hirose | `hirose:Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal` | 71 | `blk.fp-connector` | yes | J5301 |
+| 2 | U.FL-R-SMT-1 | U.FL-R-SMT-1(10) | Hirose | `hirose:Hirose_U.FL-R-SMT-1_Vertical` | 56 | `blk.antennas` | yes | J5201 J5202 |
+| 1 | FH35C-51S-0.3SHW | FH35C-51S-0.3SHW(50) | Hirose | `hirose:Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal` | 71 | `blk.fp-connector` | yes | J5301 |
 | 1 | DM3AT-SF-PEJM5 | DM3AT-SF-PEJM5 | Hirose | `hirose:Hirose_DM3AT-SF-PEJM5_microSD_PushPush_Top` | 11 | `blk.microsd` | yes | J6201 |
 | 2 | 1 µH | XGL4015-102MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 40, 92 | `blk.charger`, `blk.pwr-5v1` | yes | L601 L4401 |
 | 1 | 1.5 µH | XGL4020-152MEC | Coilcraft | `T1_Main_Board:L_Coilcraft_XxL4020` | 114 | `blk.pwr-vsys-lv` | yes | L901 |

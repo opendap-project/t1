@@ -57,7 +57,7 @@ def draw_connector(s, variants):
         g = Group(s, "FH35C-51S-0.3SHW, contacts per pinout v2 §8.2 (BOM v1 line 71)")
         gnd = [k for k, v in pins.items() if v == "GND"]
         u = ic(s, "hirose", "FH35C-51S-0.3SHW", 101.6, 101.6, {**pins, **{k: "" for k in gnd}}, prefix="J",
-               extra={"Constraints": "PCB-I-04"})
+               extra={"Constraints": "PCB-I-04", "MPN": "FH35C-51S-0.3SHW(50)"})
         left = [k for k in gnd if u.out(u.pin(k))[0] < 0]
         right = [k for k in gnd if u.out(u.pin(k))[0] > 0]
         side_collector(s, u, left, "GND", 25.4)

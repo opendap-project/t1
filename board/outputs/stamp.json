@@ -6,7 +6,7 @@
    "inputs": {
     "${ODAP_LIBS_DIR}/kicad/colour-themes/opendap.json": "c5b1b9a8774a893e64ad6d0bcf4d9edde829d280883482a68262712489f9d080",
     "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks": "013c8148b3539627b41840bc7bcf30aac0e42814670a2004f33825be393ecfe7",
-    "hardware/main-board/antennas.kicad_sch": "cc0fefdd1d30fa76e90e2cbf1e87905902c3770ac3324fb88da0c814461a08da",
+    "hardware/main-board/antennas.kicad_sch": "d1a6df6910ad9c3c32d26ea27354d143cbc0b4e5cb7e1f64c3ddd08069d92678",
     "hardware/main-board/audio/audio-supply.kicad_sch": "6411006d1ad26eb3153fd7fe89dfe4b3c96e04e8b483e2621c75e6ec0f2bbe5c",
     "hardware/main-board/audio/audio.kicad_sch": "f3acb84981c03f9d561e75378aa3e6f62df9c55e2d55a1d6e8e7e8115b365e71",
     "hardware/main-board/audio/dac-l.kicad_sch": "78cb3dbcdc064bdd35a9735102177343476ed489c1f0885a5f1240d7e24978b0",
@@ -30,7 +30,7 @@
     "hardware/main-board/debug.kicad_sch": "2d03e4d4836e8666acbf05be886b19eecfa89414537451c4a8d5616a97b4ce2d",
     "hardware/main-board/emmc.kicad_sch": "f57bacf39888329e756e2b62c3485a25527b9eae3668b8207d5e015a3a1ea216",
     "hardware/main-board/fp-backlight.kicad_sch": "d9564f425d627a871aefec13b90dc5903cf59ac88a25fc6940755b4b80495ff6",
-    "hardware/main-board/fp-connector.kicad_sch": "e94f84a8f8cd07058fe882e7f84a95d63a7314d988cca7ce56502ca5dbb14b79",
+    "hardware/main-board/fp-connector.kicad_sch": "20360555ecf36d7cac01cebbaac652ed630afdb657f3101c02fa473f1e9cc6ee",
     "hardware/main-board/fp-controls.kicad_sch": "f16bfc89e1abbaa21e11ff9e3efb590466bfe7b7dae3835d30fc66b68a11b457",
     "hardware/main-board/fp-display.kicad_sch": "f1dcab8c8117fbd7914a63a6d8ded38ffeaf49a2b875fb7c3385349a0bfb5049",
     "hardware/main-board/gauge.kicad_sch": "107a8c39e1b2de8121046b5680193d3c0efdab7da981aa65909a55b8c78c1c47",
@@ -80,7 +80,7 @@
    "name": "t1-main-board",
    "options": "eb9bf9ddfdaebdc63fb1605377f5fc176577f5985b8076737bdb09a8bd4faa6d",
    "outputs": {
-    "t1-main-board/schematic.pdf": "8e79c5febaab74667dc68aafcd1d1130207914219ce3d3fb70cddb3128946167",
+    "t1-main-board/schematic.pdf": "21188357bcc7b146115b2af4f65bc492290daedcf882daf3640854679f4178f9",
     "t1-main-board/schematic/3-3-v-system-rail.svg": "2bb6d4f91396c68a98796e5312719d0590c9683b7b101f6a1c845a479a71823f",
     "t1-main-board/schematic/3-5-mm-headphone-jack.svg": "2ec6b92217f975a93ccec24838516c0742a01f4fa2a1bfd25ccbd685d112ad22",
     "t1-main-board/schematic/3-8-v-pre-regulator.svg": "283fff648ed7f717549ad09e8b371a1e338817a518f0545b01ee0e213aa90a04",
@@ -245,7 +245,7 @@
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL1206.step": "97e25e99828b2fda311c5b3ade2631da866c8b7c4945e7f3bc62f8421ef080bb",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2010.step": "c5f192e5d7884c5d28390e3d959f2db9c66f749aea7b67e9733b9885da8a76aa",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2512.step": "4f3cb0bdf876bba43d6d6341fbd6a2fce724ce611f7e22dd432baa5a2db4e0c1",
-    "hardware/main-board/t1-main-board.kicad_pcb": "6edcd9cb353a087c3a61bb4a870be6ba544ed60003998245d2f0db8098b71834",
+    "hardware/main-board/t1-main-board.kicad_pcb": "4f6de3a304cf991798653d8201fed6fa2ca9ec7c017c8637c2abe1a57620832d",
     "hardware/main-board/t1-main-board.kicad_pro": "df44b640221873d21ad9507eac54fb4d111fd603cf290ea7293754adddb2fbbe"
    },
    "name": "t1-main-board-pcb",

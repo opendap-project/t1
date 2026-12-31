@@ -115,7 +115,7 @@ qty = "1"
 status = "Decided (ADR 0022)"
 driver = "none (rkbin DDR blob ≥ v1.26)"
 second_source = "**CXMT CXDB5CBAM-MA-B** on the same land (one die per channel, one rank, RK3566 T/A): fitted after one qualification build (DDR blob training log, a long memory test). Same-land grades: WT:C accepted; AAT:C for prototypes once its automotive data sheet confirms the FW package (**UNVERIFIED**)"
-notes = "Rockchip *DDR SDRAM Support List* Ver 2.65 lists IT:C T/A on RK3566 (p. 20). VDD1 1.70–1.95 V, VDD2 1.06–1.17 V, VDDQ 0.57–0.65 V, −40 to +95 °C (z42n Rev. C pp. 1, 4, 21–22, 26, 43). Board rails inside the windows: vcc_ddr 1.083–1.143 V worst case (line 49), vcc0v6_ddr 0.591–0.609 V (TPS7A1006 ± 1.5 %), vcc1v8_ddr 1.79 V nominal at 100 mA through the 0.1 Ω link of line 132 (the LDO8 output tolerance is **UNVERIFIED**; power tree §4.8). **Single rank:** the RK3566 CS1, CKE1 and ODT1_CA outputs of both channels are not connected (pinout v1), and ball A8 gets no resistor; one ZQ resistor, 240 Ω ± 1 % from ball A5 to VDDQ. The land takes single-rank parts only; a dual-rank part would need a new decision. **Land:** libs `kicad/` `Micron:LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD`, one land for both makers, NSMD pads **0.30 mm**, sized for both ball diameters (Micron 0.436 mm, CXMT 0.31 mm), so the DRAM fan-out is checked against the DRU (0.35 mm copper gap, 0.25 mm mask web at the 0.65 mm pitch). **Height:** 1.0 ± 0.1 mm (1.10 mm in Micron's part chart), to check against the case's back clearance"
+notes = "Rockchip *DDR SDRAM Support List* Ver 2.65 lists IT:C T/A on RK3566 (p. 20). VDD1 1.70–1.95 V, VDD2 1.06–1.17 V, VDDQ 0.57–0.65 V, −40 to +95 °C (z42n Rev. C pp. 1, 4, 21–22, 26, 43). Board rails inside the windows: vcc_ddr 1.083–1.143 V worst case (line 49), vcc0v6_ddr 0.591–0.609 V (TPS7A1006 ± 1.5 %), vcc1v8_ddr 1.79 V nominal at 100 mA through the 0.1 Ω link of line 132 (the LDO8 output tolerance is **UNVERIFIED**; power tree §4.8). **Single rank:** the RK3566 CS1, CKE1 and ODT1_CA outputs of both channels are not connected (pinout v1), and ball A8 gets no resistor; one ZQ resistor, 240 Ω ± 1 % from ball A5 to VDDQ. The land takes single-rank parts only; a dual-rank part would need a new decision. **Land:** libs `kicad/` `Micron:LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD`, one land for both makers, NSMD pads **0.30 mm**, sized for both ball diameters (Micron 0.436 mm, CXMT 0.31 mm), so the DRAM fan-out is checked against the DRU (0.35 mm copper gap, 0.25 mm mask web at the 0.65 mm pitch). **Height:** 1.0 ± 0.1 mm (1.10 mm in Micron's part chart), to check against the case's back clearance Sourcing check 2026-12-31: IT:C short of a 1,000 build at the authorized channels read; the stocked matches are other grades (AAT, AIT, AUT) or die B, other parts. Authorized quotes before the prototype order."
 mpns = ["MT53E1G32D2FW-046 IT:C"]
 
 [[line]]
@@ -219,7 +219,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "SC-32S 12.5 pF; Epson FC-135"
-notes = "Load capacitance to match the RK809 oscillator (**UNVERIFIED**)"
+notes = "Load capacitance to match the RK809 oscillator (**UNVERIFIED**) Sourcing check 2026-12-31: the channels list the 7 pF, 20 ppm part as SC32S-7PF20PPM; neither the SC-32S leaflet nor its data sheet gives an ordering code, so the code is **UNVERIFIED** and the BOM keeps the description the libs record lists as orderable."
 mpns = ["SC-32S 32.768kHz 20ppm 7pF"]
 
 [[line]]
@@ -323,7 +323,7 @@ qty = "1"
 status = "Proposed (ADR 0015)"
 driver = "none"
 second_source = "onsemi MBRM120LT1G"
-notes = "288 mA average (full-scale sine, [output-stage simulation](../../studies/spice/output-stage/README.md)) = 29 % of 1 A; the boost diode sees ≤ 7 V reverse. Ratings from the MPN and listing (datasheet not downloaded, HTTP 403)"
+notes = "288 mA average (full-scale sine, [output-stage simulation](../../studies/spice/output-stage/README.md)) = 29 % of 1 A; the boost diode sees ≤ 7 V reverse. Ratings from the MPN and listing (datasheet not downloaded, HTTP 403) Sourcing check 2026-12-31: the channels list the part as PMEG2010AEH,115; Nexperia's packing table is not in the v.5 data sheet and its site refuses automated clients, so the packing code is **UNVERIFIED** and the BOM keeps the type number."
 mpns = ["PMEG2010AEH"]
 
 [[line]]
@@ -336,7 +336,7 @@ qty = "2"
 status = "Proposed (ADR 0012, ADR 0015)"
 driver = "none"
 second_source = "None recorded in the same footprint"
-notes = "LT3045 Rev. D, paralleled as the datasheet describes (p. 21, Figure 7): SET pins tied, RSET 2 × 60.4 kΩ (200 µA × 30.2 kΩ = 6.04 V), CSET 2 × 0.47 µF (tSS ≈ 65 ms), IN tied, each OUT through a **20 mΩ ballast** (PCB trace, per the datasheet; better than 20 % sharing at full load). **RILIM 523 Ω per device** → 287 mA nominal, 258–315 mA (est. ±10 %); pair limit **516–631 mA** against the 457 mA design peak (OPA1622 clip point, +13 %) ([output-stage simulation](../../studies/spice/output-stage/README.md), lines 109–110). Per device: 165 mA continuous (33 % of 500 mA), 315 mA at the maximum trip (63 %). Headroom at the peak, worst corner: 0.50 V against ≤ 350 mV maximum dropout (+0.15 V, §5.4). ≈ 0.20–0.25 W per device → +7 to +9 °C (θJA 34 °C/W). Noise falls by √2. Exposed pad = GND. EN/UV 1.24 V threshold, driven by `HPA_LDO_EN`"
+notes = "LT3045 Rev. D, paralleled as the datasheet describes (p. 21, Figure 7): SET pins tied, RSET 2 × 60.4 kΩ (200 µA × 30.2 kΩ = 6.04 V), CSET 2 × 0.47 µF (tSS ≈ 65 ms), IN tied, each OUT through a **20 mΩ ballast** (PCB trace, per the datasheet; better than 20 % sharing at full load). **RILIM 523 Ω per device** → 287 mA nominal, 258–315 mA (est. ±10 %); pair limit **516–631 mA** against the 457 mA design peak (OPA1622 clip point, +13 %) ([output-stage simulation](../../studies/spice/output-stage/README.md), lines 109–110). Per device: 165 mA continuous (33 % of 500 mA), 315 mA at the maximum trip (63 %). Headroom at the peak, worst corner: 0.50 V against ≤ 350 mV maximum dropout (+0.15 V, §5.4). ≈ 0.20–0.25 W per device → +7 to +9 °C (θJA 34 °C/W). Noise falls by √2. Exposed pad = GND. EN/UV 1.24 V threshold, driven by `HPA_LDO_EN` Sourcing check 2026-12-31: both DFN packings (LT3045EDD#PBF tube, LT3045EDD#TRPBF tape and reel, LT3045 Rev. B Order Information) were short of a 1,000 build at the authorized channels read; the other LT3045 packages (MSOP) are another land. Authorized quotes before the prototype order."
 mpns = ["LT3045EDD#TRPBF"]
 
 [[line]]
@@ -349,7 +349,7 @@ qty = "2"
 status = "Proposed (ADR 0012, ADR 0015)"
 driver = "none"
 second_source = "LT3094EDD#PBF (same part, tube)"
-notes = "LT3094 Rev. B, paralleled as the datasheet describes (p. 25, Figure 15): SET tied, RSET 2 × 60.4 kΩ → −6.04 V, CSET 2 × 0.47 µF, IN tied, each OUT through a **20 mΩ ballast**. **RILIM 13.0 kΩ per device** → 288 mA nominal, 260–323 mA (−10 / +12 %, est.); pair limit **519–646 mA** (+14 % over 457 mA); ILIM must not float. Per device: 165 mA continuous (33 %), 323 mA at the maximum trip (65 %). Headroom at the peak, worst corner 0.65 V against ≈ 350 mV dropout (+0.30 V, [output-stage simulation](../../studies/spice/output-stage/README.md)). PSRR ≈ 68 dB at the LMR33630C's 1.8–2.4 MHz (curve G47). **Exposed pad is IN (−7 V)**, not ground. Positive EN/UV threshold 1.26 V, so `HPA_LDO_EN` drives it directly. VIOC floated. Same tSS law as line 25"
+notes = "LT3094 Rev. B, paralleled as the datasheet describes (p. 25, Figure 15): SET tied, RSET 2 × 60.4 kΩ → −6.04 V, CSET 2 × 0.47 µF, IN tied, each OUT through a **20 mΩ ballast**. **RILIM 13.0 kΩ per device** → 288 mA nominal, 260–323 mA (−10 / +12 %, est.); pair limit **519–646 mA** (+14 % over 457 mA); ILIM must not float. Per device: 165 mA continuous (33 %), 323 mA at the maximum trip (65 %). Headroom at the peak, worst corner 0.65 V against ≈ 350 mV dropout (+0.30 V, [output-stage simulation](../../studies/spice/output-stage/README.md)). PSRR ≈ 68 dB at the LMR33630C's 1.8–2.4 MHz (curve G47). **Exposed pad is IN (−7 V)**, not ground. Positive EN/UV threshold 1.26 V, so `HPA_LDO_EN` drives it directly. VIOC floated. Same tSS law as line 25 Prototype orderable LT3094EDD#PBF, the tube packing of the same part (LT3094 Rev. B, Order Information: LT3094EDD#PBF lead-free finish, LT3094EDD#TRPBF tape and reel); the 2026-12-31 sourcing check found the tape and reel short of a 1,000 build. Tube or cut tape is within the prototype assembly house's accepted packaging."
 mpns = ["LT3094EDD#TRPBF"]
 
 [[line]]
@@ -694,7 +694,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Nexperia PMEG6010CEJ,115"
-notes = "VR 60 V, IF 1 A, VF ≤ 660 mV at 1 A (datasheet Rev 02). With the TPS61160 it sees ≤ 27 V (45 % of 60 V). Pin genuine Nexperia C-codes (clones listed under the same name)"
+notes = "VR 60 V, IF 1 A, VF ≤ 660 mV at 1 A (datasheet Rev 02). With the TPS61160 it sees ≤ 27 V (45 % of 60 V). Pin genuine Nexperia C-codes (clones listed under the same name) Sourcing check 2026-12-31: authorized stock short of a 1,000 build; PMEG6010CEH-QX is listed too, but its data sheet could not be read (Nexperia refuses automated clients), so it is not an approved alternate (**UNVERIFIED**)."
 mpns = ["PMEG6010CEH,115"]
 
 [[line]]
@@ -733,8 +733,8 @@ qty = "2 (ANT0 fitted; ANT1 fitted in `full` only)"
 status = "Proposed ([ADR 0018](../adr/0018-antennas-and-certification-route.md))"
 driver = "none"
 second_source = "Hirose U.FL-R-SMT-1(80)"
-notes = "ANT0 pin 15, ANT1 pin 23 (E2B-54-1953 Table 3). ANT0 carries the shared Wi-Fi/Bluetooth antenna (line 57). The ANT1 footprint is kept: **variant field (RFC 0011):** `full` fits it for the dedicated-configuration experiment; `production` DNP unless ADR 0018 decision 2 changes (coexistence gate). Both in the top band near the top wall, ≥ 0.8 mm keep-out under each (E2B-09-1413 Figure 13). Block `blk.antennas`"
-mpns = ["U.FL-R-SMT-1"]
+notes = "ANT0 pin 15, ANT1 pin 23 (E2B-54-1953 Table 3). ANT0 carries the shared Wi-Fi/Bluetooth antenna (line 57). The ANT1 footprint is kept: **variant field (RFC 0011):** `full` fits it for the dedicated-configuration experiment; `production` DNP unless ADR 0018 decision 2 changes (coexistence gate). Both in the top band near the top wall, ≥ 0.8 mm keep-out under each (E2B-09-1413 Figure 13). Block `blk.antennas` Orderable U.FL-R-SMT-1(10): reel of 2,500 ((01): bag of 100; (40): reel of 4,000), per the U.FL catalog's ordering table; the BOM names it since 2026-12-31 (sourcing check: the channels list the part only under the full code)."
+mpns = ["U.FL-R-SMT-1(10)"]
 
 [[line]]
 line = 57
@@ -922,8 +922,8 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "FH35C-51S-0.3SHW(99); FH26W 51-pin **UNVERIFIED**"
-notes = "46 used + 5 spare (9.8 %, at the ADR 0006 \"about 10 %\" floor): the RGB status LED takes LED_R, LED_G, LED_B. Carries DSI ×4 lanes, I2C, SPI/DBI, INT/RST, TE, status LED (3), PDM, detect, BL_LEDA/LEDK, FP_3V3 ×2, FP_1V8, FP_VCI, MIC_1V8. 0.2 A per contact, 0.14 A with all contacts loaded (FH35C catalog p. 2): FP_VCI 0.1 A on one contact = 71 % of the derated figure, the LED lines ≤ 17.5 mA. Contact positions in pinout v1 §8 (RFC 0001 group order) and in the t1 faceplate interface spec"
-mpns = ["FH35C-51S-0.3SHW"]
+notes = "46 used + 5 spare (9.8 %, at the ADR 0006 \"about 10 %\" floor): the RGB status LED takes LED_R, LED_G, LED_B. Carries DSI ×4 lanes, I2C, SPI/DBI, INT/RST, TE, status LED (3), PDM, detect, BL_LEDA/LEDK, FP_3V3 ×2, FP_1V8, FP_VCI, MIC_1V8. 0.2 A per contact, 0.14 A with all contacts loaded (FH35C catalog p. 2): FP_VCI 0.1 A on one contact = 71 % of the derated figure, the LED lines ≤ 17.5 mA. Contact positions in pinout v1 §8 (RFC 0001 group order) and in the t1 faceplate interface spec Orderable FH35C-51S-0.3SHW(50): standard product, 5,000 connectors per reel ((99): 500 per reel), per the FH35C catalog's ordering table; the BOM names it since 2026-12-31 (sourcing check: the channels list the part only under the full code)."
+mpns = ["FH35C-51S-0.3SHW(50)"]
 
 [[line]]
 line = 72
@@ -1359,7 +1359,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Würth Elektronik 744373240047 (WE-LHMI, 0.47 µH, 4.45 × 4.06 × 1.8 mm, its own land; on TI's list, SLVSEF9I Table 8-5: 0.47 µH, 6.8 A); Coilcraft XFL4015-471MEC (1.6 mm, over PCB-Z-01; Coilcraft Doc 769-1)"
-notes = "Coilcraft Document 1660-1: Isat 10.5 A at 30 % drop, Irms 9.6 A. With the TPS62827 (line 6): the 2.66 A design peak = 25 % of Isat; the 6.4 A maximum switch limit = 61 % (BRD-049: the limiter's worst-case trip ≤ the inductor rating). 0.47 µH with 22 µF + 10 µF is in SLVSEF9I Table 8-3. Würth alternate (product page, read 2026-10-22; datasheet PDF not downloaded, HTTP 403): IR 8.7 A (ΔT 40 K), Isat 10.4 A (10 % drop), 19.6 A (30 % drop), RDC 14 mΩ max (TI's table gives the typical 11.2 mΩ). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7"
+notes = "Coilcraft Document 1660-1: Isat 10.5 A at 30 % drop, Irms 9.6 A. With the TPS62827 (line 6): the 2.66 A design peak = 25 % of Isat; the 6.4 A maximum switch limit = 61 % (BRD-049: the limiter's worst-case trip ≤ the inductor rating). 0.47 µH with 22 µF + 10 µF is in SLVSEF9I Table 8-3. Würth alternate (product page, read 2026-10-22; datasheet PDF not downloaded, HTTP 403): IR 8.7 A (ΔT 40 K), Isat 10.4 A (10 % drop), 19.6 A (30 % drop), RDC 14 mΩ max (TI's table gives the typical 11.2 mΩ). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7 Prototype orderable XGL4015-471MED (2026-12-31 sourcing check: the MEC reel had no authorized stock for a 1,000 build, MED had): the same part on a 13-inch machine-ready reel (C = 7-inch reel of 1,000, D = 13-inch reel of 4,000, Coilcraft Doc 1660-1)."
 mpns = ["XGL4015-471MEC"]
 
 [[line]]
@@ -1457,7 +1457,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Coilcraft XEL4020-152MEC (in TI's list, SLVSDV2 Table 3; Isat 7.4 A, Irms 5.2 A at 20 °C rise, Doc 1302; same land pattern)"
-notes = "SLVSDV2 §10.1.3: nominal 1.5 µH (0.7–2.9 µH effective, §7.3); saturation current above IL(max) with about 20 % margin (Eq. 9–10). The XGL4020-152 is not in TI's Table 3; it has the body and land pattern of the listed XEL4020-152 (Coilcraft Doc 1529-3, Doc 1302-3: 0.98 × 3.4 mm pads, 2.37 mm apart) and more current rating. Doc 1529-1: DCR 13.0 / 14.3 mΩ, Isat 3.2 / 5.3 / 7.5 A at 10 / 20 / 30 % drop, Irms 8.0 A (20 °C rise). Ripple ([VSYS buck and MaskROM simulations](../../studies/README.md)): the on-time of Eq. 1 (250 ns × VIN / (VIN − VOUT)) gives ΔIL = 250 ns × VIN / L, confirmed by TI's TPS62136 model (Eq. 10, with 100 ns, understates it). Peak at 2.0 A, VSYS 9.9 V (OVP), L −20 %: ΔIL = 2.06 A → **3.03 A** = **63 %** of the 4.8 A minimum high-side limit and **40 %** of 7.5 A Isat (30 % drop; 57 % of 5.3 A at 20 %); the 6.5 A maximum high-side limit stays below 7.5 A. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
+notes = "SLVSDV2 §10.1.3: nominal 1.5 µH (0.7–2.9 µH effective, §7.3); saturation current above IL(max) with about 20 % margin (Eq. 9–10). The XGL4020-152 is not in TI's Table 3; it has the body and land pattern of the listed XEL4020-152 (Coilcraft Doc 1529-3, Doc 1302-3: 0.98 × 3.4 mm pads, 2.37 mm apart) and more current rating. Doc 1529-1: DCR 13.0 / 14.3 mΩ, Isat 3.2 / 5.3 / 7.5 A at 10 / 20 / 30 % drop, Irms 8.0 A (20 °C rise). Ripple ([VSYS buck and MaskROM simulations](../../studies/README.md)): the on-time of Eq. 1 (250 ns × VIN / (VIN − VOUT)) gives ΔIL = 250 ns × VIN / L, confirmed by TI's TPS62136 model (Eq. 10, with 100 ns, understates it). Peak at 2.0 A, VSYS 9.9 V (OVP), L −20 %: ΔIL = 2.06 A → **3.03 A** = **63 %** of the 4.8 A minimum high-side limit and **40 %** of 7.5 A Isat (30 % drop; 57 % of 5.3 A at 20 %); the 6.5 A maximum high-side limit stays below 7.5 A. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays Sourcing check 2026-12-31: short in both reels (MEC, MED) at the authorized channels read. Same-land candidates: XEL4020-152MEC (the second source above) and XFL4020-152MEC (Coilcraft Doc 745-1, revised 2026-03-10: 1.5 µH, Isat 4.1 / 4.4 / 4.6 A at 10 / 20 / 30 % drop, Irms 6.7 A at 20 °C rise; land 0.98 × 3.4 mm pads, 2.37 mm apart, Doc 745-3), which keeps the 3.03 A peak with 35 % margin at 10 % drop; both have authorized listings, stock short of a 1,000 build."
 mpns = ["XGL4020-152MEC"]
 
 [[line]]
@@ -1495,7 +1495,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Coilcraft XAL4020-222MEC (same land): Isat 5.6 A, 38.7 mΩ ([output-stage simulation](../../studies/spice/output-stage/README.md))"
-notes = "The part the simulation used. Coilcraft Doc 1529-1: DCR 19.5 / 21.5 mΩ, Isat 2.7 / 4.4 / 6.2 A at 10 / 20 / 30 % drop, Irms 6.7 A (20 °C rise). Peak 1.80 A (sine) / 2.13 A (limit case) = 29 % / 34 % of 6.2 A, 41 % / 48 % of 4.4 A; the 5.05 A maximum high-side limit stays below the 30 % point, so a fault saturates it softly. XGL4020-222MEC is primary (simulated, lower DCR, higher Isat), XAL4020-222MEC the second source. Same land as lines 40, 92 and 114. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays"
+notes = "The part the simulation used. Coilcraft Doc 1529-1: DCR 19.5 / 21.5 mΩ, Isat 2.7 / 4.4 / 6.2 A at 10 / 20 / 30 % drop, Irms 6.7 A (20 °C rise). Peak 1.80 A (sine) / 2.13 A (limit case) = 29 % / 34 % of 6.2 A, 41 % / 48 % of 4.4 A; the 5.05 A maximum high-side limit stays below the 30 % point, so a fault saturates it softly. XGL4020-222MEC is primary (simulated, lower DCR, higher Isat), XAL4020-222MEC the second source. Same land as lines 40, 92 and 114. The 1.5 mm XGL4015 of the same inductance sits at 103 % of its Isat at the converter's maximum current limit, so this 2.1 mm part stays Prototype orderable XGL4020-222MED (2026-12-31 sourcing check: the MEC reel had no authorized stock for a 1,000 build, MED had): the same part on a 13-inch machine-ready reel (C = 7-inch reel of 1,000, D = 13-inch reel of 3,500, Coilcraft Doc 1529-1)."
 mpns = ["XGL4020-222MEC"]
 
 [[line]]
@@ -1558,7 +1558,7 @@ qty = "1"
 status = "Proposed"
 driver = "DKMS: mainline `tpm_tis_i2c` (`infineon,slb9673`, `tcg,tpm-tis-i2c`); Debian arm64 leaves `TCG_TIS_I2C` unset"
 second_source = "ST ST33KTPM2 I2C build (`st,st33ktpm2xi2c` + `tcg,tpm-tis-i2c`): not pin-compatible, dual footprint or revision"
-notes = "The only I2C TPM named in mainline `tpm_tis_i2c`. Secure elements (NXP SE050, Microchip ATECC608B) were not chosen: no kernel interface, vendor middleware only, whereas a TPM works with the standard Debian tooling. It backs the keystore of OS-032 (blackbird-os ADR 0013). I2C2 M0 at 1.8 V, address 0x2E (TCG default, **UNVERIFIED** in the datasheet); runs fully from 1.8 V per the distributor's parametric data. Standby current **UNVERIFIED**: measure before layout. Userspace: tpm2-tss, systemd, tpm2-pkcs11 through `/dev/tpmrm0`. VDD from **vcca1v8_pmu** through a 0.1 Ω measurement link (line 137; G5): on in suspend, so the TPM keeps its state and is never unpowered on I2C2; current allowance 30 mA (est., **UNVERIFIED**). Reset and PIRQ on native 1.8 V GPIO, reset with a pull to inactive (pinout v1: GPIO0_D3 on PMUIO0 and GPIO1_D2 on VCCIO2; the expander ports are 3.3 V). Block `blk.tpm`: fitted in every variant. Orderable changed on 2026-12-31 from SLB9673XU20FW2613XTMA1, which Infineon's product page lists as discontinued (read 2026-12-31), to SLB9673XU20FW2625XTMA1, listed there as active and preferred: the same device type (SLB 9673XU2.0 FW26.xx, data sheet Rev 1.3 Table 1) with firmware 26.25, on the same land and pins. The differences between firmware 26.13 and 26.25 are **UNVERIFIED**"
+notes = "The only I2C TPM named in mainline `tpm_tis_i2c`. Secure elements (NXP SE050, Microchip ATECC608B) were not chosen: no kernel interface, vendor middleware only, whereas a TPM works with the standard Debian tooling. It backs the keystore of OS-032 (blackbird-os ADR 0013). I2C2 M0 at 1.8 V, address 0x2E (TCG default, **UNVERIFIED** in the datasheet); runs fully from 1.8 V per the distributor's parametric data. Standby current **UNVERIFIED**: measure before layout. Userspace: tpm2-tss, systemd, tpm2-pkcs11 through `/dev/tpmrm0`. VDD from **vcca1v8_pmu** through a 0.1 Ω measurement link (line 137; G5): on in suspend, so the TPM keeps its state and is never unpowered on I2C2; current allowance 30 mA (est., **UNVERIFIED**). Reset and PIRQ on native 1.8 V GPIO, reset with a pull to inactive (pinout v1: GPIO0_D3 on PMUIO0 and GPIO1_D2 on VCCIO2; the expander ports are 3.3 V). Block `blk.tpm`: fitted in every variant. Orderable changed on 2026-12-31 from SLB9673XU20FW2613XTMA1, which Infineon's product page lists as discontinued (read 2026-12-31), to SLB9673XU20FW2625XTMA1, listed there as active and preferred: the same device type (SLB 9673XU2.0 FW26.xx, data sheet Rev 1.3 Table 1) with firmware 26.25, on the same land and pins. The differences between firmware 26.13 and 26.25 are **UNVERIFIED** Sourcing check 2026-12-31: firmware 26.25 short at the authorized channels read; 26.13 and 26.24 have stock. 26.24 is not approved as an alternate: Infineon's release notes and advisories for 26.24 and 26.25 could not be read (its public security page lists none), so whether 26.25 fixes anything in 26.24 is **UNVERIFIED**; the data sheet (Rev 1.3) states a firmware update mechanism."
 mpns = ["SLB9673XU20FW2625XTMA1"]
 
 [[line]]
@@ -1658,7 +1658,7 @@ qty = "1"
 status = "Proposed"
 driver = "none"
 second_source = "Würth Elektronik 744373240047 (the line 106 alternate, its own land). Not qualified: the XFL4015-471MEC (3.5 A at 10 % drop) and the DFE252012F-R47M (4.9 A) sit below the TPS62826's 5.0 A maximum switch limit"
-notes = "Same sizing rule as line 106 (BRD-049: the limiter's worst-case trip ≤ the inductor rating): the 1.51 A design peak = 14 % of the 10.5 A Isat; the 5.0 A maximum limit = 48 %. 0.47 µH with 22 µF is TI's standard pair (SLVSEF9I Table 8-3). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7. Block `blk.radio`. Variant: fit in every variant"
+notes = "Same sizing rule as line 106 (BRD-049: the limiter's worst-case trip ≤ the inductor rating): the 1.51 A design peak = 14 % of the 10.5 A Isat; the 5.0 A maximum limit = 48 %. 0.47 µH with 22 µF is TI's standard pair (SLVSEF9I Table 8-3). Sourcing check (T1-029): not passed, 2026-10-27; see risk 7. Block `blk.radio`. Variant: fit in every variant Prototype orderable XGL4015-471MED (2026-12-31 sourcing check: the MEC reel had no authorized stock for a 1,000 build, MED had): the same part on a 13-inch machine-ready reel (C = 7-inch reel of 1,000, D = 13-inch reel of 4,000, Coilcraft Doc 1660-1)."
 mpns = ["XGL4015-471MEC"]
 
 [[line]]

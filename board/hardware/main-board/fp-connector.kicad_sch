@@ -2547,7 +2547,7 @@
   (property "Datasheet" "https://www.hirose.com/en/product/series/FH35C" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "FH35C dual-sided FPC connector, 51 contacts, 0.3 mm pitch staggered (2 rows at 0.6 mm), 0.9 mm high, back-flip actuator, horizontal SMT" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Hirose" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "MPN" "FH35C-51S-0.3SHW" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "FH35C-51S-0.3SHW(50)" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Second_Source" "Hirose FH35C-51S-0.3SHW(99) (BOM v1 line 71)" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.fp-connector" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Constraints" "PCB-I-04" (at 66.04 82.55 0) (effects (font (size 1.27 1.27))) (hide yes))

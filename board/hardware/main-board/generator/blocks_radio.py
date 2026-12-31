@@ -182,7 +182,7 @@ def draw_antennas(s, variants):
         g.add(prow(s, 101.6, 132.08, [("C_NF_0603", ant, "GND"), ("C_NF_0603", j_net, "GND")], dnp=True,
                        extra={"Alternate": "rf-match"}))
         u = ic(s, "hirose", "U.FL-R-SMT-1", 147.32, 106.68, {"SIG": j_net, "GND": "GND"}, prefix="J",
-               extra={"Constraints": "PCB-R-02 PCB-R-03"})
+               extra={"Constraints": "PCB-R-02 PCB-R-03", "MPN": "U.FL-R-SMT-1(10)"})
         g.add(u.bbox)
         return g.close()
     grp(f, lambda: path("ANT0: Wi-Fi 2.4 / 5 GHz and Bluetooth (shared, ADR 0018)", "WL_ANT0", "WL_ANT0_J", True))

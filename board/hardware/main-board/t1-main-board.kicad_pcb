@@ -137937,7 +137937,7 @@
 				)
 			)
 		)
-		(property "MPN" "FH35C-51S-0.3SHW"
+		(property "MPN" "FH35C-51S-0.3SHW(50)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -177607,7 +177607,7 @@
 				)
 			)
 		)
-		(property "MPN" "U.FL-R-SMT-1"
+		(property "MPN" "U.FL-R-SMT-1(10)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -205994,7 +205994,7 @@
 				)
 			)
 		)
-		(property "MPN" "U.FL-R-SMT-1"
+		(property "MPN" "U.FL-R-SMT-1(10)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

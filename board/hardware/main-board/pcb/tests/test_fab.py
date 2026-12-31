@@ -1,4 +1,4 @@
-"""fab.py: tools' fab-package.sh with the T1's project, stack-up, notes and title."""
+"""fab.py: tools' odw pcb fab with the T1's project, stack-up, notes and title."""
 
 import os
 import sys
@@ -13,8 +13,8 @@ import fab  # noqa: E402
 class Tests(unittest.TestCase):
     def test_command_has_the_t1_arguments_then_the_caller_s(self):
         cmd = fab.command(["--variant", "production", "--skip-checks"], "/tools")
-        self.assertEqual(cmd[0], "/tools/electronics/pcb/fab-package.sh")
-        self.assertTrue(cmd[1].endswith("t1-main-board.kicad_pro"))
+        self.assertEqual(cmd[:2], ["/tools/electronics/bin/odw-pcb", "fab"])
+        self.assertTrue(cmd[2].endswith("t1-main-board.kicad_pro"))
         self.assertEqual(cmd[cmd.index("--title") + 1], "OpenDAP T1 main board")
         for flag in ("--stackup", "--notes"):
             self.assertTrue(os.path.isfile(cmd[cmd.index(flag) + 1]), flag)

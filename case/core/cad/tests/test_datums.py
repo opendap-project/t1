@@ -49,9 +49,16 @@ class Fit(unittest.TestCase):
         for s in sites:
             self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, s))
 
-    def test_recorded_sites_are_the_search(self):
-        got = datums.pin_sites(self.core, self.plan, self.facts)
-        self.assertEqual([list(s) for s in got], self.d["pin_sites_mm"])
+    def test_recorded_sites_clear(self):
+        """The board's H5 and H6 (the board placement's) pass the same rules the search applies."""
+        for site in self.d["pin_sites_mm"]:
+            self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, site), site)
+
+    def test_pin_load_by_hand(self):
+        """3 N on 53.6 mm, 59.1 x 1.046 mm FR-4 at 20 GPa: 3 * 53.6^3 / (48 * 20000 * 5.636) = 0.085 mm."""
+        simple, clamped, _ = datums.pin_load(self.core, self.facts)
+        self.assertAlmostEqual(simple, 0.0854, places=3)
+        self.assertAlmostEqual(clamped * 4, simple, places=3)
 
     def test_pillars_in_the_plan(self):
         ids = {f["id"] for f in self.plan["features"]}

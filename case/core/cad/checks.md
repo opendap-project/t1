@@ -324,13 +324,15 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 |---|---|---|---|---|---|---|---|---|---|---|
 | M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built) | (-26.80, -27.00); (26.80, -27.00) | 0.439 | 0.069 | 0.580 | -0.180 | fail | a toleranced 2.1 mm bore machined in the boss | core pins in the mould | none added | unchanged |
 | M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.80, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.712 | -0.312 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
-| Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.95, -24.55) | 0.203 | 0.050 | 0.286 | 0.114 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
+| Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.60, -24.55) | 0.203 | 0.050 | 0.287 | 0.113 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
+
+Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.085 mm simply supported, 0.021 mm clamped; surface strain 186 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
 Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
 
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10116.4 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 10116.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

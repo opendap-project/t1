@@ -73,8 +73,12 @@ pin_search_step_mm = 0.25
 # The pins' sites, as datums.pin_sites() finds them (a test keeps them equal), and the dowel: ISO 2338 1 h6 x 2.5,
 # pressed 1.6 mm into a blind reamed hole in the pillar, 0.85 mm into the board (its top below the
 # board's front face at the thinnest board). The dowel is a bought part, not in the core's STEP.
-pin_sites_mm = [[-25.8, -24.55], [27.95, -24.55]]
-pin_sites_status = "provisional: the board's holes are the board placement's"
+pin_sites_mm = [[-25.8, -24.55], [27.6, -24.55]]
+pin_sites_status = "the board's H5 (round) and H6 (slot), as the board placement puts them; datums.pin_sites() is the search that proposed them"
+# The spring pins' load on the board, between the bottom bosses: a beam the board's full width, simply supported
+# (upper bound) and clamped (lower bound) at H3 and H4, the load at the pads' midpoint. E is a typical FR-4 flexural
+# modulus: UNVERIFIED, an estimate, not a finite-element result.
+pin_load = { force_n = [1.1, 1.5], pins = 2, e_mpa = 20000, e_source = "UNVERIFIED: typical FR-4 flexural modulus" }
 dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.6, standard = "ISO 2338 1 h6 x 2.5, stainless" }
 
 # The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),

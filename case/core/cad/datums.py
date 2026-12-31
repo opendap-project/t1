@@ -58,7 +58,8 @@ def site_ok(core, p, facts, s):
     x, y = s
     hx, hy = facts["board"]["size"][0] / 2, facts["board"]["size"][1] / 2
     hr = option(d, "pins")["board_hole_mm"] / 2
-    if abs(x) > hx - d["pin_board_edge_mm"] - hr or abs(y) > hy - d["pin_board_edge_mm"] - hr:
+    half = max(option(d, "pins")["slot_mm"]) / 2            # either site may take the slot, along x
+    if abs(x) > hx - d["pin_board_edge_mm"] - half - 1e-9 or abs(y) > hy - d["pin_board_edge_mm"] - hr:
         return False
     for f in facts["parts"]:
         if not _clear(f["box"], x, y, hr + d["pin_hole_keep_mm"]):
@@ -106,6 +107,23 @@ def pin_sites(core, p, facts):
     return best[2], best[3]
 
 
+def pin_load(core, facts):
+    """(deflection simply supported, clamped, strain at the surface simply supported): the spring pins' total load
+    at the pads' midpoint on a beam the board's full width between H3 and H4."""
+    d = core["board_datum"]
+    pl = d["pin_load"]
+    P = max(pl["force_n"]) * pl["pins"]
+    (a, b) = holes(facts, ["H3", "H4"])
+    L = math.hypot(b[0] - a[0], b[1] - a[1])
+    w, t = facts["board"]["size"][0], facts["board"]["thickness"]
+    inertia = w * t ** 3 / 12
+    E = pl["e_mpa"]
+    simple = P * L ** 3 / (48 * E * inertia)
+    clamped = P * L ** 3 / (192 * E * inertia)
+    strain = (P * L / 4) * (t / 2) / inertia / E
+    return round(simple, 4), round(clamped, 4), round(strain * 1e6, 1)
+
+
 def matrix(core, p, facts):
     """One row per option: its fit, its error at the pads, the margin left for the plunger's play, pass or fail."""
     d = core["board_datum"]
@@ -113,7 +131,7 @@ def matrix(core, p, facts):
     rows = []
     for o in d["options"]:
         f = fit(d, o)
-        a, b = pin_sites(core, p, facts) or (None, None) if "pin_mm" in o else holes(facts, ["H3", "H4"])
+        a, b = d["pin_sites_mm"] if "pin_mm" in o else holes(facts, ["H3", "H4"])
         if a is None:
             rows.append(dict(o, **f, at_pads_mm=None, margin_mm=None, sites=None, **{"pass": False}))
             continue
@@ -141,6 +159,12 @@ def report(core, p, facts):
         out.append("| %s | %s | %.3f | %.3f | %s | %s | %s | %s | %s | %s | %s |" % (
             r["name"], sites, r["locator_mm"], r["assembly_mm"], fmt(r["at_pads_mm"]), fmt(r["margin_mm"]),
             "pass" if r["pass"] else "fail", r["dfm_low"], r["dfm_high"], r["assembly"], r["rework"]))
+    simple, clamped, ue = pin_load(core, facts)
+    pl = d["pin_load"]
+    out += ["", "Spring pins' load on the board: %d x %.1f N at most, between H3 and H4, the board's full width. "
+            "Deflection %.3f mm simply supported, %.3f mm clamped; surface strain %.0f microstrain (simply supported); "
+            "E %d MPa (%s). The pins keep contact over that change (their extension margin is 1.6 mm)."
+            % (pl["pins"], max(pl["force_n"]), simple, clamped, ue, pl["e_mpa"], pl["e_source"])]
     out += ["", "Tolerances: board hole ±%.3f (%s); hole position ±%.3f (%s); case bore ±%.3f and position ±%.3f "
             "(%s); M2 major %.3f to %.3f (%s)." % (d["board_hole_tol_mm"], d["board_hole_tol_source"],
                                                     d["board_hole_position_mm"], d["board_hole_position_source"],

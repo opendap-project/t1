@@ -126,6 +126,25 @@
         "numbering": {
           "type": "string",
           "minLength": 1
+        },
+        "rows": {
+          "type": "object",
+          "description": "Lands in the row of the odd and of the even contacts, as the connector footprint numbers its rows (checked against it)",
+          "properties": {
+            "odd": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "even": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "odd",
+            "even"
+          ],
+          "additionalProperties": false
         }
       }
     },

@@ -54,7 +54,7 @@ def draw_connector(s, variants):
     pins = {str(c): n for c, n in CONTACTS.items()}
 
     def connector():
-        g = Group(s, "FH35C-51S-0.3SHW, contacts per pinout v1 §8.2 (BOM v1 line 71)")
+        g = Group(s, "FH35C-51S-0.3SHW, contacts per pinout v2 §8.2 (BOM v1 line 71)")
         gnd = [k for k, v in pins.items() if v == "GND"]
         u = ic(s, "hirose", "FH35C-51S-0.3SHW", 101.6, 101.6, {**pins, **{k: "" for k in gnd}}, prefix="J",
                extra={"Constraints": "PCB-I-04"})
@@ -140,7 +140,7 @@ def draw_connector(s, variants):
         "4. FP_DET_N 10 kΩ pull-up and the spares' 100 kΩ pull-downs: capture choices. The TPS22950",
         "   FLT output is left open (auto-retry; the fault shows as FP_3V3 low): open item.",
         "5. Contacts 47-51 reserved (47, next to BL_LEDA, never a logic line). Contact numbering",
-        "   against the Hirose drawing: pinout v1 §8.1.",
+        "   against the Hirose drawing: pinout v2 §8.1.",
         "6. Links (power tree §4.12): #23 FP_3V3, 0.1 Ω (80 mA, 8 mV); #31 FP_1V8, 1 Ω (5 mA, 5 mV).",
         "7. ESD at the connector: DSI CLK and D0-D3 on 3 x TPD4E05U06 (line 72, 0.42-0.5 pF, one pair per",
         "   two channels); 20 low-speed lines on 5 x TPD4E05U06 and FP_GPIO1 on a TPD1E10B06 (line 75).",
@@ -166,7 +166,7 @@ def draw_display(s, variants):
     s.rail_rows = [["FP_VCI_SRC, FP_VCI_OUT", "1 µF at IN and OUT", "SLVS832D (value: capture choice)"]]
     corner_notes(s, [
         "1. Function: the panel supply FP_VCI through a 100-200 mA switch, since the RK809 states no LDO4",
-        "   trip and its OTP start-up state is unknown (power tree §2, v0.5); DSI0 lanes to contacts 2-15.",
+        "   trip and its OTP start-up state is unknown (power tree §2, v0.5); DSI0 lanes to contacts 3-17.",
         "2. Absent state: FP_IO_EN low: FP_VCI off, discharged by 10 kΩ; panel RST low and TE pulled",
         "   down by the SoC pulls (pinout v1).",
         "3. Blackbird OS opens the switch before LDO4 goes down (no reverse blocking, SLVS832D §9.1.3).",
@@ -275,5 +275,5 @@ def draw_mic(s, variants):
         "3. Link #34 (L10, 10 Ω) on the faceplate branch, MIC_1V8_FP; the ambient branch takes link #35",
         "   on blk.mic-ambient (power tree §4.12, G10).",
         "4. Open: the privacy-LED gate (BOM v1 line 35: DMG1012T, gate = MIC_1V8, LED anode from",
-        "   FP_3V3) has no faceplate contact in pinout v1 §8.2; it is drawn when the LED's place is set.",
+        "   FP_3V3) has no faceplate contact in pinout v2 §8.2; it is drawn when the LED's place is set.",
     ])

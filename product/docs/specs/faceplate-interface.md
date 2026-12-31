@@ -1,6 +1,6 @@
 # Faceplate interface
 
-- **Status:** Draft, interface **v1.0**. Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
+- **Status:** Draft, interface **v2.0** (pinout v2, [ADR 0009](../adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)). Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
 - **Version:** 1.0
 - **Requirements:** T1-003, T1-018 to T1-024, T1-036, T1-043, T1-044, T1-059 to T1-063, T1-087; BRD-027, BRD-048, BRD-049; FPT-, FPK- and FPC- requirements of the three faceplates.
 - **Decisions:** [ADR 0001](../adr/0001-faceplate-interface-lives-in-t1.md) (this spec lives in t1), [ADR 0002](../adr/0002-faceplate-controls-use-hid-over-i2c.md) (HID over I2C), [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md), [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md); [RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md) (pinout by function).
@@ -13,17 +13,17 @@ How a faceplate attaches to the T1. Every faceplate (touch, cassette, classic, �
 - **Every faceplate identifies itself** through an HID-over-I2C controller at I2C address 0x2C (vendor ID 0x1209, one pid.codes product ID per model), and describes what it carries in its device description (`opendap.device-description/v1`, layer H3). Blackbird OS enables what the description declares, nothing more and nothing less.
 - **Controls are HID usages** from the USB-IF tables; OpenDAP-specific commands live on vendor page 0xFF00.
 - **Power is the body's.** The faceplate is powered only through its rails, each with a budget and a fault ceiling; it never back-powers the body. Faceplate rails are off in suspend by default; the body buttons wake the T1.
-- **Versioning:** the contacts needed to identify a faceplate never change; minor revisions only add, so any v1 faceplate works on any v1 body for the functions both have.
+- **Versioning:** the contacts needed to identify a faceplate never change; minor revisions only add, so any v2 faceplate works on any v2 body for the functions both have.
 
 Terms: the **body** is the T1 without its faceplate (board, case, battery); **core set** means the core HID commands (§4.3).
 
 ## 1. Connector and contacts
 
-Defined by function ([RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md)). The board maps its SoC pins onto these groups; no SoC pin is part of the interface (hardware-support connector rule). Connector: Hirose FH35C-51S, 0.3 mm pitch, 51 contacts: 46 used, 5 reserved. Contact positions: [board pinout v1 §8](../../../board/docs/specs/pinout.md).
+Defined by function ([RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md)). The board maps its SoC pins onto these groups; no SoC pin is part of the interface (hardware-support connector rule). Connector: Hirose FH35C-51S, 0.3 mm pitch, 51 contacts: 46 used, 5 reserved. Contact positions: [board pinout §8](../../../board/docs/specs/pinout.md), faceplate pinout v2.
 
 | Group | Lines | Contacts | Notes |
 |---|---|---|---|
-| Display, high speed | MIPI DSI clock ±, data lanes 0–3 ± (or LVDS on the same lines) | 10 | A faceplate uses the lanes its panel needs; a single-lane panel uses contacts 10–16 only |
+| Display, high speed | MIPI DSI clock ±, data lanes 0–3 ± (or LVDS on the same lines) | 10 | A faceplate uses the lanes its panel needs; a single-lane panel uses contacts 10–19 only |
 | I2C | SCL, SDA | 2 | Identity and HID controls (address 0x2C), touch, ambient light sensor, panel |
 | SPI/DBI | SCLK, MOSI, MISO, CS#, D/C | 5 | Panels driven over SPI or MIPI DBI |
 | Touch | INT, RST# | 2 | |
@@ -36,7 +36,7 @@ Defined by function ([RFC 0001](https://github.com/opendap-project/rfcs/blob/mai
 | Ground | Between DSI pairs, group edges, returns | 8 | A faceplate connects every ground contact |
 | Reserved | — | 5 | §7.3 |
 
-### 1.1 Contact positions, pinout v1
+### 1.1 Contact positions, pinout v2
 
 RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the clock. Numbering follows the Hirose drawing (contact 1's side and the top/bottom row assignment are on the drawing for approval, **UNVERIFIED**). The contact map is data, owned by the t1 repository: [`interfaces/faceplate/contacts.toml`](../../../interfaces/faceplate/contacts.toml); this table is rendered from it (`python3 interfaces/interfaces.py render`), and `interfaces.py check` fails when this page, the board's pinout or the touch faceplate's flex map disagrees with it.
 
@@ -45,38 +45,38 @@ RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the
 | Contact | Line | Group |
 |---|---|---|
 | 1 | GND | Ground |
-| 2 | DSI_D3+ | Display |
-| 3 | DSI_D3− | Display |
+| 2 | I2C_SCL | I2C |
+| 3 | DSI_D3+ | Display |
 | 4 | GND | Ground |
-| 5 | DSI_D2+ | Display |
-| 6 | DSI_D2− | Display |
+| 5 | DSI_D3− | Display |
+| 6 | DSI_D2+ | Display |
 | 7 | GND | Ground |
-| 8 | DSI_D1+ | Display |
-| 9 | DSI_D1− | Display |
+| 8 | DSI_D2− | Display |
+| 9 | DSI_D1+ | Display |
 | 10 | GND | Ground |
-| 11 | DSI_D0+ | Display |
-| 12 | DSI_D0− | Display |
+| 11 | DSI_D1− | Display |
+| 12 | DSI_D0+ | Display |
 | 13 | GND | Ground |
-| 14 | DSI_CLK+ | Display |
-| 15 | DSI_CLK− | Display |
+| 14 | DSI_D0− | Display |
+| 15 | DSI_CLK+ | Display |
 | 16 | GND | Ground |
-| 17 | I2C_SCL | I2C |
+| 17 | DSI_CLK− | Display |
 | 18 | I2C_SDA | I2C |
-| 19 | SPI_SCLK | SPI/DBI |
-| 20 | SPI_MOSI | SPI/DBI |
-| 21 | SPI_MISO | SPI/DBI |
-| 22 | SPI_CS# | SPI/DBI |
-| 23 | DBI_D/C | SPI/DBI |
-| 24 | TP_INT | Touch |
-| 25 | TP_RST# | Touch |
-| 26 | LCD_RST# | Panel |
-| 27 | LCD_TE | Panel |
-| 28 | HID_INT# | Interrupts |
-| 29 | ALS_INT# | Interrupts |
-| 30 | LED_R | Status LED |
-| 31 | LED_G | Status LED |
-| 32 | LED_B | Status LED |
-| 33 | GND | Ground |
+| 19 | GND | Ground |
+| 20 | SPI_SCLK | SPI/DBI |
+| 21 | SPI_MOSI | SPI/DBI |
+| 22 | SPI_MISO | SPI/DBI |
+| 23 | SPI_CS# | SPI/DBI |
+| 24 | DBI_D/C | SPI/DBI |
+| 25 | TP_INT | Touch |
+| 26 | TP_RST# | Touch |
+| 27 | LCD_RST# | Panel |
+| 28 | LCD_TE | Panel |
+| 29 | HID_INT# | Interrupts |
+| 30 | ALS_INT# | Interrupts |
+| 31 | LED_R | Status LED |
+| 32 | LED_G | Status LED |
+| 33 | LED_B | Status LED |
 | 34 | PDM_CLK | Microphone |
 | 35 | PDM_DATA | Microphone |
 | 36 | FP_DET# | Detect |
@@ -97,7 +97,7 @@ RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the
 
 Contact 47, next to BL_LEDA, stays reserved or becomes a ground; it never carries a logic line.
 
-**Identity core.** Contacts 17, 18 (I2C), 28 (HID_INT#), 36 (FP_DET#), 42, 43 (FP_3V3) and every ground: what the body needs to detect and identify any faceplate. They never change in any revision (§7.1).
+**Identity core.** Contacts 2, 18 (I2C), 29 (HID_INT#), 36 (FP_DET#), 42, 43 (FP_3V3) and every ground: what the body needs to detect and identify any faceplate. They never change in any revision (§7.1).
 
 ## 2. Electrical
 
@@ -115,7 +115,7 @@ Levels are the body's: 3.3 V for the low-speed groups, 1.8 V for PDM. A faceplat
 | LCD_TE | In | 3.3 V CMOS | Pulled down on the board |
 | HID_INT#, ALS_INT# | In | Open drain, active low, 4.7 kΩ pull-up to FP_3V3 on the board | Faceplate sinks ≥ 1 mA at ≤ 0.4 V. HID_INT# is level-triggered (§4.1) |
 | LED_R, LED_G, LED_B | Out (current) | Constant-current sources, ≤ 17.5 mA per channel (device-tree cap), compliance up to 4.55 V | A passive LED with its cathode to faceplate ground; forward voltage ≤ 3.8 V at the declared current. The body may light it with every faceplate rail off (charging in suspend) |
-| PDM_CLK | Out | 1.8 V CMOS, about 3 MHz (pinout v1 §8.1) | The microphone declares the clock range it accepts in the description |
+| PDM_CLK | Out | 1.8 V CMOS, about 3 MHz (board pinout §8.1) | The microphone declares the clock range it accepts in the description |
 | PDM_DATA | In | 1.8 V CMOS | |
 | FP_DET# | In | Ground on the faceplate (≤ 100 Ω to GND); pull-up on the board | High = no faceplate |
 | GPIO0, GPIO1 | Bidirectional | 3.3 V, slow (I2C GPIO expander on the board), no wake | ≤ 2 mA load; function declared per faceplate in its description |
@@ -210,11 +210,11 @@ Physical controls on a faceplate (buttons, switches, dials) reach Blackbird OS a
 
 | Parameter | Value | Note |
 |---|---|---|
-| Bus | Faceplate I2C, contacts 17 and 18, ≤ 400 kHz | §2.1 |
+| Bus | Faceplate I2C, contacts 2 and 18, ≤ 400 kHz | §2.1 |
 | I2C address (7-bit) | **0x2C** | Fixed, so the body reads the identity without probing. The `hid-over-i2c` binding's example address; clear of the touch (GT911 0x5D, 0x14), the ALS (VEML6030 0x10, 0x48), common OLED controllers (0x3C, 0x3D) and the I2C reserved ranges (0x00–0x07, 0x78–0x7F) |
 | HID descriptor register | **0x0001** | `hid-descr-addr = <0x0001>` |
 | HID descriptor | 30 bytes, `bcdVersion` 0x0100 | Field order as Linux's `struct i2c_hid_desc`; `i2c-hid` rejects any other `bcdVersion` |
-| Interrupt | HID_INT#, contact 28: open drain, **active low, level-triggered** | Asserted while an input report is pending, released once it is read; the `i2c-hid` default trigger is low level |
+| Interrupt | HID_INT#, contact 29: open drain, **active low, level-triggered** | Asserted while an input report is pending, released once it is read; the `i2c-hid` default trigger is low level |
 | Reset | HID-over-I2C RESET command (opcode 0x01); no reset contact | Acknowledged within **50 ms** by asserting HID_INT# with a zero-length input report (`i2c-hid` waits at most 1000 ms). Hard reset: power-cycle FP_3V3 |
 | Power states | SET_POWER (opcode 0x08) ON and SLEEP | In SLEEP the controller still answers reads and can assert HID_INT# for wake |
 | Ready after power-up | ≤ **20 ms** from FP_3V3 in regulation | Body devicetree `post-power-on-delay-ms = <20>`. After a power cycle the controller works whether or not the host sends RESET: on resume, `i2c-hid` sends only SET_POWER ON |
@@ -405,32 +405,33 @@ The description schema has no section named for microphones or for a faceplate's
 
 ### 7.1 Revisions
 
-- **Interface revision:** major.minor, reported in the identity report. This spec is **1.0**.
+- **Interface revision:** major.minor, reported in the identity report. This spec is **2.0**.
 - **Identity invariant:** the identity core (§1.1), the identity device's address, descriptor register and identity report never change, in any major revision. Any body can always tell what a faceplate is.
-- **Minor revision (1.x):** only adds: new core-set usages, new vendor commands (report IDs 0x11–0x1F), new description fields, tighter limits. It never changes a contact's position or class, and never assigns a reserved contact (§7.3). Anything a minor revision adds must be safe when the other side does not know it.
-- **Major revision (2.0):** anything else; only through an RFC.
+- **Minor revision (2.x):** only adds: new core-set usages, new vendor commands (report IDs 0x11–0x1F), new description fields, tighter limits. It never changes a contact's position or class, and never assigns a reserved contact (§7.3). Anything a minor revision adds must be safe when the other side does not know it.
+- **Major revision (3.0):** anything else; only through an RFC.
 - **Faceplate hardware revision** (`wVersionID`) is the faceplate's own; descriptions cover ranges of it.
 - **v0 to v1:** v0 defined the same contacts by function and pinout v1 their positions; no faceplate was built to v0, so v1.0 replaces it with no contact change.
+- **v1 to v2:** pinout v2 puts each DSI pair on one row of the FH35C (ADR 0009). No faceplate or body was built to v1, so v2.0 replaces it; the identity core moved once (contacts 2, 18, 29, 36, 42, 43) and is fixed from v2 on.
 
 ### 7.2 Body and faceplate of different revisions
 
 | Case | What happens |
 |---|---|
-| Same major, faceplate older (1.x on a 1.y body, x < y) | Works. Functions added after 1.x are absent from the capabilities |
-| Same major, faceplate newer (1.y on a 1.x body) | Works for the functions of 1.x. The faceplate's later additions stay unused; Blackbird OS reports them as unsupported by this body |
+| Same major, faceplate older (2.x on a 2.y body, x < y) | Works. Functions added after 2.x are absent from the capabilities |
+| Same major, faceplate newer (2.y on a 2.x body) | Works for the functions of 2.x. The faceplate's later additions stay unused; Blackbird OS reports them as unsupported by this body |
 | Different major | The body powers nothing beyond the identity core and reports the mismatch, with the faceplate's and the body's revisions |
 | Description newer than the running Blackbird OS | Checked like any hardware attach (hardware support §7): reported with its reason, never silently half-enabled |
 
 ### 7.3 Reserved contacts
 
 - 5 of 51 contacts are reserved: **9.8 %**. The floor is **8 %**, this interface's own rule (taken on 2026-10-24 from the HAT standard's interface v1 rule per level, hat-standard ADR 0002 and ADR 0003; HAT interface v2 is USB only and has no reserved contacts or levels, hat-standard ADR 0006, so the rule now stands on its own here), which also meets board ADR 0006's "at least about 10 %" as BOM line 71 records it. 8 % of 51 is 4.1 contacts, so the floor is **5 contacts**: today's count.
-- Consequence: **no 1.x revision assigns a reserved contact.** Interface v1 evolves through what needs no contact: the spare GPIO (whose function each faceplate declares), devices on the faceplate I2C, and vendor commands. Assigning a reserved contact is a major revision, or comes with a connector that restores the floor.
+- Consequence: **no 2.x revision assigns a reserved contact.** Interface v2 evolves through what needs no contact: the spare GPIO (whose function each faceplate declares), devices on the faceplate I2C, and vendor commands. Assigning a reserved contact is a major revision, or comes with a connector that restores the floor.
 - Contact 47 may only become a ground; it never carries a logic line (it sits next to BL_LEDA).
 - Reserved contacts are unconnected on both sides (§2.7).
 
 ### 7.4 No compatibility levels
 
-HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hat-standard ADR 0006). A faceplate always mates the whole connector, so interface v1 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
+HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hat-standard ADR 0006). A faceplate always mates the whole connector, so interface v2 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
 
 ### 7.5 Can the pinout be reduced?
 
@@ -438,10 +439,10 @@ No, with these numbers:
 
 - **Use today.** 46 used: 10 DSI, 8 ground, 21 low-speed, 7 power. The touch faceplate uses 32 contacts (DSI lane 0 and clock, every ground, I2C, touch, LCD_RST#, both interrupts, LED, PDM, FP_DET#, every supply). Not used by any defined faceplate yet: DSI lanes 1–3 (6), SPI/DBI (5), LCD_TE (1), GPIO0–1 (2): 14 contacts.
 - **Those 14 are required.** T1-036 and BRD-048 (both must) ask for almost any display and touch connection standard: multi-lane DSI for larger or faster panels, SPI/DBI for small panels, many small OLEDs among them (the classic and cassette faceplates will most likely use OLED or AMOLED, FPK-007, FPC-007), TE for command-mode panels. The HAT reduction removed groups with no must behind them; here every group has one.
-- **Grounds are at the minimum.** Five DSI pairs between six grounds is already the shared-guard minimum (one ground per pair, plus one); the other two separate PDM from the LED lines and the supplies from the low-speed group.
+- **Grounds are at the minimum.** Five DSI pairs on two rows, each with ground on its row on either side and a ground of the other row between its members, take seven grounds (pinout v2, ADR 0009); the eighth separates the supplies from the low-speed group.
 - **A smaller connector does not fit.** The next size in the BOM history is 45 contacts (BOM line 71, "45 → 51"): 46 used contacts do not fit, and dropping six would take the reserve below the floor or remove a required group.
 
-Positions stay as pinout v1: no change is clearly better.
+Positions are pinout v2 (ADR 0009): each DSI pair on one row, the low-speed block one contact up.
 
 ## 8. Mechanical interface
 
@@ -525,7 +526,7 @@ The body's side of this interface is specified in the board repository; the IDs 
 | BC5 | Board devicetree: the identity node, `hid-over-i2c` at 0x2C on the faceplate I2C, `hid-descr-addr = <0x0001>`, interrupt `FP_HID_INT_N` level-low, `vdd-supply` FP_3V3, `post-power-on-delay-ms = <20>`, wakeup disabled by default | §4.1, ADR 0004 | Feature blocks, `blk.fp-controls` |
 | BC6 | I2C3 pull-ups on FP_3V3 sized for 400 kHz with up to 100 pF from the faceplate | §2.1 | BOM (2.2 kΩ to FP_3V3) |
 | BC7 | The touch faceplate's identity controller (HID over I2C, from FP_3V3), its BOM line on the faceplate; part chosen with faceplate-touch | §3, ADR 0004 | faceplate-touch (part open) |
-| BC8 | Board specifications name this interface v1; no contact moves | §7.1 | Pinout v1 §8, `blk.fp-connector` |
+| BC8 | Board specifications name this interface v2; contacts as pinout v2 | §7.1, ADR 0009 | Pinout §8, `blk.fp-connector` |
 
 **Others:** faceplate-touch: identity controller and firmware, tail per §8, ESD of its touchable surfaces, description; faceplate-classic and faceplate-cassette: the same rules when designed. System: name the description sections for microphones and per-rail faceplate power, and the identity flow of §5.2 in the hardware support spec. tools `verify`: the rows of §9. Maintainers: the pid.codes request (§5.1).
 
@@ -535,7 +536,7 @@ All decided on 2026-10-24.
 
 | # | Decision | Why | Record |
 |---|---|---|---|
-| D1 | Interface v1.0 (Draft); contacts and positions as pinout v1 | No faceplate was built to the pinout; positions already reviewed | §7.1 |
+| D1 | Interface v2.0 (Draft); contacts and positions as pinout v2 | Each DSI pair on one row of the FH35C; no faceplate was built to v1 | §7.1, ADR 0009 |
 | D2 | Signal classes per group, including I2C ≤ 400 kHz with ≤ 100 pF and no faceplate pull-ups, DSI flex 100 Ω ± 10 % | One electrical contract every faceplate can be checked against | §2.1 |
 | D3 | Rail budgets at about 70 % of the derated contact capacity, fault ceilings ≤ 100 % of the rating, enforced by the body | BRD-049; the TPS22919 does not limit to the contact rating | ADR 0005 |
 | D4 | BL_LEDA ≤ 30 V in every state; string ≤ 22 V | Open-string voltage 36–39 V against a 30 V AC rms rating with no stated DC figure | ADR 0005 |
@@ -548,9 +549,9 @@ All decided on 2026-10-24.
 | D11 | Report IDs: 0x01 buttons, 0x02 relative axes, 0x10 identity, 0x11–0x1F extensions; raw states only | Stable layout; long press and repeat belong to the composer (T1-063) | §4.2 |
 | D12 | Event latency ≤ 10 ms (5 ms at Q4) | Volume input to audible change ≤ 20 ms ideal | §4.1 |
 | D13 | Capabilities only in the description | Hardware support §3; one source of truth | §6 |
-| D14 | Identity invariant; minor revisions only add; reserved floor 5 contacts (8 %), so v1.x never assigns one | The 8 % rule of §7.3 (from HAT interface v1); any body can always identify any faceplate | §7 |
+| D14 | Identity invariant; minor revisions only add; reserved floor 5 contacts (8 %), so v2.x never assigns one | The 8 % rule of §7.3 (from HAT interface v1); any body can always identify any faceplate | §7 |
 | D15 | No compatibility levels | The whole connector is always mated | §7.4 |
-| D16 | Pinout not reduced; positions unchanged | Every group is required by T1-036 and BRD-048 | §7.5 |
+| D16 | Pinout not reduced; positions as pinout v2 | Every group is required by T1-036 and BRD-048 | §7.5 |
 | D17 | Mechanical values: defined only where a source fixes them; the rest is input from the case | No invented mechanics | §8 |
 
 ## 12. Open items

@@ -52,7 +52,7 @@ class FaceplateData(unittest.TestCase):
         self.assertEqual(interfaces.data_errors(interfaces.load()), [])
 
     def test_counts(self):
-        """51 contacts: 10 DSI, 21 low-speed, 7 power, 8 ground, 5 reserved (faceplate interface §1, pinout v1 §8.2)."""
+        """51 contacts: 10 DSI, 21 low-speed, 7 power, 8 ground, 5 reserved (faceplate interface §1, pinout v2 §8.2)."""
         groups = [c["group"] for c in interfaces.load()["contacts"]]
         self.assertEqual(len(groups), 51)
         self.assertEqual(groups.count("Display"), 10)
@@ -71,27 +71,81 @@ class FaceplateData(unittest.TestCase):
         self.assertEqual(interfaces.run("check"), 0)
 
 
+# A two-row staggered FH35C land as the libs footprint draws it: odd contacts on one row, even on the other.
+# by_row: the other numbering a footprint could carry, contacts 1-26 along one row and 27-51 along the other.
+def _land(by_row=False):
+    pads = []
+    for c in range(1, 52):
+        front = c <= 26 if by_row else c % 2 == 1
+        x = (7.5 - 0.6 * (c - 1) if c <= 26 else 7.2 - 0.6 * (c - 27)) if by_row else 7.5 - 0.3 * (c - 1)
+        pads.append('(pad "%d" smd rect (at %.3f %.3f) (size 0.3 0.8) (layers "F.Cu"))' % (c, x, 1.35 if front else -1.525))
+    pads.append('(pad "" smd rect (at 8.2 1.075) (size 0.4 0.95) (layers "F.Cu"))')  # fitting nail: no contact
+    return "(footprint \"x\"\n" + "\n".join(pads) + ")"
+
+
+class Rows(unittest.TestCase):
+    """Pinout v2 (t1 product ADR 0009): each DSI pair on one row of the FH35C, as the libs footprint numbers the rows."""
+
+    def test_rows_read_from_the_libs_footprint(self):
+        rows = interfaces.footprint_rows(interfaces.libs_footprint())
+        self.assertEqual(sorted(rows), list(range(1, 52)))
+        self.assertEqual(interfaces.row_errors(interfaces.load(), rows), [])
+
+    def test_row_assignment_change_fails_loudly(self):
+        """The libs numbering (odd contacts on the 26-land row) is UNVERIFIED: a footprint that changes it stops."""
+        errors = interfaces.row_errors(interfaces.load(), interfaces.footprint_rows(_land(by_row=True)))
+        self.assertTrue(any("row assignment" in e for e in errors), errors)
+
+    def test_pairs_on_one_row_ground_beside(self):
+        model = interfaces.load()
+        self.assertEqual(interfaces.row_errors(model, interfaces.footprint_rows(_land())), [])
+        pairs = interfaces.pairs(model)
+        self.assertEqual(len(pairs), 5)
+        for p, n in pairs.values():
+            self.assertEqual((n - p) % 2, 0, (p, n))
+
+    def test_v1_pairs_straddle(self):
+        model = interfaces.load()
+        for c in model["contacts"]:   # pinout v1: pairs on consecutive contacts
+            c["line"] = {2: "DSI_D3+", 3: "DSI_D3−"}.get(c["contact"], c["line"] if not c["line"].startswith("DSI_D3")
+                                                          else "GND")
+            if c["line"] == "GND":
+                c["group"] = "Ground"
+        errors = interfaces.row_errors(model, interfaces.footprint_rows(_land()))
+        self.assertTrue(any("DSI_D3" in e and "rows" in e for e in errors), errors)
+
+    def test_power_between_a_pair_fails(self):
+        model = interfaces.load()
+        p, n = interfaces.pairs(model)["DSI_D0"]
+        between = (p + n) // 2
+        for c in model["contacts"]:
+            if c["contact"] == between:
+                c["line"], c["group"] = "FP_3V3", "Power"
+        errors = interfaces.row_errors(model, interfaces.footprint_rows(_land()))
+        self.assertTrue(any("between" in e for e in errors), errors)
+
+
 class NegativeControls(unittest.TestCase):
     def test_stale_block(self):
         with Tree() as t:
-            t.edit(FILES[3], "| 17 | I2C_SCL | I2C |", "| 17 | I2C_CLK | I2C |")
+            t.edit(FILES[3], "| 2 | I2C_SCL | I2C |", "| 2 | I2C_CLK | I2C |")
             self.assertEqual(t.run(), 1)
             self.assertEqual(t.run("render"), 0)
             self.assertEqual(t.run(), 0)
 
     def test_flex_line(self):
         with Tree() as t:
-            t.edit(FILES[5], "| 24 | TP_INT |", "| 24 | TP_RST# |")
+            t.edit(FILES[5], "| 25 | TP_INT |", "| 25 | TP_RST# |")
             self.assertEqual(t.run(), 1)
 
     def test_flex_pairs(self):
         with Tree() as t:
-            t.edit(FILES[5], "consecutive contacts: (2, 3)", "consecutive contacts: (1, 3)")
+            t.edit(FILES[5], "same-row contacts: (3, 5)", "same-row contacts: (1, 3)")
             self.assertEqual(t.run(), 1)
 
     def test_identity_core(self):
         with Tree() as t:
-            t.edit(FILES[3], "Contacts 17, 18 (I2C)", "Contacts 17, 18, 19 (I2C)")
+            t.edit(FILES[3], "Contacts 2, 18 (I2C)", "Contacts 2, 18, 19 (I2C)")
             self.assertEqual(t.run(), 1)
 
     def test_reserved_with_net(self):

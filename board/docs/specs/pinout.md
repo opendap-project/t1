@@ -223,29 +223,29 @@ The five taps sit on consecutive GPIOs, clocks first: a PIO state machine reads 
 | Ball | Pad | Function | Domain | Reset state and why | Net | Block | Escape | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1P18 | GPIO0_A0_d | GPIO in | PMUIO1, 3.3 V fixed, vcc3v3_pmu | pull-down until pinctrl; 4.7 kΩ pull-up on FP_3V3 wins (≥ 2.55 V) | `FP_HID_INT_N` | `blk.fp-controls` | core | Faceplate HID controller interrupt, open drain on the faceplate; wake (PMUIO1). Was 0_B7 at 1.8 V in v0 (C4). Masked while FP_3V3 is off |
-| 1U5 | GPIO3_A1_d | SPI1_CS0_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: add a pull-up on FP_3V3 so CS is inactive when the faceplate powers up | `FP_SPI_CS_N` | `blk.fp-controls` | core | Faceplate contact 22 |
-| AR10 | GPIO3_A2_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_DBI_DC` | `blk.fp-display` | ring, outer | Faceplate contact 23. I2S3_MCLK_M0 not needed by the MAX98357A |
-| 1V3 | GPIO3_A7_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: panel in reset | `FP_LCD_RST_N` | `blk.fp-display` | core | Faceplate contact 26 |
-| AR7 | GPIO3_B0_d | GPIO in | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_LCD_TE` | `blk.fp-display` | ring, outer | Faceplate contact 27 |
+| 1U5 | GPIO3_A1_d | SPI1_CS0_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: add a pull-up on FP_3V3 so CS is inactive when the faceplate powers up | `FP_SPI_CS_N` | `blk.fp-controls` | core | Faceplate contact 23 |
+| AR10 | GPIO3_A2_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_DBI_DC` | `blk.fp-display` | ring, outer | Faceplate contact 24. I2S3_MCLK_M0 not needed by the MAX98357A |
+| 1V3 | GPIO3_A7_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: panel in reset | `FP_LCD_RST_N` | `blk.fp-display` | core | Faceplate contact 27 |
+| AR7 | GPIO3_B0_d | GPIO in | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_LCD_TE` | `blk.fp-display` | ring, outer | Faceplate contact 28 |
 | AP7 | GPIO3_B1_d | PWM8_M0 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: backlight off | `BL_PWM` | `blk.fp-backlight` | ring, inner (microvia) | TPS61160 CTRL (enable and PWM dimming; TPS61169 until 2026-10-24, BOM v1.11 line 51); board-side, not on the faceplate connector |
-| AR6 | GPIO3_B2_d | GPIO in | VCCIO5, 3.3 V, vcc3v3_sys | pull-down until pinctrl; 4.7 kΩ pull-up on FP_3V3 wins | `FP_ALS_INT_N` | `blk.fp-controls` | ring, outer | Faceplate contact 29, open drain on the faceplate. Was 0_C6 at 1.8 V in v0 (C4). Not a deep-standby wake source |
-| AP6 | GPIO3_B3_d | GPIO in/out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: GT911 address strap level at reset (G9) | `FP_TP_INT` | `blk.fp-controls` | ring, inner (microvia) | Faceplate contact 24; also the GT911 address strap, keep a board pull-down footprint |
-| 1U3 | GPIO3_B4_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: touch in reset | `FP_TP_RST_N` | `blk.fp-controls` | core | Faceplate contact 25 |
-| 1T4 | GPIO3_B5_d | I2C3_SCL_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down until pinctrl; pull-up on FP_3V3 | `FP_I2C_SCL` | `blk.fp-controls` | core | Faceplate contact 17; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11) |
+| AR6 | GPIO3_B2_d | GPIO in | VCCIO5, 3.3 V, vcc3v3_sys | pull-down until pinctrl; 4.7 kΩ pull-up on FP_3V3 wins | `FP_ALS_INT_N` | `blk.fp-controls` | ring, outer | Faceplate contact 30, open drain on the faceplate. Was 0_C6 at 1.8 V in v0 (C4). Not a deep-standby wake source |
+| AP6 | GPIO3_B3_d | GPIO in/out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: GT911 address strap level at reset (G9) | `FP_TP_INT` | `blk.fp-controls` | ring, inner (microvia) | Faceplate contact 25; also the GT911 address strap, keep a board pull-down footprint |
+| 1U3 | GPIO3_B4_d | GPIO out | VCCIO5, 3.3 V, vcc3v3_sys | pull-down: touch in reset | `FP_TP_RST_N` | `blk.fp-controls` | core | Faceplate contact 26 |
+| 1T4 | GPIO3_B5_d | I2C3_SCL_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down until pinctrl; pull-up on FP_3V3 | `FP_I2C_SCL` | `blk.fp-controls` | core | Faceplate contact 2; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11) |
 | 1V2 | GPIO3_B6_d | I2C3_SDA_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down until pinctrl; pull-up on FP_3V3 | `FP_I2C_SDA` | `blk.fp-controls` | core | Faceplate contact 18; 2.2 kΩ pull-up on FP_3V3 |
-| AP4 | GPIO3_C1_d | SPI1_MOSI_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_MOSI` | `blk.fp-controls` | ring, inner (microvia) | Faceplate contact 20 |
-| AP3 | GPIO3_C2_d | SPI1_MISO_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_MISO` | `blk.fp-controls` | ring, inner (gap) | Faceplate contact 21 |
-| AR2 | GPIO3_C3_d | SPI1_CLK_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_SCLK` | `blk.fp-controls` | ring, outer | Faceplate contact 19 |
-| 1V15 | MIPI_DSI_TX0_CLKN/LVDS_TX0_CLKN | MIPI_DSI_TX0_CLKN | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_CLK_N` | `blk.fp-display` | core | Faceplate contact 15 |
-| 1V16 | MIPI_DSI_TX0_CLKP/LVDS_TX0_CLKP | MIPI_DSI_TX0_CLKP | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_CLK_P` | `blk.fp-display` | core | Faceplate contact 14; core ball |
-| AR30 | MIPI_DSI_TX0_D0N/LVDS_TX0_D0N | MIPI_DSI_TX0_D0N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D0_N` | `blk.fp-display` | ring, outer | Faceplate contact 12 |
-| AP30 | MIPI_DSI_TX0_D0P/LVDS_TX0_D0P | MIPI_DSI_TX0_D0P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D0_P` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 11 |
-| AP29 | MIPI_DSI_TX0_D1N/LVDS_TX0_D1N | MIPI_DSI_TX0_D1N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D1_N` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 9 |
-| AR29 | MIPI_DSI_TX0_D1P/LVDS_TX0_D1P | MIPI_DSI_TX0_D1P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D1_P` | `blk.fp-display` | ring, outer | Faceplate contact 8 |
-| AR27 | MIPI_DSI_TX0_D2N/LVDS_TX0_D2N | MIPI_DSI_TX0_D2N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D2_N` | `blk.fp-display` | ring, outer | Faceplate contact 6 |
-| AP27 | MIPI_DSI_TX0_D2P/LVDS_TX0_D2P | MIPI_DSI_TX0_D2P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D2_P` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 5 |
-| AP26 | MIPI_DSI_TX0_D3N/LVDS_TX0_D3N | MIPI_DSI_TX0_D3N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D3_N` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 3 |
-| AR26 | MIPI_DSI_TX0_D3P/LVDS_TX0_D3P | MIPI_DSI_TX0_D3P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D3_P` | `blk.fp-display` | ring, outer | Faceplate contact 2 |
+| AP4 | GPIO3_C1_d | SPI1_MOSI_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_MOSI` | `blk.fp-controls` | ring, inner (microvia) | Faceplate contact 21 |
+| AP3 | GPIO3_C2_d | SPI1_MISO_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_MISO` | `blk.fp-controls` | ring, inner (gap) | Faceplate contact 22 |
+| AR2 | GPIO3_C3_d | SPI1_CLK_M1 | VCCIO5, 3.3 V, vcc3v3_sys | pull-down | `FP_SPI_SCLK` | `blk.fp-controls` | ring, outer | Faceplate contact 20 |
+| 1V15 | MIPI_DSI_TX0_CLKN/LVDS_TX0_CLKN | MIPI_DSI_TX0_CLKN | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_CLK_N` | `blk.fp-display` | core | Faceplate contact 17 |
+| 1V16 | MIPI_DSI_TX0_CLKP/LVDS_TX0_CLKP | MIPI_DSI_TX0_CLKP | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_CLK_P` | `blk.fp-display` | core | Faceplate contact 15; core ball |
+| AR30 | MIPI_DSI_TX0_D0N/LVDS_TX0_D0N | MIPI_DSI_TX0_D0N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D0_N` | `blk.fp-display` | ring, outer | Faceplate contact 14 |
+| AP30 | MIPI_DSI_TX0_D0P/LVDS_TX0_D0P | MIPI_DSI_TX0_D0P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D0_P` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 12 |
+| AP29 | MIPI_DSI_TX0_D1N/LVDS_TX0_D1N | MIPI_DSI_TX0_D1N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D1_N` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 11 |
+| AR29 | MIPI_DSI_TX0_D1P/LVDS_TX0_D1P | MIPI_DSI_TX0_D1P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D1_P` | `blk.fp-display` | ring, outer | Faceplate contact 9 |
+| AR27 | MIPI_DSI_TX0_D2N/LVDS_TX0_D2N | MIPI_DSI_TX0_D2N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D2_N` | `blk.fp-display` | ring, outer | Faceplate contact 8 |
+| AP27 | MIPI_DSI_TX0_D2P/LVDS_TX0_D2P | MIPI_DSI_TX0_D2P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D2_P` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 6 |
+| AP26 | MIPI_DSI_TX0_D3N/LVDS_TX0_D3N | MIPI_DSI_TX0_D3N | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D3_N` | `blk.fp-display` | ring, inner (microvia) | Faceplate contact 5 |
+| AR26 | MIPI_DSI_TX0_D3P/LVDS_TX0_D3P | MIPI_DSI_TX0_D3P | DSI0/LVDS0 D-PHY, - | - | `FP_DSI_D3_P` | `blk.fp-display` | ring, outer | Faceplate contact 3 |
 
 ### HAT
 
@@ -442,15 +442,18 @@ Gap numbers are those of [feature blocks](feature-blocks.md) §7, where closed g
 
 G11–G13 and G17–G19 need no SoC ball.
 
-## 8. Faceplate contact positions on the FH35C-51S
+## 8. Faceplate contact positions on the FH35C-51S (faceplate pinout v2)
 
 The contact, line and group of each position are the T1's faceplate interface data ([`interfaces/faceplate/contacts.toml`](../../../interfaces/faceplate/contacts.toml), rendered in its §1.1); the board net and source of each are the board's map of it ([`hardware/pinout/faceplate-host.toml`](../../hardware/pinout/faceplate-host.toml)), which `blk.fp-connector` reads. The §8.2 table is rendered from both (`python3 interfaces/interfaces.py render`, from the t1 root).
 
 ### 8.1 Rules
 
-- RFC 0001's group order, in the order of the t1 table: display, I2C, SPI/DBI, touch, panel, interrupts, status LED, microphone, detect and spare GPIO, power, reserved; the eight grounds sit where RFC 0001 places them: between DSI pairs, at group edges, and as returns.
-- Each DSI pair has a ground on both sides. Lane 0 and the clock sit together, so a single-lane faceplate (the touch faceplate's panel is one lane, BOM line 81) uses contacts 10–16 only.
-- The PDM clock (about 3 MHz) has a ground on the side facing the LED group.
+Faceplate pinout v2 (t1 product [ADR 0009](../../../product/docs/adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)); the FH35C's contacts alternate between its two rows, odd contacts on the 26-land row and even contacts on the 25-land row as the libs footprint numbers them (**UNVERIFIED** until Hirose's drawing for approval; `interfaces/interfaces.py` checks the footprint and stops if it changes).
+
+- RFC 0001's group order, in the order of the t1 table: display, I2C, SPI/DBI, touch, panel, interrupts, status LED, microphone, detect and spare GPIO, power, reserved.
+- Each DSI pair sits on two neighbouring contacts of one row, with ground on its row on either side, and a ground of the other row between its members (Hirose FH35C catalog p. 1, feature 3; faceplate interface §8). Lane 0 (12/14) and the clock (15/17) sit together, so a single-lane faceplate (the touch faceplate's panel is one lane, BOM line 81) uses contacts 10–19 only. I2C_SCL (2) and I2C_SDA (18) fill the two places of the DSI block that no pair needs.
+- Seven grounds frame the DSI block (1, 4, 7, 10, 13, 16, 19); the eighth (39) separates the low-speed group from the supplies.
+- The PDM clock (about 3 MHz, contact 34) sits on the 25-land row between LED_G (32) and FP_DET# (36), a static line; LED_B (33) is on the other row.
 - The backlight anode (13–16.5 V, power tree §3) is at contact 46, with its own return (45) on one side and a reserved contact (47) on the other. Contact 47 never becomes a logic line in a later revision; it may become a ground.
 - Contact numbering follows the Hirose drawing; the land pattern decides how the 0.3 mm contacts escape on the board.
 
@@ -461,38 +464,38 @@ The contact, line and group of each position are the T1's faceplate interface da
 | Contact | Line | Group | Board net | Board source |
 |---|---|---|---|---|
 | 1 | GND | Ground | GND | — |
-| 2 | DSI_D3+ | Display | `FP_DSI_D3_P` | AR26 |
-| 3 | DSI_D3− | Display | `FP_DSI_D3_N` | AP26 |
+| 2 | I2C_SCL | I2C | `FP_I2C_SCL` | 1T4 (GPIO3_B5, I2C3_SCL_M1) |
+| 3 | DSI_D3+ | Display | `FP_DSI_D3_P` | AR26 |
 | 4 | GND | Ground | GND | — |
-| 5 | DSI_D2+ | Display | `FP_DSI_D2_P` | AP27 |
-| 6 | DSI_D2− | Display | `FP_DSI_D2_N` | AR27 |
+| 5 | DSI_D3− | Display | `FP_DSI_D3_N` | AP26 |
+| 6 | DSI_D2+ | Display | `FP_DSI_D2_P` | AP27 |
 | 7 | GND | Ground | GND | — |
-| 8 | DSI_D1+ | Display | `FP_DSI_D1_P` | AR29 |
-| 9 | DSI_D1− | Display | `FP_DSI_D1_N` | AP29 |
+| 8 | DSI_D2− | Display | `FP_DSI_D2_N` | AR27 |
+| 9 | DSI_D1+ | Display | `FP_DSI_D1_P` | AR29 |
 | 10 | GND | Ground | GND | — |
-| 11 | DSI_D0+ | Display | `FP_DSI_D0_P` | AP30 |
-| 12 | DSI_D0− | Display | `FP_DSI_D0_N` | AR30 |
+| 11 | DSI_D1− | Display | `FP_DSI_D1_N` | AP29 |
+| 12 | DSI_D0+ | Display | `FP_DSI_D0_P` | AP30 |
 | 13 | GND | Ground | GND | — |
-| 14 | DSI_CLK+ | Display | `FP_DSI_CLK_P` | 1V16 |
-| 15 | DSI_CLK− | Display | `FP_DSI_CLK_N` | 1V15 |
+| 14 | DSI_D0− | Display | `FP_DSI_D0_N` | AR30 |
+| 15 | DSI_CLK+ | Display | `FP_DSI_CLK_P` | 1V16 |
 | 16 | GND | Ground | GND | — |
-| 17 | I2C_SCL | I2C | `FP_I2C_SCL` | 1T4 (GPIO3_B5, I2C3_SCL_M1) |
+| 17 | DSI_CLK− | Display | `FP_DSI_CLK_N` | 1V15 |
 | 18 | I2C_SDA | I2C | `FP_I2C_SDA` | 1V2 (GPIO3_B6, I2C3_SDA_M1) |
-| 19 | SPI_SCLK | SPI/DBI | `FP_SPI_SCLK` | AR2 (GPIO3_C3, SPI1_CLK_M1) |
-| 20 | SPI_MOSI | SPI/DBI | `FP_SPI_MOSI` | AP4 (GPIO3_C1) |
-| 21 | SPI_MISO | SPI/DBI | `FP_SPI_MISO` | AP3 (GPIO3_C2) |
-| 22 | SPI_CS# | SPI/DBI | `FP_SPI_CS_N` | 1U5 (GPIO3_A1, SPI1_CS0_M1) |
-| 23 | DBI_D/C | SPI/DBI | `FP_DBI_DC` | AR10 (GPIO3_A2) |
-| 24 | TP_INT | Touch | `FP_TP_INT` | AP6 (GPIO3_B3) |
-| 25 | TP_RST# | Touch | `FP_TP_RST_N` | 1U3 (GPIO3_B4) |
-| 26 | LCD_RST# | Panel | `FP_LCD_RST_N` | 1V3 (GPIO3_A7) |
-| 27 | LCD_TE | Panel | `FP_LCD_TE` | AR7 (GPIO3_B0) |
-| 28 | HID_INT# | Interrupts | `FP_HID_INT_N` | 1P18 (GPIO0_A0, PMUIO1, wake) |
-| 29 | ALS_INT# | Interrupts | `FP_ALS_INT_N` | AR6 (GPIO3_B2) |
-| 30 | LED_R | Status LED | `LED_R` | LP5521 R output |
-| 31 | LED_G | Status LED | `LED_G` | LP5521 G output |
-| 32 | LED_B | Status LED | `LED_B` | LP5521 B output |
-| 33 | GND | Ground | GND | — |
+| 19 | GND | Ground | GND | — |
+| 20 | SPI_SCLK | SPI/DBI | `FP_SPI_SCLK` | AR2 (GPIO3_C3, SPI1_CLK_M1) |
+| 21 | SPI_MOSI | SPI/DBI | `FP_SPI_MOSI` | AP4 (GPIO3_C1) |
+| 22 | SPI_MISO | SPI/DBI | `FP_SPI_MISO` | AP3 (GPIO3_C2) |
+| 23 | SPI_CS# | SPI/DBI | `FP_SPI_CS_N` | 1U5 (GPIO3_A1, SPI1_CS0_M1) |
+| 24 | DBI_D/C | SPI/DBI | `FP_DBI_DC` | AR10 (GPIO3_A2) |
+| 25 | TP_INT | Touch | `FP_TP_INT` | AP6 (GPIO3_B3) |
+| 26 | TP_RST# | Touch | `FP_TP_RST_N` | 1U3 (GPIO3_B4) |
+| 27 | LCD_RST# | Panel | `FP_LCD_RST_N` | 1V3 (GPIO3_A7) |
+| 28 | LCD_TE | Panel | `FP_LCD_TE` | AR7 (GPIO3_B0) |
+| 29 | HID_INT# | Interrupts | `FP_HID_INT_N` | 1P18 (GPIO0_A0, PMUIO1, wake) |
+| 30 | ALS_INT# | Interrupts | `FP_ALS_INT_N` | AR6 (GPIO3_B2) |
+| 31 | LED_R | Status LED | `LED_R` | LP5521 R output |
+| 32 | LED_G | Status LED | `LED_G` | LP5521 G output |
+| 33 | LED_B | Status LED | `LED_B` | LP5521 B output |
 | 34 | PDM_CLK | Microphone | `PDM_CLK0_FP` | AL2 (GPIO3_D6, PDM_CLK0_M1, 1.8 V) through 22 Ω |
 | 35 | PDM_DATA | Microphone | `PDM_DATA0` | AL1 (GPIO3_D7, PDM_SDI0_M1, 1.8 V) |
 | 36 | FP_DET# | Detect | `FP_DET_N` | Expander P12 |
@@ -501,7 +504,7 @@ The contact, line and group of each position are the T1's faceplate interface da
 | 39 | GND | Ground | GND | — |
 | 40 | MIC_1V8 | Power | `MIC_1V8_FP` | TPS22945 (`MIC_EN`) through link #34 |
 | 41 | FP_1V8 | Power | `FP_1V8` | TPS22945 (`FP_IO_EN`) |
-| 42 | FP_3V3 | Power | `FP_3V3` | TPS22950 (`FP_IO_EN`) |
+| 42 | FP_3V3 | Power | `FP_3V3` | as 42 |
 | 43 | FP_3V3 | Power | `FP_3V3` | as 42 |
 | 44 | FP_VCI | Power | `FP_VCI` | RK809 LDO4 through a TPS22945 (`FP_IO_EN`) |
 | 45 | BL_LEDK | Power | `BL_LEDK` | TPS61160 FB side |

@@ -1,5 +1,5 @@
 # The T1 faceplate interface's contacts on the FH35C-51S: contact, line and group (faceplate interface §1.1).
-# The owner of the contact map: the faceplate interface §1.1 and board pinout v1 §8.2 tables are rendered from it,
+# The owner of the contact map: the faceplate interface §1.1 and board pinout v2 §8.2 tables are rendered from it,
 # the main board generator and the touch faceplate flex map are checked against it
 # (python3 interfaces/interfaces.py render | check).
 
@@ -13,12 +13,13 @@ group = "Ground"
 
 [[contact]]
 contact = 2
-line = "DSI_D3+"
-group = "Display"
+line = "I2C_SCL"
+group = "I2C"
+identity_core = true
 
 [[contact]]
 contact = 3
-line = "DSI_D3−"
+line = "DSI_D3+"
 group = "Display"
 
 [[contact]]
@@ -28,12 +29,12 @@ group = "Ground"
 
 [[contact]]
 contact = 5
-line = "DSI_D2+"
+line = "DSI_D3−"
 group = "Display"
 
 [[contact]]
 contact = 6
-line = "DSI_D2−"
+line = "DSI_D2+"
 group = "Display"
 
 [[contact]]
@@ -43,12 +44,12 @@ group = "Ground"
 
 [[contact]]
 contact = 8
-line = "DSI_D1+"
+line = "DSI_D2−"
 group = "Display"
 
 [[contact]]
 contact = 9
-line = "DSI_D1−"
+line = "DSI_D1+"
 group = "Display"
 
 [[contact]]
@@ -58,12 +59,12 @@ group = "Ground"
 
 [[contact]]
 contact = 11
-line = "DSI_D0+"
+line = "DSI_D1−"
 group = "Display"
 
 [[contact]]
 contact = 12
-line = "DSI_D0−"
+line = "DSI_D0+"
 group = "Display"
 
 [[contact]]
@@ -73,12 +74,12 @@ group = "Ground"
 
 [[contact]]
 contact = 14
-line = "DSI_CLK+"
+line = "DSI_D0−"
 group = "Display"
 
 [[contact]]
 contact = 15
-line = "DSI_CLK−"
+line = "DSI_CLK+"
 group = "Display"
 
 [[contact]]
@@ -88,9 +89,8 @@ group = "Ground"
 
 [[contact]]
 contact = 17
-line = "I2C_SCL"
-group = "I2C"
-identity_core = true
+line = "DSI_CLK−"
+group = "Display"
 
 [[contact]]
 contact = 18
@@ -100,79 +100,79 @@ identity_core = true
 
 [[contact]]
 contact = 19
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 20
 line = "SPI_SCLK"
 group = "SPI/DBI"
 
 [[contact]]
-contact = 20
+contact = 21
 line = "SPI_MOSI"
 group = "SPI/DBI"
 
 [[contact]]
-contact = 21
+contact = 22
 line = "SPI_MISO"
 group = "SPI/DBI"
 
 [[contact]]
-contact = 22
+contact = 23
 line = "SPI_CS#"
 group = "SPI/DBI"
 
 [[contact]]
-contact = 23
+contact = 24
 line = "DBI_D/C"
 group = "SPI/DBI"
 
 [[contact]]
-contact = 24
+contact = 25
 line = "TP_INT"
 group = "Touch"
 
 [[contact]]
-contact = 25
+contact = 26
 line = "TP_RST#"
 group = "Touch"
 
 [[contact]]
-contact = 26
+contact = 27
 line = "LCD_RST#"
 group = "Panel"
 
 [[contact]]
-contact = 27
+contact = 28
 line = "LCD_TE"
 group = "Panel"
 
 [[contact]]
-contact = 28
+contact = 29
 line = "HID_INT#"
 group = "Interrupts"
 identity_core = true
 
 [[contact]]
-contact = 29
+contact = 30
 line = "ALS_INT#"
 group = "Interrupts"
 
 [[contact]]
-contact = 30
+contact = 31
 line = "LED_R"
 group = "Status LED"
 
 [[contact]]
-contact = 31
+contact = 32
 line = "LED_G"
 group = "Status LED"
 
 [[contact]]
-contact = 32
+contact = 33
 line = "LED_B"
 group = "Status LED"
-
-[[contact]]
-contact = 33
-line = "GND"
-group = "Ground"
 
 [[contact]]
 contact = 34

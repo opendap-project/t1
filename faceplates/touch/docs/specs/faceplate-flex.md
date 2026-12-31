@@ -3,7 +3,7 @@
 - **Status:** Draft. Nothing here is built or measured; the impedance, loss, coupling and conductor figures are computed (`odw stackup`) and are confirmed only by the coupons (§11).
 - **Version:** 0
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
-- **Inputs:** t1 [faceplate interface v1.0](../../../../product/docs/specs/faceplate-interface.md) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); the libs part record ([`parts/manifest.toml`](https://github.com/opendap-project/libs/blob/main/parts/manifest.toml)) of the FH35C-51S-0.3SHW, FH12-20S-0.5SH, FH12-6S-0.5SH and E35GH-I-MW800-CB (official files, revisions and sha256); the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
+- **Inputs:** t1 [faceplate interface v2.0](../../../../product/docs/specs/faceplate-interface.md) (pinout v2, product [ADR 0009](../../../../product/docs/adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); the libs part record ([`parts/manifest.toml`](https://github.com/opendap-project/libs/blob/main/parts/manifest.toml)) of the FH35C-51S-0.3SHW, FH12-20S-0.5SH, FH12-6S-0.5SH and E35GH-I-MW800-CB (official files, revisions and sha256); the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
 - **Computation:** impedance, loss, coupling, the EMI-film comparison and the conductor sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup.toml`](../../hardware/faceplate-flex/stackup.toml).
 - **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the mechanics* = a value this repository's faceplate mechanics or the case sets. Rule IDs `FFX-nn` carry their RFC 0010 quality level; an untagged item is Q1. Contact numbers are the faceplate interface's (FH35C contact numbers).
 
@@ -16,7 +16,7 @@ The faceplate flex connects the touch faceplate to the body. It is one 2-layer p
 - **DSI** clock and lane 0 as 89 / 150 µm (drawn) microstrip on L1 over the L2 ground plane, under the pressed coverlay: 100.0 Ω differential (computed);
 - **supply conductors** sized for each rail class of t1 ADR 0005, every one rated far above its fault ceiling; widths set by the voltage drop.
 
-Stack-up: the prototype fab's standard 2-layer FPC, 0.156 mm. The touch faceplate uses 32 of the 51 contacts. The FH12 connectors cannot sit in the 1.3 mm display-to-board gap (§1), and the DSI pairs of pinout v1 may straddle the FH35C's two contact rows (§2.3), an open question for the t1 owner before layout.
+Stack-up: the prototype fab's standard 2-layer FPC, 0.156 mm. The touch faceplate uses 32 of the 51 contacts. The FH12 connectors cannot sit in the 1.3 mm display-to-board gap (§1). Pinout v2 puts each DSI pair on one of the FH35C's two contact rows (§2.3).
 
 ## 1. Scope and topology
 
@@ -69,9 +69,9 @@ The fab's ±1.2 mil (±0.03 mm) for a two-layer flex up to 12 mil [P5] alone spa
 
 ### 2.3 Contact numbering and the DSI rows
 
-- **Which contact numbers fall in which row is not in the catalog** (**UNVERIFIED**: contact 1 and the row of odd and even contacts are on Hirose's drawing for approval, catalog p. 4; interface §1.1). The tail's pad order is drawn from Hirose's drawing for approval and from the face the tail is inserted with (the FH35C is a dual-sided connector, catalog p. 1); the pinout's contact numbers never change for it, only the drawing (FFX-10 [Q0]).
-- **Possible conflict with pinout v1.** Hirose asks for each differential pair on "identical contacts" (p. 1, feature 3), and interface §8 requires each DSI pair on contacts of the same row. Pinout v1 pairs consecutive contacts: (2, 3), (5, 6), (8, 9), (11, 12), (14, 15). If the drawing numbers the contacts alternately between the two rows, as a staggered 0.3 mm series may (**UNVERIFIED**), every one of those pairs straddles both rows. That is a pinout change for the t1 owner, before any faceplate is built (§10).
-- **Reference at the tail.** With no L2 copper in the mating area, the DSI pads lose their ground plane over about 2.9 mm; they are referenced to the ground contacts beside them (G-S-S-G, contacts 10–16), and the L2 plane ends no closer to the tip than the stiffener end (FFX-11 [Q1]).
+- **Rows.** The FH35C's contacts alternate between its two rows; the libs footprint numbers odd contacts on the 26-land row and even contacts on the 25-land row. Hirose's catalog does not give contact 1 or the rows (**UNVERIFIED**: they are on its drawing for approval, catalog p. 4; interface §1.1), and `interfaces/interfaces.py` stops if the footprint's assignment changes. The tail's pad order is drawn from that numbering and from the face the tail is inserted with (the FH35C is a dual-sided connector, catalog p. 1); the pinout's contact numbers never change for it, only the drawing (FFX-10 [Q0]).
+- **Pairs on one row.** Hirose asks for each differential pair on "identical contacts" (p. 1, feature 3), and interface §8 requires each DSI pair on contacts of the same row. Pinout v2 pairs same-row contacts: (3, 5), (6, 8), (9, 11), (12, 14), (15, 17), each with ground on its row on either side and a ground of the other row between its members (product ADR 0009). The touch faceplate uses lane 0 on (12, 14), on the 25-land row, and the clock on (15, 17), on the 26-land row.
+- **Reference at the tail.** With no L2 copper in the mating area, the DSI pads lose their ground plane over about 2.9 mm; they are referenced to the ground contacts beside them on their row (G-S-S-G: 10, 12, 14, 16 and 13, 15, 17, 19), and the L2 plane ends no closer to the tip than the stiffener end (FFX-11 [Q1]).
 
 ## 3. Stack-up and impedance
 
@@ -106,30 +106,30 @@ Every ground contact is connected (interface §3); reserved contacts get a pad a
 
 | Contact | Line | Touch faceplate | Destination on the faceplate | Conductor |
 |---|---|---|---|---|
-| 1 | GND | used | L2 plane | via at the pad, outside the mating area |
-| 2, 3 | DSI_D3± | not used | — | pad only |
+| 1 | GND | used | L2 plane | via |
+| 2 | I2C_SCL | used | FH12-6S contact 4 (SCL); identity controller; VEML6030 | low-speed |
+| 3, 5 | DSI_D3± | not used | — | pad only |
 | 4 | GND | used | L2 plane | via |
-| 5, 6 | DSI_D2± | not used | — | pad only |
+| 6, 8 | DSI_D2± | not used | — | pad only |
 | 7 | GND | used | L2 plane | via |
-| 8, 9 | DSI_D1± | not used | — | pad only |
+| 9, 11 | DSI_D1± | not used | — | pad only |
 | 10 | GND | used | L2 plane | via |
-| 11 | DSI_D0+ | used | FH12-20S contact 17 (MIPI_D0P) | `MIPI_100D` |
-| 12 | DSI_D0− | used | FH12-20S contact 18 (MIPI_D0N) | `MIPI_100D` |
+| 12 | DSI_D0+ | used | FH12-20S contact 17 (MIPI_D0P) | `MIPI_100D` |
+| 14 | DSI_D0− | used | FH12-20S contact 18 (MIPI_D0N) | `MIPI_100D` |
 | 13 | GND | used | L2 plane | via |
-| 14 | DSI_CLK+ | used | FH12-20S contact 14 (MIPI_CLP) | `MIPI_100D` |
-| 15 | DSI_CLK− | used | FH12-20S contact 15 (MIPI_CLN) | `MIPI_100D` |
+| 15 | DSI_CLK+ | used | FH12-20S contact 14 (MIPI_CLP) | `MIPI_100D` |
+| 17 | DSI_CLK− | used | FH12-20S contact 15 (MIPI_CLN) | `MIPI_100D` |
 | 16 | GND | used | L2 plane | via |
-| 17 | I2C_SCL | used | FH12-6S contact 4 (SCL); identity controller; VEML6030 | low-speed |
 | 18 | I2C_SDA | used | FH12-6S contact 3 (SDA); identity controller; VEML6030 | low-speed |
-| 19–23 | SPI_SCLK, SPI_MOSI, SPI_MISO, SPI_CS#, DBI_D/C | not used | — | pad only |
-| 24 | TP_INT | used | FH12-6S contact 2 (INT) | low-speed |
-| 25 | TP_RST# | used | FH12-6S contact 1 (RST) | low-speed |
-| 26 | LCD_RST# | used | SN74AXC1T45 A input (3.3 V side); its B output (1.8 V side) to FH12-20S contact 9 (RESET) | low-speed |
-| 27 | LCD_TE | not used | — (the panel tail has no TE pin, BOM line 81) | pad only |
-| 28 | HID_INT# | used | Identity controller interrupt, open drain | low-speed |
-| 29 | ALS_INT# | used | VEML6030 INT, open drain | low-speed |
-| 30, 31, 32 | LED_R, LED_G, LED_B | used | RGB LED anodes (Everlight 19-337/R6GHBHC-A01/2T, BOM line 79); cathodes to faceplate `GND` | low-speed, ≥ 0.2 mm |
-| 33 | GND | used | L2 plane | via |
+| 19 | GND | used | L2 plane | via |
+| 20–24 | SPI_SCLK, SPI_MOSI, SPI_MISO, SPI_CS#, DBI_D/C | not used | — | pad only |
+| 25 | TP_INT | used | FH12-6S contact 2 (INT) | low-speed |
+| 26 | TP_RST# | used | FH12-6S contact 1 (RST) | low-speed |
+| 27 | LCD_RST# | used | SN74AXC1T45 A input (3.3 V side); its B output (1.8 V side) to FH12-20S contact 9 (RESET) | low-speed |
+| 28 | LCD_TE | not used | — (the panel tail has no TE pin, BOM line 81) | pad only |
+| 29 | HID_INT# | used | Identity controller interrupt, open drain | low-speed |
+| 30 | ALS_INT# | used | VEML6030 INT, open drain | low-speed |
+| 31–33 | LED_R, LED_G, LED_B | used | RGB LED anodes (Everlight 19-337/R6GHBHC-A01/2T, BOM line 79); cathodes to faceplate `GND` | low-speed, ≥ 0.2 mm |
 | 34 | PDM_CLK | used | Microphone clock (Infineon IM73D122, BOM line 34) | low-speed, 1.8 V |
 | 35 | PDM_DATA | used | Microphone data | low-speed, 1.8 V |
 | 36 | FP_DET# | used | Faceplate `GND`, ≤ 100 Ω (interface §2.1) | short to the plane |
@@ -212,7 +212,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 
 | # | Owner | Item |
 |---|---|---|
-| F1 | t1 (faceplate interface), board (pinout v1 §8) | FH35C row assignment from Hirose's drawing for approval; if contacts alternate between rows, move the DSI pairs so each pair sits on one row (§2.3). A contact change before any faceplate is built |
+| F1 | t1 (faceplate interface), board (pinout §8) | Closed by pinout v2 (product ADR 0009): each DSI pair on one row as the libs footprint numbers the rows. Open only for Hirose's drawing for approval, asked with the board's order: if it numbers the contacts differently, `interfaces.py` stops and the pinout is revised |
 | F4 | Board (ADR 0016, PCB-Z-03 connection area) | The 10 × 54 mm connection area holds the FH35C (16.9 × 3.2 mm), its ESD parts and the tail's insertion with actuator access; confirm with the tail position (§9 item 1) |
 | F5 | Faceplate mechanics (this repository) | All inputs of §9 |
 | F6 | Fab DFM review | Mating-area thickness 0.200 ± 0.03 mm with the PI stiffener; gold thickness on flex; flex assembly; stiffener adhesive |

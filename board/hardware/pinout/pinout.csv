@@ -161,10 +161,10 @@ AN37,PWM5/SPI0_CS1_M0/UART0_RTSn/GPIO0_C4_d,GPIO in,PMUIO2,1.8 V (vcca1v8_pmu),U
 AN38,PWM4/VOP_PWM_M0/MCU_JTAG_TRSTn/GPIO0_C3_d,GPIO in,PMUIO2,1.8 V (vcca1v8_pmu),CHG_INT_N,blk.charger,"input, pull-down (_d); pull-down until pinctrl; external pull-up wins","BQ25798 INT, open drain; wake; ring outer (L1)"
 AP1,CIF_D2/EBC_SDDO2/SDMMC2_D2_M0/I2S1_LRCK_TX_M1/VOP_BT656_D2_M1/GPIO3_D0_d,I2S1_LRCK_TX_M1,VCCIO6,1.8 V (vccio6_1v8),I2S_LRCK,blk.audio,"input, pull-down (_d); pull-down","Input: frame clock from the CS43198 L. Test pad, taps as I2S_BCLK; ring outer (L1) RP2354A GPIO5 (PIO input, tap; §3 Coprocessor allocation)"
 AP2,VSS_20,ground,supply,0 V,GND,blk.soc,-,
-AP3,VOP_BT1120_D14/SPI1_MISO_M1/UART5_TX_M1/I2S1_SDO3_M2/GPIO3_C2_d,SPI1_MISO_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_MISO,blk.fp-controls,"input, pull-down (_d); pull-down","Faceplate contact 21; ring inner, gap (L1)"
-AP4,VOP_BT1120_D13/SPI1_MOSI_M1/PCIE20_PERSTn_M1/I2S1_SDO2_M2/GPIO3_C1_d,SPI1_MOSI_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_MOSI,blk.fp-controls,"input, pull-down (_d); pull-down","Faceplate contact 20; ring inner, behind AR4 (microvia)"
+AP3,VOP_BT1120_D14/SPI1_MISO_M1/UART5_TX_M1/I2S1_SDO3_M2/GPIO3_C2_d,SPI1_MISO_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_MISO,blk.fp-controls,"input, pull-down (_d); pull-down","Faceplate contact 22; ring inner, gap (L1)"
+AP4,VOP_BT1120_D13/SPI1_MOSI_M1/PCIE20_PERSTn_M1/I2S1_SDO2_M2/GPIO3_C1_d,SPI1_MOSI_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_MOSI,blk.fp-controls,"input, pull-down (_d); pull-down","Faceplate contact 21; ring inner, behind AR4 (microvia)"
 AP5,PWM12_M0/GMAC1_TXEN_M0/UART3_TX_M1/PDM_SDI2_M2/GPIO3_B7_d,GPIO (spare),VCCIO5,3.3 V (vcc3v3_sys),SPARE_3B7,blk.debug,"input, pull-down (_d); pull-down","Spare 3.3 V GPIO, test pad. RFC 0014: was HAT_GPIO0; ring inner, gap (L1)"
-AP6,VOP_BT1120_D9/GMAC1_RXDV_CRS_M0/I2C5_SCL_M0/PDM_SDI0_M2/GPIO3_B3_d,GPIO in/out,VCCIO5,3.3 V (vcc3v3_sys),FP_TP_INT,blk.fp-controls,"input, pull-down (_d); pull-down: GT911 address strap level at reset (G9)","Faceplate contact 24; also the GT911 address strap, keep a board pull-down footprint; ring inner, behind AR6 (microvia)"
+AP6,VOP_BT1120_D9/GMAC1_RXDV_CRS_M0/I2C5_SCL_M0/PDM_SDI0_M2/GPIO3_B3_d,GPIO in/out,VCCIO5,3.3 V (vcc3v3_sys),FP_TP_INT,blk.fp-controls,"input, pull-down (_d); pull-down: GT911 address strap level at reset (G9)","Faceplate contact 25; also the GT911 address strap, keep a board pull-down footprint; ring inner, behind AR6 (microvia)"
 AP7,VOP_BT1120_D7/GMAC1_RXD0_M0/UART4_RX_M1/PWM8_M0/GPIO3_B1_d,PWM8_M0,VCCIO5,3.3 V (vcc3v3_sys),BL_PWM,blk.fp-backlight,"input, pull-down (_d); pull-down: backlight off","TPS61160 CTRL (enable and PWM dimming; TPS61169 until 2026-10-24, BOM v1.11 line 51); board-side, not on the faceplate connector; ring inner, behind AR7 (microvia)"
 AP8,VSS_22,ground,supply,0 V,GND,blk.soc,-,
 AP9,VOP_BT1120_D4/GMAC1_RXD3_M0/I2S3_SDO_M0/SDMMC2_CMD_M1/GPIO3_A5_d,I2S3_SDO_M0,VCCIO5,3.3 V (vcc3v3_sys),SPK_SDIN,blk.speaker,"input, pull-down (_d); pull-down","Direct; ring inner, behind AR9 (microvia)"
@@ -184,11 +184,11 @@ AP22,AVSS_4,ground,supply,0 V,GND,blk.soc,-,
 AP23,MIPI_DSI_TX1_D1N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring inner, behind AR23 (microvia)"
 AP24,MIPI_DSI_TX1_D0P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring inner, behind AR24 (microvia)"
 AP25,AVSS_5,ground,supply,0 V,GND,blk.soc,-,
-AP26,MIPI_DSI_TX0_D3N/LVDS_TX0_D3N,MIPI_DSI_TX0_D3N,DSI0/LVDS0 D-PHY,-,FP_DSI_D3_N,blk.fp-display,-,"Faceplate contact 3; ring inner, behind AR26 (microvia)"
-AP27,MIPI_DSI_TX0_D2P/LVDS_TX0_D2P,MIPI_DSI_TX0_D2P,DSI0/LVDS0 D-PHY,-,FP_DSI_D2_P,blk.fp-display,-,"Faceplate contact 5; ring inner, behind AR27 (microvia)"
+AP26,MIPI_DSI_TX0_D3N/LVDS_TX0_D3N,MIPI_DSI_TX0_D3N,DSI0/LVDS0 D-PHY,-,FP_DSI_D3_N,blk.fp-display,-,"Faceplate contact 5; ring inner, behind AR26 (microvia)"
+AP27,MIPI_DSI_TX0_D2P/LVDS_TX0_D2P,MIPI_DSI_TX0_D2P,DSI0/LVDS0 D-PHY,-,FP_DSI_D2_P,blk.fp-display,-,"Faceplate contact 6; ring inner, behind AR27 (microvia)"
 AP28,AVSS_6,ground,supply,0 V,GND,blk.soc,-,
-AP29,MIPI_DSI_TX0_D1N/LVDS_TX0_D1N,MIPI_DSI_TX0_D1N,DSI0/LVDS0 D-PHY,-,FP_DSI_D1_N,blk.fp-display,-,"Faceplate contact 9; ring inner, behind AR29 (microvia)"
-AP30,MIPI_DSI_TX0_D0P/LVDS_TX0_D0P,MIPI_DSI_TX0_D0P,DSI0/LVDS0 D-PHY,-,FP_DSI_D0_P,blk.fp-display,-,"Faceplate contact 11; ring inner, behind AR30 (microvia)"
+AP29,MIPI_DSI_TX0_D1N/LVDS_TX0_D1N,MIPI_DSI_TX0_D1N,DSI0/LVDS0 D-PHY,-,FP_DSI_D1_N,blk.fp-display,-,"Faceplate contact 11; ring inner, behind AR29 (microvia)"
+AP30,MIPI_DSI_TX0_D0P/LVDS_TX0_D0P,MIPI_DSI_TX0_D0P,DSI0/LVDS0 D-PHY,-,FP_DSI_D0_P,blk.fp-display,-,"Faceplate contact 12; ring inner, behind AR30 (microvia)"
 AP31,AVSS_7,ground,supply,0 V,GND,blk.soc,-,
 AP32,HDMI_TX_CLKN,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring inner, behind AR32 (microvia)"
 AP33,HDMI_TX_D0P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring inner, behind AR33 (microvia)"
@@ -197,12 +197,12 @@ AP35,HDMI_TX_D1N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOu
 AP36,HDMI_TX_D2P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring inner, behind AR36 (microvia)"
 AP37,VSS_28,ground,supply,0 V,GND,blk.soc,-,
 AR1,VSS_21,ground,supply,0 V,GND,blk.soc,-,
-AR2,VOP_BT1120_D15/SPI1_CLK_M1/UART5_RX_M1/I2S1_SCLK_RX_M2/GPIO3_C3_d,SPI1_CLK_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_SCLK,blk.fp-controls,"input, pull-down (_d); pull-down",Faceplate contact 19; ring outer (L1)
+AR2,VOP_BT1120_D15/SPI1_CLK_M1/UART5_RX_M1/I2S1_SCLK_RX_M2/GPIO3_C3_d,SPI1_CLK_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_SCLK,blk.fp-controls,"input, pull-down (_d); pull-down",Faceplate contact 20; ring outer (L1)
 AR4,PWM13_M0/GMAC1_MCLKINOUT_M0/UART3_RX_M1/PDM_SDI3_M2/GPIO3_C0_d,GPIO (spare),VCCIO5,3.3 V (vcc3v3_sys),SPARE_3C0,blk.debug,"input, pull-down (_d); pull-down","Spare 3.3 V GPIO, test pad. RFC 0014: was HAT_GPIO1; ring outer (L1)"
-AR6,VOP_BT1120_D8/GMAC1_RXD1_M0/UART4_TX_M1/PWM9_M0/GPIO3_B2_d,GPIO in,VCCIO5,3.3 V (vcc3v3_sys),FP_ALS_INT_N,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; 4.7 kΩ pull-up on FP_3V3 wins","Faceplate contact 29, open drain on the faceplate. Was 0_C6 at 1.8 V in v0 (C4). Not a deep-standby wake source; ring outer (L1)"
-AR7,VOP_BT1120_D6/ETH1_REFCLKO_25M_M0/SDMMC2_PWREN_M1/GPIO3_B0_d,GPIO in,VCCIO5,3.3 V (vcc3v3_sys),FP_LCD_TE,blk.fp-display,"input, pull-down (_d); pull-down",Faceplate contact 27; ring outer (L1)
+AR6,VOP_BT1120_D8/GMAC1_RXD1_M0/UART4_TX_M1/PWM9_M0/GPIO3_B2_d,GPIO in,VCCIO5,3.3 V (vcc3v3_sys),FP_ALS_INT_N,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; 4.7 kΩ pull-up on FP_3V3 wins","Faceplate contact 30, open drain on the faceplate. Was 0_C6 at 1.8 V in v0 (C4). Not a deep-standby wake source; ring outer (L1)"
+AR7,VOP_BT1120_D6/ETH1_REFCLKO_25M_M0/SDMMC2_PWREN_M1/GPIO3_B0_d,GPIO in,VCCIO5,3.3 V (vcc3v3_sys),FP_LCD_TE,blk.fp-display,"input, pull-down (_d); pull-down",Faceplate contact 28; ring outer (L1)
 AR9,VOP_BT1120_D3/GMAC1_RXD2_M0/I2S3_LRCK_M0/SDMMC2_D3_M1/GPIO3_A4_d,I2S3_LRCK_M0,VCCIO5,3.3 V (vcc3v3_sys),SPK_LRCK,blk.speaker,"input, pull-down (_d); pull-down",22 Ω series at the SoC; ring outer (L1)
-AR10,VOP_BT1120_D1/GMAC1_TXD2_M0/I2S3_MCLK_M0/SDMMC2_D1_M1/GPIO3_A2_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_DBI_DC,blk.fp-display,"input, pull-down (_d); pull-down",Faceplate contact 23. I2S3_MCLK_M0 not needed by the MAX98357A; ring outer (L1)
+AR10,VOP_BT1120_D1/GMAC1_TXD2_M0/I2S3_MCLK_M0/SDMMC2_D1_M1/GPIO3_A2_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_DBI_DC,blk.fp-display,"input, pull-down (_d); pull-down",Faceplate contact 24. I2S3_MCLK_M0 not needed by the MAX98357A; ring outer (L1)
 AR12,HDMITX_SCL/I2C5_SCL_M1/GPIO4_C7_u,GPIO (spare),VCCIO7,3.3 V (vcc3v3_sys),SPARE_4C7,blk.debug,"input, pull-up (_u); pull-up","Spare 3.3 V GPIO, test pad. RFC 0014: was HAT_I2C_SCL. Same balls as HDMITX_SCL/SDA: conflict C1 closed; ring outer (L1)"
 AR14,MIPI_CSI_RX_D3P,unused,CSI D-PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_CSI_D3_P, no consumer under HAT interface v2; ring outer (L1)"
 AR15,MIPI_CSI_RX_D2N,unused,CSI D-PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_CSI_D2_N, no consumer under HAT interface v2; ring outer (L1)"
@@ -212,10 +212,10 @@ AR20,MIPI_DSI_TX1_D3P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_
 AR21,MIPI_DSI_TX1_D2N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
 AR23,MIPI_DSI_TX1_D1P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
 AR24,MIPI_DSI_TX1_D0N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
-AR26,MIPI_DSI_TX0_D3P/LVDS_TX0_D3P,MIPI_DSI_TX0_D3P,DSI0/LVDS0 D-PHY,-,FP_DSI_D3_P,blk.fp-display,-,Faceplate contact 2; ring outer (L1)
-AR27,MIPI_DSI_TX0_D2N/LVDS_TX0_D2N,MIPI_DSI_TX0_D2N,DSI0/LVDS0 D-PHY,-,FP_DSI_D2_N,blk.fp-display,-,Faceplate contact 6; ring outer (L1)
-AR29,MIPI_DSI_TX0_D1P/LVDS_TX0_D1P,MIPI_DSI_TX0_D1P,DSI0/LVDS0 D-PHY,-,FP_DSI_D1_P,blk.fp-display,-,Faceplate contact 8; ring outer (L1)
-AR30,MIPI_DSI_TX0_D0N/LVDS_TX0_D0N,MIPI_DSI_TX0_D0N,DSI0/LVDS0 D-PHY,-,FP_DSI_D0_N,blk.fp-display,-,Faceplate contact 12; ring outer (L1)
+AR26,MIPI_DSI_TX0_D3P/LVDS_TX0_D3P,MIPI_DSI_TX0_D3P,DSI0/LVDS0 D-PHY,-,FP_DSI_D3_P,blk.fp-display,-,Faceplate contact 3; ring outer (L1)
+AR27,MIPI_DSI_TX0_D2N/LVDS_TX0_D2N,MIPI_DSI_TX0_D2N,DSI0/LVDS0 D-PHY,-,FP_DSI_D2_N,blk.fp-display,-,Faceplate contact 8; ring outer (L1)
+AR29,MIPI_DSI_TX0_D1P/LVDS_TX0_D1P,MIPI_DSI_TX0_D1P,DSI0/LVDS0 D-PHY,-,FP_DSI_D1_P,blk.fp-display,-,Faceplate contact 9; ring outer (L1)
+AR30,MIPI_DSI_TX0_D0N/LVDS_TX0_D0N,MIPI_DSI_TX0_D0N,DSI0/LVDS0 D-PHY,-,FP_DSI_D0_N,blk.fp-display,-,Faceplate contact 14; ring outer (L1)
 AR32,HDMI_TX_CLKP,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
 AR33,HDMI_TX_D0N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
 AR35,HDMI_TX_D1P,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); ring outer (L1)"
@@ -511,7 +511,7 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1T1,CIF_D7/EBC_SDDO7/SDMMC2_PWREN_M0/I2S1_SDI3_M1/VOP_BT656_D7_M1/GPIO3_D5_d,GPIO (spare),VCCIO6,1.8 V (vccio6_1v8),SPARE_3D5,blk.debug,"input, pull-down (_d); pull-down","Spare 1.8 V GPIO on the audio bank, left unconnected (no stub beside the I2S1 lines). RFC 0014: was HAT_I2S_DIN3_1V8; core 0.65 mm"
 1T2,CIF_D0/EBC_SDDO0/SDMMC2_D0_M0/I2S1_MCLK_M1/VOP_BT656_D0_M1/GPIO3_C6_d,GPIO open drain,VCCIO6,1.8 V (vccio6_1v8),RP_BOOTSEL_DRV,blk.rp2354,"input, pull-down (_d); pull-down: FET off, RP2354A boots normally",Gate of an N-FET that pulls RP2354A QSPI_SS low; QSPI_SS is on RP_3V3 (C6). I2S1_MCLK_M1 not needed (the DAC is clock master); core 0.65 mm
 1T3,VSS_127,ground,supply,0 V,GND,blk.soc,-,
-1T4,VOP_BT1120_D11/GMAC1_TXD0_M0/I2C3_SCL_M1/PWM10_M0/GPIO3_B5_d,I2C3_SCL_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_I2C_SCL,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; pull-up on FP_3V3","Faceplate contact 17; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11); core 0.65 mm"
+1T4,VOP_BT1120_D11/GMAC1_TXD0_M0/I2C3_SCL_M1/PWM10_M0/GPIO3_B5_d,I2C3_SCL_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_I2C_SCL,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; pull-up on FP_3V3","Faceplate contact 2; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11); core 0.65 mm"
 1T5,VSS_128,ground,supply,0 V,GND,blk.soc,-,
 1T6,PWM13_M1/SPI3_CS0_M1/SATA0_ACT_LED/UART9_RX_M1/I2S3_SDI_M1/GPIO4_C6_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_LDO_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","LT3045 x2, LT3094 x2 EN/UV, ≥ 10 ms after HPA_RAIL_EN; core 0.65 mm"
 1T7,AVSS_21,ground,supply,0 V,GND,blk.soc,-,
@@ -530,9 +530,9 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1T20,CLK32K_IN/CLK32K_OUT0/GPIO0_B0_u,CLK32K_IN,PMUIO2,1.8 V (vcca1v8_pmu),CLK32K_PMIC,blk.pmic,"input, pull-up (_u); pull-up","RK809 CLK32K is open drain (RK809 DS p. 15): pull-up to vcca1v8_pmu; level 0.65 × VDD to VDD + 0.3 (HDG p. 17, Table 2-2); core 0.65 mm"
 1U1,CIF_D1/EBC_SDDO1/SDMMC2_D1_M0/I2S1_SCLK_TX_M1/VOP_BT656_D1_M1/GPIO3_C7_d,I2S1_SCLK_TX_M1,VCCIO6,1.8 V (vccio6_1v8),I2S_BCLK,blk.audio,"input, pull-down (_d); pull-down","Input: bit clock from the CS43198 L (clock master). 22 Ω at the source, the DAC (HDG p. 70). Test pad (BRD-040), RP2354A tap (BRD-041); core 0.65 mm RP2354A GPIO4 (PIO input, tap; §3 Coprocessor allocation)"
 1U2,VSS_129,ground,supply,0 V,GND,blk.soc,-,
-1U3,VOP_BT1120_D10/GMAC1_RXER_M0/I2C5_SDA_M0/PDM_SDI1_M2/GPIO3_B4_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_TP_RST_N,blk.fp-controls,"input, pull-down (_d); pull-down: touch in reset",Faceplate contact 25; core 0.65 mm
+1U3,VOP_BT1120_D10/GMAC1_RXER_M0/I2C5_SDA_M0/PDM_SDI1_M2/GPIO3_B4_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_TP_RST_N,blk.fp-controls,"input, pull-down (_d); pull-down: touch in reset",Faceplate contact 26; core 0.65 mm
 1U4,VOP_BT1120_CLK/GMAC1_TXCLK_M0/I2S3_SDI_M0/SDMMC2_CLK_M1/GPIO3_A6_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),SPK_SD_MODE,blk.speaker,"input, pull-down (_d); pull-down: amplifier in shutdown","MAX98357A SD_MODE through its select resistor (MAX98357A DS Figure 5, Table 6); 100 kΩ internal pull-down in the amplifier. I2S3_SDI_M0 not needed. Was 1_D1 (1.8 V, pull-up) in v0 (C5, C14); core 0.65 mm"
-1U5,VOP_BT1120_D0/SPI1_CS0_M1/SDMMC2_D0_M1/GPIO3_A1_d,SPI1_CS0_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_CS_N,blk.fp-controls,"input, pull-down (_d); pull-down: add a pull-up on FP_3V3 so CS is inactive when the faceplate powers up",Faceplate contact 22; core 0.65 mm
+1U5,VOP_BT1120_D0/SPI1_CS0_M1/SDMMC2_D0_M1/GPIO3_A1_d,SPI1_CS0_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_SPI_CS_N,blk.fp-controls,"input, pull-down (_d); pull-down: add a pull-up on FP_3V3 so CS is inactive when the faceplate powers up",Faceplate contact 23; core 0.65 mm
 1U6,PWM12_M1/SPI3_MISO_M1/SATA1_ACT_LED/UART9_TX_M1/I2S3_SDO_M1/GPIO4_C5_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_RAIL_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","TPS65131 ENP and the LMR33630C EN level shifter (3.3 V logic, power tree 5); core 0.65 mm"
 1U7,PWM14_M1/SPI3_CLK_M1/I2S3_MCLK_M1/GPIO4_C2_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),MCLK441_EN,blk.mclk,"input, pull-down (_d); pull-down: oscillator tri-stated","NSC5083D ST, VIH ≥ 0.7 × 3.1 V = 2.17 V needs a 3.3 V ball (BOM 4.3). Series resistor footprint; ST pin rating against 3.3 V with MCLK_3V1 at 3.1 V or off is UNVERIFIED (G3); core 0.65 mm"
 1U8,MIPI_CSI_RX_CLK1N,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); core 0.65 mm"
@@ -548,7 +548,7 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1U20,I2C2_SCL_M0/SPI0_CLK_M0/PCIE20_WAKEn_M0/PWM1_M1/GPIO0_B5_u,I2C2_SCL_M0,PMUIO2,1.8 V (vcca1v8_pmu),I2C2_SCL,blk.gpio-expander,"input, pull-up (_u); pull-up","Board control bus: TCA6416A 0x21, TPM 0x2E, CS43198 0x30/0x31 (behind the G2 isolator), LP5521 0x32, AT24C02D 0x50, NTAG 0x55, DRV2605L 0x5A, LSM6DSV16X 0x6A. Pull-ups to vcca1v8_pmu (G16); core 0.65 mm"
 1V1,VSS_130,ground,supply,0 V,GND,blk.soc,-,
 1V2,VOP_BT1120_D12/GMAC1_TXD1_M0/I2C3_SDA_M1/PWM11_IR_M0/GPIO3_B6_d,I2C3_SDA_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_I2C_SDA,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; pull-up on FP_3V3",Faceplate contact 18; 2.2 kΩ pull-up on FP_3V3; core 0.65 mm
-1V3,VOP_BT1120_D5/GMAC1_RXCLK_M0/SDMMC2_DET_M1/GPIO3_A7_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_LCD_RST_N,blk.fp-display,"input, pull-down (_d); pull-down: panel in reset",Faceplate contact 26; core 0.65 mm
+1V3,VOP_BT1120_D5/GMAC1_RXCLK_M0/SDMMC2_DET_M1/GPIO3_A7_d,GPIO out,VCCIO5,3.3 V (vcc3v3_sys),FP_LCD_RST_N,blk.fp-display,"input, pull-down (_d); pull-down: panel in reset",Faceplate contact 27; core 0.65 mm
 1V4,VSS_131,ground,supply,0 V,GND,blk.soc,-,
 1V5,HDMITX_CEC_M0/SPI3_CS1_M1/GPIO4_D1_u,GPIO (spare),VCCIO7,3.3 V (vcc3v3_sys),SPARE_4D1,blk.debug,"input, pull-up (_u); pull-up","Spare 3.3 V GPIO, test pad; pull-up at reset, so not for an enable; core 0.65 mm"
 1V6,EDP_HPDIN_M0/SPDIF_TX_M2/SATA2_ACT_LED/I2S3_LRCK_M1/GPIO4_C4_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),MCLK_DIV_RUN,blk.audio.clock,"input, pull-down (_d); pull-down","Spare 3.3 V GPIO (SPDIF_TX_M2 option), test pad; core 0.65 mm"
@@ -558,8 +558,8 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1V11,MIPI_DSI_TX1_CLKP,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); core 0.65 mm"
 1V12,AVSS_37,ground,supply,0 V,GND,blk.soc,-,
 1V13,AVSS_38,ground,supply,0 V,GND,blk.soc,-,
-1V15,MIPI_DSI_TX0_CLKN/LVDS_TX0_CLKN,MIPI_DSI_TX0_CLKN,DSI0/LVDS0 D-PHY,-,FP_DSI_CLK_N,blk.fp-display,-,Faceplate contact 15; core 0.65 mm
-1V16,MIPI_DSI_TX0_CLKP/LVDS_TX0_CLKP,MIPI_DSI_TX0_CLKP,DSI0/LVDS0 D-PHY,-,FP_DSI_CLK_P,blk.fp-display,-,Faceplate contact 14; core ball; core 0.65 mm
+1V15,MIPI_DSI_TX0_CLKN/LVDS_TX0_CLKN,MIPI_DSI_TX0_CLKN,DSI0/LVDS0 D-PHY,-,FP_DSI_CLK_N,blk.fp-display,-,Faceplate contact 17; core 0.65 mm
+1V16,MIPI_DSI_TX0_CLKP/LVDS_TX0_CLKP,MIPI_DSI_TX0_CLKP,DSI0/LVDS0 D-PHY,-,FP_DSI_CLK_P,blk.fp-display,-,Faceplate contact 15; core ball; core 0.65 mm
 1V17,HDMI_TX_HPDIN,unused,PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2); core 0.65 mm"
 1V18,AVSS_39,ground,supply,0 V,GND,blk.soc,-,
 1V19,UART2_RX_M0/GPIO0_D0_u,UART2_RX_M0,PMUIO2,1.8 V (vcca1v8_pmu),DBG_UART_RX,blk.debug,"input, pull-up (_u); pull-up: idle UART level",BootROM/TPL/U-Boot console (HDG p. 61); 1.8 V pads (BRD-047); core 0.65 mm

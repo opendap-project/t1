@@ -6,8 +6,8 @@ schema = "opendap.interface/v1"
 id = "faceplate"
 name = "T1 faceplate interface"
 owner = "t1"
-revision = "1"
-pinout = "v1"
+revision = "2"
+pinout = "v2"
 spec = "product/docs/specs/faceplate-interface.md"
 contacts = "contacts.toml"
 power = "power.toml"
@@ -17,6 +17,10 @@ body = "hirose/FH35C-51S-0.3SHW"
 contacts = 51
 pitch_mm = 0.3
 numbering = "Hirose drawing; contact 1's side and the row of each contact are on the drawing for approval (UNVERIFIED)"
+# The row of each contact as the libs footprint numbers it: contacts alternate rows in x order, odd on the 26-land
+# row, even on the 25-land row. UNVERIFIED (Hirose's drawing for approval; the board's fab asks). interfaces.py
+# checks the pinned footprint against it and stops if it changes (pinout v2, product ADR 0009).
+rows = { odd = 26, even = 25 }
 
 # The documents that carry the contact map and the role each plays.
 [[implementation]]

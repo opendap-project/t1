@@ -89,6 +89,76 @@ def data_errors(model):
     return out
 
 
+# ---- rows of the FH35C (pinout v2, product ADR 0009) -------------------------------------------------------------
+
+FOOTPRINT = "kicad/footprints/hirose.pretty/Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal.kicad_mod"
+LOW_SPEED_OK = ("Ground", "I2C", "SPI/DBI", "Touch", "Panel", "Interrupts", "Status LED", "Microphone", "Detect",
+                "Spare GPIO")  # what may sit, on the other row, between the two members of a DSI pair
+
+
+def libs_footprint():
+    """The FH35C-51S footprint of the libs release the board pins (board/hardware/consumes.py)."""
+    sys.path.insert(0, str(ROOT / "board" / "hardware"))
+    try:
+        import consumes
+    finally:
+        sys.path.pop(0)
+    return (pathlib.Path(consumes.dir("libs")) / FOOTPRINT).read_text(encoding="utf-8")
+
+
+def footprint_rows(text):
+    """{contact: (lands in its row, x)} from a footprint's numbered pads; the rows are told apart by their y."""
+    pads = [(int(n), float(x), round(float(y), 3)) for n, x, y in
+            re.findall(r'\(pad "(\d+)" smd \w+\s*\(at ([-\d.]+) ([-\d.]+)', text)]
+    count = {}
+    for _, _, y in pads:
+        count[y] = count.get(y, 0) + 1
+    return {n: (count[y], x) for n, x, y in pads}
+
+
+def pairs(model):
+    """{"DSI_D0": (contact of +, contact of −), …}"""
+    by = {c["line"]: c["contact"] for c in model["contacts"]}
+    return {ln[:-1]: (by[ln], by[ln[:-1] + "−"]) for ln in by if ln.startswith("DSI_") and ln.endswith("+")}
+
+
+def row_errors(model, rows):
+    """Pinout v2 against the footprint's rows: the libs row assignment as interface.toml records it, each DSI pair on one
+    row with ground beside it on that row (G-S-S-G), and only ground or low-speed lines between its members."""
+    out = []
+    want = model["interface"]["connector"]["rows"]
+    got = {c: lands for c, (lands, _) in rows.items()}
+    if any(got.get(c) != (want["odd"] if c % 2 else want["even"]) for c in range(1, 52)):
+        out.append(f"FH35C footprint: the row assignment changed (interface.toml records odd contacts on the "
+                   f"{want['odd']}-land row, even on the {want['even']}-land row; the libs numbering is UNVERIFIED): "
+                   "check Hirose's drawing and revise the pinout")
+        return out
+    group = {c["contact"]: c["group"] for c in model["contacts"]}
+    line = {c["contact"]: c["line"] for c in model["contacts"]}
+    order = {}
+    for c, (lands, x) in rows.items():
+        order.setdefault(lands, []).append((x, c))
+    seq = {lands: [c for _, c in sorted(v)] for lands, v in order.items()}
+    for name, (p, n) in sorted(pairs(model).items()):
+        if rows[p][0] != rows[n][0]:
+            out.append(f"contacts.toml: {name} ({p}, {n}) is on two rows")
+            continue
+        s = seq[rows[p][0]]
+        i, j = sorted((s.index(p), s.index(n)))
+        if j != i + 1:
+            out.append(f"contacts.toml: {name} ({p}, {n}) is not on neighbouring contacts of its row")
+            continue
+        for k in (i - 1, j + 1):
+            if 0 <= k < len(s) and group[s[k]] != "Ground":
+                out.append(f"contacts.toml: {name}: contact {s[k]} beside it on its row is {line[s[k]]}, not GND")
+        lo, hi = sorted((rows[p][1], rows[n][1]))
+        for c, (lands, x) in rows.items():
+            if lands != rows[p][0] and lo < x < hi and group[c] not in LOW_SPEED_OK:
+                out.append(f"contacts.toml: {name}: contact {c} between its members is {line[c]}, "
+                           "not ground or low-speed")
+    return out
+
+
 def host_nets(root=ROOT):
     """{contact: net or None} for the main board generator (None: reserved, no-connect), after the data checks."""
     model = load(root)
@@ -179,12 +249,11 @@ def flex_errors(model, text):
         seen += cs
     if sorted(seen) != sorted(lines):
         out.append("faceplate-flex §4: the conductor map does not list every contact once")
-    pairs = [(c["contact"], c["contact"] + 1) for c in model["contacts"]
-             if c["line"].endswith("+") and lines.get(c["contact"] + 1) == c["line"][:-1] + "−"]
-    m = re.search(r"Pinout v1 pairs consecutive contacts: ((?:\(\d+, \d+\)(?:, )?)+)", text)
-    stated = [tuple(map(int, p)) for p in re.findall(r"\((\d+), (\d+)\)", m.group(1))] if m else None
-    if stated != pairs:
-        out.append(f"faceplate-flex §2.3: the pair list reads {stated}, the interface has {pairs}")
+    want = sorted(pairs(model).values())
+    m = re.search(r"Pinout v2 pairs same-row contacts: ((?:\(\d+, \d+\)(?:, )?)+)", text)
+    stated = sorted(tuple(map(int, p)) for p in re.findall(r"\((\d+), (\d+)\)", m.group(1))) if m else None
+    if stated != want:
+        out.append(f"faceplate-flex §2.3: the pair list reads {stated}, the interface has {want}")
     return out
 
 
@@ -201,7 +270,7 @@ def identity_errors(model, text):
 # ---- commands ---------------------------------------------------------------------------------------------------
 
 
-def run(mode, root=ROOT, manifest=None):
+def run(mode, root=ROOT, manifest=None, footprint=None):
     """Render or check every interface; manifest: the libs part record (default: the release the board pins)."""
     model, hat, power = load(root), hat_mount.load(root), faceplate_power.load(root)
     hat_errors = hat_mount.data_errors(hat)
@@ -225,6 +294,7 @@ def run(mode, root=ROOT, manifest=None):
     errors += identity_errors(model, iface_text)
     errors += faceplate_power.errors(power, model["contacts"], iface_text)
     errors += flex_errors(model, (root / FLEX_SPEC.relative_to(ROOT)).read_text(encoding="utf-8"))
+    errors += row_errors(model, footprint_rows(libs_footprint() if footprint is None else footprint))
     LAST_ERRORS[:] = errors
     for e in errors:
         print(f"interfaces: {e}", file=sys.stderr)

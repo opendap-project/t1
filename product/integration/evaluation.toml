@@ -143,6 +143,16 @@ status = "open"
 levels = ["I1"]
 
 [[case]]
+id = "v1-06"
+area = "I1 block"
+conditions = ["Q1"]
+case = "Microphone privacy interlock: MIC_EN high with FP_IO_EN low, then both high, then FP_IO_EN low again; measure MIC_AMB_VDD (MK3901 VDD) and the touch faceplate's MIC_VDD, and the privacy LED's anode supply"
+expected = "Both microphone supplies below 0.1 V whenever FP_3V3 is off, whatever MIC_EN is; both at 1.8 V only with MIC_EN and FP_IO_EN high, the privacy LED lit (BRD-027)"
+status = "open"
+levels = ["I1"]
+verifies = ["BRD-027"]
+
+[[case]]
 id = "v2-c01"
 area = "I2 domain modules"
 conditions = ["Q1", "M-CORE"]

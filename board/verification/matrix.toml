@@ -305,11 +305,11 @@ verifies = ["BRD-026"]
 [[case]]
 id = "brd-027"
 area = "board"
-case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/mic-ambient.toml (block), and 4 more."
-conditions = ["analysis"]
-expected = "The microphone privacy LED shall be wired to the microphone power, so it cannot be lit independently of the microphone."
-status = "designed"
-levels = ["D"]
+case = "Evaluation rows: V1-06 (I1). Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), faceplates/touch/docs/specs/faceplate-flex.md (spec), product/docs/specs/controls-and-status-led.md (spec), product/docs/specs/faceplate-interface.md (spec), board/blocks/mic-ambient.toml (block), and 4 more."
+conditions = ["analysis", "test"]
+expected = "The microphone privacy LED shall be wired to the microphone power, so it cannot be lit independently of the microphone. The microphone is never powered while the privacy indicator's supply is off; the interlock is in hardware."
+status = "planned"
+levels = ["D", "I1"]
 verifies = ["BRD-027"]
 
 [[case]]

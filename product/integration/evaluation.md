@@ -13,12 +13,12 @@ Every evaluation row of the T1's electronics integration, from one part against 
 | Area | open | passed | failed | not-representative | blocked | Cases |
 |---|---|---|---|---|---|---|
 | I0 part | 4 |  |  |  |  | 4 |
-| I1 block | 5 |  |  |  |  | 5 |
+| I1 block | 6 |  |  |  |  | 6 |
 | I2 domain modules | 30 |  |  |  |  | 30 |
 | I3 domain pairs | 9 |  |  |  |  | 9 |
 | I4 integrated board | 12 |  |  |  |  | 12 |
 | I5 product assembly and I6 in use | 16 |  |  |  |  | 16 |
-| **All** | **76** | **0** | **0** | **0** | **0** | **76** |
+| **All** | **77** | **0** | **0** | **0** | **0** | **77** |
 
 ### By level
 
@@ -54,6 +54,7 @@ Of the 0 cases passed:
 | v1-03 |  | Q1 | Master clock levels, duty and edges into the CS43198 | `studies/spice/mclk-divider` checks (ADR 0019; the attenuator study of ADR 0010 is withdrawn) | — | — | open | I1 |
 | v1-04 |  | Q1 | Headphone stage at full scale into 16 and 32 Ω, both outputs | ADR 0012 and 0015 figures; rail headroom | — | — | open | I1 |
 | v1-05 |  | Q1 | Every block reviewed against its datasheet application circuit | Checklist item per part, deviations justified | — | — | open | I1 |
+| v1-06 |  | Q1 | Microphone privacy interlock: MIC_EN high with FP_IO_EN low, then both high, then FP_IO_EN low again; measure MIC_AMB_VDD (MK3901 VDD) and the touch faceplate's MIC_VDD, and the privacy LED's anode supply | Both microphone supplies below 0.1 V whenever FP_3V3 is off, whatever MIC_EN is; both at 1.8 V only with MIC_EN and FP_IO_EN high, the privacy LED lit (BRD-027) | — | — | open | I1 |
 
 ## I2 domain modules
 

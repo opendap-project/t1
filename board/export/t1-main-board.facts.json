@@ -1,5 +1,6 @@
 {
  "board": {
+  "corner_radius_mm": 3.3,
   "name": "t1-main-board",
   "outline": [
    -29.55,

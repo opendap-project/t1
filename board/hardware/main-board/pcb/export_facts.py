@@ -80,7 +80,7 @@ def document(raw, sha256):
         "source": {"file": raw["board"] + ".kicad_pcb", "sha256": sha256},
         "frame": "device frame (PCB-M-04): origin at the board centre, +x across, +y towards the top wall; z = 0 on "
                  "the front face (F.Cu), +z towards the display; millimetres",
-        "board": {"name": raw["board"], "outline": outline,
+        "board": {"name": raw["board"], "outline": outline, "corner_radius_mm": _r(raw.get("corner_radius", 0.0)),
                   "size": [_r(outline[2] - outline[0]), _r(outline[3] - outline[1])],
                   "thickness": _r(t), "thickness_range": [_r(t - THICKNESS_TOL), _r(t + THICKNESS_TOL)],
                   "z": [_r(-t), 0.0]},

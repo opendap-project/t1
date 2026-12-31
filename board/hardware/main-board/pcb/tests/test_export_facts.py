@@ -13,6 +13,7 @@ RAW = {
     "thickness": 1.046,
     "outer": {"front": 0.055, "back": 0.055},
     "outline": [70.45, 54.2, 129.55, 145.8],
+    "corner_radius": 3.3,
     "footprints": [
         {"ref": "J4001", "value": "GT-3321667P-01", "mpn": "GT-3321667P-01",
          "fpid": "g-switch:G_Switch_GT-3321667P-01_Jack_4.4mm_5Pole_Horizontal", "side": "back",
@@ -65,6 +66,7 @@ class Document(unittest.TestCase):
         self.assertEqual(d["source"], {"file": "t1-main-board.kicad_pcb", "sha256": "abc123"})
         self.assertEqual(d["board"]["outline"], [-29.55, -45.8, 29.55, 45.8])
         self.assertEqual(d["board"]["size"], [59.1, 91.6])
+        self.assertEqual(d["board"]["corner_radius_mm"], 3.3)
         self.assertEqual(d["board"]["z"], [-1.046, 0.0])
 
     def test_parts_sorted_and_framed(self):

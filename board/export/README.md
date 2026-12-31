@@ -6,7 +6,7 @@ What this component publishes for other components and for the product integrati
 |---|---|
 | `component.yaml` | The export's description: name, the t1 release tag it is committed with, the interfaces the board implements (the faceplate connector and the HAT mount's receptacle, at their `interface.toml` revisions) and the files |
 | `t1-main-board.step` | The assembled PCB: the board and every part's 3D model, by kicad-cli (`--subst-models`; parts without a model are left out). Origin at the board centre (KiCad's (100, 100) mm) |
-| `t1-main-board.facts.json` | The board facts (`opendap.board-facts/v1`): outline, thickness, mounting holes, and every part's reference, part number, side, position, rotation, placed courtyard box, height with its source and z range, and the board edges it reaches (`edge_parts`). The board file's sha256 names the state it was taken from |
+| `t1-main-board.facts.json` | The board facts (`opendap.board-facts/v1`): outline and its corner radius (`corner_radius_mm`, the smallest Edge.Cuts arc; 0 for square corners), thickness, mounting holes, and every part's reference, part number, side, position, rotation, placed courtyard box, height with its source and z range, and the board edges it reaches (`edge_parts`). The board file's sha256 names the state it was taken from |
 
 ## Frame
 

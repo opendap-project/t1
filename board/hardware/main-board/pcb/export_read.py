@@ -71,12 +71,20 @@ def outline(board):
     return [min(xs), min(ys), max(xs), max(ys)]
 
 
+def corner_radius(board):
+    """The Edge.Cuts outline's corner radius: the smallest of its arcs' radii (0 for square corners)."""
+    radii = [pcbnew.ToMM(d.GetRadius()) for d in board.GetDrawings()
+             if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_ARC]
+    return round(min(radii), 4) if radii else 0.0
+
+
 def main():
     path, out = sys.argv[1], sys.argv[2]
     board = pcbnew.LoadBoard(path)
     raw = {"board": os.path.splitext(os.path.basename(path))[0],
            "thickness": pcbnew.ToMM(board.GetDesignSettings().GetBoardThickness()),
            "outline": outline(board),
+           "corner_radius": corner_radius(board),
            "footprints": [footprint(fp) for fp in board.GetFootprints()]}
     with open(out, "w") as fh:
         json.dump(raw, fh, indent=1, sort_keys=True)

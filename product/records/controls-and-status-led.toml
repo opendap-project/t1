@@ -1,0 +1,287 @@
+# The T1's controls and status LED (T1-043, T1-044): the source of the press, combination, pattern and base-set
+# tables in product/docs/specs/controls-and-status-led.md, rendered and checked by product/records/records.py
+# (RFC 0024). The rules, the physical control design (§1.4) and the open points stay in the spec's prose.
+#
+# The text fields are the spec's cells. The numbers beside them (threshold_ms, period_ms, on_ms, every_ms and the
+# keys below) are the same values for programs; the check requires each to appear in its text. Ids are never
+# renumbered.
+
+schema = "opendap.controls-and-status-led/v1"
+spec = "product/docs/specs/controls-and-status-led.md"
+# The spec's status: the structure follows T1-043 and T1-044; timings and colours are proposals to confirm on the
+# first prototypes.
+status = "draft"
+values = "proposal"
+
+# §1.3, Volume + / −, double: the second press within this window of the first's release.
+double_press_ms = 300
+# §2.2 rules: battery thresholds, discharging.
+battery_low_percent = 15
+battery_critical_percent = 5
+# §2.2 rules: priorities 1 to this one cannot be overridden by developer control.
+protected_priority = 5
+
+[[press]]
+id = "short"
+press = "Short"
+duration = "released before 500 ms"
+reference = "Android long-press timeout (`ViewConfiguration`), proposed value"
+threshold_ms = 500
+
+[[press]]
+id = "long"
+press = "Long"
+duration = "held 500 ms or more"
+reference = "as above"
+threshold_ms = 500
+
+[[press]]
+id = "hold"
+press = "Hold"
+duration = "held 2 s or more"
+reference = "proposed, to separate deliberate system actions from long presses"
+threshold_ms = 2000
+
+[[press]]
+id = "forced-power-off"
+press = "Forced power-off"
+duration = "held until the PMIC cuts power"
+reference = "RK809 long PWRON press, handled in hardware without the OS (Rockchip RK809 datasheet Rev 1.01, p. 21, §4.1: a long PWRON press powers down); the time is a PMIC register setting, value to be fixed in bring-up (**UNVERIFIED**)"
+
+[[combination]]
+id = "off.power-on"
+device = "off"
+combination = "**Main**, long"
+result = "Power on, normal boot"
+reference = "Android power-on"
+
+[[combination]]
+id = "off.maskrom"
+device = "off"
+combination = "**Main + Volume −**, held at power-on"
+result = "**MaskROM** (USB download over the main USB-C)"
+reference = "Android: Power + Volume Down enters the bootloader/download mode. T1: [board ADR 0009](../../../board/docs/adr/0009-bom-v1-decisions.md), BRD-035, implemented in hardware. MaskROM through the buttons needs a full power-off first (a warm restart does not reopen the entry window) and an empty or unbootable microSD slot (board BOM v1.6 line 97; software can still reboot into the loader)"
+
+[[combination]]
+id = "off.recovery"
+device = "off"
+combination = "**Main + Volume +**, held at power-on"
+result = "**Recovery** (Blackbird OS recovery; reflash from SD/TF, BRD-043)"
+reference = "Android: Power + Volume Up enters recovery on many devices. BRD-017 (recovery key)"
+
+[[combination]]
+id = "on.screen-toggle"
+device = "on"
+combination = "**Main**, short"
+result = "Screen off / on (playback continues)"
+reference = "Android"
+
+[[combination]]
+id = "on.power-menu"
+device = "on"
+combination = "**Main**, long"
+result = "Power menu: power off, restart, restart to recovery"
+reference = "Android power menu"
+
+[[combination]]
+id = "on.screenshot"
+device = "on"
+combination = "**Main + Volume −**, short"
+result = "Screenshot"
+reference = "Android"
+
+[[combination]]
+id = "on.power-menu-combination"
+device = "on"
+combination = "**Main + Volume −**, hold"
+result = "Power menu (same as Main long), also reachable when the screen is off"
+reference = "maintainers' choice (2026-10-22)"
+
+[[combination]]
+id = "on.forced-power-off"
+device = "on"
+combination = "**Main**, held until forced power-off"
+result = "Hardware power-off, works even if the OS is unresponsive"
+reference = "Android forced restart; implemented by the PMIC"
+
+[[combination]]
+id = "on.volume-short"
+device = "on"
+combination = "**Volume + / −**, short"
+result = "One volume step while sound is playing or the active activity asks for the volume; otherwise they move the focus: Volume − to the next element, like Tab, Volume + to the previous one, like Shift+Tab (system views such as the power menu included). It acts as the button goes down"
+reference = "Android (T1-062); the rule set by the maintainers (2026-10-23)"
+
+[[combination]]
+id = "on.volume-held"
+device = "on"
+combination = "**Volume + / −**, held"
+result = "Keeps the short press's meaning, repeating it: the volume keeps stepping, or the focus keeps moving, accelerating, and stops where it is released. Never the track"
+reference = "maintainers (2026-10-23 for the focus, 2026-10-26 for the volume)"
+
+[[combination]]
+id = "on.volume-double"
+device = "on"
+combination = "**Volume + / −**, double"
+result = "Next / previous track while they are the volume (sound playing, the activity asking, or the screen off): the first press stepped the volume at once, and the second, within 300 ms of its release, takes that step back and changes the track. A first press held into its repeat starts no double; a third quick press is a step again. In focus navigation a double press is two focus steps"
+reference = "maintainers (2026-10-26; T1-062, T1-063); Android's double-tap timeout"
+
+[[combination]]
+id = "on.action-short"
+device = "on"
+combination = "**Action**, short"
+result = "Follows the focus, which lands on the screen's primary action whenever a screen comes to the foreground, or on its first element where it has none: so the primary action by default; the element the volume buttons moved the focus to once they did; with the focus hidden after a touch, the primary action again where there is one. With the screen off, play / pause of the active media. Action never repeats"
+reference = "The orange primary action on screen (T1-061); focus on entry and the focused-element rule set by the maintainers (2026-10-23)"
+
+[[combination]]
+id = "on.action-long"
+device = "on"
+combination = "**Action**, long"
+result = "A direct action the user chooses; default none"
+reference = "T1-061; developer-accessible (BRD-036)"
+
+[[pattern]]
+id = "solid"
+pattern = "Solid"
+definition = "On"
+
+[[pattern]]
+id = "breathing"
+pattern = "Breathing"
+definition = "Slow fade in and out, 2 s period"
+period_ms = 2000
+
+[[pattern]]
+id = "slow-blink"
+pattern = "Slow blink"
+definition = "1 Hz, 50 % duty"
+period_ms = 1000
+on_ms = 500
+
+[[pattern]]
+id = "fast-blink"
+pattern = "Fast blink"
+definition = "4 Hz, 50 % duty"
+period_ms = 250
+on_ms = 125
+
+[[pattern]]
+id = "single-pulse"
+pattern = "Single pulse"
+definition = "One 100 ms flash"
+on_ms = 100
+
+[[state]]
+id = "fault"
+priority = 1
+state = "Hardware or thermal fault, unsafe condition"
+colour = "Red"
+pattern = "Fast blink"
+meaning = "Danger / fault"
+pattern_id = "fast-blink"
+
+[[state]]
+id = "battery-critical"
+priority = 2
+state = "Battery critically low (5 % or less, discharging)"
+colour = "Red"
+pattern = "Slow blink"
+meaning = "Danger, action required"
+pattern_id = "slow-blink"
+
+[[state]]
+id = "updating"
+priority = 3
+state = "Update or flashing in progress: do not power off"
+colour = "Blue"
+pattern = "Breathing"
+meaning = "Action required (do not interrupt)"
+pattern_id = "breathing"
+
+[[state]]
+id = "recovery"
+priority = 4
+state = "Recovery mode"
+colour = "Blue"
+pattern = "Solid"
+meaning = "Mandatory action context"
+pattern_id = "solid"
+
+[[state]]
+id = "volume-handed-over"
+priority = 5
+state = "Music volume handed to a computer: eject before unplugging (blackbird-os ADR 0013)"
+colour = "Blue"
+pattern = "Slow blink"
+meaning = "Action required (eject first)"
+pattern_id = "slow-blink"
+
+[[state]]
+id = "battery-low"
+priority = 6
+state = "Battery low (15 % or less, discharging)"
+colour = "Amber"
+pattern = "Slow blink"
+meaning = "Warning"
+pattern_id = "slow-blink"
+
+[[state]]
+id = "charging"
+priority = 7
+state = "Charging"
+colour = "Amber"
+pattern = "Solid"
+meaning = "Abnormal (not yet ready)"
+pattern_id = "solid"
+
+[[state]]
+id = "charged"
+priority = 8
+state = "Charged, still on external power"
+colour = "Green"
+pattern = "Solid"
+meaning = "Normal"
+pattern_id = "solid"
+
+[[state]]
+id = "pairing"
+priority = 9
+state = "Pairing: Bluetooth, or another device through the OpenDAP Protocol"
+colour = "Blue"
+pattern = "Fast blink"
+meaning = "Action required (pair now)"
+pattern_id = "fast-blink"
+
+[[state]]
+id = "activity"
+priority = 10
+state = "Syncing or transferring with the screen off"
+colour = "White"
+pattern = "Single pulse every 3 s"
+meaning = "Neutral information (activity)"
+pattern_id = "single-pulse"
+every_ms = 3000
+
+[[state]]
+id = "booting"
+priority = 11
+state = "Booting"
+colour = "White"
+pattern = "Breathing"
+meaning = "Neutral information"
+pattern_id = "breathing"
+
+[[state]]
+id = "developer"
+priority = 12
+state = "Developer control (FPT-016)"
+colour = "Any"
+pattern = "Any"
+meaning = "Defined by the developer"
+
+[[state]]
+id = "normal"
+state = "Normal operation"
+colour = "Off"
+pattern = "—"
+meaning = "The screen carries normal feedback; the LED stays dark to save power"
+

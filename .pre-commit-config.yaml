@@ -170,6 +170,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^((board|product|faceplates/touch)/(docs/requirements/requirements\.toml|verification/))
+      - id: product-records-current
+        name: product records valid and their tables current (records.py check, records tests)
+        entry: sh -c 'python product/records/records.py check && python -m unittest discover -s product/records/tests'
+        language: python
+        additional_dependencies: ["jsonschema==4.23.0"]
+        pass_filenames: false
+        files: ^product/(records/|docs/specs/(experience-budgets|controls-and-status-led)\.md$|docs/reference/records\.md$)
       - id: touch-blocks-valid
         name: touch faceplate block records valid (odw variant catalog --check)
         entry: odw variant catalog faceplates/touch/blocks --check

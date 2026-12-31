@@ -1,0 +1,21 @@
+# Bad: a direction other than lower or higher.
+# expect: 'more' is not one of ['lower', 'higher']
+schema = "opendap.experience-budgets/v1"
+spec = "product/docs/specs/experience-budgets.md"
+status = "draft"
+values = "proposal"
+
+[[section]]
+id = "radio"
+title = "Radio"
+
+[[metric]]
+id = "radio.range"
+section = "radio"
+metric = "Range, line of sight (LOS)"
+course = "LOS"
+ideal = "≥ 15 m"
+warning = "< 10 m"
+hard = "< 5 m"
+basis = "Proposal"
+measure = { unit = "m", better = "more", ideal = 15, warning = 10, hard = 5 }

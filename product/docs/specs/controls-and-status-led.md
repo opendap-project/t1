@@ -2,6 +2,7 @@
 
 - **Status:** Draft. The structure follows T1-043 and T1-044; timings and colours are proposals to confirm on the first prototypes.
 - **Date:** 2026-10-22
+- **Data:** the press, combination, pattern and base-set tables are rendered from [`product/records/controls-and-status-led.toml`](../../records/controls-and-status-led.toml) (`opendap.controls-and-status-led/v1`, RFC 0024); edit the record, then run `python3 product/records/records.py render`.
 - **Applies to:** every T1, whatever the faceplate. Faceplates that add controls report them through the [faceplate interface](faceplate-interface.md); this document covers the four body buttons and the status LED.
 
 ## 1. Buttons
@@ -10,6 +11,8 @@ The T1 has four body buttons (T1-014, T1-015): **Main** (right edge) and **Actio
 
 ### 1.1 Press types
 
+<!-- BEGIN GENERATED product/records/records.py product/records/controls-and-status-led.toml:press -->
+
 | Press | Duration | Reference |
 |---|---|---|
 | Short | released before 500 ms | Android long-press timeout (`ViewConfiguration`), proposed value |
@@ -17,7 +20,11 @@ The T1 has four body buttons (T1-014, T1-015): **Main** (right edge) and **Actio
 | Hold | held 2 s or more | proposed, to separate deliberate system actions from long presses |
 | Forced power-off | held until the PMIC cuts power | RK809 long PWRON press, handled in hardware without the OS (Rockchip RK809 datasheet Rev 1.01, p. 21, §4.1: a long PWRON press powers down); the time is a PMIC register setting, value to be fixed in bring-up (**UNVERIFIED**) |
 
+<!-- END GENERATED -->
+
 ### 1.2 Device off
+
+<!-- BEGIN GENERATED product/records/records.py product/records/controls-and-status-led.toml:device-off -->
 
 | Combination | Result | Reference |
 |---|---|---|
@@ -25,7 +32,11 @@ The T1 has four body buttons (T1-014, T1-015): **Main** (right edge) and **Actio
 | **Main + Volume −**, held at power-on | **MaskROM** (USB download over the main USB-C) | Android: Power + Volume Down enters the bootloader/download mode. T1: [board ADR 0009](../../../board/docs/adr/0009-bom-v1-decisions.md), BRD-035, implemented in hardware. MaskROM through the buttons needs a full power-off first (a warm restart does not reopen the entry window) and an empty or unbootable microSD slot (board BOM v1.6 line 97; software can still reboot into the loader) |
 | **Main + Volume +**, held at power-on | **Recovery** (Blackbird OS recovery; reflash from SD/TF, BRD-043) | Android: Power + Volume Up enters recovery on many devices. BRD-017 (recovery key) |
 
+<!-- END GENERATED -->
+
 ### 1.3 Device on
+
+<!-- BEGIN GENERATED product/records/records.py product/records/controls-and-status-led.toml:device-on -->
 
 | Combination | Result | Reference |
 |---|---|---|
@@ -39,6 +50,8 @@ The T1 has four body buttons (T1-014, T1-015): **Main** (right edge) and **Actio
 | **Volume + / −**, double | Next / previous track while they are the volume (sound playing, the activity asking, or the screen off): the first press stepped the volume at once, and the second, within 300 ms of its release, takes that step back and changes the track. A first press held into its repeat starts no double; a third quick press is a step again. In focus navigation a double press is two focus steps | maintainers (2026-10-26; T1-062, T1-063); Android's double-tap timeout |
 | **Action**, short | Follows the focus, which lands on the screen's primary action whenever a screen comes to the foreground, or on its first element where it has none: so the primary action by default; the element the volume buttons moved the focus to once they did; with the focus hidden after a touch, the primary action again where there is one. With the screen off, play / pause of the active media. Action never repeats | The orange primary action on screen (T1-061); focus on entry and the focused-element rule set by the maintainers (2026-10-23) |
 | **Action**, long | A direct action the user chooses; default none | T1-061; developer-accessible (BRD-036) |
+
+<!-- END GENERATED -->
 
 **Rules:**
 
@@ -75,6 +88,8 @@ The status LED is on the faceplate (FPT-003), RGB where possible (FPT-025), and 
 
 ### 2.1 Patterns
 
+<!-- BEGIN GENERATED product/records/records.py product/records/controls-and-status-led.toml:pattern -->
+
 | Pattern | Definition (proposed) |
 |---|---|
 | Solid | On |
@@ -83,9 +98,13 @@ The status LED is on the faceplate (FPT-003), RGB where possible (FPT-025), and 
 | Fast blink | 4 Hz, 50 % duty |
 | Single pulse | One 100 ms flash |
 
+<!-- END GENERATED -->
+
 ### 2.2 Base set
 
 Listed by priority: when several states apply, the highest one is shown.
+
+<!-- BEGIN GENERATED product/records/records.py product/records/controls-and-status-led.toml:state -->
 
 | Priority | State | Colour | Pattern | IEC 60073 meaning |
 |---|---|---|---|---|
@@ -102,6 +121,8 @@ Listed by priority: when several states apply, the highest one is shown.
 | 11 | Booting | White | Breathing | Neutral information |
 | 12 | Developer control (FPT-016) | Any | Any | Defined by the developer |
 | — | Normal operation | Off | — | The screen carries normal feedback; the LED stays dark to save power |
+
+<!-- END GENERATED -->
 
 **Rules:**
 

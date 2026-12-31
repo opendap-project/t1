@@ -12,6 +12,7 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 - `integration/evaluation.toml`: the electronics evaluation rows, levels I0 to I6, of the [electronics integration and verification spec](docs/specs/electronics-integration-verification.md) (`opendap.verification/v1`, rendered with `odw verify render` into [`evaluation.md`](integration/evaluation.md)).
 - `verification/matrix.toml`: every must requirement with how it is verified and what covers it (rendered into [`matrix.md`](verification/matrix.md)); `verification/tests/` checks that every must requirement of board, product and the touch faceplate has a case (`python3 -m unittest discover -s product/verification/tests`).
 - `compliance/matrix.toml`: each compliance requirement (T1-071 to T1-086) with its quality level, the compliance constraints of the board, specs and evaluation rows that cover it (rendered into [`matrix.md`](compliance/matrix.md)).
+- `records/`: the facts of the product specs that other components read, as data (RFC 0024): the experience budgets and the controls and status LED, each with its schema; the specs' tables and the [records reference](docs/reference/records.md) are rendered from them (`python3 product/records/records.py render`).
 - `docs/`
 
 ## License

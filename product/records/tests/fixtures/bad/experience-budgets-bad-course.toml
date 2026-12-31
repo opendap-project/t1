@@ -1,0 +1,21 @@
+# Bad: a course the spec does not define.
+# expect: is not one of ['LOS', 'W1', 'W2', 'BODY', 'COEX']
+schema = "opendap.experience-budgets/v1"
+spec = "product/docs/specs/experience-budgets.md"
+status = "draft"
+values = "proposal"
+
+[[section]]
+id = "radio"
+title = "Radio"
+
+[[metric]]
+id = "radio.range"
+section = "radio"
+metric = "Range, line of sight (LOS)"
+course = "W3"
+ideal = "≥ 15 m"
+warning = "< 10 m"
+hard = "< 5 m"
+basis = "Proposal"
+measure = { unit = "m", better = "higher", ideal = 15, warning = 10, hard = 5 }

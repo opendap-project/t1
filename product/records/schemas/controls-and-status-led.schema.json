@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/product/records/schemas/controls-and-status-led.schema.json",
+  "title": "opendap.controls-and-status-led/v1: a device's press types, button combinations, status LED patterns and base set",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "spec",
+    "status",
+    "values",
+    "double_press_ms",
+    "battery_low_percent",
+    "battery_critical_percent",
+    "protected_priority",
+    "press",
+    "combination",
+    "pattern",
+    "state"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opendap.controls-and-status-led/v1",
+      "description": "The record's schema and its version."
+    },
+    "spec": {
+      "type": "string",
+      "pattern": "^product/docs/specs/[a-z0-9-]+\\.md$",
+      "description": "The spec whose tables are rendered from this record."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "accepted"
+      ],
+      "description": "The spec's status."
+    },
+    "values": {
+      "enum": [
+        "proposal",
+        "confirmed"
+      ],
+      "description": "Whether the values are proposals or confirmed."
+    },
+    "double_press_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "A double press: the second press within this window of the first's release."
+    },
+    "battery_low_percent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Battery low, discharging."
+    },
+    "battery_critical_percent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Battery critically low, discharging."
+    },
+    "protected_priority": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "States of priority 1 to this one cannot be overridden by developer control."
+    },
+    "press": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "press",
+          "duration",
+          "reference"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "press": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "threshold_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The duration that separates this press, where the spec gives one."
+          }
+        }
+      }
+    },
+    "combination": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "device",
+          "combination",
+          "result",
+          "reference"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(off|on)\\.[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "device": {
+            "enum": [
+              "off",
+              "on"
+            ],
+            "description": "The device's state when the combination is pressed."
+          },
+          "combination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pattern": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "pattern",
+          "definition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One cycle (a blink or a breath)."
+          },
+          "on_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Time lit in each cycle, or the flash of a single pulse."
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "state",
+          "colour",
+          "pattern",
+          "meaning"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1 is the highest; absent for the state shown when none applies."
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "colour": {
+            "type": "string",
+            "minLength": 1,
+            "description": "An IEC 60073 colour family, `Any` or `Off`."
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pattern_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The pattern's id, where the state has one."
+          },
+          "every_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "A single pulse's repeat interval."
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The IEC 60073 meaning."
+          }
+        }
+      }
+    }
+  }
+}

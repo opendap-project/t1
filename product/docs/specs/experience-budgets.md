@@ -2,10 +2,13 @@
 
 - **Status:** Draft. The structure is confirmed (T1-048); the values are proposals to confirm and to calibrate on the first prototype. Where the hardware allows better, the target moves up (T1-045).
 - **Date:** 2026-10-22
+- **Data:** every table below is rendered from [`product/records/experience-budgets.toml`](../../records/experience-budgets.toml) (`opendap.experience-budgets/v1`, RFC 0024); edit the record, then run `python3 product/records/records.py render`.
 - **Rule:** each metric has an **ideal** value (the target), a **warning** value (investigate before release) and a **hard limit** (the release does not ship). Every metric is measured by an automated test on the virtual T1 and, where it depends on hardware, on the device (TK-016, TK-017).
 - **Sources:** the T1 requirements, the board power tree and the user-experience work behind them. Values without a source are engineering proposals and say so.
 
 ## Start-up and responsiveness
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:startup -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
@@ -21,7 +24,11 @@
 | Seek or track skip to new audio | ≤ 150 ms | > 300 ms | > 600 ms | T1-057, SYS-037 (proposal) |
 | Interface state vs device state | always equal | any visible mismatch | any mismatch that persists | T1-057 |
 
+<!-- END GENERATED -->
+
 ## Library scale
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:library -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
@@ -31,7 +38,11 @@
 | Incremental rescan after adding 1,000 files | ≤ 10 s, in the background | > 30 s | blocks playback or the UI | Proposal; LB requirements |
 | Start-up cost of the library (any size) | none (no rebuild at boot) | > 1 s | > 5 s | T1-047: no database rebuild at power-on |
 
+<!-- END GENERATED -->
+
 ## Audio output
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:audio -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
@@ -41,18 +52,26 @@
 | Audible pops and clicks at any transition | none | — | any | Proposal |
 | Bit-perfect on every declared path | 100 % | — | any failure | OS-020 |
 
+<!-- END GENERATED -->
+
 Noise floor into sensitive IEMs, distortion and output power are set from the first prototype's measurements against ADR 0012's design figures.
 
 ## Power
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:power -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
 | Playback autonomy (core session) | > 12 h | < 8 h | < 6 h | T1-039 |
 | Standby drain | ≤ 1 % per day | > 3 % per day | > 5 % per day | Proposal |
 
+<!-- END GENERATED -->
+
 ## Radio
 
 Draft until calibrated on the first prototype and on the benchmark set. Each row names its course: LOS (line of sight), W1 and W2 (through one and two interior walls), BODY (on the body) and COEX (with Wi-Fi active); dropouts and latency are measured on the same course for every device. Every row also holds against the median of the dated benchmark set (commercial Digital Audio Players, phones as a reference) measured on the same course: ideal ≥ 2× (latency ≤ 0.5×), warning below 1.5× (latency above 0.67×), hard limit at or below 1.0× (latency at or above 1.0×). Results state the variant and the certified transmit power it ran with (T1-075).
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:radio -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
@@ -70,8 +89,14 @@ Draft until calibrated on the first prototype and on the benchmark set. Each row
 | Bluetooth audio latency, LE Audio (LC3), when supported | ≤ 60 ms | > 100 ms | > 150 ms | Proposal |
 | Wi-Fi round trip to the access point under load, 99th percentile | ≤ 20 ms | > 50 ms | > 150 ms | Proposal |
 
+<!-- END GENERATED -->
+
 ## Endurance
+
+<!-- BEGIN GENERATED product/records/records.py product/records/experience-budgets.toml:endurance -->
 
 | Metric | Ideal | Warning | Hard limit | Basis |
 |---|---|---|---|---|
 | Memory, file descriptors and response times over 72 h of use | flat | any upward trend | growth that would exhaust a resource in 30 days | T1-047, SYS-034, TK-017 |
+
+<!-- END GENERATED -->

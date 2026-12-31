@@ -1,0 +1,21 @@
+# Bad: a version the schema does not document.
+# expect: schema: 'opendap.experience-budgets/v1' was expected
+schema = "opendap.experience-budgets/v2"
+spec = "product/docs/specs/experience-budgets.md"
+status = "draft"
+values = "proposal"
+
+[[section]]
+id = "radio"
+title = "Radio"
+
+[[metric]]
+id = "radio.range"
+section = "radio"
+metric = "Range, line of sight (LOS)"
+course = "LOS"
+ideal = "≥ 15 m"
+warning = "< 10 m"
+hard = "< 5 m"
+basis = "Proposal"
+measure = { unit = "m", better = "higher", ideal = 15, warning = 10, hard = 5 }

@@ -1,0 +1,48 @@
+# Bad: no protected priority.
+# expect: 'protected_priority' is a required property
+schema = "opendap.controls-and-status-led/v1"
+spec = "product/docs/specs/controls-and-status-led.md"
+status = "draft"
+values = "proposal"
+double_press_ms = 300
+battery_low_percent = 15
+battery_critical_percent = 5
+
+[[press]]
+id = "long"
+press = "Long"
+duration = "held 500 ms or more"
+reference = "Proposal"
+threshold_ms = 500
+
+[[combination]]
+id = "on.volume-double"
+device = "on"
+combination = "Volume, double"
+result = "Next track: the second press within 300 ms of the first's release"
+reference = "Proposal"
+
+[[pattern]]
+id = "slow-blink"
+pattern = "Slow blink"
+definition = "1 Hz, 50 % duty"
+period_ms = 1000
+on_ms = 500
+
+[[state]]
+id = "battery-critical"
+priority = 1
+state = "Battery critically low (5 % or less, discharging)"
+colour = "Red"
+pattern = "Slow blink"
+pattern_id = "slow-blink"
+meaning = "Danger"
+
+[[state]]
+id = "battery-low"
+priority = 2
+state = "Battery low (15 % or less, discharging)"
+colour = "Amber"
+pattern = "Slow blink"
+pattern_id = "slow-blink"
+meaning = "Warning"

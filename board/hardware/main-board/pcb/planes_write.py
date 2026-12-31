@@ -13,12 +13,15 @@ import hashlib
 import json
 import os
 import sys
+import uuid
 
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from kicad_write import P, lid, mm  # noqa: E402
+
+PLANES_NS = uuid.UUID("8e4f6a0c-2b7d-4f3e-a1c9-5b6d7e8f9a01")
 
 
 def rect_poly(r):
@@ -45,7 +48,8 @@ def main():
     with open(sys.argv[1], "rb") as fh:
         raw = fh.read()
     plane_list = json.loads(raw)
-    # reproducible UUIDs (KiCad writes zones in UUID order), a seed of their own: the plane data's digest
+    # reproducible UUIDs (KiCad writes zones in UUID order): each plane's from its name and layer, so a change
+    # to one plane leaves the others' UUIDs, and the file's order, as they were; the seed covers the rest
     pcbnew.KIID.SeedGenerator(int.from_bytes(hashlib.sha256(raw).digest()[:4], "big") or 1)
     path = sys.argv[2]
     board = pcbnew.LoadBoard(path)
@@ -64,6 +68,7 @@ def main():
         z.SetMinThickness(mm(0.1))
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         z.Outline().Append(shape(p["ops"]))
+        z.SetUuid(pcbnew.KIID(str(uuid.uuid5(PLANES_NS, "plane|%s|%s" % (p["name"], p["layer"])))))
         board.Add(z)
     pcbnew.SaveBoard(path, board, True)  # the board only: the project file is the generator's
     print("planes: %d" % len(names))

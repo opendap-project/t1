@@ -170,12 +170,12 @@ Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radi
 
 ## HAT receptacle and cable candidates (hatposes.py)
 
-Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y), per cable shape. Hard: the battery, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The moved set is the other board parts a candidate's volumes meet (the receptacle's courtyard, the fold, the device-side piece under the header). The five candidates with the fewest moved parts per shape.
+Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y), per cable shape. Hard: the battery, its six contacts, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The moved set is the other board parts a candidate's volumes meet (the receptacle's courtyard, the fold, the device-side piece under the header). The five candidates with the fewest moved parts per shape.
 
 ### c1: the other exit at the present position
 
 - J4701 at 13.10, -31.00, cable leaving -y: hard J4601, speaker; moved C2817, L2802, L901.
-- J4701 at 13.10, -31.00, cable leaving +y: hard battery; moved J702, J703, J704, J705, J706.
+- J4701 at 13.10, -31.00, cable leaving +y: hard J702, J703, J704, J705, J706, battery; moved none.
 
 ### b: the receptacle moved, 22.7 mm cable, one fold
 
@@ -247,6 +247,22 @@ Speaker homes: 0 of these 127 candidates leave the speaker and its shelf (15 × 
 | 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
 
 Speaker homes: 0 of these 165 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
+
+### S route (two bends the other way, the piece beyond them), 22.7 mm cable at 2.8 mm
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
+
+### S route, 16.0 mm body at 2.8 mm
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
 
 ## STEP interference against the board export
 

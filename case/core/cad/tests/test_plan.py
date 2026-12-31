@@ -247,6 +247,19 @@ class HatPoses(unittest.TestCase):
             b, f = h["box"], fold["fold"][0]
             self.assertFalse(b[0] < f[2] and f[0] < b[2] and b[1] < f[3] and f[1] < b[3])
 
+    def test_the_s_route_needs_only_a_slot_at_the_board(self):
+        e = hatposes.evaluate(self.core, self.p, self.facts, 0.0, -31.0, "-y", 22.7, bend=2.8, route="outward")
+        s = hatposes.setting(self.core, self.p, self.facts)
+        v = hatposes.volumes(s, 0.0, -31.0, "-y", 22.7, 2.8, "outward")
+        top = v["bend-top"][0]
+        self.assertAlmostEqual(top[3] - top[1], 1.0 + 2.8 + 0.28, places=3)     # straight + r + t along the exit
+        self.assertLess(v["device"][0][3], top[1] + 1e-9)                       # the piece lies beyond the bends
+        self.assertIn("C9", e["soft"])
+
+    def test_the_s_route_needs_a_bend_radius(self):
+        s = hatposes.setting(self.core, self.p, self.facts)
+        self.assertIsNone(hatposes.volumes(s, 0.0, -31.0, "-y", 22.7, None, "outward"))
+
     def test_search_orders_by_moved_set(self):
         rows = hatposes.search(self.core, self.p, self.facts, 22.7, 2.8, step=2.0)
         self.assertTrue(rows)

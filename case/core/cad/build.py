@@ -93,7 +93,7 @@ def hat_candidates(core, p, facts):
     rec = next(q for q in facts["parts"] if q["ref"] == h["board_receptacle"])
     out = ["", "## HAT receptacle and cable candidates (hatposes.py)", "",
            "Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y), per cable shape. Hard: the "
-           "battery, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The "
+           "battery, its six contacts, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The "
            "moved set is the other board parts a candidate's volumes meet (the receptacle's courtyard, the fold, the "
            "device-side piece under the header). The five candidates with the fewest moved parts per shape.", "",
            "### c1: the other exit at the present position", ""]
@@ -112,8 +112,13 @@ def hat_candidates(core, p, facts):
               ("a: the speaker movable (CB-05 changes), 22.7 mm cable, one fold", h["width_mm"], None, "soft"),
               ("a: the speaker movable (CB-05 changes), 22.7 mm cable, two bends at 4.2 mm", h["width_mm"],
                h["design_radius_mm"], "soft")]
-    for label, w, b, spk in shapes:
-        rows = hatposes.search(core, p, facts, w, b, 0.5, spk)
+    shapes += [("S route (two bends the other way, the piece beyond them), 22.7 mm cable at 2.8 mm", h["width_mm"],
+                h["min_radius_mm"], "hard", "outward"),
+               ("S route, 16.0 mm body at 2.8 mm", 16.0, h["min_radius_mm"], "hard", "outward")]
+    for shape in shapes:
+        label, w, b, spk = shape[:4]
+        route = shape[4] if len(shape) > 4 else "under"
+        rows = hatposes.search(core, p, facts, w, b, 0.5, spk, route)
         out += ["", "### %s" % label, "", "%d candidates with no hard collision." % len(rows), ""]
         out += hatposes.table(rows)
         if spk == "soft":

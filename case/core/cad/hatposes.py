@@ -41,13 +41,17 @@ def setting(core, p, facts, speaker="hard"):
     floor_top, floor_bot = p["planes"]["pocket-floor"]
     cover = p["planes"]["back-cover"][0]
     sp = core["shelf"]["footprint"]
+    contacts = set(core["floor"].get("battery_contacts", []))
     speaker_pads = {q["ref"] for q in facts["parts"] if q["ref"] in core["shelf"]["pad_refs"]}
     obstacles = [("battery", "hard", list(fl), [cover, floor_bot]),
                  ("speaker", speaker, list(sp), [round(floor_bot - h["speaker_height_mm"], 4), floor_top])]
     for q in facts["parts"]:
         if q["side"] != "back" or q["z"] is None or q["ref"] == rec["ref"] or q["height"] in (None, 0):
             continue
-        grade = "hard" if q["edges"] and q["ref"][:1] in "JS" else ("soft" if q["ref"] not in speaker_pads else speaker)
+        if (q["edges"] and q["ref"][:1] in "JS") or q["ref"] in contacts:
+            grade = "hard"                             # edge parts (PCB-M-05) and the battery contacts (PCB-L-05)
+        else:
+            grade = "soft" if q["ref"] not in speaker_pads else speaker
         obstacles.append((q["ref"], grade, q["box"], [round(front + q["z"][0], 4), round(front + q["z"][1], 4)]))
     hx, hy = p["body"][0] / 2 - 1.2, p["body"][1] / 2 - 1.2
     size = (rec["box"][2] - rec["box"][0], rec["box"][3] - rec["box"][1])
@@ -55,8 +59,13 @@ def setting(core, p, facts, speaker="hard"):
             "cover": cover, "mated": round(h["mated_stack_mm"] + ri["t"] + h["stiffener_mm"], 4), "board_back": p["board"]["back"], "obstacles": obstacles, "inner": (hx, hy)}
 
 
-def volumes(s, cx, cy, exit, width, bend):
-    """The three volumes of one candidate (plan boxes and z ranges), or None when the cable cannot cover the header."""
+def volumes(s, cx, cy, exit, width, bend, route="under"):
+    """The volumes of one candidate (plan boxes and z ranges), or None when the cable cannot cover the header.
+
+    route "under": the cable folds back under itself (one 180-degree fold, or two 90-degree bends) and the device-side
+    piece lies under the header. route "outward": two 90-degree bends the other way (an S): down past the header's edge,
+    then on along the exit to the device-side piece beyond the bends, so only a slot of r + t along the exit is needed
+    at the board's level; the piece lies under whatever is past the slot."""
     ux, uy = EXITS[exit]
     L, W = s["size"]                                  # the receptacle's long side lies across the exit
     t = s["t"]
@@ -65,28 +74,41 @@ def volumes(s, cx, cy, exit, width, bend):
         return None
     rw, rh = (L, W) if uy else (W, L)
     rec = _box(cx, cy, rw, rh)
-    reach = STRAIGHT + r + t
-    cw = width
-    if uy:
-        edge = cy + uy * W / 2
-        fold = [cx - cw / 2, min(edge, edge + uy * reach), cx + cw / 2, max(edge, edge + uy * reach)]
-        dev = [cx - cw / 2, cy - W / 2, cx + cw / 2, cy + W / 2]
-    else:
-        edge = cx + ux * W / 2
-        fold = [min(edge, edge + ux * reach), cy - cw / 2, max(edge, edge + ux * reach), cy + cw / 2]
-        dev = [cx - W / 2, cy - cw / 2, cx + W / 2, cy + cw / 2]
-    fz = [round(s["z2"] - t / 2, 4), round(s["z1"] + t / 2, 4)]
-    dz = [s["cover"], round(s["z2"] + t / 2, 4)]
+    edge = (cy if uy else cx) + (uy or ux) * W / 2
+    sgn = uy or ux
+    z1, z2 = s["z1"], s["z2"]
+
+    def span(u0, u1):                                  # a stretch along the exit, the cable's width across it
+        a, b = edge + sgn * u0, edge + sgn * u1
+        lo, hi = min(a, b), max(a, b)
+        if uy:
+            return [round(cx - width / 2, 4), round(lo, 4), round(cx + width / 2, 4), round(hi, 4)]
+        return [round(lo, 4), round(cy - width / 2, 4), round(hi, 4), round(cy + width / 2, 4)]
+
     rz = [round(s["board_back"] - s["mated"], 4), s["board_back"]]   # receptacle, header, cable and stiffener
-    return {"receptacle": (rec, rz), "fold": ([round(v, 4) for v in fold], fz), "device": ([round(v, 4) for v in dev], dz),
-            "r": round(r, 4)}
+    out = {"receptacle": (rec, rz), "r": round(r, 4)}
+    if route == "under":
+        out["fold"] = (span(0, STRAIGHT + r + t), [round(z2 - t / 2, 4), round(z1 + t / 2, 4)])
+        out["device"] = (span(-W, 0), [s["cover"], round(z2 + t / 2, 4)])
+    else:
+        if bend is None:
+            return None
+        a = STRAIGHT
+        out["bend-top"] = (span(0, a + r + t), [round(z1 - r - t, 4), round(z1 + t / 2, 4)])
+        out["run"] = (span(a + r, a + r + t), [round(z2 + r, 4), round(z1 - r, 4)])
+        out["bend-bottom"] = (span(a + r, a + 2 * r + 2 * t), [round(z2 - t / 2, 4), round(z2 + r + t, 4)])
+        out["device"] = (span(a + 2 * r + 2 * t, a + 2 * r + 2 * t + STRAIGHT + W), [s["cover"], round(z2 + t / 2, 4)])
+    return out
+
+
+def _parts(vol):
+    return [(k, v) for k, v in vol.items() if k != "r"]
 
 
 def any_hard(s, vol):
     """Whether a candidate meets anything hard: the search's quick refusal (most of the face is over the battery)."""
     hx, hy = s["inner"]
-    for name in ("receptacle", "fold", "device"):
-        b, z = vol[name]
+    for name, (b, z) in _parts(vol):
         if b[0] < -hx or b[2] > hx or b[1] < -hy or b[3] > hy:
             return True
         if any(g == "hard" and _hits(b, z, ob, oz) for _, g, ob, oz in s["obstacles"]):
@@ -97,8 +119,7 @@ def any_hard(s, vol):
 def grade(s, vol):
     hard, soft = set(), set()
     hx, hy = s["inner"]
-    for name in ("receptacle", "fold", "device"):
-        b, z = vol[name]
+    for name, (b, z) in _parts(vol):
         if b[0] < -hx or b[2] > hx or b[1] < -hy or b[3] > hy:
             hard.add("wall")
         for ref, g, ob, oz in s["obstacles"]:
@@ -107,17 +128,18 @@ def grade(s, vol):
     return sorted(hard), sorted(soft)
 
 
-def evaluate(core, p, facts, cx, cy, exit, width, bend=None, s=None):
+def evaluate(core, p, facts, cx, cy, exit, width, bend=None, s=None, route="under"):
     s = s or setting(core, p, facts)
-    vol = volumes(s, cx, cy, exit, width, bend)
+    vol = volumes(s, cx, cy, exit, width, bend, route)
     if vol is None:
         return {"at": [cx, cy], "exit": exit, "width": width, "r": None, "hard": ["cable narrower than the header"],
                 "soft": []}
     hard, soft = grade(s, vol)
-    return {"at": [round(cx, 3), round(cy, 3)], "exit": exit, "width": width, "r": vol["r"], "hard": hard, "soft": soft}
+    return {"at": [round(cx, 3), round(cy, 3)], "exit": exit, "width": width, "r": vol["r"], "route": route,
+            "hard": hard, "soft": soft}
 
 
-def search(core, p, facts, width, bend=None, step=1.0, speaker="hard"):
+def search(core, p, facts, width, bend=None, step=1.0, speaker="hard", route="under"):
     """Every receptacle centre on the back face (step mm) and every exit: the candidates with no hard collision,
     fewest moved parts first."""
     s = setting(core, p, facts, speaker)
@@ -128,10 +150,10 @@ def search(core, p, facts, width, bend=None, step=1.0, speaker="hard"):
         x = -hx
         while x <= hx + 1e-9:
             for exit in EXITS:
-                vol = volumes(s, x, y, exit, width, bend)
+                vol = volumes(s, x, y, exit, width, bend, route)
                 if vol is None or any_hard(s, vol):
                     continue
-                e = evaluate(core, p, facts, x, y, exit, width, bend, s)
+                e = evaluate(core, p, facts, x, y, exit, width, bend, s, route)
                 if not e["hard"]:
                     out.append(e)
             x += step

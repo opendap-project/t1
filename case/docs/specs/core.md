@@ -1,7 +1,7 @@
 # Case core
 
 - **Status:** Draft. The first generated geometry of the case core; every value marked provisional is open for the maintainers' review (§5).
-- **Version:** 0.3
+- **Version:** 0.4
 - **Date:** 2026-12-31
 - **Scope:** the case core's geometry, how it is generated and checked, what it publishes, and what it gives the board and the faceplates.
 - **Requirements:** CASE-006, CASE-012, CASE-020, CASE-024, CASE-025, CASE-028 here; T1-031 in [`t1`](../../../product/docs/requirements/README.md). Interfaces: the [case and main board interface](../../../product/docs/specs/case-board-interface.md) (CB-01 to CB-10), the [faceplate interface](../../../product/docs/specs/faceplate-interface.md).
@@ -54,7 +54,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
    - the back parts that reach into the battery layer;
    - every opening against its part.
 2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance. The board's STEP is placed by its models' back seat (the board export's `step.seat_z.back`) on the boss tops.
-3. **The HAT cable's route** (`cad/hatroute.py`, and `cad/hatposes.py` for the candidates): the cable leaves the board's receptacle and reaches the device-side piece. Each route is tested against the case material, the board's back parts and the speaker (data sheet: 15 × 11 × 2.5 mm, ±0.2 mm). Three variants: one 180° fold, and two 90° bends at the HFC-25 radius or at the HFC-24 radius. A sweep also moves the receptacle along x. `hatposes.py` searches every receptacle centre on the back face (0.5 mm grid) and every exit, per cable shape. Hard collisions: the battery, the walls, the speaker with its shelf and contact pads, and the edge connectors and switches. The other board parts each candidate meets are its moved set, its cost.
+3. **The HAT cable's route** (`cad/hatroute.py`, and `cad/hatposes.py` for the candidates, both under the header and as an S): the cable leaves the board's receptacle and reaches the device-side piece. Each route is tested against the case material, the board's back parts and the speaker (data sheet: 15 × 11 × 2.5 mm, ±0.2 mm). Three variants: one 180° fold, and two 90° bends at the HFC-25 radius or at the HFC-24 radius. A sweep also moves the receptacle along x. `hatposes.py` searches every receptacle centre on the back face (0.5 mm grid) and every exit, per cable shape. Hard collisions: the battery, the walls, the speaker with its shelf and contact pads, and the edge connectors and switches. The other board parts each candidate meets are its moved set, its cost.
 4. **Determinism:** the STEP is stamped with a fixed time and product names.
 
 Results on the board export (board facts from t1 a269666):
@@ -66,7 +66,7 @@ Results on the board export (board facts from t1 a269666):
 | Board thickness range | 0.946 to 1.146 mm (board export, PCB-S-01) | Moves only the board's front face, z 4.70 to 4.90: the faceplate's part at each anchor spans 1.2 to 1.4 mm of display gap |
 | Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
 | Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
-| HAT flat cable route (board hat-flat-cable §15) | With the speaker where CB-05 puts it, no 22.7 mm cable route exists from any receptacle position or exit on the back face, at any radius down to HFC-24's 2.8 mm. The only routes found narrow the body to 16.0 mm and bend at 2.8 mm, with the receptacle at x 23.45, y −36.8 to −38.3, the cable leaving +x and 8 or 9 parts moved. With the speaker movable (CB-05 changes), 127 one-fold routes exist, but none leaves the speaker (15 × 11 mm) a place in the bottom band: moving it there would take it out of the band, against T1-016 | The device-side piece's position waits on a board or product decision; the candidate matrix is in checks.md |
+| HAT flat cable route (board hat-flat-cable §15) | With the speaker where CB-05 puts it, no 22.7 mm cable route exists from any receptacle position or exit on the back face, at any radius down to HFC-24's 2.8 mm. The only routes found narrow the body to 16.0 mm and bend at 2.8 mm, with the receptacle at x 23.45, y −36.8 to −38.3, the cable leaving +x and 8 or 9 parts moved. With the speaker movable (CB-05 changes), 127 one-fold routes exist, but none leaves the speaker (15 × 11 mm) a place in the bottom band: moving it there would take it out of the band, against T1-016. An S route (two bends the other way, the device-side piece beyond them) needs only a slot at the board's level; it passes at 2.8 mm only with the receptacle over the battery contacts J703 to J706 (PCB-L-05), so it is refused too. On the board side, the 16 mm route (c2) leaves L2802 and L901 no legal place, and (a) puts the pre-rail capacitors 19 to 28 mm from L2802 (bound 5 mm) | The device-side piece's position waits on a board or product decision; the candidate matrix is in checks.md |
 
 The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side. The HAT cable's missing route is a matter of layout, not thickness: the stack leaves the fold 11.07 mm of height, which is more than enough.
 

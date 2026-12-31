@@ -15,9 +15,12 @@ import speaker_select as s  # noqa: E402
 FIX = HERE / "fixtures"
 
 
-def rows():
-    result = s.run(s.load(FIX / "candidates.toml"), s.load(FIX / "homes.toml"))
-    return {r["candidate"]: r for r in result["rows"]}
+def result():
+    return s.run(s.load(FIX / "candidates.toml"), s.load(FIX / "homes.toml"))
+
+
+def rows(home="H1"):
+    return {r["candidate"]: r for r in result()["rows"] if r["home"] == home}
 
 
 class Levels(unittest.TestCase):
@@ -81,6 +84,32 @@ class Gates(unittest.TestCase):
         self.assertEqual(rows()["BOX"]["gates"]["fit"]["verdict"], "pass")
 
 
+class ModuleContacts(unittest.TestCase):
+    def test_springs_and_pads_land_on_the_module(self):
+        r = rows("H2")
+        self.assertEqual(r["SPRING"]["gates"]["connection"]["verdict"], "pass")
+        self.assertEqual(r["PADS"]["gates"]["connection"]["verdict"], "pass")
+
+    def test_contact_stack_up_travel_plating(self):
+        c = {r["contact"]: r for r in result()["contacts"]}
+        self.assertEqual(set(c), {"PIN", "SHORT"})  # only H2 has pads
+        self.assertEqual(c["PIN"]["verdict"], "pass")  # 0.1 + 0.4 = 0.5 <= 0.6; 1.3 >= 1.3
+        self.assertEqual(c["SHORT"]["gates"]["stack_up"]["verdict"], "fail")  # 0.8 > 0.6
+        self.assertEqual(c["SHORT"]["gates"]["travel"]["verdict"], "fail")
+        self.assertEqual(c["SHORT"]["gates"]["plating"]["verdict"], "fail")
+
+    def test_enclosed_inside_module_walls_with_tolerance(self):
+        r = rows("H2")["BOX"]["gates"]["fit"]
+        self.assertEqual(r["verdict"], "fail")
+        self.assertIn("x 0.2, y 0.2, z 2.2", r["why"])  # 14.2 x 12.2 x 6.2 against 14 x 12 x 4
+
+    def test_missing_tolerances_are_open(self):
+        import contacts
+        home = {"id": "X", "pad_half_mm": 0.6, "travel_min_mm": 1.3}
+        self.assertEqual(contacts.evaluate({"id": "P", "mpn": "P", "maker": "T", "stroke_mm": 1.4,
+                                            "tip_tol_mm": 0.1, "plating": "gold"}, home)["verdict"], "open")
+
+
 class Outputs(unittest.TestCase):
     def test_writes_matrix(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -89,6 +118,7 @@ class Outputs(unittest.TestCase):
                 self.assertTrue(os.path.getsize(os.path.join(tmp, name)) > 0)
             md = Path(tmp, "matrix.md").read_text()
             self.assertEqual(md.count("\n| H1 |"), 7)
+            self.assertIn("## Module board contacts", md)
 
 
 if __name__ == "__main__":

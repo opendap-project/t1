@@ -98,3 +98,22 @@ spl_db = 91.0
 spl_test_w = 1.0
 connection = "wires_connector"
 front_seal = "adhesive face"
+
+[[contact]]
+id = "PIN"
+maker = "Test"
+mpn = "PIN-1"
+mounting = "press-fit"
+stroke_mm = 1.4
+stroke_tol_mm = 0.1
+tip_tol_mm = 0.1
+plating = "gold over nickel"
+force = "0.6 N at mid-stroke"
+
+[[contact]]
+id = "SHORT"
+maker = "Test"
+mpn = "SHORT-1"
+stroke_mm = 1.0
+tip_tol_mm = 0.4
+plating = "tin"

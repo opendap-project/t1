@@ -12,7 +12,9 @@ CANDIDATES.toml holds the amplifier limits (`[amp]`), the reference part (`refer
 Gates per candidate and home, each pass, conditional or fail; the verdict is the worst of them:
 
 - fit: the part, and the front clearance its diaphragm needs, inside the home. An open speaker
-  needs the home's walls; an enclosed module brings its own box. Two mountings are tried: lying
+  needs the home's walls; an enclosed module brings its own box unless the home
+  houses it inside its own module walls (`walls_for_enclosed`); `outline_tol_mm` adds the outline
+  tolerance to each dimension. Two mountings are tried: lying
   flat, with the front cavity ducted to the port, and front to the wall;
 - back volume: the volume left behind an open speaker, estimated from the home's own figure for its
   reference speaker by subtracting the difference in displaced volume. It passes when it is at least
@@ -24,7 +26,13 @@ Gates per candidate and home, each pass, conditional or fail; the verdict is the
   part's spring reach; pads and bare wire leads need hand soldering, which fails the
   manufacturing floor (part selection G9);
 - sound path: a front-firing part needs a sealed front; a part without its own gasket or adhesive
-  face is conditional on a gasket part.
+  face is conditional on a gasket part. The IP column is the part's own rating; the home's IP path
+  (a membrane on the port's land) is the case's.
+
+A home with `module_contacts = true` gives the speaker a module with its own contacts to the board:
+a speaker with springs or pads lands on them, with no soldering. The module's board contacts are
+scored in a second table (contacts.py): their tip tolerance stacked on the home's tolerances against
+the pad's half-width, their stroke against the travel the home needs, and their plating.
 
 The level at the drive is the data sheet's level moved to 10 cm and to the RMS voltage the
 amplifier and the part's rating allow, whichever is lower. Where the data sheet gives Vas and a
@@ -40,6 +48,9 @@ import math
 import sys
 import tomllib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import contacts  # noqa: E402
 
 ORDER = {"pass": 0, "conditional": 1, "fail": 2}
 CONNECTIONS = ("wires_connector", "springs", "pads", "wires", "flex")
@@ -110,14 +121,16 @@ def closed_box_fc(cand: dict, vb_cc: float | None) -> float | None:
 
 def inner(home: dict, cand: dict) -> tuple[float, float, float]:
     """The space a part can use: the envelope, less the home's walls for an open speaker."""
-    walls = 0.0 if cand.get("enclosed") else 2 * float(home["wall_mm"])
+    own_box = cand.get("enclosed") and not home.get("walls_for_enclosed")
+    walls = 0.0 if own_box else 2 * float(home["wall_mm"])
     x, y, z = home["envelope_mm"]
     return x - walls, y - walls, z - walls
 
 
 def fit(cand: dict, home: dict) -> tuple[str, str]:
     """Pass with the first mounting that fits; otherwise fail with the shortfall per axis."""
-    length, width, height = cand["outline_mm"]
+    tol = float(home.get("outline_tol_mm", 0.0))
+    length, width, height = (v + tol for v in cand["outline_mm"])
     stack = height + float(home["front_clearance_mm"]) + float(home.get("back_min_mm", 0.0))
     ix, iy, iz = inner(home, cand)
     shortfalls = []
@@ -159,6 +172,8 @@ def connection_gate(cand: dict, home: dict) -> tuple[str, str]:
     kind = cand["connection"]
     if kind not in CONNECTIONS:
         raise ValueError(f"{cand['id']}: unknown connection {kind!r}")
+    if kind in ("springs", "pads") and home.get("module_contacts"):
+        return "pass", f"{kind} onto the module's own contacts (custom box)"
     if kind in HAND_SOLDER:
         return "fail", f"{kind}: hand soldering (G9 floor)"
     if kind not in home["connections"]:
@@ -199,6 +214,7 @@ def evaluate(cand: dict, home: dict, ref: dict, amp: dict) -> dict:
         "fc_hz": None if fc is None else round(fc),
         "gates": {k: {"verdict": v, "why": why} for k, (v, why) in gates.items()},
         "verdict": worst(*(v for v, _ in gates.values())),
+        "ip": cand.get("ip", "none stated"),
         "dfm_prototype": cand.get("dfm_prototype", ""), "dfm_production": cand.get("dfm_production", ""),
     }
 
@@ -215,7 +231,9 @@ def run(cands: dict, homes: dict) -> dict:
             row["delta_ref_db"] = round(row["spl_drive_db"] - ref_spl, 1)
             rows.append(row)
     rows.sort(key=lambda r: (r["home"], ORDER[r["verdict"]], -r["spl_drive_db"]))
-    return {"reference": ref["id"], "amp": amp, "rows": rows}
+    contact_rows = [contacts.evaluate(c, h) for h in homes["home"] if "pad_half_mm" in h
+                    for c in cands.get("contact", [])]
+    return {"reference": ref["id"], "amp": amp, "rows": rows, "contacts": contact_rows}
 
 
 def fmt(value, unit: str = "") -> str:
@@ -226,18 +244,20 @@ def markdown(result: dict) -> str:
     lines = ["# Speaker selection matrix", "", f"Reference: `{result['reference']}`. Level at the drive: 10 cm, at the lower of the amplifier's "
              f"{result['amp']['vrms_max']:g} Vrms and the part's rating.", ""]
     head = ("| Home | Part | Outline (mm) | Connection | Rated box (cc) | Vb (cc) | SPL @ drive (dB) | Δ ref (dB) "
-            "| Fc in Vb (Hz) | Fit | Back volume | Amplifier | Connection gate | Sound path | DFM prototype "
+            "| Fc in Vb (Hz) | IP (part) | Fit | Back volume | Amplifier | Connection gate | Sound path | DFM prototype "
             "| DFM production | Verdict |")
     lines += [head, "|" + "---|" * (head.count("|") - 1)]
     for r in result["rows"]:
         g = r["gates"]
         cells = [r["home"], f"{r['maker']} {r['mpn']}", "×".join(f"{v:g}" for v in r["outline_mm"]),
                  r["connection"], fmt(r["rated_box_cc"]), fmt(r["vb_cc"]) if r["vb_cc"] is not None else "own box",
-                 f"{r['spl_drive_db']:g}", f"{r['delta_ref_db']:+g}", fmt(r["fc_hz"])]
+                 f"{r['spl_drive_db']:g}", f"{r['delta_ref_db']:+g}", fmt(r["fc_hz"]), r["ip"]]
         cells += [f"{g[k]['verdict']}: {g[k]['why']}" for k in ("fit", "back_volume", "amplifier", "connection",
                                                                "sound_path")]
         cells += [r["dfm_prototype"], r["dfm_production"], f"**{r['verdict']}**"]
         lines.append("| " + " | ".join(cells) + " |")
+    if result.get("contacts"):
+        lines += ["", contacts.markdown(result["contacts"])]
     return "\n".join(lines) + "\n"
 
 

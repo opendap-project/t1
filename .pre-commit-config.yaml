@@ -32,6 +32,7 @@ repos:
       - id: no-stray-files
       - id: docs-check
       - id: requirement-ids
+      - id: adr-front-matter
       - id: kicad-erc
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
       - id: kicad-drc  # each rule test board fails by design (its FAIL column)

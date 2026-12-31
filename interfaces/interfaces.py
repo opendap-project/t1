@@ -11,7 +11,9 @@ Rendered from it, between <!-- generated:<block>:start --> and <!-- generated:<b
 
 - product/docs/specs/faceplate-interface.md §1.1 (block faceplate-contacts): contact, line, group;
 - board/docs/specs/pinout.md §8.2 (block faceplate-host): the same with the board net and source of
-  board/hardware/pinout/faceplate-host.toml, the map the main board generator reads.
+  board/hardware/pinout/faceplate-host.toml, the map the main board generator reads;
+- product/docs/specs/faceplate-interface.md §2.2 (block faceplate-rails): the supply rails of
+  interfaces/faceplate/power.toml, whose backlight caps are checked against §2.3, §6 and FI-E03 (faceplate_power.py).
 
 Checked against it: the identity-core paragraph of faceplate-interface §1.1, the pairs named in the touch faceplate
 flex §2.3, and the Line column of its conductor map (§4), which stays that faceplate's own table.
@@ -25,6 +27,7 @@ import sys
 import tomllib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import faceplate_power  # noqa: E402  (the faceplate's rails and backlight caps)
 import hat_mount  # noqa: E402  (the T1 HAT mount, RFC 0025)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,6 +40,7 @@ HAT_SPEC = ROOT / "board" / "docs" / "specs" / "hat-flat-cable.md"
 GROUPS = ("Ground", "Display", "I2C", "SPI/DBI", "Touch", "Panel", "Interrupts", "Status LED", "Microphone",
           "Detect", "Spare GPIO", "Power", "Reserved")
 FIX = "python3 interfaces/interfaces.py render"
+LAST_ERRORS = []  # the errors of the last run, for the tests
 
 
 # ---- data -------------------------------------------------------------------------------------------------------
@@ -199,11 +203,12 @@ def identity_errors(model, text):
 
 def run(mode, root=ROOT, manifest=None):
     """Render or check every interface; manifest: the libs part record (default: the release the board pins)."""
-    model, hat = load(root), hat_mount.load(root)
+    model, hat, power = load(root), hat_mount.load(root), faceplate_power.load(root)
     hat_errors = hat_mount.data_errors(hat)
     errors = data_errors(model) + hat_errors + hat_mount.schema_errors(root)
     errors += hat_mount.part_errors(hat, hat_mount.libs_manifest() if manifest is None else manifest)
     blocks = [(n, p, lambda t=t: t(model)) for n, p, t in BLOCKS]
+    blocks.append(("faceplate-rails", IFACE_SPEC, lambda: faceplate_power.table_rails(power)))
     if not hat_errors:  # its tables need a whole contact map
         blocks += [(n, HAT_SPEC, lambda t=t: t(hat)) for n, t in hat_mount.BLOCKS]
     for name, path, table in blocks:
@@ -216,8 +221,11 @@ def run(mode, root=ROOT, manifest=None):
                 print(f"rendered {path.relative_to(root)}")
             else:
                 errors.append(f"{path.relative_to(root)}: generated:{name} is stale (fix: {FIX})")
-    errors += identity_errors(model, (root / IFACE_SPEC.relative_to(ROOT)).read_text(encoding="utf-8"))
+    iface_text = (root / IFACE_SPEC.relative_to(ROOT)).read_text(encoding="utf-8")
+    errors += identity_errors(model, iface_text)
+    errors += faceplate_power.errors(power, model["contacts"], iface_text)
     errors += flex_errors(model, (root / FLEX_SPEC.relative_to(ROOT)).read_text(encoding="utf-8"))
+    LAST_ERRORS[:] = errors
     for e in errors:
         print(f"interfaces: {e}", file=sys.stderr)
     return 1 if errors else 0

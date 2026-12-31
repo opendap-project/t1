@@ -15,7 +15,7 @@ import sys
 import tomllib
 
 GROUPS = ("Fitting", "Power", "Ground", "Pair", "Low-speed", "Spare")
-SCHEMAS = (("interfaces/faceplate/interface.toml", "interface"), ("interfaces/faceplate/contacts.toml", "interface-contacts"),
+SCHEMAS = (("interfaces/faceplate/interface.toml", "interface"), ("interfaces/faceplate/power.toml", "faceplate-power"), ("interfaces/faceplate/contacts.toml", "interface-contacts"),
            ("interfaces/hat-mount/interface.toml", "interface"), ("interfaces/hat-mount/contacts.toml", "interface-contacts"),
            ("interfaces/hat-mount/power.toml", "hat-port-power"),
            ("board/hardware/pinout/hat-mount-host.toml", "hat-mount-host"))

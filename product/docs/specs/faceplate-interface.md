@@ -124,6 +124,8 @@ Levels are the body's: 3.3 V for the low-speed groups, 1.8 V for PDM. A faceplat
 
 Budgets are continuous maxima for the whole faceplate, at about 70 % of the derated contact capacity (0.14 A per contact when all contacts carry current, FH35C catalog p. 2); fault ceilings are at or below 100 % of the contact rating (0.2 A per contact). The body enforces the ceilings ([ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md)).
 
+<!-- generated:faceplate-rails:start -->
+
 | Rail | Contacts | Voltage | Faceplate budget | Fault ceiling (body) | Body source today | Capacitance on the faceplate | Notes |
 |---|---|---|---|---|---|---|---|
 | FP_3V3 | 42, 43 | 3.3 V | 200 mA | ≤ 0.4 A | TPS22950 (current limit 0.22–0.38 A) from vcc3v3_sys, `FP_IO_EN` | ≤ 10 µF | Identity and HID controller, touch, ALS, logic, the microphone privacy indicator. One contact open still keeps 200 mA at the 0.2 A rating |
@@ -132,6 +134,8 @@ Budgets are continuous maxima for the whole faceplate, at about 70 % of the dera
 | FP_VCI | 44 | 2.8 V default; the faceplate's overlay may set 0.6–3.4 V (RK809 LDO4 range) | 100 mA | ≤ 0.2 A | RK809 LDO4 through a TPS22945 (current limit 100–200 mA), `FP_IO_EN` | ≤ 4.7 µF | Panel analog supply |
 | BL_LEDA | 46 | String voltage, ≤ 30 V in every state (§2.3) | 60 mA full scale | ≤ 0.2 A | TPS61160 boost (open-LED threshold 25–27 V) | — | String anode |
 | BL_LEDK | 45 | ≈ 0.2 V (feedback) | as BL_LEDA | as BL_LEDA | TPS61160 feedback | — | String cathode only |
+
+<!-- generated:faceplate-rails:end -->
 
 Capacitance limits keep the switches' inrush within their soft start; they are provisional until measured on the M-UI module.
 

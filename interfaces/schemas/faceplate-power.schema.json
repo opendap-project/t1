@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/interfaces/schemas/faceplate-power.schema.json",
+  "title": "opendap.t1.faceplate-power/v1: the faceplate interface's supply rails and backlight caps",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "interface", "rail", "backlight"],
+  "properties": {
+    "schema": {"const": "opendap.t1.faceplate-power/v1"},
+    "interface": {"const": "faceplate"},
+    "rail": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rail", "contacts", "voltage", "budget", "fault_ceiling", "source", "capacitance", "notes"],
+        "properties": {
+          "rail": {"type": "string", "pattern": "^[A-Z0-9_]+$", "description": "The line name, as contacts.toml gives it."},
+          "contacts": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}, "description": "Its contacts."},
+          "voltage": {"type": "string", "minLength": 1},
+          "budget": {"type": "string", "minLength": 1, "description": "The faceplate's continuous budget, as the spec's cell."},
+          "budget_ma": {"type": "number", "exclusiveMinimum": 0, "description": "The budget in mA, where the cell gives one."},
+          "fault_ceiling": {"type": "string", "minLength": 1, "description": "The body's fault ceiling, as the spec's cell."},
+          "ceiling_a": {"type": "number", "exclusiveMinimum": 0, "description": "The ceiling in A, where the cell gives one."},
+          "source": {"type": "string", "minLength": 1, "description": "The body's source today."},
+          "capacitance": {"type": "string", "minLength": 1, "description": "Capacitance allowed on the faceplate."},
+          "notes": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "backlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_max_ma", "string_vf_max_v", "leda_max_v"],
+      "properties": {
+        "current_max_ma": {"type": "number", "exclusiveMinimum": 0, "description": "Full-scale string current the body drives, mA."},
+        "string_vf_max_v": {"type": "number", "exclusiveMinimum": 0, "description": "Maximum string forward voltage at that current, V."},
+        "leda_max_v": {"type": "number", "exclusiveMinimum": 0, "description": "Maximum voltage on BL_LEDA in every state, fault included, V."}
+      }
+    }
+  }
+}

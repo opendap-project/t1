@@ -19,9 +19,9 @@ DATA = ("interfaces/hat-mount/interface.toml", "interfaces/hat-mount/contacts.to
 OTHER = ("interfaces/faceplate/interface.toml", "interfaces/faceplate/contacts.toml",
          "board/hardware/pinout/faceplate-host.toml", "product/docs/specs/faceplate-interface.md",
          "board/docs/specs/pinout.md", "faceplates/touch/docs/specs/faceplate-flex.md",
-         "board/docs/specs/hat-flat-cable.md")
+         "board/docs/specs/hat-flat-cable.md", "interfaces/faceplate/power.toml")
 SCHEMAS = tuple(f"interfaces/schemas/{n}.schema.json"
-                for n in ("interface", "interface-contacts", "hat-mount-host", "hat-port-power"))
+                for n in ("interface", "interface-contacts", "hat-mount-host", "hat-port-power", "faceplate-power"))
 MANIFEST = hat_mount.libs_manifest()
 
 

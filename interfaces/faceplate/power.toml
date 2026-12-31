@@ -1,0 +1,87 @@
+# The faceplate interface's supply rails and backlight caps (product faceplate interface §2.2, §2.3, §6): the source of
+# the §2.2 table, rendered and checked by interfaces/interfaces.py (faceplate_power.py). The text fields are the
+# spec's cells; the numbers beside them are the same values for programs, and the check requires each to appear in its
+# text and the caps in the spec's prose. Every rail's contacts are its lines in contacts.toml.
+
+schema = "opendap.t1.faceplate-power/v1"
+interface = "faceplate"
+
+# What a faceplate may draw and what the body enforces, per rail (§2.2; ADR 0005). Budgets are continuous maxima for
+# the whole faceplate; fault ceilings are the body's.
+[[rail]]
+rail = "FP_3V3"
+contacts = [42, 43]
+voltage = "3.3 V"
+budget = "200 mA"
+budget_ma = 200
+fault_ceiling = "≤ 0.4 A"
+ceiling_a = 0.4
+source = "TPS22950 (current limit 0.22–0.38 A) from vcc3v3_sys, `FP_IO_EN`"
+capacitance = "≤ 10 µF"
+notes = "Identity and HID controller, touch, ALS, logic, the microphone privacy indicator. One contact open still keeps 200 mA at the 0.2 A rating"
+
+[[rail]]
+rail = "FP_1V8"
+contacts = [41]
+voltage = "1.8 V"
+budget = "100 mA"
+budget_ma = 100
+fault_ceiling = "≤ 0.2 A"
+ceiling_a = 0.2
+source = "TPS22945 (current limit 100–200 mA) from vcc_1v8, `FP_IO_EN`"
+capacitance = "≤ 4.7 µF"
+notes = "Panel IOVCC, translators. Follows vcc_1v8, which is off in suspend"
+
+[[rail]]
+rail = "MIC_1V8"
+contacts = [40]
+voltage = "1.8 V"
+budget = "20 mA"
+budget_ma = 20
+fault_ceiling = "≤ 0.2 A"
+ceiling_a = 0.2
+source = "TPS22945 (current limit 100–200 mA) from vcc_1v8, `MIC_EN`"
+capacitance = "≤ 4.7 µF"
+notes = "Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power (BRD-027, Draft)"
+
+[[rail]]
+rail = "FP_VCI"
+contacts = [44]
+voltage = "2.8 V default; the faceplate's overlay may set 0.6–3.4 V (RK809 LDO4 range)"
+budget = "100 mA"
+budget_ma = 100
+fault_ceiling = "≤ 0.2 A"
+ceiling_a = 0.2
+source = "RK809 LDO4 through a TPS22945 (current limit 100–200 mA), `FP_IO_EN`"
+capacitance = "≤ 4.7 µF"
+notes = "Panel analog supply"
+
+[[rail]]
+rail = "BL_LEDA"
+contacts = [46]
+voltage = "String voltage, ≤ 30 V in every state (§2.3)"
+budget = "60 mA full scale"
+budget_ma = 60
+fault_ceiling = "≤ 0.2 A"
+ceiling_a = 0.2
+source = "TPS61160 boost (open-LED threshold 25–27 V)"
+capacitance = "—"
+notes = "String anode"
+
+[[rail]]
+rail = "BL_LEDK"
+contacts = [45]
+voltage = "≈ 0.2 V (feedback)"
+budget = "as BL_LEDA"
+fault_ceiling = "as BL_LEDA"
+source = "TPS61160 feedback"
+capacitance = "—"
+notes = "String cathode only"
+
+# The backlight caps a faceplate's description stays within (§2.2, §2.3, §6, FI-E03): the body never drives the
+# string above current_max_ma, a string's forward voltage at that current is at most string_vf_max_v, and contact 46
+# never holds more than leda_max_v in any state (the FH35C's 30 V AC rms rating, Hirose FH35C catalog p. 2).
+[backlight]
+current_max_ma = 60
+string_vf_max_v = 22
+leda_max_v = 30

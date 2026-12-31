@@ -1,6 +1,6 @@
 # The T1 faceplate interface: the connection between the T1 body and any faceplate (product faceplate interface).
 # The t1 repository owns it; its contact map is contacts.toml. The specification's prose stays in
-# product/docs/specs/faceplate-interface.md; its §1.1 table is rendered from the data here.
+# product/docs/specs/faceplate-interface.md; its §1.1 and §2.2 tables are rendered from the data here (contacts.toml, power.toml).
 
 schema = "opendap.interface/v1"
 id = "faceplate"
@@ -10,6 +10,7 @@ revision = "1"
 pinout = "v1"
 spec = "product/docs/specs/faceplate-interface.md"
 contacts = "contacts.toml"
+power = "power.toml"
 
 [connector]
 body = "hirose/FH35C-51S-0.3SHW"

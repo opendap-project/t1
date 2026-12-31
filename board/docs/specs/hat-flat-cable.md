@@ -44,11 +44,20 @@ This spec covers the cable: conductors, stack-up, geometry, stiffeners, bend, fa
 | Flatness under the connector | ≤ 0.02 mm at the connector's centre against its two ends | Catalog p. 16, item 4 |
 | Data rate | Not published by Hirose for the standard type (**UNVERIFIED**) | — |
 
-**Contact numbering (UNVERIFIED).** The HAT mount's data numbers contacts 1, 3, 5 … on row A and 2, 4, 6 … on row B, 1 and 2 at the same end; which end is contact 1, and that receptacle contact *n* mates header contact *n*, are confirmed on Hirose's drawing for approval before the cable layout (§16 item 1).
+**Contact numbering.** The numbers are the libs land patterns': contacts 1, 3, 5 … on row A and 2, 4, 6 … on row B, 1 and 2 at the same end, the same corner in both parts' own top views. Hirose's catalog and reference drawings number no contacts (catalog pp. 4, 10; drawing EDC3-311351-00), and the part is not polarized, so the copper follows the lands' geometry, not a printed number. A header and a receptacle meet face to face, each seeing the other mirrored: with that numbering, header contact *n* never meets receptacle contact *n* (only the middle column, 25 and 26, can). Which contact it meets depends on the row of each part the cable leaves over (§3). Whether Hirose's drawing for approval numbers the parts the same way changes labels only, as the board, the cable and the device-side piece all use the libs land patterns (**UNVERIFIED**, §16 item 1).
 
 ## 3. Conductor map, end to end
 
-The cable joins position *n* at the board end to position *n* at the device-side end, for every *n*: the two headers are placed with contact 1 on the same cable edge, so every conductor runs straight and none crosses another outside the stiffened areas. A fold in the case changes which face a connector is on, never the map.
+The cable joins land *n* of the board-end header to land *n* of the device-side header, for every *n*: the two headers sit at the same rotation, so every conductor runs straight and none crosses another outside the stiffened areas. A fold changes which face a connector is on, never the map.
+
+Each land carries the line of the receptacle contact it meets (§2, contact numbering), computed from the geometry by the generator (`hardware/hat-flat-cable/generator/mating.py`) and checked by its tests against the main board's PCB and through the fold:
+
+| End | The cable leaves the receptacle over | Header land *n* meets receptacle contact | Source |
+|---|---|---|---|
+| Board end (J4701, the board's back face) | Row A, toward the board's bottom edge | *n* + 1 for odd *n*, *n* − 1 for even *n* | The main board's placement; the exit direction is an **ASSUMPTION** (§15) |
+| Device-side end | Row B | *n* + 1 for odd *n*, *n* − 1 for even *n* | Required of the device-side piece, so that its contact *n* carries the HAT mount's line *n* |
+
+So land 4 carries `VBUS`, land 3 `GND` and land 33 `CC` (HAT mount contacts 3, 4 and 34). The other exit from the board's receptacle, toward the board's centre, would have the lands meet contacts mirrored end for end; the generator refuses it until the cable is drawn for it. Placed the other way round, the device-side receptacle would put `VBUS` on the pair contacts (§2, polarization).
 
 Classes: **P** `VBUS` pour, **G** ground (L1 and L4 planes), **D90** 90 Ω pair, **LS** low-speed, **—** spare (pad only, no conductor), **MF** metal fitting.
 
@@ -265,7 +274,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 1. **Route:** the path from the board DF40 to the device-side piece's DF40, the folds (count, position, axis) and the inside radius each fold has room for (≥ 4.2 mm wanted, 2.8 mm absolute).
 2. **Length** of that route (assumed 40–100 mm).
 3. **Width** available along the route (≥ 22.7 mm needed).
-4. **Position and orientation** of the device-side piece's DF40 relative to the board's, which sets the face each cable end mates on.
+4. **Position and orientation** of the device-side piece's DF40 relative to the board's, which sets the face each cable end mates on. The cable as drawn leaves the board's DF40 toward the board's bottom edge, and needs the device-side DF40 turned so the cable leaves it over row B (§3).
 5. **Height above each mated DF40:** stack 1.5 mm + cable 0.28 mm + steel 0.2 mm + adhesive, about 2.0 mm, plus the retention part.
 6. **Retention:** a pad or bracket pressing each stiffener so the DF40 stays mated under drop and the cable's counterforce (catalog p. 21), on top of its lock; force from Hirose's data (**UNVERIFIED**).
 7. **Keying** at both ends against a 180° mating.
@@ -276,7 +285,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 
 ## 16. Open items
 
-1. DF40 contact numbering, and receptacle *n* mating header *n*: Hirose's drawing for approval (the HAT mount's `numbering`, RFC 0025).
+1. DF40 contact numbering: whether Hirose's drawing for approval numbers the contacts as the libs land patterns do (labels only, §2; the HAT mount's `numbering`, RFC 0025).
 2. Hirose's FPC-rigidity data for the header on an FPC (catalog p. 24); stiffener thickness and the retention force follow it.
 3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (§4); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
 4. The USB 3 Gen 1 channel budget through the full path, with the DF40 and the pogo field measured (C2, C3).

@@ -1,9 +1,11 @@
 """One end of the HAT flat cable: the header's fan-out from its lands to the body (spec §5 fan-out zone, §8 HFC-12,
 §9 HFC-16), for layout.py.
 
-Both headers sit at rotation 0, contact 1 on the same cable edge (§3), so the fan-out is drawn once in the land
-pattern's own frame (x along the rows, yf across them: row A, the odd contacts, at -1.355 mm, row B at +1.355 mm)
-and only its L2 lines turn toward the body: +y at the board end, -y at the device-side end. In that frame:
+Both headers sit at rotation 0, so the fan-out is drawn once in the frame of the receptacle contacts the lands meet
+(x along the rows, yf across them: row A, the odd contacts, at -1.355 mm, row B at +1.355 mm), mirrored across the
+rows onto the lands when the header meets the receptacle row-swapped (§3, generator/mating.py: header land n meets
+receptacle contact n + 1 or n - 1), and only its L2 lines turn toward the body: +y at the board end, -y at the
+device-side end. In that frame:
 
 - every pair land takes an L1 stub from the land's inner end to one line of vias on the header's centre line,
   between the rows, under the mated receptacle's body (rule area <ref>_ESCAPE: the stubs follow the land pitch, not
@@ -58,13 +60,15 @@ def centre_x(pl):
 def fan_out(pl, ref, xc, yc, d):
     """Draw one end; returns {ref, yc, body_from, cc_x, cc_from, pour}. d is +1 when the body lies toward +y."""
     contacts = pl.contacts
+    m = pl.mirror                                  # -1: the lands meet the receptacle's contacts row-swapped
+    d_cable, d = d, d * m                          # the body's side in the cable's frame, in the contacts' frame
     by_net = {}
     for c, net in contacts.items():
         by_net.setdefault(net, []).append(c)
     L = lines(pl)
 
-    def G(x, yf):                                  # land-pattern frame to the cable's frame
-        return (xc + x, yc + yf)
+    def G(x, yf):                                  # the contacts' frame to the cable's frame
+        return (xc + x, yc + m * yf)
 
     def row_y(c):
         return lay.contact_row(c) * lay.PAD_ROW_Y
@@ -117,19 +121,19 @@ def fan_out(pl, ref, xc, yc, d):
     pl.track([G(cc_x, row_y(cc)), G(cc_x, cc_vy)], SIGNAL_W, lay.L1, "CC")
     pl.via(*G(cc_x, cc_vy), "CC")
     # the end's regions: header rule area, stiffener, pour
-    end_y = 0.0 if d > 0 else pl.length
+    end_y = 0.0 if d_cable > 0 else pl.length
     st = pl.data["stiffener"]
-    stiff_to = yc + d * (lay.COURTYARD[3] + st["fanout_mm"] + st["margin_mm"])
-    y0, y1 = sorted((end_y, yc + d * (L[2] + 1.2)))
+    stiff_to = yc + d_cable * (lay.COURTYARD[3] + st["fanout_mm"] + st["margin_mm"])
+    y0, y1 = sorted((end_y, yc + d_cable * (L[2] + 1.2)))
     pl.area("HFC_CONNECTOR", lay.rect(0, y0, pl.w, y1))
     cy = lay.COURTYARD
     pl.area(ref + "_ESCAPE", lay.rect(xc + cy[0], yc + cy[1], xc + cy[2], yc + cy[3]))
-    s0, s1 = sorted((end_y + d * lay.STIFF_EDGE, stiff_to))
+    s0, s1 = sorted((end_y + d_cable * lay.STIFF_EDGE, stiff_to))
     pl.rect_shape("User.16", lay.STIFF_EDGE, s0, pl.w - lay.STIFF_EDGE, s1)
     pl.text("User.16", "t=%g" % st["thickness_mm"], pl.w / 2 - 6.0, (s0 + s1) / 2, 0.8)
     xa = xc + 1.4                                  # the pour under the header reaches the power vias, no further
     pour_u = max(body_u, L[1] + 0.4)
-    yo = end_y + d * lay.EDGE_CLEAR
-    pour = [(pl.pour_x[0], yo), (xa, yo), (xa, yc + d * pour_u), (pl.pour_x[1], yc + d * pour_u)]
-    return {"ref": ref, "yc": yc, "body_from": lay.r4(yc + d * body_u), "cc_x": xc + cc_x,
-            "cc_from": lay.r4(yc + cc_vy), "pour": pour}
+    yo = end_y + d_cable * lay.EDGE_CLEAR
+    pour = [(pl.pour_x[0], yo), (xa, yo), (xa, yc + d_cable * pour_u), (pl.pour_x[1], yc + d_cable * pour_u)]
+    return {"ref": ref, "yc": yc, "body_from": lay.r4(yc + d_cable * body_u), "cc_x": xc + cc_x,
+            "cc_from": lay.r4(yc + m * cc_vy), "pour": pour}

@@ -1,7 +1,7 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
 (uuid "177a4226-6fca-51ce-9a7d-76425f591893")
 (paper "A3")
-(title_block (title "HAT flat cable") (date "2026-12-31") (rev "A") (company "The OpenDAP Project") (comment 1 "root") (comment 2 "Two DF40C-50DP headers, contact n to contact n (spec §3)"))
+(title_block (title "HAT flat cable") (date "2026-12-31") (rev "A") (company "The OpenDAP Project") (comment 1 "root") (comment 2 "Two DF40C-50DP headers, land n to land n (spec §3)"))
 (lib_symbols )
 (text "Board end" (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "ccf9319e-7ec1-527b-b11f-e849b7e712a6"))
 (text "Device-side end" (exclude_from_sim no) (at 25.4 62.23 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "22afb99f-1bdb-5855-92b7-1c66e57054ec"))

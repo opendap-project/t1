@@ -56,6 +56,15 @@ at_mm = 50.0                             # from the J1 end, along the cable
 radius_mm = 4.2
 angle_deg = 180
 
+[mating]
+# §3 contact numbering (generator/mating.py): a header land carries the line of the receptacle contact it meets, which
+# follows from the row of each part the cable body leaves over. The headers' rows are the layout's (J201's body past
+# row B, J301's past row A). ASSUMPTION (§15 items 1 and 4): the cable leaves the board's DF40C-50DS (J4701, on the back
+# face) toward the board's bottom edge, over its row A; pcb/tests check that against the main board's PCB. The
+# device-side piece's receptacle follows from it (§3).
+board_receptacle = "J4701"
+board_receptacle_row = "A"
+
 [nets]
 # The cable's net for each line of the HAT mount's contact map (interfaces/hat-mount/contacts.toml).
 VBUS = "VBUS"

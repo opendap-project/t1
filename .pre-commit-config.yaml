@@ -121,7 +121,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(board/hardware/hat-flat-cable/|interfaces/hat-mount/)
+        files: ^(board/hardware/hat-flat-cable/|interfaces/hat-mount/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
       - id: hat-flat-cable-schematic-current
         name: HAT flat cable schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check

@@ -26,7 +26,7 @@ cable = "hirose/DF40C-50DP-0.4V(51)"
 datasheet = "hirose/df40c-50ds-dp-0-4v/datasheet"
 contacts = 50
 pitch_mm = 0.4
-numbering = "Hirose DF40 drawings: contacts 1, 3, 5 … on row A, 2, 4, 6 … on row B; which end is contact 1, and that receptacle contact n mates header contact n, are confirmed on the drawing for approval before the cable layout (UNVERIFIED)"
+numbering = "libs land patterns: contacts 1, 3, 5 … on row A, 2, 4, 6 … on row B, 1 and 2 at the same end in both parts' own top views; face to face, header contact n meets receptacle contact n ± 1 or the mirrored end (hat-flat-cable spec §2, §3); Hirose's drawing for approval may label them otherwise (UNVERIFIED, labels only)"
 
 # The documents and data that carry the contact map and the role each plays.
 [[implementation]]

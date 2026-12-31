@@ -27,9 +27,9 @@ def build(proj, api):
                                                              compact=lambda key, *a: key))
     dp, dt, lo, files = api.drawparts, api.drawtables, api.layout, api.files
     data = cable_nets.load()
-    by_contact = cable_nets.contact_nets(data)
+    by_contact = cable_nets.pad_nets(data)      # {land: net}: the line of the receptacle contact each land meets
     root = proj.sheet(PROJECT + ".kicad_sch", "root", "HAT flat cable",
-                      "Two DF40C-50DP headers, contact n to contact n (spec §3)", "A3")
+                      "Two DF40C-50DP headers, land n to land n (spec §3)", "A3")
     ends = [proj.sheet("board-end.kicad_sch", "blk.hfc-board-end", "Board end",
                        "J201: mates the board's DF40C-50DS (blk.hat-signals)"),
             proj.sheet("device-end.kicad_sch", "blk.hfc-device-end", "Device-side end",
@@ -67,8 +67,8 @@ def draw(s, api, data, by_contact):
     pl = dp.ic(s, lib, name, 101.6, 101.6, {str(c): n for c, n in by_contact.items()}, prefix="J",
                extra={"Constraints": "HFC-12, HFC-16, HFC-18"})
     if s.block == "blk.hfc-board-end":     # VBUS and GND come from off the cable: their PWR_FLAGs, once
-        s.flag_mid(pl, "3", "up")           # (ERC power_pin_not_driven)
-        s.flag_mid(pl, "4", "up")
+        for net in ("VBUS", "GND"):         # (ERC power_pin_not_driven)
+            s.flag_mid(pl, str(min(k for k, n in by_contact.items() if n == net)), "up")
     g.add(pl.bbox)
     fl.place(m, g.close())
     s.iface_rows = [
@@ -80,6 +80,9 @@ def draw(s, api, data, by_contact):
     s.rail_rows = [["VBUS", "None: a cable", "3.0 A continuous, 4.5 A fault ceiling (§9)"]]
     dt = api.drawtables
     dt.corner_notes(s, [
-        "1. Contact n of J201 joins contact n of J301 (spec §3); the contact map is the T1 HAT mount's.",
-        "2. Spare positions 36, 38, 40, 47 and metal fittings 1, 2, 49, 50: pads only, no conductor.",
+        "1. Land n of J201 joins land n of J301 (spec §3). Each land carries the T1 HAT mount's line of the",
+        "   receptacle contact it meets: land n meets contact n + 1 (odd n) or n - 1 (even n), the DF40 mating",
+        "   face to face; the device-side receptacle is placed so the cable leaves it over row " + cable_nets.device_receptacle_row(data) + ".",
+        "2. Lands with no conductor (spare contacts and metal fittings): " + ", ".join(
+            str(k) for k, n in by_contact.items() if n is None) + ".",
     ])

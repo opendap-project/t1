@@ -42,12 +42,13 @@ class Plan(unittest.TestCase):
             self.assertGreaterEqual(x + layout.COURTYARD[0], 0)
             self.assertLessEqual(x + layout.COURTYARD[2], BOARD["width"] - layout.STIFF_EDGE)   # CRAFT-203
 
-    def test_contact_n_on_pad_n_at_both_ends(self):
+    def test_land_n_on_land_n_at_both_ends(self):
         a, b = BOARD["footprints"]
-        self.assertEqual(a["pads"], b["pads"])          # §3: contact n of one end joins contact n of the other
-        self.assertEqual(a["pads"]["3"], "VBUS")
-        self.assertEqual(a["pads"]["4"], "GND")
-        self.assertEqual(a["pads"]["34"], "CC")
+        self.assertEqual(a["pads"], b["pads"])          # §3: land n of one end joins land n of the other
+        # each land carries the line of the receptacle contact it meets, row-swapped (test_mating.py)
+        self.assertEqual(a["pads"]["4"], "VBUS")
+        self.assertEqual(a["pads"]["3"], "GND")
+        self.assertEqual(a["pads"]["33"], "CC")
 
 
 class Pairs(unittest.TestCase):

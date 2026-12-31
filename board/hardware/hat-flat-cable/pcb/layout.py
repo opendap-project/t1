@@ -137,6 +137,10 @@ def plan(data=None, contacts=None, meta=None, notes=""):
     data = data or cable_nets.load()
     contacts = contacts or cable_nets.contact_nets(data)
     pl = Plan(data, contacts)
+    lands = cable_nets.board_mating(data)          # {land: receptacle contact} (§3, generator/mating.py)
+    if any(lands[n] not in (n - 1, n + 1) for n in lands):
+        raise SystemExit("cable.toml [mating]: only the row-swapped mating is drawn (pcb/ends.py)")
+    pl.mirror = -1
     import ends  # noqa: PLC0415  (the per-end fan-out, ends.py beside this file)
     st = data["stiffener"]
     e = snap(st["margin_mm"] + (COURTYARD[3] - COURTYARD[1]) / 2 + 0.5, up=True)   # header centre from the end
@@ -152,7 +156,7 @@ def plan(data=None, contacts=None, meta=None, notes=""):
         "width": pl.w, "length": pl.length, "corner_radius": data["body"]["corner_radius_mm"],
         "footprint": data["connector"]["footprint"], "face": data["connector"]["face"], "title": meta,
         "footprints": [{"ref": en["ref"], "at": (x_hdr, en["yc"]), "angle": 0,
-                        "pads": {str(c): n for c, n in contacts.items()}} for en in pl.ends],
+                        "pads": {str(lands[c]): n for c, n in contacts.items()}} for en in pl.ends],
         **pl.items,
     }
 

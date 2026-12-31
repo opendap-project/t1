@@ -263,7 +263,7 @@ def draw_hat_signals(s, variants):
     def receptacle():
         # the 15 VBUS contacts (odd, left) and the ground contacts on the right share one vertical
         # collector each, clear of the signal labels, with one symbol at its end (CRAFT-171)
-        g = Group(s, "Flat-cable receptacle: DF40C-50DS (BOM v1 line 66; interface v2 §9.2)")
+        g = Group(s, "Flat-cable receptacle: DF40C-50DS (BOM v1 line 66; T1 HAT mount)")
         hand = {k: "" for k, v in pins.items() if v == "HAT_5V" or (v == "GND" and int(k) % 2 == 0)}
         u = ic(s, "hirose", "DF40C-50DS-0.4V(51)", 101.6, 101.6, {**pins, **hand}, prefix="J",
                extra={"Constraints": "PCB-P-20"})
@@ -289,15 +289,15 @@ def draw_hat_signals(s, variants):
         ["HAT_USB3_SSTX_P/N, _SSRX_P/N", "Bidirectional", "USB3 HOST1 SuperSpeed (90 Ω)"],
         ["HAT_USB3_DP, HAT_USB3_DM", "Bidirectional", "USB3 HOST1 USB 2 half, 2.2 Ω here"],
         ["HAT_CC", "Bidirectional", "From the FUSB302B01 (blk.hat-5v)"],
-        ["HAT_5V", "Supply in / out", "15 contacts, 0.3 A each (interface v2 §9.2)"],
+        ["HAT_5V", "Supply in / out", "15 contacts, 0.3 A each (T1 HAT mount)"],
     ]
     s.rail_rows = [["None", "No decoupling: the 100 nF are the TX AC-coupling capacitors", "RK3566 HDG 1.1 p. 59"]]
     corner_notes(s, [
         "1. Function: the HAT USB port on the board end of the flat cable (RFC 0015): USB 3 Gen 1, USB 2,",
         "   CC and VBUS to the device-side piece and its pogo field (hats standard/ interface v2).",
         "2. Absent state: HAT or cable absent: no attach; the AC caps keep a dangling cable off the TX pair.",
-        "3. Contacts per interface v2 §9.2: VBUS on 3-31 odd, GND on 4-32 even, 33, 39, 42, 45, 48;",
+        "3. Contacts per the T1 HAT mount: VBUS on 3-31 odd, GND on 4-32 even, 33, 39, 42, 45, 48;",
         "   CC 34; SSTX 35/37; SSRX 41/43; D± 44/46; 36, 38, 40, 47 spare; 1, 2, 49, 50 metal fittings.",
-        "   Contact numbering against the Hirose drawing is UNVERIFIED (interface v2 §11 item 5).",
+        "   Contact numbering against the Hirose drawing is UNVERIFIED (HAT flat cable §16 item 1).",
         "4. ESD and the VBUS TVS are on the device-side piece, none repeated here (BOM lines 65, 68, 69).",
     ])

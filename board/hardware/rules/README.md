@@ -5,7 +5,7 @@ The T1 main board's own design rules, from the [PCB design constraints](../../do
 - `t1-main-board.kicad_dru`: the product rules. Each rule is named after the constraint it enforces and the lowest quality level at which it is mandatory ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)): `T1 PCB-H-01 [Q1]: …`.
 - `constraints.toml`: the constraints of the spec as data, one record per ID: its level, how it is enforced and, for DRC, where (its own rules here, a net class, rule areas, other constraints' rules, or KiCad's own checks and the composed fab rules), and the spec's open items that hold it. `tests/test_constraints.py` checks it against the spec's tables, every rule name in `t1-main-board.kicad_dru` (ID and level) and `netclasses.toml` (`python3 -m unittest discover -s board/hardware/rules/tests`).
 - `netclasses.toml`: the net classes the rules and the schematic share, with their constraint IDs, design currents and impedance targets.
-- `test/`: a test board with one failing and one passing object per rule, built by `make_test_board.py` (its base `productboard.py`, its row kinds `rows_physical.py`, `rows_pads.py` and `rows_signal.py`) on tools' `TestBoard` (`electronics/pcb/dru/testboard.py`, its public helpers; the release `../../component.toml` pins, through `../consumes.py`); each script copies the product rules beside its test board as `<test>.kicad_dru`, the file KiCad and tools' DRC check (`electronics/pcb/dru/drctest.py`, the check `odw dru test` runs) read, which is generated and not committed.
+- `test/`: a test board with one failing and one passing object per rule, built by `make_test_board.py` (its base `productboard.py`, its row kinds `rows_physical.py`, `rows_pads.py` and `rows_signal.py`) on tools' `TestBoard` (`electronics/pcb/dru/testboard.py`, its public helpers; the release `../../component.toml` pins, through `../consumes.py`); each script copies the product rules beside its test board as `<test>.kicad_dru`, the file KiCad and `odw dru test` (tools' DRC check, `electronics/pcb/dru/drctest.py`) read, which is generated and not committed.
 
 The KiCad project's rules, [`../main-board/t1-main-board.kicad_dru`](../main-board/), are the composition of the PCBWay HDI fab rules (libs `kicad/` `design-rules/pcbway-hdi`), the OpenDAP craft rules (libs `kicad/` `design-rules/opendap-craft`) and these product rules, in that order, made and checked with `odw dru` from `t1-main-board.dru.toml`.
 
@@ -64,10 +64,11 @@ The rules find objects by reference prefix, footprint field, pad fabrication pro
 export ODAP_TOOLS_DIR="$(python3 <tools>/electronics/pcb/consumes.py repo-dir tools .)"   # tools at the pinned tag
 PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 $PY hardware/rules/test/make_test_board.py
-python3 "$ODAP_TOOLS_DIR/electronics/pcb/dru/drctest.py" hardware/rules/test/t1-main-board-rules-test.kicad_pcb
+$PY hardware/rules/test/make_hfc_test_board.py
+odw dru test hardware/rules/test/t1-main-board-rules-test.kicad_pcb hardware/rules/test/hat-flat-cable-rules-test.kicad_pcb
 ```
 
-Every rule fires exactly once in the FAIL column and nothing fires in the PASS column.
+Every rule fires exactly once in the FAIL column and nothing fires in the PASS column. `odw dru test` (tools v0.5.32 or later) runs the DRC check of the tools release `../../component.toml` pins, whatever tools checkout runs the command.
 
 Rules that overlap the fab and craft rule sets are left to them: silkscreen to pads and vias, silk sizes, 45° routing, acute angles (CRAFT-41, 135° minimum), short segments and the via set live in libs `kicad/` `opendap-craft`. The composition `pcbway-hdi` + `opendap-craft` + these rules compiles under KiCad 10.0.7 with every T1 rule still firing on the test board. The test board has six copper layers (stackup v3); its GND objects are joined by a bus on L5 (`In4.Cu`, the full-layer ground, which takes GND), so the board reports no unconnected items.
 
@@ -123,7 +124,7 @@ The HAT flat cable's product rules, from the [HAT flat cable specification](../.
 
 - `hat-flat-cable.kicad_dru`: the rules, named `T1-HFC HFC-02 [Q1]: …`, with the main board's severity convention.
 - `hat-flat-cable-netclasses.toml`: the classes `USB3_90D`, `USB2_90D` (85 µm / 140 µm on L2, from [`../hat-flat-cable/stackup.toml`](../hat-flat-cable/stackup.toml)), `LS` and `PWR_VBUS`.
-- `test/make_hfc_test_board.py` builds `test/hat-flat-cable-rules-test.kicad_pcb` (four copper layers) and copies the rules beside it; `drctest.py` on it: 6/6 rules fire once in the FAIL column, nothing in the PASS column.
+- `test/make_hfc_test_board.py` builds `test/hat-flat-cable-rules-test.kicad_pcb` (four copper layers) and copies the rules beside it; `odw dru test` on it: 6/6 rules fire once in the FAIL column, nothing in the PASS column.
 - [`../hat-flat-cable/hat-flat-cable.dru.toml`](../hat-flat-cable/hat-flat-cable.dru.toml) composes `pcbway-flex`, `opendap-craft` (with the CRAFT-205 bend-zone rules) and these rules into `../hat-flat-cable/hat-flat-cable.kicad_dru`.
 
 Layers: L1 = `F.Cu` ground, L2 = `In1.Cu` the pairs, L3 = `In2.Cu` the `VBUS` pour (voided under the pairs), L4 = `B.Cu` ground. The rules rely on one convention: a rule area `HFC_CONNECTOR` over each DF40 and its stiffened area, where the pairs and `VBUS` leave their layers to reach the pads through vias (HFC-02, HFC-13). Bend zones are the craft standard's rule areas `BEND<n>_R<mm>_A<deg>_<S|D>`.

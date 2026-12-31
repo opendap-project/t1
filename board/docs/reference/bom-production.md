@@ -2,7 +2,7 @@
 
 # Main board BOM, variant `production`
 
-The parts the schematic places, with the variant file `hardware/variants/production.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 204 rows, 811 parts fitted, 10 not fitted.
+The parts the schematic places, with the variant file `hardware/variants/production.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 204 rows, 812 parts fitted, 10 not fitted.
 
 | Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |
 |---|---|---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | 10 Ω | RC0201FR-0710RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.gauge` | yes | R803 |
 | 1 | 3 mΩ | WSL12063L000FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_2m-5m9` | — | `blk.gauge` | yes | R808 |
 | 1 | 442 kΩ | RC0201FR-07442KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-vsys-lv` | yes | R901 |
-| 33 | 100 kΩ | RC0201FR-07100KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.buttons`, `blk.cover-detect`, `blk.fp-connector`, `blk.gpio-expander`, `blk.maskrom`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.pwr-5v1`, `blk.pwr-vsys-lv`, `blk.radio`, `blk.soc`, `blk.speaker`, `blk.vdd-cpu` | yes | R902 R1002 R1003 R1103 R1204 R1327 R1328 R1329 R1330 R1331 R1332 R1333 R1334 R1335 R1336 R4101 R4103 R4104 R4105 R4403 R5101 R5102 R5103 R5108 R5302 R5307 R5308 R5501 R5801 R6702 R6703 R6704 R6901 |
+| 33 | 100 kΩ | RC0201FR-07100KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.buttons`, `blk.cover-detect`, `blk.fp-connector`, `blk.gpio-expander`, `blk.maskrom`, `blk.mic-ambient`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.pwr-5v1`, `blk.pwr-vsys-lv`, `blk.radio`, `blk.soc`, `blk.speaker`, `blk.vdd-cpu` | yes | R902 R1002 R1003 R1103 R1204 R1327 R1328 R1329 R1330 R1331 R1332 R1333 R1334 R1335 R1336 R3904 R4101 R4103 R4104 R4105 R4403 R5101 R5102 R5103 R5108 R5302 R5307 R5501 R5801 R6702 R6703 R6704 R6901 |
 | 1 | 470 kΩ | RC0201FR-07470KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-vsys-lv` | yes | R903 |
 | 5 | 5 mΩ | WSL12065L000FEA | Vishay Dale | `vishay:R_Vishay_WSL1206_2m-5m9` | — | `blk.lpddr4x`, `blk.pwr-3v3-sys`, `blk.pwr-vsys-lv`, `blk.soc`, `blk.vdd-cpu` | yes | R904 R1004 R1203 R1339 R2102 |
 | 1 | 453 kΩ | RC0201FR-07453KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.pwr-3v3-sys` | yes | R1001 |
@@ -106,7 +106,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | 1 MΩ | RC0201FR-071ML | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.soc` | yes | R1301 |
 | 10 | 22 Ω | RC0201FR-0722RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.emmc`, `blk.mic-ambient`, `blk.mic-main`, `blk.microsd`, `blk.soc` | yes | R1302 R3801 R3902 R6201 R6202 R6203 R6204 R6205 R6206 R6502 |
 | 9 | 2.2 kΩ | RC0201FR-072K2L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.fp-controls`, `blk.soc`, `blk.tpm` | yes | R1305 R1306 R1307 R1308 R1309 R1310 R5701 R6101 R6102 |
-| 14 | 4.7 kΩ | RC0201FR-074K7L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.fp-controls`, `blk.rp2354`, `blk.soc` | yes | R1311 R1313 R1314 R1315 R1316 R1317 R1318 R1321 R1322 R1324 R1326 R3501 R6103 R6104 |
+| 15 | 4.7 kΩ | RC0201FR-074K7L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.fp-controls`, `blk.mic-ambient`, `blk.rp2354`, `blk.soc` | yes | R1311 R1313 R1314 R1315 R1316 R1317 R1318 R1321 R1322 R1324 R1326 R3501 R3903 R6103 R6104 |
 | 1 | 120 Ω | RC0201FR-07120RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.soc` | yes | R1320 |
 | 24 | 0 Ω | RC0603JR-070RL | YAGEO | `T1_Main_Board:R_0603_1608Metric` | — | `blk.audio-supply`, `blk.dac-l`, `blk.dac-r`, `blk.emmc`, `blk.fp-connector`, `blk.fp-display`, `blk.haptics`, `blk.imu`, `blk.lpddr4x`, `blk.mclk`, `blk.mic-ambient`, `blk.mic-main`, `blk.microsd`, `blk.nfc-tag`, `blk.rp2354`, `blk.soc`, `blk.speaker`, `blk.status-led`, `blk.tpm` | yes | R1340 R2104 R2301 R2303 R2401 R2402 R2506 R2607 R3511 R3512 R3805 R3806 R3901 R5303 R5304 R5502 R5702 R6002 R6208 R6301 R6401 R6503 R6601 R6801 |
 | 1 | 240 Ω | RC0201FR-07240RL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.lpddr4x` | yes | R2101 |

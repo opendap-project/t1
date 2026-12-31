@@ -39,6 +39,7 @@ face_cite = "FH35C catalog p. 1, feature 1 (top and bottom contact); libs number
 "LED_B" = "LED_B"
 "PDM_CLK" = "PDM_CLK"
 "PDM_DATA" = "PDM_DATA"
+"PRIV_IND" = "PRIV_IND"       # interface v3.0 §2.1: the indicator is fitted, tied through 1 kΩ (spec §4)
 "FP_DET#" = "GND"            # interface §2.1: ground on the faceplate, <= 100 ohm; spec §4: short to the plane
 "MIC_1V8" = "MIC_1V8"
 "FP_1V8" = "FP_1V8"

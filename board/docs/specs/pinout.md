@@ -341,7 +341,7 @@ VCCI on vcca1v8_pmu, VCCP on vcc3v3_sys (BOM line 93); every port is an input af
 | P11 | `HP_DET_BAL` | in | jack switch pull-up | `blk.jack-bal` | BRD-052 |
 | P12 | `FP_DET_N` | in | pull-up (absent) | `blk.fp-connector` | Faceplate contact 36 |
 | P13 | `FP_GPIO0` | in/out | pull-down | `blk.fp-connector` | Faceplate contact 37 (RFC 0001: slow lines) |
-| P14 | `FP_GPIO1` | in/out | pull-down | `blk.fp-connector` | Faceplate contact 38 |
+| P14 | `FP_PRIV_IND_RB` | in | input: reads PRIV_IND through 100 kΩ, which an output here cannot drive past the switch's VIL | `blk.fp-connector` | Faceplate contact 38 (PRIV_IND, interface v3.0 §2.1), read back from `blk.mic-ambient` |
 | P15 | `EFUSE_HAT5V_FLT_N` | in | pull-up | `blk.hat-5v` | eFuse #A fault |
 | P16 | `EFUSE_5V_FLT_N` | in | pull-up | `blk.usb-vbus-out` | eFuse #D fault (shared 5.1 V limiter, BOM line 44, [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)) |
 | P17 | `EFUSE_VBUS_FLT_N` | in | pull-up | `blk.usb-vbus-out` | eFuse #C fault |
@@ -500,7 +500,7 @@ Faceplate pinout v2 (t1 product [ADR 0009](../../../product/docs/adr/0009-facepl
 | 35 | PDM_DATA | Microphone | `PDM_DATA0` | AL1 (GPIO3_D7, PDM_SDI0_M1, 1.8 V) |
 | 36 | FP_DET# | Detect | `FP_DET_N` | Expander P12 |
 | 37 | GPIO0 | Spare GPIO | `FP_GPIO0` | Expander P13 |
-| 38 | GPIO1 | Spare GPIO | `FP_GPIO1` | Expander P14 |
+| 38 | PRIV_IND | Detect | `FP_PRIV_IND` | 4.7 kΩ pull-down; the ambient microphone switch's ON; expander P14 through 100 kΩ (read only) |
 | 39 | GND | Ground | GND | — |
 | 40 | MIC_1V8 | Power | `MIC_1V8_FP` | TPS22945 (`MIC_EN`) through link #34 |
 | 41 | FP_1V8 | Power | `FP_1V8` | TPS22945 (`FP_IO_EN`) |

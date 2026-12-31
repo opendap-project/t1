@@ -5,7 +5,7 @@ function = "Body PDM microphone"
 requirements = [{ id = "BRD-031", priority = "should" }]
 alternates = [{ name = "im72d128" }]
 interface = "PDM CLK1, SDI1, MIC_1V8"
-power_domain = "MIC_1V8 (shared with `blk.mic-main`), through a TPS22916C enabled by FP_3V3, the privacy indicator's supply (BRD-027)"
+power_domain = "MIC_1V8 (shared with `blk.mic-main`), through a TPS22916C enabled by PRIV_IND, faceplate contact 38: high only while a faceplate's privacy indicator has its supply (BRD-027, faceplate interface v3.0)"
 measure = "Link #35 on its MIC_1V8 branch"
 absent_state = "Unfitted: SDI1 pulled down; CLK1 parked low"
 software = "Second PDM channel; description `sensors` (ambient noise)"
@@ -23,6 +23,6 @@ record = "38"
 record_order = 36
 group = "Audio"
 title = "ambient-noise microphone"
-bound_by = "BRD-031 (should); BRD-027 (interlocked with FP_3V3; an indicator's presence is not checked in hardware yet, see its Context)"
+bound_by = "BRD-031 (should); BRD-027 (interlocked with PRIV_IND: no power without a privacy indicator's supply; limits in its Context)"
 holds = "Holds: IM72D128"
 alternates = "`im72d128`"

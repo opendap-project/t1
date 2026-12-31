@@ -197,8 +197,8 @@ group = "Spare GPIO"
 
 [[contact]]
 contact = 38
-line = "GPIO1"
-group = "Spare GPIO"
+line = "PRIV_IND"
+group = "Detect"
 
 [[contact]]
 contact = 39

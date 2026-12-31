@@ -96,9 +96,9 @@ block = "blk.fp-connector"
 
 [[port]]
 port = "P14"
-net = "FP_GPIO1"
-direction = "in/out"
-default = "pull-down"
+net = "FP_PRIV_IND_RB"
+direction = "in"
+default = "input: reads PRIV_IND through 100 kΩ, which an output here cannot drive past the switch's VIL"
 block = "blk.fp-connector"
 
 [[port]]

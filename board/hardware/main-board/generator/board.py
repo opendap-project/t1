@@ -85,7 +85,7 @@ def bus_aliases():
                "FP_TP_INT", "FP_TP_RST_N", "FP_LCD_RST_N", "FP_LCD_TE", "FP_HID_INT_N", "FP_ALS_INT_N", "BL_PWM",
                "MIC_EN", "PDM_CLK0", "PDM_DATA0"],
             "EXP_IO": ["FP_IO_EN", "HAT_VBUS_DISCH", "HAT5V_EN", "USB_SRC_ON", "HAPTIC_EN", "WL_PWR_EN",
-                       "WL_PD_HOLD_N", "HP_DET_SE", "HP_DET_BAL", "FP_DET_N", "FP_GPIO0", "FP_GPIO1",
+                       "WL_PD_HOLD_N", "HP_DET_SE", "HP_DET_BAL", "FP_DET_N", "FP_GPIO0", "FP_PRIV_IND_RB", "FP_PRIV_IND",
                        "EFUSE_HAT5V_FLT_N", "EFUSE_5V_FLT_N", "EFUSE_VBUS_FLT_N"],
             "SDMMC0": ["SD_CLK", "SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET_N"],
             "SPK_I2S": ["SPK_BCLK", "SPK_LRCK", "SPK_SDIN", "SPK_SD_MODE"],

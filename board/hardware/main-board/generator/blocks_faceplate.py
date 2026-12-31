@@ -40,7 +40,7 @@ CONTACTS = interfaces.host_nets()
 GROUP = {c["contact"]: c["group"] for c in interfaces.load()["contacts"]}
 LOW_SPEED = [CONTACTS[c] for c in sorted(CONTACTS)                                # 21 lines (BOM v1 line 75)
              if GROUP[c] not in ("Display", "Ground", "Power", "Reserved")]
-LOW_SPEED_ARRAY = [n for n in LOW_SPEED if n != "FP_GPIO1"]                       # 20 lines on 5 arrays
+LOW_SPEED_ARRAY = [n for n in LOW_SPEED if n != "FP_PRIV_IND"]                    # 20 lines on 5 arrays
 
 
 def switch_group(s, title, part_name, pins, rows, extra=None):
@@ -97,14 +97,14 @@ def draw_connector(s, variants):
                ("R_100k", "FP_IO_EN", "GND")]]), newline=True)
 
     def detect():
-        # the spare FP_GPIO1 takes its ESD here: one TPD1E10B06 (BOM v1 line 75)
-        g = Group(s, "Detect, spares, FP_GPIO1 ESD")
-        b = g.add(prow(s, 101.6, 109.22, [("R_10k", "vcc3v3_sys", "FP_DET_N"), ("R_100k", "FP_GPIO0", "GND"),
-                                          ("R_100k", "FP_GPIO1", "GND")]))
+        # PRIV_IND (contact 38, interface v3.0 §2.1, BRD-027) takes its ESD here: one TPD1E10B06 (BOM v1 line 75);
+        # its 4.7 kΩ pull-down and 100 kΩ read-back resistor sit with the switch it enables (blk.mic-ambient)
+        g = Group(s, "Detect, spare, PRIV_IND ESD")
+        b = g.add(prow(s, 101.6, 109.22, [("R_10k", "vcc3v3_sys", "FP_DET_N"), ("R_100k", "FP_GPIO0", "GND")]))
         x = snap(b[2] + 7.62)
-        part(s, "Device", "D_TVS", x, 101.6, {"2": "FP_GPIO1", "1": "GND"}, key="D_TPD1E10B06", angle=90,
+        part(s, "Device", "D_TVS", x, 101.6, {"2": "FP_PRIV_IND", "1": "GND"}, key="D_TPD1E10B06", angle=90,
              prefix="D", ref_at=(x + 2.54 + 2.9, 100.33), val_at=(x + 2.54 + 5.8, 102.87))
-        g.add((x - 5.08, 101.6 - 7.62 - len("FP_GPIO1") * 1.16, x + 15.24, 101.6 + 12.7))
+        g.add((x - 5.08, 101.6 - 7.62 - len("FP_PRIV_IND") * 1.16, x + 15.24, 101.6 + 12.7))
         return g.close()
     # the links in a column between the switches; their pads are the rails' probe targets (PCB-T-02)
     col = Flow(s, x0=snap(f.x + 0.0), y0=f.y)
@@ -125,25 +125,26 @@ def draw_connector(s, variants):
         ["LED_R, LED_G, LED_B", "Output", "From blk.status-led (LP5521 current sources): open with the LP5521 unfitted"],
         ["PDM_CLK0_FP, PDM_DATA0", "Bidirectional", "blk.mic-main: clock through 22 Ω; data to the SoC"],
         ["FP_IO_EN", "Input", "Expander P00, 100 kΩ pull-down here: both switches off"],
-        ["FP_DET_N, FP_GPIO0, FP_GPIO1", "Bidirectional", "Expander P12-P14; detect pulled up: absent"],
+        ["FP_DET_N, FP_GPIO0", "Bidirectional", "Expander P12, P13; detect pulled up: absent"],
+        ["FP_PRIV_IND", "Output", "To blk.mic-ambient: its interlock switch's ON, pull-down and read-back (BRD-027)"],
         ["FP_VCI, MIC_1V8_FP, BL_LEDA, BL_LEDK", "Supply", "From blk.fp-display, blk.mic-main, blk.fp-backlight"],
     ]
     s.rail_rows = [["vcc3v3_sys, FP_3V3_SRC", "1 µF at VIN and VOUT", "SLVSFJ2B (value: capture choice)"],
                    ["vcc_1v8, FP_1V8_SRC", "1 µF at IN and OUT", "SLVS832D (value: capture choice)"]]
     corner_notes(s, [
-        "1. Function: the FH35C-51S faceplate connector (t1 faceplate interface v1): DSI, I2C3, SPI/DBI,",
+        "1. Function: the FH35C-51S faceplate connector (t1 faceplate interface v3): DSI, I2C3, SPI/DBI,",
         "   touch, panel, interrupts, status LED, PDM, detect, spares, power; 5 contacts reserved.",
         "2. Absent state: faceplate detached: FP_DET_N reads high (absent); FP_IO_EN low keeps FP_3V3",
         "   (TPS22950 QOD) and FP_1V8 (10 kΩ discharge, the TPS22945 has none) off.",
         "3. Fault ceilings (t1 ADR 0005): FP_3V3 0.4 A (ILIM 0.22-0.38 A, UNVERIFIED at 3.57 kΩ),",
         "   FP_1V8 0.2 A (100-200 mA at 3.3 V; limit at 1.8 V UNVERIFIED, SLVS832D §7.5).",
-        "4. FP_DET_N 10 kΩ pull-up and the spares' 100 kΩ pull-downs: capture choices. The TPS22950",
+        "4. FP_DET_N 10 kΩ pull-up and GPIO0's 100 kΩ pull-down: capture choices. The TPS22950",
         "   FLT output is left open (auto-retry; the fault shows as FP_3V3 low): open item.",
         "5. Contacts 47-51 reserved (47, next to BL_LEDA, never a logic line). Contact numbering",
         "   against the Hirose drawing: pinout v2 §8.1.",
         "6. Links (power tree §4.12): #23 FP_3V3, 0.1 Ω (80 mA, 8 mV); #31 FP_1V8, 1 Ω (5 mA, 5 mV).",
         "7. ESD at the connector: DSI CLK and D0-D3 on 3 x TPD4E05U06 (line 72, 0.42-0.5 pF, one pair per",
-        "   two channels); 20 low-speed lines on 5 x TPD4E05U06 and FP_GPIO1 on a TPD1E10B06 (line 75).",
+        "   two channels); 20 low-speed lines on 5 x TPD4E05U06 and PRIV_IND on a TPD1E10B06 (line 75).",
     ])
 
 

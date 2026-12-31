@@ -287,7 +287,7 @@ def draw_cover_detect(s, variants):
 
 def draw_mic_ambient(s, variants):
     """blk.mic-ambient (#38): IM73D122V01 (BOM v1 line 34) on PDM CLK1 / SDI1 (pinout v1 AK2, 1P2),
-    powered from MIC_1V8 through a TPS22916C enabled by FP_3V3 (BRD-027) and link #35 (power tree §4.12, G10)."""
+    powered from MIC_1V8 through a TPS22916C enabled by PRIV_IND (BRD-027) and link #35 (power tree §4.12, G10)."""
     from blocks_audio import ic_group, link_group
     from blocks_should import column
     f = Flow(s)
@@ -300,28 +300,38 @@ def draw_mic_ambient(s, variants):
         g = Group(s, "PDM clock series (pinout v1 AK2)")
         g.add(two_pin_box(s, "R_22", 101.6, 101.6, "PDM_CLK1", "MIC_AMB_CLK"))
         return g.close()
-    # BRD-027: no microphone power while the privacy indicator's supply is off. MIC_1V8 (MIC_EN) and FP_3V3
-    # (FP_IO_EN) are separate switches, so this one takes its ON from FP_3V3, as on the touch faceplate flex.
+    # BRD-027: no microphone power while the privacy indicator's supply is off, and none without an indicator.
+    # Its ON is PRIV_IND (faceplate contact 38, interface v3.0 §2.1), which only a faceplate with an indicator
+    # ties to that indicator's supply (FP_3V3); MIC_1V8 (MIC_EN) alone cannot power it.
     col = column(s, f)
     grp(col, lambda: ic_group(
-        s, "Interlock with FP_3V3 (TPS22916C, BRD-027)", "texas-instruments",
-        "TPS22916CYFPR", {"VIN": "MIC_1V8", "ON": "FP_3V3", "VOUT": "MIC_AMB_SW", "GND": "GND"},
+        s, "Interlock with PRIV_IND (TPS22916C, BRD-027)", "texas-instruments",
+        "TPS22916CYFPR", {"VIN": "MIC_1V8", "ON": "FP_PRIV_IND", "VOUT": "MIC_AMB_SW", "GND": "GND"},
         rows=[[("C_1u_0402", "MIC_1V8", "GND")]]))
     grp(col, lambda: link_group(s, "LINK_L10", "MIC_AMB_SW", "MIC_AMB_VDD", variants, "Link #35"))
     grp(col, series)
+
+    def priv_ind():     # drawn last: the link and the clock resistor keep R3901, R3902
+        g = Group(s, "PRIV_IND pull-down and read-back (interface v3.0 §2.1)")
+        g.add(prow(s, 101.6, 109.22, [("R_4k7", "FP_PRIV_IND", "GND"), ("R_100k", "FP_PRIV_IND", "FP_PRIV_IND_RB")]))
+        return g.close()
+    grp(col, priv_ind)
     s.iface_rows = [
         ["PDM_CLK1", "Input", "PDM_CLK1_M1 (GPIO4_A0), parked low while MIC_1V8 is off (G10)"],
         ["PDM_DATA1", "Output", "PDM_SDI1_M1 (GPIO4_A1); its SoC pull-down holds a level (pinout v1 1P2)"],
         ["MIC_1V8", "Supply in", "From blk.mic-main: off with MIC_EN"],
-        ["FP_3V3", "Enable in", "The privacy indicator's supply (FP_IO_EN): the interlock switch's ON (BRD-027)"],
+        ["FP_PRIV_IND", "Enable in", "From blk.fp-connector: high only with an indicator on the faceplate and FP_3V3 on (BRD-027)"],
+        ["FP_PRIV_IND_RB", "Output", "To the expander's P14 (input): PRIV_IND through 100 kΩ, read only"],
     ]
     s.rail_rows = [["MIC_1V8", "1 µF at the TPS22916C VIN", "SLVSDO5F §10 (CIN 1 µF)"],
                    ["MIC_AMB_VDD", "1 µF + 100 nF", "IM73D122 DS v1.00 Table 5 note 4 (1 µF) and §3.5 (100 nF)"]]
     corner_notes(s, [
         "1. Function: ambient-noise microphone on the body (BRD-031, should); the second PDM channel",
-        "   of the SoC (PDM CLK1, SDI1), described as a sensor. BRD-027: a TPS22916C whose ON is FP_3V3",
-        "   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1) feeds it, so it has no power while",
-        "   the privacy indicator's supply is off. An indicator's presence is not checked here (BRD-027).",
+        "   of the SoC (PDM CLK1, SDI1), described as a sensor. BRD-027: a TPS22916C whose ON is PRIV_IND",
+        "   (contact 38: high only when a faceplate with a privacy indicator ties it to the indicator's supply,",
+        "   interface v3.0 §2.1; VIH 1 V, VIL 0.35 V, SLVSDO5F §6.3) feeds it: no power without an indicator.",
+        "   4.7 kΩ pull-down; the expander reads PRIV_IND through 100 kΩ, which an output there cannot drive",
+        "   past VIL (interfaces/faceplate/priv-ind.toml).",
         "2. Absent state: unfitted: SDI1 held by the SoC pull-down, CLK1 parked low.",
         "3. LR to GND: data driven on the falling clock edge (DATA1, DS v1.00 Table 8), the only",
         "   microphone on SDI1. 22 Ω series on the clock at the SoC (pinout v1 AK2).",

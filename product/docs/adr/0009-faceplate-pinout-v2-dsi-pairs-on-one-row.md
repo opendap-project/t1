@@ -26,3 +26,11 @@
 - The touch faceplate flex routes DSI clock and lane 0 on contacts 12/14 (25-land row) and 15/17 (26-land row), each pair on one row of the tail.
 - If Hirose's drawing numbers the contacts differently, the check stops, and the pinout is revised against the drawing before any order.
 - RFC 0026 amends RFC 0013's contact positions; RFC 0001's groups and functions stay.
+
+## Follow-up (2026-12-31): contact 38 becomes PRIV_IND, interface v3.0 (RFC 0027)
+
+- **Decision.** Contact 38, a spare GPIO in pinout v2, becomes PRIV_IND ([faceplate interface](../specs/faceplate-interface.md) §2.1, decision D19; [RFC 0027](https://github.com/opendap-project/rfcs/blob/main/text/0027-faceplate-interface-v3-privacy-indicator.md)). A faceplate with a microphone privacy indicator powered from FP_3V3 ties it to that supply through 1 kΩ; a faceplate without one leaves it unconnected. The body pulls it down with 4.7 kΩ, feeds it to the ON of the ambient microphone's TPS22916C and reads it back on the expander's P14 through 100 kΩ.
+- **Why.** Board BRD-027 forbids powering a microphone while the privacy indicator's supply is off. Gated by FP_3V3 alone, the board's ambient microphone could run under a faceplate without an indicator; PRIV_IND is high only when a faceplate with an indicator is fitted and its supply is on.
+- **What stays.** Every position of this ADR, the five reserved contacts and the identity core (D14). Changing a contact's meaning is a major revision (§7.1), so the interface becomes v3.0; nothing was built to v2, so v3.0 replaces it, and the identity report's interface major is 3.
+- **Limits** (BRD-027 Context): PRIV_IND proves the indicator's supply path, not the LED's current; and a faceplate that ties it without an indicator defeats it, so the interface makes that a conformance requirement (§2.7, FI-E13, FI-I06) and Blackbird OS keeps the ambient microphone disabled when the description declares no indicator.
+- **Consequences.** The board's faceplate map and pinout §8.2 name contact 38 `FP_PRIV_IND`; `blk.fp-connector` keeps its ESD diode and `blk.mic-ambient` carries the pull-down and the read-back resistor; the touch faceplate flex adds the 1 kΩ. The worst-case levels are data (`interfaces/faceplate/priv-ind.toml`) and checked by `interfaces/priv_ind.py`.

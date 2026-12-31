@@ -1,6 +1,6 @@
 # Faceplate interface
 
-- **Status:** Draft, interface **v2.0** (pinout v2, [RFC 0026](https://github.com/opendap-project/rfcs/blob/main/text/0026-faceplate-pinout-v2.md), [ADR 0009](../adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)). Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
+- **Status:** Draft, interface **v3.0** (pinout v2, [RFC 0026](https://github.com/opendap-project/rfcs/blob/main/text/0026-faceplate-pinout-v2.md), [ADR 0009](../adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md); contact 38 PRIV_IND, [RFC 0027](https://github.com/opendap-project/rfcs/blob/main/text/0027-faceplate-interface-v3-privacy-indicator.md)). Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
 - **Version:** 1.0
 - **Requirements:** T1-003, T1-018 to T1-024, T1-036, T1-043, T1-044, T1-059 to T1-063, T1-087; BRD-027, BRD-048, BRD-049; FPT-, FPK- and FPC- requirements of the three faceplates.
 - **Decisions:** [ADR 0001](../adr/0001-faceplate-interface-lives-in-t1.md) (this spec lives in t1), [ADR 0002](../adr/0002-faceplate-controls-use-hid-over-i2c.md) (HID over I2C), [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md), [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md); [RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md) (pinout by function).
@@ -31,7 +31,7 @@ Defined by function ([RFC 0001](https://github.com/opendap-project/rfcs/blob/mai
 | Interrupts | HID_INT#, ALS_INT# | 2 | Open drain on the faceplate, pulled up on the board to FP_3V3; HID_INT# is a wake source, ALS_INT# is not |
 | Status LED | LED_R, LED_G, LED_B | 3 | Anodes, from constant-current sources on the board; cathodes to faceplate ground (FPT-016, FPT-025) |
 | Microphone | PDM_CLK, PDM_DATA | 2 | |
-| Detect and spare GPIO | FP_DET#, GPIO0, GPIO1 | 3 | Slow lines |
+| Detect, spare GPIO and privacy indicator | FP_DET#, GPIO0, PRIV_IND | 3 | Slow lines; PRIV_IND enables the body's ambient microphone (§2.1) |
 | Power | FP_3V3 ×2, FP_1V8, FP_VCI, MIC_1V8, BL_LEDA, BL_LEDK | 7 | Backlight driver on the board; the LED string returns through BL_LEDK |
 | Ground | Between DSI pairs, group edges, returns | 8 | A faceplate connects every ground contact |
 | Reserved | — | 5 | §7.3 |
@@ -81,7 +81,7 @@ RFC 0001's group order, each DSI pair between two grounds and lane 0 next to the
 | 35 | PDM_DATA | Microphone |
 | 36 | FP_DET# | Detect |
 | 37 | GPIO0 | Spare GPIO |
-| 38 | GPIO1 | Spare GPIO |
+| 38 | PRIV_IND | Detect |
 | 39 | GND | Ground |
 | 40 | MIC_1V8 | Power |
 | 41 | FP_1V8 | Power |
@@ -118,7 +118,8 @@ Levels are the body's: 3.3 V for the low-speed groups, 1.8 V for PDM. A faceplat
 | PDM_CLK | Out | 1.8 V CMOS, about 3 MHz (board pinout §8.1) | The microphone declares the clock range it accepts in the description |
 | PDM_DATA | In | 1.8 V CMOS | |
 | FP_DET# | In | Ground on the faceplate (≤ 100 Ω to GND); pull-up on the board | High = no faceplate |
-| GPIO0, GPIO1 | Bidirectional | 3.3 V, slow (I2C GPIO expander on the board), no wake | ≤ 2 mA load; function declared per faceplate in its description |
+| GPIO0 | Bidirectional | 3.3 V, slow (I2C GPIO expander on the board), no wake | ≤ 2 mA load; function declared per faceplate in its description |
+| PRIV_IND | In | 3.3 V static level, no wake | A faceplate with a microphone privacy indicator powered from FP_3V3 ties PRIV_IND to that indicator's supply through **1 kΩ ± 1 %**; a faceplate without one leaves it unconnected (§2.7). The body pulls it down with **4.7 kΩ ± 1 %**, takes the ambient microphone switch's ON from it (TPS22916C: VIH ≥ 1.0 V, VIL ≤ 0.35 V, SLVSDO5F §6.3) and reads it back through **100 kΩ**, which no expander output can drive past VIL. Worst cases (`interfaces/faceplate/priv-ind.toml`, checked by `interfaces/priv_ind.py`): 2.58 V with FP_3V3 at its minimum, 0.16 V with the expander forcing it high, 2.48 V read back against the expander's 2.43 V VIH. It proves the indicator's supply path, not the LED's current (BRD-027) |
 
 ### 2.2 Supply rails
 
@@ -188,6 +189,7 @@ As decided on 2026-10-24 (board BOM v1.9 item 3):
 - **Draw above its class** on any rail, in any state, inrush included (§2.2).
 - **Connect BL_LEDK to ground**, or anything but the string's cathode: BL_LEDK is the driver's feedback, and grounding it drives the string to the over-voltage threshold.
 - **Use a reserved contact.** Reserved contacts stay unconnected: not grounded, not tied, not routed.
+- **Tie PRIV_IND without a privacy indicator.** PRIV_IND is connected only on a faceplate whose microphone privacy indicator runs from FP_3V3, and only to that indicator's supply through 1 kΩ: tied anywhere else, or on a faceplate without an indicator, it would power the body's ambient microphone with no indicator to show it (BRD-027). Blackbird OS backs this up: it keeps the ambient microphone disabled when the faceplate's description declares no privacy indicator.
 - **Pull up, terminate or master the faceplate I2C**, or use address 0x2C for anything but the identity device.
 - **Mate or unmate with the T1 powered.** The faceplate is attached with the T1 off.
 
@@ -328,7 +330,7 @@ Feature report 0x10, read with GET_REPORT (opcode 0x02) or `HIDIOCGFEATURE` on `
 
 | Bytes | Field | Value |
 |---|---|---|
-| 0 | Interface major | 1 |
+| 0 | Interface major | 3 |
 | 1 | Interface minor | 0 for this revision |
 | 2–3 | Hardware revision | Same as `wVersionID` |
 | 4–5 | Firmware version | major × 256 + minor |
@@ -366,7 +368,7 @@ pid.codes reserves 0x0001–0x0010 as test PIDs: usable in private testing only,
 3. **Read the HID descriptor** at 0x2C, register 0x0001, 30 bytes: check `wHIDDescLength` = 30 and `bcdVersion` = 0x0100; take `wVendorID`, `wProductID`, `wVersionID`. This read needs no driver, so it can happen before the display is brought up; where Blackbird OS does it (bootloader or early boot) is its choice.
 4. **Resolve the description** `opendap.device-description/v1`, kind `faceplate`, keyed by `1209:<pid>` and a hardware-revision range: an L2 package for known faceplates, a signed L6 registry artifact for new ones (system hardware support §5). The description names the devicetree overlay against the faceplate connector.
 5. **Apply the overlay** and bind the faceplate's drivers. `i2c-hid` binds the identity node; its uevent carries `HID_ID=0018:00001209:0000<pid>` (bus I2C), which hwdb and the component services match.
-6. **Check** the identity report (interface major 1, hardware revision equal to `wVersionID`) and the compatibility of the description's `provides` with the running release (system hardware support §7).
+6. **Check** the identity report (interface major 3, hardware revision equal to `wVersionID`) and the compatibility of the description's `provides` with the running release (system hardware support §7).
 7. **Publish** the capabilities (§6) in `cc.opendap.Blackbird.Device.Capabilities`.
 
 ### 5.3 When identification fails
@@ -376,7 +378,7 @@ pid.codes reserves 0x0001–0x0010 as test PIDs: usable in private testing only,
 | FP_DET# high | No faceplate. Faceplate rails stay off; capabilities report display, touch, faceplate controls, status LED, ALS and faceplate microphone as `absent` |
 | FP_DET# low, nothing answers at 0x2C | Non-conformant faceplate. Only FP_3V3 and FP_1V8 were powered; they are switched off again and the reason is reported (`opendap` CLI, logs). The status LED, on the body's driver, can still show states |
 | Identity read, no description found | Unknown faceplate. The core set still works through generic `i2c-hid` (events without roles until a description gives them); no panel is driven; the identity is reported so a description can be added |
-| Interface major other than 1 | The body powers nothing beyond the identity core and reports the mismatch (§7.2) |
+| Interface major other than 3 | The body powers nothing beyond the identity core and reports the mismatch (§7.2) |
 
 An owner override (L7) may name a description for a faceplate under development; it is documented and visible, never silent.
 
@@ -394,8 +396,9 @@ What a faceplate carries is declared once, in its device description (system [ha
 | Controls | `controls` | Per control: kind, HID usage and the Linux code it produces, semantic role, wake-capable or not, position, size, shape and tactile marks | Only the body buttons |
 | Status LED | `indicators` | Role `status`, RGB or one colour, which LED contacts are connected, maximum current per channel (≤ 17.5 mA), forward voltage | The body's LED driver stays off (FPT-003 requires one on the touch faceplate) |
 | Ambient light | `sensors` | Kind `ambient-light`, the IIO device name, whether ALS_INT# is connected | Fixed brightness curve, user-set |
-| Microphone | `audio` | Per microphone: PDM, the clock range it accepts, its position; the privacy indicator tied to MIC_1V8 | Recording sources from the body only |
-| Spare GPIO | `controls` or `indicators`, by function | What GPIO0 and GPIO1 do, if anything | Inputs with pulls on the body |
+| Microphone | `audio` | Per microphone: PDM, the clock range it accepts, its position; the privacy indicator tied to MIC_1V8, and PRIV_IND connected (§2.1) | Recording sources from the body only |
+| Privacy indicator | `indicators` | Role `privacy`: present, and PRIV_IND tied to its supply (§2.1) | PRIV_IND unconnected; Blackbird OS keeps the body's ambient microphone disabled, and the hardware keeps it unpowered |
+| Spare GPIO | `controls` or `indicators`, by function | What GPIO0 does, if anything | Input with a pull on the body |
 | Power | `power` | Per rail: typical and maximum current, maximum in suspend with wake armed (FP_3V3 ≤ 100 µA) | — |
 | Interfaces provided | `provides` | `cc.opendap.Blackbird.Hw.*` interfaces and versions (Display, Controls, Led…) | — |
 
@@ -405,40 +408,41 @@ The description schema has no section named for microphones or for a faceplate's
 
 ### 7.1 Revisions
 
-- **Interface revision:** major.minor, reported in the identity report. This spec is **2.0**.
+- **Interface revision:** major.minor, reported in the identity report. This spec is **3.0**.
 - **Identity invariant:** the identity core (§1.1), the identity device's address, descriptor register and identity report never change, in any major revision. Any body can always tell what a faceplate is.
-- **Minor revision (2.x):** only adds: new core-set usages, new vendor commands (report IDs 0x11–0x1F), new description fields, tighter limits. It never changes a contact's position or class, and never assigns a reserved contact (§7.3). Anything a minor revision adds must be safe when the other side does not know it.
-- **Major revision (3.0):** anything else; only through an RFC.
+- **Minor revision (3.x):** only adds: new core-set usages, new vendor commands (report IDs 0x11–0x1F), new description fields, tighter limits. It never changes a contact's position or class, and never assigns a reserved contact (§7.3). Anything a minor revision adds must be safe when the other side does not know it.
+- **Major revision (4.0):** anything else; only through an RFC.
 - **Faceplate hardware revision** (`wVersionID`) is the faceplate's own; descriptions cover ranges of it.
 - **v0 to v1:** v0 defined the same contacts by function and pinout v1 their positions; no faceplate was built to v0, so v1.0 replaces it with no contact change.
 - **v1 to v2:** pinout v2 puts each DSI pair on one row of the FH35C (ADR 0009). No faceplate or body was built to v1, so v2.0 replaces it; the identity core moved once (contacts 2, 18, 29, 36, 42, 43) and is fixed from v2 on.
+- **v2 to v3:** contact 38, a spare GPIO in v2, becomes PRIV_IND (§2.1): the body's ambient microphone is powered only while a faceplate's privacy indicator has its supply (BRD-027). Changing a contact's meaning is not safe for a side that does not know it, so it is a major revision (RFC 0027); no faceplate or body was built to v2, so v3.0 replaces it. No position, class of any other contact, reserved contact or identity-core contact changes.
 
 ### 7.2 Body and faceplate of different revisions
 
 | Case | What happens |
 |---|---|
-| Same major, faceplate older (2.x on a 2.y body, x < y) | Works. Functions added after 2.x are absent from the capabilities |
-| Same major, faceplate newer (2.y on a 2.x body) | Works for the functions of 2.x. The faceplate's later additions stay unused; Blackbird OS reports them as unsupported by this body |
+| Same major, faceplate older (3.x on a 3.y body, x < y) | Works. Functions added after 3.x are absent from the capabilities |
+| Same major, faceplate newer (3.y on a 3.x body) | Works for the functions of 3.x. The faceplate's later additions stay unused; Blackbird OS reports them as unsupported by this body |
 | Different major | The body powers nothing beyond the identity core and reports the mismatch, with the faceplate's and the body's revisions |
 | Description newer than the running Blackbird OS | Checked like any hardware attach (hardware support §7): reported with its reason, never silently half-enabled |
 
 ### 7.3 Reserved contacts
 
 - 5 of 51 contacts are reserved: **9.8 %**. The floor is **8 %**, this interface's own rule (taken on 2026-10-24 from the HAT standard's interface v1 rule per level, hat-standard ADR 0002 and ADR 0003; HAT interface v2 is USB only and has no reserved contacts or levels, hat-standard ADR 0006, so the rule now stands on its own here), which also meets board ADR 0006's "at least about 10 %" as BOM line 71 records it. 8 % of 51 is 4.1 contacts, so the floor is **5 contacts**: today's count.
-- Consequence: **no 2.x revision assigns a reserved contact.** Interface v2 evolves through what needs no contact: the spare GPIO (whose function each faceplate declares), devices on the faceplate I2C, and vendor commands. Assigning a reserved contact is a major revision, or comes with a connector that restores the floor.
+- Consequence: **no 3.x revision assigns a reserved contact.** Interface v3 evolves through what needs no contact: the spare GPIO0 (whose function each faceplate declares), devices on the faceplate I2C, and vendor commands. Assigning a reserved contact is a major revision, or comes with a connector that restores the floor.
 - Contact 47 may only become a ground; it never carries a logic line (it sits next to BL_LEDA).
 - Reserved contacts are unconnected on both sides (§2.7).
 
 ### 7.4 No compatibility levels
 
-HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hat-standard ADR 0006). A faceplate always mates the whole connector, so interface v2 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
+HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hat-standard ADR 0006). A faceplate always mates the whole connector, so interface v3 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
 
 ### 7.5 Can the pinout be reduced?
 
 No, with these numbers:
 
-- **Use today.** 46 used: 10 DSI, 8 ground, 21 low-speed, 7 power. The touch faceplate uses 32 contacts (DSI lane 0 and clock, every ground, I2C, touch, LCD_RST#, both interrupts, LED, PDM, FP_DET#, every supply). Not used by any defined faceplate yet: DSI lanes 1–3 (6), SPI/DBI (5), LCD_TE (1), GPIO0–1 (2): 14 contacts.
-- **Those 14 are required.** T1-036 and BRD-048 (both must) ask for almost any display and touch connection standard: multi-lane DSI for larger or faster panels, SPI/DBI for small panels, many small OLEDs among them (the classic and cassette faceplates will most likely use OLED or AMOLED, FPK-007, FPC-007), TE for command-mode panels. The HAT reduction removed groups with no must behind them; here every group has one.
+- **Use today.** 46 used: 10 DSI, 8 ground, 21 low-speed, 7 power. The touch faceplate uses 33 contacts (DSI lane 0 and clock, every ground, I2C, touch, LCD_RST#, both interrupts, LED, PDM, FP_DET#, PRIV_IND, every supply). Not used by any defined faceplate yet: DSI lanes 1–3 (6), SPI/DBI (5), LCD_TE (1), GPIO0 (1): 13 contacts.
+- **Those 13 are required.** T1-036 and BRD-048 (both must) ask for almost any display and touch connection standard: multi-lane DSI for larger or faster panels, SPI/DBI for small panels, many small OLEDs among them (the classic and cassette faceplates will most likely use OLED or AMOLED, FPK-007, FPC-007), TE for command-mode panels. The HAT reduction removed groups with no must behind them; here every group has one.
 - **Grounds are at the minimum.** Five DSI pairs on two rows, each with ground on its row on either side and a ground of the other row between its members, take seven grounds (pinout v2, ADR 0009); the eighth separates the supplies from the low-speed group.
 - **A smaller connector does not fit.** The next size in the BOM history is 45 contacts (BOM line 71, "45 → 51"): 46 used contacts do not fit, and dropping six would take the reserve below the floor or remove a required group.
 
@@ -490,6 +494,7 @@ The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 qua
 | FI-E10 | Q1 | Electrical | Status LED forward voltage per channel at the declared current | ≤ 3.8 V |
 | FI-E11 | Q2 | Electrical | DSI flex impedance (TDR) | 100 Ω ± 10 % differential |
 | FI-E12 | Q2 | Electrical | Suspend draw with FP_3V3 kept on, FP_1V8 off, wake armed (faceplates declaring wake) | ≤ 100 µA |
+| FI-E13 | Q0 | Electrical | PRIV_IND (§2.1) | With a privacy indicator: 1 kΩ ± 1 % to the indicator's supply and nothing else; without: > 10 MΩ to every other contact |
 | FI-P01 | Q1 | Protocol | HID descriptor at 0x2C, register 0x0001 | 30 bytes, `wHIDDescLength` 30, `bcdVersion` 0x0100 |
 | FI-P02 | Q1 | Protocol | Report descriptor | Parses (kernel and `hid-tools`); collections and report IDs per §4.2; identity collection present |
 | FI-P03 | Q1 | Protocol | Usages | Only core-set usages on pages 0x0C and 0x01, and page 0xFF00; nothing else |
@@ -502,8 +507,9 @@ The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 qua
 | FI-P10 | Q2 | Protocol | Wake (faceplates declaring wake) | A wake-capable control wakes the T1 and its press acts once |
 | FI-I01 | Q1 | Identification | `wVendorID`, `wProductID` | 0x1209 with a pid.codes test PID (Q0–Q1) or the model's granted PID |
 | FI-I02 | Q2 | Identification | Product ID | Granted pid.codes PID; no test PID |
-| FI-I03 | Q1 | Identification | Identity report | Interface major 1; hardware revision equal to `wVersionID` |
+| FI-I03 | Q1 | Identification | Identity report | Interface major 3; hardware revision equal to `wVersionID` |
 | FI-I04 | Q1 | Identification | Identity with only the identity core powered | Readable with FP_1V8, FP_VCI, MIC_1V8 and the backlight off |
+| FI-I06 | Q1 | Identification | Privacy indicator | PRIV_IND connected if and only if the description declares a privacy indicator |
 | FI-I05 | Q1 | Identification | Description | Validates against the schema; resolved from the identity; every declared capability present on the hardware and nothing undeclared |
 | FI-S01 | Q1 | ESD | User-touchable conductors | None connected to an interface signal contact; each bonded to ground |
 | FI-S02 | Q2 | ESD | IEC 61000-4-2 at every user-touchable point, faceplate on a reference body | ±4 kV contact, ±8 kV air, criterion B (as t1 V5-02) |
@@ -537,7 +543,7 @@ All decided on 2026-10-24.
 
 | # | Decision | Why | Record |
 |---|---|---|---|
-| D1 | Interface v2.0 (Draft); contacts and positions as pinout v2 | Each DSI pair on one row of the FH35C; no faceplate was built to v1 | §7.1, ADR 0009 |
+| D1 | Interface v3.0 (Draft); contacts and positions as pinout v2, contact 38 PRIV_IND (D19) | Each DSI pair on one row of the FH35C; no faceplate was built to v1 | §7.1, ADR 0009 |
 | D2 | Signal classes per group, including I2C ≤ 400 kHz with ≤ 100 pF and no faceplate pull-ups, DSI flex 100 Ω ± 10 % | One electrical contract every faceplate can be checked against | §2.1 |
 | D3 | Rail budgets at about 70 % of the derated contact capacity, fault ceilings ≤ 100 % of the rating, enforced by the body | BRD-049; the TPS22919 does not limit to the contact rating | ADR 0005 |
 | D4 | BL_LEDA ≤ 30 V in every state; string ≤ 22 V | Open-string voltage 36–39 V against a 30 V AC rms rating with no stated DC figure | ADR 0005 |
@@ -555,6 +561,7 @@ All decided on 2026-10-24.
 | D16 | Pinout not reduced; positions as pinout v2 | Every group is required by T1-036 and BRD-048 | §7.5 |
 | D17 | Mechanical values: defined only where a source fixes them; the rest is input from the case | No invented mechanics | §8 |
 | D18 | Display footprint 54.46 × 82.94 mm, centred 1.5 mm toward the top (+y), **PROVISIONAL** until the case; one datum (`interface.toml` `[mechanical]`) that the board's zones and the faceplate flex both read | Centred, the band between the footprint and the inner wall is 4.83 mm, and the flex's FH12 connectors need a 5.0 mm land chain (FH12 catalog p. 10) outside the footprint (FFX-01): 1.5 mm gives 6.3 mm at the bottom and 3.33 mm at the top | §8 |
+| D19 | Contact 38 becomes PRIV_IND (interface v3.0): 1 kΩ to the indicator's supply on a faceplate with a privacy indicator, unconnected otherwise; 4.7 kΩ pull-down, the ambient microphone switch's ON and a 100 kΩ read-back on the body. Decided on 2026-12-31 | Without it the body's ambient microphone could run with no indicator fitted (BRD-027); a spare contact is used, so no reserved contact and no identity-core contact changes (D14) | §2.1, §7.1, RFC 0027, ADR 0009 |
 
 ## 12. Open items
 

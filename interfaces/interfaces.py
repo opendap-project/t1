@@ -32,6 +32,7 @@ except ImportError:  # KiCad 10's Python is 3.9: the tomli it ships (the board's
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import faceplate_power  # noqa: E402  (the faceplate's rails and backlight caps)
 import hat_mount  # noqa: E402  (the T1 HAT mount, RFC 0025)
+import priv_ind  # noqa: E402  (contact 38, PRIV_IND: its electrical claims, RFC 0027)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FACEPLATE = ROOT / "interfaces" / "faceplate"
@@ -308,6 +309,7 @@ def run(mode, root=ROOT, manifest=None, footprint=None):
     iface_text = (root / IFACE_SPEC.relative_to(ROOT)).read_text(encoding="utf-8")
     errors += identity_errors(model, iface_text)
     errors += faceplate_power.errors(power, model["contacts"], iface_text)
+    errors += priv_ind.errors(priv_ind.load(root))
     errors += flex_errors(model, (root / FLEX_SPEC.relative_to(ROOT)).read_text(encoding="utf-8"))
     errors += row_errors(model, footprint_rows(libs_footprint() if footprint is None else footprint))
     LAST_ERRORS[:] = errors

@@ -3,7 +3,7 @@
 - **Status:** Draft. Nothing here is built or measured; the impedance, loss, coupling and conductor figures are computed (`odw stackup`) and are confirmed only by the coupons (§11).
 - **Version:** 0
 - **Requirements:** FPT-002 to FPT-005, FPT-014, FPT-016, FPT-017, FPT-023 to FPT-025; T1-019 (faceplate not swapped regularly); board BRD-027 (microphone privacy indicator), BRD-049 (margin below every rating).
-- **Inputs:** t1 [faceplate interface v2.0](../../../../product/docs/specs/faceplate-interface.md) (pinout v2, product [ADR 0009](../../../../product/docs/adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); the libs part record ([`parts/manifest.toml`](https://github.com/opendap-project/libs/blob/main/parts/manifest.toml)) of the FH35C-51S-0.3SHW, FH12-20S-0.5SH, FH12-6S-0.5SH and E35GH-I-MW800-CB (official files, revisions and sha256); the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
+- **Inputs:** t1 [faceplate interface v3.0](../../../../product/docs/specs/faceplate-interface.md) (pinout v2, product [ADR 0009](../../../../product/docs/adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)) §1, §2, §8 and [ADR 0005](../../../../product/docs/adr/0005-faceplate-supply-classes-and-protection.md) (rail classes); [ADR 0001](../adr/0001-focus-lcds-e35gh-display.md) (display); board [BOM v1](../../../../board/docs/specs/bom.md) lines 34, 60, 71, 79–85, 96; board [ADR 0016](../../../../board/docs/adr/0016-front-side-height-under-the-display.md) (1.3 mm gap); Hirose FH35C catalog (edition 2013.11, Aug. 1, 2019 stamp) pp. 1–6 and FH12 catalog (Jan. 1, 2021); the libs part record ([`parts/manifest.toml`](https://github.com/opendap-project/libs/blob/main/parts/manifest.toml)) of the FH35C-51S-0.3SHW, FH12-20S-0.5SH, FH12-6S-0.5SH and E35GH-I-MW800-CB (official files, revisions and sha256); the prototype fab's published flexible-PCB capabilities [P5] and kicad-lib [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); the fab's published 2-layer FPC stack-up (fetched 2026-10-24).
 - **Computation:** impedance, loss, coupling, the EMI-film comparison and the conductor sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/faceplate-flex/stackup.toml`](../../hardware/faceplate-flex/stackup.toml).
 - **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the mechanics* = a value this repository's faceplate mechanics or the case sets. Rule IDs `FFX-nn` carry their RFC 0010 quality level; an untagged item is Q1. Contact numbers are the faceplate interface's (FH35C contact numbers).
 
@@ -133,17 +133,18 @@ Every ground contact is connected (interface §3); reserved contacts get a pad a
 | 34 | PDM_CLK | used | Microphone clock (Infineon IM73D122, BOM line 34) | low-speed, 1.8 V |
 | 35 | PDM_DATA | used | Microphone data | low-speed, 1.8 V |
 | 36 | FP_DET# | used | Faceplate `GND`, ≤ 100 Ω (interface §2.1) | short to the plane |
-| 37, 38 | GPIO0, GPIO1 | not used | — | pad only |
+| 37 | GPIO0 | not used | — | pad only |
+| 38 | PRIV_IND | used | FP_3V3 through 1 kΩ (interface v3.0 §2.1): this faceplate has a privacy indicator, so it enables the body's ambient microphone (BRD-027) | low-speed |
 | 39 | GND | used | L2 plane | via |
 | 40 | MIC_1V8 | used | VIN of the microphone interlock switch (TPS22916C); its output, MIC_VDD, feeds the microphone and the gate of the privacy LED's DMG1012T switch (BOM line 80), so the microphone has no power while the LED's supply, FP_3V3, is off (BRD-027) | supply |
 | 41 | FP_1V8 | used | FH12-20S contact 7 (IOVCC); SN74AXC1T45 VCCB | supply |
-| 42, 43 | FP_3V3 | used | FH12-6S contact 6 (CTP VDD, GT911); identity controller; VEML6030; SN74AXC1T45 VCCA; privacy LED anode through 680 Ω; ON of the microphone interlock switch | supply, both contacts joined on the flex |
+| 42, 43 | FP_3V3 | used | FH12-6S contact 6 (CTP VDD, GT911); identity controller; VEML6030; SN74AXC1T45 VCCA; privacy LED anode through 680 Ω; ON of the microphone interlock switch; PRIV_IND through 1 kΩ | supply, both contacts joined on the flex |
 | 44 | FP_VCI | used | FH12-20S contact 6 (VCI) | supply |
 | 45 | BL_LEDK | used | FH12-20S contact 2 (LEDK) | backlight |
 | 46 | BL_LEDA | used | FH12-20S contact 4 (LEDA) | backlight |
 | 47–51 | Reserved | — | — | pad only; contact 47 stays reserved |
 
-Count: 32 contacts used, as interface §7.5 lists for the touch faceplate (DSI lane 0 and clock 4, ground 8, I2C 2, touch 2, LCD_RST# 1, interrupts 2, LED 3, PDM 2, FP_DET# 1, supplies 7); 19 pads without a conductor.
+Count: 33 contacts used, as interface §7.5 lists for the touch faceplate (DSI lane 0 and clock 4, ground 8, I2C 2, touch 2, LCD_RST# 1, interrupts 2, LED 3, PDM 2, FP_DET# 1, PRIV_IND 1, supplies 7); 18 pads without a conductor.
 
 - **FH12-20S, other contacts** (display spec p. 5): `GND` 10, 13, 16, 19, 20 to the L2 plane; NC 1, 3, 5, 8, 11, 12 left unconnected.
 - **FH12-6S contact 5** (`GND`) to the L2 plane.
@@ -151,6 +152,7 @@ Count: 32 contacts used, as interface §7.5 lists for the touch faceplate (DSI l
 - **Ambient light sensor.** VEML6030 ADDR to `GND`: I2C address 0x10 (VEML6030 datasheet 84366 p. 9); 100 nF at VDD.
 - **Microphone.** IM73D122 LR to `GND`, as the board's ambient microphone (data on the falling clock edge, IM73D122 datasheet v1.00 Table 8); 1 µF and 100 nF at VDD (Table 5 note 4, §3.5). Its VDD is MIC_VDD, the output of the interlock switch below.
 - **Privacy LED.** A red LED cannot light from 1.8 V (19-217/R6C VF 1.70 to 2.20 V at 5 mA, DSE-0014128 Rev. 3 p. 3), so its anode comes from FP_3V3 through 680 Ω (about 2 mA) and a DMG1012T switches its cathode, gate on MIC_VDD (BOM line 80).
+- **PRIV_IND.** This faceplate has a privacy indicator, so contact 38 is tied to the indicator's supply, FP_3V3 at the 680 Ω's top, through 1 kΩ (RC0402FR-071KL; interface v3.0 §2.1): only then does the body power its ambient microphone (BRD-027).
 - **Microphone interlock** (BRD-027). FP_3V3 and MIC_1V8 come from separate switches on the board (`FP_IO_EN`, `MIC_EN`), so the LED's anode supply could be off while the microphone is on. A TPS22916C (BOM line 50) between MIC_1V8 and the microphone, its ON on FP_3V3 (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1), closes that case: the microphone has power only while MIC_1V8 and FP_3V3 are both on, so never while the indicator's supply is off. The interlock follows the supply, not the LED's current: an open LED is not covered. RON ≤ 150 mΩ at 1.8 V (§6.5); its quick output discharge empties MIC_VDD when it opens. 1 µF at its VIN (§10).
 - **Decoupling** stays within interface §2.2: FP_3V3 300 nF in all (≤ 10 µF), FP_1V8 200 nF, FP_VCI 1.1 µF, MIC_1V8 2.1 µF with MIC_VDD (each ≤ 4.7 µF).
 - **Identity controller:** part not chosen yet (interface BC7); its pins are placeholders: VDD from FP_3V3, I2C, HID_INT#, `GND`, and its programming pads.

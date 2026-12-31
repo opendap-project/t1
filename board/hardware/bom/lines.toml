@@ -968,13 +968,13 @@ mpns = ["TPD1E10B06DPYR"]
 line = 75
 section = "2.5"
 subsystem = "Interfaces"
-function = "Faceplate low-speed ESD (I2C, SPI/DBI, INT/RST, TE, LED, PDM, detect, spares)"
-part = "TI TPD4E05U06DQAR ×5; TI TPD1E10B06DPYR ×1 (`FP_GPIO1`)"
+function = "Faceplate low-speed ESD (I2C, SPI/DBI, INT/RST, TE, LED, PDM, detect, spare, PRIV_IND)"
+part = "TI TPD4E05U06DQAR ×5; TI TPD1E10B06DPYR ×1 (`FP_PRIV_IND`)"
 qty = "6"
 status = "Proposed"
 driver = "none"
 second_source = "TPD1E04U04DPYR per line"
-notes = "21 lines (pinout v1 §8.2: I2C 2, SPI/DBI 5, touch 2, panel 2, interrupts 2, LED 3, PDM 2, detect 1, spare GPIO 2): 20 on the 20 channels of five arrays, and `FP_GPIO1`, a static spare GPIO, on a single-line TPD1E10B06 (the line 36 part, bidirectional, ±5.5 V, 12 pF). LED outputs ≤ 4.55 V, below the 5.5 V VRWM (SLVSBO7O p. 7). The faceplate bank is 3.3 V (VCCIO5); faceplates translate on their own side (pin plan §5.1)"
+notes = "21 lines (pinout v1 §8.2: I2C 2, SPI/DBI 5, touch 2, panel 2, interrupts 2, LED 3, PDM 2, detect 1, spare GPIO 1, PRIV_IND 1, faceplate interface v3.0): 20 on the 20 channels of five arrays, and `FP_PRIV_IND`, a static line, on a single-line TPD1E10B06 (the line 36 part, bidirectional, ±5.5 V, 12 pF). LED outputs ≤ 4.55 V, below the 5.5 V VRWM (SLVSBO7O p. 7). The faceplate bank is 3.3 V (VCCIO5); faceplates translate on their own side (pin plan §5.1)"
 mpns = ["TPD1E10B06DPYR", "TPD4E05U06DQAR"]
 
 [[line]]

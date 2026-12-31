@@ -222,12 +222,18 @@ def draw_front(s, api, tail):
     q = dp.part(s, "Transistor_FET", "DMG1012T", x - 2.54, k[1] + 7.62, {"1": "MIC_VDD", "2": "GND", "3": ""},
                 key="Q_DMG1012T", prefix="Q")
     wire_l(s, k, q.pos(q.pin("3")))                                 # cathode to the drain
-    g.add((x - 20.32, y - 10.16, x + 17.78, k[1] + 22.86))
+    # PRIV_IND (contact 38, interface v3.0 §2.1): this faceplate has an indicator, so it ties the line to the
+    # indicator's supply through 1 kΩ; the body's ambient microphone is enabled only by it (BRD-027)
+    dp.vpart(s, "R_1k", x + 12.7, y)
+    s.connect(s.last, "1", "FP_3V3", 2.54)
+    s.connect(s.last, "2", "PRIV_IND", 2.54)
+    g.add((x - 20.32, y - 10.16, x + 30.48, k[1] + 22.86))
     fl.place(m, g.close())
     s.iface_rows = [
         ["I2C_SCL, I2C_SDA, ALS_INT_N", "Mixed", "VEML6030 at 0x10 (ADDR low, DS 84366 p. 9)"],
         ["LED_R, LED_G, LED_B", "Input", "19-337 anodes; cathodes to GND"],
         ["PDM_CLK, PDM_DATA", "Mixed", "IM73D122, LR low: data on the falling edge"],
+        ["PRIV_IND", "Output", "Tied to the indicator's supply (FP_3V3) through 1 kΩ: an indicator is fitted"],
     ]
     s.rail_rows = [["FP_3V3", "100 nF at the VEML6030", "DS 84366 p. 9 (one 100 nF at VDD)"],
                    ["MIC_1V8", "1 µF at the TPS22916C VIN", "SLVSDO5F §10 (CIN 1 µF); interface §2.2: ≤ 4.7 µF in all"],

@@ -360,7 +360,8 @@
         "HP_DET_BAL",
         "FP_DET_N",
         "FP_GPIO0",
-        "FP_GPIO1",
+        "FP_PRIV_IND_RB",
+        "FP_PRIV_IND",
         "EFUSE_HAT5V_FLT_N",
         "EFUSE_5V_FLT_N",
         "EFUSE_VBUS_FLT_N"
@@ -1542,10 +1543,6 @@
       },
       {
         "netclass": "ZONE_CORE",
-        "pattern": "*/FP_GPIO1"
-      },
-      {
-        "netclass": "ZONE_CORE",
         "pattern": "*/FP_HID_INT_N"
       },
       {
@@ -1567,6 +1564,14 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "*/FP_LCD_TE"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "*/FP_PRIV_IND"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "*/FP_PRIV_IND_RB"
       },
       {
         "netclass": "ZONE_CORE",
@@ -3355,6 +3360,22 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R3902-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "Net-(R3903-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "unconnected-(R3903-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "Net-(R3904-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "unconnected-(R3904-*"
       },
       {
         "netclass": "ZONE_CORE",
@@ -9934,10 +9955,6 @@
       },
       {
         "netclass": "ZONE_FACEPLATE",
-        "pattern": "*/FP_GPIO1"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
         "pattern": "*/FP_HID_INT_N"
       },
       {
@@ -9959,6 +9976,10 @@
       {
         "netclass": "ZONE_FACEPLATE",
         "pattern": "*/FP_LCD_TE"
+      },
+      {
+        "netclass": "ZONE_FACEPLATE",
+        "pattern": "*/FP_PRIV_IND"
       },
       {
         "netclass": "ZONE_FACEPLATE",
@@ -10107,14 +10128,6 @@
       {
         "netclass": "ZONE_FACEPLATE",
         "pattern": "unconnected-(R5307-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "Net-(R5308-*"
-      },
-      {
-        "netclass": "ZONE_FACEPLATE",
-        "pattern": "unconnected-(R5308-*"
       },
       {
         "netclass": "ZONE_FACEPLATE",
@@ -10274,10 +10287,6 @@
       },
       {
         "netclass": "ZONE_IO",
-        "pattern": "*/FP_GPIO1"
-      },
-      {
-        "netclass": "ZONE_IO",
         "pattern": "*/FP_HID_INT_N"
       },
       {
@@ -10299,6 +10308,10 @@
       {
         "netclass": "ZONE_IO",
         "pattern": "*/FP_LCD_TE"
+      },
+      {
+        "netclass": "ZONE_IO",
+        "pattern": "*/FP_PRIV_IND"
       },
       {
         "netclass": "ZONE_IO",
@@ -10575,14 +10588,6 @@
       {
         "netclass": "ZONE_IO",
         "pattern": "unconnected-(R5307-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "Net-(R5308-*"
-      },
-      {
-        "netclass": "ZONE_IO",
-        "pattern": "unconnected-(R5308-*"
       },
       {
         "netclass": "ZONE_IO",

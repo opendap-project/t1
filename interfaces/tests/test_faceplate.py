@@ -23,7 +23,7 @@ FILES = ("interfaces/faceplate/interface.toml", "interfaces/faceplate/contacts.t
          "board/hardware/pinout/hat-mount-host.toml", "board/docs/specs/hat-flat-cable.md",
          *(f"interfaces/schemas/{n}.schema.json" for n in ("interface", "interface-contacts", "hat-mount-host",
                                                             "hat-port-power", "faceplate-power")),
-         "interfaces/faceplate/power.toml")
+         "interfaces/faceplate/power.toml", "interfaces/faceplate/priv-ind.toml")
 
 
 class Tree:

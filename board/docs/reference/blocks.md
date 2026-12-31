@@ -341,7 +341,7 @@ Not in use: a HAT presents audio as a USB Audio Class device with its own clock,
 | Field | Content |
 |---|---|
 | Bound by | BRD-048 (must) |
-| Interface | FH35C-51S, contact positions in pinout v1 §8 (RFC 0001 group order); FP_3V3 ×2, FP_1V8, `FP_DET#`, 2 spare GPIO (expander), 5 reserved, grounds; low-speed ESD (line 75: 5 × TPD4E05U06 for 20 lines and a TPD1E10B06 for `FP_GPIO1`); DSI ESD at the contacts (line 72: 3 × TPD4E05U06 for CLK± and D0–D3±) |
+| Interface | FH35C-51S, contact positions in pinout v1 §8 (RFC 0001 group order); FP_3V3 ×2, FP_1V8, `FP_DET#`, 1 spare GPIO (expander), PRIV_IND (the ambient microphone interlock, interface v3.0), 5 reserved, grounds; low-speed ESD (line 75: 5 × TPD4E05U06 for 20 lines and a TPD1E10B06 for `FP_GPIO1`); DSI ESD at the contacts (line 72: 3 × TPD4E05U06 for CLK± and D0–D3±) |
 | Power domain | Current-limited switches (lines 145, 146): TPS22950 for FP_3V3 from vcc3v3_sys (0.22–0.38 A), TPS22945 for FP_1V8 from vcc_1v8 (100–200 mA), `FP_IO_EN` on expander P00. Suspend (T1-060): off by default, the T1 wakes from the body buttons; the expander holds `FP_IO_EN`, so FP_3V3 can stay on for a faceplate that must wake the T1; FP_1V8 follows vcc_1v8 |
 | Measure | Links #23 (FP_3V3) and #31 (FP_1V8) at the switch outputs |
 | Absent state | Faceplate detached: `FP_DET#` pulled up (reads "absent"); FP_3V3 and FP_1V8 off (TPS22950 QOD; the TPS22945 has none, so a 10 kΩ discharge resistor, BOM line 146); spares as SoC/expander inputs with pulls; reserved contacts unconnected |
@@ -557,9 +557,9 @@ Each output is one module for variants (maintainer request): the parent groups t
 
 | Field | Content |
 |---|---|
-| Bound by | BRD-031 (should); BRD-027 (interlocked with FP_3V3; an indicator's presence is not checked in hardware yet, see its Context) |
+| Bound by | BRD-031 (should); BRD-027 (interlocked with PRIV_IND: no power without a privacy indicator's supply; limits in its Context) |
 | Interface | PDM CLK1, SDI1, MIC_1V8 |
-| Power domain | MIC_1V8 (shared with `blk.mic-main`), through a TPS22916C enabled by FP_3V3, the privacy indicator's supply (BRD-027) |
+| Power domain | MIC_1V8 (shared with `blk.mic-main`), through a TPS22916C enabled by PRIV_IND, faceplate contact 38: high only while a faceplate's privacy indicator has its supply (BRD-027, faceplate interface v3.0) |
 | Measure | Link #35 on its MIC_1V8 branch |
 | Absent state | Unfitted: SDI1 pulled down; CLK1 parked low |
 | Holds / revision | Holds: IM72D128 |

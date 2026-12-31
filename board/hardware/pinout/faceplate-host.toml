@@ -187,8 +187,8 @@ source = "Expander P13"
 
 [[contact]]
 contact = 38
-net = "FP_GPIO1"
-source = "Expander P14"
+net = "FP_PRIV_IND"
+source = "4.7 kΩ pull-down; the ambient microphone switch's ON; expander P14 through 100 kΩ (read only)"
 
 [[contact]]
 contact = 39

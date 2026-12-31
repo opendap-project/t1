@@ -30,6 +30,7 @@ PARTS = {
     # so 1.6-2.4 mA with 680 ohm: a visible indicator well inside the LED's rating; FP_3V3's budget (200 mA)
     # carries it. Design value.
     "R_680": _r("680", "680R", src="privacy LED current, about 2 mA (design value)"),
+    "R_1k": _r("1 kΩ", "1K", src="PRIV_IND series resistor (faceplate interface v3.0 §2.1)"),
     "D_LED_RED": dict(kind="D", value="Red", Footprint="LED_SMD:LED_0603_1608Metric",
                       Datasheet="https://www.everlighteurope.com/custom/files/datasheets/DSE-0014128.pdf",
                       Description="LED, red, 0603", Manufacturer="Everlight", MPN="19-217/R6C-AL1M2VY/6T",

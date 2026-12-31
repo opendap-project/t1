@@ -1,0 +1,148 @@
+# The main board's land checks (opendap.land-checks/v1, tools electronics/docs/specs/assembly-readiness.md): what each
+# footprint that libs does not generate (KiCad stock lands and the project's copies in hardware/lib/) was compared
+# against, for odw pcb readiness. a = the gap between the two pads, b = pad length along the part, c = pad width
+# (Murata's letters); KiCad values read from the footprint files. "deviates" means compared and outside the maker's
+# land; the fab's DFM review is asked about each one (fab-notes.toml).
+
+schema = "opendap.land-checks/v1"
+
+# --- Chip capacitors (Murata GRM). Murata's reflow land table, Table 2 of "2. Land Dimensions" in its GRM
+# specification (GRM033R61A104KE15-01A, p. 27), by size code; each range below spans the rows of every chip tolerance
+# of that size, so the result holds whatever the part's tolerance.
+
+[[land]]
+footprint = "Capacitor_SMD:C_0201_0603Metric"
+mpns = ["GRM03*"]
+status = "deviates"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM03: a 0.2-0.3, b 0.2-0.35, c 0.25-0.4 mm"
+reason = "KiCad a 0.18, b 0.46, c 0.40: the gap is 0.02 mm narrower and the pads 0.11 mm longer than Murata's land"
+
+[[land]]
+footprint = "T1_Main_Board:C_0402_1005Metric"
+mpns = ["GRM15*"]
+status = "deviates"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM15: a 0.3-0.6, b 0.35-0.5, c 0.4-0.7 mm"
+reason = "KiCad a 0.40, b 0.56, c 0.62: the pads are 0.06 mm longer than Murata's land"
+
+[[land]]
+footprint = "T1_Main_Board:C_0603_1608Metric"
+mpns = ["GRM18*"]
+status = "deviates"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM18: a 0.6-0.9, b 0.6-0.8, c 0.6-1.0 mm"
+reason = "KiCad a 0.65, b 0.90, c 0.95: the pads are 0.10 mm longer than Murata's land"
+
+[[land]]
+footprint = "T1_Main_Board:C_0603_1608Metric"
+mpns = ["C1608*"]
+status = "unverified"
+source = "TDK C1608 (CGA/C series) catalogue"
+reason = "TDK's land dimensions were not read; the part data has no TDK document"
+
+[[land]]
+footprint = "T1_Main_Board:C_0805_2012Metric"
+mpns = ["GRM21*"]
+status = "deviates"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM21: a 1.0-1.4, b 0.6-0.8, c 1.2-1.4 mm"
+reason = "KiCad a 0.90, b 1.00, c 1.45: the gap is 0.10 mm narrower, the pads 0.20 mm longer and 0.05 mm wider than Murata's land"
+
+[[land]]
+footprint = "T1_Main_Board:C_1206_3216Metric"
+mpns = ["GRM31*"]
+status = "verified"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM31: a 1.8-2.1, b 0.9-1.3, c 1.5-1.9 mm; KiCad a 1.80, b 1.15, c 1.80"
+
+# --- Chip resistors (Yageo RC, RL, RT; Murata NCP15 thermistor).
+
+[[land]]
+footprint = "Resistor_SMD:R_0201_0603Metric"
+mpns = ["RC0201*"]
+status = "unverified"
+source = "Yageo RC series data sheet, Footprint and soldering profiles"
+reason = "the RC data sheet refers to Yageo's separate 'Chip resistors mounting' sheet, which was not retrieved"
+
+[[land]]
+footprint = "T1_Main_Board:R_0402_1005Metric"
+mpns = ["RC0402*"]
+status = "unverified"
+source = "Yageo RC series data sheet, Footprint and soldering profiles"
+reason = "the RC data sheet refers to Yageo's separate 'Chip resistors mounting' sheet, which was not retrieved"
+
+[[land]]
+footprint = "T1_Main_Board:R_0402_1005Metric"
+mpns = ["NCP15*"]
+status = "unverified"
+source = "Murata NCP15 thermistor specification"
+reason = "the parts cache holds no NCP15XH103F03RC document"
+
+[[land]]
+footprint = "T1_Main_Board:R_0603_1608Metric"
+mpns = ["RC0603*", "RL0603*", "RT0603*"]
+status = "unverified"
+source = "Yageo RC, RL and RT series data sheets, Footprint and soldering profiles"
+reason = "the data sheets refer to Yageo's separate 'Chip resistors mounting' sheet, which was not retrieved"
+
+[[land]]
+footprint = "T1_Main_Board:R_0805_2012Metric"
+mpns = ["RC0805*"]
+status = "unverified"
+source = "Yageo RC series data sheet, Footprint and soldering profiles"
+reason = "the RC data sheet refers to Yageo's separate 'Chip resistors mounting' sheet, which was not retrieved"
+
+# --- Discretes and others.
+
+[[land]]
+footprint = "T1_Main_Board:SOT-523"
+mpns = ["DMG1012T-7"]
+status = "verified"
+source = "Diodes DMG1012T, DS31783 Rev. 8-2 p. 6, Suggested Pad Layout SOT523: C 1.29, X 0.40, Y 0.51, pitch 1.0 mm; KiCad pads 0.51 x 0.40 at x +-0.645, y +-0.5 (the land turned 90 degrees)"
+
+[[land]]
+footprint = "T1_Main_Board:SOT-23"
+mpns = ["DMP3099L-7"]
+status = "deviates"
+source = "Diodes DMP3099L, DS36081 Rev. 5-2 p. 5, Suggested Pad Layout SOT23 (Standard): C 2.0, X 0.8, Y 0.9, Y1 2.9 mm"
+reason = "KiCad pads 1.475 x 0.60 with rows 1.875 apart (3.35 overall): pads 0.575 mm longer and 0.20 mm narrower than Diodes' land"
+
+[[land]]
+footprint = "T1_Main_Board:D_SOD-123F"
+mpns = ["PMEG2010AEH", "PMEG6010CEH,115"]
+status = "verified"
+source = "Nexperia PMEG2010AEH data sheet (8 October 2024) p. 5, Fig. 6, reflow footprint SOD123F: lands 1.1 x 1.1, 2.8 mm apart; KiCad 1.1 x 1.1 at x +-1.4"
+
+[[land]]
+footprint = "T1_Main_Board:D_SOD-323F"
+mpns = ["BAT54J,115"]
+status = "deviates"
+source = "NXP PMEG6010CEH_PMEG6010CEJ Rev. 02 (27 March 2007) p. 7, Fig. 8, reflow footprint SOD323F (SC-90): lands 0.50 x 0.50, 2.10 mm apart"
+reason = "KiCad lands 0.50 x 0.50, 2.20 mm apart: 0.10 mm wider spacing; the BAT54J data sheet itself was not read (Nexperia refused the download)"
+
+[[land]]
+footprint = "T1_Main_Board:Fuse_Littelfuse-NANO2-451_453"
+mpns = ["0451005.MRL"]
+status = "verified"
+source = "Littelfuse 451/453 series data sheet (revised 06/15/17) p. 4, Recommended pad layout: pads 1.96 x 3.15, gap 2.95, 6.86 overall; KiCad 1.96 x 3.15 at x +-2.455 (gap 2.95)"
+
+[[land]]
+footprint = "T1_Main_Board:L_Coilcraft_XxL4020"
+mpns = ["XGL4020-*"]
+status = "verified"
+source = "Coilcraft XGL4020, Document 1529-3 (revised 02/19/26) p. 3, Recommended Land Pattern: pads 0.98 x 3.4, 2.37 mm apart; KiCad 0.98 x 3.4 at x +-1.185"
+
+[[land]]
+footprint = "T1_Main_Board:L_Coilcraft_XxL4020"
+mpns = ["XGL4015-*"]
+status = "verified"
+source = "Coilcraft XGL4015, Document 1660-3 (revised 02/19/26) p. 3, Recommended Land Pattern: pads 0.98 x 3.4, 2.37 mm apart; KiCad 0.98 x 3.4 at x +-1.185"
+
+[[land]]
+footprint = "T1_Main_Board:L_Coilcraft_XxL4020"
+mpns = ["XEL4012-*"]
+status = "unverified"
+source = "Coilcraft XEL4012 data sheet"
+reason = "the parts cache holds no XEL4012 document"
+
+[[land]]
+footprint = "T1_Main_Board:Crystal_SMD_3215-2Pin_3.2x1.5mm"
+mpns = ["SC-32S*"]
+status = "verified"
+source = "SII SC-32S leaflet (SC-32S_Leaflet_e_26) p. 1, Recommended Soldering Pattern: pads 1.0 x 1.8, gap 1.5; KiCad 1.0 x 1.8 at x +-1.25"

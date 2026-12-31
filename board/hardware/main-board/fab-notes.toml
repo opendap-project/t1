@@ -64,6 +64,16 @@ id = "Q11"
 text = "Where will you put the panel's break tabs? Connectors and buttons stand flush with three edges."
 sources = "PCB-B-03"
 
+[[question]]
+id = "Q12"
+text = "Several passive and discrete lands are IPC-7351 nominal rather than the maker's own land, and longer than it: Murata GRM 0201/0402/0603/0805 (pads 0.06 to 0.20 mm longer, 0805 gap 0.10 mm narrower), the SOT-23 of DMP3099L (pads 1.475 x 0.60 against Diodes' 0.9 x 0.8) and the SOD-323F of BAT54J (2.20 mm pitch against 2.10). We can send the table of each land against the maker's figure. Do they pass your DFM as drawn, or should we move them to the maker's lands?"
+sources = "land-checks.toml (Murata GRM spec p. 27 Table 2; Diodes DS36081 p. 5; NXP PMEG6010CEH p. 7 Fig. 8)"
+
+[[question]]
+id = "Q13"
+text = "Some lands could not be checked against a maker's drawing, or carry our own choice where the drawing gives none: the Yageo chip resistors (0201 to 0805) and the NCP15 thermistor, the TDK C1608 capacitors, the XEL4012 inductor, the LSM6DSV16X LGA-14 (ST TN0018 not read), the exposed-pad paste and via patterns of the QFN and VSON parts, and the mask and stencil of the Murata Type 2EL module. Please flag any land, paste aperture or via-in-pad your DFM review would change."
+sources = "land-checks.toml; libs generator data (UNVERIFIED notes)"
+
 [[note]]
 section = "Board"
 text = "IPC-6012 Class 2."
@@ -147,3 +157,9 @@ section = "Test"
 text = "Flying-probe test of the assembled board, both sides; each rail's target is a passive's pad or a test pad on its net."
 sources = "ADR 0027, ADR 0028, PCB-T-02"
 confirm = "Q8"
+
+[[note]]
+section = "Assembly"
+text = "Lands that differ from the maker's recommended land, or were not checked against one, are listed for your DFM review."
+sources = "land-checks.toml"
+confirm = "Q12"

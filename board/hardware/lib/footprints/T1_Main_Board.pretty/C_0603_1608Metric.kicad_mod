@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "t1-main-board-generator")
 	(layer "F.Cu")
-	(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf); courtyard at IPC-7351 level C, 0.1 mm (T1 main board, placement v1 decision 18)")
+	(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf); per Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM18, both rows: a 0.7-0.8, b 0.7, c 0.8 (T1 main board, placement v1 decision 23); courtyard at IPC-7351 level C, 0.1 mm (T1 main board, placement v1 decision 18)")
 	(tags "capacitor")
 	(property "Reference" "REF**"
 		(at 0 -1.43 0)
@@ -37,11 +37,11 @@
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_line (start -0.1011 -0.505) (end 0.1011 -0.505) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
-	(fp_line (start -0.1011 0.505) (end 0.1011 0.505) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
+	(fp_line (start -0.1406 -0.425) (end 0.1406 -0.425) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
+	(fp_line (start -0.1406 0.425) (end 0.1406 0.425) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
 	(fp_rect
-		(start -1.33 -0.58)
-		(end 1.33 0.58)
+		(start -1.18 -0.5)
+		(end 1.18 0.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -70,14 +70,14 @@
 		)
 	)
 	(pad "1" smd roundrect
-		(at -0.775 0)
-		(size 0.9 0.95)
+		(at -0.725 0)
+		(size 0.7 0.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 	)
 	(pad "2" smd roundrect
-		(at 0.775 0)
-		(size 0.9 0.95)
+		(at 0.725 0)
+		(size 0.7 0.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 	)

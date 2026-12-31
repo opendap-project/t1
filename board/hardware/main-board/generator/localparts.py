@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import courtyards  # noqa: E402  (pcb/courtyards.py: IPC-7351 level C chip courtyards)
 import libtable  # noqa: E402  (pcb/libtable.py: the stock library's folder)
 import shields  # noqa: E402  (pcb/shields.py: the frames of ../shields.toml)
+import makerlands  # noqa: E402  (pcb/makerlands.py: the makers' own lands, placement v1 decision 23)
 import silklands  # noqa: E402  (pcb/silklands.py: silk at 0.15 mm, clear of the pads, CRAFT-05 and -07)
 
 # outputs, relative to the project folder (schematic.toml's), written through the engine (api.write)
@@ -117,12 +118,13 @@ _SILK_WRITTEN = set()
 
 
 def write_silk_land(stock):
-    """A stock land whose silk is under 0.15 mm, into the project library under its stock name with
-    its silk normalised (pcb/silklands.py); once per run."""
+    """A stock land whose silk is under 0.15 mm, or whose maker's land differs from KiCad's (pcb/makerlands.py),
+    into the project library under its stock name, with the maker's pads and its silk normalised
+    (pcb/silklands.py); once per run."""
     if stock in _SILK_WRITTEN:
         return
     _SILK_WRITTEN.add(stock)
-    _fp(stock.split(":", 1)[1], silklands.stock_text(stock))
+    _fp(stock.split(":", 1)[1], makerlands.apply(stock, silklands.stock_text(stock)))
 
 
 def level_c_lands():
@@ -138,7 +140,7 @@ def write():
         lib, name = stock.split(":", 1)
         with open(os.path.join(libtable.expand("${KICAD10_FOOTPRINT_DIR}"), lib + ".pretty", name + ".kicad_mod"),
                   encoding="utf-8") as fh:
-            _fp(name, courtyards.level_c(fh.read()))
+            _fp(name, courtyards.level_c(makerlands.apply(stock, fh.read())))
     frames = shields.frames()
     for f in frames:
         _fp(f["footprint"], shield_frame_fp(f))

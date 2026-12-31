@@ -6,6 +6,7 @@
   (lib (name "ck")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/ck.pretty")(options "")(descr "libs kicad/"))
   (lib (name "coilcraft")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/coilcraft.pretty")(options "")(descr "libs kicad/"))
   (lib (name "ecs")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/ecs.pretty")(options "")(descr "libs kicad/"))
+  (lib (name "everlight")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/everlight.pretty")(options "")(descr "libs kicad/"))
   (lib (name "fpc-tail")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/fpc-tail.pretty")(options "")(descr "libs kicad/"))
   (lib (name "g-switch")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/g-switch.pretty")(options "")(descr "libs kicad/"))
   (lib (name "gct")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/gct.pretty")(options "")(descr "libs kicad/"))

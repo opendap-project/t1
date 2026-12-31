@@ -12,5 +12,5 @@
 # route data (hardware/main-board/route/) in the board's build: v0.5.43 or later.
 
 [consumes]
-libs = "v0.3.25"
+libs = "v0.3.27"
 tools = "v0.5.43"

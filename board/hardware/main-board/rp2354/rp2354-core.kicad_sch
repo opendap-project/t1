@@ -2685,7 +2685,7 @@
 (symbol (lib_id "Device:C") (at 321.31 66.04 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad10bd00-12e9-55a2-8bc1-239b5322740d")
   (property "Reference" "C3501" (at 323.85 64.77 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "100 nF" (at 323.85 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 321.31 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "T1_Main_Board:C_0201_0603Metric" (at 321.31 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM033R61A104KE15D" (at 321.31 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Capacitor, 100 nF, 10 V, X5R, 0201" (at 321.31 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Murata" (at 321.31 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))

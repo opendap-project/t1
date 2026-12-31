@@ -2909,7 +2909,7 @@
 (symbol (lib_id "Device:C") (at 195.58 151.13 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9631114e-fe82-5e7c-853c-70f613aa7af8")
   (property "Reference" "C4604" (at 198.12 149.86 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "100 nF" (at 198.12 152.4 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 195.58 151.13 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "T1_Main_Board:C_0201_0603Metric" (at 195.58 151.13 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM033R61A104KE15D" (at 195.58 151.13 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Capacitor, 100 nF, 10 V, X5R, 0201" (at 195.58 151.13 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Murata" (at 195.58 151.13 0) (effects (font (size 1.27 1.27))) (hide yes))

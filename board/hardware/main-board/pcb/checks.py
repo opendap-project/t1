@@ -129,10 +129,11 @@ def probe_targets(components, geom, placed, rails):
 # Hand probe (PCB-T-02 as amended, ADR 0028 item 3): prototypes are brought up with a hand probe
 # as well as the flying prober, so a rail keeps a test pad or a pad of a passive whose land is at
 # least a 0402's. Measured on the land itself: the extent of its pads (`geom[fp]["pads"]`), long
-# and short side, at least those of KiCad's stock 0402 lands (C 1.52 x 0.62 mm, R 1.56 x 0.64 mm;
-# the 0201 lands are 1.10 x 0.40 mm).
+# and short side, at least those of the smallest 0402 land on the board: Murata's GRM15 land
+# (pcb/makerlands.py, decision 23) is 1.29 x 0.55 mm, KiCad's stock R 0402 1.56 x 0.64 mm; the
+# 0201 lands are 1.10 x 0.40 mm (KiCad R) and 0.80 x 0.32 mm (Murata GRM03), below the bound.
 HAND_PREFIXES = ("TP", "R", "C", "L", "F", "FB")
-HAND_MIN_LAND = (1.5, 0.6)
+HAND_MIN_LAND = (1.25, 0.5)
 
 
 def _land(fp_geom):

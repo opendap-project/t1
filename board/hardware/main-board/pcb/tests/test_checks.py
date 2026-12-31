@@ -106,6 +106,17 @@ def test_hand_probe_targets():
     assert t["VB"]["pad"] == "C3.1" and t["VD"]["pad"] == "TP1.1"
     assert t["VC"]["under_lid"] is True
 
+def test_hand_probe_bound_takes_the_maker_0402_land_and_no_0201():
+    # Murata's GRM15 land (makerlands, decision 23): 1.29 x 0.55 mm; Murata GRM03 0.80 x 0.32, KiCad R 0201 1.10 x 0.40
+    geom = {"grm15": {"pads": [-0.645, -0.275, 0.645, 0.275]}, "grm03": {"pads": [-0.4, -0.16, 0.4, 0.16]},
+            "r0201": {"pads": [-0.55, -0.2, 0.55, 0.2]}}
+    comps = {"C1": _C("grm15", {"1": "VA", "2": "GND"}), "C2": _C("grm03", {"1": "VB", "2": "GND"}),
+             "R1": _C("r0201", {"1": "VB", "2": "X"})}
+    placed = {r: _P(0, 0, "F") for r in comps}
+    f, t = checks.hand_probe_targets(comps, geom, placed, ["VA", "VB"])
+    assert t["VA"]["pad"] == "C1.1" and [n for _, n, _ in f] == ["VB"]
+
+
 class Tests(unittest.TestCase):
     pass
 

@@ -2,54 +2,52 @@
 # footprint that libs does not generate (KiCad stock lands and the project's copies in hardware/lib/) was compared
 # against, for odw pcb readiness. a = the gap between the two pads, b = pad length along the part, c = pad width
 # (Murata's letters); KiCad values read from the footprint files. "deviates" means compared and outside the maker's
-# land; the fab's DFM review is asked about each one (fab-notes.toml).
+# land. The board takes the maker's land wherever one was read (pcb/makerlands.py, placement v1 decision 23); the
+# fab's DFM review is asked about the lands not checked (fab-notes.toml, Q13).
 
 schema = "opendap.land-checks/v1"
 
 # --- Chip capacitors (Murata GRM). Murata's reflow land table, Table 2 of "2. Land Dimensions" in its GRM
-# specification (GRM033R61A104KE15-01A, p. 27), by size code; each range below spans the rows of every chip tolerance
-# of that size, so the result holds whatever the part's tolerance.
+# specification (GRM033R61A104KE15-01A, p. 27), by size code and chip tolerance; each range below is the part of the
+# rows of every tolerance of that size that they share, so the board's land (pcb/makerlands.py, placement v1
+# decision 23) holds whatever the placed part's tolerance.
 
 [[land]]
-footprint = "Capacitor_SMD:C_0201_0603Metric"
+footprint = "T1_Main_Board:C_0201_0603Metric"
 mpns = ["GRM03*"]
-status = "deviates"
-source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM03: a 0.2-0.3, b 0.2-0.35, c 0.25-0.4 mm"
-reason = "KiCad a 0.18, b 0.46, c 0.40: the gap is 0.02 mm narrower and the pads 0.11 mm longer than Murata's land"
+status = "verified"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM03, all three tolerance rows: a 0.23-0.25, b 0.25-0.3, c 0.3-0.35 mm; board land a 0.24, b 0.28, c 0.32 (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:C_0402_1005Metric"
 mpns = ["GRM15*"]
-status = "deviates"
-source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM15: a 0.3-0.6, b 0.35-0.5, c 0.4-0.7 mm"
-reason = "KiCad a 0.40, b 0.56, c 0.62: the pads are 0.06 mm longer than Murata's land"
+status = "verified"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM15, both tolerance rows: a 0.4-0.5, b 0.4-0.45, c 0.5-0.6 mm; board land a 0.45, b 0.42, c 0.55 (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:C_0603_1608Metric"
 mpns = ["GRM18*"]
-status = "deviates"
-source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM18: a 0.6-0.9, b 0.6-0.8, c 0.6-1.0 mm"
-reason = "KiCad a 0.65, b 0.90, c 0.95: the pads are 0.10 mm longer than Murata's land"
+status = "verified"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM18, both tolerance rows: a 0.7-0.8, b 0.7, c 0.8 mm; board land a 0.75, b 0.70, c 0.80 (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:C_0603_1608Metric"
 mpns = ["C1608*"]
 status = "unverified"
 source = "TDK C1608 (CGA/C series) catalogue"
-reason = "TDK's land dimensions were not read; the part data has no TDK document"
+reason = "TDK's land dimensions were not read; the board's 0603 land is Murata's GRM18 land (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:C_0805_2012Metric"
 mpns = ["GRM21*"]
-status = "deviates"
-source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM21: a 1.0-1.4, b 0.6-0.8, c 1.2-1.4 mm"
-reason = "KiCad a 0.90, b 1.00, c 1.45: the gap is 0.10 mm narrower, the pads 0.20 mm longer and 0.05 mm wider than Murata's land"
+status = "verified"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM21, all three tolerance rows: a 1.2, b 0.6, c 1.25 mm; board land a 1.20, b 0.60, c 1.25 (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:C_1206_3216Metric"
 mpns = ["GRM31*"]
 status = "verified"
-source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM31: a 1.8-2.1, b 0.9-1.3, c 1.5-1.9 mm; KiCad a 1.80, b 1.15, c 1.80"
+source = "Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM31, both tolerance rows: a 1.9-2.0, b 1.0-1.2, c 1.7 mm; board land a 1.90, b 1.10, c 1.70 (pcb/makerlands.py)"
 
 # --- Chip resistors (Yageo RC, RL, RT; Murata NCP15 thermistor).
 
@@ -99,9 +97,8 @@ source = "Diodes DMG1012T, DS31783 Rev. 8-2 p. 6, Suggested Pad Layout SOT523: C
 [[land]]
 footprint = "T1_Main_Board:SOT-23"
 mpns = ["DMP3099L-7"]
-status = "deviates"
-source = "Diodes DMP3099L, DS36081 Rev. 5-2 p. 5, Suggested Pad Layout SOT23 (Standard): C 2.0, X 0.8, Y 0.9, Y1 2.9 mm"
-reason = "KiCad pads 1.475 x 0.60 with rows 1.875 apart (3.35 overall): pads 0.575 mm longer and 0.20 mm narrower than Diodes' land"
+status = "verified"
+source = "Diodes DMP3099L, DS36081 Rev. 5-2 p. 5, Suggested Pad Layout SOT23 (Standard): C 2.0, X 0.8, Y 0.9, Y1 2.9 mm; board pads 0.9 x 0.8 at x +-1.0 (pcb/makerlands.py)"
 
 [[land]]
 footprint = "T1_Main_Board:D_SOD-123F"
@@ -112,9 +109,8 @@ source = "Nexperia PMEG2010AEH data sheet (8 October 2024) p. 5, Fig. 6, reflow 
 [[land]]
 footprint = "T1_Main_Board:D_SOD-323F"
 mpns = ["BAT54J,115"]
-status = "deviates"
-source = "NXP PMEG6010CEH_PMEG6010CEJ Rev. 02 (27 March 2007) p. 7, Fig. 8, reflow footprint SOD323F (SC-90): lands 0.50 x 0.50, 2.10 mm apart"
-reason = "KiCad lands 0.50 x 0.50, 2.20 mm apart: 0.10 mm wider spacing; the BAT54J data sheet itself was not read (Nexperia refused the download)"
+status = "verified"
+source = "NXP PMEG6010CEH_PMEG6010CEJ Rev. 02 (27 March 2007) p. 7, Fig. 8, reflow footprint SOD323F (SC-90): lands 0.50 x 0.50, 2.10 mm apart; board lands 0.50 x 0.50 at x +-1.05 (pcb/makerlands.py); Nexperia's own BAT54J data sheet was not read (the site refused automated access, 2026-12-31)"
 
 [[land]]
 footprint = "T1_Main_Board:Fuse_Littelfuse-NANO2-451_453"

@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", ".."))
 
 import consumes  # noqa: E402  board/hardware: the releases the board pins
 import libtable  # noqa: E402
+import makerlands  # noqa: E402  the makers' own lands (placement v1 decision 23)
 from silkgeom import circle_keep, line_keep  # noqa: E402
 
 sexpr = consumes.core_kicad("sexpr")   # tools' core/kicad reader at the pinned tools release (Python 3.9)
@@ -367,7 +368,7 @@ def stock_of(fpid: str) -> str:
             f = os.path.join(path, name + ".kicad_mod")
             if os.path.exists(f):
                 with open(f, encoding="utf-8") as fh:
-                    if needs(fh.read()):
+                    if needs(fh.read()) or makerlands.covers(lib + ":" + name):
                         _BACK[name] = lib + ":" + name
                 break
     return _BACK[name]

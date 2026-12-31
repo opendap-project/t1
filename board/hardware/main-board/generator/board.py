@@ -148,14 +148,18 @@ def variant_files(folder=None):
 
 def on_place(block, ref, f, value):
     """Each placed part's fields after the catalog's: the board's area swaps (parts.area_swap), then its land
-    in the project library when the stock land's silk is under 0.15 mm (pcb/silklands.py, localparts)."""
+    in the project library when the stock land's silk is under 0.15 mm (pcb/silklands.py, localparts) or its maker's
+    land differs from KiCad's (pcb/makerlands.py)."""
     import localparts
+    import makerlands
     import silklands
     from parts import area_swap
     f = area_swap(block, ref, f, value)
     if f.get("Footprint"):
         stock = f["Footprint"]
         f["Footprint"] = silklands.board_fpid(stock)
+        if makerlands.covers(stock):        # the maker's land (pcb/makerlands.py, placement v1 decision 23)
+            f["Footprint"] = makerlands.board_fpid(stock)
         if f["Footprint"] != stock:
             localparts.write_silk_land(stock)
     return f

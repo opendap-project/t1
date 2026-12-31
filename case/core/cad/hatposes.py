@@ -43,15 +43,16 @@ def setting(core, p, facts, speaker="hard"):
     sp = core["shelf"]["footprint"]
     contacts = set(core["floor"].get("battery_contacts", []))
     speaker_pads = {q["ref"] for q in facts["parts"] if q["ref"] in core["shelf"]["pad_refs"]}
-    obstacles = [("battery", "hard", list(fl), [cover, floor_bot]),
-                 ("speaker", speaker, list(sp), [round(floor_bot - h["speaker_height_mm"], 4), floor_top])]
+    obstacles = [("battery", "hard", list(fl), [cover, floor_bot])]
+    if speaker != "none":                              # "none": the speaker has left the shelf (its pads are soft)
+        obstacles.append(("speaker", speaker, list(sp), [round(floor_bot - h["speaker_height_mm"], 4), floor_top]))
     for q in facts["parts"]:
         if q["side"] != "back" or q["z"] is None or q["ref"] == rec["ref"] or q["height"] in (None, 0):
             continue
         if (q["edges"] and q["ref"][:1] in "JS") or q["ref"] in contacts:
             grade = "hard"                             # edge parts (PCB-M-05) and the battery contacts (PCB-L-05)
         else:
-            grade = "soft" if q["ref"] not in speaker_pads else speaker
+            grade = "soft" if q["ref"] not in speaker_pads or speaker == "none" else speaker
         obstacles.append((q["ref"], grade, q["box"], [round(front + q["z"][0], 4), round(front + q["z"][1], 4)]))
     hx, hy = p["body"][0] / 2 - 1.2, p["body"][1] / 2 - 1.2
     size = (rec["box"][2] - rec["box"][0], rec["box"][3] - rec["box"][1])

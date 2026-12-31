@@ -1,7 +1,7 @@
 # Case core
 
 - **Status:** Draft. The first generated geometry of the case core; every value marked provisional is open for the maintainers' review (§5).
-- **Version:** 0.4
+- **Version:** 0.5
 - **Date:** 2026-12-31
 - **Scope:** the case core's geometry, how it is generated and checked, what it publishes, and what it gives the board and the faceplates.
 - **Requirements:** CASE-006, CASE-012, CASE-020, CASE-024, CASE-025, CASE-028 here; T1-031 in [`t1`](../../../product/docs/requirements/README.md). Interfaces: the [case and main board interface](../../../product/docs/specs/case-board-interface.md) (CB-01 to CB-10), the [faceplate interface](../../../product/docs/specs/faceplate-interface.md).
@@ -55,7 +55,14 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
    - every opening against its part.
 2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance. The board's STEP is placed by its models' back seat (the board export's `step.seat_z.back`) on the boss tops.
 3. **The HAT cable's route** (`cad/hatroute.py`, and `cad/hatposes.py` for the candidates, both under the header and as an S): the cable leaves the board's receptacle and reaches the device-side piece. Each route is tested against the case material, the board's back parts and the speaker (data sheet: 15 × 11 × 2.5 mm, ±0.2 mm). Three variants: one 180° fold, and two 90° bends at the HFC-25 radius or at the HFC-24 radius. A sweep also moves the receptacle along x. `hatposes.py` searches every receptacle centre on the back face (0.5 mm grid) and every exit, per cable shape. Hard collisions: the battery, the walls, the speaker with its shelf and contact pads, and the edge connectors and switches. The other board parts each candidate meets are its moved set, its cost.
-4. **Determinism:** the STEP is stamped with a fixed time and product names.
+4. **The speaker module's homes** (`cad/speakerhomes.py`, data in `core.toml` `[speaker_search]`). The speaker module may move to any home the maintainers allow: the bottom, top and left walls, with the faceplate's top centre only if those all fail. The search covers every pose of today's speaker at its maximum outline, in a module with its own sealed walls, on a 1 mm grid, in two mounts per wall: front to the wall, or flat with a side-firing duct to the wall. A pose is refused when it leaves the cavity or meets the case, the battery and its contacts, an edge connector or switch, or the HAT cable's volumes (J4701 today and at its nearest legal centre). Each pose is scored on:
+   - the moved board parts;
+   - the back volume (the largest sealed chamber the place allows, against the data sheet's 1 cm³ box);
+   - the distances to the microphones, the radio (its parts, its area, the antenna wall), the IMU and the amplifier;
+   - the connection (springs on bare board within reach, otherwise a flex or wires);
+   - the port's use.
+   Design for manufacturing (both scales) and the ingress target are tabulated per mount. Result: a side-firing module under the jacks, ported through the bottom wall, takes 2.1 cm³ and moves no part (`cad/checks.md`).
+5. **Determinism:** the STEP is stamped with a fixed time and product names.
 
 Results on the board export (board facts from t1 a269666):
 

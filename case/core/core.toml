@@ -132,3 +132,43 @@ min_radius_mm = 2.8
 min_radius_source = "HFC-24"
 speaker_height_mm = 2.7
 speaker_height_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 11 x 2.5 mm, tolerance +-0.2 mm"
+
+# The speaker's homes in the whole device (speakerhomes.py): every pose of the speaker module, scored. The speaker
+# module may move anywhere it serves best (maintainers, 2026-12-31); the outline is today's part, the data sheet's
+# maximum. Values marked provisional are the search's assumptions, not decisions.
+[speaker_search]
+outline_mm = [15.0, 11.0, 2.5]
+outline_tol_mm = 0.2
+outline_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 11 x 2.5 mm, +-0.2 mm"
+rated_box_cc = 1.0
+rated_box_source = "data sheet rev 1.06: rated in a 1 cc box"
+gasket_mm = 0.3
+wall_mm = 0.8
+clearance_mm = 0.2
+spring_reach_mm = 2.0
+duct_front_gap_mm = 0.5
+assumptions_status = "provisional: gasket, module wall, clearance, spring reach and a side-firing module's front gap"
+step_mm = 1.0
+# the HAT cable: J4701 today, and the nearest centre whose 22.7 mm cable clears the USB-C (hatposes search)
+cables = [{ id = "today", at = [12.975, -31.0], exit = "-y", width = 22.7, r = 4.2 },
+          { id = "nearest-legal", at = [16.95, -31.3], exit = "-y", width = 22.7, r = 4.2 }]
+mics = [{ id = "ambient", ref = "MK3901" },
+        { id = "main", at = [0.0, -43.1, 12.5], source = "FPT-024: centred below the display (display interface centre 0, 1.5, size 54.46 x 82.94); y between the display's bottom edge and the body's, UNVERIFIED" }]
+radio_refs = ["J5201", "J5202", "U5001"]
+radio_area = [-30.05, 30.0, 3.0, 46.3]
+radio_area_source = "board floorplan: RADIO top-left, x < 3, y > 30"
+antenna_wall = "+y"
+antenna_source = "PCB-R-07: the antenna on the inside of the top wall, radiator >= 5 mm from metal"
+sensitive_refs = ["U6301"]
+amp_ref = "U5501"
+# The homes the maintainers allow (2026-12-31), the faceplate's top centre only if the walls all fail. How a port on
+# each face is used (assessment, provisional): rank 1 best.
+faces = [{ face = "-y", name = "bottom wall", rank = 1, note = "free edge (T1-016's edge): open on a table either way up, clear of a portrait grip's palm" },
+         { face = "+y", name = "top wall", rank = 2, note = "free edge, shared with the antenna window (PCB-R-07)" },
+         { face = "-x", name = "left wall", rank = 3, note = "under the grip's fingers or palm; side buttons (CB-08)" }]
+faceplate_last_resort = "top centre of the faceplate, as a phone earpiece: changes the faceplate interface, every faceplate carries the grille"
+# Design for manufacturing at both scales, and the ingress target (IP65 aimed at, never a blocker), per mount
+# (assessment, provisional).
+dfm = [{ mount = "front", tooling_low = "slots machined or printed in the wall", tooling_high = "wall slots need a side action in the core's mould", assembly_low = "module dropped in, gasket to the wall by hand", assembly_high = "die-cut gasket and membrane placed by fixture", yield = "gasket compression against the wall", repair = "from the back, cover off; a module under board parts needs the board out", ingress = "membrane and gasket on the wall's inner face; land around the slots" },
+       { mount = "duct", tooling_low = "one slit machined or printed", tooling_high = "one slit, side action", assembly_low = "module's duct to the slit with a gasket, by hand", assembly_high = "an enclosed side-port speaker box placed by fixture", yield = "duct gasket alignment; a narrow slit clogs with debris", repair = "from the back, cover off: the module sits on the back cover's side of the board", ingress = "membrane over the slit's inner face (land of 1 mm or more around 0.5 x 11 mm); acoustic loss UNVERIFIED" }]
+connection_springs_target = { box = [-27.4, -30.45, -21.3, -28.55], note = "bare back-side board next to U2403, two spring pads of 1.5 x 1.5 mm at 2.5 mm pitch" }

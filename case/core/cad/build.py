@@ -83,7 +83,16 @@ def matrices(core, p, facts):
     out += ["### The receptacle moved along x (one 180-degree fold at the header's edge)", ""]
     out += hatroute.sweep_table(hatroute.sweep(core, p, facts))
     out += hat_candidates(core, p, facts)
+    out += speaker_homes(core, p, facts)
     return out, rows
+
+
+def speaker_homes(core, p, facts):
+    """speakerhomes.py: every home of the speaker module on the faces the maintainers allow, as one more section."""
+    import speakerhomes
+    text, _ = speakerhomes.report(core, p, facts)
+    lines = text.rstrip("\n").split("\n")
+    return [""] + ["#" + ln if ln.startswith("#") else ln for ln in lines]
 
 
 def hat_candidates(core, p, facts):
@@ -111,7 +120,9 @@ def hat_candidates(core, p, facts):
               ("c2: a 16.0 mm body (tapered past the stiffener), two bends at 2.8 mm", 16.0, h["min_radius_mm"], "hard"),
               ("a: the speaker movable (CB-05 changes), 22.7 mm cable, one fold", h["width_mm"], None, "soft"),
               ("a: the speaker movable (CB-05 changes), 22.7 mm cable, two bends at 4.2 mm", h["width_mm"],
-               h["design_radius_mm"], "soft")]
+               h["design_radius_mm"], "soft"),
+              ("the speaker gone from the shelf (its home elsewhere), 22.7 mm cable, two bends at 4.2 mm",
+               h["width_mm"], h["design_radius_mm"], "none")]
     shapes += [("S route (two bends the other way, the piece beyond them), 22.7 mm cable at 2.8 mm", h["width_mm"],
                 h["min_radius_mm"], "hard", "outward"),
                ("S route, 16.0 mm body at 2.8 mm", 16.0, h["min_radius_mm"], "hard", "outward")]

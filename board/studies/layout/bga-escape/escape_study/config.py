@@ -5,6 +5,8 @@ import sys
 
 import pcbnew
 
+from escape_study import stacks
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the study folder
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware"))  # board/hardware
 import kicadcli  # noqa: E402,F401  output.py; board/hardware: $KICAD_CLI, KiCad.app, PATH
@@ -69,6 +71,8 @@ STACKS = {
                signals=[2], core=4, sys=4, front_joins=True, decap=True, front_feed=True,
                plane_joins=True, plane_join_set="sys"),
 }
+# ESCAPE_STACKS=<file.toml> adds candidate stacks of the same form ([stack.<name>], escape_study/stacks.py).
+STACKS = stacks.merge(STACKS, stacks.from_env(os.environ))
 STACK = os.environ.get("ESCAPE_STACK", "v3")
 ROLES = STACKS[STACK]["roles"]
 NL = len(ROLES)

@@ -5,7 +5,7 @@ A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escape
 | File | What it is |
 |---|---|
 | `escape.py` | Builds the study board for one stack (`ESCAPE_STACK`: `v3` stackup v3, the default; `z8` the superseded stackup v2; `v1-10l` stackup v1). Run with KiCad's Python |
-| `escape_study/` | The study as a package: `config.py` (inputs, stacks, rules, rails, decoupling list), `grid.py` (routing grid and A*), `study.py` (the `Study` class: board, router state, the escape run), and its steps as mixins: `route.py`, `vias.py`, `planes.py`, `connect.py`, `decap.py`, `output.py` |
+| `escape_study/` | The study as a package: `config.py` (inputs, stacks, rules, rails, decoupling list), `stacks.py` (extra stacks from a file, `ESCAPE_STACKS`; fixture tests in `tests/`), `grid.py` (routing grid and A*), `study.py` (the `Study` class: board, router state, the escape run), and its steps as mixins: `route.py`, `vias.py`, `planes.py`, `connect.py`, `decap.py`, `output.py` |
 | `check.py` | Checks a run's result against this README: the study closes (DRC 0 errors and 0 unconnected, no failed ball, no via in a land, no ground island, every rail one piece), item 1's counts and every rail row of the feed table are the result's. Any Python 3.11; fixture tests in `tests/` |
 | `ring.py` | The escape class of every used signal ball outside the LPDDR4X interface (core, outer, inner behind a gap, inner behind an outer pad), from the footprint's pad positions and the pinout CSV; `--check` compares the counts with pinout v1 §6. Any Python 3.11; fixture tests in `tests/` (`python3 -m unittest discover -s studies/layout/bga-escape/tests`) |
 
@@ -22,7 +22,7 @@ python3 studies/layout/bga-escape/check.py     # exit 1 unless the result matche
 $K pcb export svg --mode-multi --layers B.Cu,In4.Cu,In3.Cu,In1.Cu,F.Cu -o studies/layout/bga-escape/plots/ studies/layout/bga-escape/bga-escape-v3.kicad_pcb   # copper plots (L6, L5, L4, L2, L1)
 ```
 
-The RK3566 footprint is read from libs through the workspace `repos.tsv` (or `ODAP_KICAD_LIB_DIR`). The script runs KiCad's DRC itself (`KICAD_CLI` overrides the path) and writes its summary to the result. `ESCAPE_OUT=<dir>` writes elsewhere. `ESCAPE_HOLE_CU_IN_MIL=<mil>` runs the router at another inner hole-to-copper value and adds, to the study's rule copy only, a rule at that value limited to `BGA_ESCAPE`; `ESCAPE_DECAP=0` runs without the decoupling model.
+The RK3566 footprint is read from libs through the workspace `repos.tsv` (or `ODAP_KICAD_LIB_DIR`). The script runs KiCad's DRC itself (`KICAD_CLI` overrides the path) and writes its summary to the result. `ESCAPE_OUT=<dir>` writes elsewhere. `ESCAPE_HOLE_CU_IN_MIL=<mil>` runs the router at another inner hole-to-copper value and adds, to the study's rule copy only, a rule at that value limited to `BGA_ESCAPE`; `ESCAPE_DECAP=0` runs without the decoupling model. `ESCAPE_STACKS=<file.toml>` adds candidate stacks to compare on the same engine: `[stack.<name>]` tables with the keys of `STACKS` in `config.py` (`roles`, `signals`, `core`, `sys`, and the switches `front_joins`, `decap`, `front_feed`, `plane_joins`, `plane_join_set`), checked by `escape_study/stacks.py` (a known name, an unknown key or a layer whose role does not fit is refused); run one with `ESCAPE_STACK=<name>`.
 
 ## What the study models (stack v3, core zone)
 

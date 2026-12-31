@@ -1,0 +1,42 @@
+# Fabrication and assembly notes for the T1 speaker module board: the hand-kept part.
+#
+# odw pcb fab writes the package's <board>-fab-notes.md from this file and the board. Each note cites board ADR 0035
+# or the fab's published figure. A note the fab has not confirmed names its question (`confirm`).
+
+version = 1
+title = "OpenDAP T1 speaker module"
+
+[[question]]
+id = "Q1"
+text = "Please build your standard 2-layer FR-4 at 0.6 mm (1 oz finished) with ENIG; the two bare lands on the bottom face are spring contacts: is your standard ENIG gold thickness suitable, or do you recommend hard gold for them?"
+sources = "board ADR 0035; pcbway-capabilities (ENIG, hard gold where a contact surface needs it)"
+
+[[note]]
+section = "Board"
+text = "Rigid FR-4, 2 copper layers, finished thickness {thickness_mm} mm, +/-0.10 mm."
+sources = "pcbway-capabilities (thickness tolerance T <= 1.0 mm)"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Surface finish ENIG. Green solder mask both sides, white silk on the top. Through vias only, tented on neither side."
+sources = "pcbway-multilayer"
+confirm = ""
+
+[[note]]
+section = "Contacts"
+text = "The two rectangular lands on the bottom face (TP201, TP202) are spring contact surfaces: no paste, no silk, no mask over them, no marks or probe damage."
+sources = "board ADR 0035"
+confirm = "Q1"
+
+[[note]]
+section = "Assembly"
+text = "Two Mill-Max 0919-0-15-20-89-14-11-0 spring pins (J201, J202) reflowed on the top face, upright within 2 degrees; no other part."
+sources = "board ADR 0035; Mill-Max catalogue p. 23.1"
+confirm = ""
+
+[[note]]
+section = "Test"
+text = "Flying-probe net test of both nets, opens and shorts; probe the pin lands, never the bottom contact lands."
+sources = "product ADR 0008"
+confirm = ""

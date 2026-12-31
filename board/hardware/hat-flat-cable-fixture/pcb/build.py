@@ -84,6 +84,12 @@ STACK = {
 }
 
 
+def stack():
+    """The project's stack-up: its layout's STACK when it plans another build (the speaker module's 2 layers),
+    else the fixture's."""
+    return getattr(layout, "STACK", STACK)
+
+
 def title_block():
     with open(os.path.join(PROJECT, "schematic.toml"), "rb") as fh:
         sch = tomllib.load(fh)
@@ -102,7 +108,7 @@ def notes_text():
             section = note["section"]
             out.append(section)
         n += 1
-        out.append("%d. %s" % (n, note["text"].format(thickness_mm=STACK["thickness"])))
+        out.append("%d. %s" % (n, note["text"].format(thickness_mm=stack()["thickness"])))
     return "\n".join(cable.wrap(s) for s in out)
 
 
@@ -120,7 +126,7 @@ def write(out=None, quiet=False):
         with open(plan_p, "w") as fh:
             json.dump(cable.with_netlist(board, nlmod.load(net_p)), fh)
         with open(stack_p, "w") as fh:
-            json.dump(STACK, fh)
+            json.dump(stack(), fh)
         r = subprocess.run([KICAD_PY, os.path.join(HERE, "kicad_write.py"), plan_p, out, stack_p], env=env,
                            capture_output=True, text=True)
     if r.returncode:

@@ -1,0 +1,290 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+(uuid "999cdce5-64d3-570a-9790-82b761766845")
+(paper "A4")
+(title_block (title "Pins and holes") (date "2026-12-31") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.t1-speaker-module-pins") (comment 2 "J301-J302 spring pins to the main board, H301-H302 location holes"))
+(lib_symbols (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Connector:TestPoint") (at 30.48 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d80d4ead-0b98-55d4-9819-7d79df9b36c5")
+  (property "Reference" "J301" (at 30.48 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "0919-0-15-20-89-14-11-0" (at 30.48 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:MillMax_0919-0_SMT" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.mill-max.com" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Spring-loaded pin, SMT, front face" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-pins" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Mill-Max" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "0919-0-15-20-89-14-11-0" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "86c14df5-3abc-577e-8caa-ca412d960c40"))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e940be33-6351-5358-ae0e-c0e348f2e332" (reference "J301") (unit 1))))
+)
+(wire (pts (xy 30.48 45.72) (xy 30.48 48.26)) (stroke (width 0) (type default)) (uuid "5c48d77a-82a2-51f1-980b-d83f613fc961"))
+(rectangle (start 22.86 35.56) (end 107.95 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "2626f386-983c-58d6-ba55-daa468074edf"))
+(text "Spring pin to the main board (SPK_P)" (exclude_from_sim no) (at 24.13 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "931ca96e-f85c-50fc-a087-63d9d2b530d2"))
+(symbol (lib_id "Connector:TestPoint") (at 120.65 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d1dbb4e4-6fbd-5250-b9e6-b4efca2cf05a")
+  (property "Reference" "J302" (at 120.65 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "0919-0-15-20-89-14-11-0" (at 120.65 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:MillMax_0919-0_SMT" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.mill-max.com" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Spring-loaded pin, SMT, front face" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-pins" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Mill-Max" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "0919-0-15-20-89-14-11-0" (at 120.65 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "f346998b-3698-5366-8589-f88fed8b1d24"))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e940be33-6351-5358-ae0e-c0e348f2e332" (reference "J302") (unit 1))))
+)
+(wire (pts (xy 120.65 45.72) (xy 120.65 48.26)) (stroke (width 0) (type default)) (uuid "5c48d77a-82a2-51f1-980b-d83f613fc961"))
+(rectangle (start 113.03 35.56) (end 198.12 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "1da8881b-84b6-56f8-820a-3e9b96c4cb20"))
+(text "Spring pin to the main board (SPK_N)" (exclude_from_sim no) (at 114.3 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "203de049-4f3f-5619-93de-3f5580ebcc9c"))
+(symbol (lib_id "Mechanical:MountingHole") (at 210.82 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ea338d36-b9c4-50fd-8253-39b73e479deb")
+  (property "Reference" "H301" (at 210.82 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "LocationHole" (at 210.82 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:LocationHole_NPTH" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Location hole over a speaker box peg" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-pins" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e940be33-6351-5358-ae0e-c0e348f2e332" (reference "H301") (unit 1))))
+)
+(rectangle (start 203.2 35.56) (end 236.22 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "a6a55276-1966-541b-ab4f-3a9eddc2344b"))
+(text "Location hole" (exclude_from_sim no) (at 204.47 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "6aa09b47-8eff-5e7f-af11-e409b5feef91"))
+(symbol (lib_id "Mechanical:MountingHole") (at 248.92 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a451a152-ac28-5aa6-8251-c38452a68679")
+  (property "Reference" "H302" (at 248.92 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "LocationHole" (at 248.92 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:LocationHole_NPTH" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Location hole over a speaker box peg" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-pins" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e940be33-6351-5358-ae0e-c0e348f2e332" (reference "H302") (unit 1))))
+)
+(rectangle (start 241.3 35.56) (end 274.32 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "a6a55276-1966-541b-ab4f-3a9eddc2344b"))
+(text "Location hole" (exclude_from_sim no) (at 242.57 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "6aa09b47-8eff-5e7f-af11-e409b5feef91"))
+(text_box "Notes\n1. J301 and J302 are Mill-Max 0919-0 spring pins on the front face; they press on the main board's pads." (exclude_from_sim no) (at 152.4 152.4 0) (size 129.54 8.89) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "eaf312ef-db5d-565a-9dea-27dc34d6e3ee"))
+(text "Rails" (exclude_from_sim no) (at 22.86 181.61 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "4303c546-a721-56d3-a3f7-b2b38b36eabd"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 39.37 54.61) (row_heights 5.08 5.08) (cells (table_cell "Rail" (exclude_from_sim no) (at 22.86 182.88 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "b74a15ac-2a0a-56fd-8146-369344fc2beb")) (table_cell "Capacitors" (exclude_from_sim no) (at 50.8 182.88 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "35d6db57-1717-5236-ac4b-4045a2adbfec")) (table_cell "Requirement and source" (exclude_from_sim no) (at 90.17 182.88 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "e2a69289-7c7e-5361-a710-79995a4959fc")) (table_cell "-" (exclude_from_sim no) (at 22.86 187.96 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "897557d3-2afb-5b67-ad12-6e30eb10ac06")) (table_cell "-" (exclude_from_sim no) (at 50.8 187.96 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "2117bac0-8bc5-5e65-918b-bb5fc797fa24")) (table_cell "-" (exclude_from_sim no) (at 90.17 187.96 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "f59f5889-41b8-5615-afbf-42df670edb28"))))
+(text "Interface" (exclude_from_sim no) (at 22.86 157.48 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "984f7d5b-9a3d-58f7-afc7-2facb9df711d"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 45.72 25.4 50.8) (row_heights 5.08 11.43) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 158.75 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "5d7c3dd7-0486-5221-a8ef-b7b193b5212d")) (table_cell "Direction" (exclude_from_sim no) (at 68.58 158.75 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1c153946-310c-5a14-b053-1d9b48a4499d")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 93.98 158.75 0) (size 50.8 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "48ac763d-aec9-5d20-868d-3d25e8e763e0")) (table_cell "SPK_P, SPK_N" (exclude_from_sim no) (at 22.86 163.83 0) (size 45.72 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "30504afd-5b55-58ca-acb7-c88f6e9a8861")) (table_cell "Input from the main board's class-D output (TP5501, TP5502)" (exclude_from_sim no) (at 68.58 163.83 0) (size 25.4 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9c80cdbc-10e6-5a02-8b71-bb121f61ab4b")) (table_cell "Open" (exclude_from_sim no) (at 93.98 163.83 0) (size 50.8 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "43814e6d-b13d-583f-be92-d60d22572c63"))))
+(hierarchical_label "SPK_P" (shape passive) (at 30.48 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e78a08aa-6514-5f20-8354-a6340beb3911"))
+(hierarchical_label "SPK_N" (shape passive) (at 120.65 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "04595a4e-8674-5a82-97ab-70a2e2e6fe5e"))
+(embedded_fonts no))

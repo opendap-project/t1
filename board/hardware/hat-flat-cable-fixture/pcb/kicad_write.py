@@ -44,7 +44,7 @@ def area(board, a):
 def footprint(board, libs, f, cache):
     lib, name = f["fpid"].split(":", 1)
     folder = (os.path.join(libs, "footprints") if lib in LIBS_KEYS else
-              os.path.join(HERE, "..", "..", "lib", "footprints") if lib == "T1_HAT_Cable_Fixture" else STOCK)
+              os.path.join(HERE, "..", "..", "lib", "footprints") if lib.startswith("T1_") else STOCK)
     fp = pcbnew.FootprintLoad(os.path.join(folder, lib + ".pretty"), name)
     if fp is None:
         raise SystemExit("footprint not found: " + f["fpid"])
@@ -67,9 +67,13 @@ def footprint(board, libs, f, cache):
         n = f["pads"].get(p.GetNumber())
         if n:
             p.SetNet(net(board, n, cache))
+    if f.get("ref_hidden"):
+        fp.Reference().SetVisible(False)
     if f.get("exclude_from_bom") is not None:
         fp.SetExcludedFromBOM(f["exclude_from_bom"])
     board.Add(fp)
+    if f.get("side") == "back":                  # on the back face, mirrored left to right (once on the board)
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     ref = fp.Reference()                         # upright (CRAFT-03), where the plan puts it (CRAFT-09, CRAFT-10)
     ref.SetTextAngleDegrees(f.get("ref_angle", 0))
     if f.get("ref_at"):
@@ -94,7 +98,7 @@ def main():
         stack = json.load(fh)
     pcbnew.KIID.SeedGenerator(spec.get("seed", 11))
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(4)
+    board.SetCopperLayerCount(stack.get("copper_layers", 4))
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(mm(stack["thickness"]))
     tb = board.GetTitleBlock()

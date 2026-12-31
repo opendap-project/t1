@@ -1,0 +1,165 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+(uuid "74894f14-37cf-5de8-8533-09a490ef22a1")
+(paper "A4")
+(title_block (title "Speaker lands") (date "2026-12-31") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.t1-speaker-module-lands") (comment 2 "TP201-TP202: the speaker's spring contact lands, back face"))
+(lib_symbols (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Connector:TestPoint") (at 30.48 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a1328a37-4893-547f-8f52-cd25a0b94025")
+  (property "Reference" "TP201" (at 30.48 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "SpringLand" (at 30.48 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:SpeakerSpringLand" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "CMS-20143-158S spring contact land (+), back face" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-lands" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "0876df23-ef49-51c0-8fb4-00375892c490"))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e932f6aa-0fb4-5ccc-b2a6-d8d1ae9297be" (reference "TP201") (unit 1))))
+)
+(wire (pts (xy 30.48 45.72) (xy 30.48 48.26)) (stroke (width 0) (type default)) (uuid "861d1a09-3feb-5bf2-ad8f-6f1b53ae740c"))
+(rectangle (start 22.86 35.56) (end 78.74 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "1a263569-2a69-5798-ab5a-9f047760c3c9"))
+(text "Speaker spring land (+)" (exclude_from_sim no) (at 24.13 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "c4b0ae48-4c88-5d05-ab56-a05d5eb76813"))
+(symbol (lib_id "Connector:TestPoint") (at 91.44 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "40ecd355-1a60-5797-ae10-18d8164035c1")
+  (property "Reference" "TP202" (at 91.44 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "SpringLand" (at 91.44 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Speaker_Module:SpeakerSpringLand" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "CMS-20143-158S spring contact land (-), back face" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.t1-speaker-module-lands" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "caf46cb3-5651-59cd-8775-b0881612dab7"))
+  (instances (project "speaker-module" (path "/37ca1465-c13f-505d-9bf8-ab189ddc45f4/e932f6aa-0fb4-5ccc-b2a6-d8d1ae9297be" (reference "TP202") (unit 1))))
+)
+(wire (pts (xy 91.44 45.72) (xy 91.44 48.26)) (stroke (width 0) (type default)) (uuid "861d1a09-3feb-5bf2-ad8f-6f1b53ae740c"))
+(rectangle (start 83.82 35.56) (end 139.7 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "6dea3d1e-6db0-53a6-8534-adcc82345b29"))
+(text "Speaker spring land (-)" (exclude_from_sim no) (at 85.09 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "96f6da4f-fd6d-5861-a54f-862730387a84"))
+(text_box "Notes\n1. TP201 and TP202 are bare gold lands on the back face: the speaker's springs press on them (no part)." (exclude_from_sim no) (at 152.4 152.4 0) (size 129.54 8.89) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8fb4e082-79f2-53fc-a371-e7cddb96b069"))
+(text "Rails" (exclude_from_sim no) (at 22.86 181.61 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "b9e6a4d6-10f5-5a73-98e5-11d5b0068f2f"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 39.37 54.61) (row_heights 5.08 5.08) (cells (table_cell "Rail" (exclude_from_sim no) (at 22.86 182.88 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "a02da359-e398-5f86-a77d-df22a13ec864")) (table_cell "Capacitors" (exclude_from_sim no) (at 50.8 182.88 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1bbac320-34dc-53dd-aa08-b4344bbc23f3")) (table_cell "Requirement and source" (exclude_from_sim no) (at 90.17 182.88 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "204ca393-1af7-5638-96a7-b99b6f6921f8")) (table_cell "-" (exclude_from_sim no) (at 22.86 187.96 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c0c34ac4-48a0-532d-b109-6f924e20d851")) (table_cell "-" (exclude_from_sim no) (at 50.8 187.96 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "50d0472e-100b-5be2-9194-798caa394660")) (table_cell "-" (exclude_from_sim no) (at 90.17 187.96 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8b11632e-d0c4-534d-87de-c42813ad5afe"))))
+(text "Interface" (exclude_from_sim no) (at 22.86 157.48 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "6cf02391-3128-5364-9ceb-14650eed625c"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 45.72 25.4 50.8) (row_heights 5.08 11.43) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 158.75 0) (size 45.72 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "f263e30f-c378-5d64-be04-4e5dd19ca96a")) (table_cell "Direction" (exclude_from_sim no) (at 68.58 158.75 0) (size 25.4 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "312c1691-c6a0-5eb0-a128-bf4aaace7bbb")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 93.98 158.75 0) (size 50.8 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1b6b2e3e-59bc-5e01-87fc-61a55dc95193")) (table_cell "SPK_P, SPK_N" (exclude_from_sim no) (at 22.86 163.83 0) (size 45.72 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "790fd12a-45bd-54e3-bf86-a2646699c0d1")) (table_cell "Output to the speaker's springs ((+) and (-), data sheet p. 2)" (exclude_from_sim no) (at 68.58 163.83 0) (size 25.4 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "96794b37-cfae-5afc-844d-89bf1e94b3b6")) (table_cell "Open" (exclude_from_sim no) (at 93.98 163.83 0) (size 50.8 11.43) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "17ef823a-542d-577f-bb15-42dac25bb43e"))))
+(hierarchical_label "SPK_P" (shape passive) (at 30.48 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f43ddc56-2722-598f-a21e-b2592c1e7298"))
+(hierarchical_label "SPK_N" (shape passive) (at 91.44 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "577b2f0f-cad2-5ee6-b3b7-bcbaffd20084"))
+(embedded_fonts no))

@@ -34,14 +34,16 @@
    - The box envelope is x −27.55 to 1.25, y −46.0 to −28.75, z −10.55 to −3.0. Its back chamber runs right under the USB-C and gives **1.31 cm³** against the data sheet's 1 cm³ rating box, less the module board's own volume (below).
    - The box has its own floor and walls: no back cover or HAT case closes or seals it.
 2. **Contacts: springs, no cable, no solder at case assembly.** The box carries a small rigid module board (ENIG):
-   - The speaker's two springs, along one long edge and 1.6 mm in from it, land on pads on the module board's underside. The data sheet's recommended pads are about 2.7 × 2.3 mm.
+   - The speaker's two springs, along one long edge and 1.6 mm in from it, land on gold pads on the module board's underside, the data sheet's recommended layout (each 2.3 mm along the edge, up to 3.95 mm across), trimmed at the board's edge.
    - The module board holds those pads 4.1 to 4.25 mm from the speaker's front seat: the springs' working position, 4.1 +0.15/−0 mm. The springs' free position is 5.2 ± 0.3 mm, so their travel is 0.65 mm at least.
    - Two SMT spring pins are reflowed on the module board, at the box's right end. The tower holds them, and their gold tips land on two board pads:
    - TP5501 and TP5502, moved to 1.2 × 1.2 mm at (−4.30, −35.60) and (−1.80, −35.60), outside AUDIO_ANALOG;
    - the pads' courtyards clear J4601 and D701;
    - the MAX98357A's outputs run to them as a coupled pair of about 17 mm on the back, inside the power zone.
    The contact chain has two interfaces in series, each gold on both mating faces: the speaker's springs on the module board, and the spring pins on the board. A single interface is not possible here. The speaker's springs are 18 mm apart along its long edge, so one of them would land inside AUDIO_ANALOG.
-   - The spring pins' working height is the board's back face (3.754) less the module board's top, about 7.2 mm with the module board on the speaker. The pin part, its force over travel and its plating are chosen with the box.
+   - The spring pins are Mill-Max 0919-0-15-20-89-14-11-0: SMT, 9.63 mm extended, 6.63 mm compressed, 3.0 mm stroke, 100 g at mid-stroke, 0.5 µm gold over nickel (Mill-Max catalogue p. 23.1). The module board is 0.6 mm thick, its underside at z −4.3, so its top is at −3.7 and the pins work at 7.45 mm nominal, 7.05 to 7.85 mm with the stack-up below. That compresses them 1.78 to 2.58 mm, 0.27 mm short of bottoming at worst case with their ± 0.15 mm length. The pins' force there is about 1.1 to 1.5 N each by a linear model (**UNVERIFIED**), on the board beside the pads.
+   - SMT pins reflowed on the module board make it one machine-assembled part at both scales. Pins pressed or moulded into the plastic box would need custom tooling at high scale and a fragile press-fit into a printed box at low scale.
+   - The module board is its own project, `board/hardware/speaker-module/`, generated from its data (module.toml) with the same harness as the HAT cable's fixture boards: schematic, DRC under the composed fab and craft rules, and fab package.
    - The speaker springs' force and plating are not on the data sheet: **UNVERIFIED** until the maker's application data is obtained.
 3. **Stack-up to the 1.2 mm pads (provisional):**
    - The speaker's springs: the module board within 4.1 to 4.25 mm of the speaker's front seat, a 0.15 mm window held inside the box (seat and board ledge in one part).
@@ -81,7 +83,7 @@
 - **The HAT receptacle** moves to x 16.95, y −31.30 in the board placement. That move, and the pre-rail parts its fold displaces (C2817, C2818, C2819, C806, L2802), are the board placement's work.
 - **Open until the box is designed:**
   - the speaker springs' force and plating (not on the data sheet);
-  - the spring pin part and the module board's layout;
+  - Mill-Max's recommended land for the 0919-0 (the module board uses 2.0 mm, its 1.83 mm flange plus a margin) and its plunger's radial play;
   - its clips into the core;
   - its front gasket.
   The case core builds the slit now and holds the box's envelope free.

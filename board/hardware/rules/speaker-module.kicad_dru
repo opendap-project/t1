@@ -1,0 +1,16 @@
+(version 1)
+# OpenDAP T1 speaker module board: product rules
+#
+# The module board in the speaker box (docs/adr/0035), composed on top of the
+# PCBWay multilayer fab rule set (its outer-layer figures, which a 2-layer
+# board meets) and the OpenDAP craft rule set into
+# ../speaker-module/speaker-module.kicad_dru by
+# ../speaker-module/speaker-module.dru.toml. Net classes:
+# speaker-module-netclasses.toml.
+
+# The speaker's output: 0.4 mm on either layer carries its 0.5 A rms with
+# margin (net class SPK).
+(rule "T1-SPKM output width"
+	(condition "A.hasNetclass('SPK')")
+	(constraint track_width (min 0.3mm) (opt 0.4mm))
+)

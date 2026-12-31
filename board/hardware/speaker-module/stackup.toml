@@ -1,0 +1,66 @@
+# OpenDAP T1 speaker module board: stack-up v1 (machine-readable).
+#
+# The module board in the speaker box (board ADR 0035): two copper layers, no controlled impedance. The fab's standard
+# 2-layer FR-4 at 0.6 mm finished, 1 oz (PCBWay capabilities: standard thickness 0.2 to 3.2 mm, tolerance +/-0.10 mm
+# for T <= 1.0 mm). The core's thickness is the finished thickness less copper and mask, and its Dk is a typical FR-4
+# figure: both are assumptions the fab's build replaces (fab-notes.toml Q1); nothing on the board depends on them.
+# Checked with tools' `odw stackup check` on this file; format in tools electronics/pcb/stackup/docs/.
+
+version = 1
+name = "t1 speaker module stack-up v1"
+build = "2-layer rigid FR-4, through vias only"
+material = "The fab's standard 2-layer FR-4, 0.6 mm finished, 1 oz"
+design_window_pct = 2.0
+
+[etch]
+outer_reduction_um = 10.0
+inner_reduction_um = 6.0
+
+[tolerance]
+dielectric_pct = 10
+er_pct = 5
+width_um = 15
+copper_pct = 15
+
+[thickness]
+min_mm = 0.5
+max_mm = 0.7
+tolerance_mm = 0.1
+source = "PCBWay capabilities: thickness tolerance +/-0.10 mm for T <= 1.0 mm"
+
+[[layer]]
+name = "Mask top"
+type = "mask"
+thickness_um = 20
+er = 3.5
+material = "LPI solder mask, assumed"
+
+[[layer]]
+name = "L1"
+type = "copper"
+thickness_um = 35
+base_um = 17.5
+role = "the spring pins' lands, SPK_P and SPK_N to them"
+material = "0.5 oz base plated to 1 oz"
+
+[[layer]]
+name = "Core"
+type = "dielectric"
+thickness_um = 490
+er = 4.6
+material = "FR-4 core, thickness and Dk assumed"
+
+[[layer]]
+name = "L2"
+type = "copper"
+thickness_um = 35
+base_um = 17.5
+role = "the speaker's spring contact lands, SPK_N along the edge"
+material = "0.5 oz base plated to 1 oz"
+
+[[layer]]
+name = "Mask bottom"
+type = "mask"
+thickness_um = 20
+er = 3.5
+material = "LPI solder mask, assumed"

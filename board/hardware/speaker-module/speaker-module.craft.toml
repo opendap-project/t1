@@ -1,0 +1,3 @@
+# Craft check configuration of the T1 speaker module board (odw craft check; craft standard).
+version = 1
+target = "Q1"

@@ -234,6 +234,24 @@ repos:
         language: system
         pass_filenames: false
         files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
+      - id: speaker-module-tests
+        name: Speaker module board plan tests (unittest)
+        entry: python3 -m unittest discover -s board/hardware/speaker-module/pcb/tests -p "test_*.py"
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(speaker-module/|hat-flat-cable-fixture/pcb/(build|kicad_write)\.py|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/speaker-module|lib/footprints/T1_Speaker_Module|lib/symbols/T1_Speaker_Module|main-board/pcb/netlist\.py)|case/core/core\.toml)
+      - id: speaker-module-schematic-current
+        name: Speaker module schematic current (odw sch generate --check)
+        entry: odw sch generate board/hardware/speaker-module/schematic.toml --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(speaker-module/|hat-flat-cable-fixture/pcb/(build|kicad_write)\.py|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/speaker-module|lib/footprints/T1_Speaker_Module|lib/symbols/T1_Speaker_Module|main-board/pcb/netlist\.py)|case/core/core\.toml)
+      - id: speaker-module-board-current
+        name: Speaker module board current (pcb/build.py --project --check, KiCad's Python)
+        entry: python3 board/hardware/hat-flat-cable-fixture/pcb/build.py --project board/hardware/speaker-module --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(speaker-module/|hat-flat-cable-fixture/pcb/(build|kicad_write)\.py|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/speaker-module|lib/footprints/T1_Speaker_Module|lib/symbols/T1_Speaker_Module|main-board/pcb/netlist\.py)|case/core/core\.toml)
       - id: faceplate-interface-current
         name: interface data current, faceplate and HAT mount (interfaces.py check, interfaces tests)
         entry: sh -c 'python interfaces/interfaces.py check && python -m unittest discover -s interfaces/tests'

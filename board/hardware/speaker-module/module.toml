@@ -1,0 +1,60 @@
+# The T1 speaker module board (board ADR 0035): a two-layer board in the speaker box, between the speaker's springs
+# and the two spring pins that reach the main board's pads. Two spring lands on its back face (toward the speaker,
+# -z), two spring pins soldered on its front face (toward the main board, +z), two traces, two location holes. Every
+# position is in the T1 device frame (CASE-012: x, y in mm, board centre at the origin); pcb/layout.py turns them into
+# the board's own frame.
+
+[board]
+# x0, y0, x1, y1: inside the speaker box's cavity (case core.toml [speaker] box, less its 0.8 mm wall and 0.2 mm
+# clearance) and over the speaker and the pins' column. Provisional with the box.
+outline_mm = [-26.35, -37.8, -0.15, -31.0]
+corner_radius_mm = 0.5
+thickness_mm = 0.6
+status = "provisional"
+source = "board ADR 0035 (module board, 0.6 mm); case core.toml [speaker] box and tower"
+
+[speaker]
+# CMS-20143-158S, back face up, springs on its +y long edge, (+) at the +x end (data sheet p. 2, the spring
+# drawing's back view turned 90 degrees clockwise). Centre from case core.toml [speaker] speaker; 20 x 14 nominal.
+centre_mm = [-16.15, -38.9]
+size_mm = [20.0, 14.0]
+mpn = "CMS-20143-158S"
+source = "Same Sky CMS-20143-158X data sheet, 12/01/2025, p. 2"
+
+# The recommended layout's two lands (data sheet p. 2): along the long axis from 16.5 to 21.1 mm overall (each 2.3 mm
+# long, centred 9.4 mm from the speaker's centre), across 3.95 mm wide from its outer edge, which the drawing places
+# about 0.45 mm beyond the body's long edge (read from the drawing's scale: UNVERIFIED). Each land is trimmed to stay
+# trim_mm inside the board edge. The spring tips sit 1.6 mm in from the long edge (5.4 mm from the centre, the side
+# view) and 8.95 to 9.25 mm from the centre along it (17.9 and 18.5 mm overall).
+[speaker.lands]
+along_mm = [8.25, 10.55]
+width_mm = 3.95
+outer_beyond_edge_mm = 0.45
+trim_mm = 0.35
+tips_in_mm = 1.6
+tips_along_mm = [8.95, 9.25]
+
+# The spring pins (board ADR 0035): Mill-Max 0919-0-15-20-89-14-11-0, SMT, 9.63 mm extended, 1.83 mm flange (Mill-Max
+# catalogue p. 23.1). They sit over the main board's speaker pads TP5501 (SPK_P) and TP5502 (SPK_N), the case's
+# contact board_pads. The land is the flange plus 0.085 mm a side: UNVERIFIED until Mill-Max's recommended land.
+[pins]
+mpn = "0919-0-15-20-89-14-11-0"
+manufacturer = "Mill-Max"
+at_mm = { SPK_P = [-4.3, -35.6], SPK_N = [-1.8, -35.6] }
+land_mm = 2.0
+source = "Mill-Max catalogue p. 23.1; case core.toml [speaker_search] contact board_pads; board ADR 0035"
+
+[route]
+width_mm = 0.4
+chamfer_mm = 0.6
+via = { drill_mm = 0.3, diameter_mm = 0.6 }
+# SPK_P: the (+) land, a via beside it, the front face to its pin. SPK_N: the back face along the board's -y edge,
+# a via between the pins' lands, the front face to its pin.
+spk_p_via_mm = [-6.75, -36.1]
+spk_n_y_mm = -37.0
+spk_n_via_mm = [-3.05, -37.0]
+
+# Location in the box: two 1.0 mm unplated holes over the box's pegs, beside the pins (provisional with the box).
+[holes]
+drill_mm = 1.0
+at_mm = [[-5.3, -32.2], [-1.2, -32.2]]

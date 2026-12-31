@@ -1,0 +1,12 @@
+# OpenDAP T1 speaker module board: net classes
+#
+# The contract between the module board's schematic and its product rules (speaker-module.kicad_dru). KiCad layers
+# of the 2-layer rigid board: L1 = F.Cu (toward the main board), L2 = B.Cu (toward the speaker).
+
+version = 1
+
+[[class]]
+name = "SPK"
+signals = "SPK_P, SPK_N: the class-D output to the speaker, 2 W into 8 ohm at most (0.5 A rms)"
+design_current_a = 0.5
+layers = ["F.Cu", "B.Cu"]

@@ -1,0 +1,12 @@
+(footprint "MillMax_0919-0_SMT"
+	(version 20241229)
+	(generator "opendap_t1_speaker_module")
+	(layer "F.Cu")
+	(descr "Mill-Max 0919-0 SMT spring pin, land 2.00 mm (UNVERIFIED)")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -2.2 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.15))))
+	(property "Value" "MillMax_0919-0_SMT" (at 0 2.2 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.15))))
+	(fp_circle (center 0 0) (end 1.25 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(fp_circle (center 0 0) (end 0.915 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(pad "1" smd circle (at 0 0) (size 2.0 2.0) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

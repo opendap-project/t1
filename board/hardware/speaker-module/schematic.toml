@@ -1,0 +1,19 @@
+# The T1 speaker module board's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the
+# plugin, generator/module.py, which draws the contacts from module.toml.
+#   odw sch generate board/hardware/speaker-module/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/module.py"
+
+[project]
+name = "speaker-module"
+namespace = "8b1d4e2a-5c3f-4a71-9e06-2d7f1b9c4a35"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["Connector", "Mechanical"]
+local = "T1_Speaker_Module"     # the board's own lands (pcb/layout.py footprints); no symbols
+local_symbols = "../lib/symbols/T1_Speaker_Module.kicad_sym"
+fp_stock = []

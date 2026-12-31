@@ -20,9 +20,7 @@ Courtyard boxes and heights from the board facts against the plan's material (ch
 | H4 | faceplate standoff | 0.000 | pass | clear of every front courtyard |
 | H4 | screw access from the back | 0.000 | pass | no back part in the path |
 | J4001 | battery layer | 4.446 | pass | a pack relief (CB-06): the pack keeps out of 4.446 mm of the battery layer here |
-| L1201 | battery layer | 0.046 | fail | reaches 0.046 mm past the floor into the battery layer (Coilcraft XAL4020/XGL4020: 2.1 mm max (PCB-Z-05), 2.1 mm) |
-| L4401 | battery layer | 0.046 | fail | reaches 0.046 mm past the floor into the battery layer (Coilcraft XAL4020/XGL4020: 2.1 mm max (PCB-Z-05), 2.1 mm) |
-| L601 | battery layer | 0.046 | fail | reaches 0.046 mm past the floor into the battery layer (Coilcraft XAL4020/XGL4020: 2.1 mm max (PCB-Z-05), 2.1 mm) |
+| parts | battery layer | 0.000 | pass | no back part over the pocket reaches the battery layer, the battery contacts aside |
 | J3401 | opening-J3401-bottom | 0.000 | pass | the part's box within the opening |
 | J4001 | opening-J4001-bottom | 0.000 | pass | the part's box within the opening |
 | J4601 | opening-J4601-bottom | 0.000 | pass | the part's box within the opening |
@@ -172,18 +170,14 @@ Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radi
 
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10155.9 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 10188.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
-| board | -29.55, -45.80, 3.75, 29.55, 45.80, 4.69 | 3.079 |  | fail |
-| U2402 | -19.60, -26.20, 2.22, -18.00, -23.30, 3.67 | 0.000 | 0.119 | tight |
-| U4101 | 25.25, 1.35, 2.22, 28.15, 2.95, 3.67 | 0.000 | 0.119 | tight |
-| U2502 | -27.45, -22.25, 2.22, -25.85, -19.35, 3.67 | 0.000 | 0.119 | tight |
-| U2602 | -27.45, -18.05, 2.22, -25.85, -15.15, 3.67 | 0.000 | 0.119 | tight |
-| U1301 | -10.00, 0.55, 2.17, 24.15, 20.30, 3.67 | 0.000 | 0.069 | tight |
-| U2403 | -19.60, -29.70, 2.22, -18.00, -26.80, 3.67 | 0.000 | 0.119 | tight |
-| U5601 | -24.25, 23.00, 2.22, -21.35, 24.60, 3.67 | 0.000 | 0.119 | tight |
-| U5001 | -23.60, 27.20, 2.17, -10.30, 38.30, 3.67 | 0.000 | 0.069 | tight |
+| board | -29.55, -45.80, 3.84, 29.55, 45.80, 4.78 | 3.079 |  | fail |
+| U1301 | -10.00, 0.55, 2.25, 24.15, 20.30, 3.75 | 0.000 | 0.154 | tight |
+| L601 | 9.85, -18.10, 2.25, 14.15, -13.80, 3.75 | 0.000 | 0.154 | tight |
+| L4401 | 17.55, -18.80, 2.25, 21.85, -14.50, 3.75 | 0.000 | 0.154 | tight |
+| U5001 | -23.60, 27.20, 2.25, -10.30, 38.30, 3.75 | 0.000 | 0.154 | tight |
 
-1 fail, 8 tight over 1743 board items (clearance 0.2 mm).
+1 fail, 4 tight over 1743 board items (clearance 0.2 mm).

@@ -32,7 +32,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
 2. **Pocket floor.** A 0.4 mm plate over the pocket's y range (CB-04), fused to the side walls.
 3. **Speaker shelf.** The floor's plane over CB-05's footprint, carried to the bottom wall, with a window at each spring-contact pad (TP5501, TP5502).
 4. **Board bosses.** Ø5.0 mm (provisional) at the four holes (CB-09), from the floor's back face to the board's back face, each tied to its nearest walls by 1.2 mm ribs, with an M2 clearance bore (ISO 273 medium, 2.4 mm).
-5. **Floor reliefs.** Every back part over the floor or the shelf whose body reaches past the floor's front face gets a relief: its courtyard box grown by 0.3 mm. The board export gives the parts: the 4.4 mm jack (CB-06), the microSD socket (CB-07), the side buttons (CB-08), the six battery contacts in the contact window (PCB-L-05) and three 2.1 mm inductors (§4).
+5. **Floor reliefs.** Every back part over the floor or the shelf whose body reaches past the floor's front face gets a relief: its courtyard box grown by 0.3 mm. The board export gives the parts: the 4.4 mm jack (CB-06), the microSD socket (CB-07), the side buttons (CB-08) and the six battery contacts in the contact window (PCB-L-05).
 6. **Wall openings.** Each connector or switch the board export lists at an edge gets an opening: its box projected on its wall, grown by 0.3 mm (provisional).
 
 ## 3. Fastening
@@ -53,22 +53,22 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
    - the screwdriver path from the back to each boss against the back parts;
    - the back parts that reach into the battery layer;
    - every opening against its part.
-2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance.
+2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance. The board's STEP is placed by its models' back seat (the board export's `step.seat_z.back`) on the boss tops.
 3. **The HAT cable's route** (`cad/hatroute.py`): the cable leaves the board's receptacle and reaches the device-side piece. Each route is tested against the case material, the board's back parts and the speaker (data sheet: 15 × 11 × 2.5 mm, ±0.2 mm). Three variants: one 180° fold, and two 90° bends at the HFC-25 radius or at the HFC-24 radius. A sweep also moves the receptacle along x.
 4. **Determinism:** the STEP is stamped with a fixed time and product names.
 
-Results on the board export of t1 23508e8:
+Results on the board export (board facts from t1 a269666):
 
 | Result | Numbers | What it means |
 |---|---|---|
 | Board corners | The square corners reach 0.867 mm past the cavity's 3.8 mm inner radius (STEP: 3.079 mm³) | The case asks the board for a 3.3 mm corner radius, concentric with the cavity; no courtyard is in the area it removes |
-| Three XxL4020 inductors under the pocket (L1201, L4401, L601) | 2.1 mm, against PCB-Z-01's 1.5 mm; with the floor relieved they still reach 0.046 mm into the battery layer (0.146 mm at the board's +0.1 mm tolerance) | A board item: their MPN field is empty, so the height is the land's 2.1 mm maximum |
-| Back parts near the floor | Eight items 0.069 to 0.119 mm from the floor's front face: their models stand 1.53 to 1.58 mm, PCB-Z-01 allows 1.5 mm | Tight, under the 0.2 mm clearance; a board model or zone item |
+| Back parts at the zone limit | The 1.5 mm parts under the pocket (the shield cans, L4401, L601) sit 0.154 mm from the floor's front face | Tight under the 0.2 mm clearance, by the stack: the board layer's 1.2 mm less the board's 1.046 mm. The board seats by its back face, so the board's thickness does not change it |
+| Board thickness range | 0.946 to 1.146 mm (board export, PCB-S-01) | Moves only the board's front face, z 4.70 to 4.90: the faceplate's part at each anchor spans 1.2 to 1.4 mm of display gap |
 | Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
 | Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
 | HAT flat cable route (board hat-flat-cable §15) | No route passes. Leaving J4701 towards the bottom wall, the cable (22.7 mm, HFC-28) needs a free box between its legs (z 2.11 to −8.96): 5.68 mm along y for one 180° fold (inside radius 5.40 mm), 4.48 mm with two 90° bends at 4.2 mm (HFC-25) or 3.08 mm at 2.8 mm (HFC-24). Under J4701 that box meets the speaker and its shelf (CB-05), J4601, L2802 and C2817; moving the receptacle along x anywhere in the bottom band still meets J3401, J4001 or J4601 | The device-side piece's position cannot be chosen yet. It needs a board or product decision: free a 22.7 mm slot in the bottom band (move the speaker, CB-05, and the parts under the fold), move the receptacle, or redraw the cable. The matrices are in checks.md |
 
-The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side; the three inductors are 0.046 mm over, reported with their numbers. The HAT cable's missing route is a matter of layout, not thickness: the stack leaves the fold 11.07 mm of height, which is more than enough.
+The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side. The HAT cable's missing route is a matter of layout, not thickness: the stack leaves the fold 11.07 mm of height, which is more than enough.
 
 ## 5. Provisional values, for the owner's review
 

@@ -103,7 +103,8 @@ def name_item(bb, facts, front):
 
 
 def interfere(step, p, facts, tmp):
-    """odw mech interfere: the core's STEP against the board's, the board placed by its back face on the bosses."""
+    """odw mech interfere: the core's STEP against the board's, placed so the models' back seat (the board export's
+    step.seat_z.back) lies on the boss tops, the board's back face."""
     odw = shutil.which("odw")
     if not odw:
         return ["odw not found: the STEP interference check did not run."]
@@ -111,7 +112,7 @@ def interfere(step, p, facts, tmp):
     with open(spec, "w") as fh:
         fh.write('schema = "opendap.interfere-spec/v1"\n[[body]]\nname = "case"\nstep = "%s"\n[[body]]\n'
                  'name = "board"\nstep = "%s"\ntranslate = [0, 0, %s]\nsplit = true\n[[pair]]\na = "case"\n'
-                 'b = "board"\nclearance_mm = 0.2\n' % (step, BOARD_STEP, p["board"]["back"]))
+                 'b = "board"\nclearance_mm = 0.2\n' % (step, BOARD_STEP, step_lift(p, facts)))
     rep = os.path.join(tmp, "interfere.json")
     r = subprocess.run([odw, "mech", "interfere", spec, "--report", rep], capture_output=True, text=True)
     if r.returncode not in (0, 1) or not os.path.exists(rep):
@@ -128,6 +129,10 @@ def interfere(step, p, facts, tmp):
     out.append("%d fail, %d tight over %d board items (clearance 0.2 mm)." % (res["fail"], res["tight"],
                                                                             res["items"]["board"]))
     return out
+
+
+def step_lift(p, facts):
+    return round(p["board"]["back"] - facts["step"]["seat_z"]["back"], 4)
 
 
 def component_yaml(props, density):
@@ -184,8 +189,8 @@ def main(argv):
             fh.write(component_yaml(props, core["material"]["density_g_cm3"]))
         out += ["", "## STEP interference against the board export", "",
                 "The core's STEP (one valid solid, %.1f mm³) against the board's STEP, the board's back face on the "
-                "boss tops (z = %.3f mm); rows that fail, are tight or allowed." % (props["volume_mm3"],
-                                                                                   p["board"]["back"]), ""]
+                "boss tops (z = %.3f mm; the STEP lifted %.3f mm, its back seat on them); rows that fail, are tight or "
+                "allowed." % (props["volume_mm3"], p["board"]["back"], step_lift(p, facts)), ""]
         out += interfere(os.path.join(EXPORT, STEP), p, facts, tmp)
     with open(CHECKS, "w") as fh:
         fh.write("\n".join(out) + "\n")

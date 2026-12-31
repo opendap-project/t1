@@ -1,0 +1,10 @@
+# Synthetic fixture: a made-up home, not the T1 case.
+[[home]]
+id = "H1"
+envelope_mm = [16.0, 14.0, 6.0]
+wall_mm = 1.0
+front_clearance_mm = 1.0
+vb_ref_cc = 1.5
+connections = ["wires_connector", "springs"]
+board_gap_mm = 5.0
+mountings = ["flat"]

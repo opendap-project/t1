@@ -122,6 +122,14 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/hardware/main-board/pcb/
+      - id: board-export-valid
+        # The facts are checked against the board file only at tagged states (export.py --check), not here: the
+        # export follows the tags, and routing commits change the board file between them.
+        name: board export follows the component export contract (odw component validate)
+        entry: odw component validate board/export
+        language: system
+        pass_filenames: false
+        files: ^board/export/
       - id: hat-flat-cable-tests
         name: HAT flat cable board plan tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'

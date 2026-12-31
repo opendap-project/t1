@@ -2,7 +2,7 @@
 
 # Main board BOM, variant `full`
 
-The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 205 rows, 809 parts fitted, 10 not fitted.
+The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 205 rows, 811 parts fitted, 10 not fitted.
 
 | Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |
 |---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ The parts the schematic places, with the variant file `hardware/variants/full.to
 | 4 | 22 µF | GRM188R61A226ME15D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.lpddr4x`, `blk.pmic`, `blk.pwr-3v3-sys` | yes | C1003 C1109 C2112 C2113 |
 | 17 | 10 µF | GRM188R61A106KE69D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.microsd`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.radio`, `blk.soc`, `blk.speaker` | yes | C1004 C1101 C1103 C1106 C1108 C1116 C1117 C1118 C1119 C1120 C1121 C1328 C5001 C5002 C5003 C5501 C6201 |
 | 12 | 22 µF | GRM188R60J226MEA0D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.pmic`, `blk.radio`, `blk.soc`, `blk.vdd-cpu` | yes | C1102 C1104 C1105 C1107 C1208 C1311 C1312 C1313 C1318 C1321 C1323 C5105 |
-| 42 | 1 µF | GRM155C71A105KE11D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply`, `blk.fp-connector`, `blk.fp-display`, `blk.haptics`, `blk.hat-5v`, `blk.hpa-rails`, `blk.lpddr4x`, `blk.mic-ambient`, `blk.mic-main`, `blk.pmic`, `blk.radio`, `blk.rp2354`, `blk.soc`, `blk.status-led`, `blk.tpm`, `blk.usb-c` | yes | C1110 C1111 C1112 C1113 C1122 C1123 C1124 C1125 C1126 C1127 C1128 C1129 C1130 C1131 C1132 C1133 C1134 C1135 C1335 C1337 C2111 C2301 C2302 C2813 C3516 C3517 C3901 C4602 C4603 C4804 C5103 C5301 C5302 C5303 C5701 C6001 C6002 C6501 C6601 C6602 C6801 C6802 |
+| 43 | 1 µF | GRM155C71A105KE11D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply`, `blk.fp-connector`, `blk.fp-display`, `blk.haptics`, `blk.hat-5v`, `blk.hpa-rails`, `blk.lpddr4x`, `blk.mic-ambient`, `blk.mic-main`, `blk.pmic`, `blk.radio`, `blk.rp2354`, `blk.soc`, `blk.status-led`, `blk.tpm`, `blk.usb-c` | yes | C1110 C1111 C1112 C1113 C1122 C1123 C1124 C1125 C1126 C1127 C1128 C1129 C1130 C1131 C1132 C1133 C1134 C1135 C1335 C1337 C2111 C2301 C2302 C2813 C3516 C3517 C3901 C3903 C4602 C4603 C4804 C5103 C5301 C5302 C5303 C5701 C6001 C6002 C6501 C6601 C6602 C6801 C6802 |
 | 72 | 100 nF | GRM033R61A104KE15D | Murata | `T1_Main_Board:C_0201_0603Metric` | — | `blk.board-id`, `blk.gpio-expander`, `blk.hat-signals`, `blk.imu`, `blk.lpddr4x`, `blk.maskrom`, `blk.microsd`, `blk.nfc-tag`, `blk.pmic`, `blk.radio`, `blk.rp2354`, `blk.soc`, `blk.tpm`, `blk.usb-c`, `blk.vdd-cpu` | yes | C1114 C1115 C1202 C1204 C1205 C1303 C1308 C1314 C1319 C1322 C1324 C1325 C1326 C1329 C1330 C1331 C1334 C1336 C1338 C1339 C1340 C1341 C1342 C1343 C1344 C1345 C1346 C1347 C1348 C1349 C2101 C2102 C2103 C2104 C2105 C2106 C2107 C2108 C2109 C2110 C2115 C3501 C3502 C3503 C3504 C3505 C3506 C3507 C3509 C3510 C3511 C3513 C3514 C4101 C4103 C4104 C4604 C4701 C4702 C5004 C5101 C5102 C5601 C5702 C5703 C5704 C6202 C6301 C6302 C6401 C6701 C6702 |
 | 2 | 47 µF | GRM188R60J476ME15D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.vdd-cpu` | yes | C1201 C1203 |
 | 1 | 5.6 nF | GRM1555C1H562JE01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.vdd-cpu` | yes | C1206 |
@@ -161,7 +161,7 @@ The parts the schematic places, with the variant file `hardware/variants/full.to
 | 1 | SN74LVC2G66DCUR | SN74LVC2G66DCUR | Texas Instruments | `texas-instruments:Texas_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm` | 133 | `blk.soc` | yes | U1302 |
 | 1 | MT53E1G32D2FW-046 | MT53E1G32D2FW-046 IT:C | Micron | `micron:LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD` | 8 | `blk.lpddr4x` | yes | U2101 |
 | 1 | TPS7A1006PDSER | TPS7A1006PDSER | Texas Instruments | `texas-instruments:Texas_DSE0006A_WSON-6_1.5x1.5mm_P0.5mm` | 9 | `blk.lpddr4x` | yes | U2102 |
-| 5 | TPS22916CYFPR | TPS22916CYFPR | Texas Instruments | `texas-instruments:Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm` | 50 | `blk.audio-supply`, `blk.radio`, `blk.rp2354` | yes | U2301 U2302 U3502 U3503 U5102 |
+| 6 | TPS22916CYFPR | TPS22916CYFPR | Texas Instruments | `texas-instruments:Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm` | 50 | `blk.audio-supply`, `blk.mic-ambient`, `blk.radio`, `blk.rp2354` | yes | U2301 U2302 U3502 U3503 U3901 U5102 |
 | 1 | TPS62840DLCR | TPS62840DLCR | Texas Instruments | `texas-instruments:Texas_DLC0008B_VSON-HR-8_1.5x2mm_P0.5mm` | 27 | `blk.audio-supply` | yes | U2303 |
 | 2 | SN74LVC1G57DCKR | SN74LVC1G57DCKR | Texas Instruments | `texas-instruments:Texas_DCK0006A_SC-70-6_1.25x2mm_P0.65mm` | 98, 135 | `blk.maskrom`, `blk.mclk` | yes | U2401 U4102 |
 | 1 | TPS7A2031PDBVR | TPS7A2031PDBVR | Texas Instruments | `texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm` | 29 | `blk.mclk` | yes | U2402 |

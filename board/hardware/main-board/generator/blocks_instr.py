@@ -25,7 +25,7 @@ def sheets(proj):
     cov = proj.sheet("cover-detect.kicad_sch", "blk.cover-detect", "Cover detect",
                      "Back-cover detect input: board-edge contact pads, pull-up, ESD", "A4")
     amb = proj.sheet("mic-ambient.kicad_sch", "blk.mic-ambient", "Ambient microphone",
-                     "IM73D122 PDM microphone on PDM CLK1 and SDI1, on its own MIC_1V8 branch (link #35)", "A4")
+                     "IM73D122 PDM microphone on PDM CLK1 and SDI1, on its own MIC_1V8 branch (link #35)", "A3")
     rom = proj.sheet("maskrom.kicad_sch", "blk.maskrom", "MaskROM entry",
                      "Power + Vol- at power-on pull eMMC D0 low inside a boot window: TPS3808, two gates, BAT54, FET", "A3")
     return cmon, led, dbg, cov, amb, rom
@@ -287,7 +287,7 @@ def draw_cover_detect(s, variants):
 
 def draw_mic_ambient(s, variants):
     """blk.mic-ambient (#38): IM73D122V01 (BOM v1 line 34) on PDM CLK1 / SDI1 (pinout v1 AK2, 1P2),
-    powered from MIC_1V8 through link #35 (power tree §4.12, G10)."""
+    powered from MIC_1V8 through a TPS22916C enabled by FP_3V3 (BRD-027) and link #35 (power tree §4.12, G10)."""
     from blocks_audio import ic_group, link_group
     from blocks_should import column
     f = Flow(s)
@@ -300,23 +300,33 @@ def draw_mic_ambient(s, variants):
         g = Group(s, "PDM clock series (pinout v1 AK2)")
         g.add(two_pin_box(s, "R_22", 101.6, 101.6, "PDM_CLK1", "MIC_AMB_CLK"))
         return g.close()
+    # BRD-027: no microphone power while the privacy indicator's supply is off. MIC_1V8 (MIC_EN) and FP_3V3
+    # (FP_IO_EN) are separate switches, so this one takes its ON from FP_3V3, as on the touch faceplate flex.
     col = column(s, f)
-    grp(col, lambda: link_group(s, "LINK_L10", "MIC_1V8", "MIC_AMB_VDD", variants, "Link #35"))
+    grp(col, lambda: ic_group(
+        s, "Interlock with FP_3V3 (TPS22916C, BRD-027)", "texas-instruments",
+        "TPS22916CYFPR", {"VIN": "MIC_1V8", "ON": "FP_3V3", "VOUT": "MIC_AMB_SW", "GND": "GND"},
+        rows=[[("C_1u_0402", "MIC_1V8", "GND")]]))
+    grp(col, lambda: link_group(s, "LINK_L10", "MIC_AMB_SW", "MIC_AMB_VDD", variants, "Link #35"))
     grp(col, series)
     s.iface_rows = [
         ["PDM_CLK1", "Input", "PDM_CLK1_M1 (GPIO4_A0), parked low while MIC_1V8 is off (G10)"],
         ["PDM_DATA1", "Output", "PDM_SDI1_M1 (GPIO4_A1); its SoC pull-down holds a level (pinout v1 1P2)"],
-        ["MIC_1V8", "Supply in", "From blk.mic-main: off with MIC_EN, so the privacy LED covers this microphone"],
+        ["MIC_1V8", "Supply in", "From blk.mic-main: off with MIC_EN"],
+        ["FP_3V3", "Enable in", "The privacy indicator's supply (FP_IO_EN): the interlock switch's ON (BRD-027)"],
     ]
-    s.rail_rows = [["MIC_AMB_VDD", "1 µF + 100 nF", "IM73D122 DS v1.00 Table 5 note 4 (1 µF) and §3.5 (100 nF)"]]
+    s.rail_rows = [["MIC_1V8", "1 µF at the TPS22916C VIN", "SLVSDO5F §10 (CIN 1 µF)"],
+                   ["MIC_AMB_VDD", "1 µF + 100 nF", "IM73D122 DS v1.00 Table 5 note 4 (1 µF) and §3.5 (100 nF)"]]
     corner_notes(s, [
         "1. Function: ambient-noise microphone on the body (BRD-031, should); the second PDM channel",
-        "   of the SoC (PDM CLK1, SDI1), described as a sensor. BRD-027: it shares MIC_1V8 with the",
-        "   faceplate microphone, so it never runs without the privacy LED's supply.",
+        "   of the SoC (PDM CLK1, SDI1), described as a sensor. BRD-027: a TPS22916C whose ON is FP_3V3",
+        "   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1) feeds it, so it has no power while",
+        "   the privacy indicator's supply is off. An indicator's presence is not checked here (BRD-027).",
         "2. Absent state: unfitted: SDI1 held by the SoC pull-down, CLK1 parked low.",
         "3. LR to GND: data driven on the falling clock edge (DATA1, DS v1.00 Table 8), the only",
         "   microphone on SDI1. 22 Ω series on the clock at the SoC (pinout v1 AK2).",
-        "4. VDD from MIC_1V8 through link #35, 10 Ω (power tree §4.12: 1 mA or less, est.).",
+        "4. VDD from MIC_1V8 through the interlock switch (RON ≤ 150 mΩ at 1.8 V, SLVSDO5F §6.5; its QOD",
+        "   empties the branch when it opens) and link #35, 10 Ω (power tree §4.12: 1 mA or less, est.).",
         "5. PCB: 0.8 mm acoustic port under the microphone, ground ring as the land (DS v1.00 Fig. 13).",
     ])
 

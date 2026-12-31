@@ -1802,6 +1802,10 @@
       },
       {
         "netclass": "ZONE_CORE",
+        "pattern": "*/MIC_AMB_SW"
+      },
+      {
+        "netclass": "ZONE_CORE",
         "pattern": "*/MIC_AMB_VDD"
       },
       {
@@ -3322,6 +3326,14 @@
       },
       {
         "netclass": "ZONE_CORE",
+        "pattern": "Net-(C3903-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "unconnected-(C3903-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
         "pattern": "Net-(MK3901-*"
       },
       {
@@ -3343,6 +3355,14 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "unconnected-(R3902-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "Net-(U3901-*"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "unconnected-(U3901-*"
       },
       {
         "netclass": "ZONE_CORE",

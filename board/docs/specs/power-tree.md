@@ -39,7 +39,7 @@ VBUS_CHG --> BQ25798 (2S buck-boost charger 1.5 MHz, NVDC; OTG NOT used; VAC1/VA
           |     |      BUCK5 vcc_1v8     1.80 V  2.5 A max   play ~0.10 A (est.)          [VCC9, vcc3v3_sys]
           |     |         +--> TPS22916C DAC_DIG_1V8  (2x VD+VL+VCP)       13 mA
           |     |         +--> TPS22945 FP_1V8, 100-200 mA limit (panel IOVCC, faceplate translator low side) ~5 mA
-          |     |         +--> TPS22945 MIC_1V8, 100-200 mA limit (2x IM73D122 + privacy LED gate) ~2 mA
+          |     |         +--> TPS22945 MIC_1V8, 100-200 mA limit (2x IM73D122 + privacy LED gate; ambient via TPS22916C, ON = FP_3V3) ~2 mA
           |     |         +--> TPS22916C RP_IOVDD_1V8 (RP2354A IOVDD, 12 MHz XO)
           |     |         +--> eMMC VCCQ, Type 2EL VIO + SD_VIO, SoC VCCIO2 and VCCIO4
           |     |         +--> 0 ohm link (ferrite-bead option) --> vccio6_1v8: SoC VCCIO6 (audio IO bank, pinout v1 B1)
@@ -513,7 +513,7 @@ Rule (feature blocks G12, RFC 0011 rule 3): one link per block supply, on the bl
 | 31 | `blk.fp-connector` | FP_1V8 | L1 | 5 mA | 5 mV | — |
 | 32 | `blk.imu` | VDD + VDDIO (vcca1v8_pmu branch) | L10 | 0.65 mA | 6.5 mV | — |
 | 33 | `blk.nfc-tag` | VCC (vcca1v8_pmu branch) | L10 | ≤ 1 mA (est., **UNVERIFIED**) | ≤ 10 mV | — |
-| 34–35 | `blk.mic-main`, `blk.mic-ambient` | each MIC_1V8 branch (G10): #34 the faceplate microphone (rail `MIC_1V8_FP`, contact 40), #35 the ambient microphone | L10 | ≤ 1 mA (est.) | ≤ 10 mV | — |
+| 34–35 | `blk.mic-main`, `blk.mic-ambient` | each MIC_1V8 branch (G10): #34 the faceplate microphone (rail `MIC_1V8_FP`, contact 40), #35 the ambient microphone, after its TPS22916C privacy interlock (ON = FP_3V3, BRD-027; net `MIC_AMB_SW`) | L10 | ≤ 1 mA (est.) | ≤ 10 mV | — |
 | 36 | `blk.mclk` | MCLK_1V8 LDO input (AUDIO_2V2 branch, after link 26) | L1 | 8.9 mA | 9 mV (0.4 %) | — |
 
 Number 18 is not assigned. The DAC VP pair (0.06 mA) and the always-on logic (expander, EEPROM, gates) have no link: they are read through vcca1v8_pmu or not attributed. Blocks without a row share a parent's link.

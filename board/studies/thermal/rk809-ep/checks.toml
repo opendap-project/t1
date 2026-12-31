@@ -1,0 +1,13 @@
+# RK809 exposed pad: the land's conduction to the L5 ground plane against 10 % of the package's θJB (README).
+# run.py computes it from the libs land and the stack-up; the check reads its --json output.
+version = 1
+
+[[check]]
+id = "rk809-ep-board"
+description = "RK809 EP as placed (libs land + board microvias L6-L5) to L5: thermal resistance at most 10 % of θJB (1.2 C/W)"
+command = ["python3", "run.py", "--json"]
+pattern = '"case": "board", .*"r_land_c_per_w": ([-+0-9.eE]+)'
+reduce = "all"
+max = 1.2
+unit = "C/W"
+source = "RK809 Datasheet Rev 1.01 Table 6-1 (θJB 12 C/W at 2 W); README"

@@ -110,6 +110,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/studies/selection/compaction/
+      - id: board-thermal-rk809-tests
+        name: RK809 exposed-pad thermal study tests (unittest)
+        entry: python3 -m unittest discover -s board/studies/thermal/rk809-ep/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/studies/thermal/rk809-ep/
       - id: board-pcb-tests
         name: main board PCB build tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/main-board/pcb/tests -p 'test_*.py'

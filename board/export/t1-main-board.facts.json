@@ -11390,7 +11390,7 @@
    "edges": {},
    "footprint": "T1_Main_Board:L_Coilcraft_XxL4020",
    "height": 1.2,
-   "height_source": "Coilcraft XEL4012-920NE: 4 x 4 x 1.2 mm (SLVSGC5E Table 9-2)",
+   "height_source": "Coilcraft XEL4012-920: 1.20 mm max, mounted (Document 1105-2, revised 05/04/26, p. 2)",
    "mpn": "XEL4012-920NEC",
    "ref": "L1201",
    "rotation": 0.0,
@@ -21390,15 +21390,15 @@
    ],
    "edges": {},
    "footprint": "rockchip:Rockchip_FCCSP-565L_15.5x14.4mm_P0.4mm_P0.65mm_Ball0.25mm_Pad0.25mm_NSMD",
-   "height": 0.833,
-   "height_source": "3D model",
+   "height": 0.904,
+   "height_source": "Rockchip RK3566 datasheet p. 22, Fig. 2-5: A max 0.904 mm (libs bga/rockchip/RK3566.toml)",
    "mpn": "RK3566",
    "ref": "U1301",
    "rotation": 180.0,
    "side": "back",
    "value": "RK3566",
    "z": [
-    -1.879,
+    -1.95,
     -1.046
    ]
   },
@@ -21440,15 +21440,15 @@
    ],
    "edges": {},
    "footprint": "micron:LPDDR4_FBGA-200_10.0x15.0mm_Layout12x22_P0.8x0.65mm_Pad0.3mm_NSMD",
-   "height": 1.0,
-   "height_source": "3D model",
+   "height": 1.1,
+   "height_source": "Micron z42n package code FW: 10 x 14.5 x 1.10 mm max (data sheet p. 4; libs bga/micron/MT53E1G32D2FW-046.toml)",
    "mpn": "MT53E1G32D2FW-046 IT:C",
    "ref": "U2101",
    "rotation": 0.0,
    "side": "back",
    "value": "MT53E1G32D2FW-046",
    "z": [
-    -2.046,
+    -2.146,
     -1.046
    ]
   },
@@ -23543,7 +23543,7 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "33338e8ff7fddb75bc32305154042af3053e4f888fe15ff876d8335a49e84dd8"
+  "sha256": "a2740174693cd555e99ceb6aa5f1069e6a03318d466285c758a99416091e0e3f"
  },
  "step": {
   "back_face_z": -0.055,

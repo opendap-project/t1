@@ -6,7 +6,7 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 
 ## Layout
 
-- `components.yaml` — the component versions that make up a T1 configuration
+- `component.toml`: the releases of other repositories the integration consumes, each pinned to a tag; the T1's own components (`board/`, `case/`, `faceplates/<name>/`) are read from their `export/` at the same commit
 - `assembly/`
 - `renders/`
 - `integration/evaluation.toml`: the electronics evaluation rows, levels I0 to I6, of the [electronics integration and verification spec](docs/specs/electronics-integration-verification.md) (`opendap.verification/v1`, rendered with `odw verify render` into [`evaluation.md`](integration/evaluation.md)).
@@ -19,7 +19,7 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
 
 - Default (docs, renders): **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
-- `assembly/`, `components.yaml`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`)
+- `assembly/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`)
 - `sim/`: **GNU GPL v3.0 or later** (`GPL-3.0-or-later`)
 
 Copyright © 2026 The OpenDAP Project.

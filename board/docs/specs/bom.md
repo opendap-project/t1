@@ -374,6 +374,7 @@ Generic part choices (ratings at least twice the node's voltage; effective value
 | 49 | 41 | **USB3 HOST1 remote wakeup from deep suspend (RFC 0014):** the HAT's wake path; **UNVERIFIED** on the RK3566 |
 | 55 | capture | **Capture capacitors to confirm or replace (DRV-107):** GRM155R61A225KE95D, GRM188R61A106KE69D, GRM188R70J475KE19D, GRM188R71C394KA01D, GRM155R60G106ME44D, GRM1555C1H103JA01D, GRM31CR71C226ME15L, GRM188R71H105KA12D, GRM188R61A475KE15D, GRM21BR71E475KA73L, GRM21BR71C475KA73L, GRM188R71E105KA12D, GRM188R71H104KA93D and GRM1885C1H101JA01D each need a confirmed or replacement part with its position's DC-bias need checked before the board freezes. The TPS62827 output (≥ 20 µF effective, SLVSEF9I p. 14) is still marked DC bias **UNVERIFIED** on its sheet |
 | 56 | 4 | **XEL4012-920NEC:** sourcing check (T1-029) not passed on 2026-10-28 (risk 7); re-run it before the board freezes. The land against the XEL4012 drawing is **UNVERIFIED** |
+| 57 | 71 | **FH35C contact numbering (faceplate pinout v2, t1 product ADR 0009):** contact 1 and the row of each contact come from Hirose's drawing for approval; the libs footprint's odd-on-26-land-row assignment is **UNVERIFIED**, and `interfaces.py` stops if it changes |
 
 ## 8. Risks
 

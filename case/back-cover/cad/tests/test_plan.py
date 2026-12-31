@@ -57,5 +57,30 @@ class Cover(unittest.TestCase):
             self.assertAlmostEqual(rec["z"][0], nose["z"][0], places=6)
 
 
+class Detect(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cover, cls.core, cls.env = plan.inputs()
+        cls.p = plan.plan(cls.cover, cls.core, cls.env)
+
+    def test_post_top_by_hand(self):
+        """Datum A 3.754 less the 1.0 mm pill plus its 0.4 mm compression."""
+        post = next(f for f in self.p["features"] if f["id"] == "detect-post")
+        self.assertAlmostEqual(post["z"][1], 3.754 - 1.0 + 0.4, places=6)
+
+    def test_floor_hole_clears_the_post(self):
+        post = next(f for f in self.p["features"] if f["id"] == "detect-post")["box"]
+        hole = next(f for f in self.p["core_features"] if f["id"] == "cover-detect-hole")
+        c = self.cover["detect"]["floor_hole_clearance_mm"]
+        self.assertEqual(hole["box"], [round(post[0] - c, 4), round(post[1] - c, 4), round(post[2] + c, 4),
+                                       round(post[3] + c, 4)])
+        self.assertEqual(hole["z"], [1.69, 2.11])
+
+    def test_a_short_pill_window_fails(self):
+        """A check that can fail: a window narrower than the stack."""
+        c = dict(self.cover, detect=dict(self.cover["detect"], compression_window_mm=[0.3, 0.5]))
+        self.assertTrue(any(r[3] == "fail" for r in check.detect(c, self.p)))
+
+
 if __name__ == "__main__":
     unittest.main()

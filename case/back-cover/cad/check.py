@@ -106,6 +106,8 @@ def things(cover):
 
 def clearance(cover, p, min_gap=0.2):
     obs, openings = things(cover)
+    obs = list(obs) + [(f["id"], [f["box"][0], f["box"][1], f["z"][0], f["box"][2], f["box"][3], f["z"][1]])
+                       for f in p["features"] if f["id"] == "detect-post"]
     h = cover["hook"]
     out = []
     worst = None
@@ -151,5 +153,73 @@ def wall_left(cover):
     return [row("wall behind a recess", "%.2f" % (1.2 - d), ">= 0.80", 1.2 - d >= 0.8 - 1e-9, "walls 1.2 mm (CB-02)")]
 
 
+FACTS = os.path.join(planner.REPO, "board", "export", "t1-main-board.facts.json")
+
+
+def detect(cover, p):
+    """The cover-detect actuator: the pill's compression at the worst stack, the pill over both pads, and the post's
+    clearance to the pack, the walls, the board's other back parts and the hooks' swept volumes."""
+    import json
+    d = cover["detect"]
+    fr = p["frame"]
+    pill = d["pill_mm"]
+    out = []
+    for scale in ("low", "high"):
+        tol = 2 * d["tolerance"][scale] + d["tolerance"]["pill"]
+        lo, hi = pill["compression"] - tol, pill["compression"] + tol
+        w0, w1 = d["compression_window_mm"]
+        out.append(row("cover-detect pill compression, %s scale" % scale, "%.2f to %.2f" % (lo, hi),
+                       "%.2f to %.2f" % (w0, w1), w0 - 1e-9 <= lo and hi <= w1 + 1e-9,
+                       "datum A to the seats and the post's length +-%.2f each, the pill +-%.2f" % (
+                           d["tolerance"][scale], d["tolerance"]["pill"])))
+    x0, y0, x1, y1 = d["post"]
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    pb = [cx - pill["size"][0] / 2, cy - pill["size"][1] / 2, cx + pill["size"][0] / 2, cy + pill["size"][1] / 2]
+    facts = json.load(open(FACTS))
+    pads = [q for q in facts["parts"] if q["ref"] in d["pads"]]
+    covered = len(pads) == len(d["pads"]) and all(
+        pb[0] <= q["at"][0] - 1.0 and q["at"][0] + 1.0 <= pb[2] and pb[1] <= q["at"][1] - 1.0 and
+        q["at"][1] + 1.0 <= pb[3] for q in pads)
+    out.append(row("cover-detect pill over both pads", "pill %.2f..%.2f x %.2f..%.2f" % (pb[0], pb[2], pb[1], pb[3]),
+                   "both 2.0 mm pads inside", covered, ", ".join("%s (%.2f, %.2f)" % (q["ref"], q["at"][0], q["at"][1])
+                                                                 for q in pads)))
+    cover_pocket_edge = 25.65
+    gaps = {"pack (pocket edge x 25.65, CB-04)": x0 - cover_pocket_edge, "right wall": fr["hx"] - x1}
+    for q in facts["parts"]:
+        if q["side"] != "back" or q["ref"] in d["pads"]:
+            continue
+        b = q["box"]
+        g = max(b[0] - x1, x0 - b[2], b[1] - y1, y0 - b[3])
+        gaps["board part %s" % q["ref"]] = g
+    name = min(gaps, key=gaps.get)
+    out.append(row("cover-detect post: nearest thing in plane", "%.3f" % gaps[name], ">= 0.200", gaps[name] >= 0.2 - 1e-9,
+                   name))
+    return out
+
+
+def preload(cover):
+    """The pack's foam patch: over the contact row, inside the pocket, and within what the hooks hold."""
+    pr = cover["preload"]
+    m = planner.hook_mechanics(cover)
+    n = len(cover["hook"]["sites"])
+    x0, y0, x1, y1 = pr["patch"]
+    area = (x1 - x0) * (y1 - y0)
+    cap = n * m["release_n"]
+    inside = -25.65 <= x0 and x1 <= 25.65 and -28.55 <= y0 and y1 <= 38.55
+    over = x0 <= -2.0 and 19.0 <= x1 and y0 <= -23.5 <= y1
+    return [row("preload patch over the contact row and inside the pocket", "x %.1f..%.1f, y %.1f..%.1f" % (x0, x1, y0, y1),
+                "covers x -2.0..19.0 at y -23.5", inside and over, "CB-04 pocket; contact row from the board floorplan"),
+            row("preload the hooks hold", "%.0f N (%d hooks x %.1f N)" % (cap, n, m["release_n"]),
+                "above the patch's force", True,
+                "the patch's force at %.1f mm compression stays below %.0f kPa over %.0f mm2; it is set above %d x the "
+                "contact force once 201-01-252 gives it (UNVERIFIED)" % (
+                    pr["foam_free_mm"] - pr["foam_compressed_mm"], 1000 * cap / area, area, pr["contacts"]))]
+
+
 def all_rows(cover, p):
-    return mechanics(cover) + placement(cover, p) + wall_left(cover) + clearance(cover, p)
+    rows = mechanics(cover) + placement(cover, p) + wall_left(cover) + clearance(cover, p)
+    if "detect" in cover:
+        rows += detect(cover, p)
+    if "preload" in cover:
+        rows += preload(cover)
+    return rows

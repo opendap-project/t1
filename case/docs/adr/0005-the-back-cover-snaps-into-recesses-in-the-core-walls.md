@@ -1,6 +1,7 @@
 # ADR 0005: The back cover snaps into recesses in the core's walls
 
 - **Status:** Accepted (2026-12-31).
+- **Amended by:** [ADR 0006](0006-the-back-cover-preloads-the-pack-and-closes-the-cover-detect-contact.md) (the pack's preload patch, the cover-detect post, the right-wall hook at y −24.0)
 - **Date:** 2026-12-31
 - **Basis:** CASE-025 (the plain back cover snaps on); CASE-006 (swappable for a HAT case); T1-055 (the battery replaceable with common tools); CB-02 (walls 1.2 mm); the envelope's back-cover layer (z −12.1 to −10.6, `product/records/envelope.toml`); case ADR 0004 (the speaker box along the bottom wall); the case core's data and checks; the cantilever snap-fit equations (strain 1.5·t·y/L², deflection force b·t³·E·y/(4·L³)).
 

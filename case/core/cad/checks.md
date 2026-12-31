@@ -339,14 +339,6 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10165.6 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 10157.2 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
-| Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
-|---|---|---|---|---|
-| board | -29.55, -45.80, 3.84, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
-| U5001 | -23.60, 27.20, 2.25, -10.30, 38.30, 3.75 | 0.000 | 0.154 | tight |
-| U1301 | -10.00, 0.55, 2.25, 24.15, 20.30, 3.75 | 0.000 | 0.154 | tight |
-| L601 | 9.85, -18.10, 2.25, 14.15, -13.80, 3.75 | 0.000 | 0.154 | tight |
-| L4401 | 17.55, -18.80, 2.25, 21.85, -14.50, 3.75 | 0.000 | 0.154 | tight |
-
-0 fail, 5 tight over 1745 board items (clearance 0.2 mm).
+Not run: the board's STEP was exported from board 9e51a399f5a4, the board is now 34647aded288. A STEP older than the board is refused; regenerate it with `board/hardware/main-board/pcb/export.py --step` (at a tagged state).

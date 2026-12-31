@@ -49,7 +49,18 @@ def frame(core, env):
         planes[layer["id"]] = (_r(z), _r(z - layer["thickness_mm"]))
         z -= layer["thickness_mm"]
     return {"hx": _r(body["width_mm"] / 2 - w), "hy": _r(body["height_mm"] / 2 - w), "ri": _r(ro - w),
-            "cover": planes["back-cover"], "back": _r(planes["back-cover"][1])}
+            "cover": planes["back-cover"], "back": _r(planes["back-cover"][1]), "planes": planes}
+
+
+def board_back(cover, fr):
+    """Datum A: the board's back face, its front face at the board layer's top less its thickness."""
+    return _r(fr["planes"]["board"][0] - cover["detect"]["board_thickness_mm"])
+
+
+def post_top(cover, fr):
+    """The cover-detect post's top: the pill's nominal compression against the board's back face."""
+    p = cover["detect"]["pill_mm"]
+    return _r(board_back(cover, fr) - p["height"] + p["compression"])
 
 
 def wall_box(fr, wall, at, along, depth, inset):
@@ -91,6 +102,8 @@ def cover_features(cover, fr):
         nose = wall_box(fr, s["wall"], s["at"], h["width_mm"], h["nose_depth_mm"] + g + 0.01, -h["nose_depth_mm"])
         out.append(feat("hook-%d" % i, "add", beam, z1 - 0.01, top, wall=s["wall"], at=s["at"]))
         out.append(feat("hook-%d-nose" % i, "add", nose, lower, top))
+    if "detect" in cover:
+        out.append(feat("detect-post", "add", list(cover["detect"]["post"]), z1 - 0.01, post_top(cover, fr)))
     return out
 
 
@@ -112,6 +125,12 @@ def core_features(cover, fr):
     pr = k["pry"]
     pb = wall_box(fr, pr["wall"], pr["at"], pr["width_mm"], pr["depth_mm"] + 0.01, -pr["depth_mm"])
     out.append(feat("cover-pry", "cut", pb, fr["back"] - 0.01, fr["back"] + pr["depth_mm"]))
+    if "detect" in cover:
+        c = cover["detect"]["floor_hole_clearance_mm"]
+        x0, y0, x1, y1 = cover["detect"]["post"]
+        fz = fr["planes"]["pocket-floor"]
+        out.append(feat("cover-detect-hole", "cut", [_r(x0 - c), _r(y0 - c), _r(x1 + c), _r(y1 + c)],
+                        fz[1] - 0.01, fz[0] + 0.01))
     return out
 
 

@@ -227,7 +227,7 @@ What each prototype flex and its panel are tested with before a faceplate is ass
 
 | ID | Item | Value | Source |
 |---|---|---|---|
-| FFX-34 [Q1] | Bare-flex electrical test | Opens and shorts on every net of every flex, by flying probe, as for the board's prototypes and first runs; how the flex is held (carrier or vacuum fixture) and the probe force on unsupported polyimide are a DFM question (**UNVERIFIED**) | Board ADR 0027 |
+| FFX-34 [Q1] | Bare-flex electrical test | Opens and shorts on every net of every flex, by flying probe at the fab, 100 % (asked in the fab notes); then, at incoming inspection, every flex mated to the K4 fixture boards, formed to its design radius (FFX-30) and checked for continuity and isolation of every net. How the flex is held for the probe and the probe force on unsupported polyimide are the fab's DFM question (**UNVERIFIED**) | Product ADR 0008; board ADR 0027 |
 | FFX-35 [Q1] | Test access | Every net reaches a pad the probe can land on: the FH35C tail contacts, the SMT lands and test pads on stiffened areas only; no test pad inside a bend zone or its margin (FFX-32) | FFX-32, FFX-33 |
 
 Coupons, on the production panel or built from it:
@@ -271,5 +271,6 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 - Focus LCDs, E35GH-I-MW800-CB specification Rev 1.0: pp. 3, 5, 6 (parts-lib sheet).
 - The prototype fab's published 2-layer FPC stack-up, fetched 2026-10-24; [P5] its published flexible-PCB capabilities, [P8] its published assembly capabilities and [P13] its FPC stiffener and copper options, as cited by the kicad-lib `pcbway-flex` rule set.
 - Board [ADR 0027](../../../../board/docs/adr/0027-flying-probe-test-for-prototypes-and-first-runs.md): flying-probe test for prototypes and first runs.
+- Product [ADR 0008](../../../../product/docs/adr/0008-flex-test-for-prototypes-and-first-runs.md): flex test for prototypes and first runs (fab flying probe, then a bend and continuity check).
 - IPC-2221B, conductor current-carrying design equation.
 - `odw stackup` (tools `7352750`: `check`, `loss`, `coupling`, `conductor`) on `hardware/faceplate-flex/stackup.toml`, run 2026-12-24; the FFX-17 film case with tools `ee555de` (the coverlay under the film modelled as dielectric), run 2026-12-26. The independent finite-difference figures of §3 come from the board's 2D finite-difference study, run 2026-10-24, whose cases are tools' stackup test fixtures.

@@ -220,6 +220,8 @@ Hat-standard ADR 0004 requires a coupon (pogo field, DF40 flat cable, HAT pads: 
 | C6 | C2 with EMI film on both coverlays (only if Q2 pre-compliance asks for it) | As C2 | Impedance unchanged within ± 3 % | Q2 |
 | C7 | DF40 mating cycles on C2: 30 cycles (the catalog rating), contact resistance every 5 cycles | Four-wire per power position | ≤ 90 mΩ per contact (catalog p. 2) | Q1 |
 
+Every cable is also tested as [product ADR 0008](../../../product/docs/adr/0008-flex-test-for-prototypes-and-first-runs.md) decides: the fab's flying-probe net test of every net, then at incoming inspection a continuity and isolation check of every net, mated to the C2 fixture boards and folded at the design radius.
+
 C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo field and HAT pads), where a real USB 3 Gen 1 and USB 2.0 link runs.
 
 ## 15. Inputs needed from the case

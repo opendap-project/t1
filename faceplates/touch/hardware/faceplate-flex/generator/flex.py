@@ -240,5 +240,6 @@ def draw_front(s, api, tail):
         "   light reliably from 1.8 V, so it needs FP_3V3, a separate switch on the board (FP_IO_EN).",
         "4. Interlock (BRD-027): the microphone's VDD, MIC_VDD, comes through a TPS22916C whose ON is FP_3V3",
         "   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1). The microphone has power only while",
-        "   MIC_1V8 and FP_3V3 are both on, which is when the LED is lit. Its QOD empties MIC_VDD at switch-off.",
+        "   MIC_1V8 and FP_3V3 are both on, never with the LED's supply off (an open LED is not covered).",
+        "   Its QOD empties MIC_VDD at switch-off.",
     ])

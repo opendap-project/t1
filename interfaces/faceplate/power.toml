@@ -42,7 +42,7 @@ fault_ceiling = "≤ 0.2 A"
 ceiling_a = 0.2
 source = "TPS22945 (current limit 100–200 mA) from vcc_1v8, `MIC_EN`"
 capacitance = "≤ 4.7 µF"
-notes = "Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power (BRD-027, Draft)"
+notes = "Microphones only. A faceplate with a microphone ties its privacy indicator to this rail, so it cannot light without microphone power, and powers the microphone only while the indicator's supply is on, through a hardware interlock (BRD-027, Draft)"
 
 [[rail]]
 rail = "FP_VCI"

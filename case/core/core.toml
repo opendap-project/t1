@@ -51,6 +51,10 @@ battery_contacts = ["J701", "J702", "J703", "J704", "J705", "J706"]
 battery_contacts_source = "PCB-Z-01, PCB-L-05 (board placement: the six spring contacts in the window)"
 # The pack keeps out of these parts' volumes (CB-06: the 4.4 mm jack J4001, 6.5 mm above the board's back).
 pack_reliefs = ["J4001"]
+# Candidate reliefs, evaluated and not built: listed here so the case is ready when a board decision calls for one.
+# radio-lid: the RADIO shield frame's lid (lid_fitted = false for the prototype); the can at 1.70 mm reaches 0.046 mm
+# into the floor; a 0.2 mm relief over the land plus its 0.5 mm keep-out leaves 0.2 mm of floor and 0.154 mm clearance.
+candidate_reliefs = [{ id = "radio-lid", box = [-24.1, 26.7, -9.8, 38.8], depth_mm = 0.2, status = "candidate" }]
 pack_reliefs_source = "CB-06"
 
 # The speaker shelf (CB-05): the floor's plane, over the shelf footprint, with a window at each spring-contact pad.

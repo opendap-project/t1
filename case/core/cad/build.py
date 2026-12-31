@@ -116,6 +116,11 @@ def hat_candidates(core, p, facts):
         rows = hatposes.search(core, p, facts, w, b, 0.5, spk)
         out += ["", "### %s" % label, "", "%d candidates with no hard collision." % len(rows), ""]
         out += hatposes.table(rows)
+        if spk == "soft":
+            homed = [c for c in rows if hatposes.speaker_homes(core, p, facts, c, 1.0)]
+            out += ["", "Speaker homes: %d of these %d candidates leave the speaker and its shelf (15 × 11 mm, either way "
+                    "round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid)."
+                    % (len(homed), len(rows))]
     return out
 
 

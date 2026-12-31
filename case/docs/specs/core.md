@@ -66,7 +66,7 @@ Results on the board export (board facts from t1 a269666):
 | Board thickness range | 0.946 to 1.146 mm (board export, PCB-S-01) | Moves only the board's front face, z 4.70 to 4.90: the faceplate's part at each anchor spans 1.2 to 1.4 mm of display gap |
 | Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
 | Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
-| HAT flat cable route (board hat-flat-cable §15) | With the speaker where CB-05 puts it, no 22.7 mm cable route exists from any receptacle position or exit on the back face, at any radius down to HFC-24's 2.8 mm. The only routes found narrow the body to 16.0 mm and bend at 2.8 mm, with the receptacle at x 23.45, y −36.8 to −38.3, the cable leaving +x and 8 or 9 parts moved. With the speaker movable (CB-05 changes), 127 one-fold routes exist; the best puts the receptacle at x 16.95, y −31.3 (3.9 mm from today's) and moves the speaker plus 6 parts (two bends at 4.2 mm) or 7 (one fold) | The device-side piece's position waits on a board or product decision; the candidate matrix is in checks.md |
+| HAT flat cable route (board hat-flat-cable §15) | With the speaker where CB-05 puts it, no 22.7 mm cable route exists from any receptacle position or exit on the back face, at any radius down to HFC-24's 2.8 mm. The only routes found narrow the body to 16.0 mm and bend at 2.8 mm, with the receptacle at x 23.45, y −36.8 to −38.3, the cable leaving +x and 8 or 9 parts moved. With the speaker movable (CB-05 changes), 127 one-fold routes exist, but none leaves the speaker (15 × 11 mm) a place in the bottom band: moving it there would take it out of the band, against T1-016 | The device-side piece's position waits on a board or product decision; the candidate matrix is in checks.md |
 
 The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side. The HAT cable's missing route is a matter of layout, not thickness: the stack leaves the fold 11.07 mm of height, which is more than enough.
 
@@ -80,6 +80,8 @@ The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the ca
 | Faceplate anchoring through the board holes | M2 from the back, Ø4.6 mm standoff in the display gap | Columns do not fit (§3) |
 | Floor relief and opening clearance | 0.3 mm | ISO 2768-m on the case (CB-03) |
 | Speaker pad windows | Ø2.5 mm | Room for the speaker's spring contacts |
+| Speaker port and acoustic volume | Not set | CB-05 open item; the data sheet rates the speaker in a 1 cc box |
+| RADIO lid relief (candidate, not built) | 0.2 mm deep over [−24.1, 26.7, −9.8, 38.8] | Ready for the lid if the EMC scan needs it: 0.2 mm of floor left, 0.154 mm clearance to a 1.70 mm can |
 | Density for the export's mass | 1.20 g/cm³ (**UNVERIFIED**) | CASE-020, the denser of PC and ABS; no grade chosen |
 | Grip zones | Not set | Industrial design §6, open |
 | Device-side receptacle height | 1.5 mm above the back cover's inner face | The same mated stack as on the board (§15 item 5) |

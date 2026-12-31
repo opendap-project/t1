@@ -238,6 +238,15 @@ class HatPoses(unittest.TestCase):
         e = hatposes.evaluate(self.core, self.p, self.facts, 0.0, -31.0, "-y", 12.0)
         self.assertEqual(e["hard"], ["cable narrower than the header"])
 
+    def test_a_speaker_home_avoids_the_cable(self):
+        cand = {"at": [0.0, -31.0], "exit": "-y", "width": 22.7, "r": 2.8}
+        homes = hatposes.speaker_homes(self.core, self.p, self.facts, cand, step=1.0)
+        self.assertTrue(homes)
+        fold = hatposes.volumes(hatposes.setting(self.core, self.p, self.facts, "soft"), 0.0, -31.0, "-y", 22.7, 2.8)
+        for h in homes:
+            b, f = h["box"], fold["fold"][0]
+            self.assertFalse(b[0] < f[2] and f[0] < b[2] and b[1] < f[3] and f[1] < b[3])
+
     def test_search_orders_by_moved_set(self):
         rows = hatposes.search(self.core, self.p, self.facts, 22.7, 2.8, step=2.0)
         self.assertTrue(rows)

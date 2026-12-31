@@ -232,6 +232,8 @@ Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y)
 | 16.95, -32.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
 | 17.45, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
 
+Speaker homes: 0 of these 127 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
+
 ### a: the speaker movable (CB-05 changes), 22.7 mm cable, two bends at 4.2 mm
 
 165 candidates with no hard collision.
@@ -243,6 +245,8 @@ Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y)
 | 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
 | 17.45, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401, speaker | 6 |
 | 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
+
+Speaker homes: 0 of these 165 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
 
 ## STEP interference against the board export
 

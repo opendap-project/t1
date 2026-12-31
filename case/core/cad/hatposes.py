@@ -151,3 +151,35 @@ def table(rows, limit=5):
     if not rows:
         out.append("| none | | | | | |")
     return out
+
+
+def speaker_homes(core, p, facts, cand, step=0.5):
+    """For a candidate that moves the speaker (option a): every pose of the speaker and its shelf in the bottom band
+    (its 15 x 11 mm outline, either way round), clear of the hard obstacles and of the candidate's cable volumes.
+    Rows: pose, the board parts under it that reach the shelf (to move), distance to the bottom wall and to the right
+    wall (T1-016: the speaker at the bottom edge, on the right)."""
+    s = setting(core, p, facts, speaker="soft")
+    vol = volumes(s, cand["at"][0], cand["at"][1], cand["exit"], cand["width"], cand["r"])
+    sp = core["shelf"]["footprint"]
+    w0, h0 = sp[2] - sp[0], sp[3] - sp[1]
+    floor_top, floor_bot = p["planes"]["pocket-floor"]
+    z = [round(floor_bot - core["hat_cable"]["speaker_height_mm"], 4), floor_top]
+    hx, hy = s["inner"]
+    band = core["floor"]["pocket"][1]
+    out = []
+    for w, h in ((w0, h0), (h0, w0)):
+        y = -hy
+        while y + h <= band + 1e-9:
+            x = -hx
+            while x + w <= hx + 1e-9:
+                b = [round(x, 4), round(y, 4), round(x + w, 4), round(y + h, 4)]
+                bad = any(_hits(b, z, v[0], v[1]) for k, v in vol.items() if k != "r")
+                hard = bad or any(g == "hard" and _hits(b, z, ob, oz) for ref, g, ob, oz in s["obstacles"]
+                                  if ref != "speaker")
+                if not hard:
+                    soft = sorted(ref for ref, g, ob, oz in s["obstacles"]
+                                  if g == "soft" and ref != "speaker" and _hits(b, z, ob, oz))
+                    out.append({"box": b, "under": soft, "bottom_gap": round(y + hy, 3), "right_gap": round(hx - b[2], 3)})
+                x += step
+            y += step
+    return sorted(out, key=lambda e: (len(e["under"]), e["bottom_gap"], e["right_gap"]))

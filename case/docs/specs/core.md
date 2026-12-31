@@ -1,0 +1,86 @@
+# Case core
+
+- **Status:** Draft. The first generated geometry of the case core; every value marked provisional is open for the maintainers' review (§5).
+- **Version:** 0.1
+- **Date:** 2026-12-31
+- **Scope:** the case core's geometry, how it is generated and checked, what it publishes, and what it gives the board and the faceplates.
+- **Requirements:** CASE-006, CASE-012, CASE-020, CASE-024, CASE-025, CASE-028 here; T1-031 in [`t1`](../../../product/docs/requirements/README.md). Interfaces: the [case and main board interface](../../../product/docs/specs/case-board-interface.md) (CB-01 to CB-10), the [faceplate interface](../../../product/docs/specs/faceplate-interface.md).
+
+The case core is generated, not drawn: `case/core/cad/build.py` computes every feature from data, builds one solid with FreeCAD and checks it against the board's export. Its inputs are read at run time from their owners: the body and the thickness stack from the [envelope record](../../../product/records/envelope.toml), what the board needs from the CB rows, the board's geometry from the board export (`board/export/`), the display footprint from the faceplate interface. Only what the case itself decides lives in [`case/core/core.toml`](../../core/core.toml), each value with its status and source.
+
+## 1. Frame and planes
+
+CASE-012: origin at the device centre, +x across, +y towards the top wall, +z towards the faceplate, millimetres. The thickness stack sets the planes, front to back from z = +12.5:
+
+| Plane | z (mm) | From |
+|---|---|---|
+| Front face (lens) | +12.5 | body 25.0 mm, ADR 0006 |
+| Faceplate seat (the display's back face) | +6.1 | lens and OCA 0.9, display 5.5 |
+| Board front face | +4.8 | display gap 1.3 |
+| Board back face, on the boss tops | +3.754 | the board's nominal thickness, 1.046 mm (board export) |
+| Pocket floor | +2.1 to +1.7 | board layer 1.2 and back components 1.5, floor 0.4 |
+| Back cover | −10.6 to −12.1 | battery layer 12.3, cover 1.5 |
+| HAT features | to −12.5 | 0.4 |
+
+The board seats by its back face, so the 0.154 mm between its nominal thickness and the stack's 1.2 mm adds to the back components' 1.5 mm.
+
+## 2. Geometry
+
+The plan is an ordered list of features (add or cut), built in that order by FreeCAD and read in that order by the checks:
+
+1. **Shell and cavity.** A rounded rectangle 62.5 × 95.0 mm, corner radius 5.0 mm (provisional), walls 1.2 mm (CB-02), from the back cover's outer face to the front face.
+2. **Pocket floor.** A 0.4 mm plate over the pocket's y range (CB-04), fused to the side walls.
+3. **Speaker shelf.** The floor's plane over CB-05's footprint, carried to the bottom wall, with a window at each spring-contact pad (TP5501, TP5502).
+4. **Board bosses.** Ø5.0 mm (provisional) at the four holes (CB-09), from the floor's back face to the board's back face, each tied to its nearest walls by 1.2 mm ribs, with an M2 clearance bore (ISO 273 medium, 2.4 mm).
+5. **Floor reliefs.** Every back part over the floor or the shelf whose body reaches past the floor's front face gets a relief: its courtyard box grown by 0.3 mm. The board export gives the parts: the 4.4 mm jack (CB-06), the microSD socket (CB-07), the side buttons (CB-08), the six battery contacts in the contact window (PCB-L-05) and three 2.1 mm inductors (§4).
+6. **Wall openings.** Each connector or switch the board export lists at an edge gets an opening: its box projected on its wall, grown by 0.3 mm (provisional).
+
+## 3. Fastening
+
+- **Board:** located by the four bosses, its back face on the boss tops.
+- **Faceplate:** held through the board's four mounting holes. One M2 screw per hole from the back, through the boss and the board, into a thread the faceplate brings to the board's front face (CASE-024). The faceplate's part at each anchor stays within Ø4.6 mm and the display gap's 1.3 mm. PCB-H-01 keeps every courtyard 1.4 mm from the hole edge (Ø5.0 mm free), and every front courtyard clears the Ø4.6 mm envelope. One screw clamps the board between the boss and the faceplate.
+- **Columns:** four corner columns through the board were evaluated first. Each started at its corner and slid along its end wall in 0.25 mm steps over 20 mm, testing the display footprint, the hole keep-outs, every board part and the cavity corner. Every position met a hole keep-out or a board part, so no column is built. The search is kept as a matrix in [checks.md](../../core/cad/checks.md).
+- **Back cover:** snaps on (CASE-025). Its geometry is the next stage.
+
+## 4. Checks and results
+
+`build.py` writes the evaluation matrices to [checks.md](../../core/cad/checks.md); `build.py --check` (a pre-commit hook) fails when they are not what the data gives. Three checks run:
+
+1. **The plan against the board facts:**
+   - material inside every part's courtyard box and height range, and inside the board;
+   - the board outline against the cavity;
+   - the faceplate standoffs against the front parts;
+   - the screwdriver path from the back to each boss against the back parts;
+   - the back parts that reach into the battery layer;
+   - every opening against its part.
+2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance.
+3. **Determinism:** the STEP is stamped with a fixed time and product names.
+
+Results on the board export of t1 23508e8:
+
+| Result | Numbers | What it means |
+|---|---|---|
+| Board corners | The square corners reach 0.867 mm past the cavity's 3.8 mm inner radius (STEP: 3.079 mm³) | The case asks the board for a 3.3 mm corner radius, concentric with the cavity; no courtyard is in the area it removes |
+| Three XxL4020 inductors under the pocket (L1201, L4401, L601) | 2.1 mm, against PCB-Z-01's 1.5 mm; with the floor relieved they still reach 0.046 mm into the battery layer (0.146 mm at the board's +0.1 mm tolerance) | A board item: their MPN field is empty, so the height is the land's 2.1 mm maximum |
+| Back parts near the floor | Eight items 0.069 to 0.119 mm from the floor's front face: their models stand 1.53 to 1.58 mm, PCB-Z-01 allows 1.5 mm | Tight, under the 0.2 mm clearance; a board model or zone item |
+| Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
+| Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
+
+The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side; the three inductors are 0.046 mm over, reported with their numbers.
+
+## 5. Provisional values, for the owner's review
+
+| Value | Set to | Why |
+|---|---|---|
+| Plan-view corner radius | 5.0 mm | The industrial design spec asks for "comfortable corner radii" and states no value |
+| Front and back edge radius | 0.8 mm (not built yet) | Below the 1.2 mm wall |
+| Boss diameter | 5.0 mm | PCB-H-01's free circle |
+| Faceplate anchoring through the board holes | M2 from the back, Ø4.6 mm standoff in the display gap | Columns do not fit (§3) |
+| Floor relief and opening clearance | 0.3 mm | ISO 2768-m on the case (CB-03) |
+| Speaker pad windows | Ø2.5 mm | Room for the speaker's spring contacts |
+| Density for the export's mass | 1.20 g/cm³ (**UNVERIFIED**) | CASE-020, the denser of PC and ABS; no grade chosen |
+| Grip zones | Not set | Industrial design §6, open |
+
+## 6. Export
+
+`case/export/` (component export contract): `t1-case-core.step`, one solid, and `component.yaml` with the mass and centre of gravity in the CASE-012 frame. The board, the faceplates and the HAT cable read the datums the case sets through the interfaces that own them, never through this export.

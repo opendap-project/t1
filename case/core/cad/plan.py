@@ -1,0 +1,271 @@
+"""The case core as data: every feature the FreeCAD writer builds and the checks measure, computed from the envelope
+record, the board export's facts and core.toml. Plain Python (3.9 and later: freecadcmd runs it too).
+
+Frame (CASE-012): origin at the device centre, +x across, +y towards the top wall, +z towards the faceplate, mm.
+The thickness stack (envelope.toml, front to back) sets the planes; the board facts' z = 0 is the board's front face,
+which sits at the bottom of the display gap, so a board z maps to board_front + z.
+
+A feature is {id, kind, op, z: [z0, z1], ...}: kind "rrect" (centre (0, 0), size, radius), "box" (box [x0, y0, x1, y1])
+or "cyl" (at [x, y], r); op "add" (material) or "cut" (removed from the adds it overlaps). Positions are rounded to
+ND decimals so the plan is byte-stable.
+"""
+import json
+import os
+import re
+
+ND = 4
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+
+
+def _r(v):
+    v = round(v, ND)
+    return 0.0 if v == 0 else v
+
+
+def load_toml(path):
+    try:
+        import tomllib
+    except ImportError:          # freecadcmd's Python may predate 3.11
+        import tomli as tomllib  # noqa: F401
+    with open(path, "rb") as fh:
+        return tomllib.load(fh)
+
+
+def inputs(core_path=os.path.join(HERE, "..", "core.toml"), repo=REPO):
+    core = load_toml(core_path)
+    env = load_toml(os.path.join(repo, core["sources"]["envelope"]))
+    with open(os.path.join(repo, core["sources"]["board_facts"])) as fh:
+        facts = json.load(fh)
+    d = load_toml(os.path.join(repo, core["sources"]["faceplate_interface"]))["mechanical"]["display"]
+    (w, h), (cx, cy) = d["size_mm"], d["centre_mm"]
+    facts = dict(facts, display=[_r(cx - w / 2), _r(cy - h / 2), _r(cx + w / 2), _r(cy + h / 2)])
+    return core, env, facts
+
+
+def planes(env):
+    """z of each layer's front and back face, front to back from +thickness/2."""
+    z = env["body"]["thickness_mm"] / 2
+    out = {}
+    for layer in env["layer"]:
+        out[layer["id"]] = (_r(z), _r(z - layer["thickness_mm"]))
+        z -= layer["thickness_mm"]
+    out["back"] = _r(z)
+    return out
+
+
+def _box(x0, y0, x1, y1):
+    return [_r(x0), _r(y0), _r(x1), _r(y1)]
+
+
+def _grow(b, d):
+    return _box(b[0] - d, b[1] - d, b[2] + d, b[3] + d)
+
+
+def _overlap(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def plan(core, env, facts):
+    P = planes(env)
+    W, H = env["body"]["width_mm"], env["body"]["height_mm"]
+    wall = env["case"]["wall_mm"]
+    hx, hy = W / 2 - wall, H / 2 - wall                     # inner wall faces
+    board_front = P["display-gap"][1]
+    tb = facts["board"]["thickness"]
+    board_back = _r(board_front - tb)
+    floor_top, floor_bot = P["pocket-floor"]
+    seat = P["display-gap"][0]                              # the faceplate's back plane: the display's back face
+    walls_z = [P["back-cover"][1], P["lens-oca"][0]]        # walls from the back cover's outer face to the front
+    sh = core["shell"]
+    R = sh["corner_radius_mm"]
+
+    def zb(z):
+        return _r(board_front + z)
+
+    feats = [
+        {"id": "shell", "kind": "rrect", "op": "add", "size": [W, H], "radius": R, "z": walls_z},
+        {"id": "cavity", "kind": "rrect", "op": "cut", "size": [_r(2 * hx), _r(2 * hy)], "radius": _r(R - wall),
+         "z": walls_z},
+    ]
+
+    # pocket floor over the pocket's y range (CB-04), full cavity width, fused to the side walls
+    pocket = core["floor"]["pocket"]
+    feats.append({"id": "floor", "kind": "box", "op": "add", "box": _box(-hx, pocket[1], hx, pocket[3]),
+                  "z": [floor_bot, floor_top]})
+    # speaker shelf (CB-05) in the floor's plane, carried to the bottom wall
+    s = core["shelf"]
+    fp = s["footprint"]
+    feats.append({"id": "shelf", "kind": "box", "op": "add", "box": _box(fp[0], -hy, fp[2], fp[3]),
+                  "z": [floor_bot, floor_top]})
+    for i, p in enumerate(s["pads"]):
+        feats.append({"id": "shelf-pad-%d" % (i + 1), "kind": "cyl", "op": "cut", "at": [_r(p[0]), _r(p[1])],
+                      "r": _r(s["pad_window_mm"] / 2), "z": [floor_bot, floor_top]})
+
+    # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
+    bm = core["board_mount"]
+    br = bm["boss_od_mm"] / 2
+    for h in facts["holes"]:
+        x, y = h["at"]
+        feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(br),
+                      "z": [floor_bot, board_back], "hole": h["ref"]})
+        feats.append({"id": "boss-%s-hole" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
+                      "r": _r(bm["bore_mm"] / 2), "z": [floor_bot, board_back], "hole": h["ref"]})
+        t = bm["rib_mm"] / 2
+        sx = hx if x > 0 else -hx
+        sy = hy if y > 0 else -hy
+        feats.append({"id": "rib-%s-side" % h["ref"], "kind": "box", "op": "add",
+                      "box": _box(min(x, sx), y - t, max(x, sx), y + t), "z": [floor_bot, board_back], "hole": h["ref"]})
+        if not pocket[1] <= y <= pocket[3]:          # outside the floor: a second rib to the end wall
+            feats.append({"id": "rib-%s-end" % h["ref"], "kind": "box", "op": "add",
+                          "box": _box(x - t, min(y, sy), x + t, max(y, sy)), "z": [floor_bot, board_back],
+                          "hole": h["ref"]})
+
+    # faceplate columns at the corners, from the floor's back face to the faceplate seat, with a screw bore
+    fm = core["faceplate_mount"]
+    cr = fm["column_od_mm"] / 2
+    search = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            name = ("T" if sy > 0 else "B") + ("R" if sx > 0 else "L")
+            if name not in fm["column_candidates"]:
+                continue
+            at, rows = place_column(sx, sy, hx, hy, R - wall, cr, fm, facts)
+            search.append({"column": "column-" + name, "chosen": at, "candidates": rows})
+            if at is None or name not in fm["columns"]:
+                continue
+            feats.append({"id": "column-" + name, "kind": "cyl", "op": "add", "at": at, "r": _r(cr),
+                          "z": [floor_bot, seat]})
+            feats.append({"id": "column-%s-bore" % name, "kind": "cyl", "op": "cut", "at": at,
+                          "r": _r(screw_clearance(fm["screw"]) / 2), "z": [floor_bot, seat]})
+
+    # the faceplate's anchors: its standoff envelope on the board's front at each hole (an interface volume the
+    # faceplate keeps within; not case material)
+    anchors = []
+    if fm.get("anchors") == "board_holes":
+        for h in facts["holes"]:
+            anchors.append({"hole": h["ref"], "at": h["at"], "od": fm["standoff_od_mm"], "z": [board_front, seat],
+                            "screw": fm["screw"], "screw_from": "back"})
+
+    # floor reliefs: every back part whose body reaches below the floor's front face, over the floor or shelf
+    rc = core["floor"]["relief_clearance_mm"]
+    plates = [f for f in feats if f["id"] in ("floor", "shelf")]
+    for p in facts["parts"]:
+        if p["side"] != "back" or p["z"] is None:
+            continue
+        if zb(p["z"][0]) >= floor_top:
+            continue
+        if any(_overlap(p["box"], pl["box"]) for pl in plates):
+            feats.append({"id": "relief-" + p["ref"], "kind": "box", "op": "cut", "box": _grow(p["box"], rc),
+                          "z": [floor_bot, floor_top], "part": p["ref"]})
+
+    # wall openings for the edge parts reached from outside: connectors and switches at an edge
+    oc = core["openings"]["clearance_mm"]
+    for p in facts["edge_parts"]:
+        if not re.match(r"^(J|SW)\d", p["ref"]):
+            continue
+        for edge, d in sorted(p["edges"].items()):
+            if d > 0.1:
+                continue
+            b = _grow(p["box"], oc)
+            z = [_r(zb(p["z"][0]) - oc), _r(zb(p["z"][1]) + oc)]
+            ob = {"left": _box(-W / 2 - 1, b[1], -hx + 0.01, b[3]), "right": _box(hx - 0.01, b[1], W / 2 + 1, b[3]),
+                  "bottom": _box(b[0], -H / 2 - 1, b[2], -hy + 0.01), "top": _box(b[0], hy - 0.01, b[2], H / 2 + 1)}[edge]
+            feats.append({"id": "opening-%s-%s" % (p["ref"], edge), "kind": "box", "op": "cut", "box": ob, "z": z,
+                          "part": p["ref"], "edge": edge})
+
+    return {
+        "schema": "opendap.case-core-plan/v1",
+        "frame": "CASE-012: origin at the device centre, +y towards the top wall, +z towards the faceplate; mm",
+        "body": [W, H, env["body"]["thickness_mm"]],
+        "planes": P,
+        "board": {"front": board_front, "back": board_back, "outline": facts["board"]["outline"]},
+        "features": feats,
+        "board_corner_relief": corner_relief(feats, facts, fm),
+        "board_outline": board_outline(facts, R - wall, feats),
+        "column_search": search,
+        "faceplate_anchors": anchors,
+    }
+
+
+def circle_box_gap(c, r, b):
+    """Gap (mm) between a circle and a box; negative when they overlap (the depth, approximately)."""
+    dx = max(b[0] - c[0], 0.0, c[0] - b[2])
+    dy = max(b[1] - c[1], 0.0, c[1] - b[3])
+    if dx == 0 and dy == 0:
+        return -min(c[0] - b[0], b[2] - c[0], c[1] - b[1], b[3] - c[1]) - r
+    return (dx * dx + dy * dy) ** 0.5 - r
+
+
+def place_column(sx, sy, hx, hy, rin, r, fm, facts):
+    """A faceplate column's centre: from its corner, slid along its end wall towards the centre in search steps, the
+    first position whose circle clears the display footprint (the faceplate's boss stands over it), every board part
+    (the column crosses both sides of the board) and stays inside the cavity's rounded corner. Returns the centre (or
+    None) and every candidate with what it met."""
+    disp = facts["display"]
+    ins = fm["column_inset_mm"]
+    dc, pc = fm["display_clearance_mm"], fm["part_clearance_mm"]
+    if sy > 0:
+        y = max(disp[3] + dc + r, hy - ins)
+    else:
+        y = min(disp[1] - dc - r, -(hy - ins))
+    y = min(y, hy) if sy > 0 else max(y, -hy)
+    rows = []
+    steps = int(round(fm["search_slide_mm"] / fm["search_step_mm"]))
+    for i in range(steps + 1):
+        x = sx * (hx - ins - i * fm["search_step_mm"])
+        c = [_r(x), _r(y)]
+        met = []
+        if circle_box_gap(c, r, disp) < dc - 1e-6:
+            met.append("display")
+        ax, ay = abs(c[0]), abs(c[1])
+        if ax > hx - rin and ay > hy - rin and ((ax - (hx - rin)) ** 2 + (ay - (hy - rin)) ** 2) ** 0.5 > rin:
+            met.append("cavity corner")
+        for p in facts["parts"]:
+            if p["z"] is None:
+                continue
+            if circle_box_gap(c, r, p["box"]) < pc - 1e-6:
+                met.append(p["ref"])
+        rows.append({"at": c, "met": met})
+        if not met:
+            return c, rows
+    return None, rows
+
+
+def screw_clearance(screw):
+    """ISO 273 medium-series clearance hole diameter (mm)."""
+    return {"M1.6": 1.8, "M2": 2.4}[screw]
+
+
+def corner_relief(feats, facts, fm):
+    """The board corner relief each faceplate column needs: a circle about the column, its radius the column's plus
+    the board's 0.5 mm clearance (CB-03), where the board outline reaches into it."""
+    ob = facts["board"]["outline"]
+    out = []
+    for f in feats:
+        if f["id"].startswith("column-") and not f["id"].endswith("-bore"):
+            x, y = f["at"]
+            r = _r(f["r"] + 0.5)
+            cx = min(max(x, ob[0]), ob[2])
+            cy = min(max(y, ob[1]), ob[3])
+            inside = (cx - x) ** 2 + (cy - y) ** 2 < r * r
+            out.append({"column": f["id"], "at": f["at"], "radius": r, "board_reaches": inside})
+    return out
+
+
+def board_outline(facts, rin, feats):
+    """The board outline the case gives the board: the facts' rectangle with its corners rounded concentric with the
+    cavity's (the cavity's inner radius less the board's 0.5 mm clearance, CB-03), less a notch at each column the
+    outline reaches (corner_relief). The board's owner applies it; until then the check measures against it."""
+    o = facts["board"]["outline"]
+    notches = [{"at": c["at"], "radius": c["radius"]} for c in corner_relief(feats, facts, None) if c["board_reaches"]]
+    return {"rect": o, "corner_radius": _r(rin - 0.5), "notches": notches}
+
+
+def dumps(p):
+    return json.dumps(p, indent=1, sort_keys=True) + "\n"
+
+
+if __name__ == "__main__":
+    import sys
+    sys.stdout.write(dumps(plan(*inputs())))

@@ -1,0 +1,167 @@
+"""The case core planner and its checks, on a small envelope, core.toml and board facts of their own."""
+import copy
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+import check  # noqa: E402
+import plan  # noqa: E402
+
+ENV = {"body": {"width_mm": 62.5, "height_mm": 95.0, "thickness_mm": 25.0}, "case": {"wall_mm": 1.2},
+       "layer": [{"id": i, "thickness_mm": t} for i, t in (
+           ("lens-oca", 0.9), ("display", 5.5), ("display-gap", 1.3), ("board", 1.2), ("back-components", 1.5),
+           ("pocket-floor", 0.4), ("battery", 12.3), ("back-cover", 1.5), ("hat-features", 0.4))]}
+
+CORE = {
+    "shell": {"corner_radius_mm": 5.0, "edge_radius_mm": 0.8},
+    "board_mount": {"screw": "M2", "boss_od_mm": 5.0, "bore_mm": 2.4, "rib_mm": 1.2},
+    "floor": {"pocket": [-25.65, -28.55, 25.65, 38.55], "relief_clearance_mm": 0.3},
+    "shelf": {"footprint": [6.0, -45.0, 21.0, -34.0], "pads": [[10.5, -39.5]], "pad_window_mm": 2.5},
+    "faceplate_mount": {"anchors": "board_holes", "screw": "M2", "standoff_od_mm": 4.6, "access_radius_mm": 2.2,
+                        "columns": [], "column_candidates": ["TL", "TR", "BL", "BR"], "column_od_mm": 3.6,
+                        "column_inset_mm": 2.1, "search_step_mm": 0.25, "search_slide_mm": 20.0,
+                        "display_clearance_mm": 0.2, "part_clearance_mm": 0.2},
+    "openings": {"clearance_mm": 0.3},
+}
+
+
+def part(ref, side, box, h, edges=None):
+    t = 1.046
+    z = [0.0, h] if side == "front" else [round(-t - h, 4), -t]
+    return {"ref": ref, "side": side, "box": box, "height": h, "z": z, "edges": edges or {}}
+
+
+FACTS = {
+    "board": {"outline": [-29.55, -45.8, 29.55, 45.8], "thickness": 1.046},
+    "holes": [{"ref": "H3", "at": [-26.8, -27.0], "drill": 2.2}],
+    "parts": [part("C1", "back", [0, 0, 1, 1], 1.0),                    # under the pocket, 1.0 mm: clear
+              part("L1", "back", [10, 10, 14, 14], 2.1),                # 2.1 mm in the pocket: relieved
+              part("H3", "front", [-28.2, -28.4, -25.4, -25.6], 0.0),
+              part("J1", "back", [-5, -45.795, 5, -36.6], 3.3, {"bottom": 0.005})],
+}
+FACTS["edge_parts"] = [p for p in FACTS["parts"] if p["edges"]]
+FACTS["display"] = [-27.23, -39.97, 27.23, 42.97]
+
+
+class Planes(unittest.TestCase):
+    def test_stack(self):
+        P = plan.planes(ENV)
+        self.assertEqual(P["lens-oca"], (12.5, 11.6))
+        self.assertEqual(P["display-gap"], (6.1, 4.8))
+        self.assertEqual(P["pocket-floor"], (2.1, 1.7))
+        self.assertEqual(P["back"], -12.5)
+
+
+class Plan(unittest.TestCase):
+    def setUp(self):
+        self.p = plan.plan(CORE, ENV, FACTS)
+        self.f = {f["id"]: f for f in self.p["features"]}
+
+    def test_board_planes(self):
+        self.assertEqual(self.p["board"], {"front": 4.8, "back": 3.754, "outline": FACTS["board"]["outline"]})
+
+    def test_order(self):
+        ids = [f["id"] for f in self.p["features"]]
+        self.assertEqual(ids[:2], ["shell", "cavity"])
+        self.assertLess(ids.index("floor"), ids.index("relief-L1"))
+
+    def test_boss_and_ribs(self):
+        b = self.f["boss-H3"]
+        self.assertEqual((b["at"], b["r"], b["z"]), ([-26.8, -27.0], 2.5, [1.7, 3.754]))
+        self.assertIn("rib-H3-side", self.f)
+        self.assertNotIn("rib-H3-end", self.f)           # inside the floor's y range
+
+    def test_relief_only_where_needed(self):
+        self.assertIn("relief-L1", self.f)
+        self.assertNotIn("relief-C1", self.f)
+
+    def test_opening(self):
+        o = self.f["opening-J1-bottom"]
+        self.assertEqual(o["box"][0], -5.3)
+        self.assertEqual(o["z"], [round(4.8 - 1.046 - 3.3 - 0.3, 4), round(4.8 - 1.046 + 0.3, 4)])
+
+    def test_no_columns_built(self):
+        self.assertFalse([f for f in self.f if f.startswith("column-")])
+        self.assertEqual(self.p["board_corner_relief"], [])
+        self.assertEqual(self.p["board_outline"]["notches"], [])
+        self.assertEqual(self.p["board_outline"]["corner_radius"], 3.3)
+
+    def test_column_search_recorded(self):
+        s = {c["column"]: c for c in self.p["column_search"]}
+        self.assertEqual(sorted(s), ["column-BL", "column-BR", "column-TL", "column-TR"])
+        self.assertEqual(s["column-TR"]["chosen"], [27.95, 44.97])     # 42.97 + 0.2 + 1.8: the display's top edge
+
+    def test_column_slides_past_a_part(self):
+        facts = copy.deepcopy(FACTS)
+        facts["parts"].append(part("U9", "back", [26.0, 43.0, 29.0, 46.0], 1.0))
+        s = {c["column"]: c for c in plan.plan(CORE, ENV, facts)["column_search"]}["column-TR"]
+        self.assertEqual(s["candidates"][0]["met"], ["U9"])
+        self.assertLessEqual(s["chosen"][0], 26.0 - 1.8 - 0.2)
+
+    def test_anchors(self):
+        a = self.p["faceplate_anchors"]
+        self.assertEqual([(x["hole"], x["od"], x["z"]) for x in a], [("H3", 4.6, [4.8, 6.1])])
+
+    def test_deterministic(self):
+        self.assertEqual(plan.dumps(self.p), plan.dumps(plan.plan(CORE, ENV, FACTS)))
+
+
+class Check(unittest.TestCase):
+    def setUp(self):
+        self.p = plan.plan(CORE, ENV, FACTS)
+        self.rows = check.check(self.p, FACTS)
+
+    def verdict(self, obj, feat):
+        return [r[3] for r in self.rows if r[0] == obj and r[1] == feat]
+
+    def test_contains(self):
+        rr = {"kind": "rrect", "size": [10, 10], "radius": 2, "z": [0, 1]}
+        self.assertTrue(check.contains(rr, 0, 0, 0.5))
+        self.assertFalse(check.contains(rr, 4.9, 4.9, 0.5))     # outside the rounded corner
+        self.assertTrue(check.contains(rr, 4.9, 0, 0.5))
+
+    def test_relieved_part_passes(self):
+        self.assertEqual(self.verdict("L1", "floor"), [])
+
+    def test_hole_part_passes(self):
+        self.assertNotIn("fail", [r[3] for r in self.rows if r[0] == "H3"])
+
+    def test_board_rows(self):
+        self.assertEqual(self.verdict("board", "walls"), ["pass"])
+        self.assertEqual(self.verdict("parts", "board outline"), ["pass"])
+
+    def test_anchor_rows(self):
+        self.assertEqual(self.verdict("H3", "faceplate standoff"), ["pass"])
+        self.assertEqual(self.verdict("H3", "screw access from the back"), ["pass"])
+        facts = copy.deepcopy(FACTS)
+        facts["parts"].append(part("Q1", "back", [-27.5, -26.0, -26.0, -24.0], 3.0))
+        facts["parts"].append(part("Q2", "front", [-25.0, -27.5, -24.0, -26.5], 0.5))
+        rows = check.check(plan.plan(CORE, ENV, facts), facts)
+        self.assertIn(("H3", "screw access from the back", 0.0, "fail", "blocked by Q1"), rows)
+        self.assertIn(("H3", "faceplate standoff", 0.0, "fail", "meets Q2"), rows)
+
+    def test_floor_hits_tall_part_without_relief(self):
+        core = copy.deepcopy(CORE)
+        core["floor"]["relief_clearance_mm"] = 0.3
+        p = plan.plan(core, ENV, FACTS)
+        p["features"] = [f for f in p["features"] if f["id"] != "relief-L1"]
+        rows = check.check(p, FACTS)
+        self.assertIn("fail", [r[3] for r in rows if r[0] == "L1" and r[1] == "floor"])
+
+    def test_battery_layer(self):
+        pocket = CORE["floor"]["pocket"]
+        rows = check.check(self.p, FACTS, 2.2, pocket, ["J9"], [])
+        l1 = [r for r in rows if r[0] == "L1" and r[1] == "battery layer"]
+        self.assertEqual(l1[0][2], 0.046)                           # 3.754 - 2.1 = 1.654 vs the floor's 1.7
+        self.assertEqual(l1[0][3], "fail")
+        rows = check.check(self.p, FACTS, 2.2, pocket, ["J9"], ["L1"])
+        self.assertEqual([r[3] for r in rows if r[0] == "L1" and r[1] == "battery layer"], ["pass"])
+
+    def test_opening_holds_part(self):
+        self.assertEqual(self.verdict("J1", "opening-J1-bottom"), ["pass"])
+
+
+if __name__ == "__main__":
+    unittest.main()

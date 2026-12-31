@@ -1,0 +1,107 @@
+# The T1 case core: only the values the case decides. Everything else is read at run time from its owner:
+# the body and the thickness stack from product/records/envelope.toml, what the board needs from
+# product/docs/specs/case-board-interface.md (CB rows, the values copied here cite their row), and the board's geometry from
+# the board export (board/export/t1-main-board.facts.json).
+#
+# Every value carries a status: "decided" (a source fixes it) or "provisional" (the case chose it so the checks pass;
+# the owner reviews it, docs/specs/core.md lists them). Frame: CASE-012, origin at the device centre, +y towards the
+# top wall, +z towards the faceplate, millimetres.
+
+schema = "opendap.case-core/v1"
+
+[sources]
+envelope = "product/records/envelope.toml"
+faceplate_interface = "interfaces/faceplate/interface.toml"
+board_facts = "board/export/t1-main-board.facts.json"
+
+# Plan-view outline of the body: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
+# comfortable corner radii"; it states no value).
+[shell]
+corner_radius_mm = 5.0
+corner_radius_status = "provisional"
+edge_radius_mm = 0.8
+edge_radius_status = "provisional"
+edge_radius_note = "front and back outer edges; below the 1.2 mm wall so the fillet leaves wall material"
+
+# The board seats on four bosses at its holes (CB-09), its back face on the boss tops; the faceplate's screws through
+# the bosses clamp it ([faceplate_mount]).
+# The 2.2 mm hole is ISO 273's fine clearance hole for M2 (fine 2.2, medium 2.4, coarse 2.6; M1.6: 1.7, 1.8, 2.0).
+[board_mount]
+screw = "M2"
+screw_status = "decided"
+screw_source = "CB-09 hole 2.2 mm = ISO 273 fine series clearance for M2"
+boss_od_mm = 5.0
+boss_od_status = "provisional"
+bore_mm = 2.4
+bore_status = "decided"
+bore_source = "ISO 273 medium series clearance for M2 (the screw passes through to the faceplate)"
+rib_mm = 1.2
+rib_status = "provisional"
+rib_note = "ribs tie each boss to the nearest walls, as thick as the wall"
+
+# The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),
+# fused to the side walls; the reliefs and strips of CB-06 to CB-08 are cut from it (their volumes are the CB rows').
+[floor]
+pocket = [-25.65, -28.55, 25.65, 38.55]
+pocket_source = "CB-04"
+relief_clearance_mm = 0.3
+relief_clearance_status = "provisional"
+# The battery contacts stand in the pocket-floor window by design (PCB-Z-01 exception, free height 3.3 mm, PCB-L-05):
+# the pack meets them. Any other back part that reaches past the floor into the battery layer fails the check.
+battery_contacts = ["J701", "J702", "J703", "J704", "J705", "J706"]
+battery_contacts_source = "PCB-Z-01, PCB-L-05 (board placement: the six spring contacts in the window)"
+# The pack keeps out of these parts' volumes (CB-06: the 4.4 mm jack J4001, 6.5 mm above the board's back).
+pack_reliefs = ["J4001"]
+pack_reliefs_source = "CB-06"
+
+# The speaker shelf (CB-05): the floor's plane, over the shelf footprint, with a window at each spring-contact pad.
+[shelf]
+footprint = [6.0, -45.0, 21.0, -34.0]
+footprint_source = "CB-05"
+pads = [[10.5, -39.5], [16.5, -39.5]]
+pads_source = "CB-05: TP5501, TP5502"
+pad_window_mm = 2.5
+pad_window_status = "provisional"
+
+# The faceplate is held through the board's four mounting holes: one M2 screw per hole from the back, through the
+# case boss and the board, into a thread the faceplate brings to the board's front face (CASE-024: the faceplate and
+# the board screwed in place; the board is located by the bosses and clamped between them and the faceplate). The
+# faceplate's part at each anchor stays within standoff_od on the board's front, where PCB-H-01 keeps every courtyard
+# 1.4 mm from the hole edge, and within the display gap's 1.3 mm.
+#
+# Corner columns through the board were evaluated first and are kept in the plan as a matrix (column_search): every
+# position along the top and bottom bands meets a hole's keep-out or a board part, so none is built.
+[faceplate_mount]
+anchors = "board_holes"
+anchors_status = "provisional"
+screw = "M2"
+screw_status = "decided"
+screw_source = "CB-09 hole 2.2 mm = ISO 273 fine series clearance for M2"
+standoff_od_mm = 4.6
+standoff_od_status = "provisional"
+standoff_note = "PCB-H-01: 2.2 mm hole + 2 x 1.4 mm = 5.0 mm free of courtyards; 0.2 mm left each side"
+access_radius_mm = 2.2
+access_radius_status = "provisional"
+access_note = "a screwdriver's path from the back to each boss, M2 pan head 4.0 mm (ISO 7045 dk) plus 0.2"
+columns = []
+column_candidates = ["TL", "TR", "BL", "BR"]
+column_od_mm = 3.6
+column_inset_mm = 2.1
+search_step_mm = 0.25
+search_slide_mm = 20.0
+display_clearance_mm = 0.2
+part_clearance_mm = 0.2
+search_note = "evaluated, not built: each column starts at its corner and slides along its end wall towards the centre until it clears the display footprint, every board part and the cavity"
+
+# Openings in the walls for the edge parts the board facts list: the part's box projected on its wall, grown by the
+# clearance (ISO 2768-m on the case, CB-03).
+[openings]
+clearance_mm = 0.3
+clearance_status = "provisional"
+
+# The export's mass uses this density. CASE-020: the first cases are PC or ABS; the denser of the two is taken so the
+# mass errs high. The value is a typical one, not a grade's data sheet.
+[material]
+density_g_cm3 = 1.20
+density_status = "provisional"
+density_note = "UNVERIFIED: no grade chosen; replace with the chosen grade's data sheet value"

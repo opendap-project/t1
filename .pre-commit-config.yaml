@@ -55,6 +55,25 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/docs/requirements/
+      - id: case-core-tests
+        name: case core planner and checks tests (unittest)
+        entry: python3 -m unittest discover -s case/core/cad/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^case/core/
+      - id: case-core-checks-current
+        # The plan checks only (no FreeCAD): the STEP and its interference rows come from build.py at a case change.
+        name: case core checks current (build.py --check)
+        entry: python3 case/core/cad/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(case/core/|product/records/envelope\.toml$|board/export/|interfaces/faceplate/interface\.toml$)
+      - id: case-export-valid
+        name: case export follows the component export contract (odw component validate)
+        entry: odw component validate case/export
+        language: system
+        pass_filenames: false
+        files: ^case/export/
       - id: requirements-current-case
         name: case requirements README rendered (odw req render --check)
         entry: odw req render case/docs/requirements/requirements.toml --check

@@ -1,10 +1,13 @@
 # Mechanics
 
-Tool: [FreeCAD](https://www.freecad.org) 1.1.
+The case core is generated from data with [FreeCAD](https://www.freecad.org) 1.1, run headless; nothing in it is drawn by hand. The [case core spec](../docs/specs/core.md) describes it.
 
 ## Layout
 
-- `<part>/`: one folder per part, holding `<part>.FCStd`.
-- `<part>/exports/`: STEP (and STL where the part is printed) exported from FreeCAD, committed so the part can be used without FreeCAD.
-
-`.FCStd` files are binary archives; git stores them whole. FreeCAD backups (`*.FCBak`, `*.FCStd1`) are not committed.
+- `core.toml`: the values the case decides, each with its status (decided or provisional) and its source. Everything else is read at run time from its owner (the envelope record, the board export, the faceplate interface).
+- `cad/plan.py`: the features as data, in build order (plain Python).
+- `cad/check.py`: the checks of the plan against the board facts (plain Python).
+- `cad/freecad_write.py`: builds the solid from the plan (run by freecadcmd).
+- `cad/build.py`: runs them, writes `case/export/` and `cad/checks.md`, and runs `odw mech interfere` against the board's STEP; `--check` compares `cad/checks.md` with the data without FreeCAD.
+- `cad/tests/`: the planner's and the checks' tests (`python3 -m unittest discover tests` from `cad/`).
+- `cad/checks.md`: the evaluation matrices (generated).

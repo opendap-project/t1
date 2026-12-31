@@ -251,6 +251,66 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at_mm",
+            "screw",
+            "screw_from",
+            "standoff_od_mm",
+            "z_mm",
+            "status",
+            "source"
+          ],
+          "description": "The faceplate's anchors: screw centres in the T1 coordinate system, mm, the screw, the side it is driven from, and the faceplate's standoffs (outer diameter, z range in the CASE-012 frame)",
+          "properties": {
+            "at_mm": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "screw": {
+              "type": "string",
+              "minLength": 1
+            },
+            "screw_from": {
+              "enum": [
+                "back",
+                "front"
+              ]
+            },
+            "standoff_od_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "z_mm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "status": {
+              "enum": [
+                "defined",
+                "provisional"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "display": {
           "type": "object",
           "additionalProperties": false,

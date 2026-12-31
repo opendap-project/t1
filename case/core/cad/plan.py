@@ -114,7 +114,8 @@ def plan(core, env, facts):
         feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(br),
                       "z": [floor_bot, board_back], "hole": h["ref"]})
         feats.append({"id": "boss-%s-hole" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
-                      "r": _r(bm["bore_mm"] / 2), "z": [floor_bot, board_back], "hole": h["ref"]})
+                      "r": _r((bm["datum_bore_mm"] if h["ref"] in bm.get("datum_holes", []) else bm["bore_mm"]) / 2),
+                      "z": [floor_bot, board_back], "hole": h["ref"]})
         t = bm["rib_mm"] / 2
         sx = hx if x > 0 else -hx
         sy = hy if y > 0 else -hy

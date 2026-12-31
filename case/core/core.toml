@@ -34,6 +34,12 @@ boss_od_status = "provisional"
 bore_mm = 2.4
 bore_status = "decided"
 bore_source = "ISO 273 medium series clearance for M2 (the screw passes through to the faceplate)"
+# The board's in-plane datums: the two bottom bosses take the screw closer, so the screws locate the board for the
+# speaker box's spring pins (board ADR 0035 stack-up). M2's major diameter is 2.0 mm at most (ISO 68-1), so 2.1 mm
+# passes it with 0.05 a side; the top two keep the medium bore and absorb the hole spacing.
+datum_holes = ["H3", "H4"]
+datum_bore_mm = 2.1
+datum_bore_status = "provisional"
 rib_mm = 1.2
 rib_status = "provisional"
 rib_note = "ribs tie each boss to the nearest walls, as thick as the wall"
@@ -105,6 +111,13 @@ search_note = "evaluated, not built: each column starts at its corner and slides
 [openings]
 clearance_mm = 0.3
 clearance_status = "provisional"
+# Design for manufacturing at both scales and the ingress target (IP65 aimed at from day zero, never a blocker), per
+# kind of opening (assessment, provisional). A wall with any opening needs one side action in the core's mould.
+dfm = [{ kind = "USB-C", refs = ["J4601"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "none: the receptacle is on the board", ingress = "a sealed (IP-rated) receptacle with a gasket to the wall's inner face; the board's part choice" },
+       { kind = "audio jack", refs = ["J3401", "J4001"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "none: the jacks are on the board", ingress = "sealed jacks, or a gasket ring between each jack's front and the wall; the board's part choice" },
+       { kind = "microSD", refs = ["J6201"], tooling_low = "machined or printed with the core", tooling_high = "the top wall's side action", assembly = "none", ingress = "a push-push socket does not seal: a plug or door over the slot, or the slot inside a sealed cover" },
+       { kind = "side button", refs = ["SW6901", "SW6902", "SW6903", "SW6904"], tooling_low = "machined or printed with the core", tooling_high = "the left and right walls' side actions", assembly = "button caps placed in the openings by hand (low) or fixture (high)", ingress = "an elastomer seal between each cap and the wall, or sealed switches; the board's part choice" },
+       { kind = "speaker port", refs = ["speaker"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "membrane on the wall's inner face, the speaker box's gasket over it", ingress = "IP-rated acoustic membrane on a 1 mm land (board ADR 0035)" }]
 
 # The export's mass uses this density. CASE-020: the first cases are PC or ABS; the denser of the two is taken so the
 # mass errs high. The value is a typical one, not a grade's data sheet.

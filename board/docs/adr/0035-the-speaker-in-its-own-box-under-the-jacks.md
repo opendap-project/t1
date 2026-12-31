@@ -52,10 +52,10 @@
      - box tower ± 0.10;
      - total ± 0.40 worst case, ± 0.20 RSS. The spring pins' working range covers at least ± 0.40 about nominal.
    - In plane:
-     - the board on its screws ± 0.30 (2.2 mm holes on M2 in 2.4 mm bores);
+     - the board on its screws in the two bottom bosses ± 0.15 (2.2 mm holes on M2, in the case's 2.1 mm datum bores, CB-09);
      - the box in the core ± 0.10;
-     - the contact in the box ± 0.10;
-     - total ± 0.50 worst case, ± 0.33 RSS. With a 0.6 mm pad half-width, the case's datums locate the board more tightly than its screws do, so that a contact tip of 0.4 mm stays on the pad at worst case.
+     - the pin in the box ± 0.10;
+     - total ± 0.35 worst case, ± 0.21 RSS, inside the pads' 0.6 mm half-width.
 4. **The amplifier's gain strap goes from 3 dB to 6 dB**, so the MAX98357A reaches 2.48 Vrms at full scale (0.77 W into 8 Ω at 1 % THD from 3.7 V).
 5. **Fallback:** the CMS-181325-078L100B-67 in the same box, with leads to a machine-placed JST BM02B-SRSS-TB header beside the pads. Plugging it is a manual step at both scales.
 6. **PCB-Z-09 is withdrawn.** The bottom band keeps the 14.2 mm of PCB-Z-02. The speaker takes no board area beyond its two pads, and the shelf's 1.5 mm limit ends.

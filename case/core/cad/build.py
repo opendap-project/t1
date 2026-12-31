@@ -84,7 +84,30 @@ def matrices(core, p, facts):
     out += hatroute.sweep_table(hatroute.sweep(core, p, facts))
     out += hat_candidates(core, p, facts)
     out += speaker_homes(core, p, facts)
+    out += openings_dfm(core, p)
     return out, rows
+
+
+def openings_dfm(core, p):
+    """Each wall opening of the plan, with design for manufacturing at both scales and the ingress target."""
+    kinds = core["openings"]["dfm"]
+    by_ref = {r: k for k in kinds for r in k["refs"]}
+    rows = [(f["part"], f["edge"], f["box"], f["z"]) for f in p["features"] if f["id"].startswith("opening-")]
+    if "speaker" in core:
+        sl = core["speaker"]["slit"]
+        rows.append(("speaker", "bottom", [sl["x"][0], None, sl["x"][1], None], sl["z"]))
+    walls = sorted({e for _, e, _, _ in rows})
+    out = ["", "## Wall openings: design for manufacturing and ingress", "",
+           "One row per opening; IP65 is aimed at, never a blocker. %d walls carry openings, so the core's mould needs "
+           "%d side actions at high scale (%s)." % (len(walls), len(walls), ", ".join(walls)), "",
+           "| Opening | Wall | Span (mm) | z (mm) | Tooling, low scale | Tooling, high scale | Assembly | Ingress |",
+           "|---|---|---|---|---|---|---|---|"]
+    for ref, edge, b, z in rows:
+        k = by_ref[ref]
+        span = "x %.2f to %.2f" % (b[0], b[2]) if edge in ("top", "bottom") else "y %.2f to %.2f" % (b[1], b[3])
+        out.append("| %s (%s) | %s | %s | %.2f to %.2f | %s | %s | %s | %s |" % (
+            ref, k["kind"], edge, span, z[0], z[1], k["tooling_low"], k["tooling_high"], k["assembly"], k["ingress"]))
+    return out
 
 
 def speaker_homes(core, p, facts):
@@ -158,9 +181,23 @@ def name_item(bb, facts, front):
     return best[1] if best else "?"
 
 
+def step_stale(facts):
+    """The refusal when the board's STEP is not the current board's: the facts carry the board file's sha256 the
+    STEP was exported from (step.board_sha256) and the board's own (source.sha256). None when they agree."""
+    made, now = facts["step"].get("board_sha256"), facts["source"]["sha256"]
+    if made == now:
+        return None
+    return ("Not run: the board's STEP was exported from board %s, the board is now %s. A STEP older than the board "
+            "is refused; regenerate it with `board/hardware/main-board/pcb/export.py --step` (at a tagged state)."
+            % ((made or "unknown")[:12], now[:12]))
+
+
 def interfere(step, p, facts, tmp):
     """odw mech interfere: the core's STEP against the board's, placed so the models' back seat (the board export's
     step.seat_z.back) lies on the boss tops, the board's back face."""
+    stale = step_stale(facts)
+    if stale:
+        return [stale]
     odw = shutil.which("odw")
     if not odw:
         return ["odw not found: the STEP interference check did not run."]

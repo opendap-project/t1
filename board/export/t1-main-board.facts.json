@@ -23548,6 +23548,7 @@
  },
  "step": {
   "back_face_z": -0.055,
+  "board_sha256": "2661d472197fcdf4a7b29eb18cb39a0db4d75c4afc6906671fd3873161c55151",
   "body_z": [
    0.0,
    0.936

@@ -82,7 +82,19 @@ def committed_version():
     return None
 
 
-def facts():
+def step_source(stepping):
+    """The board file's sha256 the committed STEP was exported from: the board's own when this run writes the STEP,
+    otherwise the one the committed facts carry (the STEP is regenerated only at tagged states, so a reader compares
+    it with the facts' source and refuses a STEP older than the board)."""
+    if stepping:
+        return sha256(PCB)
+    try:
+        return json.load(open(os.path.join(EXPORT, FACTS)))["step"].get("board_sha256")
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def facts(stepping=False):
     with tempfile.TemporaryDirectory() as tmp:
         raw = os.path.join(tmp, "raw.json")
         r = subprocess.run([KICAD_PY, os.path.join(HERE, "export_read.py"), PCB, raw],
@@ -94,7 +106,9 @@ def facts():
     data["outer"] = outer_layers(open(PCB).read())
     for f in data["footprints"]:
         f["height"], f["height_source"] = part_height(f)
-    return ef.dumps(ef.document(data, sha256(PCB)))
+    doc = ef.document(data, sha256(PCB))
+    doc["step"]["board_sha256"] = step_source(stepping)
+    return ef.dumps(doc)
 
 
 def outer_layers(text):
@@ -139,7 +153,7 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="exit 1 when the committed facts are stale")
     ap.add_argument("--version", help="the t1 release tag this export is committed with")
     a = ap.parse_args(argv)
-    text = facts()
+    text = facts(stepping=a.step and not a.check)
     path = os.path.join(EXPORT, FACTS)
     if a.check:
         if not os.path.exists(path) or open(path).read() != text:

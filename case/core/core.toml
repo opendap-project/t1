@@ -140,11 +140,11 @@ speaker_height_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 1
 # module may move anywhere it serves best (maintainers, 2026-12-31); the outline is the chosen part's (board ADR 0035),
 # at its maximum. Values marked provisional are the search's assumptions, not decisions.
 [speaker_search]
-outline_mm = [20.0, 14.0, 3.7]
+outline_mm = [20.0, 14.0, 4.0]
 outline_tol_mm = 0.2
-outline_source = "Same Sky CMS-20143-158 data sheet (board ADR 0035): 20 x 14 x 3.7 mm; tolerance UNVERIFIED, 0.2 mm assumed"
+outline_source = "Same Sky CMS-20143-158X data sheet (12/01/2025) p. 2, the S variant (spring contacts): 20 +-0.2 x 14 +-0.2 x 4.0 +-0.15 mm"
 rated_box_cc = 1.0
-rated_box_source = "CMS-20143-158 data sheet: rated in a 1 cc box"
+rated_box_source = "CMS-20143-158X data sheet p. 1: 105 dB at 4.0 Vrms / 10 cm in a 1 cc box"
 gasket_mm = 0.3
 wall_mm = 0.8
 clearance_mm = 0.2
@@ -187,9 +187,9 @@ contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_p
 # end carries the box's two contacts up to the board's pads (TP5501, TP5502). The values are speakerhomes.py's home
 # for the chosen part ([speaker_search]); a test keeps them equal.
 [speaker]
-box = [-27.55, -46.0, -10.55, 1.25, -28.75, -3.05]
-speaker = [-26.25, -46.0, -9.0, -6.05, -31.8, -4.6]
-back_volume_cc = 1.378
+box = [-27.55, -46.0, -10.55, 1.25, -28.75, -3.0]
+speaker = [-26.25, -46.0, -9.0, -6.05, -31.8, -4.3]
+back_volume_cc = 1.314
 slit = { x = [-24.15, -8.15], z = [-9.0, -8.5], status = "provisional: length; height is the front gap" }
 membrane_land_mm = 1.0
 tower = [-4.9, -36.2, -1.2, -35.0]

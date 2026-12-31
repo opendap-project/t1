@@ -24,27 +24,33 @@
 - The speaker's contacts and the class-D output stay out of the AUDIO_ANALOG rule area (x < −6.2, y < −14), so no speaker current runs beside the headphone path (T1-040). Bare back-side board outside it lies within reach of the box, beside the USB-C.
 - Speakers that fit the home with a rating in a 1 cm³ box:
   - CMS-181325-078L100B-67: 18 × 13 × 2.5 mm, leads to a 2-pin JST SH plug, 2.0 dB over the shelf's CMS-151125.
-  - CMS-20143-158: 20 × 14 × 3.7 mm, its own spring contacts, 9.8 dB over the CMS-151125 at the amplifier's full scale.
+  - CMS-20143-158S: 20 × 14 × 4.0 mm, its own spring contacts on its back face, 9.8 dB over the CMS-151125 at the amplifier's full scale.
 
 ## Decision
 
-1. **The speaker is a Same Sky CMS-20143-158 in the T1 speaker box**, a separate case part clipped into the case core at the bottom-left corner, under the jacks (BOM line 33 changes).
+1. **The speaker is a Same Sky CMS-20143-158S (the spring-contact variant) in the T1 speaker box**, a separate case part clipped into the case core at the bottom-left corner, under the jacks (BOM line 33 changes).
    - The speaker lies flat with its front down, over a 0.5 mm front gap ducted to a slit through the bottom wall.
-   - The speaker occupies x −26.25 to −6.05, y −46.0 to −31.8, z −9.0 to −4.6 (CASE-012 frame), front gap included.
-   - The box envelope is x −27.55 to 1.25, y −46.0 to −28.75, z −10.55 to −3.05. Its back chamber runs right under the USB-C and gives **1.38 cm³** against the data sheet's 1 cm³ rating box.
+   - The speaker occupies x −26.25 to −6.05, y −46.0 to −31.8, z −9.0 to −4.3 (CASE-012 frame), front gap included.
+   - The box envelope is x −27.55 to 1.25, y −46.0 to −28.75, z −10.55 to −3.0. Its back chamber runs right under the USB-C and gives **1.31 cm³** against the data sheet's 1 cm³ rating box, less the module board's own volume (below).
    - The box has its own floor and walls: no back cover or HAT case closes or seals it.
-2. **Contacts: springs, no cable.** The speaker's own springs press on two contacts in the box. A tower at the box's right end carries those contacts up as springs to two board pads:
+2. **Contacts: springs, no cable, no solder at case assembly.** The box carries a small rigid module board (ENIG):
+   - The speaker's two springs, along one long edge and 1.6 mm in from it, land on pads on the module board's underside. The data sheet's recommended pads are about 2.7 × 2.3 mm.
+   - The module board holds those pads 4.1 to 4.25 mm from the speaker's front seat: the springs' working position, 4.1 +0.15/−0 mm. The springs' free position is 5.2 ± 0.3 mm, so their travel is 0.65 mm at least.
+   - Two SMT spring pins are reflowed on the module board, at the box's right end. The tower holds them, and their gold tips land on two board pads:
    - TP5501 and TP5502, moved to 1.2 × 1.2 mm at (−4.30, −35.60) and (−1.80, −35.60), outside AUDIO_ANALOG;
    - the pads' courtyards clear J4601 and D701;
    - the MAX98357A's outputs run to them as a coupled pair of about 17 mm on the back, inside the power zone.
-   The contact chain has two interfaces in series, each gold on both mating faces. The box design states each contact's material, plating, force at minimum and maximum travel, and the stack-up below. A single interface (the speaker's springs reaching the board) is taken if a later layout allows it.
+   The contact chain has two interfaces in series, each gold on both mating faces: the speaker's springs on the module board, and the spring pins on the board. A single interface is not possible here. The speaker's springs are 18 mm apart along its long edge, so one of them would land inside AUDIO_ANALOG.
+   - The spring pins' working height is the board's back face (3.754) less the module board's top, about 7.2 mm with the module board on the speaker. The pin part, its force over travel and its plating are chosen with the box.
+   - The speaker springs' force and plating are not on the data sheet: **UNVERIFIED** until the maker's application data is obtained.
 3. **Stack-up to the 1.2 mm pads (provisional):**
-   - Along z:
+   - The speaker's springs: the module board within 4.1 to 4.25 mm of the speaker's front seat, a 0.15 mm window held inside the box (seat and board ledge in one part).
+   - Along z, to the board:
      - board back face 3.754 ± 0.10 mm (board thickness range);
      - board seat on the bosses ± 0.10;
      - box seat in the core ± 0.10;
      - box tower ± 0.10;
-     - total ± 0.40 worst case, ± 0.20 RSS. The board contacts' working range covers at least ± 0.40 about nominal.
+     - total ± 0.40 worst case, ± 0.20 RSS. The spring pins' working range covers at least ± 0.40 about nominal.
    - In plane:
      - the board on its screws ± 0.30 (2.2 mm holes on M2 in 2.4 mm bores);
      - the box in the core ± 0.10;
@@ -60,7 +66,7 @@
 
   | Item | Low scale (prototype, small batches) | High scale (production) |
   |---|---|---|
-  | Speaker box | Printed or machined body; off-the-shelf spring contacts pressed in | Moulded body with insert-moulded stamped contacts |
+  | Speaker box | Machined body (the 0.15 mm spring window needs ± 0.05 mm per feature; a printed body is a yield risk); module board with reflowed spring pins | Moulded body; the same module board, machine assembled |
   | Bottom-wall slit | Machined or printed with the core | One side action in the core's mould |
   | Assembly | Speaker dropped into the box, box clipped into the core; front gasket placed by hand | Same steps by fixture; die-cut gasket and membrane |
   | Yield risk | Spring contact on the 1.2 mm pads (stack-up above); front gasket compression | Same; the contacts' plating and force checked at incoming inspection |
@@ -74,8 +80,8 @@
   - the IMU: about 53 mm.
 - **The HAT receptacle** moves to x 16.95, y −31.30 in the board placement. That move, and the pre-rail parts its fold displaces (C2817, C2818, C2819, C806, L2802), are the board placement's work.
 - **Open until the box is designed:**
-  - the CMS-20143-158's spring positions, travel and force (data sheet);
-  - the box's contact part;
+  - the speaker springs' force and plating (not on the data sheet);
+  - the spring pin part and the module board's layout;
   - its clips into the core;
   - its front gasket.
   The case core builds the slit now and holds the box's envelope free.

@@ -1,6 +1,7 @@
 # ADR 0006: Body at the T1-031 maximum, 62.5 × 95.0 × 25.0 mm
 
-- **Status:** Accepted (2026-10-27). Supersedes [ADR 0003](0003-tentative-body-size.md).
+- **Status:** Accepted (2026-10-27).
+- **Supersedes:** [ADR 0003](0003-tentative-body-size.md)
 - **Date:** 2026-10-27
 - **Basis:** T1-031 (the body may grow to the maximum when needed) and the main board's area result below; T1-040 (no audio part is changed to save area before it is measured); the should features stay on every model.
 

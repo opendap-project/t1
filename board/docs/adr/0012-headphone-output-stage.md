@@ -1,8 +1,10 @@
 # ADR 0012: Headphone output stage
 
-- **Status:** Accepted; its rail items are superseded by [ADR 0015](0015-amplifier-rails-from-vsys.md).
+- **Status:** Accepted
 - **Date:** 2026-10-22
-- **Note (2026-10-24):** the superseded items are those [ADR 0015](0015-amplifier-rails-from-vsys.md) names: the "±6 V amplifier rails" decision and the "Interim battery" and "Inverter margin" conditions. The interim pack itself was removed by [ADR 0014](0014-two-cell-battery.md) (items 3–4).
+- **Amends:** [ADR 0009](0009-bom-v1-decisions.md): the headphone amplifier rails
+- **Amended by:** [ADR 0014](0014-two-cell-battery.md) (2026-10-22): the interim pack is removed (items 3–4); [ADR 0015](0015-amplifier-rails-from-vsys.md) (2026-10-22): the "±6 V amplifier rails" decision and the "Interim battery" and "Inverter margin" conditions; the rest stands.
+- **Notes:** (2026-10-22) The 11 % autonomy drop below is the battery-life model's. The more conservative power-tree budget gives 7.1–10.1 h on the Adafruit 328 (BOM v1.2: 7.6–11.1 h): its pessimistic end is below the T1-039 8 h warning, above the 6 h red line. The OPA1622 quiescent current is the largest audio term; powering the amplifier stage down when playback is paused, and measuring the SoC (the largest uncertainty), are the levers (power tree §4.9).
 
 ## Context
 
@@ -24,5 +26,5 @@ The BOM v1.2 output stage (four OPA1622 at ±5 V) delivers ≈ 125 mW single-end
 ## Consequences
 
 - BRD-022 is amended (four → six OPA1622). BOM v1.3 carries the parts, rails and passives.
-- Autonomy: the core single-ended session drops about 11 % in the battery-life model (12.8 → 11.4 h on the Adafruit 328; 16.3 → 14.6 h on a 105060-class pack). The more conservative power-tree budget gives 7.1–10.1 h on the Adafruit 328 (v1.2: 7.6–11.1 h): its pessimistic end is below the T1-039 8 h warning, above the 6 h red line. The OPA1622 quiescent current is the largest audio term; powering the amplifier stage down when playback is paused, and measuring the SoC (the largest uncertainty), are the levers (power tree §4.9).
+- Autonomy: the core single-ended session drops about 11 % (12.8 → 11.4 h on the Adafruit 328; 16.3 → 14.6 h on a 105060-class pack), above the T1-039 warning threshold.
 - Board area: about +80–110 mm².

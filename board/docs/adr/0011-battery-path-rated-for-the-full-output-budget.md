@@ -1,6 +1,7 @@
 # ADR 0011: Battery path rated for the full output budget
 
-- **Status:** Superseded by [ADR 0014](0014-two-cell-battery.md) (2026-10-22). Previously: Accepted (2026-10-22), superseding [ADR 0007](0007-off-the-shelf-battery.md).
+- **Status:** Superseded by [ADR 0014](0014-two-cell-battery.md) (2026-10-22).
+- **Supersedes:** [ADR 0007](0007-off-the-shelf-battery.md); the Adafruit 328 stays as the interim prototype pack until a pack meeting these criteria is selected.
 - **Date:** 2026-10-22
 
 ## Context
@@ -29,9 +30,3 @@ Against 4.8 A the Adafruit 328 cannot comply at any connection: 4.8 A is 96 % of
 
 - BRD-050 is met only when a pack that meets item 1 is found; until then the output budget on battery stays at the v1.1 figure.
 - If no off-the-shelf pack meets item 1, the maintainers choose between a lower on-battery output budget, a made-to-order pack (against T1-038), or a different charger and cell format.
-
-## Status of the branches (2026-10-22)
-
-- **No off-the-shelf pack meets this ADR**, in 1S or in 2S: no 1S pouch pack in the size class publishes a ≥ 6 A continuous rating, and cylindrical cells do not fit the pocket's thickness.
-- **Branch A is in effect:** the Adafruit 328 with the 1.6 A battery budget (about 0.4 A at 5.1 V for HAT and USB-C output on battery) and the Blackbird OS output ceiling of ADR 0012, shown to the user as a safety limit (T1-045). The board side stays sized for the full 4.8 A budget, so a compliant pack can be fitted without a board change.
-- **Branches B and C need an exception to T1-038** (no made-to-order parts), which is the maintainers' call. If granted, a made-to-order **2S** pack of two ordinary cells (about 1.5 Ah each) is the better form of that exception: it needs no 6 A high-rate cell, and every other 2S part (BQ25798 charger, BQ28Z610 gauge with protection and balancing, pre-regulator to the existing 1S tree) is an off-the-shelf part.

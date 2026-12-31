@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-21
+- **Supersedes:** [ADR 0001](0001-case-composition.md)
 
 ## Context
 

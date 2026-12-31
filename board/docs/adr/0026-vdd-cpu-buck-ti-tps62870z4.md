@@ -1,6 +1,7 @@
 # ADR 0026: vdd_cpu buck: TI TPS62870Z4 for a ±1 % output over temperature
 
-- **Status:** Accepted (2026-10-27). Supersedes [ADR 0023](0023-vdd-cpu-buck-ti-tps62869-restated.md).
+- **Status:** Accepted (2026-10-27).
+- **Supersedes:** [ADR 0023](0023-vdd-cpu-buck-ti-tps62869-restated.md)
 - **Date:** 2026-10-28 (decision taken by the maintainers on 2026-10-27)
 - **Basis:** BRD-010, BRD-049 (must); RK3566 DS 1.1 (p. 51, 1.2 V absolute maximum); mainline `rk3566.dtsi` operating points (read 2026-10-25); TI SLVSGC5E (TPS6287x, January 2023, revised October 2025, sha256 `7d9d4bd016674fa6dc55e655f8f3e81080b486fdf659d6e17e36b997d6e2ce48`); TI SLVSFS3B (TPS62869); Murata SimSurfing DC-bias data (read 2026-10-27 and 2026-10-28); sourcing check (T1-029), 2026-10-28.
 

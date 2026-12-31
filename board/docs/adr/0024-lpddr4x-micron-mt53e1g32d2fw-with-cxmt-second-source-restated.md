@@ -1,6 +1,7 @@
 # ADR 0024: LPDDR4X: Micron MT53E1G32D2FW-046, CXMT CXDB5CBAM-MA-B as second source (restated)
 
-- **Status:** Accepted. Supersedes [ADR 0022](0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md).
+- **Status:** Accepted
+- **Supersedes:** [ADR 0022](0022-lpddr4x-micron-mt53e1g32d2fw-with-cxmt-second-source.md)
 - **Date:** 2026-10-27 (decision taken 2026-10-25)
 - **Why restated:** ADR 0022 cited the parts library's spec sheets, which libs v0.3.0 no longer publishes. This ADR states the same decision with the facts those sheets carried, cited to their sources and to the libs manifest and generator data. The decision is unchanged.
 - **Replaces:** the BOM v1 line 8 choice, Samsung K4UBE3D4AB-MGCL, and its SK hynix H9HCNNNCPMMLXR-NEE alternate

@@ -1,6 +1,7 @@
 # ADR 0015: Amplifier rails sized for the full-scale peak
 
-- **Status:** Accepted. Supersedes the rail items of [ADR 0012](0012-headphone-output-stage.md) (its "±6 V amplifier rails" decision and its "Inverter margin" and "Interim battery" conditions); the rest of ADR 0012 stands.
+- **Status:** Accepted
+- **Amends:** [ADR 0012](0012-headphone-output-stage.md): its "±6 V amplifier rails" decision and its "Inverter margin" and "Interim battery" conditions; the rest of ADR 0012 stands.
 - **Date:** 2026-10-22
 
 ## Context

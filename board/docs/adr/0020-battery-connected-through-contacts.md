@@ -1,6 +1,7 @@
 # ADR 0020: Battery connected through contacts
 
-- **Status:** Accepted. Amends [ADR 0014](0014-two-cell-battery.md) item 1 (battery connector) and item 2 (lead and plug criterion).
+- **Status:** Accepted
+- **Amends:** [ADR 0014](0014-two-cell-battery.md): item 1 (battery connector) and item 2 (lead and plug criterion)
 - **Date:** 2026-10-24
 
 ## Context

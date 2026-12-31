@@ -1,6 +1,9 @@
 # ADR 0014: Two-cell (2S) battery with a made-to-order pack
 
-- **Status:** Accepted. Supersedes [ADR 0011](0011-battery-path-rated-for-the-full-output-budget.md). Item 1 (battery connector) and the lead-and-plug criterion of item 2 amended by [ADR 0020](0020-battery-connected-through-contacts.md) (2026-10-24): the pack connects through contacts.
+- **Status:** Accepted
+- **Supersedes:** [ADR 0011](0011-battery-path-rated-for-the-full-output-budget.md)
+- **Amends:** [ADR 0008](0008-battery-technology-ready-for-lihv.md): the charger, the gauge and the pack; [ADR 0012](0012-headphone-output-stage.md): the interim pack (items 3–4)
+- **Amended by:** [ADR 0020](0020-battery-connected-through-contacts.md) (2026-10-24): item 1 (battery connector) and the lead-and-plug criterion of item 2; the pack connects through contacts.
 - **Date:** 2026-10-22
 
 ## Context

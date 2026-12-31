@@ -1,6 +1,7 @@
 # ADR 0016: Front-side height under the display
 
-- **Status:** Superseded by [ADR 0025](0025-height-zones-in-the-wider-body.md) (2026-10-27; the body grows to 62.5 × 95.0 × 25.0 mm, t1 ADR 0006; the zone heights and the stack are restated unchanged). Previously: Accepted.
+- **Status:** Superseded by [ADR 0025](0025-height-zones-in-the-wider-body.md) (2026-10-27).
+- **Amended by:** [ADR 0027](0027-flying-probe-test-for-prototypes-and-first-runs.md) (2026-10-28): the single-sided-fixture consequence ("flat test pads go on the front … for a single-sided fixture").
 - **Date:** 2026-10-24
 
 ## Context

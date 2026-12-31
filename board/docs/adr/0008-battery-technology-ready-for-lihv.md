@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-22
-- **Note (2026-10-24):** the decision stands ([ADR 0014](0014-two-cell-battery.md) item 2 keeps 4.2 V or LiHV cells), but the parts named below are superseded by ADR 0014 and [BOM v1](../specs/bom.md) v1.5: the charger is the TI BQ25798 (line 39), the gauge the TI BQ28Z610-R1 (line 42), and the pack a quoted 2S pack, a T1-038 exception (line 46). The Adafruit 328 is no longer a T1 pack.
+- **Amended by:** [ADR 0014](0014-two-cell-battery.md) (2026-10-22): the charger, the gauge and the pack named below are replaced ([BOM v1](../specs/bom.md) v1.5: the TI BQ25798 charger, line 39; the TI BQ28Z610-R1 gauge, line 42; a made-to-order 2S pack, a T1-038 exception, line 46), and the Adafruit 328 is no longer a T1 pack; ADR 0014 item 2 keeps 4.2 V or LiHV cells, so this decision stands.
 
 ## Context
 

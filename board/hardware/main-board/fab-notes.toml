@@ -74,6 +74,11 @@ id = "Q14"
 text = "Which lead-free paste and reflow profile will you use? We need the peak between 235 and 245 °C (the SoC allows 245 ± 5 °C), on both passes."
 sources = "RK3566 Hardware Design Guide V1.1.0 p. 99"
 
+[[question]]
+id = "Q15"
+text = "The two datum holes (DH1, round 1.10 mm, and DH2, a 1.10 x 1.80 mm slot along x; NPTH, +-0.05 mm) locate the board in its case on dowel pins. What position tolerance do you hold for an NPTH hole and a routed slot against the copper pattern? We assume +-0.075 mm."
+sources = "case CB-09"
+
 [[note]]
 section = "Board"
 text = "IPC-6012 Class 2."
@@ -109,6 +114,12 @@ section = "Vias"
 text = "Laser microvias: 0.125 mm drill, 0.275 mm land on both levels, stacked and copper-filled L1-L2-L3 and L6-L5-L4."
 sources = "PCB-S-02, PCB-G-03"
 confirm = "Q2"
+
+[[note]]
+section = "Board"
+text = "Datum holes DH1 (1.10 mm round) and DH2 (1.10 x 1.80 mm slot, long axis along x), NPTH, size +-0.05 mm, position +-0.075 mm to the copper pattern (UNVERIFIED): the case locates the board on them. The slot is routed, not drilled as overlapping holes."
+sources = "case CB-09"
+confirm = "Q15"
 
 [[note]]
 section = "Vias"

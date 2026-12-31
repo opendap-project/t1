@@ -69,12 +69,15 @@ def document(raw, sha256):
             "at": list(to_device(f["at"])), "rotation": _r(f["rot"]), "box": box,
             "height": None if h is None else _r(h), "height_source": f["height_source"],
             "z": None if h is None else z_range(f["side"], h, t),
-            "edges": {} if f["ref"].startswith("H") and f["holes"] else edges(box, outline),
+            "edges": {} if f["ref"].startswith(("H", "DH")) and f["holes"] else edges(box, outline),
         }
         parts.append(part)
         for hole in f["holes"]:
-            holes.append({"ref": f["ref"], "at": list(to_device(hole["at"])), "drill": _r(hole["drill"]),
-                          "plated": bool(hole["plated"])})
+            h = {"ref": f["ref"], "at": list(to_device(hole["at"])), "drill": _r(hole["drill"]),
+                 "plated": bool(hole["plated"])}
+            if hole.get("slot"):
+                h["slot"] = [_r(v) for v in hole["slot"]]    # an oblong drill, x and y (a datum slot)
+            holes.append(h)
     return {
         "schema": SCHEMA,
         "source": {"file": raw["board"] + ".kicad_pcb", "sha256": sha256},

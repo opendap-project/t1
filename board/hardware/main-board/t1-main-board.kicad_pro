@@ -5851,10 +5851,6 @@
       },
       {
         "netclass": "ZONE_POWER",
-        "pattern": "*/SPK_GAIN"
-      },
-      {
-        "netclass": "ZONE_POWER",
         "pattern": "*/SPK_LRCK"
       },
       {
@@ -7360,14 +7356,6 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "unconnected-(R5502-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "Net-(R5503-*"
-      },
-      {
-        "netclass": "ZONE_POWER",
-        "pattern": "unconnected-(R5503-*"
       },
       {
         "netclass": "ZONE_POWER",

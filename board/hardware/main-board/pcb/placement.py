@@ -114,14 +114,11 @@ class Placer:
         if h <= g.H_BACK_POCKET:
             return [(-g.HX, -g.HY, g.HX, g.HY)]
         if h <= g.H_BACK_BAND:
-            band = _subtract((-g.HX, -g.HY, g.HX, g.HY), g.POCKET)
-            if h > g.H_SHELF:        # under the speaker shelf: the shelf clearance (PCB-Z-09)
-                band = [p for r in band for p in _subtract(r, g.SPEAKER)]
-            return band
+            return _subtract((-g.HX, -g.HY, g.HX, g.HY), g.POCKET)
         return []
 
     def mask(self, zones, side: str, h: float, edge_ok: bool, cap: bool):
-        key = (tuple(sorted(zones)), side, h > g.H_FRONT_DISPLAY, h > g.H_BACK_POCKET, h > g.H_SHELF, edge_ok, cap,
+        key = (tuple(sorted(zones)), side, h > g.H_FRONT_DISPLAY, h > g.H_BACK_POCKET, edge_ok, cap,
                tuple(sorted(r for r, f in self.frames.items() if f["side"] == side and h > f["max_h"] + 1e-9)))
         if key in self._masks:
             return self._masks[key]
@@ -144,6 +141,8 @@ class Placer:
         ring = g.HOLE_D / 2 + (g.H05_MLCC if cap else g.H01_RING)
         for hx, hy in g.HOLES:      # the ring around each hole (PCB-H-01, H-05 for capacitors)
             m.clear_disc(hx, hy, ring)
+        for hx, hy in g.datum_discs():   # the datum holes and the case's pillars (CB-09)
+            m.clear_disc(hx, hy, g.DATUM_RING[side])
         if side == "B":             # the battery-contact window takes battery parts only (PCB-L-02, L-05)
             m.set_rect(g.contact_window(), False, grow=0.0)
         self._masks[key] = m

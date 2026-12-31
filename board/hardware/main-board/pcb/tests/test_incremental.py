@@ -111,6 +111,24 @@ class Incremental(unittest.TestCase):
         self.assertEqual({r: v for r, v in _pos(p).items() if r != "C901"},
                          {r: v for r, v in _kept(self.kept).items() if r != "C901"})
 
+    def test_a_moved_part_with_a_plan_target_goes_to_its_target(self):
+        import plan
+        base, _ = _incr(self.kept, move=("C901",))
+        b = base.placed["C901"]
+        tgt = (round(b.x + 4.0, 2), round(b.y + 4.0, 2))
+        saved = plan.PART_TARGET.get("C901")
+        plan.PART_TARGET["C901"] = (tgt, b.side, "test target")
+        try:
+            p, _report = _incr(self.kept, move=("C901",))
+            q = p.placed["C901"]
+            dist = lambda u: ((u.x - tgt[0]) ** 2 + (u.y - tgt[1]) ** 2) ** 0.5
+            self.assertLess(dist(q), dist(b))
+        finally:
+            if saved is None:
+                plan.PART_TARGET.pop("C901")
+            else:
+                plan.PART_TARGET["C901"] = saved
+
     def test_no_room_fails_with_the_smallest_set_to_move(self):
         nl = netlist.parse(NET)
         p = placement.Placer(nl, GEOM, dict(HEIGHTS, U900=1.3))

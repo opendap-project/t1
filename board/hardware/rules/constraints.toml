@@ -55,8 +55,8 @@ enforced_by = ["REV"]
 [[constraint]]
 id = "PCB-M-08"
 section = "1"
-title = "Mounting holes"
-enforced_by = ["DRC", "REV"]
+title = "Mounting and datum holes"
+enforced_by = ["DRC", "REV", "CHK"]
 drc = "via"
 drc_via = ["PCB-H-01", "PCB-H-02", "PCB-H-03", "PCB-H-04", "PCB-H-05", "PCB-H-06"]
 open = [5]

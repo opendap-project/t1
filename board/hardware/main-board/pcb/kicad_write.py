@@ -251,9 +251,15 @@ def hole(board, h):
     fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_BOARD_ONLY)
     pad = pcbnew.PAD(fp)
     pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
-    pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-    pad.SetSize(pcbnew.VECTOR2I(mm(h["d"]), mm(h["d"])))
-    pad.SetDrillSize(pcbnew.VECTOR2I(mm(h["d"]), mm(h["d"])))
+    sx, sy = h.get("size", (h["d"], h["d"]))
+    if sx != sy:                     # a slot (datum hole): oval pad and oblong drill
+        fp.SetValue("DatumSlot_%.2fx%.2fmm" % (sx, sy))
+        pad.SetShape(pcbnew.PAD_SHAPE_OVAL)
+        pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
+    else:
+        pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    pad.SetSize(pcbnew.VECTOR2I(mm(sx), mm(sy)))
+    pad.SetDrillSize(pcbnew.VECTOR2I(mm(sx), mm(sy)))
     pad.SetLayerSet(pad.UnplatedHoleMask())
     pad.SetPosition(P(h["x"], h["y"]))
     fp.Add(pad)

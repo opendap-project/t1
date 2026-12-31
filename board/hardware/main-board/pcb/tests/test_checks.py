@@ -40,19 +40,22 @@ def test_hole_ring_and_edge():
     assert ("PCB-B-01", "R5") in rules
 
 
-def test_speaker_shelf_height():
-    """Back parts under the speaker shelf are held to the shelf clearance (PCB-Z-09); the rest of the
-    band keeps PCB-Z-02's 14.2 mm."""
-    sx, sy = (g.SPEAKER[0] + g.SPEAKER[2]) / 2, (g.SPEAKER[1] + g.SPEAKER[3]) / 2
-    placed = {
-        "L1": {"side": "B", "zone": "POWER", "rect": (sx - 1, sy - 1, sx + 1, sy + 1)},
-        "L2": {"side": "B", "zone": "POWER", "rect": (g.SPEAKER[2] + 1, sy - 1, g.SPEAKER[2] + 3, sy + 1)},
-        "C1": {"side": "B", "zone": "POWER", "rect": (sx - 3, sy - 1, sx - 2, sy)},
-    }
-    f = checks.run(placed, {"L1": 2.1, "L2": 2.1, "C1": 1.2}, zr(), exempt_zone=set(placed))
+def test_bottom_band_keeps_pcb_z02_where_the_shelf_was():
+    """PCB-Z-09's speaker shelf is withdrawn (ADR 0035): a 2.1 mm back part where it stood keeps PCB-Z-02."""
+    placed = {"L1": {"side": "B", "zone": "POWER", "rect": (12.5, -40.5, 14.5, -38.5)}}
+    f = checks.run(placed, {"L1": 2.1}, zr(), exempt_zone=set(placed))
+    assert not any(ref == "L1" for _, ref, _ in f)
+
+
+def test_datum_holes_keep_their_rings():
+    """A back courtyard within 1.4 mm of a datum hole's centre is a CB-09 finding; the front keeps 1.05 mm."""
+    _r, x, y, _dx, _dy = g.DATUMS[0]
+    placed = {"R1": {"side": "B", "zone": "POWER", "rect": (x + 1.2, y - 0.2, x + 1.6, y + 0.2)},
+              "R2": {"side": "F", "zone": "POWER", "rect": (x + 1.2, y - 0.2, x + 1.6, y + 0.2)}}
+    f = checks.run(placed, {"R1": 0.4, "R2": 0.4}, zr(), exempt_zone=set(placed))
     rules = {(r, ref) for r, ref, _ in f}
-    assert ("PCB-Z-09", "L1") in rules
-    assert not any(ref in ("L2", "C1") for _, ref, _ in f)
+    assert ("CB-09 datum", "R1") in rules
+    assert ("CB-09 datum", "R2") not in rules
 
 
 def test_board_outline_from_the_body():

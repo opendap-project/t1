@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2026-12-31).
 - **Amends:** [ADR 0025](0025-height-zones-in-the-wider-body.md) item 3 (the speaker on a case shelf, PCB-Z-09).
+- **Amended by:** [ADR 0036](0036-two-datum-holes-locate-the-board.md) (the board located by two datum holes, not by its screws)
 - **Date:** 2026-12-31
 - **Basis:** T1-016 as amended on 2026-12-31 (the speaker audible and unobstructed, ported through the bottom, top or left wall); T1-040 (the audiophile experience first); the [HAT flat cable spec](../specs/hat-flat-cable.md) §15 and HFC-24, HFC-25, HFC-28; the case core's HAT route and candidate matrices and its speaker-home matrix ([case core spec](../../../case/docs/specs/core.md) §4, `case/core/cad/checks.md`, `hatposes.py`, `speakerhomes.py`); the board floorplan's AUDIO_ANALOG rule area; the data sheets of the Same Sky CMS-20143-158 and CMS-181325-078L100B-67 speakers and of the Analog Devices MAX98357A.
 

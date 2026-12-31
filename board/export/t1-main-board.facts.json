@@ -742,6 +742,28 @@
  "holes": [
   {
    "at": [
+    -25.8,
+    -24.55
+   ],
+   "drill": 1.1,
+   "plated": false,
+   "ref": "DH1"
+  },
+  {
+   "at": [
+    27.6,
+    -24.55
+   ],
+   "drill": 1.1,
+   "plated": false,
+   "ref": "DH2",
+   "slot": [
+    1.8,
+    1.1
+   ]
+  },
+  {
+   "at": [
     -26.05,
     42.3
    ],
@@ -5159,14 +5181,14 @@
   },
   {
    "at": [
-    24.3,
-    -34.15
+    24.8,
+    -33.19
    ],
    "box": [
-    22.105,
-    -35.145,
-    26.495,
-    -33.155
+    23.805,
+    -35.385,
+    25.795,
+    -30.995
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_1206_3216Metric",
@@ -5174,7 +5196,7 @@
    "height_source": "3D model",
    "mpn": "GRM31CR71C226ME15L",
    "ref": "C2817",
-   "rotation": 0.0,
+   "rotation": -90.0,
    "side": "back",
    "value": "22 \u00b5F",
    "z": [
@@ -9819,14 +9841,14 @@
   },
   {
    "at": [
-    21.85,
-    -28.7
+    21.95,
+    -29.05
    ],
    "box": [
-    20.895,
-    -29.205,
-    22.805,
-    -28.195
+    20.995,
+    -29.555,
+    22.905,
+    -28.545
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -9835,11 +9857,11 @@
    "mpn": "GRM155R71C104KA88D",
    "ref": "C806",
    "rotation": 0.0,
-   "side": "back",
+   "side": "front",
    "value": "100 nF",
    "z": [
-    -1.546,
-    -1.046
+    0.0,
+    0.5
    ]
   },
   {
@@ -10546,6 +10568,56 @@
   },
   {
    "at": [
+    -25.8,
+    -24.55
+   ],
+   "box": [
+    -26.6,
+    -25.35,
+    -25.0,
+    -23.75
+   ],
+   "edges": {},
+   "footprint": "",
+   "height": 0.0,
+   "height_source": "no part (mounting hole)",
+   "mpn": "",
+   "ref": "DH1",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "MountingHole_1.1mm",
+   "z": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "at": [
+    27.6,
+    -24.55
+   ],
+   "box": [
+    26.45,
+    -25.35,
+    28.75,
+    -23.75
+   ],
+   "edges": {},
+   "footprint": "",
+   "height": 0.0,
+   "height_source": "no part (mounting hole)",
+   "mpn": "",
+   "ref": "DH2",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "DatumSlot_1.80x1.10mm",
+   "z": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "at": [
     -2.4,
     -30.45
    ],
@@ -10952,14 +11024,14 @@
   },
   {
    "at": [
-    13.1,
-    -31.0
+    16.95,
+    -31.3
    ],
    "box": [
-    6.005,
-    -33.435,
-    19.945,
-    -28.565
+    9.855,
+    -33.735,
+    23.795,
+    -28.865
    ],
    "edges": {},
    "footprint": "hirose:Hirose_DF40C-50DS-0.4V_2x25_P0.4mm_Vertical",
@@ -18211,25 +18283,25 @@
   {
    "at": [
     13.55,
-    -40.0
+    -39.75
    ],
    "box": [
-    12.805,
-    -40.395,
-    14.295,
-    -39.605
+    12.175,
+    -40.375,
+    14.925,
+    -39.125
    ],
    "edges": {},
-   "footprint": "Resistor_SMD:R_0201_0603Metric",
-   "height": 0.23,
+   "footprint": "T1_Main_Board:R_0603_1608Metric",
+   "height": 0.45,
    "height_source": "3D model",
-   "mpn": "RC0201FR-07100KL",
+   "mpn": "RL0603FR-070R1L",
    "ref": "R5501",
    "rotation": 0.0,
    "side": "back",
-   "value": "100 k\u03a9",
+   "value": "100 m\u03a9",
    "z": [
-    -1.276,
+    -1.496,
     -1.046
    ]
   },
@@ -18239,48 +18311,23 @@
     -42.35
    ],
    "box": [
-    12.325,
-    -42.975,
-    15.075,
-    -41.725
-   ],
-   "edges": {},
-   "footprint": "T1_Main_Board:R_0603_1608Metric",
-   "height": 0.45,
-   "height_source": "3D model",
-   "mpn": "RL0603FR-070R1L",
-   "ref": "R5502",
-   "rotation": 0.0,
-   "side": "front",
-   "value": "100 m\u03a9",
-   "z": [
-    0.0,
-    0.45
-   ]
-  },
-  {
-   "at": [
-    12.1,
-    -40.25
-   ],
-   "box": [
-    11.585,
-    -41.225,
-    12.615,
-    -39.275
+    12.725,
+    -42.865,
+    14.675,
+    -41.835
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0402_1005Metric",
    "height": 0.35,
    "height_source": "3D model",
    "mpn": "RC0402JR-070RL",
-   "ref": "R5503",
-   "rotation": 90.0,
-   "side": "back",
+   "ref": "R5502",
+   "rotation": 0.0,
+   "side": "front",
    "value": "0 \u03a9",
    "z": [
-    -1.396,
-    -1.046
+    0.0,
+    0.35
    ]
   },
   {
@@ -21026,17 +21073,17 @@
   },
   {
    "at": [
-    10.5,
-    -39.5
+    -4.3,
+    -35.6
    ],
    "box": [
-    9.4524,
-    -40.5463,
-    11.545,
-    -38.4537
+    -5.095,
+    -36.395,
+    -3.505,
+    -34.805
    ],
    "edges": {},
-   "footprint": "T1_Main_Board:TestPoint_Pad_D1.0mm",
+   "footprint": "opendap-generic:TestPoint_Pad_1.2x1.2mm",
    "height": 0.04,
    "height_source": "copper only",
    "mpn": "",
@@ -21051,17 +21098,17 @@
   },
   {
    "at": [
-    16.5,
-    -39.5
+    -1.8,
+    -35.6
    ],
    "box": [
-    15.4524,
-    -40.5463,
-    17.545,
-    -38.4537
+    -2.595,
+    -36.395,
+    -1.005,
+    -34.805
    ],
    "edges": {},
-   "footprint": "T1_Main_Board:TestPoint_Pad_D1.0mm",
+   "footprint": "opendap-generic:TestPoint_Pad_1.2x1.2mm",
    "height": 0.04,
    "height_source": "copper only",
    "mpn": "",
@@ -23544,11 +23591,11 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "2661d472197fcdf4a7b29eb18cb39a0db4d75c4afc6906671fd3873161c55151"
+  "sha256": "12f46d429bb8ec10053f80e40db6f5ddc4f9d236673a985121f415d089d8d43b"
  },
  "step": {
   "back_face_z": -0.055,
-  "board_sha256": "2661d472197fcdf4a7b29eb18cb39a0db4d75c4afc6906671fd3873161c55151",
+  "board_sha256": "12f46d429bb8ec10053f80e40db6f5ddc4f9d236673a985121f415d089d8d43b",
   "body_z": [
    0.0,
    0.936

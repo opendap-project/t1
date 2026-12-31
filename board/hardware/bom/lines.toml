@@ -427,7 +427,7 @@ qty = "1"
 status = "Proposed"
 driver = "mainline + Debian"
 second_source = "MAX98360A (same driver)"
-notes = "VDD = VSYS_LV 3.8 V (line 113; 2.5–5.5 V supply range); gated by SD_MODE. Limit gain: speaker is 0.7 W"
+notes = "VDD = VSYS_LV 3.8 V (line 113; 2.5–5.5 V supply range); gated by SD_MODE. GAIN_SLOT to VDD, 6 dB (ADR 0035); the speaker's limit is the blk.speaker param (line 33)"
 mpns = ["MAX98357AETE+T"]
 
 [[line]]

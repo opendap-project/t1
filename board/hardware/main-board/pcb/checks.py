@@ -33,7 +33,7 @@ def height_limit(side, rect):
         return g.H_FRONT_DISPLAY if zmod.intersect(rect, g.DISP) else g.H_FRONT_OUTSIDE
     if zmod.intersect(rect, g.POCKET):
         return g.H_BACK_POCKET
-    return g.H_SHELF if zmod.intersect(rect, g.SPEAKER) else g.H_BACK_BAND
+    return g.H_BACK_BAND
 
 
 def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
@@ -84,7 +84,7 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
             elif zmod.intersect(r, g.POCKET):
                 rule = "PCB-Z-01"
             else:
-                rule = "PCB-Z-09" if zmod.intersect(r, g.SPEAKER) else "PCB-Z-02"
+                rule = "PCB-Z-02"
             out.append((rule, ref, "%.2f mm over a %.1f mm limit" % (h, lim)))
         if s == "F" and lim == g.H_FRONT_OUTSIDE and h > g.H_FRONT_DISPLAY:
             out.append(("PCB-Z-04 (UNVERIFIED value)", ref, "%.2f mm outside the display, on PCB-Z-04's 6.8 mm" % h))
@@ -98,6 +98,11 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
             dy = max(r[1] - hy, 0, hy - r[3])
             if (dx * dx + dy * dy) ** 0.5 < rr - 1e-6:
                 out.append(("PCB-H-05" if ref.startswith("C") else "PCB-H-01", ref, "courtyard within %.1f mm of the hole edge" % ring_add))
+        for hx, hy in g.datum_discs():
+            dx = max(r[0] - hx, 0, hx - r[2])
+            dy = max(r[1] - hy, 0, hy - r[3])
+            if (dx * dx + dy * dy) ** 0.5 < g.DATUM_RING[s] - 1e-6:
+                out.append(("CB-09 datum", ref, "courtyard within %.2f mm of a datum hole's centre" % g.DATUM_RING[s]))
     out += edge_findings(placed)
     return out
 

@@ -64,7 +64,7 @@ FIXED = {
     "J5201": (-14.0, 41.5, 0, "B", "U.FL ANT0 in the top band near the top wall (ADR 0018 item 4, PCB-R-02)"),
     "J5202": (-8.3, 41.5, 0, "B", "U.FL ANT1 in the top band near the top wall (ADR 0018 item 4, PCB-R-02)"),
     "J5301": (2.5, -32.9, 0, "F", "FH35C in the faceplate connection area, clear of the USB-C and jack through-holes (floorplan v1 §5)"),
-    "J4701": (13.1, -31.0, 0, "B", "DF40C-50DS in the bottom band beside the USB-C, length along the edge (floorplan v1 §5)"),
+    "J4701": (16.95, -31.3, 0, "B", "DF40C-50DS in the bottom band, length along the edge: the HAT cable's nearest legal receptacle centre (ADR 0035)"),
     "U5001": (-17.0, 32.5, 0, "B", "Murata Type 2EL under the pocket, above the SDIO side (floorplan v1)"),
 }
 # Parts taller than 1.5 mm stand only in the bands (PCB-Z-02); the bands are small, so each band part
@@ -80,6 +80,7 @@ FIXED.update({
     "F701": (-2.4, -30.45, 0, "B", "battery fuse (NANO2, 2.69 mm) in the band under the P+ contacts (PCB-P-01)"),
     "L901": (24.2, -42.4, 0, "B", "VSYS_LV inductor (XAL4020, 2.1 mm) in the right band"),
     "L2802": (24.2, -37.7, 0, "B", "pre-rail inductor (XAL4020, 2.1 mm) in the right band"),
+    "C2817": (24.8, -33.19, 270, "B", "pre-rail output 1206 by L2802's output pad, between J4701 and C2818 (PCB-P-07; J4701 moved, ADR 0035)"),
 })
 
 # The 5.1 V converter at its v1.10 position (placement v1.11): with libs v0.3.6's courtyard, grown to
@@ -97,8 +98,8 @@ FIXED.update({
 # Speaker contact pads under the speaker body (BOM v1 line 33: spring contacts on gold pads); pad
 # spacing UNVERIFIED until the speaker's contact drawing
 FIXED.update({
-    "TP5501": (10.5, -39.5, 0, "B", "speaker contact pad (+) under the speaker body"),
-    "TP5502": (16.5, -39.5, 0, "B", "speaker contact pad (-) under the speaker body"),
+    "TP5501": (-4.30, -35.60, 0, "B", "speaker spring pad (+) under the speaker box's tower, outside AUDIO_ANALOG (ADR 0035)"),
+    "TP5502": (-1.80, -35.60, 0, "B", "speaker spring pad (-) under the speaker box's tower, outside AUDIO_ANALOG (ADR 0035)"),
 })
 
 # Side buttons at the edges (controls spec §1.4: Action, Vol+, Vol- on the left edge from the top;
@@ -230,7 +231,6 @@ PART_TARGET = {
     "C904": ((27.6, -42.55), "B", "VSYS_LV output capacitor by L901's output pad in the right band (PCB-P-07, placement v1.3)"),
     "C2819": ((27.75, -38.45), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
     "C2818": ((27.95, -33.6), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
-    "C2817": ((24.3, -34.15), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
 }
 # Edge parts exempt from PCB-B-01 (J*, SW*) that may reach the edge
 EDGE_OK = ("J", "SW")

@@ -127,9 +127,9 @@ def draw_speaker(s, variants):
     f = Flow(s)
     grp(f, lambda: ic_group(
         s, "MAX98357A, I2S3 (BOM v1 line 32)", "analog-devices", "MAX98357AETE",
-        {"DIN": "SPK_SDIN", "BCLK": "SPK_BCLK", "LRCLK": "SPK_LRCK", "SD_MODE": "SPK_SD", "GAIN_SLOT": "SPK_GAIN",
+        {"DIN": "SPK_SDIN", "BCLK": "SPK_BCLK", "LRCLK": "SPK_LRCK", "SD_MODE": "SPK_SD", "GAIN_SLOT": "SPK_VDD",
          "OUTP": "SPK_P", "OUTN": "SPK_N", "VDD": "SPK_VDD", "NC": None, "GND": "GND", "EP": "GND"},
-        rows=[[("C_10u_0603", "SPK_VDD", "GND"), ("C_100n_0402", "SPK_VDD", "GND"), ("R_100k", "SPK_VDD", "SPK_GAIN")]]))
+        rows=[[("C_10u_0603", "SPK_VDD", "GND"), ("C_100n_0402", "SPK_VDD", "GND")]]))
     grp(f, lambda: link_group(s, "LINK_M", "VSYS_LV", "SPK_VDD", variants, "Link #17"))
 
     def mode():
@@ -139,10 +139,10 @@ def draw_speaker(s, variants):
     grp(f, mode)
 
     def pads():
-        g = Group(s, "Speaker spring-contact pads (BOM v1 line 33)")
+        g = Group(s, "Speaker spring-contact pads (BOM v1 line 33, ADR 0035)")
         for i, net in enumerate(("SPK_P", "SPK_N")):
             x = 116.84 + i * 17.78
-            tp(s, x, 101.6, net, text="left", key="TP")   # spring-contact pad
+            tp(s, x, 101.6, net, text="left", key="PAD_SPRING")   # spring-contact pad (ADR 0035)
             s.point(net, x, 101.6, "down", "pas")
             g.add((x - 2.54 - len(net) * 1.16, 93.98, x + 2.54, 101.6 + 2.54 + len(net) * 1.16))
         return g.close()
@@ -151,10 +151,10 @@ def draw_speaker(s, variants):
                     ["SPK_SD_MODE", "Input", "GPIO3_A6, SoC pull-down and the 100 kΩ internal pull-down: shutdown"]]
     s.rail_rows = [["SPK_VDD", "10 µF + 100 nF", "MAX98357A Rev 16 p. 33"]]
     corner_notes(s, [
-        "1. Function: MAX98357A mono class-D amplifier for the internal speaker (0.7 W, BOM line 33).",
+        "1. Function: MAX98357A mono class-D amplifier for the internal speaker (BOM line 33).",
         "2. Absent state: SD_MODE low: shutdown (0.6 µA).",
-        "3. GAIN_SLOT 100 kΩ to VDD: 3 dB, the lowest gain (Rev 16 Table 8), with the Blackbird OS",
-        "   limiter keeping the speaker inside its rating; the gain is a capture choice.",
+        "3. GAIN_SLOT tied to VDD: 6 dB (Rev 16 Table 8; ADR 0035 item 4), 2.48 Vrms at full",
+        "   scale; the speaker's limit is the blk.speaker variant parameter (BOM line 33).",
         "4. SD_MODE driven at 3.3 V selects the left channel; the 0 Ω position takes the select",
         "   resistor of Figure 5 if (L+R)/2 is wanted (pinout v1 B8).",
         "5. VDD from VSYS_LV through link #17, 0.1 Ω (power tree §4.12: 0.3 A peak, 30 mV).",

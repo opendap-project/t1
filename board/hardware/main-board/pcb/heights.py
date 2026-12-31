@@ -24,6 +24,7 @@ OVERRIDES = {
     "NetTie:NetTie-2_SMD_Pad0.5mm": (0.04, "copper only"),
     "TestPoint:TestPoint_Pad_D1.0mm": (0.04, "copper only"),
     "opendap-generic:TestPoint_Pad_D0.8mm": (0.04, "copper only"),
+    "opendap-generic:TestPoint_Pad_1.2x1.2mm": (0.04, "copper only"),
     "TestPoint:TestPoint_Pad_2.0x2.0mm": (0.04, "copper only"),
     "murata:L_Murata_DFE252012F": (1.2, "Murata DFE252012F: 2.5 x 2.0 x 1.2 mm max (part number code F = 1.2 mm)"),
     "murata:L_Murata_DFE201610E": (1.0, "Murata DFE201610E: 2.0 x 1.6 x 1.0 mm max (code E = 1.0 mm)"),

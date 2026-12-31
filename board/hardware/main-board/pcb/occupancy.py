@@ -7,11 +7,10 @@ Two views:
    courtyard instead of the study's estimates: classes T (> 1.5 mm, bands only), E (edge parts:
    jacks, USB-C), B (1.0-1.5 mm, back), F (<= 1.0 mm), placement factor 1.7 (1.2 for edge parts);
    tall and edge parts take the band, B parts the back, F parts the back's remainder and then the
-   front. The speaker stands on a case shelf (PCB-Z-09, ADR 0025): it takes no board area, and the
-   shelf's footprint counts as low back area (parts up to the shelf clearance), not as band. This is
+   front. The speaker is in its own case box (ADR 0035): it takes no board area beyond its two pads. This is
    the number to compare with the floorplan's 205 % / 139 % / 112 % / 106 %.
 2. `placed_occupancy`: the placed board as it is, courtyard area over region area, per zone and
-   side, with the back split into low area (pocket and shelf) and band (no factor).
+   side, with the back split into low area (the pocket) and band (no factor).
 """
 
 from __future__ import annotations
@@ -20,8 +19,7 @@ import geometry as g
 import zones as zmod
 
 FACTOR, FACTOR_EDGE = 1.7, 1.2
-SPEAKER_SHADOW = 0.0       # the speaker on its case shelf takes no board area (PCB-Z-09)
-LOW_BACK = (g.POCKET, g.SPEAKER)     # back areas limited to 1.5 mm: the pocket and the speaker shelf
+LOW_BACK = (g.POCKET,)     # back areas limited to 1.5 mm: the pocket
 EDGE_PARTS = ("J3401", "J4001", "J4601")       # jacks and USB-C (the study's class E)
 
 
@@ -47,17 +45,15 @@ def _areas(rects_f, rects_b):
 
 
 def band_parts(rects):
-    """rects less the low back areas (pocket, shelf)."""
+    """rects less the low back areas (the pocket)."""
     for low in LOW_BACK:
         rects = [p for r in rects for p in zmod.subtract(r, low)]
     return rects
 
 
 def low_parts(rects):
-    """The parts of rects inside the low back areas (pocket, shelf), without double counting."""
-    out = [i for r in rects for i in [zmod.intersect(r, g.POCKET)] if i]
-    rest = [p for r in rects for p in zmod.subtract(r, g.POCKET)]
-    return out + [i for r in rest for i in [zmod.intersect(r, g.SPEAKER)] if i]
+    """The parts of rects inside the low back areas (the pocket)."""
+    return [i for r in rects for i in [zmod.intersect(r, g.POCKET)] if i]
 
 
 def part_class(ref, h):

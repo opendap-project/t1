@@ -21,7 +21,9 @@
   "H1",
   "H2",
   "H3",
-  "H4"
+  "H4",
+  "DH1",
+  "DH2"
  ],
  "capacitor_proximity": {
   "bounds_mm": {
@@ -863,7 +865,7 @@
     "output",
     "U2802",
     "L2802.2",
-    3.57
+    3.07
    ],
    "C2818": [
     "output",
@@ -1674,8 +1676,8 @@
   "IO": {
    "back_area_mm2": 446.2,
    "back_use_pct": 100.0,
-   "band_area_mm2": 286.9,
-   "band_use_pct": 81.4,
+   "band_area_mm2": 289.1,
+   "band_use_pct": 80.8,
    "courtyard_mm2": {
     "B": 32.2,
     "E": 98.5,
@@ -1689,17 +1691,17 @@
   "POWER": {
    "back_area_mm2": 880.1,
    "back_use_pct": 107.1,
-   "band_area_mm2": 219.9,
-   "band_use_pct": 205.1,
+   "band_area_mm2": 382.7,
+   "band_use_pct": 117.8,
    "courtyard_mm2": {
     "B": 289.0,
     "E": 0.0,
-    "F": 616.7,
+    "F": 611.9,
     "T": 265.3
    },
    "front_area_mm2": 750.2,
-   "front_use_pct": 139.8,
-   "need_mm2": 1990.7
+   "front_use_pct": 138.7,
+   "need_mm2": 1982.4
   },
   "RADIO": {
    "back_area_mm2": 489.3,
@@ -1764,7 +1766,7 @@
    "what": "LPDDR4X channels A and B (symmetric ball map: reported)"
   },
   {
-   "mm": -2.191,
+   "mm": -2.734,
    "must": false,
    "nets": 2,
    "ok": false,
@@ -1814,12 +1816,12 @@
   59.1,
   91.6
  ],
- "parts": 896,
+ "parts": 895,
  "per_side": {
-  "B": 259,
-  "F": 637
+  "B": 257,
+  "F": 638
  },
- "placed": 896,
+ "placed": 895,
  "placed_occupancy": {
   "AUDIO": {
    "B": {
@@ -1875,8 +1877,8 @@
   "IO": {
    "B": {
     "area_mm2": 265.3,
-    "courtyard_mm2": 200.8,
-    "use_pct": 75.7
+    "courtyard_mm2": 183.3,
+    "use_pct": 69.1
    },
    "F": {
     "area_mm2": 311.7,
@@ -1884,26 +1886,26 @@
     "use_pct": 40.6
    },
    "band": {
-    "area_mm2": 194.9,
-    "courtyard_mm2": 166.6,
-    "use_pct": 85.5
+    "area_mm2": 196.7,
+    "courtyard_mm2": 150.3,
+    "use_pct": 76.4
    }
   },
   "POWER": {
    "B": {
     "area_mm2": 1311.1,
-    "courtyard_mm2": 729.9,
-    "use_pct": 55.7
+    "courtyard_mm2": 723.3,
+    "use_pct": 55.2
    },
    "F": {
     "area_mm2": 1087.0,
-    "courtyard_mm2": 477.6,
-    "use_pct": 43.9
+    "courtyard_mm2": 478.1,
+    "use_pct": 44.0
    },
    "band": {
-    "area_mm2": 368.1,
-    "courtyard_mm2": 156.4,
-    "use_pct": 42.5
+    "area_mm2": 531.3,
+    "courtyard_mm2": 235.4,
+    "use_pct": 44.3
    }
   },
   "RADIO": {
@@ -1927,7 +1929,7 @@
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 896,
+  "kept": 895,
   "mode": "incremental",
   "new": [],
   "placed_again": {},
@@ -3204,9 +3206,9 @@
    "POWER"
   ],
   "C2817": [
-   24.3,
-   -34.15,
-   0,
+   24.8,
+   -33.19,
+   270,
    "B",
    "POWER"
   ],
@@ -4506,10 +4508,10 @@
    "POWER"
   ],
   "C806": [
-   21.85,
-   -28.7,
+   21.95,
+   -29.05,
    0,
-   "B",
+   "F",
    "POWER"
   ],
   "C901": [
@@ -4737,8 +4739,8 @@
    "IO"
   ],
   "J4701": [
-   13.1,
-   -31.0,
+   16.95,
+   -31.3,
    0,
    "B",
    "IO"
@@ -6768,7 +6770,7 @@
   ],
   "R5501": [
    13.55,
-   -40.0,
+   -39.75,
    0,
    "B",
    "POWER"
@@ -6778,13 +6780,6 @@
    -42.35,
    0,
    "F",
-   "POWER"
-  ],
-  "R5503": [
-   12.1,
-   -40.25,
-   90,
-   "B",
    "POWER"
   ],
   "R5701": [
@@ -7551,15 +7546,15 @@
    "POWER"
   ],
   "TP5501": [
-   10.5,
-   -39.5,
+   -4.3,
+   -35.6,
    0,
    "B",
    "POWER"
   ],
   "TP5502": [
-   16.5,
-   -39.5,
+   -1.8,
+   -35.6,
    0,
    "B",
    "POWER"
@@ -8395,8 +8390,8 @@
    },
    "/Speaker amplifier/SPK_VDD": {
     "footprint": "R_0603_1608Metric",
-    "pad": "R5502.2",
-    "side": "F",
+    "pad": "R5501.2",
+    "side": "B",
     "under_lid": false
    },
    "/Status LED driver/LED_VDD": {
@@ -8778,7 +8773,7 @@
   "with_test_pad": []
  },
  "routing_room": {
-  "board_need_pct": 88.6,
+  "board_need_pct": 88.5,
   "factor_left": 1.85,
   "placed_courtyard_pct": 54.1
  },
@@ -9526,9 +9521,8 @@
   "R5306": "1d32d4974570dd02",
   "R5307": "1d32d4974570dd02",
   "R5401": "18917210a7c6f03f",
-  "R5501": "1d32d4974570dd02",
-  "R5502": "18917210a7c6f03f",
-  "R5503": "dfca23e71a439878",
+  "R5501": "18917210a7c6f03f",
+  "R5502": "dfca23e71a439878",
   "R5701": "1d32d4974570dd02",
   "R5702": "18917210a7c6f03f",
   "R5801": "1d32d4974570dd02",
@@ -9638,8 +9632,8 @@
   "TP4602": "ed221fa3a0e89210",
   "TP4603": "ed221fa3a0e89210",
   "TP501": "ed221fa3a0e89210",
-  "TP5501": "f336839807c61d3a",
-  "TP5502": "f336839807c61d3a",
+  "TP5501": "4f615c2ffd34fb63",
+  "TP5502": "4f615c2ffd34fb63",
   "TP5801": "eb8ac1fa6b275c38",
   "TP5802": "eb8ac1fa6b275c38",
   "TP601": "ed221fa3a0e89210",

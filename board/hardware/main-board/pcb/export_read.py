@@ -39,10 +39,12 @@ def footprint(fp):
         court = [v + d for v, d in zip(_box(b), (-0.25, -0.25, 0.25, 0.25))]
     holes = []
     for p in fp.Pads():
-        if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) and fp.GetReference().startswith("H"):
+        if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) and fp.GetReference().startswith(("H", "DH")):
             pos = p.GetPosition()
             holes.append({"at": [pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)],
                           "drill": pcbnew.ToMM(min(p.GetDrillSize().x, p.GetDrillSize().y)),
+                          "slot": [pcbnew.ToMM(p.GetDrillSize().x), pcbnew.ToMM(p.GetDrillSize().y)]
+                          if p.GetDrillSize().x != p.GetDrillSize().y else None,
                           "plated": p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH})
     fpid = fp.GetFPIDAsString()
     mpn = _field(fp, "MPN")

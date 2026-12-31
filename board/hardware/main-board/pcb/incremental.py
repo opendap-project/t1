@@ -201,7 +201,8 @@ def run(placer, kept: dict, edge_rot, move=()) -> dict:
     placer.place_under_bga(only=set(todo))
     noroom = {}
     for r in todo:
-        if r in placer.placed or placer.place_part(r):
+        tgt = plan.PART_TARGET.get(r)       # a part the plan targets goes back to its target, as in a full run
+        if r in placer.placed or (placer.place_part(r, target=tgt[0], sides=(tgt[1],)) if tgt else placer.place_part(r)):
             continue
         reason = again.get(r, "new part")
         placer.failed.pop(r, None)

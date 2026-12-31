@@ -14,7 +14,7 @@
 | Front (L1), under the display | Parts ≤ 1.0 mm; display 54.46 × 82.94 mm, centre 1.5 mm toward the top (**PROVISIONAL**, the faceplate interface's datum, its decision log D18) | PCB-Z-03, ADR 0016 |
 | Front, faceplate connection area | ≈ 54 × 10 mm at the display's bottom edge: FH35C and its ESD only | ADR 0016 item 1 (size **UNVERIFIED**) |
 | Back (L6), under the pocket | 51.3 mm wide, from 17.25 mm above the bottom edge to 7.25 mm below the top edge (y −28.55 to 38.55, unchanged in the device frame); parts ≤ 1.5 mm; battery-contact window exception | PCB-Z-01, PCB-L-05 |
-| Back, bands | Bottom band 17.25 mm, top band 7.25 mm, side strips 3.9 mm from the board edge; parts ≤ 14.2 mm; the speaker on a case shelf over parts ≤ 1.5 mm (PCB-Z-09) | PCB-Z-02, PCB-Z-09 |
+| Back, bands | Bottom band 17.25 mm, top band 7.25 mm, side strips 3.9 mm from the board edge; parts ≤ 14.2 mm; the speaker in its own case box under the jacks, on the board only as two spring pads (ADR 0035; PCB-Z-09 withdrawn) | PCB-Z-02, ADR 0035 |
 | Mounting holes | (±26.05, 42.3) and (±26.8, −27.0) mm, 2.2 mm, the same distance from the edges as before (**UNVERIFIED** until the case) | PCB-M-08, PCB-H |
 
 ## 2. Zones
@@ -25,7 +25,7 @@ Six zones, each a set of rectangles through every layer (an area may cover only 
 |---|---|---|---|
 | **CORE** | `blk.soc`, `lpddr4x`, `emmc`, `microsd`, `pmic`, `vdd-cpu`, `pwr-3v3-sys`, `rp2354`, `tpm`, `gpio-expander`, `board-id`, `imu`, `haptics`, `nfc-*`, `status-led`, `maskrom`, `buttons`, `debug` | y −8 to 30, full width; the top band right of x 3 | RK3566 at (0, 10) on the back, LPDDR4X (Micron FBGA-200) to its right and eMMC to its left (the sides their balls face after the flip); RK809 below the SoC; RP2354A on the front; microSD at the top edge, right |
 | **AUDIO** | `blk.audio` and its children, `jack-se`, `jack-bal`, `mic-ambient` | x < −6.2, y < −8 (the front strip x −9.5 to −6.2 inside the faceplate area excluded) | CS43198 × 2 and the two NZ2520 oscillators on the back under the pocket; 3.5 mm and 4.4 mm jacks in the bottom band |
-| **POWER** | `blk.charger`, `gauge`, `pwr-vsys-lv`, `pwr-5v1`, `hat-5v`, `usb-vbus-out`, `current-monitors`, `hpa-rails`, `speaker`, `fp-backlight`, `cover-detect` | x > 6.2, y < −8, less the HAT strip; the back layer of the battery-contact window | Six battery contacts in a row at y −23.5 (P+, P+, empty, mid, NTC, P−, P−; x −2.0 to 19.0); the TPS62903; speaker shadow and three 4020 inductors in the band (drawn) |
+| **POWER** | `blk.charger`, `gauge`, `pwr-vsys-lv`, `pwr-5v1`, `hat-5v`, `usb-vbus-out`, `current-monitors`, `hpa-rails`, `speaker`, `fp-backlight`, `cover-detect` | x > 6.2, y < −8, less the HAT strip; the back layer of the battery-contact window | Six battery contacts in a row at y −23.5 (P+, P+, empty, mid, NTC, P−, P−; x −2.0 to 19.0); the TPS62903; the speaker's two spring pads (ADR 0035) and three 4020 inductors in the band (drawn) |
 | **IO** | `blk.usb-c`, `hat-signals`, `fp-connector` (supplies), `mic-main` | x −6.2 to 6.2, y < −8, with the HAT strip (x 6.2 to 20, y −34 to −28); every layer but the back over the contact window | USB-C centred at the bottom edge; the HAT flat-cable receptacle DF40C-50DS at (13.1, −31.0) on the back (drawn: libs `kicad/` has no footprint yet) |
 | **RADIO** | `blk.radio`, `antennas` | Top-left: x < 3, y > 30 | U.FL × 2 in the top band; the 2EL module under the pocket (drawn) |
 | **FACEPLATE** | `blk.fp-connector` (FH35C, ESD), `fp-display` lanes, `fp-controls` | Front only, x ±9.5, the faceplate connection area | FH35C at (2.5, −32.9) on the front, clear of the USB-C and jack through-hole pins |
@@ -86,7 +86,7 @@ The DRC side (rules and test rows in [`hardware/rules/`](../../hardware/rules/))
 
 ## 6. Open items
 
-1. **Band capacity:** the core band holds the microSD (needs a local pocket-floor relief or a ≤ 1.5 mm socket) and the haptic actuator (candidate: in the case, off the board); the power band holds five 4020 inductors, the fuse and the speaker shadow (candidate: ≤ 1.5 mm inductors for the converters that allow them). Both are decisions for the BOM and the case.
+1. **Band capacity:** the core band holds the microSD (needs a local pocket-floor relief or a ≤ 1.5 mm socket) and the haptic actuator (candidate: in the case, off the board); the power band holds five 4020 inductors, the fuse (candidate: ≤ 1.5 mm inductors for the converters that allow them). Both are decisions for the BOM and the case.
 2. **The 4.4 mm jack** needs ≈ 5.5 mm of pocket relief at the bottom-left, or the pocket's bottom end moves up there (case).
 3. **PCB-L-01 against ADR 0016.** PCB-L-01 keeps every part with `Thermal` = `hot` out of `BATTERY_POCKET` (pocket + 3 mm), while ADR 0016 puts the SoC there; the floorplan draws the area on the back layer only, and DRC warns for the SoC, the PMIC and the TPS62903. The constraint's owner decides whether L-01 means the back side only, a dissipation threshold, or another place for the converters.
 4. **Faceplate connection area** size and the FH35C position; the area is at 106 %.

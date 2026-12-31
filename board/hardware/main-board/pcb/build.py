@@ -139,8 +139,6 @@ def drawings_and_texts():
     t.append({"x": 0, "y": g.POCKET[3] - 1.5, "text": "PCB-Z-01 back under the pocket: parts <= 1.5 mm", "layer": "User.2", "size": 0.8})
     t.append({"x": 0, "y": -g.HY + 1.2, "text": "PCB-Z-02 bottom band <= 14.2 mm", "layer": "User.2", "size": 0.6})
     t.append({"x": 0, "y": g.HY - 1.2, "text": "PCB-Z-02 top band <= 14.2 mm", "layer": "User.2", "size": 0.6})
-    d.append({"rect": list(g.SPEAKER), "layer": "User.2"})
-    t.append({"x": (g.SPEAKER[0] + g.SPEAKER[2]) / 2, "y": g.SPEAKER[3] - 1.2, "text": "PCB-Z-09 speaker shelf: parts <= 1.5 mm", "layer": "User.2", "size": 0.6})
     for z, r, layers in zones.rule_areas():
         if "F.Cu" in layers and (r[2] - r[0]) > 8 and (r[3] - r[1]) > 8:
             t.append({"x": (r[0] + r[2]) / 2, "y": (r[1] + r[3]) / 2, "text": z, "layer": "User.3", "size": 1.5})
@@ -280,7 +278,8 @@ def main():
                                 "company": "The OpenDAP Project",
                                 "comment1": "Placement stage: parts placed, not routed",
                                 "comment2": "CERN-OHL-S-2.0"},
-                "holes": [{"ref": "H%d" % i, "x": x, "y": y, "d": g.HOLE_D} for i, (x, y) in enumerate(g.HOLES, 1)],
+                "holes": [{"ref": "H%d" % i, "x": x, "y": y, "d": g.HOLE_D} for i, (x, y) in enumerate(g.HOLES, 1)]
+                + [{"ref": r, "x": x, "y": y, "d": min(dx, dy), "size": [dx, dy]} for r, x, y, dx, dy in g.DATUMS],
                 "rule_areas": rule_areas(), "footprints": footprint_specs(nl, placed, geom)}
         spec["drawings"], spec["texts"] = drawings_and_texts()
         spec_path = os.path.join(tmp, "spec.json")
@@ -355,7 +354,7 @@ def main():
     facing_bad = [r for r in facing_rows if r["must"] and not r["ok"]] + [r for r in order_rows if not r["ok"]]
     result = {
         "parts": len(nl.components), "placed": len(placed), "failed": failed,
-        "per_side": sides, "board_only": [f[0] for f in plan.FIDUCIALS] + ["H1", "H2", "H3", "H4"],
+        "per_side": sides, "board_only": [f[0] for f in plan.FIDUCIALS] + ["H1", "H2", "H3", "H4"] + [d[0] for d in g.DATUMS],
         "placeholders": sorted(r for r, c in nl.components.items() if c.footprint in plan.PLACEHOLDER),
         "outline_mm": [round(g.BW, 2), round(g.BH, 2)],
         "checks": [list(f) for f in findings],

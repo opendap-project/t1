@@ -1,7 +1,7 @@
 # Main board PCB design constraints
 
 - **Status:** Draft. Nothing here is laid out or measured yet.
-- **Version:** 0.22
+- **Version:** 0.23
 - **Structure:** sections by category; each row has an ID, a quality level ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)), limits, the design value, its source and how it is enforced. IDs PCB-I-03, PCB-I-12, PCB-I-13 and PCB-P-05 are retired and not reused.
 - **Purpose:** every limit the main-board layout must respect, derived from the product requirements, the parts and the fab, in one place. Each constraint has an ID, a minimum, a target and a maximum where they apply, its source, and the mechanism that enforces it.
 - **Enforced by:** `DRC` = the T1 product rules ([`hardware/rules/`](../../hardware/rules/)), composed after the PCBWay HDI fab rule set and the OpenDAP craft rule set into [`hardware/main-board/t1-main-board.kicad_dru`](../../hardware/main-board/); a rule whose value is still **UNVERIFIED** is a DRC warning, the others are errors; `NC` = net class in [`hardware/rules/netclasses.toml`](../../hardware/rules/netclasses.toml); `CHK` = a script check on the layout; `SIM` = a simulation in `sim/`; `REV` = a review item with its checklist line, because no tool can check it.
@@ -33,7 +33,7 @@ The case owns its walls, bosses and keep-outs; these values are the board's inpu
 | PCB-M-05 | Edge connectors on the bottom edge, left to right | — | 3.5 mm jack, 4.4 mm jack, USB-C centred, speaker on the right | — | T1-016 | REV |
 | PCB-M-06 | Side buttons | — | Action, Vol+, Vol− on the left edge; Main on the right | — | T1-014, T1-015 | REV |
 | PCB-M-07 | Battery contacts in a window of the pocket floor at the pocket's bottom end | — | Six KYOCERA AVX 70-9258-001-120-006, face compression (PCB-L-04 to L-06) | — | [ADR 0020](../adr/0020-battery-connected-through-contacts.md), BOM line 47 | REV |
-| PCB-M-08 | Mounting holes | 4 | 4 (two top, two bottom bosses): 2.2 mm at (±26.05, 42.3) and (±26.8, −27.0) mm | — | T1 body layout (Ø 4 bosses), **UNVERIFIED** until the case (CB-09) | DRC (PCB-H-01 to H-06), REV |
+| PCB-M-08 | Mounting and datum holes | 4 + 2 | 4 mounting holes (two top, two bottom bosses): 2.2 mm at (±26.05, 42.3) and (±26.8, −27.0) mm, clamping only; 2 datum holes that locate the board on the case's dowels, NPTH ±0.05 mm: DH1 round 1.10 mm at (−25.80, −24.55), DH2 slot 1.10 × 1.80 mm along x at (27.60, −24.55), no back courtyard within 1.4 mm of a datum hole's centre and no front courtyard within 1.05 mm (a slot: of either end of its axis) | — | T1 body layout (Ø 4 bosses), **UNVERIFIED** until the case (CB-09); datum holes [ADR 0036](../adr/0036-two-datum-holes-locate-the-board.md), CB-09 | DRC (PCB-H-01 to H-06), CHK (datum rings), REV |
 | PCB-M-09 | Fiducials | 3 global per populated side | 3 + 2 local at the RK3566 | — | The fab's assembly practice, **UNVERIFIED** (ask in DFM review) | DRC (PCB-D-02 to D-04), CHK (count per side), REV |
 
 ### 1.1 Mounting holes (PCB-H)

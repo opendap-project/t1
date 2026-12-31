@@ -54,12 +54,13 @@ class FaceplateData(unittest.TestCase):
         self.assertEqual(interfaces.data_errors(interfaces.load()), [])
 
     def test_anchors_are_the_board_holes(self):
-        """The faceplate's anchors sit on the board's four holes (CB-09), as the board export gives them."""
+        """The faceplate's anchors sit on the board's four mounting holes (CB-09), as the board export gives them;
+        the datum holes (DH*, board ADR 0036) locate the board in the case and carry no anchor."""
         import json
         import tomllib
         iface = tomllib.loads((ROOT / "interfaces/faceplate/interface.toml").read_text())
         facts = json.loads((ROOT / "board/export/t1-main-board.facts.json").read_text())
-        holes = sorted([round(v, 3) for v in h["at"]] for h in facts["holes"])
+        holes = sorted([round(v, 3) for v in h["at"]] for h in facts["holes"] if not h["ref"].startswith("DH"))
         self.assertEqual(sorted(iface["mechanical"]["anchors"]["at_mm"]), holes)
 
     def test_counts(self):

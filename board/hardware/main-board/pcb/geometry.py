@@ -135,6 +135,24 @@ CORRIDORS = {
 # bottom 2.75 mm from the side edges at y -27.0 (beside the battery-contact window)
 HOLES = [(-(HX - 3.5), HY - 3.5), (HX - 3.5, HY - 3.5), (-(HX - 2.75), -27.0), (HX - 2.75, -27.0)]
 HOLE_D = 2.2
+# Datum holes (case CB-09): the case locates the board in plane on two 1.0 mm dowels, a round hole and a slot
+# on one horizontal line over the pocket floor (the screws' two clearances exceed the speaker pads' budget).
+# (ref, x, y, drill along x, drill along y), NPTH, +-0.05 mm. The slot's long axis lies along that line.
+DATUMS = [("DH1", -25.80, -24.55, 1.10, 1.10), ("DH2", 27.60, -24.55, 1.80, 1.10)]
+# Parts keep clear of a datum hole's centre (round) or its slot's axis ends: on the back, the case's 2.4 mm pillar
+# and 0.2 mm (1.4 mm); on the front, 0.5 mm from the hole edge (0.55 + 0.5 mm).
+DATUM_RING = {"B": 1.4, "F": 1.05}
+
+
+def datum_discs():
+    """(x, y) centres of the discs the placement keeps clear around the datum holes (a slot: both ends)."""
+    out = []
+    for _r, x, y, dx, dy in DATUMS:
+        h = max(dx - dy, 0.0) / 2
+        out += [(x - h, y), (x + h, y)] if h else [(x, y)]
+    return out
+
+
 H01_RING = 1.4        # PCB-H-01: courtyards 1.4 mm from the hole edge (UNVERIFIED screw)
 H05_MLCC = 3.0        # PCB-H-05: MLCC courtyard 3 mm from the hole edge (UNVERIFIED)
 B01_EDGE = 0.3        # PCB-B-01: courtyard 0.3 mm from the board edge (J*, SW* exempt)
@@ -173,13 +191,8 @@ def battery_pocket_area():
     return (POCKET[0] - 3, POCKET[1] - 3, POCKET[2] + 3, POCKET[3] + 3)
 
 
-# Speaker (BOM v1 line 33, Same Sky CMS-151125-078S-67): spring contacts on gold pads; its body sits on a
-# case shelf above the board in the bottom band, right of the USB-C (PCB-M-05, PCB-Z-09; ADR 0025). The
-# shelf's footprint is the speaker's 15 x 11 mm outline at the floorplan's position (position UNVERIFIED);
-# back parts under it are limited to the shelf clearance, held at PCB-Z-01's 1.5 mm until the case sets
-# it (UNVERIFIED).
-SPEAKER = (13.5 - 7.5, -39.5 - 5.5, 13.5 + 7.5, -39.5 + 5.5)
-H_SHELF = 1.5
+# Speaker (BOM v1 line 33): in its own case box under the jacks (ADR 0035); on the board only as its two
+# spring pads (plan.FIXED TP5501, TP5502). PCB-Z-09's shelf is withdrawn: the bottom band keeps PCB-Z-02.
 
 LAYER_SETS = {
     None: ("F", "B"), "front": ("F",), "back": ("B",), "not_back": ("F",), "inner_back": ("B",),
@@ -196,7 +209,7 @@ def height_areas(side: str):
     board = (-HX, -HY, HX, HY)
     if side == "F":
         return [(board, H_FRONT_OUTSIDE), (DISP, H_FRONT_DISPLAY)]
-    return [(board, H_BACK_BAND), (POCKET, H_BACK_POCKET), (SPEAKER, H_SHELF)]
+    return [(board, H_BACK_BAND), (POCKET, H_BACK_POCKET)]
 
 
 def rect_area(r):

@@ -51,4 +51,4 @@ priority = "must"
 status = "confirmed"
 
 [[block]]
-markdown = ""
+markdown = "\n## Context\n\n- [RFC 0003](https://github.com/opendap-project/rfcs/blob/main/text/0003-blackbird-os.md): the faceplate's controls reach Blackbird OS (FPK-009).\n- [RFC 0008](https://github.com/opendap-project/rfcs/blob/main/text/0008-repository-restructure.md) and [RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md): the classic faceplate is a concept in the `faceplates/classic/` folder of the `t1` repository; it gets design folders when its design starts (RFC 0008's grouping under `devices/t1/` gave way to RFC 0017's roots, one repository per root).\n"

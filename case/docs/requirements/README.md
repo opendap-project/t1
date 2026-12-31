@@ -41,3 +41,5 @@ Requirements for the physical case of the OpenDAP T1: core with the basic back c
 ## Context
 
 - The case repository covers only the physical case; product requirements are in `t1`.
+- [RFC 0005](https://github.com/opendap-project/rfcs/blob/main/text/0005-blackbird-ui.md): the design system the industrial design shares (geometry families, colour) is Blackbird UI's, linked in the `blackbird` repository's `ui/` folder.
+- [RFC 0008](https://github.com/opendap-project/rfcs/blob/main/text/0008-repository-restructure.md) and [RFC 0017](https://github.com/opendap-project/rfcs/blob/main/text/0017-naming-and-topology.md): the case is the `case/` folder of the `t1` repository (RFC 0008's grouping under `devices/t1/` gave way to RFC 0017's roots, one repository per root).

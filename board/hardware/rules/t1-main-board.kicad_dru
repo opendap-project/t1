@@ -35,15 +35,16 @@
 )
 
 # PCB-G-02: inside the RK3566 escape area (rule area named BGA_ESCAPE), the
-# HDI floor 0.065 mm applies [P3]; it overrides PCB-G-01 there.
+# 3/3 mil floor (0.0762 mm), the fab HDI standard order option [P3], applies;
+# it overrides PCB-G-01 there.
 (rule "T1 PCB-G-02 [Q1]: Copper clearance in the BGA escape"
 	(condition "A.intersectsArea('BGA_ESCAPE')")
-	(constraint clearance (min 0.065mm))
+	(constraint clearance (min 0.0762mm))
 )
 
 (rule "T1 PCB-G-02 [Q1]: Track width in the BGA escape"
 	(condition "A.intersectsArea('BGA_ESCAPE')")
-	(constraint track_width (min 0.065mm))
+	(constraint track_width (min 0.0762mm))
 )
 
 # PCB-G-03: laser microvia land 0.25 mm (0.10 mm drill keeps the 3 mil ring).
@@ -716,7 +717,7 @@
 # craft rule set (CRAFT-40, -41, -47); not repeated here.
 
 # PCB-W-01: no copper neck or sliver narrower than the narrowest track:
-# 0.1 mm (PCB-G-01), 0.065 mm in the RK3566 escape (PCB-G-02, the fab HDI
+# 0.1 mm (PCB-G-01), 0.0762 mm in the RK3566 escape (PCB-G-02, the fab HDI
 # [P3]). Catches pours necked between obstacles. KiCad 10.0.7 reports a neck
 # only when it is about 0.01 mm or more under the limit.
 (rule "T1 PCB-W-01 [Q1]: Copper neck"
@@ -737,7 +738,7 @@
 (rule "T1 PCB-W-01 [Q1]: Copper neck in the BGA escape"
 	(severity error)
 	(condition "A.intersectsArea('BGA_ESCAPE')")
-	(constraint connection_width (min 0.065mm))
+	(constraint connection_width (min 0.0762mm))
 )
 
 # PCB-W-02: teardrops on every via, for the HDI's 0.075 mm microvia ring

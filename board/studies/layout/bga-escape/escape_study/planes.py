@@ -6,7 +6,7 @@ import os
 
 import pcbnew
 
-from .config import (AREA_MARGIN, BOARD, BODY_X, BODY_Y, C, CX, CY, PLANE_LAYERS, RAILS, V, VIA_AMPS,
+from .config import (AREA_MARGIN, BOARD, BODY_X, BODY_Y, C, CX, CY, NECK, PLANE_LAYERS, RAILS, V, VIA_AMPS,
                      ipc2221_inner_width, mm, rail_layers)
 
 
@@ -222,8 +222,8 @@ class PlaneBuilder:
         z.SetNet(self.net(net))
         z.SetLocalClearance(mm(C))
         # PCB-W-01 in BGA_ESCAPE; ESCAPE_RAIL_MIN_W sets a wider minimum for the rail planes
-        # (a 0.065 mm sliver of a rail's own fill meeting a join track leaves a neck)
-        z.SetMinThickness(mm(0.065 if net == "GND" else float(os.environ.get("ESCAPE_RAIL_MIN_W", "0.065"))))
+        # (a sliver of a rail's own fill meeting a join track at the minimum leaves a neck)
+        z.SetMinThickness(mm(NECK if net == "GND" else float(os.environ.get("ESCAPE_RAIL_MIN_W", str(NECK)))))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         z.SetAssignedPriority(priority)
         o = z.Outline()

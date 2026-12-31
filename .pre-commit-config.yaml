@@ -103,7 +103,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/rules/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/(hardware/rules/|docs/specs/pcb-design-constraints\.md)
+        files: ^board/(hardware/rules/|hardware/main-board/t1-main-board\.kicad_(dru|pro)$|docs/specs/pcb-design-constraints\.md)
       - id: board-compaction-tests
         name: board compaction study tests (unittest)
         entry: python3 -m unittest discover -s board/studies/selection/compaction/tests -p 'test_*.py'

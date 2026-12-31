@@ -8,8 +8,9 @@
 # the schematic engine (odw sch generate, which reads hardware/main-board/schematic.toml), for tools' core/kicad
 # reader and for TestBoard, the base of the rule test boards (electronics/pcb/dru), which the board's scripts load
 # through hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag), and for odw sim, whose
-# checks.toml models from libs (source = "libs") need v0.5.30 or later.
+# checks.toml models from libs (source = "libs") need v0.5.30 or later, and for odw route, which applies the committed
+# route data (hardware/main-board/route/) in the board's build: v0.5.43 or later.
 
 [consumes]
 libs = "v0.3.25"
-tools = "v0.5.30"
+tools = "v0.5.43"

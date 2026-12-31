@@ -161,6 +161,18 @@ def on_place(block, ref, f, value):
     return f
 
 
+def board_setup_rules(pro_text):
+    """The project file with KiCad's Board Setup minimums at the fab rules' floor (../rules/board_setup.py)."""
+    import json
+    sys.path.insert(0, os.path.join(HW, "rules"))
+    import board_setup
+    with open(board_setup.PROJECT + ".kicad_dru", encoding="utf-8") as fh:
+        rules = board_setup.minimums(fh.read())
+    pro = json.loads(pro_text)
+    pro["board"]["design_settings"]["rules"] = rules
+    return json.dumps(pro, indent=2) + "\n"
+
+
 def build(proj, api):
     eng.bind(api)
     import parts
@@ -342,9 +354,9 @@ def build(proj, api):
     api.render(proj)
     classes, pats = files.netclasses(os.environ.get("T1_NETCLASSES") or os.path.join(HW, "rules", "netclasses.toml"),
                                      zone_patterns(proj))
-    api.write("t1-main-board.kicad_pro", files.project_file(
+    api.write("t1-main-board.kicad_pro", board_setup_rules(files.project_file(
         classes, pats, "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks", proj.aliases, text_variables(),
-        {"unconnected_items": "warning"}))
+        {"unconnected_items": "warning"})))
     api.write("sym-lib-table", files.sym_table())
     api.write("fp-lib-table", files.fp_table())
     write_craft_config(api, proj)

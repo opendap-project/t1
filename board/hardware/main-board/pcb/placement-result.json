@@ -1605,16 +1605,6 @@
    "sides": "FB"
   }
  },
- "drc": {
-  "by_type": {
-   "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
-   "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3
-  },
-  "errors": 0,
-  "schematic_parity": 0,
-  "unconnected": 499,
-  "warnings": 6
- },
  "failed": {},
  "floorplan_budget_real_courtyards": {
   "AUDIO": {

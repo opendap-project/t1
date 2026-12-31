@@ -50,6 +50,7 @@ import netlist as nlmod  # noqa: E402
 import occupancy  # noqa: E402
 import placement  # noqa: E402
 import plan  # noqa: E402
+import planes  # noqa: E402
 import silklands  # noqa: E402
 import proximity  # noqa: E402
 import variants as pcb_variants  # noqa: E402
@@ -198,6 +199,28 @@ def moves() -> list:
     return [r for r in sys.argv[i + 1].split(",") if r]
 
 
+def apply_route(tmp):
+    """Apply route/route.json to the board with the pinned tools' odw route (tools electronics/pcb/route), after
+    checking that the placement it was routed on is the board's: a stale route stops the build."""
+    data = os.path.join(ROUTE_DATA, "route.json")
+    if not os.path.isfile(data):
+        print("route data: none (placement only)")
+        return
+    import consumes  # board/hardware: the pinned tools checkout
+    route_py = os.path.join(consumes.dir("tools"), "electronics", "pcb", "route", "route.py")
+    with open(data) as fh:
+        route = json.load(fh)
+    want = route.get("placement_digest")
+    got = run([KICAD_PY, os.path.join(os.path.dirname(route_py), "kicadboard.py"), "digest", PCB]).strip()
+    if want != got:
+        raise SystemExit("route/route.json was routed on another placement (%s, the board is %s): route again"
+                         % (want, got))
+    os.environ["KICAD_PYTHON"] = KICAD_PY
+    run([sys.executable, route_py, "apply", PCB, data, os.path.join(ROUTE_DATA, "profile.toml"), "--fill"])
+    print("route data applied (stage %s): %d tracks, %d vias, %d zones" % (
+        route.get("stage"), len(route.get("tracks", [])), len(route.get("vias", [])), len(route.get("zones", []))))
+
+
 def main():
     want_drc = "--drc" in sys.argv
     with tempfile.TemporaryDirectory() as tmp:
@@ -261,6 +284,19 @@ def main():
             descs[vd.get("name", "")] = vd.get("description", "")
         vinfo = pcb_variants.apply(PCB, os.path.dirname(PCB), descs)
         print("variant data on the board: %d parts, variants %s" % (vinfo["parts"], ", ".join(vinfo["variants"]) or "none"))
+        # routing stage S0: the planes (planes.py); then the committed route data (route/), when there is any
+        # (pcbnew rewrites the project file beside a board it saves; the generator owns it, so it is kept)
+        pro = PCB[:-len(".kicad_pcb")] + ".kicad_pro"
+        with open(pro, "rb") as fh:
+            pro_bytes = fh.read()
+        planes_path = os.path.join(tmp, "planes.json")  # computed here: geometry needs Python 3.11, pcbnew runs 3.9
+        with open(planes_path, "w") as fh:
+            json.dump(planes.planes(), fh)
+        print(run([KICAD_PY, os.path.join(HERE, "planes_write.py"), planes_path, PCB]).strip().splitlines()[-1])
+        apply_route(tmp)
+        print(run([KICAD_PY, os.path.join(HERE, "via_treatment.py"), PCB]).strip().splitlines()[-1])
+        with open(pro, "wb") as fh:
+            fh.write(pro_bytes)
 
     # checks and reports
     window = {r for r, c in nl.components.items() if c.footprint.startswith("kyocera-avx:")}

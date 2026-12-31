@@ -27,7 +27,8 @@ BOARD = 22.0
 ESCAPE_MARGIN = 0.3          # a route has escaped once it is this far outside the body
 AREA_MARGIN = 1.0            # rule area BGA_ESCAPE: the body plus 1.0 mm (the courtyard)
 W = 0.08                     # escape track: 0.08 mm (> PCBWay HDI 3 mil normal; CRAFT-43 series)
-C = 0.0762                   # copper clearance: 3 mil, PCBWay HDI normal (0.065 mm is the floor)
+C = 0.0762                   # copper clearance: 3 mil, PCBWay HDI normal (PCB-G-02)
+NECK = 0.0762                # narrowest copper in BGA_ESCAPE (PCB-W-01): zone minimum width
 W_PWR = 0.15                 # power and ground dog-bones and joins on L1 / L10
 HOLE_CU_OUT = 6 * 0.0254     # PCBWay HDI hole to copper, outer layers [P2]
 # Hole to inner copper: the fab set's 9 mil (PCBWay HDI, 8 layers, normal [P1]). Sensitivity:
@@ -36,6 +37,11 @@ HOLE_CU_OUT = 6 * 0.0254     # PCBWay HDI hole to copper, outer layers [P2]
 HOLE_CU_IN_MIL = float(os.environ.get("ESCAPE_HOLE_CU_IN_MIL", "9"))
 HOLE_CU_IN = HOLE_CU_IN_MIL * 0.0254
 OUT = os.environ.get("ESCAPE_OUT", HERE)
+# ESCAPE_BOARD=<board.kicad_pcb>: escape around the placed board's own parts. Every pad of another part inside
+# the routing window (the front decoupling, the shield frame) is an obstacle on its layer, and the decoupling
+# model is off (the board's capacitors replace it). ESCAPE_REF names the SoC on that board.
+REAL_BOARD = os.environ.get("ESCAPE_BOARD", "")
+REAL_REF = os.environ.get("ESCAPE_REF", "U1301")
 
 HOLE_HOLE = 11 * 0.0254      # PCBWay HDI via hole to hole (mechanical)
 MV_D, MV_H = 0.25, 0.10      # first laser level: land / drill (PCB-G-03)
@@ -96,7 +102,7 @@ if PLANE_JOINS:
 PLANE_JOIN_W = float(os.environ.get("ESCAPE_PLANE_JOIN_W", str(W)))
 CAP_W = float(os.environ.get("ESCAPE_CAP_W", "0.30"))   # capacitor body width on L1 (0201: 0.30, 01005: 0.20)
 PLANE_LAYERS = sorted({K_CORE, K_SYS} | ({NL - 1} if STACKS[STACK].get("front_feed") else set()))
-DECAP = os.environ.get("ESCAPE_DECAP", "1" if STACKS[STACK].get("decap") else "0") == "1"
+DECAP = os.environ.get("ESCAPE_DECAP", "1" if STACKS[STACK].get("decap") and not REAL_BOARD else "0") == "1"
 # Capacitors under the SoC on the front, per rail (Rockchip HDG 1.1 pp. 35-41): the large ones and
 # the 100 nF of each supply; PLL supplies 1 uF + 100 nF each; a 100 nF per GPIO supply.
 DECAPS = {"vdd_cpu": 3, "vdd_logic": 5, "vdd_gpu": 3, "vdd_npu": 2, "vcc_ddr": 5, "vcc0v6_ddr": 5,

@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 from .config import C, EPS, HOLE_CU_IN, HOLE_CU_OUT, S, W
+from .shapes import touch_width  # noqa: F401  study.py imports it from here
 
 
 class Layer:

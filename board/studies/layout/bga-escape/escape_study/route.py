@@ -7,7 +7,7 @@ import os
 import pcbnew
 
 from .config import (AREA_MARGIN, BOARD, BODY_X, BODY_Y, CX, CY, ESCAPE_MARGIN, FP_LIB, FP_NAME, K_MV2,
-                     PAD_D, PINOUT, S, SIGNAL_ORDER, V, W, mm)
+                     PAD_D, PINOUT, REAL_BOARD, S, SIGNAL_ORDER, V, W, mm)
 from .grid import astar, seg_point_dist, simplify
 
 
@@ -72,6 +72,8 @@ class EscapeRouting:
         self.board.Add(fp)
         self.fp = fp
         fp.Flip(V(CX, CY), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)   # the SoC is on the back
+        if REAL_BOARD:
+            fp.SetOrientation(self.real_soc().GetOrientation())  # as the placed board has it
         with open(PINOUT, newline="") as fh:
             rows = {r["ball"]: r for r in csv.DictReader(fh)}
         balls = {}
@@ -95,6 +97,8 @@ class EscapeRouting:
             balls[b] = dict(x=x, y=y, net=net, kind=kind, ring=not b.startswith("1"))
             self.L[0].add_circle(x, y, PAD_D / 2, net if kind != "nc" else "~" + b, -1.0)
         self.balls = balls
+        if REAL_BOARD:
+            self.real_obstacles()
 
         sig = [b for b, v in balls.items() if v["kind"] == "sig"]
         self.result["used_signal_balls"] = len(sig)
@@ -190,16 +194,43 @@ class EscapeRouting:
         # 5. core power (through vias, shared between adjacent balls of one rail once the rail
         # has its PCB-P-09 count) and ground (microvias to L9), placed around the routed
         # signals; a ball whose four interstitial sites are taken gets a routed dog-bone
+        orphans = []
         for b in later:
             role = balls[b]["kind"]
             s = self.place_via(b, role)
             if not s:
                 s = self.repair_supply(b, order, sites)
+            if not s and role == "pwr" and REAL_BOARD:
+                orphans.append(b)
+                continue
             if s and role == "pwr":
                 pwr_sites[b] = s
             elif not s:
                 self.result["failed"].append(b)
 
+        # on the placed board: a power ball with no via site of its own joins its rail on L6, to a via or to a
+        # ball already joined, in passes until no ball joins
+        joined = {}
+        while orphans:
+            left = []
+            for b in orphans:
+                net = balls[b]["net"]
+                targets = [s[:2] for n, s in pwr_sites.items() if balls[n]["net"] == net]
+                targets += [(balls[n]["x"], balls[n]["y"]) for n in joined if balls[n]["net"] == net]
+                vias = [s[:2] for n, s in pwr_sites.items() if balls[n]["net"] == net]
+                if self.join_rail(b, targets) or self.join_rail_inner(b, vias):
+                    joined[b] = True
+                else:
+                    left.append(b)
+            if len(left) == len(orphans):
+                break
+            orphans = left
+        # still alone: out of the package like a signal (stacked microvias, then L4), joined to its rail by the
+        # next routing stage
+        out = [b for b in orphans if b not in joined and self.escape_supply(b)]
+        self.result["joined_to_rail"] = sorted(joined)
+        self.result["supply_escaped_l4"] = sorted(out)
+        self.result["failed"] += sorted(b for b in orphans if b not in joined and b not in out)
         self.pwr_sites = pwr_sites
         return self.result
 

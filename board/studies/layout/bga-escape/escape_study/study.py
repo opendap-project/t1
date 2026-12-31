@@ -5,9 +5,10 @@ import math
 import pcbnew
 
 from .config import (BODY_X, BODY_Y, C, CX, CY, ESCAPE_MARGIN, HOLE_CU_IN, HOLE_CU_IN_MIL, HOLE_CU_OUT,
-                     HOLE_HOLE, MV2_D, MV2_H, MV_D, MV_H, NL, RAILS, ROLES, S, STACK, TH_D, TH_H, V, mm)
-from .grid import Layer, seg_point_dist, seg_seg_dist
+                     HOLE_HOLE, MV2_D, MV2_H, MV_D, MV_H, NECK, NL, RAILS, ROLES, S, STACK, TH_D, TH_H, V, mm)
+from .grid import Layer, seg_point_dist, seg_seg_dist, touch_width
 from .route import EscapeRouting
+from .supply import PlacedBoard
 from .vias import ViaSites
 from .planes import PlaneBuilder
 from .connect import Connectivity
@@ -15,7 +16,7 @@ from .decap import Decoupling
 from .output import StudyOutput
 
 
-class Study(EscapeRouting, ViaSites, PlaneBuilder, Connectivity, Decoupling, StudyOutput):
+class Study(EscapeRouting, PlacedBoard, ViaSites, PlaneBuilder, Connectivity, Decoupling, StudyOutput):
     """The study board: the SoC footprint, the routing grid, the router state and the result; the steps are
     the mixins' (escape, vias, planes, connectivity, decoupling, output)."""
 
@@ -166,6 +167,8 @@ class Study(EscapeRouting, ViaSites, PlaneBuilder, Connectivity, Decoupling, Stu
                         return False  # no stacking on own items except the L1 pad (via in pad)
                     if mech and cmech and d < hole + chole + HOLE_HOLE:
                         return False  # hole to hole applies whatever the net
+                    if 1e-6 < d < r + cr and touch_width(r, cr, d) < NECK:
+                        return False  # lands of one net that barely touch leave a copper neck (PCB-W-01)
                     continue
                 # KiCad applies the hole-to-copper rule when either item is a pad or a
                 # mechanical via (PCBWay HDI rule condition, observed with KiCad 10.0.7)

@@ -136,8 +136,9 @@ class PadRows:
             if area:
                 self.area(area, x - 0.5, y - 0.5, x + 7.5, y + 3.5)
             net = self.class_net(netclass) if netclass else self.net()
-            # KiCad only reports a neck more than about 0.01 mm under the limit.
-            w = self._vd(neck, fail, 0.02)
+            # KiCad only reports a neck more than about 0.01 mm under the limit, and reports a 0.0562 mm neck
+            # under the 0.0762 mm escape limit twice (KiCad 10.0.7): 0.03 mm either side gives one report.
+            w = self._vd(neck, fail, 0.03)
             yc = y + 1.5
             self.zone(net, ((x, y), (x + 3, y), (x + 3, yc - w / 2), (x + 4, yc - w / 2),
                             (x + 4, y), (x + 7, y), (x + 7, y + 3), (x + 4, y + 3),

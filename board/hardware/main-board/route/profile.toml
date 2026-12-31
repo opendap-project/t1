@@ -1,0 +1,208 @@
+# T1 main board: the route profile odw route reads (opendap.route-profile/v1).
+# Values: stackup v3 (docs/specs/stackup.md §1, §5), PCB design constraints (PCB-G, PCB-I, PCB-S-24) and
+# hardware/rules/netclasses.toml. KiCad layers: L1 F.Cu, L2 In1.Cu, L3 In2.Cu, L4 In3.Cu, L5 In4.Cu, L6 B.Cu.
+schema = "opendap.route-profile/v1"
+copper_layers = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
+signal_layers = ["F.Cu", "In3.Cu", "B.Cu"]
+# Stackup v3 §5: delay per layer, ps/mm (outer SE50 6.18, inner 7.07).
+delay_ps_per_mm = { "F.Cu" = 6.18, "In3.Cu" = 7.07, "B.Cu" = 6.18 }
+
+[default]
+width_mm = 0.1        # PCB-G-01
+clearance_mm = 0.1    # PCB-G-01
+vias = ["through", "l6-l4"]
+
+# Through via 0.20 / 0.46 mm (stackup v3 §1).
+[[via]]
+name = "through"
+layers = ["F.Cu", "B.Cu"]
+pad_mm = 0.46
+drill_mm = 0.2
+
+# L6 to L4 through two stacked, copper-filled laser levels (stackup v3 §1, §4.2).
+[[via]]
+name = "l6-l4"
+layers = ["B.Cu", "In3.Cu"]
+pad_mm = 0.275
+drill_mm = 0.125
+stack = [
+  { layers = ["B.Cu", "In4.Cu"], pad_mm = 0.25, drill_mm = 0.1 },
+  { layers = ["In4.Cu", "In3.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
+]
+
+# L6 to the L5 ground: one laser level (stackup v3 §1); the escape's ground balls (stage S1).
+[[via]]
+name = "l6-l5"
+layers = ["B.Cu", "In4.Cu"]
+pad_mm = 0.25
+drill_mm = 0.1
+
+# PCB-S-17: every net stays in the zones its ZONE_ classes name, except inside a corridor.
+[confine]
+prefix = "ZONE_"
+corridor = "ZONE_CORRIDOR"
+shared = ["ZONE_SHARED"]
+free_nets = ["GND"]
+
+# PCB-A-07: only the analog section's own nets cross AUDIO_ANALOG, on any layer.
+[[area_rule]]
+area = "AUDIO_ANALOG"
+allowed_classes = ["AUDIO_ANALOG", "AUDIO_REF", "PWR_AMP", "PWR_AUDIO"]
+allowed_nets = ["GND"]
+kind = "wire_keepout"
+
+# PCB-L-02: only battery nets at the battery contacts (tracks and vias).
+[[area_rule]]
+area = "BATTERY_CONNECTOR"
+allowed_classes = ["PWR_BAT", "BAT_SENSE"]
+allowed_nets = ["GND"]
+
+# PCB-L-04: nothing at the empty contact position.
+[[area_rule]]
+area = "BATTERY_CONTACT_EMPTY"
+
+# PCB-R-03: the RF ground cut-out keeps every other net off L4.
+[[area_rule]]
+area = "RF_CUTOUT"
+layers = ["In3.Cu"]
+allowed_nets = ["GND"]
+
+[[plane]]
+net = "GND"
+layers = ["In4.Cu"]
+
+[[class]]
+name = "DDR_50SE"
+layers = ["In3.Cu", "B.Cu"]
+width_mm = { "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
+clearance_mm = 0.31     # PCB-S-24: 3 x W on L4
+vias = ["l6-l4"]
+
+[[class]]
+name = "DDR_100D"
+layers = ["In3.Cu", "B.Cu"]
+width_mm = { "In3.Cu" = 0.089, "B.Cu" = 0.1355 }
+clearance_mm = 0.31
+vias = ["l6-l4"]
+
+[[class]]
+name = "EMMC_SD_50SE"
+layers = ["F.Cu", "In3.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
+clearance_mm = 0.2
+vias = ["l6-l4", "through"]
+
+[[class]]
+name = "I2S_50SE"
+layers = ["F.Cu", "In3.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
+clearance_mm = 0.2
+vias = ["l6-l4", "through"]
+
+[[class]]
+name = "MCLK_50SE"
+layers = ["In3.Cu"]
+width_mm = 0.1025
+clearance_mm = 0.31     # PCB-I-09
+vias = ["through", "l6-l4"]
+
+[[class]]
+name = "USB2_90D"
+layers = ["F.Cu", "In3.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.097, "B.Cu" = 0.126 }
+clearance_mm = 0.2
+vias = ["through", "l6-l4"]
+
+[[class]]
+name = "USB3_90D"
+layers = ["F.Cu", "In3.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.097, "B.Cu" = 0.126 }
+clearance_mm = 0.4      # PCB-I-02: 4 x W
+vias = ["through", "l6-l4"]
+
+[[class]]
+name = "MIPI_100D"
+layers = ["F.Cu", "In3.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.1355, "In3.Cu" = 0.089, "B.Cu" = 0.1355 }
+clearance_mm = 0.3      # PCB-I-04: 3 x W
+vias = ["through", "l6-l4"]
+
+[[class]]
+name = "RF_50SE"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.391
+clearance_mm = 0.6      # PCB-I-07
+vias = ["through"]
+
+[[class]]
+name = "PWR_AMP"
+width_mm = 0.3          # PCB-P-06
+clearance_mm = 0.1
+vias = ["through"]
+
+[[class]]
+name = "PWR_AUDIO"
+width_mm = 0.3
+clearance_mm = 0.1
+vias = ["through"]
+
+[[class]]
+name = "SW_NODE"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.5
+clearance_mm = 0.15
+vias = ["through"]
+
+# Pour (PCB-P-01 to P-04, P-20 outer widths; outer layers only, PCB-P-22).
+[[class]]
+name = "PWR_BAT"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.8
+pour_width_mm = 2.8
+clearance_mm = 0.25
+vias = ["through"]
+
+# Pour (PCB-P-01 to P-04, P-20 outer widths; outer layers only, PCB-P-22).
+[[class]]
+name = "PWR_VSYS"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.6
+pour_width_mm = 1.5
+clearance_mm = 0.25
+vias = ["through"]
+
+# Pour (PCB-P-01 to P-04, P-20 outer widths; outer layers only, PCB-P-22).
+[[class]]
+name = "PWR_VBUS"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.6
+pour_width_mm = 1.4
+clearance_mm = 0.25
+vias = ["through"]
+
+# Pour (PCB-P-01 to P-04, P-20 outer widths; outer layers only, PCB-P-22).
+[[class]]
+name = "PWR_5V1"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.5
+pour_width_mm = 1.1
+clearance_mm = 0.25
+vias = ["through"]
+
+# Pour (PCB-P-01 to P-04, P-20 outer widths; outer layers only, PCB-P-22).
+[[class]]
+name = "PWR_HAT5V"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.8
+pour_width_mm = 2.4
+clearance_mm = 0.25
+vias = ["through"]
+
+[[stage]]
+name = "all"
+nets = ["*"]
+
+[[stage]]
+name = "signals"
+nets = ["*"]
+exclude = ["class:PWR_BAT", "class:PWR_VSYS", "class:PWR_VBUS", "class:PWR_5V1", "class:PWR_HAT5V", "vdd_*", "vcc_ddr", "vcc0v6_ddr", "vcca_1v8", "vdda_0v9", "unconnected-*"]

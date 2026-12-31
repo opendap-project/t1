@@ -26,12 +26,12 @@ sources = "PCB-G-10"
 
 [[question]]
 id = "Q4"
-text = "Do you resin-fill and cap, plated over (IPC-4761 type VII), the plated through vias inside exposed pads? The order requires it: in several lands they sit under the paste windows."
+text = "Do you resin-fill and cap, plated over (IPC-4761 type VII), the plated through vias marked filled and capped in the board file (in and beside SMD pads, the BGA escape area, the exposed pads)? The order requires it: vias sit in and beside the decoupling pads under the SoC, and in several exposed pads under the paste windows."
 sources = "PCB-G-04, PCB-G-10"
 
 [[question]]
 id = "Q5"
-text = "Do you hold 0.065 / 0.065 mm track and space on the plated outer layers inside the 0.4 mm-pitch BGA area?"
+text = "Do you hold 0.0762 / 0.0762 mm (3 / 3 mil) track and space on the plated outer layers inside the 0.4 mm-pitch BGA area?"
 sources = "PCB-G-02"
 
 [[question]]
@@ -124,7 +124,7 @@ confirm = "Q3"
 
 [[note]]
 section = "Vias"
-text = "Thermal vias in exposed pads: resin-filled and capped, plated over (IPC-4761 type VII). Required: in several lands they sit under the paste windows and would wick solder if left open."
+text = "Plated through vias in or within 0.2 mm of an SMD pad, in the BGA escape area and in exposed pads (marked filled and capped in the board file): resin-filled and capped, plated over (IPC-4761 type VII). Required: they sit in and beside the decoupling pads under the SoC and under the paste windows, where they would wick solder if left open."
 sources = "PCB-G-10"
 confirm = "Q4"
 
@@ -136,7 +136,7 @@ confirm = "Q6"
 
 [[note]]
 section = "Impedance"
-text = "Track and space 0.065 / 0.065 mm inside the RK3566 courtyard; 0.1 / 0.1 mm elsewhere."
+text = "Track and space 0.0762 / 0.0762 mm (3 / 3 mil) inside the RK3566 courtyard; 0.1 / 0.1 mm elsewhere."
 sources = "PCB-G-01, PCB-G-02"
 confirm = "Q5"
 

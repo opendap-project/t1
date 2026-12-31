@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 import check  # noqa: E402
+import hatposes  # noqa: E402
 import hatroute  # noqa: E402
 import plan  # noqa: E402
 
@@ -164,7 +165,7 @@ class Check(unittest.TestCase):
         self.assertEqual(self.verdict("J1", "opening-J1-bottom"), ["pass"])
 
 
-HAT = {"board_receptacle": "J9", "thickness_mm": 0.28, "mated_stack_mm": 1.5, "device_stack_mm": 1.5,
+HAT = {"board_receptacle": "J9", "thickness_mm": 0.28, "mated_stack_mm": 1.5, "device_stack_mm": 1.5, "stiffener_mm": 0.2,
        "width_mm": 22.7, "design_radius_mm": 4.2, "min_radius_mm": 2.8, "speaker_height_mm": 2.7}
 
 
@@ -202,6 +203,45 @@ class HatRoute(unittest.TestCase):
     def test_the_sweep_reaches_the_wall(self):
         rows = hatroute.sweep(self.core, self.p, self.facts, lo=20.0, hi=20.0)
         self.assertIn("wall", rows[0]["met"])
+
+
+class HatPoses(unittest.TestCase):
+    def setUp(self):
+        self.core = dict(copy.deepcopy(CORE), hat_cable=HAT)
+        self.core["shelf"]["footprint"] = [20.0, -45.0, 28.0, -40.0]
+        self.core["shelf"]["pad_refs"] = ["TP9"]
+        self.facts = copy.deepcopy(FACTS)
+        self.facts["parts"] = [part("J9", "back", [-7.0, -33.44, 7.0, -28.57], 1.6),
+                               part("C9", "back", [-2.0, -37.0, 0.0, -36.0], 2.0),
+                               part("TP9", "back", [23.0, -43.0, 25.0, -41.0], 0.04)]
+        self.facts["edge_parts"] = []
+        self.p = plan.plan(self.core, ENV, self.facts)
+
+    def test_towards_the_pocket_meets_the_battery(self):
+        e = hatposes.evaluate(self.core, self.p, self.facts, 0.0, -31.0, "+y", 22.7)
+        self.assertIn("battery", e["hard"])
+
+    def test_a_part_in_the_fold_is_moved_not_fatal(self):
+        e = hatposes.evaluate(self.core, self.p, self.facts, 0.0, -31.0, "-y", 22.7, bend=2.8)
+        self.assertEqual(e["hard"], [])
+        self.assertEqual(e["soft"], ["C9"])
+
+    def test_the_speaker_is_hard_unless_movable(self):
+        e = hatposes.evaluate(self.core, self.p, self.facts, 18.0, -36.0, "-y", 22.7)
+        self.assertIn("speaker", e["hard"])
+        s = hatposes.setting(self.core, self.p, self.facts, speaker="soft")
+        e = hatposes.evaluate(self.core, self.p, self.facts, 18.0, -36.0, "-y", 22.7, s=s)
+        self.assertNotIn("speaker", e["hard"])
+        self.assertIn("speaker", e["soft"])
+
+    def test_a_cable_narrower_than_the_header_is_refused(self):
+        e = hatposes.evaluate(self.core, self.p, self.facts, 0.0, -31.0, "-y", 12.0)
+        self.assertEqual(e["hard"], ["cable narrower than the header"])
+
+    def test_search_orders_by_moved_set(self):
+        rows = hatposes.search(self.core, self.p, self.facts, 22.7, 2.8, step=2.0)
+        self.assertTrue(rows)
+        self.assertEqual([len(r["soft"]) for r in rows], sorted(len(r["soft"]) for r in rows))
 
 
 if __name__ == "__main__":

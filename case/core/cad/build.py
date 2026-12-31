@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import check  # noqa: E402
+import hatposes  # noqa: E402
 import hatroute  # noqa: E402
 import plan as planner  # noqa: E402
 
@@ -81,7 +82,41 @@ def matrices(core, p, facts):
         out += ["### %s" % label, ""] + hatroute.table(ri, verdict_r, routes) + [""]
     out += ["### The receptacle moved along x (one 180-degree fold at the header's edge)", ""]
     out += hatroute.sweep_table(hatroute.sweep(core, p, facts))
+    out += hat_candidates(core, p, facts)
     return out, rows
+
+
+def hat_candidates(core, p, facts):
+    """hatposes.py: the receptacle's pose over the whole back face (0.5 mm grid, four exits), per cable shape, with the
+    speaker held (CB-05) or movable (option a). Rows: the candidates with no hard collision, fewest moved parts first."""
+    h = core["hat_cable"]
+    rec = next(q for q in facts["parts"] if q["ref"] == h["board_receptacle"])
+    out = ["", "## HAT receptacle and cable candidates (hatposes.py)", "",
+           "Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y), per cable shape. Hard: the "
+           "battery, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The "
+           "moved set is the other board parts a candidate's volumes meet (the receptacle's courtyard, the fold, the "
+           "device-side piece under the header). The five candidates with the fewest moved parts per shape.", "",
+           "### c1: the other exit at the present position", ""]
+    for ex in ("-y", "+y"):
+        e = hatposes.evaluate(core, p, facts, rec["at"][0], rec["at"][1], ex, h["width_mm"])
+        out.append("- J4701 at %.2f, %.2f, cable leaving %s: hard %s; moved %s." % (
+            rec["at"][0], rec["at"][1], ex, ", ".join(e["hard"]) or "none", ", ".join(e["soft"]) or "none"))
+    shapes = [("b: the receptacle moved, 22.7 mm cable, one fold", h["width_mm"], None, "hard"),
+              ("b: the receptacle moved, 22.7 mm cable, two bends at HFC-25's 4.2 mm", h["width_mm"],
+               h["design_radius_mm"], "hard"),
+              ("b: the receptacle moved, 22.7 mm cable, two bends at HFC-24's 2.8 mm", h["width_mm"],
+               h["min_radius_mm"], "hard"),
+              ("c2: a 16.0 mm body (tapered past the stiffener), two bends at 4.2 mm", 16.0, h["design_radius_mm"],
+               "hard"),
+              ("c2: a 16.0 mm body (tapered past the stiffener), two bends at 2.8 mm", 16.0, h["min_radius_mm"], "hard"),
+              ("a: the speaker movable (CB-05 changes), 22.7 mm cable, one fold", h["width_mm"], None, "soft"),
+              ("a: the speaker movable (CB-05 changes), 22.7 mm cable, two bends at 4.2 mm", h["width_mm"],
+               h["design_radius_mm"], "soft")]
+    for label, w, b, spk in shapes:
+        rows = hatposes.search(core, p, facts, w, b, 0.5, spk)
+        out += ["", "### %s" % label, "", "%d candidates with no hard collision." % len(rows), ""]
+        out += hatposes.table(rows)
+    return out
 
 
 def name_item(bb, facts, front):

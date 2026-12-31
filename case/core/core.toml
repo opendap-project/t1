@@ -59,6 +59,7 @@ footprint = [6.0, -45.0, 21.0, -34.0]
 footprint_source = "CB-05"
 pads = [[10.5, -39.5], [16.5, -39.5]]
 pads_source = "CB-05: TP5501, TP5502"
+pad_refs = ["TP5501", "TP5502"]
 pad_window_mm = 2.5
 pad_window_status = "provisional"
 
@@ -119,6 +120,8 @@ device_stack_status = "provisional"
 device_stack_note = "the device-side piece's receptacle on its inner face in the back cover's plane, the same 1.5 mm mated stack"
 width_mm = 22.7
 width_source = "HFC-28"
+stiffener_mm = 0.2
+stiffener_source = "HFC-18 (stainless steel 0.2 mm under each header)"
 design_radius_mm = 4.2
 design_radius_source = "HFC-25"
 min_radius_mm = 2.8

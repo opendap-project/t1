@@ -168,6 +168,82 @@ Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radi
 | +11.0 | 12.62 to 35.33 | C2817, C2818, C2819, L2802, shelf, speaker, wall | fail |
 | +12.0 | 13.62 to 36.33 | C2817, C2818, C2819, L2802, shelf, speaker, wall | fail |
 
+## HAT receptacle and cable candidates (hatposes.py)
+
+Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y), per cable shape. Hard: the battery, the walls, the speaker with its shelf and contact pads, the edge connectors and switches. The moved set is the other board parts a candidate's volumes meet (the receptacle's courtyard, the fold, the device-side piece under the header). The five candidates with the fewest moved parts per shape.
+
+### c1: the other exit at the present position
+
+- J4701 at 13.10, -31.00, cable leaving -y: hard J4601, speaker; moved C2817, L2802, L901.
+- J4701 at 13.10, -31.00, cable leaving +y: hard battery; moved J702, J703, J704, J705, J706.
+
+### b: the receptacle moved, 22.7 mm cable, one fold
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
+
+### b: the receptacle moved, 22.7 mm cable, two bends at HFC-25's 4.2 mm
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
+
+### b: the receptacle moved, 22.7 mm cable, two bends at HFC-24's 2.8 mm
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
+
+### c2: a 16.0 mm body (tapered past the stiffener), two bends at 4.2 mm
+
+0 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| none | | | | | |
+
+### c2: a 16.0 mm body (tapered past the stiffener), two bends at 2.8 mm
+
+4 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| 23.45, -36.80 | +x | 16.0 | 2.80 | C2814, C2816, C2817, C2818, C2819, C901, L2802, L901 | 8 |
+| 23.45, -37.30 | +x | 16.0 | 2.80 | C2814, C2816, C2817, C2818, C2819, C901, L2802, L901, R903 | 9 |
+| 23.45, -37.80 | +x | 16.0 | 2.80 | C2814, C2816, C2817, C2818, C2819, C901, L2802, L901, R903 | 9 |
+| 23.45, -38.30 | +x | 16.0 | 2.80 | C2814, C2816, C2817, C2818, C2819, C901, L2802, L901, R903 | 9 |
+
+### a: the speaker movable (CB-05 changes), 22.7 mm cable, one fold
+
+127 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| 16.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, C806, L2802, L901, speaker | 7 |
+| 16.95, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
+| 17.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, C806, L2802, L901, speaker | 7 |
+| 16.95, -32.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
+| 17.45, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
+
+### a: the speaker movable (CB-05 changes), 22.7 mm cable, two bends at 4.2 mm
+
+165 candidates with no hard collision.
+
+| Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
+|---|---|---|---|---|---|
+| 16.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
+| 16.95, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401, speaker | 6 |
+| 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
+| 17.45, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401, speaker | 6 |
+| 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
+
 ## STEP interference against the board export
 
 The core's STEP (one valid solid, 10188.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.

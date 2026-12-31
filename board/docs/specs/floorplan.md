@@ -11,7 +11,7 @@
 |---|---|---|
 | Outline | 59.1 × 91.6 mm (cavity 60.1 × 92.6 mm with 1.2 mm walls, less 0.5 mm per side, **UNVERIFIED** clearance); was 55.3 × 90.1 mm in the 59.5 × 94.3 mm body | PCB-M-02, ADR 0025 |
 | Frame | Origin at the board centre, x across, y along, +y towards the top wall | PCB-M-04 |
-| Front (L1), under the display | Parts ≤ 1.0 mm; display 54.46 × 82.94 mm, centred (**UNVERIFIED** position) | PCB-Z-03, ADR 0016 |
+| Front (L1), under the display | Parts ≤ 1.0 mm; display 54.46 × 82.94 mm, centre 1.5 mm toward the top (**PROVISIONAL**, the faceplate interface's datum, its decision log D18) | PCB-Z-03, ADR 0016 |
 | Front, faceplate connection area | ≈ 54 × 10 mm at the display's bottom edge: FH35C and its ESD only | ADR 0016 item 1 (size **UNVERIFIED**) |
 | Back (L6), under the pocket | 51.3 mm wide, from 17.25 mm above the bottom edge to 7.25 mm below the top edge (y −28.55 to 38.55, unchanged in the device frame); parts ≤ 1.5 mm; battery-contact window exception | PCB-Z-01, PCB-L-05 |
 | Back, bands | Bottom band 17.25 mm, top band 7.25 mm, side strips 3.9 mm from the board edge; parts ≤ 14.2 mm; the speaker on a case shelf over parts ≤ 1.5 mm (PCB-Z-09) | PCB-Z-02, PCB-Z-09 |

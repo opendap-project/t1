@@ -10,6 +10,12 @@ as the floorplan study (studies/layout/floorplan/floorplan.toml).
 
 from __future__ import annotations
 
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4, "interfaces"))
+import interfaces  # noqa: E402  (t1 interfaces/interfaces.py: the display footprint, the faceplate interface's datum)
+
 OX, OY = 100.0, 100.0
 
 # Outline (PCB-M-01, M-02; board ADR 0025): body 62.5 x 95.0 mm (T1-031 maximum, t1 ADR 0006) less
@@ -24,8 +30,10 @@ BW, BH = BODY[0] - 2 * WALL - 2 * CLEARANCE, BODY[1] - 2 * WALL - 2 * CLEARANCE
 HX, HY = BW / 2, BH / 2
 
 # Height areas (ADR 0016; PCB-Z-01 to Z-04)
-DISPLAY = (54.46, 82.94)                 # display module, centred (ADR 0016; position UNVERIFIED)
-DISP = (-DISPLAY[0] / 2, -DISPLAY[1] / 2, DISPLAY[0] / 2, DISPLAY[1] / 2)
+# The display footprint is the faceplate interface's datum (interfaces/faceplate/interface.toml [mechanical]):
+# PROVISIONAL, 1.5 mm toward the top until the case gives it (product decision log D18).
+DISP = interfaces.display_rect()
+DISPLAY = (DISP[2] - DISP[0], DISP[3] - DISP[1])
 # PCB-Z-02: the bands from the inner wall. They were 17.0 and 7.0 mm in the 59.5 x 94.3 mm body with
 # 1.6 mm walls; the pocket does not move, so each band gains half the 0.7 mm of extra height plus the
 # 0.4 mm of thinner wall: 17.75 and 7.75 mm (arithmetic, ADR 0025).
@@ -45,7 +53,10 @@ H_CONTACT_WINDOW = 3.3                   # PCB-L-05: free height at the battery-
 Y_SPLIT = -8.0
 X_AUDIO, X_POWER = -6.2, 6.2
 Y_RADIO, X_RADIO = 30.0, 3.0
-FP = (-9.5, DISP[1], 9.5, DISP[1] + FP_AREA_H)          # faceplate connection area (zone FACEPLATE)
+# The faceplate connection area (zone FACEPLATE) stays where floorplan v1 §2 put it, from the bottom edge the display
+# had when it was centred; the display moving up 1.5 mm (D18) leaves that edge 1.5 mm inside the area.
+FP_Y0 = -82.94 / 2                                      # floorplan v1 §2 (ADR 0016 item 1)
+FP = (-9.5, FP_Y0, 9.5, FP_Y0 + FP_AREA_H)              # faceplate connection area (zone FACEPLATE)
 HAT_STRIP = (X_POWER, -34.0, 20.0, -28.0)
 CW = (-5.0, -28.2, X_POWER, -18.8)                      # battery contact window and margin (floorplan)
 

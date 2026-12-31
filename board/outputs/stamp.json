@@ -245,7 +245,7 @@
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL1206.step": "97e25e99828b2fda311c5b3ade2631da866c8b7c4945e7f3bc62f8421ef080bb",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2010.step": "c5f192e5d7884c5d28390e3d959f2db9c66f749aea7b67e9733b9885da8a76aa",
     "${OPENDAP_KICAD_3DMODELS}/vishay.3dshapes/R_Vishay_WSL2512.step": "4f3cb0bdf876bba43d6d6341fbd6a2fce724ce611f7e22dd432baa5a2db4e0c1",
-    "hardware/main-board/t1-main-board.kicad_pcb": "926357f09ae1b4cec56261e38b60a28aa74c823843c38f9b5f0424d31fead061",
+    "hardware/main-board/t1-main-board.kicad_pcb": "0e62cbb8c2a431543b5e2211577c0de1832301e8cc8c0f26177b553071b57bbc",
     "hardware/main-board/t1-main-board.kicad_pro": "a84845531cae2327b1938153f503496b88f2bd8e3d83e8b1e7c1a55dd7419eab"
    },
    "name": "t1-main-board-pcb",

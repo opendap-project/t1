@@ -246,6 +246,52 @@
           }
         }
       }
+    },
+    "mechanical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "size_mm",
+            "centre_mm",
+            "status",
+            "source"
+          ],
+          "description": "The display footprint in the T1 coordinate system (T1-021), mm: size and centre",
+          "properties": {
+            "size_mm": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "centre_mm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "status": {
+              "enum": [
+                "defined",
+                "provisional"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
     }
   }
 }

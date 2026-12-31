@@ -161,3 +161,18 @@ class NegativeControls(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Display(unittest.TestCase):
+    """The display footprint is one datum of the interface: the board's zones and the faceplate flex read it."""
+
+    def test_rect_from_size_and_centre(self):
+        x0, y0, x1, y1 = interfaces.display_rect()
+        self.assertAlmostEqual(x1 - x0, 54.46)
+        self.assertAlmostEqual(y1 - y0, 82.94)
+        self.assertAlmostEqual((y0 + y1) / 2, 1.5)
+        self.assertAlmostEqual((x0 + x1) / 2, 0.0)
+
+    def test_marked_provisional(self):
+        d = interfaces.load()["interface"]["mechanical"]["display"]
+        self.assertEqual(d["status"], "provisional")

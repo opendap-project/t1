@@ -22,6 +22,15 @@ numbering = "Hirose drawing; contact 1's side and the row of each contact are on
 # checks the pinned footprint against it and stops if it changes (pinout v2, product ADR 0009).
 rows = { odd = 26, even = 25 }
 
+# Mechanical data both sides read. The display footprint: the area of the board's front under the display (board
+# PCB-Z-03, parts <= 1.0 mm; ADR 0016) and the faceplate flex's limit (the flex's parts stay outside it, FFX-01).
+# Size: the touch faceplate's display module, Focus LCDs E35GH-I-MW800-CB (faceplate-touch ADR 0001; floorplan v1).
+# Centre: 1.5 mm toward the top (+y) of the device centre, PROVISIONAL until the case: it leaves 6.3 mm between
+# the footprint's bottom edge and the inner wall, where the faceplate flex's FH12 connectors need a 5.0 mm land chain
+# (FH12 catalog p. 10) and a centred display left 4.83 mm (faceplate-flex spec §1, the display position decision).
+[mechanical]
+display = { size_mm = [54.46, 82.94], centre_mm = [0.0, 1.5], status = "provisional", source = "faceplate-touch ADR 0001 (size); product decision log D18 (centre, input from the case)" }
+
 # The documents that carry the contact map and the role each plays.
 [[implementation]]
 side = "body"

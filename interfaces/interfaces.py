@@ -56,6 +56,14 @@ def load(root=ROOT):
             "host_doc": host}
 
 
+def display_rect(root=ROOT):
+    """The display footprint (x0, y0, x1, y1) in the T1 coordinate system, mm (interface.toml [mechanical])."""
+    iface = tomllib.loads((root / "interfaces" / "faceplate" / "interface.toml").read_text(encoding="utf-8"))
+    d = iface["mechanical"]["display"]
+    (w, h), (cx, cy) = d["size_mm"], d["centre_mm"]
+    return (round(cx - w / 2, 4), round(cy - h / 2, 4), round(cx + w / 2, 4), round(cy + h / 2, 4))
+
+
 def data_errors(model):
     """Errors in the interface data and the board's map, each as a sentence."""
     out = []

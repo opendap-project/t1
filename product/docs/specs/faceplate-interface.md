@@ -461,6 +461,7 @@ Values are given in the T1 coordinate system (T1-021: origin at the device centr
 | DSI pairs on the connector | Each pair on contacts of the same row | Defined | FH35C catalog p. 1, feature 3 |
 | Flex impedance | DSI 100 Ω ± 10 % differential | Defined | §2.1 |
 | Flex length, fold and routing | — | Input from the faceplate's mechanics and the case | — |
+| Display footprint | 54.46 × 82.94 mm, centre (0, +1.5) mm: bottom edge y = −39.97, top edge y = +42.97 | **PROVISIONAL**, input from the case; the datum is `interfaces/faceplate/interface.toml` `[mechanical]` (D18) | Faceplate-touch ADR 0001 (size) |
 | Display-to-board gap | 1.3 mm. Nothing of the faceplate enters it except the tail and its stiffener at the connector | Defined | Board ADR 0016 |
 | Board parts under the display (front zone PCB-Z-03) | ≤ 1.0 mm, FH35C included; no shield cans | Defined | Board ADR 0016 |
 | Faceplate stack above the gap | Touch faceplate reference: lens and OCA 0.9 mm, display 5.5 mm. Any faceplate: up to the front face set by the case | Reference defined; limit input from the case | Board ADR 0016 consequences |
@@ -553,6 +554,7 @@ All decided on 2026-10-24.
 | D15 | No compatibility levels | The whole connector is always mated | §7.4 |
 | D16 | Pinout not reduced; positions as pinout v2 | Every group is required by T1-036 and BRD-048 | §7.5 |
 | D17 | Mechanical values: defined only where a source fixes them; the rest is input from the case | No invented mechanics | §8 |
+| D18 | Display footprint 54.46 × 82.94 mm, centred 1.5 mm toward the top (+y), **PROVISIONAL** until the case; one datum (`interface.toml` `[mechanical]`) that the board's zones and the faceplate flex both read | Centred, the band between the footprint and the inner wall is 4.83 mm, and the flex's FH12 connectors need a 5.0 mm land chain (FH12 catalog p. 10) outside the footprint (FFX-01): 1.5 mm gives 6.3 mm at the bottom and 3.33 mm at the top | §8 |
 
 ## 12. Open items
 

@@ -206836,8 +206836,8 @@
 		(uuid "ac5b8561-00de-4764-8b34-e11037eba0ac")
 	)
 	(gr_rect
-		(start 72.77 58.53)
-		(end 127.23 141.47)
+		(start 72.77 57.03)
+		(end 127.23 139.97)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -206915,7 +206915,7 @@
 		)
 	)
 	(gr_text "PCB-Z-03 front under the display: parts <= 1.0 mm"
-		(at 100 60.03 0)
+		(at 100 58.53 0)
 		(layer "User.1")
 		(uuid "3821f53a-c9b8-4e2c-8ed5-698c267a6fca")
 		(effects

@@ -1929,12 +1929,10 @@
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 894,
+  "kept": 895,
   "mode": "incremental",
   "new": [],
-  "placed_again": {
-   "C5403": "named to move"
-  },
+  "placed_again": {},
   "removed": []
  },
  "placement_variant": {

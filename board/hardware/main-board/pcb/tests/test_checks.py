@@ -47,6 +47,18 @@ def test_bottom_band_keeps_pcb_z02_where_the_shelf_was():
     assert not any(ref == "L1" for _, ref, _ in f)
 
 
+def test_the_speaker_chamber_limits_back_parts_to_6_5_mm():
+    """PCB-Z-10: under the speaker box's back chamber a back part over 6.5 mm is a finding; the band beside it
+    keeps PCB-Z-02's 14.2 mm."""
+    x0, y0, x1, y1 = g.SPEAKER_CHAMBER
+    placed = {"J1": {"side": "B", "zone": "POWER", "rect": (x0 + 1, y0 + 1, x0 + 3, y0 + 3)},
+              "J2": {"side": "B", "zone": "POWER", "rect": (x1 + 1, y0 + 1, x1 + 3, y0 + 3)}}
+    f = checks.run(placed, {"J1": 6.8, "J2": 6.8}, zr(), exempt_zone=set(placed))
+    rules = {(r, ref) for r, ref, _ in f}
+    assert ("PCB-Z-10", "J1") in rules
+    assert not any(ref == "J2" for _, ref, _ in f)
+
+
 def test_datum_holes_keep_their_rings():
     """A back courtyard within 1.4 mm of a datum hole's centre is a CB-09 finding; the front keeps 1.05 mm."""
     _r, x, y, _dx, _dy = g.DATUMS[0]

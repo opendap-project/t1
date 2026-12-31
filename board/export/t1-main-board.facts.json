@@ -23591,7 +23591,7 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "9e51a399f5a4acdf01ea935ca43dfa2a01b3da7c7123cdbfd911947c045d3ec0"
+  "sha256": "34647aded28800c731d23ff242e5a71a6de18bb83fc0fd4d09870216a45a3429"
  },
  "step": {
   "back_face_z": -0.055,

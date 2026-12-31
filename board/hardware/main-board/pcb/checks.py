@@ -1,5 +1,5 @@
 """Placement checks the DRC does not make (pure Python): courtyard overlaps among fixed parts,
-height zones (PCB-Z-01 to Z-04, PCB-L-05), zone membership (PCB-S-16), hole rings (PCB-H-01, H-05)
+height zones (PCB-Z-01 to Z-04, PCB-Z-10, PCB-L-05), zone membership (PCB-S-16), hole rings (PCB-H-01, H-05)
 and edge clearance (PCB-B-01) for every placed part, and a flying-probe target on every rail
 (PCB-T-02, `probe_targets`). Each finding names its rule."""
 
@@ -33,6 +33,8 @@ def height_limit(side, rect):
         return g.H_FRONT_DISPLAY if zmod.intersect(rect, g.DISP) else g.H_FRONT_OUTSIDE
     if zmod.intersect(rect, g.POCKET):
         return g.H_BACK_POCKET
+    if zmod.intersect(rect, g.SPEAKER_CHAMBER):
+        return g.H_BACK_CHAMBER
     return g.H_BACK_BAND
 
 
@@ -83,6 +85,8 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
                 rule = "PCB-L-05"
             elif zmod.intersect(r, g.POCKET):
                 rule = "PCB-Z-01"
+            elif zmod.intersect(r, g.SPEAKER_CHAMBER):
+                rule = "PCB-Z-10"
             else:
                 rule = "PCB-Z-02"
             out.append((rule, ref, "%.2f mm over a %.1f mm limit" % (h, lim)))

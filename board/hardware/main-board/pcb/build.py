@@ -138,6 +138,9 @@ def drawings_and_texts():
     d.append({"rect": list(g.POCKET), "layer": "User.2"})
     t.append({"x": 0, "y": g.POCKET[3] - 1.5, "text": "PCB-Z-01 back under the pocket: parts <= 1.5 mm", "layer": "User.2", "size": 0.8})
     t.append({"x": 0, "y": -g.HY + 1.2, "text": "PCB-Z-02 bottom band <= 14.2 mm", "layer": "User.2", "size": 0.6})
+    d.append({"rect": list(g.SPEAKER_CHAMBER), "layer": "User.2"})
+    t.append({"x": (g.SPEAKER_CHAMBER[0] + g.SPEAKER_CHAMBER[2]) / 2, "y": g.SPEAKER_CHAMBER[3] - 0.8,
+              "text": "PCB-Z-10 speaker chamber <= 6.5 mm", "layer": "User.2", "size": 0.5})
     t.append({"x": 0, "y": g.HY - 1.2, "text": "PCB-Z-02 top band <= 14.2 mm", "layer": "User.2", "size": 0.6})
     for z, r, layers in zones.rule_areas():
         if "F.Cu" in layers and (r[2] - r[0]) > 8 and (r[3] - r[1]) > 8:

@@ -1,7 +1,7 @@
 # Main board PCB design constraints
 
 - **Status:** Draft. Nothing here is laid out or measured yet.
-- **Version:** 0.23
+- **Version:** 0.24
 - **Structure:** sections by category; each row has an ID, a quality level ([RFC 0010](https://github.com/opendap-project/rfcs/blob/main/text/0010-quality-levels.md)), limits, the design value, its source and how it is enforced. IDs PCB-I-03, PCB-I-12, PCB-I-13 and PCB-P-05 are retired and not reused.
 - **Purpose:** every limit the main-board layout must respect, derived from the product requirements, the parts and the fab, in one place. Each constraint has an ID, a minimum, a target and a maximum where they apply, its source, and the mechanism that enforces it.
 - **Enforced by:** `DRC` = the T1 product rules ([`hardware/rules/`](../../hardware/rules/)), composed after the PCBWay HDI fab rule set and the OpenDAP craft rule set into [`hardware/main-board/t1-main-board.kicad_dru`](../../hardware/main-board/); a rule whose value is still **UNVERIFIED** is a DRC warning, the others are errors; `NC` = net class in [`hardware/rules/netclasses.toml`](../../hardware/rules/netclasses.toml); `CHK` = a script check on the layout; `SIM` = a simulation in `sim/`; `REV` = a review item with its checklist line, because no tool can check it.
@@ -74,6 +74,7 @@ Heights are above the board surface. "Front" is +z (towards the display), "back"
 | PCB-Z-07 | Case interface (decided, ADR 0025): pocket relief at the microSD socket J6201 (DM3AT-SF-PEJM5, push-push, kept) | x 5.62 to 21.38 mm, y 27.53 to 38.55 mm (11.02 mm into the pocket), part height 1.68 mm, 0.18 mm over PCB-Z-01; card insertion path along +y to the top edge | Placement v1 §5; ADR 0025; BOM v1 line 11; t1 CB-07 | CHK, input to the case |
 | PCB-Z-08 | Case interface (decided, ADR 0025): side strips at the side buttons SW6901–SW6904 | Left edge x −29.59 to −25.70 mm over y 21.50 to 39.72 mm (placement v1: four PTS815 lands, 6.0 mm long with their courtyards, the Action one included, BOM line 76; above y 38.55 the strip runs in the top band), right edge x 25.70 to 29.59 mm over y 26.50 to 32.50 mm; the courtyards end 0.15 mm outside the pocket footprint, so the strip carries the case tolerance (ISO 2768-m ±0.3 mm); part height 2.7 mm (PTS815, 2.5 ± 0.2 mm, C&K data sheet p. B-44); the actuators face the side walls | Placement v1 §5; ADR 0025; controls spec §1.4 (positions **UNVERIFIED**); t1 CB-08 | CHK, input to the case |
 | PCB-Z-09 | Withdrawn (ADR 0035, amending ADR 0025): the speaker is in its own case box under the jacks; the bottom band keeps PCB-Z-02's 14.2 mm | The speaker's only board items are its two spring pads, TP5501 (−4.30, −35.60) and TP5502 (−1.80, −35.60), 1.2 × 1.2 mm, gold, outside AUDIO_ANALOG | ADR 0035; t1 CB-05 | CHK (3D height), input to the case |
+| PCB-Z-10 | Back, under the speaker box's back chamber along the bottom wall: x 1.25 to 15.80 mm, y −46.0 to −39.42 mm | 6.5 mm (arithmetic: the chamber's top at z −3.0, the board's back face at z 3.754, 6.754 mm, less ISO 2768-m's ±0.2 mm for 6 to 30 mm); today J4601 (3.31 mm), C5403, C5501, C5502 and R5501 stand there | ADR 0035; t1 CB-05, CB-09 | CHK (3D height), input to the case |
 
 ## 3. Stackup and build
 

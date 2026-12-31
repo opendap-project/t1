@@ -113,12 +113,15 @@ class Placer:
             return [(-g.HX, -g.HY, g.HX, g.HY)] if h <= g.H_FRONT_DISPLAY else []
         if h <= g.H_BACK_POCKET:
             return [(-g.HX, -g.HY, g.HX, g.HY)]
-        if h <= g.H_BACK_BAND:
+        if h <= g.H_BACK_CHAMBER:
             return _subtract((-g.HX, -g.HY, g.HX, g.HY), g.POCKET)
+        if h <= g.H_BACK_BAND:
+            return [p for r in _subtract((-g.HX, -g.HY, g.HX, g.HY), g.POCKET) for p in _subtract(r, g.SPEAKER_CHAMBER)]
         return []
 
     def mask(self, zones, side: str, h: float, edge_ok: bool, cap: bool):
-        key = (tuple(sorted(zones)), side, h > g.H_FRONT_DISPLAY, h > g.H_BACK_POCKET, edge_ok, cap,
+        key = (tuple(sorted(zones)), side, h > g.H_FRONT_DISPLAY, h > g.H_BACK_POCKET, h > g.H_BACK_CHAMBER, edge_ok,
+               cap,
                tuple(sorted(r for r, f in self.frames.items() if f["side"] == side and h > f["max_h"] + 1e-9)))
         if key in self._masks:
             return self._masks[key]

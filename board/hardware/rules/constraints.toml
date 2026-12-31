@@ -207,6 +207,12 @@ title = "Withdrawn (ADR 0035, amending ADR 0025): the speaker is in its own case
 enforced_by = ["CHK", "case"]
 
 [[constraint]]
+id = "PCB-Z-10"
+section = "2"
+title = "Back, under the speaker box's back chamber along the bottom wall: x 1.25 to 15.80 mm, y −46.0 to −39.42 mm"
+enforced_by = ["CHK", "case"]
+
+[[constraint]]
 id = "PCB-S-01"
 section = "3"
 title = "Board thickness"

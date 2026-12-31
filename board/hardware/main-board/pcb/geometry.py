@@ -91,6 +91,10 @@ H_FRONT_DISPLAY = 1.0                    # PCB-Z-03
 H_FRONT_OUTSIDE = 6.8                    # PCB-Z-04 (UNVERIFIED)
 H_BACK_POCKET = 1.5                      # PCB-Z-01
 H_BACK_BAND = 14.2                       # PCB-Z-02
+# PCB-Z-10: the speaker box's back chamber along the bottom wall (case CB-05, ADR 0035), its top at z -3.0 against
+# the board's back face at z 3.754 (CB-09): 6.754 mm, less ISO 2768-m's 0.2 mm for 6 to 30 mm
+SPEAKER_CHAMBER = (1.25, -46.0, 15.80, -39.42)
+H_BACK_CHAMBER = 6.5
 H_CONTACT_WINDOW = 3.3                   # PCB-L-05: free height at the battery-contact window
 
 # Zones (floorplan v1 §2): rectangles x0, y0, x1, y1 with the layers they cover
@@ -209,7 +213,7 @@ def height_areas(side: str):
     board = (-HX, -HY, HX, HY)
     if side == "F":
         return [(board, H_FRONT_OUTSIDE), (DISP, H_FRONT_DISPLAY)]
-    return [(board, H_BACK_BAND), (POCKET, H_BACK_POCKET)]
+    return [(board, H_BACK_BAND), (SPEAKER_CHAMBER, H_BACK_CHAMBER), (POCKET, H_BACK_POCKET)]
 
 
 def rect_area(r):

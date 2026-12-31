@@ -28,6 +28,26 @@ contacts = 50
 pitch_mm = 0.4
 numbering = "libs land patterns: contacts 1, 3, 5 … on row A, 2, 4, 6 … on row B, 1 and 2 at the same end in both parts' own top views; face to face, header contact n meets receptacle contact n ± 1 or the mirrored end (hat-flat-cable spec §2, §3); Hirose's drawing for approval may label them otherwise (UNVERIFIED, labels only)"
 
+# How the cable meets each receptacle (HAT flat cable spec §2, §3; interfaces/df40.py checks it, and against the main
+# board's PCB). A DF40 header and receptacle meet face to face, each seeing the other mirrored: with the libs
+# numbering, header contact n never meets receptacle contact n, and which one it meets follows from the row of each
+# part the cable leaves over. Both ends meet by the same map, so the cable's land n at one end, joined to land n at
+# the other, carries the receptacle's contact n at one end to contact n at the other.
+[mating]
+header_meets = "row-swapped"            # header contact n meets receptacle contact n + 1 (odd n), n - 1 (even n)
+
+[[mating.end]]
+side = "body"
+receptacle = "J4701"                    # the main board's DF40C-50DS, on its back face
+cable_exit = "-y"                       # toward the board's bottom edge (device frame, PCB-M-04): ASSUMPTION (§15)
+cable_leaves_over = "A"
+header_body_row = "B"                   # the cable's header: its body leaves past its row B
+
+[[mating.end]]
+side = "device-side piece"
+cable_leaves_over = "B"                 # required of the device-side piece's receptacle
+header_body_row = "A"
+
 # The documents and data that carry the contact map and the role each plays.
 [[implementation]]
 side = "body"

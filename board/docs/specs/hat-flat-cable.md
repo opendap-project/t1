@@ -50,12 +50,16 @@ This spec covers the cable: conductors, stack-up, geometry, stiffeners, bend, fa
 
 The cable joins land *n* of the board-end header to land *n* of the device-side header, for every *n*: the two headers sit at the same rotation, so every conductor runs straight and none crosses another outside the stiffened areas. A fold changes which face a connector is on, never the map.
 
-Each land carries the line of the receptacle contact it meets (§2, contact numbering), computed from the geometry by the generator (`hardware/hat-flat-cable/generator/mating.py`) and checked by its tests against the main board's PCB and through the fold:
+Each land carries the line of the receptacle contact it meets (§2, contact numbering), computed from the land geometry (`interfaces/df40.py`) and checked against the main board's PCB and through the fold. The orientation of each end is the T1 HAT mount's data (`interfaces/hat-mount/interface.toml` `[mating]`, rendered here); the body end's exit toward the board's bottom edge is an **ASSUMPTION** (§15), and the device-side end's is required of the device-side piece, so that its contact *n* carries the HAT mount's line *n*:
 
-| End | The cable leaves the receptacle over | Header land *n* meets receptacle contact | Source |
-|---|---|---|---|
-| Board end (J4701, the board's back face) | Row A, toward the board's bottom edge | *n* + 1 for odd *n*, *n* − 1 for even *n* | The main board's placement; the exit direction is an **ASSUMPTION** (§15) |
-| Device-side end | Row B | *n* + 1 for odd *n*, *n* − 1 for even *n* | Required of the device-side piece, so that its contact *n* carries the HAT mount's line *n* |
+<!-- generated:hat-mount-mating:start -->
+
+| End | The cable leaves the receptacle over | Header contact *n* meets receptacle contact |
+|---|---|---|
+| Body (J4701) | Row A | *n* + 1 for odd *n*, *n* − 1 for even *n* (the other row) |
+| Device-side piece | Row B | *n* + 1 for odd *n*, *n* − 1 for even *n* (the other row) |
+
+<!-- generated:hat-mount-mating:end -->
 
 So land 4 carries `VBUS`, land 3 `GND` and land 33 `CC` (HAT mount contacts 3, 4 and 34). The other exit from the board's receptacle, toward the board's centre, would have the lands meet contacts mirrored end for end; the generator refuses it until the cable is drawn for it. Placed the other way round, the device-side receptacle would put `VBUS` on the pair contacts (§2, polarization).
 

@@ -3,7 +3,7 @@
 
 Both headers sit at rotation 0, so the fan-out is drawn once in the frame of the receptacle contacts the lands meet
 (x along the rows, yf across them: row A, the odd contacts, at -1.355 mm, row B at +1.355 mm), mirrored across the
-rows onto the lands when the header meets the receptacle row-swapped (§3, generator/mating.py: header land n meets
+rows onto the lands when the header meets the receptacle row-swapped (§3, the T1 HAT mount [mating], interfaces/df40.py: header land n meets
 receptacle contact n + 1 or n - 1), and only its L2 lines turn toward the body: +y at the board end, -y at the
 device-side end. In that frame:
 

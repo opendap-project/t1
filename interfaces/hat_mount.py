@@ -3,8 +3,10 @@
 The mount carries the HAT USB port of hats standard/ interface v2 from the main board to the device-side piece over
 the DF40C-50 flat cable. Data: interface.toml, contacts.toml (contact, line, group), power.toml (the T1's power on
 the port); board/hardware/pinout/hat-mount-host.toml gives the board net of each line. Rendered from it, in
-board/docs/specs/hat-flat-cable.md: §3 (block hat-mount-contacts) and §9.1 (block hat-mount-power). The main board
-generator reads the receptacle's map from nets().
+board/docs/specs/hat-flat-cable.md: §3 (blocks hat-mount-contacts and hat-mount-mating) and §9.1 (block
+hat-mount-power). The main board generator reads the receptacle's map from nets(). interface.toml [mating] says how
+the cable meets each receptacle; mating_errors() checks it with df40.py, and board_errors() against the main board's
+PCB.
 """
 
 from __future__ import annotations
@@ -20,6 +22,10 @@ SCHEMAS = (("interfaces/faceplate/interface.toml", "interface"), ("interfaces/fa
            ("interfaces/hat-mount/power.toml", "hat-port-power"),
            ("board/hardware/pinout/hat-mount-host.toml", "hat-mount-host"))
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+MAIN_BOARD_PCB = "board/hardware/main-board/t1-main-board.kicad_pcb"
+EXIT_KICAD_Y = {"-y": 1, "+y": -1}    # device frame (PCB-M-04, +y toward the top wall) to KiCad's (y down)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import df40  # noqa: E402  (beside this file)
 CONTINUOUS, FAULT = 0.70, 1.00  # BRD-049: of a contact's rating, in continuous use and at the fault ceiling
 
 
@@ -74,6 +80,52 @@ def data_errors(model):
     for what, _, _, share, limit in margins(model):
         if share > limit + 1e-9:
             out.append(f"hat-mount power.toml: {what}: {share:.0%} of the contact rating, over {limit:.0%} (BRD-049)")
+    return out
+
+
+def mating_errors(model):
+    """[mating]: every end meets by the named map, so contact n at one end reaches contact n at the other."""
+    m = model["interface"].get("mating")
+    if m is None:
+        return ["hat-mount interface.toml: no [mating]"]
+    out, want = [], df40.named(m["header_meets"])
+    for e in m["end"]:
+        got = df40.mate(e["header_body_row"], e["cable_leaves_over"])
+        if got != want:
+            out.append(f"hat-mount interface.toml: the {e['side']} end meets {got[3]} at header contact 3, not "
+                       f"{want[3]} ({m['header_meets']}): the cable leaving over row {e['cable_leaves_over']} is the "
+                       f"other orientation")
+    return out
+
+
+def board_errors(model, pcb_text):
+    """The body end against the main board's PCB: its receptacle where [mating] says, on the back face, the cable
+    leaving it over the row the data names, and each contact's board net the line contacts.toml gives it."""
+    m = model["interface"].get("mating") or {}
+    out = []
+    for e in m.get("end", []):
+        if "receptacle" not in e:
+            continue
+        try:
+            got, row = df40.board_end_from_pcb(pcb_text, e["receptacle"], EXIT_KICAD_Y[e["cable_exit"]])
+        except (ValueError, KeyError) as err:
+            out.append(f"hat-mount interface.toml: {e['side']} end: {err}")
+            continue
+        if row != e["cable_leaves_over"]:
+            out.append(f"hat-mount interface.toml: the cable leaves {e['receptacle']} over row {row} on the main "
+                       f"board, not {e['cable_leaves_over']}")
+        if got != df40.named(m["header_meets"]):
+            out.append(f"hat-mount interface.toml: on the main board the header meets {e['receptacle']} "
+                       f"otherwise than {m['header_meets']}")
+        pads = df40.pcb_pad_nets(pcb_text, e["receptacle"])
+        nets = model["host"]["nets"]
+        for c in model["contacts"]:
+            want, have = nets.get(c["line"]), pads.get(c["contact"], "")
+            if want is None:
+                if have and not have.startswith("unconnected"):
+                    out.append(f"{e['receptacle']} contact {c['contact']}: net {have}, the mount gives none")
+            elif have.rsplit("/", 1)[-1] != want.rsplit("/", 1)[-1]:
+                out.append(f"{e['receptacle']} contact {c['contact']}: net {have}, the mount gives {want}")
     return out
 
 
@@ -180,4 +232,16 @@ def table_power(model):
     return "\n".join(out)
 
 
-BLOCKS = (("hat-mount-contacts", table_contacts), ("hat-mount-power", table_power))
+def table_mating(model):
+    m = model["interface"]["mating"]
+    rule = {"row-swapped": "*n* + 1 for odd *n*, *n* − 1 for even *n* (the other row)",
+            "end-swapped": "the same row at the other end"}[m["header_meets"]]
+    out = ["| End | The cable leaves the receptacle over | Header contact *n* meets receptacle contact |",
+           "|---|---|---|"]
+    for e in m["end"]:
+        where = f"{e['side']} ({e['receptacle']})" if "receptacle" in e else e["side"]
+        out.append(f"| {where[0].upper() + where[1:]} | Row {e['cable_leaves_over']} | {rule} |")
+    return "\n".join(out)
+
+
+BLOCKS = (("hat-mount-contacts", table_contacts), ("hat-mount-mating", table_mating), ("hat-mount-power", table_power))

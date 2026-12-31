@@ -276,6 +276,10 @@ def run(mode, root=ROOT, manifest=None, footprint=None):
     hat_errors = hat_mount.data_errors(hat)
     errors = data_errors(model) + hat_errors + hat_mount.schema_errors(root)
     errors += hat_mount.part_errors(hat, hat_mount.libs_manifest() if manifest is None else manifest)
+    errors += hat_mount.mating_errors(hat)
+    pcb = root / hat_mount.MAIN_BOARD_PCB
+    if not hat_errors and pcb.exists():  # the body end against the main board as drawn
+        errors += hat_mount.board_errors(hat, pcb.read_text(encoding="utf-8"))
     blocks = [(n, p, lambda t=t: t(model)) for n, p, t in BLOCKS]
     blocks.append(("faceplate-rails", IFACE_SPEC, lambda: faceplate_power.table_rails(power)))
     if not hat_errors:  # its tables need a whole contact map

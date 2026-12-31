@@ -18,7 +18,7 @@ class Coupon(unittest.TestCase):
     def test_only_the_length_and_the_fold_differ(self):
         self.assertEqual(DATA["body"]["length_mm"], 40.0)              # §14 C3; HFC-27's minimum
         self.assertEqual(DATA["fold"], [])                              # measured flat
-        for key in ("connector", "pairs", "cc", "vias", "stiffener", "mating", "nets"):
+        for key in ("connector", "pairs", "cc", "vias", "stiffener", "nets"):
             self.assertEqual(DATA[key], CABLE[key], key)
         self.assertEqual({k: v for k, v in DATA["body"].items() if k != "length_mm"},
                          {k: v for k, v in CABLE["body"].items() if k != "length_mm"})

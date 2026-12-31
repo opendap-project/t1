@@ -14,8 +14,7 @@ CABLE = os.path.normpath(os.path.join(HERE, "..", "cable.toml"))
 T1 = os.path.normpath(os.path.join(HERE, *[os.pardir] * 4))
 sys.path.insert(0, os.path.join(T1, "interfaces"))
 import hat_mount  # noqa: E402  (t1 interfaces/hat_mount.py)
-sys.path.insert(0, HERE)
-import mating  # noqa: E402  (beside this file)
+import df40  # noqa: E402  (t1 interfaces/df40.py: the DF40 face-to-face mating)
 
 SCHEMA = "opendap.t1.flat-cable/v1"
 UNWIRED = ("metal fitting", "spare")
@@ -65,18 +64,23 @@ def contact_nets(data, root=hat_mount.ROOT):
     return dict(sorted(out.items()))
 
 
-def board_mating(data):
-    """{header contact: receptacle contact} at the board end (cable.toml [mating], mating.py)."""
-    return mating.mate(HEADER_BODY_ROW[0], data["mating"]["board_receptacle_row"])
+def mating_ends(root=hat_mount.ROOT):
+    """The T1 HAT mount's [mating] ends (body, device-side piece), checked against the cable's headers: each end's
+    header body row is the one pcb/layout.py draws."""
+    ends = hat_mount.load(root)["interface"]["mating"]["end"]
+    if tuple(e["header_body_row"] for e in ends) != HEADER_BODY_ROW:
+        raise SystemExit("hat-mount [mating]: the header body rows are not the cable's (J201 past row B, J301 past A)")
+    return ends
 
 
-def device_receptacle_row(data):
-    """The row of the device-side piece's receptacle the cable must leave over, so that its contact n carries the
-    HAT mount's line n through the cable's land-to-land wiring (J201 land n to J301 land n)."""
-    row = mating.receptacle_row_for(HEADER_BODY_ROW[1], board_mating(data))
-    if row is None:
-        raise SystemExit("no orientation of the device-side receptacle mates the cable as drawn")
-    return row
+def board_mating(data=None, root=hat_mount.ROOT):
+    """{header contact: receptacle contact} at the board end (the T1 HAT mount's [mating], interfaces/df40.py)."""
+    return df40.mate(HEADER_BODY_ROW[0], mating_ends(root)[0]["cable_leaves_over"])
+
+
+def device_receptacle_row(data=None, root=hat_mount.ROOT):
+    """The row of the device-side piece's receptacle the cable leaves over (the T1 HAT mount's [mating])."""
+    return mating_ends(root)[1]["cable_leaves_over"]
 
 
 def pad_nets(data, root=hat_mount.ROOT):

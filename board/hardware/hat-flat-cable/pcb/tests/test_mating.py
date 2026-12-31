@@ -1,6 +1,7 @@
-"""The cable meets both receptacles land for contact, computed from the geometry (spec §3, contact numbering): the
-libs land patterns, the main board's PCB (where its DF40C-50DS sits and which way it faces), the cable's plan and its
-fold. Without KiCad."""
+"""The cable meets both receptacles land for contact (spec §3): its lands carry the lines of the T1 HAT mount's
+[mating], and through the fold the device-side receptacle mates as that data says. The mating geometry itself and the
+body end against the main board's PCB are the interface's checks (interfaces/tests/test_hat_mount.py). Without
+KiCad."""
 
 import os
 import sys
@@ -11,57 +12,12 @@ PROJECT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(PROJECT, "generator"))
 import layout  # noqa: E402
-import mating  # noqa: E402
 import nets  # noqa: E402
+import df40 as mating  # noqa: E402  (t1 interfaces/df40.py, on the path through nets)
 
 DATA = nets.load()
 BOARD = layout.plan()
-MAIN = os.path.join(PROJECT, "..", "main-board", "t1-main-board.kicad_pcb")
 ROW_DP, ROW_DS = 1.355, 1.54                    # libs land patterns: the rows' distance from the centre
-
-
-class FaceToFace(unittest.TestCase):
-    def test_contact_n_never_meets_contact_n(self):
-        # the libs numbering puts contact 1 at the same corner of both parts' own top views; face to face each sees
-        # the other mirrored, so in no orientation do the numbers agree (only the middle column, 25 and 26, can)
-        for h in "AB":
-            for r in "AB":
-                m = mating.mate(h, r)
-                self.assertTrue(all(m[n] != n for n in m if n not in (25, 26)), (h, r))
-                self.assertEqual(sorted(m.values()), list(range(1, 51)))
-                self.assertTrue(all(m[m[n]] == n for n in m))          # the same pair seen from either side
-
-    def test_body_over_opposite_rows_swaps_the_rows(self):
-        self.assertEqual(mating.mate("B", "A")[3], 4)
-        self.assertEqual(mating.mate("A", "A")[3], 47)
-
-
-class BoardEnd(unittest.TestCase):
-    def setUp(self):
-        with open(MAIN, encoding="utf-8") as fh:
-            self.pcb = fh.read()
-
-    def test_cable_toml_row_is_the_main_boards(self):
-        # cable.toml: the cable leaves the board's receptacle toward the bottom edge (device -y, KiCad +y)
-        m, row = mating.board_end_from_pcb(self.pcb, DATA["mating"]["board_receptacle"], +1)
-        self.assertEqual(row, DATA["mating"]["board_receptacle_row"])
-        self.assertEqual(m, nets.board_mating(DATA))
-
-    def test_every_land_meets_its_line_on_the_main_board(self):
-        import re
-        m, _ = mating.board_end_from_pcb(self.pcb, DATA["mating"]["board_receptacle"], +1)
-        at = self.pcb.find('"Reference" "J4701"')
-        block = self.pcb[self.pcb.rfind("\n\t(footprint ", 0, at):self.pcb.find("\n\t(footprint ", at)]
-        board_net = {int(k): v for k, v in re.findall(r'\(pad "(\d+)" .*?\(net (?:\d+ )?"([^"]*)"', block, re.S)}
-        expect = {"VBUS": "HAT_5V", "GND": "GND", "CC": "HAT_CC", "SSTX_P": "SSTX_C_P", "SSTX_N": "SSTX_C_N",
-                  "SSRX_P": "SSRX_P", "SSRX_N": "SSRX_N", "D_P": "HAT_DP", "D_N": "HAT_DM"}
-        pads = BOARD["footprints"][0]["pads"]
-        for land, net in pads.items():
-            got = board_net.get(m[int(land)], "")
-            if net is None:
-                self.assertTrue(got == "" or got.startswith("unconnected"), (land, got))
-            else:
-                self.assertIn(expect[net], got, (land, net, got))
 
 
 class DeviceEnd(unittest.TestCase):

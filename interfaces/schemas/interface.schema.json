@@ -148,6 +148,66 @@
         }
       }
     },
+    "mating": {
+      "description": "How a cable meets each receptacle face to face: the map every end shares, and the row of each part the cable leaves over (interfaces/df40.py).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header_meets",
+        "end"
+      ],
+      "properties": {
+        "header_meets": {
+          "enum": [
+            "row-swapped",
+            "end-swapped"
+          ]
+        },
+        "end": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "side",
+              "cable_leaves_over",
+              "header_body_row"
+            ],
+            "properties": {
+              "side": {
+                "type": "string",
+                "minLength": 1
+              },
+              "receptacle": {
+                "type": "string",
+                "pattern": "^[A-Z]+[0-9]+$"
+              },
+              "cable_exit": {
+                "enum": [
+                  "+x",
+                  "-x",
+                  "+y",
+                  "-y"
+                ]
+              },
+              "cable_leaves_over": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              },
+              "header_body_row": {
+                "enum": [
+                  "A",
+                  "B"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "implementation": {
       "type": "array",
       "minItems": 1,

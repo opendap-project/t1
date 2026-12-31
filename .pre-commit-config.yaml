@@ -121,7 +121,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(board/hardware/hat-flat-cable(-c3)?/|interfaces/hat-mount/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
+        files: ^(board/hardware/hat-flat-cable(-c3)?/|interfaces/(hat-mount/|hat_mount\.py|df40\.py))
       - id: hat-flat-cable-schematic-current
         name: HAT flat cable schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check
@@ -152,7 +152,7 @@ repos:
         language: python
         additional_dependencies: ["jsonschema==4.23.0"]
         pass_filenames: false
-        files: ^(interfaces/|board/hardware/pinout/(faceplate|hat-mount)-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/(pinout|hat-flat-cable)\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/main-board/generator/blocks_(faceplate|usb)\.py)
+        files: ^(interfaces/|board/hardware/pinout/(faceplate|hat-mount)-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/(pinout|hat-flat-cable)\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/main-board/generator/blocks_(faceplate|usb)\.py|board/hardware/main-board/t1-main-board\.kicad_pcb$)
       - id: board-blocks-current
         name: board block catalog current (render --check, tests)
         entry: sh -c 'python3 board/blocks/render.py --check && python3 -m unittest discover -s board/blocks/tests'

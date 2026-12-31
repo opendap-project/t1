@@ -11,6 +11,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "interfaces"))
+import df40  # noqa: E402
 import hat_mount  # noqa: E402
 import interfaces  # noqa: E402
 
@@ -129,6 +130,64 @@ class NegativeControls(unittest.TestCase):
     def test_schema(self):
         with Tree() as t:
             t.edit(DATA[2], 'voltage = "5 V"', 'voltage = ""')
+            self.assertEqual(t.run(), 1)
+
+
+class Df40Mating(unittest.TestCase):
+    """interfaces/df40.py: a header and a receptacle meet face to face, each seeing the other mirrored."""
+
+    def test_contact_n_never_meets_contact_n(self):
+        # libs numbers contact 1 at the same corner of both parts' own top views: in no orientation do the numbers
+        # agree (only the middle column, 25 and 26, can)
+        for h in "AB":
+            for r in "AB":
+                m = df40.mate(h, r)
+                self.assertTrue(all(m[n] != n for n in m if n not in (25, 26)), (h, r))
+                self.assertEqual(sorted(m.values()), list(range(1, 51)))
+                self.assertTrue(all(m[m[n]] == n for n in m))          # the same pair seen from either side
+
+    def test_named_maps(self):
+        self.assertEqual(df40.mate("B", "A"), df40.named("row-swapped"))
+        self.assertEqual(df40.mate("A", "B"), df40.named("row-swapped"))
+        self.assertEqual(df40.mate("A", "A"), df40.named("end-swapped"))
+        self.assertEqual(df40.named("row-swapped")[3], 4)
+        self.assertEqual(df40.named("end-swapped")[3], 47)
+
+
+class Mating(unittest.TestCase):
+    """[mating] against itself and against the main board's PCB (where J4701 sits, its face, its nets)."""
+
+    def setUp(self):
+        self.model = hat_mount.load(ROOT)
+        self.pcb = (ROOT / hat_mount.MAIN_BOARD_PCB).read_text(encoding="utf-8")
+
+    def test_clean(self):
+        self.assertEqual(hat_mount.mating_errors(self.model), [])
+        self.assertEqual(hat_mount.board_errors(self.model, self.pcb), [])
+
+    def test_both_ends_share_the_map(self):
+        ends = self.model["interface"]["mating"]["end"]
+        maps = [df40.mate(e["header_body_row"], e["cable_leaves_over"]) for e in ends]
+        self.assertEqual(maps[0], maps[1])                  # contact n at one end reaches contact n at the other
+
+    def test_device_end_turned_round(self):
+        self.model["interface"]["mating"]["end"][1]["cable_leaves_over"] = "A"
+        self.assertEqual(len(hat_mount.mating_errors(self.model)), 1)
+
+    def test_cable_leaving_toward_the_board_centre(self):
+        self.model["interface"]["mating"]["end"][0]["cable_exit"] = "+y"
+        self.assertEqual(len(hat_mount.board_errors(self.model, self.pcb)), 2)
+
+    def test_board_net_moved(self):
+        pcb = self.pcb.replace('"Reference" "J4701"', '"Reference" "J4799"')
+        self.assertTrue(hat_mount.board_errors(self.model, pcb))
+        nets = hat_mount.load(ROOT)
+        nets["host"]["nets"]["CC"] = "HAT_SBU"
+        self.assertTrue(any("contact 34" in e for e in hat_mount.board_errors(nets, self.pcb)))
+
+    def test_data_names_the_wrong_orientation(self):
+        with Tree() as t:
+            t.edit(DATA[0], 'cable_leaves_over = "B"                 # required', 'cable_leaves_over = "A"                 # required')
             self.assertEqual(t.run(), 1)
 
 

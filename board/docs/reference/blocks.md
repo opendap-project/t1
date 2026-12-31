@@ -557,9 +557,9 @@ Each output is one module for variants (maintainer request): the parent groups t
 
 | Field | Content |
 |---|---|
-| Bound by | BRD-031 (should); BRD-027 (the privacy LED covers it too, since it shares MIC_1V8) |
+| Bound by | BRD-031 (should); BRD-027 (not met yet: no interlock with FP_3V3, see its Context) |
 | Interface | PDM CLK1, SDI1, MIC_1V8 |
-| Power domain | MIC_1V8 (shared with `blk.mic-main`). A separate switch is not proposed: it would let this microphone run without the privacy LED, against BRD-027 |
+| Power domain | MIC_1V8 (shared with `blk.mic-main`). Not yet interlocked with the privacy indicator's supply (FP_3V3), as BRD-027 asks: open on the board (BRD-027 Context) |
 | Measure | Link #35 on its MIC_1V8 branch |
 | Absent state | Unfitted: SDI1 pulled down; CLK1 parked low |
 | Holds / revision | Holds: IM72D128 |

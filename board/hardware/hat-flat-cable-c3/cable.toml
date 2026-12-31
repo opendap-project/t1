@@ -1,0 +1,12 @@
+# Coupon C3 of the T1 HAT flat cable (board/docs/specs/hat-flat-cable.md §14): the production cable at 40 mm, the
+# shortest the spec allows (§12 HFC-27), measured as C2 to compare the connector regions against the body's loss.
+# Everything else is the cable's (../hat-flat-cable/cable.toml).
+
+schema = "opendap.t1.flat-cable/v1"
+extends = "../hat-flat-cable/cable.toml"
+project_title = "T1 HAT flat cable coupon C3"
+schematic_notes = ["2. Coupon C3 (spec §14): the same cable at 40 mm, measured flat."]
+fold = []                                # measured flat, never folded (C4 holds C2 folded): no bend zone
+
+[body]
+length_mm = 40.0                         # §14 C3; §12 HFC-27: 40 mm minimum

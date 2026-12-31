@@ -121,7 +121,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(board/hardware/hat-flat-cable/|interfaces/hat-mount/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
+        files: ^(board/hardware/hat-flat-cable(-c3)?/|interfaces/hat-mount/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
       - id: hat-flat-cable-schematic-current
         name: HAT flat cable schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check
@@ -134,6 +134,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^(board/hardware/(hat-flat-cable/|rules/hat-flat-cable|main-board/pcb/netlist\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py)
+      - id: hat-flat-cable-c3-schematic-current
+        name: HAT flat cable coupon C3 schematic current (odw sch generate --check)
+        entry: odw sch generate board/hardware/hat-flat-cable-c3/schematic.toml --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable(-c3)?/|rules/hat-flat-cable)|interfaces/hat-mount/|interfaces/hat_mount\.py)
+      - id: hat-flat-cable-c3-board-current
+        name: HAT flat cable coupon C3 board current (pcb/build.py --project --check, KiCad's Python)
+        entry: python3 board/hardware/hat-flat-cable/pcb/build.py --project board/hardware/hat-flat-cable-c3 --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable(-c3)?/|rules/hat-flat-cable|main-board/pcb/netlist\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py)
       - id: faceplate-interface-current
         name: interface data current, faceplate and HAT mount (interfaces.py check, interfaces tests)
         entry: sh -c 'python interfaces/interfaces.py check && python -m unittest discover -s interfaces/tests'

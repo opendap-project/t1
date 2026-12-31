@@ -15,7 +15,6 @@ sys.path.insert(0, HERE)
 import nets as cable_nets  # noqa: E402
 
 API = 1
-PROJECT = "hat-flat-cable"
 RAILS = ["GND", "VBUS"]
 # Net classes by net name (the classes are board/hardware/rules/hat-flat-cable-netclasses.toml's)
 # the signal nets are hierarchical (/NAME), the rails global
@@ -26,9 +25,10 @@ def build(proj, api):
     api.configure(rails=RAILS, catalog=types.SimpleNamespace(parts={}, fields=lambda *a, **k: {},
                                                              compact=lambda key, *a: key))
     dp, dt, lo, files = api.drawparts, api.drawtables, api.layout, api.files
-    data = cable_nets.load()
+    project = os.path.basename(os.path.normpath(api.config_dir))      # the folder: the cable's, or a coupon's
+    data = cable_nets.load(cable_nets.project_cable(api.config_dir))
     by_contact = cable_nets.pad_nets(data)      # {land: net}: the line of the receptacle contact each land meets
-    root = proj.sheet(PROJECT + ".kicad_sch", "root", "HAT flat cable",
+    root = proj.sheet(project + ".kicad_sch", "root", "HAT flat cable",
                       "Two DF40C-50DP headers, land n to land n (spec §3)", "A3")
     ends = [proj.sheet("board-end.kicad_sch", "blk.hfc-board-end", "Board end",
                        "J201: mates the board's DF40C-50DS (blk.hat-signals)"),
@@ -48,11 +48,12 @@ def build(proj, api):
     lo.check_reading(root)
     proj.assign_paths()
     lo.draw_root(root, ["1. The T1 HAT flat cable (board/docs/specs/hat-flat-cable.md): one USB port, a",
-                        "   DF40C-50DP header at each end, generated from cable.toml and the T1 HAT mount."])
+                        "   DF40C-50DP header at each end, generated from cable.toml and the T1 HAT mount.",
+                        *data.get("schematic_notes", [])])
     api.render(proj)
     classes, pats = files.netclasses(api.source("../rules/hat-flat-cable-netclasses.toml"), PATTERNS)
-    tv = {"OPENDAP_PROJECT": "T1 HAT flat cable", "OPENDAP_BASE_VARIANT": "full"}
-    api.write(PROJECT + ".kicad_pro", files.project_file(
+    tv = {"OPENDAP_PROJECT": data.get("project_title", "T1 HAT flat cable"), "OPENDAP_BASE_VARIANT": "full"}
+    api.write(project + ".kicad_pro", files.project_file(
         classes, pats, "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks", {}, tv, {}))
     api.write("sym-lib-table", files.sym_table())
     api.write("fp-lib-table", files.fp_table())

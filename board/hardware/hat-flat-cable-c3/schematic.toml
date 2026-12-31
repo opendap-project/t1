@@ -1,0 +1,19 @@
+# Coupon C3 of the T1 HAT flat cable (spec §14): the cable's schematic plugin on this folder's cable.toml, which
+# extends the cable's.
+#   odw sch generate board/hardware/hat-flat-cable-c3/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "../hat-flat-cable/generator/cable.py"
+
+[project]
+name = "hat-flat-cable-c3"
+namespace = "f955d3ff-3e58-5516-b905-ec5ac85e01c2"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power"]
+local = "T1_Main_Board"
+local_symbols = "../lib/symbols/T1_Main_Board.kicad_sym"
+fp_stock = []

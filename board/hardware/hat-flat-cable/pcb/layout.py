@@ -30,6 +30,8 @@ LANE_PITCH_SS = 0.50        # side-by-side vias of a pair (HFC-07): via 0.35 + 0
 GRID = 0.05                 # placement grid of footprints and stitching vias (CRAFT-30, CRAFT-51)
 STIFF_EDGE = 0.2            # stiffener edge inside the outline where the outline is nearer than HFC-19's 1.0 mm
 SILK = 1.0                  # legend text height, line 0.15 mm (pcbway-flex v2 legend minimums, provisional)
+CHAR_W = 0.9                # a legend character's advance per mm of height (KiCad's stroke font, generous)
+LEGEND_MARGIN = 0.5         # the legend's ends clear of a fan-out or a bend zone
 
 
 def r4(v):
@@ -198,19 +200,47 @@ def body(pl):
 
 
 def markings(pl, meta, notes):
-    """The legend (CRAFT-20 to CRAFT-22) along the body between the first header and the bend, clear of the fences
-    and of the bend zone; the fabrication notes and the outline's dimensions beside the outline."""
-    b0 = pl.fold_zones()[0][0]
-    y = r4((pl.ends[0]["body_from"] + b0) / 2)
+    """The legend (CRAFT-20 to CRAFT-22) on the body's longest stretch clear of the fan-outs and the bend zones, one
+    column per line across the body; a line longer than the stretch wraps at a space or a slash. The fabrication
+    notes and the outline's dimensions go beside the outline."""
+    y0, y1 = legend_stretch(pl)
+    room = y1 - y0 - 2 * LEGEND_MARGIN
     lines = [meta["title"], "Rev %s  %s" % (meta["rev"], meta["date"]),
              "\u00a9 %s The OpenDAP Project" % meta["date"][:4], "CERN-OHL-S-2.0", "github.com/opendap-project/t1"]
-    for i, s in enumerate(lines):
-        pl.text("F.SilkS", s, 4.0 + i * 1.8 * SILK, y, SILK, 90)
+    cols = [c for s in lines for c in wrap_legend(s, int(room / (CHAR_W * SILK)))]
+    if 4.0 + (len(cols) - 1) * 1.8 * SILK > pl.pair_band[0] - 1.0:
+        raise SystemExit("layout: the legend does not fit the body")
+    for i, s in enumerate(cols):
+        pl.text("F.SilkS", s, 4.0 + i * 1.8 * SILK, r4((y0 + y1) / 2), SILK, 90)
     if notes:
         pl.text("User.Comments", notes, pl.w + 3.0, 0.0, 0.8, 0, "left-top")
     pl.items.setdefault("dims", []).extend([
         {"start": (0, pl.length), "end": (pl.w, pl.length), "height": 3.0},
         {"start": (0, 0), "end": (0, pl.length), "height": 3.0}])
+
+
+def legend_stretch(pl):
+    """(y0, y1): the longest stretch of the body between the two fan-outs that no bend zone covers."""
+    a, b = sorted((pl.ends[0]["body_from"], pl.ends[1]["body_from"]))
+    cuts = sorted((z0, z1) for z0, z1, _ in pl.fold_zones())
+    spans, y = [], a
+    for z0, z1 in cuts:
+        spans.append((y, min(z0, b)))
+        y = max(y, z1)
+    spans.append((y, b))
+    return max(spans, key=lambda s: round(s[1] - s[0], 1))        # the board end's on a tie
+
+
+def wrap_legend(s, n):
+    """s in lines of at most n characters, broken after a space or a slash."""
+    out = []
+    while len(s) > n:
+        cut = max(s.rfind(" ", 0, n + 1), s.rfind("/", 0, n) + 1 if "/" in s[:n] else -1)
+        if cut <= 0:
+            raise SystemExit(f"layout: legend line {s!r} cannot wrap at {n} characters")
+        out.append(s[:cut].rstrip())
+        s = s[cut:].lstrip()
+    return out + [s]
 
 
 def summary(board):

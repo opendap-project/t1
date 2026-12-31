@@ -23,11 +23,28 @@ HEADER_BODY_ROW = ("B", "A")             # J201, J301: the row each header's bod
 
 
 def load(path=CABLE):
+    """A project's cable.toml. A coupon's file names the cable it varies with `extends` (a path relative to it) and
+    gives only what differs: each table it carries replaces that table's keys, each array of tables replaces the
+    array."""
     with open(path, "rb") as fh:
         data = tomllib.load(fh)
     if data.get("schema") != SCHEMA:
         raise SystemExit(f"{path}: schema is not {SCHEMA}")
-    return data
+    base = data.pop("extends", None)
+    if base is None:
+        return data
+    out = load(os.path.normpath(os.path.join(os.path.dirname(path), base)))
+    for key, value in data.items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = {**out[key], **value}
+        else:
+            out[key] = value
+    return out
+
+
+def project_cable(project_dir):
+    """The cable.toml of a project folder (the cable's or a coupon's)."""
+    return os.path.join(project_dir, "cable.toml")
 
 
 def contact_nets(data, root=hat_mount.ROOT):

@@ -6,6 +6,8 @@ Run with Python 3.11 or later (KiCad 10 installed):
     python3 board/hardware/hat-flat-cable/pcb/build.py          # the board
     python3 board/hardware/hat-flat-cable/pcb/build.py --drc    # and KiCad's DRC with the composed rules
     python3 board/hardware/hat-flat-cable/pcb/build.py --check  # 0 when the committed board is current
+    python3 board/hardware/hat-flat-cable/pcb/build.py --project board/hardware/hat-flat-cable-c3 [--drc|--check]
+                                                                # a coupon: its cable.toml extends the cable's
 
 Steps: layout.py computes the board from ../cable.toml and the T1 HAT mount; kicad_write.py writes it with KiCad's
 Python; --drc runs kicad-cli's DRC (the project's composed rules, hat-flat-cable.kicad_dru) and prints its counts.
@@ -32,10 +34,21 @@ import kicadcli  # noqa: E402  board/hardware: kicad-cli and the pinned libs
 import layout  # noqa: E402
 import netlist as nlmod  # noqa: E402  the main board's KiCad netlist reader
 
-SCH = os.path.join(PROJECT, "hat-flat-cable.kicad_sch")
-NOTES = os.path.join(PROJECT, "fab-notes.toml")
+SCH = NOTES = BOARD = NAME = None
 
-BOARD = os.path.join(PROJECT, "hat-flat-cable.kicad_pcb")
+
+def use_project(folder):
+    """Point the build at a project folder: the cable's (the default) or a coupon's, whose cable.toml extends it.
+    Its files are named after the folder."""
+    global PROJECT, SCH, NOTES, BOARD, NAME
+    PROJECT = os.path.abspath(folder)
+    NAME = os.path.basename(PROJECT)
+    SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
+    NOTES = os.path.join(PROJECT, "fab-notes.toml")
+    BOARD = os.path.join(PROJECT, NAME + ".kicad_pcb")
+
+
+use_project(PROJECT)
 KICAD_PY = os.environ.get("KICAD_PY", "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/"
                                       "Current/bin/python3")
 
@@ -123,7 +136,8 @@ def with_netlist(board, nl):
     return board
 
 
-def write(out=BOARD, quiet=False):
+def write(out=None, quiet=False):
+    out = out or BOARD
     env = kicadcli.env()
     with tempfile.TemporaryDirectory() as tmp:
         plan_p, stack_p = os.path.join(tmp, "plan.json"), os.path.join(tmp, "stack.json")
@@ -133,7 +147,8 @@ def write(out=BOARD, quiet=False):
         if r.returncode:
             sys.exit("netlist export failed:\n" + r.stdout + r.stderr)
         with open(plan_p, "w") as fh:
-            json.dump(with_netlist(layout.plan(meta=title_block(), notes=notes_text()), nlmod.load(net_p)), fh)
+            json.dump(with_netlist(layout.plan(layout.cable_nets.load(layout.cable_nets.project_cable(PROJECT)),
+                                                  meta=title_block(), notes=notes_text()), nlmod.load(net_p)), fh)
         with open(stack_p, "w") as fh:
             json.dump(STACK, fh)
         r = subprocess.run([KICAD_PY, os.path.join(HERE, "kicad_write.py"), plan_p, out, stack_p], env=env,
@@ -144,7 +159,8 @@ def write(out=BOARD, quiet=False):
         print(r.stdout.strip())
 
 
-def drc(board=BOARD):
+def drc(board=None):
+    board = board or BOARD
     with tempfile.TemporaryDirectory() as tmp:
         rpt = os.path.join(tmp, "drc.json")
         subprocess.run([kicadcli.cli(), "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity",
@@ -159,16 +175,18 @@ def drc(board=BOARD):
 def check():
     """0 when the committed board is what the data gives now, else 1 (the pre-commit hook)."""
     with tempfile.TemporaryDirectory() as tmp:
-        out = os.path.join(tmp, "hat-flat-cable.kicad_pcb")
+        out = os.path.join(tmp, NAME + ".kicad_pcb")
         write(out, quiet=True)
         with open(out, "rb") as a, open(BOARD, "rb") as b:
             same = a.read() == b.read()
     if not same:
-        print("hat-flat-cable.kicad_pcb is stale: run board/hardware/hat-flat-cable/pcb/build.py")
+        print(f"{NAME}.kicad_pcb is stale: run pcb/build.py --project {os.path.relpath(PROJECT)}")
     return 0 if same else 1
 
 
 def main(argv):
+    if "--project" in argv:
+        use_project(argv[argv.index("--project") + 1])
     if "--check" in argv:
         return check()
     write()

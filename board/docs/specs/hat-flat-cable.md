@@ -322,7 +322,15 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 
 It is drawn on the §15 assumptions until the case gives them: 100 mm long (the HFC-27 maximum, the worst case for §7), one static 180° fold at its middle at the 4.2 mm design radius, and both headers mating on the same face. A different length, fold or face is a change of `cable.toml`.
 
-The coupon members C2–C4 are fixture boards and test pieces of their own; they are not drawn yet. C1 is the fab's coupon on the panel.
+The coupon members, as drawn:
+
+| Member | Project | State |
+|---|---|---|
+| C1 | The fab's coupon on the panel (fab notes Q2) | Requested |
+| C2 cable | `hardware/hat-flat-cable/`, the production cable | Drawn |
+| C3 | `hardware/hat-flat-cable-c3/`: the cable's generator on a `cable.toml` that extends the cable's, 40 mm, no fold (measured flat) | Drawn |
+| C2, C3 fixture boards and 2×-thru | A rigid board with one DF40C-50DS and coaxial launches; the 2×-thru of its launch halves | Not drawn: waits for a 10 GHz coaxial launch in libs |
+| C4 | C2 held on mandrels of 4.2 mm and 2.8 mm radius: a jig, not a board | Not drawn |
 
 ## 20. Sources
 

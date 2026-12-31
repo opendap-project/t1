@@ -1,0 +1,116 @@
+# Fabrication and assembly notes for coupon C3 of the T1 HAT flat cable (spec §14): the cable's notes, for the
+# same build at 40 mm; ordered on the same panel as the cable.
+#
+# ../hat-flat-cable/pcb/fab.py --project . runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md from this file, the
+# board's facts and stackup.toml; ../hat-flat-cable/pcb/build.py --project . also writes these notes on the board's User.Comments layer
+# (CRAFT-60, CRAFT-212). Each note cites the spec section or requirement it states
+# (board/docs/specs/hat-flat-cable.md). A note the fab has not confirmed names its question (`confirm`).
+
+version = 1
+title = "OpenDAP T1 HAT cable C3"            # short enough for one legend line on the 40 mm body (CRAFT-20)
+
+[[question]]
+id = "Q1"
+text = "Please confirm the 4-layer flex stack-up (stack-up drawing) with a 20 um adhesive between L1 and the first polyimide core instead of 13 um, and its finished thickness: 0.275 mm nominal on base copper."
+sources = "spec §4"
+
+[[question]]
+id = "Q2"
+text = "Please run your impedance calculation for the 90 ohm differential pairs on L2 (85 / 140 um drawn) with L3 voided under the pairs, return the widths and gaps you will etch, and confirm an impedance coupon on the panel."
+sources = "HFC-02, spec §6, §14 C1"
+
+[[question]]
+id = "Q3"
+text = "Which adhesive bonds the stainless steel stiffeners, and does it survive two reflow cycles at 250 C peak after bonding?"
+sources = "HFC-18, HFC-20"
+
+[[question]]
+id = "Q4"
+text = "Each DF40 land row has one coverlay opening (0.10 mm per side) because the 0.17 mm gaps between lands are below your coverlay bridge: is that your preferred build, or LPI solder mask in that area?"
+sources = "spec §13, pcbway-flex v2"
+
+[[question]]
+id = "Q5"
+text = "Can you assemble a 0.4 mm pitch Hirose DF40C-50DP-0.4V(51) header on each steel-stiffened end of this flex?"
+sources = "spec §13"
+
+[[question]]
+id = "Q6"
+text = "What copper plating thickness do you hold in the 0.15 mm flex vias?"
+sources = "HFC-16, spec §9"
+
+[[question]]
+id = "Q7"
+text = "The stiffeners stop 0.2 mm inside the outline: what stiffener-to-outline distance and position tolerance do you hold?"
+sources = "HFC-19, pcbway-flex v2 open questions"
+
+[[note]]
+section = "Board"
+text = "Test coupon C3 of the HAT flat cable: the same build as the cable at 40 mm, on the same panel and in the same lot, for the same impedance and loss measurements."
+sources = "spec §14 C3"
+
+[[note]]
+section = "Board"
+text = "Flex circuit, 4 copper layers on polyimide, finished thickness {thickness_mm} mm nominal on base copper, +/-0.03 mm."
+sources = "spec §4"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Adhesive between L1 and the first polyimide core 20 um; the other adhesives and bonding sheets as the stack-up drawing."
+sources = "spec §4"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Coverlay both sides: polyimide 12.5 um with 15 um adhesive; one coverlay opening per DF40 land row, 0.10 mm per side."
+sources = "spec §4, §13"
+confirm = "Q4"
+
+[[note]]
+section = "Board"
+text = "Surface finish ENIG on the DF40 lands. Outline laser routed, +/-2 mil; inside corners radiused 1.0 mm."
+sources = "spec §13, CRAFT-213"
+confirm = ""
+
+[[note]]
+section = "Stiffeners"
+text = "Stainless steel stiffener 0.2 mm thick on the L4 face under each header (layer B.Stiffener.Steel), bonded with a heat-cured adhesive rated for two reflows at 250 C peak."
+sources = "HFC-18, HFC-19, HFC-20"
+confirm = "Q3"
+
+[[note]]
+section = "Stiffeners"
+text = "Each stiffener covers the header's lands and its fan-out plus 1.0 mm, and stops 0.2 mm inside the outline."
+sources = "HFC-19"
+confirm = "Q7"
+
+[[note]]
+section = "Bend"
+text = "No fold: the coupon is measured flat, and has no bend zone."
+sources = "spec §14 C3"
+confirm = ""
+
+[[note]]
+section = "Vias"
+text = "Through vias L1-L4: 0.15 mm drill, 0.35 mm pad. No blind or buried vias."
+sources = "spec §13, pcbway-flex v2"
+confirm = "Q6"
+
+[[note]]
+section = "Impedance"
+text = "90 ohm differential pairs on L2, +/-10 %, L3 voided under them; verified on the fab's impedance coupon on the panel."
+sources = "HFC-02, spec §14 C1"
+confirm = "Q2"
+
+[[note]]
+section = "Assembly"
+text = "Two Hirose DF40C-50DP-0.4V(51) headers, one on each steel-stiffened end, both on the L1 face; no other part."
+sources = "spec §2, §13"
+confirm = "Q5"
+
+[[note]]
+section = "Test"
+text = "100 % electrical test of every flex, bare: flying-probe net test of every net, opens and shorts, no fixture. Every net reaches a DF40 land on a stiffened area. At incoming inspection each coupon is mated to the C2 fixture boards and checked for continuity and isolation of every net."
+sources = "product ADR 0008, spec §14"
+confirm = ""

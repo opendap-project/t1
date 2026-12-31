@@ -428,14 +428,14 @@ The description schema has no section named for microphones or for a faceplate's
 
 ### 7.3 Reserved contacts
 
-- 5 of 51 contacts are reserved: **9.8 %**. The floor is **8 %**, this interface's own rule (taken on 2026-10-24 from the HAT standard's interface v1 rule per level, hat-standard ADR 0002 and ADR 0003; HAT interface v2 is USB only and has no reserved contacts or levels, hat-standard ADR 0006, so the rule now stands on its own here), which also meets board ADR 0006's "at least about 10 %" as BOM line 71 records it. 8 % of 51 is 4.1 contacts, so the floor is **5 contacts**: today's count.
+- 5 of 51 contacts are reserved: **9.8 %**. The floor is **8 %**, this interface's own rule (taken on 2026-10-24 from the HAT standard's interface v1 rule per level, hats `standard/` ADR 0002 and ADR 0003; HAT interface v2 is USB only and has no reserved contacts or levels, hats `standard/` ADR 0006, so the rule now stands on its own here), which also meets board ADR 0006's "at least about 10 %" as BOM line 71 records it. 8 % of 51 is 4.1 contacts, so the floor is **5 contacts**: today's count.
 - Consequence: **no 3.x revision assigns a reserved contact.** Interface v3 evolves through what needs no contact: the spare GPIO0 (whose function each faceplate declares), devices on the faceplate I2C, and vendor commands. Assigning a reserved contact is a major revision, or comes with a connector that restores the floor.
 - Contact 47 may only become a ground; it never carries a logic line (it sits next to BL_LEDA).
 - Reserved contacts are unconnected on both sides (§2.7).
 
 ### 7.4 No compatibility levels
 
-HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hat-standard ADR 0006). A faceplate always mates the whole connector, so interface v3 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
+HAT interface v1 had levels because a HAT could carry only a zone of its contacts; HAT interface v2 is one USB port with no levels (hats `standard/` ADR 0006). A faceplate always mates the whole connector, so interface v3 has one pinout, one mandatory part (the identity core rules of §3) and everything else optional and declared. A faceplate with only controls and an LED and one with a 4-lane display are equally conformant; what differs is their description. Whether a faceplate has a display is a product rule of each faceplate (FPT-014, FPK-004, FPC-004), not an interface level.
 
 ### 7.5 Can the pinout be reduced?
 
@@ -478,7 +478,7 @@ Values are given in the T1 coordinate system (T1-021: origin at the device centr
 
 ## 9. Conformance
 
-The rows a faceplate passes, for `toolkit-verify`. Each carries the RFC 0010 quality level at which it becomes mandatory; a faceplate's build declares its target level and passes every row at or below it. Fixtures, by verification level ([RFC 0018](https://github.com/opendap-project/rfcs/blob/main/text/0018-digital-thread.md) §7): `faceplate-emu` (UHID) on the virtual T1 at V2; a faceplate test fixture with per-rail current measurement on dev-kit hardware at V3, or a reference body on the T1 prototype at V4.
+The rows a faceplate passes, for tools' `odw verify`. Each carries the RFC 0010 quality level at which it becomes mandatory; a faceplate's build declares its target level and passes every row at or below it. Fixtures, by verification level ([RFC 0018](https://github.com/opendap-project/rfcs/blob/main/text/0018-digital-thread.md) §7): `faceplate-emu` (UHID) on the virtual T1 at V2; a faceplate test fixture with per-rail current measurement on dev-kit hardware at V3, or a reference body on the T1 prototype at V4.
 
 | ID | Level | Area | Test | Pass |
 |---|---|---|---|---|
@@ -532,10 +532,10 @@ The body's side of this interface is specified in the board repository; the IDs 
 | BC4 | Backlight: BL_LEDA ≤ 30 V in every state: a driver with a maximum over-voltage threshold ≤ 30 V, unless Hirose confirms a DC rating ≥ 40 V; string forward voltage ≤ 22 V | §2.3, ADR 0005 | BOM line 51 |
 | BC5 | Board devicetree: the identity node, `hid-over-i2c` at 0x2C on the faceplate I2C, `hid-descr-addr = <0x0001>`, interrupt `FP_HID_INT_N` level-low, `vdd-supply` FP_3V3, `post-power-on-delay-ms = <20>`, wakeup disabled by default | §4.1, ADR 0004 | Feature blocks, `blk.fp-controls` |
 | BC6 | I2C3 pull-ups on FP_3V3 sized for 400 kHz with up to 100 pF from the faceplate | §2.1 | BOM (2.2 kΩ to FP_3V3) |
-| BC7 | The touch faceplate's identity controller (HID over I2C, from FP_3V3), its BOM line on the faceplate; part chosen with faceplate-touch | §3, ADR 0004 | faceplate-touch (part open) |
+| BC7 | The touch faceplate's identity controller (HID over I2C, from FP_3V3), its BOM line on the faceplate; part chosen with the touch faceplate | §3, ADR 0004 | touch faceplate (part open) |
 | BC8 | Board specifications name this interface v2; contacts as pinout v2 | §7.1, ADR 0009 | Pinout §8, `blk.fp-connector` |
 
-**Others:** faceplate-touch: identity controller and firmware, tail per §8, ESD of its touchable surfaces, description; faceplate-classic and faceplate-cassette: the same rules when designed. System: name the description sections for microphones and per-rail faceplate power, and the identity flow of §5.2 in the hardware support spec. tools `verify`: the rows of §9. Maintainers: the pid.codes request (§5.1).
+**Others:** touch faceplate: identity controller and firmware, tail per §8, ESD of its touchable surfaces, description; classic and cassette faceplates: the same rules when designed. System: name the description sections for microphones and per-rail faceplate power, and the identity flow of §5.2 in the hardware support spec. tools `verify`: the rows of §9. Maintainers: the pid.codes request (§5.1).
 
 ## 11. Decision log
 

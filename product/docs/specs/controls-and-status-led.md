@@ -76,7 +76,7 @@ Seen from the front:
 
 Volume + / − and Main are silver-finished plastic: a metallic silver paint under a satin clear coat on the polymer cap, with the + and − reliefs in graphite (maintainers, 2026-10-23). Action stays in the orange accent; the body stays graphite.
 
-**Button groups.** The volume pair is the reference instance of the button-group pattern shared by physical and on-screen controls (blackbird-ui DS-013): one capsule split into segments, rounded outer ends, flat inner edges at each split, every segment its own button, with a consistent gap or divider.
+**Button groups.** The volume pair is the reference instance of the button-group pattern shared by physical and on-screen controls (blackbird `ui/` DS-013): one capsule split into segments, rounded outer ends, flat inner edges at each split, every segment its own button, with a consistent gap or divider.
 
 **Feedback.** Each button confirms its action through travel, click, shape and position, and through the screen when it is on. A physical action never depends only on a small on-screen animation: with the screen off, volume and playback changes are audible, and the action follows the press within the [experience budgets](experience-budgets.md) (T1-057).
 

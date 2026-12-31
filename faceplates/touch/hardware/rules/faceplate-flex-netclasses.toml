@@ -38,7 +38,7 @@ constraints = ["FFX-22", "FFX-24"]
 
 [[class]]
 name = "PWR_MIC"
-signals = "MIC_1V8"
+signals = "MIC_1V8, MIC_VDD"
 min_width_mm = 0.2
 constraints = ["FFX-20"]
 

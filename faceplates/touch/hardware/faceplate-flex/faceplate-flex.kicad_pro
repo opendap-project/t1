@@ -234,6 +234,10 @@
         "pattern": "MIC_1V8"
       },
       {
+        "netclass": "PWR_MIC",
+        "pattern": "MIC_VDD"
+      },
+      {
         "netclass": "LS",
         "pattern": "/I2C_*"
       },

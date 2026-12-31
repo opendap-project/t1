@@ -18,10 +18,10 @@ import nets as flex_nets  # noqa: E402
 import parts as flex_parts  # noqa: E402
 
 API = 1
-RAILS = ["GND", "FP_3V3", "FP_1V8", "MIC_1V8", "FP_VCI"]
+RAILS = ["GND", "FP_3V3", "FP_1V8", "MIC_1V8", "MIC_VDD", "FP_VCI"]
 # Net classes by net name (the classes are ../rules/faceplate-flex-netclasses.toml's); signal nets are hierarchical
 PATTERNS = {"MIPI_100D": ["/DSI_*"], "PWR_FP_3V3": ["FP_3V3"], "PWR_0V3": ["FP_1V8", "FP_VCI", "/BL_LEDK"],
-            "PWR_BL_30V": ["/BL_LEDA"], "PWR_MIC": ["MIC_1V8"],
+            "PWR_BL_30V": ["/BL_LEDA"], "PWR_MIC": ["MIC_1V8", "MIC_VDD"],
             "LS": ["/I2C_*", "/TP_*", "/LCD_RST*", "/*_INT_N", "/LED_*", "/PDM_*"]}
 C100N, C1U = "C_100n_0402", "C_1u_0402"
 
@@ -198,11 +198,18 @@ def draw_front(s, api, tail):
     g.add(u.bbox)
     fl.place(m, g.close())
     m = s.mark()
+    g = lo.Group(s, "Microphone interlock: MIC_VDD only with FP_3V3 (TPS22916C, BOM line 50)")
+    u = dp.ic(s, "texas-instruments", "TPS22916CYFPR", 101.6, 101.6,
+              {"VIN": "MIC_1V8", "ON": "FP_3V3", "VOUT": "MIC_VDD", "GND": "GND"})
+    g.add(u.bbox)
+    decoupling(s, api, g, u.bbox, [("MIC_1V8", [C1U])], flag="MIC_1V8")
+    fl.place(m, g.close())
+    m = s.mark()
     g = lo.Group(s, "Microphone (IM73D122, BOM line 34)")
     u = dp.ic(s, "infineon", "IM73D122V01XTMA1", 101.6, 101.6,
-              {"VDD": "MIC_1V8", "CLOCK": "PDM_CLK", "DATA": "PDM_DATA", "LR": "GND", "GND": "GND"}, prefix="MK")
+              {"VDD": "MIC_VDD", "CLOCK": "PDM_CLK", "DATA": "PDM_DATA", "LR": "GND", "GND": "GND"}, prefix="MK")
     g.add(u.bbox)
-    decoupling(s, api, g, u.bbox, [("MIC_1V8", [C100N, C1U])], flag="MIC_1V8")
+    decoupling(s, api, g, u.bbox, [("MIC_VDD", [C100N, C1U])])
     fl.place(m, g.close())
     m = s.mark()
     g = lo.Group(s, "Privacy LED: lit only with microphone power (BRD-027, BOM line 80)")
@@ -212,7 +219,7 @@ def draw_front(s, api, tail):
     led = dp.part(s, "Device", "LED", x, y + 12.7, {"1": "", "2": ""}, key="D_LED_RED", prefix="D", angle=90)
     wire_l(s, r_bot, led.pos(led.pin("2")))                       # anode, at the top
     k = led.pos(led.pin("1"))
-    q = dp.part(s, "Transistor_FET", "DMG1012T", x - 2.54, k[1] + 7.62, {"1": "MIC_1V8", "2": "GND", "3": ""},
+    q = dp.part(s, "Transistor_FET", "DMG1012T", x - 2.54, k[1] + 7.62, {"1": "MIC_VDD", "2": "GND", "3": ""},
                 key="Q_DMG1012T", prefix="Q")
     wire_l(s, k, q.pos(q.pin("3")))                                 # cathode to the drain
     g.add((x - 20.32, y - 10.16, x + 17.78, k[1] + 22.86))
@@ -223,11 +230,15 @@ def draw_front(s, api, tail):
         ["PDM_CLK, PDM_DATA", "Mixed", "IM73D122, LR low: data on the falling edge"],
     ]
     s.rail_rows = [["FP_3V3", "100 nF at the VEML6030", "DS 84366 p. 9 (one 100 nF at VDD)"],
-                   ["MIC_1V8", "1 µF + 100 nF at the microphone", "IM73D122 DS v1.00 Table 5 note 4, §3.5"]]
+                   ["MIC_1V8", "1 µF at the TPS22916C VIN", "SLVSDO5F §10 (CIN 1 µF); interface §2.2: ≤ 4.7 µF in all"],
+                   ["MIC_VDD", "1 µF + 100 nF at the microphone", "IM73D122 DS v1.00 Table 5 note 4, §3.5"]]
     dt.corner_notes(s, [
         "1. VEML6030 ADDR to GND: 0x10 (DS 84366 p. 9), clear of 0x2C, 0x5D and 0x14 (interface §4).",
         "2. IM73D122 LR to GND: data on the falling clock edge, as the board's ambient microphone (DS v1.00 Table 8).",
         "3. Privacy LED: the anode from FP_3V3 through 680 Ω (VF 1.70-2.20 V at 5 mA, DSE-0014128 p. 3:",
-        "   about 2 mA), switched by a DMG1012T whose gate is MIC_1V8 (VGS(th) ≤ 1.0 V): the LED cannot",
-        "   light without microphone power (BRD-027). A red LED does not light reliably from 1.8 V.",
+        "   about 2 mA), switched by a DMG1012T whose gate is MIC_VDD (VGS(th) ≤ 1.0 V). A red LED does not",
+        "   light reliably from 1.8 V, so it needs FP_3V3, a separate switch on the board (FP_IO_EN).",
+        "4. Interlock (BRD-027): the microphone's VDD, MIC_VDD, comes through a TPS22916C whose ON is FP_3V3",
+        "   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1). The microphone has power only while",
+        "   MIC_1V8 and FP_3V3 are both on, which is when the LED is lit. Its QOD empties MIC_VDD at switch-off.",
     ])

@@ -20,3 +20,25 @@ _autosave-*
 ~*.lck
 fab/
 # <<< odw sync
+
+# Backups of the design tools, in every folder
+*.FCBak
+*.FCStd1
+*.blend1
+
+# Per-folder outputs: renders, simulation results, Rust builds
+case/renders/**/out/
+product/renders/**/out/
+product/sim/**/results/
+faceplates/*/renders/**/out/
+faceplates/*/sim/**/results/
+faceplates/*/**/target/
+board/**/target/
+
+# Rule test boards: the product rules copied next to each test board by its make_*_test_board.py
+board/hardware/rules/test/*-rules-test.kicad_dru
+faceplates/touch/hardware/rules/test/*-rules-test.kicad_dru
+
+# Studies
+board/studies/**/results/
+board/studies/**/models/

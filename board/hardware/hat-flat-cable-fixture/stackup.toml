@@ -1,0 +1,110 @@
+# OpenDAP T1 HAT flat cable coupon fixture board: stack-up v1 (machine-readable).
+#
+# The fixture board of the HAT flat cable's coupons C2 and C3 (board/docs/specs/hat-flat-cable.md §14): one
+# DF40C-50DS receptacle and an SMA jack per pair leg. Every thickness and Dk is the fab's published rigid stack-up
+# "4-layers PCB Regular", 1.6 mm, 1 oz outer finished and 1 oz inner, 70 % inner residual copper (multi-layer
+# laminated structure page, https://www.pcbway.com/multi-layer-laminated-structure.html, read 2026-12-31):
+# 7628 RC46% prepreg Dk 4.74, 0.1855 mm after lamination; core Dk 4.6, 1.03 mm; finished 1.61 mm +/- 10 %. The page
+# gives no frequency for the Dk and no solder mask figure: the mask (20 um, Dk 3.5) is an assumption. The SMA jack's
+# print asks for a 1.57 mm board, inside the build's tolerance.
+# Pair legs on L1, each its own 50 ohm microstrip over the L2 ground (a four-port VNA measures the pair in mixed
+# mode). Checked with tools' `odw stackup check` on this file; format in tools electronics/pcb/stackup/docs/.
+
+version = 1
+name = "t1 HAT flat cable fixture stack-up v1"
+build = "4-layer rigid FR-4, through vias only"
+material = "The fab's 4-layers PCB Regular 1.6 mm stack-up, 1 oz / 1 oz, 70 % residual copper (read 2026-12-31)"
+design_window_pct = 2.0
+
+[etch]
+outer_reduction_um = 10.0
+inner_reduction_um = 6.0
+
+[tolerance]
+dielectric_pct = 10
+er_pct = 5
+width_um = 15
+copper_pct = 15
+
+[thickness]
+min_mm = 1.45
+max_mm = 1.77
+tolerance_mm = 0.16
+source = "Fab: finished 1.61 mm, tolerance +/- 10 % (multi-layer laminated structure page)"
+
+[[layer]]
+name = "Mask top"
+type = "mask"
+thickness_um = 20
+er = 3.5
+material = "LPI solder mask, thickness and Dk assumed (not published)"
+
+[[layer]]
+name = "L1"
+type = "copper"
+thickness_um = 35
+base_um = 17.5
+role = "signal (pair legs), SMA transitions"
+material = "0.5 oz base plated to 1 oz"
+
+[[layer]]
+name = "PP L1-L2"
+type = "dielectric"
+thickness_um = 185.5
+er = 4.74
+material = "7628 RC46%, 0.196 mm pressed to 0.1855 mm"
+
+[[layer]]
+name = "L2"
+type = "copper"
+thickness_um = 35
+role = "ground plane"
+material = "1 oz"
+
+[[layer]]
+name = "Core"
+type = "dielectric"
+thickness_um = 1030
+er = 4.6
+material = "core"
+
+[[layer]]
+name = "L3"
+type = "copper"
+thickness_um = 35
+role = "ground plane, VBUS pour"
+material = "1 oz"
+
+[[layer]]
+name = "PP L3-L4"
+type = "dielectric"
+thickness_um = 185.5
+er = 4.74
+material = "7628 RC46%"
+
+[[layer]]
+name = "L4"
+type = "copper"
+thickness_um = 35
+base_um = 17.5
+role = "ground, SMA back legs"
+material = "0.5 oz base plated to 1 oz"
+
+[[layer]]
+name = "Mask bottom"
+type = "mask"
+thickness_um = 20
+er = 3.5
+material = "LPI solder mask, assumed"
+
+[[class]]
+name = "SE50-L1"
+netclasses = ["LEG_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L1"
+reference = ["L2"]
+solve = "width"
+width_um = 293
+z_ohm = 50.02

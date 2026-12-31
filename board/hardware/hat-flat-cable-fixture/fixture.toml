@@ -1,0 +1,73 @@
+# The HAT flat cable's coupon fixture board (board/docs/specs/hat-flat-cable.md §14, C2 and C3): the data its
+# generator draws from. One DF40C-50DS receptacle takes either end of the cable; each leg of its three pairs runs as
+# a 50 ohm microstrip to an SMA jack on the right edge; VBUS and GND come out on four-wire pads; CC on a test pad.
+# Lengths in millimetres; the board's frame: origin at the top-left corner, x right, y down (top view).
+# The receptacle's contact n carries the T1 HAT mount's line n (interfaces/hat-mount/contacts.toml): the cable
+# mates it as it mates the T1's J4701 (body end) or the device-side piece's receptacle ([mating]), so one board
+# serves both ends; the cable leaves over either row, toward the top or the bottom edge, so no part stands in its
+# path (cable_band).
+
+[board]
+width_mm = 60.0
+height_mm = 72.0
+corner_radius_mm = 1.0
+stackup = "stackup.toml"
+
+[receptacle]
+reference = "J201"
+footprint = "hirose:Hirose_DF40C-50DS-0.4V_2x25_P0.4mm_Vertical"
+symbol = "hirose:DF40C-50DS-0.4V(51)"
+at = [30.0, 45.0]
+cable_band_mm = 16.5             # no part within this of the receptacle's centre in x, above or below it: the cable
+                                 # (22.7 mm wide, its header off centre by 4.6 mm) passes there either way
+
+[sma]
+footprint = "samtec:Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
+symbol = "samtec:SMA-J-P-H-ST-EM1"
+first_y_mm = 10.0                # the first jack's axis; flange 6.35 mm
+pitch_mm = 10.0                  # an 8 mm SMA wrench (9.2 mm across corners) between neighbours
+# top to bottom: the row A legs, then the row B legs; on each row the leftmost land goes to the farthest jack, so
+# no two legs cross (pcb/layout.py checks the order)
+order = ["SSTX+", "SSTX−", "SSRX+", "SSRX−", "D−", "D+"]
+
+[legs]
+width_mm = 0.293                 # SE50-L1 (stackup.toml, odw stackup design)
+neck_width_mm = 0.15             # between the receptacle's 0.4 mm pitch lands, up to each leg's turn
+exit_mm = 2.3                    # the neck leaves the land row to 2.3 mm from the receptacle's centre line
+level_pitch_mm = 0.8             # the turns of neighbouring legs
+lane_x_mm = 7.0                  # the first leg's lane, from the receptacle's centre (its body ends at 6.3)
+lane_pitch_mm = 1.0
+match_mm = 0.05                  # every leg the same length within this (one 2x-thru serves all six)
+meander_amplitude_mm = 3.0
+meander_pitch_mm = 1.6
+meander_from_mm = 41.5           # the meanders between the last lane and 2 mm before the jack
+keep_mm = 0.75                   # no copper pour within this of a leg, beyond the receptacle (a microstrip, not coplanar)
+
+[nets]
+# the fixture's net for each line of the HAT mount's contact map
+VBUS = "VBUS"
+GND = "GND"
+CC = "CC"
+"SSTX+" = "SSTX_P"
+"SSTX−" = "SSTX_N"
+"SSRX+" = "SSRX_P"
+"SSRX−" = "SSRX_N"
+"D+" = "D_P"
+"D−" = "D_N"
+
+[power]
+# four-wire points (C5 drop, C7 contact resistance): force on the pour; sense from the receptacle's end land on its
+# own track to a top-side pad that no pour touches (sense_keep_mm of bare laminate around the track and the pad)
+pad_footprint = "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm"
+sense_footprint = "TestPoint:TestPoint_Pad_D2.0mm"
+sense_keep_mm = 0.5
+vbus_force = [8.0, 16.0]
+vbus_sense = [8.0, 26.0]
+gnd_force = [8.0, 62.0]
+gnd_sense = [8.0, 52.0]
+cc_pad = [12.0, 56.0]
+cc_footprint = "TestPoint:TestPoint_Pad_D1.5mm"
+
+[mounting]
+footprint = "MountingHole:MountingHole_3.2mm_M3"
+holes = [[4.0, 4.0], [52.0, 4.0], [4.0, 68.0], [52.0, 68.0]]   # clear of the jacks, the legs' meanders and the cable band

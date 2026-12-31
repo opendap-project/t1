@@ -1,0 +1,19 @@
+# The HAT flat cable coupon fixture board's schematic project (opendap.schematic/v1): odw sch generate reads it and
+# runs the plugin, generator/fixture.py, which draws the parts from fixture.toml and the T1 HAT mount.
+#   odw sch generate board/hardware/hat-flat-cable-fixture/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/fixture.py"
+
+[project]
+name = "hat-flat-cable-fixture"
+namespace = "3f6a2c91-7d4e-4b85-9e10-5c2b8a47d136"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power", "Connector", "Mechanical"]
+local = "T1_HAT_Cable_Fixture"     # the stock lands with their silk normalised (pcb/layout.py board_fpid); no symbols
+local_symbols = "../lib/symbols/T1_HAT_Cable_Fixture.kicad_sym"
+fp_stock = ["TestPoint", "MountingHole"]

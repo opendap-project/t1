@@ -121,7 +121,7 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(board/hardware/hat-flat-cable(-c3)?/|board/verification/hat-flat-cable/|interfaces/(hat-mount/|hat_mount\.py|df40\.py))
+        files: ^(board/hardware/hat-flat-cable(-c3|-fixture|-2xthru)?/|board/verification/hat-flat-cable/|interfaces/(hat-mount/|hat_mount\.py|df40\.py))
       - id: hat-flat-cable-schematic-current
         name: HAT flat cable schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check
@@ -158,6 +158,36 @@ repos:
         language: system
         pass_filenames: false
         files: ^(board/hardware/(hat-flat-cable(-c3)?/|rules/hat-flat-cable|main-board/pcb/netlist\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py)
+      - id: hat-flat-cable-fixture-tests
+        name: HAT flat cable fixture and 2x-thru plan tests (unittest)
+        entry: bash -c 'python3 -m unittest discover -s board/hardware/hat-flat-cable-fixture/pcb/tests -p "test_*.py" && python3 -m unittest discover -s board/hardware/hat-flat-cable-2xthru/pcb/tests -p "test_*.py"'
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
+      - id: hat-flat-cable-fixture-schematic-current
+        name: HAT flat cable fixture schematic current (odw sch generate --check)
+        entry: odw sch generate board/hardware/hat-flat-cable-fixture/schematic.toml --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
+      - id: hat-flat-cable-fixture-board-current
+        name: HAT flat cable fixture board current (pcb/build.py --check, KiCad's Python)
+        entry: python3 board/hardware/hat-flat-cable-fixture/pcb/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
+      - id: hat-flat-cable-2xthru-schematic-current
+        name: HAT flat cable 2x-thru schematic current (odw sch generate --check)
+        entry: odw sch generate board/hardware/hat-flat-cable-2xthru/schematic.toml --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
+      - id: hat-flat-cable-2xthru-board-current
+        name: HAT flat cable 2x-thru board current (pcb/build.py --project --check, KiCad's Python)
+        entry: python3 board/hardware/hat-flat-cable-fixture/pcb/build.py --project board/hardware/hat-flat-cable-2xthru --check
+        language: system
+        pass_filenames: false
+        files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
       - id: faceplate-interface-current
         name: interface data current, faceplate and HAT mount (interfaces.py check, interfaces tests)
         entry: sh -c 'python interfaces/interfaces.py check && python -m unittest discover -s interfaces/tests'

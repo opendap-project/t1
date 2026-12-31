@@ -1,0 +1,55 @@
+# Fabrication and assembly notes for the T1 HAT flat cable 2x-thru board: the hand-kept part.
+#
+# ../hat-flat-cable/pcb/fab.py --project runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md
+# from this file, the board's facts and the fixture's stackup.toml (thru.toml names it). Each note cites the spec
+# section it states (board/docs/specs/hat-flat-cable.md §14). Build it in the same order and panel as the fixture
+# board: the de-embedding assumes both carry the same stack-up and etch.
+
+version = 1
+title = "OpenDAP T1 HAT cable 2x-thru"
+
+[[question]]
+id = "Q1"
+text = "Please build this board with the fixture board (OpenDAP T1 HAT cable fixture) on one panel, on your 4-layers Regular 1.6 mm stack-up, with the fixture's 50 ohm impedance control on L1 over L2 (293 um drawn)."
+sources = "spec §14 C2, stackup.toml"
+
+[[question]]
+id = "Q2"
+text = "The edge-mount SMA jacks' lands stop 0.105 mm inside the routed edge (the Samtec print SMA-J-P-X-ST-EM1-MKT Rev G draws them to the edge): is that within your routing tolerance without exposing the routed copper, or do you need more?"
+sources = "Samtec print Rev G"
+
+[[note]]
+section = "Board"
+text = "Rigid FR-4, 4 copper layers, the fab's 4-layers Regular 1.6 mm stack-up: finished thickness {thickness_mm} mm, +/-10 %. Same panel as the fixture board."
+sources = "stackup.toml, spec §14 C2"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Surface finish ENIG. Green solder mask both sides, white silk. Through vias only."
+sources = "pcbway-multilayer"
+confirm = ""
+
+[[note]]
+section = "Impedance"
+text = "One 50 ohm microstrip on L1 over the L2 ground plane, +/-10 %, between the two SMA jacks."
+sources = "spec §14 C2, stackup.toml"
+confirm = "Q1"
+
+[[note]]
+section = "Edge"
+text = "Two edge-mount SMA jacks, one on each short edge: their lands stop 0.105 mm inside the routed edge, top and bottom."
+sources = "Samtec print Rev G"
+confirm = "Q2"
+
+[[note]]
+section = "Assembly"
+text = "Two Samtec SMA-J-P-H-ST-EM1 jacks soldered on both faces; no other part."
+sources = "spec §14 C2"
+confirm = ""
+
+[[note]]
+section = "Test"
+text = "Flying-probe net test of every net, opens and shorts."
+sources = "product ADR 0008"
+confirm = ""

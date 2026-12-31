@@ -1,0 +1,646 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+(uuid "0d1564f1-7ea5-5985-80c4-67bef43f283e")
+(paper "A3")
+(title_block (title "Pads and holes") (date "2026-12-31") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.hfc-fixture-power") (comment 2 "Four-wire VBUS and GND pads, the CC pad, mounting holes"))
+(lib_symbols (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:VCC"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "VCC_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VCC_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Connector:TestPoint") (at 30.48 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "be2b7973-bff0-5f00-91f4-24eff845cd53")
+  (property "Reference" "TP301" (at 30.48 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "vbus_force" (at 30.48 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_HAT_Cable_Fixture:TestPoint_THTPad_D3.0mm_Drill1.5mm" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Fixture pad: vbus force" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 30.48 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "cb379ded-efa2-5aed-9f88-79105d5a3b5f"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "TP301") (unit 1))))
+)
+(wire (pts (xy 30.48 45.72) (xy 30.48 48.26)) (stroke (width 0) (type default)) (uuid "eecf5390-c636-5452-a994-6ec515637b33"))
+(symbol (lib_id "power:VCC") (at 30.48 48.26 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d40f4e84-be13-57cf-a3e2-805fbe1d2ae0")
+  (property "Reference" "#PWR0042" (at 30.48 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "VBUS" (at 30.48 52.705 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 30.48 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 30.48 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "5fe02abc-d4e2-55e4-a5d1-47c3f1d60f8c"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "#PWR0042") (unit 1))))
+)
+(rectangle (start 22.86 35.56) (end 48.26 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "159f8f5f-c297-5690-b8d2-c03c3e634361"))
+(text "vbus force" (exclude_from_sim no) (at 24.13 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "ee7b4eb3-ca13-58d1-9ed4-3fb01eec6de6"))
+(symbol (lib_id "Connector:TestPoint") (at 60.96 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d7522e3b-5338-560d-b7e1-20bc57b8586e")
+  (property "Reference" "TP302" (at 60.96 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "vbus_sense" (at 60.96 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_HAT_Cable_Fixture:TestPoint_Pad_D2.0mm" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Fixture pad: vbus sense" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 60.96 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "c908317a-bcfa-5fb7-8724-30889e7d134b"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "TP302") (unit 1))))
+)
+(wire (pts (xy 60.96 45.72) (xy 60.96 48.26)) (stroke (width 0) (type default)) (uuid "eecf5390-c636-5452-a994-6ec515637b33"))
+(symbol (lib_id "power:VCC") (at 60.96 48.26 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "58002865-5ab3-5450-96ee-d08b902f4059")
+  (property "Reference" "#PWR0043" (at 60.96 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "VBUS" (at 60.96 52.705 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 60.96 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 60.96 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "75536367-7501-5b10-9e68-2a6406dab3b6"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "#PWR0043") (unit 1))))
+)
+(rectangle (start 53.34 35.56) (end 78.74 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "3a409828-5c97-5863-a5ff-18521e3745dc"))
+(text "vbus sense" (exclude_from_sim no) (at 54.61 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "76b32b39-23cd-599e-a95c-c36f0b6be98b"))
+(symbol (lib_id "Connector:TestPoint") (at 91.44 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a6f81855-e066-55b2-b573-07ac96786ba7")
+  (property "Reference" "TP303" (at 91.44 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "gnd_sense" (at 91.44 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_HAT_Cable_Fixture:TestPoint_Pad_D2.0mm" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Fixture pad: gnd sense" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 91.44 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "534f8a7a-28fe-582b-9d1d-f80512a7a25a"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "TP303") (unit 1))))
+)
+(wire (pts (xy 91.44 45.72) (xy 91.44 48.26)) (stroke (width 0) (type default)) (uuid "eecf5390-c636-5452-a994-6ec515637b33"))
+(symbol (lib_id "power:GND") (at 91.44 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a0258353-ee26-5334-928e-ca3331f717cb")
+  (property "Reference" "#PWR0044" (at 91.44 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 91.44 52.07 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 91.44 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 91.44 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "e51d9f6e-2b4c-531c-8e42-67addc43a4ea"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "#PWR0044") (unit 1))))
+)
+(rectangle (start 83.82 35.56) (end 106.68 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "32888f3e-1636-5959-8c4a-b5016c8e01cf"))
+(text "gnd sense" (exclude_from_sim no) (at 85.09 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "39170e5e-03e6-53a6-88c0-af9233ad46a9"))
+(symbol (lib_id "Connector:TestPoint") (at 119.38 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e957f5ba-abbc-5851-a5ee-6fc991fa549b")
+  (property "Reference" "TP304" (at 119.38 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "gnd_force" (at 119.38 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_HAT_Cable_Fixture:TestPoint_THTPad_D3.0mm_Drill1.5mm" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Fixture pad: gnd force" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 119.38 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "465e9195-03fa-5560-b43a-95ca0afb3c71"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "TP304") (unit 1))))
+)
+(wire (pts (xy 119.38 45.72) (xy 119.38 48.26)) (stroke (width 0) (type default)) (uuid "eecf5390-c636-5452-a994-6ec515637b33"))
+(symbol (lib_id "power:GND") (at 119.38 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "48eec478-775c-5b6f-9b7c-72a45f3b03b4")
+  (property "Reference" "#PWR0045" (at 119.38 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 119.38 52.07 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 119.38 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 119.38 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "7c96dfc2-f10e-55ab-af99-fcb1d3a5b81d"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "#PWR0045") (unit 1))))
+)
+(rectangle (start 111.76 35.56) (end 134.62 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "359c4afb-7df7-5d56-88db-5b22da93bb77"))
+(text "gnd force" (exclude_from_sim no) (at 113.03 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "65292979-5b5e-5bda-ab64-3441d8c773ec"))
+(symbol (lib_id "Connector:TestPoint") (at 147.32 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "b5e1920d-40e3-5d91-b31f-ecb16463420f")
+  (property "Reference" "TP305" (at 147.32 43.18 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "cc_pad" (at 147.32 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_HAT_Cable_Fixture:TestPoint_Pad_D1.5mm" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Fixture pad: cc pad" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "6fac9488-d445-5b3d-8418-8e0f150cd70e"))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "TP305") (unit 1))))
+)
+(wire (pts (xy 147.32 45.72) (xy 147.32 48.26)) (stroke (width 0) (type default)) (uuid "eecf5390-c636-5452-a994-6ec515637b33"))
+(rectangle (start 139.7 35.56) (end 160.02 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "c5487256-1514-57ac-82d9-952453f072be"))
+(text "cc pad" (exclude_from_sim no) (at 140.97 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "bdc0b9c0-1ff2-532e-b750-0aa249082c40"))
+(symbol (lib_id "Mechanical:MountingHole") (at 172.72 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "71377d7d-9e0e-5a8f-864b-ebf389674f0d")
+  (property "Reference" "H301" (at 172.72 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "MountingHole" (at 172.72 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "M3 mounting hole" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 172.72 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "H301") (unit 1))))
+)
+(rectangle (start 165.1 35.56) (end 198.12 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ab346807-24ba-598f-b575-d5717c782063"))
+(text "Mounting hole" (exclude_from_sim no) (at 166.37 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "a69344a2-77eb-5da6-ac1c-1b9690ba1a9b"))
+(symbol (lib_id "Mechanical:MountingHole") (at 210.82 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ed04c85b-491f-5178-9eeb-8a32ede26505")
+  (property "Reference" "H302" (at 210.82 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "MountingHole" (at 210.82 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "M3 mounting hole" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 210.82 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "H302") (unit 1))))
+)
+(rectangle (start 203.2 35.56) (end 236.22 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ab346807-24ba-598f-b575-d5717c782063"))
+(text "Mounting hole" (exclude_from_sim no) (at 204.47 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "a69344a2-77eb-5da6-ac1c-1b9690ba1a9b"))
+(symbol (lib_id "Mechanical:MountingHole") (at 248.92 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d8a46021-73a8-5afc-8c7b-e1850523f21e")
+  (property "Reference" "H303" (at 248.92 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "MountingHole" (at 248.92 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "M3 mounting hole" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 248.92 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "H303") (unit 1))))
+)
+(rectangle (start 241.3 35.56) (end 274.32 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ab346807-24ba-598f-b575-d5717c782063"))
+(text "Mounting hole" (exclude_from_sim no) (at 242.57 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "a69344a2-77eb-5da6-ac1c-1b9690ba1a9b"))
+(symbol (lib_id "Mechanical:MountingHole") (at 287.02 43.18 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e37c6686-998c-5c68-a8e4-3b3c253becfc")
+  (property "Reference" "H304" (at 287.02 40.64 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "MountingHole" (at 287.02 38.1 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "MountingHole:MountingHole_3.2mm_M3" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "~" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "M3 mounting hole" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.hfc-fixture-power" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "~" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "~" (at 287.02 43.18 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "hat-flat-cable-fixture" (path "/062ef427-3e67-5e6c-9e1f-8c7f9b2bcde1/437728cd-cee7-5f03-97f8-071b6e12201e" (reference "H304") (unit 1))))
+)
+(rectangle (start 279.4 35.56) (end 312.42 50.8) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ab346807-24ba-598f-b575-d5717c782063"))
+(text "Mounting hole" (exclude_from_sim no) (at 280.67 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "a69344a2-77eb-5da6-ac1c-1b9690ba1a9b"))
+(text_box "Notes\n1. The sense pads tap the receptacle's end lands (contacts 3 and 4) on their own tracks, clear of every pour." (exclude_from_sim no) (at 275.59 240.03 0) (size 129.54 8.89) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c1ec255c-0c15-5b48-bd25-bfce276c419c"))
+(text "Interface" (exclude_from_sim no) (at 22.86 256.54 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "6e5e70d3-8f4f-5d46-81dc-41ef5be6218e"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 38.1 22.86 57.15) (row_heights 5.08 10.16 7.62) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 257.81 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "c9dd4e3a-811f-5b45-b218-215aaf2cd41e")) (table_cell "Direction" (exclude_from_sim no) (at 60.96 257.81 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1457ba26-50d6-5c56-992f-822a677685fa")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 83.82 257.81 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "99a1fabd-34a4-5a90-a294-cd46fa63c451")) (table_cell "VBUS, GND" (exclude_from_sim no) (at 22.86 262.89 0) (size 38.1 10.16) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "34549a6a-3d1a-5826-a084-3967035c913f")) (table_cell "Input: force pads TP301, TP304; sense pads TP302, TP303" (exclude_from_sim no) (at 60.96 262.89 0) (size 22.86 10.16) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "e5fcee38-3c00-5335-9f83-efc7ef2f0da6")) (table_cell "Open" (exclude_from_sim no) (at 83.82 262.89 0) (size 57.15 10.16) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8eb489bb-00b7-5dbb-9331-74c20865aee5")) (table_cell "CC" (exclude_from_sim no) (at 22.86 273.05 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "f9c043b0-27cd-5eda-9564-019de5bc91a1")) (table_cell "Bidirectional, test pad TP305" (exclude_from_sim no) (at 60.96 273.05 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d4adcb66-2fd7-5312-97fc-cef73bf6a190")) (table_cell "Open" (exclude_from_sim no) (at 83.82 273.05 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "91ead321-481a-5cec-8883-09d3bd153c99"))))
+(text "Rails" (exclude_from_sim no) (at 148.59 256.54 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "778cddc7-e72d-5ae5-a63f-6671d2802935"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 35.56 55.88) (row_heights 5.08 5.08) (cells (table_cell "Rail" (exclude_from_sim no) (at 148.59 257.81 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "71e67768-c122-5eef-a7cd-dcf42fae6ab5")) (table_cell "Capacitors" (exclude_from_sim no) (at 176.53 257.81 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "b016c8b2-5e5e-5204-a87c-2af26bf091eb")) (table_cell "Requirement and source" (exclude_from_sim no) (at 212.09 257.81 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "e2ccaab9-d8b8-5ff5-bb0b-c76d650d9340")) (table_cell "VBUS" (exclude_from_sim no) (at 148.59 262.89 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0b3cd78a-ad67-57aa-ac75-63a3935c1c08")) (table_cell "None" (exclude_from_sim no) (at 176.53 262.89 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "1720658b-fa6f-5a4c-80d0-3875529bd70e")) (table_cell "spec §14 C5: the bench supply, four-wire" (exclude_from_sim no) (at 212.09 262.89 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "01f5c44f-3a95-5b60-b6f8-857b8b4158d1"))))
+(hierarchical_label "CC" (shape passive) (at 147.32 48.26 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4486d296-6860-5723-999f-6d3891104dbe"))
+(embedded_fonts no))

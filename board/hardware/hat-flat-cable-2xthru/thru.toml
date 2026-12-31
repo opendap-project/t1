@@ -1,0 +1,16 @@
+# The HAT flat cable's 2x-thru board (board/docs/specs/hat-flat-cable.md §14, C2): two of the fixture board's SMA
+# transitions joined by one 50 ohm microstrip as long as two fixture legs, on the fixture's stack-up, so that its
+# measurement de-embeds the fixture from coupon C2's (IEEE 370 2x-thru). The line's length and its centre neck come
+# from the fixture's legs (pcb/layout.py reads them from ../hat-flat-cable-fixture/), never typed here.
+version = 1
+stackup = "../hat-flat-cable-fixture/stackup.toml"   # odw stackup's input; pcb/fab.py reads this key
+fixture = "../hat-flat-cable-fixture/fixture.toml"
+
+[board]
+height_mm = 20.0
+corner_radius_mm = 1.0
+grid_mm = 0.05                 # the board's width is rounded to it, so the jacks sit on the placement grid (CRAFT-30)
+
+[mounting]
+footprint = "MountingHole:MountingHole_3.2mm_M3"
+inset_mm = [16.0, 4.0]         # each hole this far from its corner (x, y): clear of the jacks and the line

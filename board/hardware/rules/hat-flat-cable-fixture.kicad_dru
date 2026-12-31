@@ -1,0 +1,29 @@
+(version 1)
+# OpenDAP T1 HAT flat cable fixture board: product rules
+#
+# The fixture board of the cable's coupons C2 and C3 (docs/specs/
+# hat-flat-cable.md §14), composed on top of the PCBWay multilayer fab rule
+# set and the OpenDAP craft rule set into
+# ../hat-flat-cable-fixture/hat-flat-cable-fixture.kicad_dru by
+# ../hat-flat-cable-fixture/hat-flat-cable-fixture.dru.toml. Net classes:
+# hat-flat-cable-fixture-netclasses.toml.
+# Rule area FIX_ESCAPE covers the receptacle and the necks of its legs; rule
+# area SMA_EDGE covers each SMA jack's lands at the board edge.
+
+# The legs (net class LEG_50SE, so the craft rules take its width from the
+# stackup): 50 ohm microstrip on L1 over the L2 ground, 293 um (stackup.toml,
+# odw stackup design), +/-5 %; only their necks, inside FIX_ESCAPE, are
+# narrower (0.15 mm between the receptacle's 0.4 mm pitch lands).
+(rule "T1-HFCF leg width (L1)"
+	(severity warning)
+	(layer "F.Cu")
+	(condition "A.hasNetclass('LEG_50SE') && !A.intersectsArea('FIX_ESCAPE')")
+	(constraint track_width (min 0.278mm) (opt 0.293mm) (max 0.308mm))
+)
+
+# The SMA jack's lands stand 0.105 mm inside the board edge (the print draws
+# them to the edge): an edge-mount connector, under the fab's 0.2 mm.
+(rule "T1-HFCF SMA lands at the edge"
+	(condition "A.intersectsArea('SMA_EDGE') || B.intersectsArea('SMA_EDGE')")
+	(constraint edge_clearance (min 0mm))
+)

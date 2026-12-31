@@ -1,0 +1,26 @@
+# OpenDAP T1 HAT flat cable fixture board: net classes
+#
+# The contract between the fixture board's schematic and its product rules
+# (hat-flat-cable-fixture.kicad_dru). The leg width comes from
+# hardware/hat-flat-cable-fixture/stackup.toml (odw stackup design). KiCad
+# layers of the 4-layer rigid board: L1 = F.Cu, L2 = In1.Cu, L3 = In2.Cu,
+# L4 = B.Cu.
+
+version = 1
+
+[[class]]
+name = "LEG_50SE"
+signals = "Each leg of SSTX+/-, SSRX+/- and D+/-, one 50 ohm microstrip per SMA jack (spec §14 C2)"
+stackup = "hardware/hat-flat-cable-fixture/stackup.toml"
+width_outer_um = 293
+layers = ["F.Cu"]
+
+[[class]]
+name = "LS"
+signals = "CC"
+
+[[class]]
+name = "PWR_VBUS"
+signals = "VBUS from the bench, 4.5 A in coupon C5"
+design_current_a = 4.5
+layers = ["F.Cu"]

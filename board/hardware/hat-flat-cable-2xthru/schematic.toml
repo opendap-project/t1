@@ -1,0 +1,19 @@
+# The HAT flat cable 2x-thru board's schematic project (opendap.schematic/v1): odw sch generate reads it and runs
+# the plugin, generator/thru.py, which draws the parts from thru.toml.
+#   odw sch generate board/hardware/hat-flat-cable-2xthru/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/thru.py"
+
+[project]
+name = "hat-flat-cable-2xthru"
+namespace = "8c41e0d7-2b95-4f6a-a3d8-71e9c5b20f4e"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power", "Mechanical"]
+local = "T1_HAT_Cable_Fixture"     # the fixture's stock lands with their silk normalised; no symbols
+local_symbols = "../lib/symbols/T1_HAT_Cable_Fixture.kicad_sym"
+fp_stock = ["MountingHole"]

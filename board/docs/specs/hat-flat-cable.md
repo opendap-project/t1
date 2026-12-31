@@ -278,6 +278,13 @@ C4's jig is dimensioned data, [`board/verification/hat-flat-cable/c4-jig.toml`](
 
 The arc is centred on the bend line at 50 mm and lies inside the bend zone. The clamps press only the plain body, at least 1.0 mm clear of the bend zone, the stiffeners and the header areas (HFC-26). The headers facing outward follow the §15 assumption.
 
+The C2 and C3 fixture board, [`hardware/hat-flat-cable-fixture/`](../../hardware/hat-flat-cable-fixture/README.md), is a rigid 4-layer board, 60 × 72 mm, on the fab's 4-layers Regular 1.6 mm stack-up (`stackup.toml`). It carries one DF40C-50DS-0.4V(51) receptacle, J201, wired with the HAT mount's contact map, so the cable mates it as it mates the T1 (§3), and six Samtec SMA-J-P-H-ST-EM1 edge-mount jacks, one per pair conductor (`SSTX±`, `SSRX±`, `D±`). The differential figures of C2 come from the single-ended ports by mixed-mode conversion.
+
+- **Legs.** Each leg is a 50 Ω microstrip on L1 over the L2 ground, 293 µm wide (`odw stackup`: 50.0 Ω nominal, 44.4 to 55.6 Ω worst case). All six are 56.90 mm long, equal within 0.01 mm (meanders), and leave the receptacle's lands through a 0.15 mm neck 1.1 to 5.6 mm long.
+- **Power.** `VBUS` and `GND` are fed on force pads on the pours. Sense pads tap the receptacle's end lands (contacts 3 and 4) on their own tracks, clear of every pour: the four-wire points of C5 and C7. `CC` goes to its own pad.
+- **2×-thru.** [`hardware/hat-flat-cable-2xthru/`](../../hardware/hat-flat-cable-2xthru/README.md), 120.8 × 20 mm on the same stack-up and built on the same panel, joins two of the fixture's SMA transitions by one line as long as two legs. The line is 113.79 mm drawn, 0.014 mm short of two legs because the board's width is on the placement grid. Its centre neck is 5.96 mm, twice the legs' mean, so de-embedding leaves each leg's neck minus the mean (−1.85 to +2.60 mm of 0.15 mm track) in the C2 result.
+- **Jack rating.** Samtec's product page gives SMA operating frequencies to 18 GHz; the print and the product specification give no figure for this edge-mount part. That C2's 10 GHz range is within the part's rating is **UNVERIFIED** until Samtec's test report for the part is read.
+
 Every cable is also tested as [product ADR 0008](../../../product/docs/adr/0008-flex-test-for-prototypes-and-first-runs.md) decides: the fab's flying-probe net test of every net, then at incoming inspection a continuity and isolation check of every net, mated to the C2 fixture boards and folded at the design radius.
 
 C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo field and HAT pads), where a real USB 3 Gen 1 and USB 2.0 link runs.
@@ -342,7 +349,8 @@ The coupon members, as drawn:
 | C1 | The fab's coupon on the panel (fab notes Q2) | Requested |
 | C2 cable | `hardware/hat-flat-cable/`, the production cable | Drawn |
 | C3 | `hardware/hat-flat-cable-c3/`: the cable's generator on a `cable.toml` that extends the cable's, 40 mm, no fold (measured flat) | Drawn |
-| C2, C3 fixture boards and 2×-thru | A rigid board with one DF40C-50DS and coaxial launches; the 2×-thru of its launch halves | Not drawn: waits for a 10 GHz coaxial launch in libs |
+| C2, C3 fixture board | `hardware/hat-flat-cable-fixture/`: one DF40C-50DS and six SMA jacks (§14) | Drawn |
+| 2×-thru | `hardware/hat-flat-cable-2xthru/`: two fixture SMA transitions joined by two legs' length (§14) | Drawn |
 | C4 | C2 held on mandrels of 4.2 mm and 2.8 mm radius: a jig, not a board (§14) | Dimensioned: `board/verification/hat-flat-cable/c4-jig.toml`; no 3D model yet |
 
 ## 20. Sources
@@ -350,5 +358,7 @@ The coupon members, as drawn:
 - Hirose Electric, DF40 Series catalog, edition of Jan. 2025 (libs parts manifest, `hirose/df40c-50ds-dp-0-4v/datasheet`): pp. 2, 3, 5, 8, 14, 21, 24. Earlier revisions of this spec cited the 2019 and 2020 editions; the values cited here are unchanged in the 2025 edition.
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).
 - IPC-2221B, *Generic Standard on Printed Board Design*, conductor current-carrying design equation.
+- Samtec, SMA-J-P-X-ST-EM1-MKT print, Rev G, with its recommended layout for a 1.57 mm board (libs parts manifest, `samtec/sma-j-p-h-st-em1/datasheet`); Samtec's SMA product page, read 2026-12-31 (operating frequency).
+- The fab, *Multi-layer laminated structure*, <https://www.pcbway.com/multi-layer-laminated-structure.html>, read 2026-12-31: the 4-layers Regular 1.6 mm stack-up of the fixture board; `odw stackup check` on `hardware/hat-flat-cable-fixture/stackup.toml`, run 2026-12-31.
 - Hat-standard interface v2, ADR 0004 and its amendment; RFC 0014, RFC 0015.
 - `odw stackup` (tools `electronics/pcb/stackup`) on `hardware/hat-flat-cable/stackup.toml`, run 2026-12-22 (impedance, loss, coupling) and 2026-12-24 (tools `7352750`: the power conductors, `[[conductor]]`); the film comparison run on 2026-12-26 with tools `ee555de`, which models the coverlay under the film as dielectric. The independent finite-difference figures of §10 come from a 2D finite-difference study run 2026-10-25, whose two cases are tools' stackup test fixtures `flex-4l` and `flex-2l` (stripline 89.96 against 89.9 Ω, pressed-coverlay microstrip 100.2 against 99.9 Ω).

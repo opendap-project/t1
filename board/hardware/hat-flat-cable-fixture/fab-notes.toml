@@ -1,0 +1,54 @@
+# Fabrication and assembly notes for the T1 HAT flat cable fixture board: the hand-kept part.
+#
+# pcb/fab.py runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md from this file, the
+# board's facts and stackup.toml. Each note cites the spec section it states (board/docs/specs/hat-flat-cable.md
+# §14) or the fab's published figure. A note the fab has not confirmed names its question (`confirm`).
+
+version = 1
+title = "OpenDAP T1 HAT cable fixture"
+
+[[question]]
+id = "Q1"
+text = "Please build your 4-layers Regular 1.6 mm stack-up (1 oz outer finished, 1 oz inner, 7628 prepreg) and run your impedance calculation for the 50 ohm microstrips on L1 over L2 (293 um drawn); return the width you will etch."
+sources = "stackup.toml, spec §14 C2"
+
+[[question]]
+id = "Q2"
+text = "The edge-mount SMA jacks' lands stop 0.105 mm inside the routed edge (the Samtec print SMA-J-P-X-ST-EM1-MKT Rev G draws them to the edge): is that within your routing tolerance without exposing the routed copper, or do you need more?"
+sources = "Samtec print Rev G"
+
+[[note]]
+section = "Board"
+text = "Rigid FR-4, 4 copper layers, the fab's 4-layers Regular 1.6 mm stack-up: finished thickness {thickness_mm} mm, +/-10 %."
+sources = "stackup.toml"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Surface finish ENIG. Green solder mask both sides, white silk. Through vias only."
+sources = "pcbway-multilayer"
+confirm = ""
+
+[[note]]
+section = "Impedance"
+text = "Six 50 ohm microstrips on L1 over the L2 ground plane, +/-10 %, one per SMA jack."
+sources = "spec §14 C2, stackup.toml"
+confirm = "Q1"
+
+[[note]]
+section = "Edge"
+text = "Six edge-mount SMA jacks on the right edge: their lands stop 0.105 mm inside the routed edge, top and bottom."
+sources = "Samtec print Rev G"
+confirm = "Q2"
+
+[[note]]
+section = "Assembly"
+text = "One Hirose DF40C-50DS-0.4V(51) receptacle on the top face; six Samtec SMA-J-P-H-ST-EM1 jacks soldered on both faces; no other part."
+sources = "spec §14 C2"
+confirm = ""
+
+[[note]]
+section = "Test"
+text = "Flying-probe net test of every net, opens and shorts."
+sources = "product ADR 0008"
+confirm = ""

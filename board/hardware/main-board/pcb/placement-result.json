@@ -1824,18 +1824,7 @@
  },
  "placeholders": [],
  "placement_mode": {
-  "changed": [
-   "U2801",
-   "U3001",
-   "U3002",
-   "U3201",
-   "U3202",
-   "U3301",
-   "U3302",
-   "U6601",
-   "U6701",
-   "U801"
-  ],
+  "changed": [],
   "kept": 893,
   "mode": "incremental",
   "new": [],

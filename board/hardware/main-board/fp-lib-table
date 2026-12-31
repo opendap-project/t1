@@ -25,6 +25,7 @@
   (lib (name "rockchip")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/rockchip.pretty")(options "")(descr "libs kicad/"))
   (lib (name "same-sky")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/same-sky.pretty")(options "")(descr "libs kicad/"))
   (lib (name "samsung")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/samsung.pretty")(options "")(descr "libs kicad/"))
+  (lib (name "samtec")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/samtec.pretty")(options "")(descr "libs kicad/"))
   (lib (name "stmicroelectronics")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/stmicroelectronics.pretty")(options "")(descr "libs kicad/"))
   (lib (name "texas-instruments")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/texas-instruments.pretty")(options "")(descr "libs kicad/"))
   (lib (name "vishay")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/vishay.pretty")(options "")(descr "libs kicad/"))

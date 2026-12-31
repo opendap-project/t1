@@ -21,6 +21,7 @@
   (lib (name "rockchip")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/rockchip.kicad_sym")(options "")(descr "libs kicad/"))
   (lib (name "same-sky")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/same-sky.kicad_sym")(options "")(descr "libs kicad/"))
   (lib (name "samsung")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/samsung.kicad_sym")(options "")(descr "libs kicad/"))
+  (lib (name "samtec")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/samtec.kicad_sym")(options "")(descr "libs kicad/"))
   (lib (name "stmicroelectronics")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/stmicroelectronics.kicad_sym")(options "")(descr "libs kicad/"))
   (lib (name "texas-instruments")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/symbols/texas-instruments.kicad_sym")(options "")(descr "libs kicad/"))
   (lib (name "T1_Main_Board")(type "KiCad")(uri "${KIPRJMOD}/../lib/symbols/T1_Main_Board.kicad_sym")(options "")(descr "Project-only symbols, written by generator/"))

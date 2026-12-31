@@ -1,0 +1,33 @@
+# The T1's whole-device thermal model (README): run.py computes the scenarios, the TS1 budget and its sweep over the
+# UNVERIFIED inputs; the checks read its --json output.
+version = 1
+
+[[check]]
+id = "device-playback-ts1"
+description = "Playback with the screen on, lying on a table: the hottest face within IEC 62368-1 TS1 (48 C) less the 3 C margin"
+command = ["python3", "run.py", "--json"]
+pattern = '"hottest_face_c": ([-+0-9.eE]+), "limit_c": [0-9.]+, "pass": (?:true|false), "pose": "(?:held|table)", "scenario": "playback-screen-on"'
+reduce = "all"
+max = 45.0
+unit = "C"
+source = "T1-083 (IEC 62368-1 TS1 > 1 min, 48 C, UL Japan technical brief, Table 42 abridged); model.toml margin"
+
+[[check]]
+id = "device-governed-air"
+description = "At the TS1 budget (the T1-083 load scaled to it), worst over the sweep: the air at the RK809 within the 60 C the RK809 study takes"
+command = ["python3", "run.py", "--json"]
+pattern = '"air_rk809_max_c": ([-+0-9.eE]+)'
+reduce = "all"
+max = 60.0
+unit = "C"
+source = "board/studies/thermal/rk809-ep (AMBIENT_C 60 C; rk809-tj-margin holds up to 66 C)"
+
+[[check]]
+id = "device-ts1-budget"
+description = "The sustained dissipation the device holds within TS1 less margin, worst over poses and the sweep, covers playback with the screen on"
+command = ["python3", "run.py", "--json"]
+pattern = '"w_min": ([-+0-9.eE]+)'
+reduce = "all"
+min = 2.07
+unit = "W"
+source = "model.toml scenario playback-screen-on (power tree §4.9 and screen-on estimate)"

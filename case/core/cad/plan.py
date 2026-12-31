@@ -104,6 +104,16 @@ def back_cover_catches(core):
     return mod.plan(cover, core, env)["core_features"]
 
 
+def pocket_floor_split(feats, P, hx, board_back):
+    """The pocket floor's split (case/pocket-floor/cad/plan.py, loaded by path: it shares this module's name)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pocket_floor_plan",
+                                                  os.path.join(REPO, "case", "pocket-floor", "cad", "plan.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.split(feats, P, hx, board_back)
+
+
 def mounting_holes(core, facts):
     """The board's screw holes: every hole but the in-plane datum's (core.toml [board_datum] datum_refs)."""
     skip = set(core.get("board_datum", {}).get("datum_refs", []))
@@ -243,8 +253,16 @@ def plan(core, env, facts):
             feats.append({"id": "opening-%s-%s" % (p["ref"], edge), "kind": "box", "op": "cut", "box": ob, "z": z,
                           "part": p["ref"], "edge": edge})
 
+    # the pocket floor (case ADR 0007): an aluminium sheet, its own part; the core keeps the ledges it rests on and a
+    # rib from each datum pillar to its wall
+    sheet, sheet_levels = [], None
+    if "pocket_floor" in core.get("sources", {}):
+        feats, sheet, sheet_levels = pocket_floor_split(feats, P, hx, board_back)
+
     return {
         "schema": "opendap.case-core-plan/v1",
+        "pocket_floor": sheet,
+        "pocket_floor_levels": sheet_levels,
         "frame": "CASE-012: origin at the device centre, +y towards the top wall, +z towards the faceplate; mm",
         "body": [W, H, env["body"]["thickness_mm"]],
         "planes": P,

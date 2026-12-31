@@ -27,8 +27,8 @@ Conduction through the prepreg under the pad and through the vias' resin fill is
 upper bound.
 
 **Pass.** The junction stays at least 10 °C under its 125 °C limit (§6.1) with the air inside the closed body at
-60 °C. **The 60 °C is an assumption (UNVERIFIED)**: no requirement or power-tree figure sets the internal air
-temperature; T1-083 bounds the accessible surfaces (IEC 62368-1 TS1), and the air inside sits above them. Each
+60 °C. The [device thermal model](../device/README.md) bounds the 60 °C: with the dissipation governed to the
+IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 53.0 °C at worst (its check `device-governed-air`). Each
 option also reports the highest internal air temperature it holds with the margin (Ta max). The 10 °C margin is a
 method choice.
 

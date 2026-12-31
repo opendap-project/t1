@@ -339,6 +339,6 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10157.2 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 8850.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 Not run: the board's STEP was exported from board 9e51a399f5a4, the board is now 34647aded288. A STEP older than the board is refused; regenerate it with `board/hardware/main-board/pcb/export.py --step` (at a tagged state).

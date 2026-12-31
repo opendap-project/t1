@@ -42,9 +42,10 @@ THETA_JA = 21.99
 THETA_JB = 12.0
 TJ_MAX_C = 125.0
 MARGIN_C = 10.0                        # method choice: the junction stays 10 °C under its limit
-# The air inside the closed body at the worst case. UNVERIFIED: no requirement or power-tree figure sets it; T1-083
-# bounds the accessible surfaces (IEC 62368-1 TS1), and the air inside sits above them. 60 °C is an assumption;
-# ta_max_c reports the highest internal air temperature each option holds with the margin.
+# The air inside the closed body at the worst case: 60 °C. The device thermal model (../device) bounds it: with the
+# dissipation governed to the IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 53.0 °C at worst over its
+# sweep of UNVERIFIED inputs (its check device-governed-air keeps it within this value). ta_max_c reports the highest
+# internal air temperature each option holds with the margin.
 AMBIENT_C = 60.0
 LAND_SHARE = 0.10                      # secondary metric: the land against 10 % of θJB (reported, not the pass)
 # Barrel plating: the fab's outer plating 20-30 µm (stackup.md [PW-PP]); the barrel taken at the minimum, 20 µm

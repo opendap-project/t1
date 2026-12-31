@@ -69,7 +69,8 @@ def site_ok(core, p, facts, s):
         if f["side"] == "back" and not _clear(f["box"], x, y, d["pin_pillar_mm"] / 2 + d["pin_pillar_keep_mm"]):
             return False
     pr = d["pin_pillar_mm"] / 2
-    for f in p["features"]:
+    plates = list(p["features"]) + [dict(f, id="floor") for f in p.get("pocket_floor", [])[:1]]  # the sheet (ADR 0007)
+    for f in plates:
         if f["id"].startswith("relief-") and not _clear(f["box"], x, y, pr):
             return False
         if f["id"] == "floor":

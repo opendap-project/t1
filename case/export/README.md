@@ -8,6 +8,7 @@ Consumers read only this folder, never the sources.
 |---|---|
 | `component.yaml` | The export's description: name, the t1 release tag it is committed with, the files, the mass and centre of gravity (CASE-012 frame; the mass from the provisional density in `case/core/core.toml`) |
 | `t1-case-core.step` | The case core as one solid, CASE-012 frame (origin at the device centre, +z towards the faceplate) |
+| `t1-pocket-floor.step` | The pocket floor's aluminium sheet as one solid, CASE-012 frame (`python3 case/pocket-floor/cad/build.py`) |
 | `t1-back-cover.step` | The basic back cover with its snap hooks as one solid, CASE-012 frame (`python3 case/back-cover/cad/build.py`) |
 | `t1-speaker-box.step` | The speaker box's body as one solid, CASE-012 frame (`python3 case/speaker-box/cad/build.py`) |
 

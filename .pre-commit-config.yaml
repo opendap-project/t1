@@ -60,7 +60,7 @@ repos:
         entry: python3 -m unittest discover -s case/core/cad/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(case/core/|case/speaker-box/|case/back-cover/)
+        files: ^(case/core/|case/speaker-box/|case/back-cover/|case/pocket-floor/)
       - id: case-speaker-box-tests
         name: case speaker box planner and checks tests (unittest)
         entry: python3 -m unittest discover -s case/speaker-box/cad/tests -p 'test_*.py'
@@ -73,6 +73,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/speaker-box/|case/core/core\.toml$|board/hardware/speaker-module/module\.toml$)
+      - id: case-pocket-floor-tests
+        name: case pocket floor split tests (unittest)
+        entry: python3 -m unittest discover -s case/pocket-floor/cad/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^(case/pocket-floor/|case/core/|case/back-cover/|case/speaker-box/)
+      - id: case-pocket-floor-checks-current
+        name: case pocket floor checks current (build.py --check)
+        entry: python3 case/pocket-floor/cad/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(case/pocket-floor/|case/core/|case/back-cover/cover\.toml$|board/export/t1-main-board\.facts\.json$|product/records/envelope\.toml$)
       - id: case-back-cover-tests
         name: case back cover planner and checks tests (unittest)
         entry: python3 -m unittest discover -s case/back-cover/cad/tests -p 'test_*.py'
@@ -92,7 +104,7 @@ repos:
         entry: python3 case/core/cad/build.py --check
         language: system
         pass_filenames: false
-        files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+        files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|case/pocket-floor/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-export-valid
         name: case export follows the component export contract (odw component validate)
         entry: odw component validate case/export
@@ -166,6 +178,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/studies/thermal/rk809-ep/
+      - id: board-thermal-device-tests
+        name: whole-device thermal model tests (unittest)
+        entry: sh -c 'cd board/studies/thermal/device && python3 -m unittest discover -s tests -p "test_*.py"'
+        language: system
+        pass_filenames: false
+        files: ^(board/studies/thermal/device/|product/records/envelope\.toml$|case/core/core\.toml$|board/component\.toml$)
+      - id: case-pocket-floor-study-tests
+        name: pocket floor material study tests (unittest)
+        entry: sh -c 'cd case/studies/pocket-floor && python3 -m unittest discover -s tests -p "test_*.py"'
+        language: system
+        pass_filenames: false
+        files: ^(case/studies/pocket-floor/|board/studies/thermal/device/)
       - id: board-pcb-tests
         name: main board PCB build tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/main-board/pcb/tests -p 'test_*.py'

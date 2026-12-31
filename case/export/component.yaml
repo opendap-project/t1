@@ -12,6 +12,8 @@ files:
     domain: mechanics
   - path: t1-back-cover.step
     domain: mechanics
+  - path: t1-pocket-floor.step
+    domain: mechanics
 mechanics:
-  mass_g: 12.2
-  center_of_gravity_mm: [0.275, 1.115, 0.415]
+  mass_g: 10.6
+  center_of_gravity_mm: [0.457, 0.419, 0.193]

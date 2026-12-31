@@ -1,0 +1,70 @@
+# The T1's whole-device steady-state thermal model (README): the values the network reads that are not geometry from
+# the envelope record and the case core. Each value has its source and status; UNVERIFIED values are the model's
+# open inputs, to be replaced by measurement (evaluation v5-08) or the parts' data.
+
+[ambient]
+t_c = 25.0
+source = "evaluation v5-08 (surface temperatures at 25 C)"
+
+# IEC 62368-1 TS1, accessible parts touched for more than 1 min: 48 C for metal and for plastic (UL Japan technical
+# brief "Touch temperature", Table 42 of IEC 62368-1 abridged). The standard itself was not read; later editions'
+# rows for parts held for hours are UNVERIFIED and may be lower.
+[limit]
+ts1_c = 48.0
+ts1_source = "IEC 62368-1 TS1 > 1 min, plastic and metal, 48 C (UL Japan technical brief on touch temperature, Table 42, abridged); later editions UNVERIFIED"
+margin_c = 3.0
+margin_note = "method choice: the model's nodes are face averages; a hot spot on a face sits above its node"
+
+[geometry]
+board_thickness_mm = 1.046
+board_thickness_source = "case core spec §7 (the board's 1.046 mm against the 1.2 mm layer)"
+wall_mm = 1.2
+wall_source = "CB-02"
+board_clearance_mm = 0.5
+board_clearance_source = "CB-03"
+display_stack_mm = 6.4
+display_stack_source = "envelope: lens and OCA 0.9 + display module 5.5"
+foam_mm = 0.5
+foam_status = "UNVERIFIED: the back cover's foam preload pad (board ADR 0020 item 2) has no thickness yet"
+floor_mm = 0.3
+floor_source = "case ADR 0007: the pocket floor an aluminium sheet 0.3 mm (its liner counted in the board-floor gap's layer)"
+floor_contact_gap_mm = 0.1
+floor_contact_gap_status = "UNVERIFIED: the pack against the pocket floor, an air film for their flatness"
+
+[material]
+pc_k_w_mk = 0.20
+pc_source = "UNVERIFIED: typical unfilled polycarbonate; the grade's data sheet replaces it"
+floor_k_w_mk = 138
+floor_k_status = "UNVERIFIED: typical aluminium 5052-H32 (case ADR 0007)"
+display_k_w_mk = 0.5
+display_status = "UNVERIFIED: the display stack (glass, OCA, LCD cell, backlight films) as one effective through-thickness value"
+foam_k_w_mk = 0.04
+foam_status = "UNVERIFIED: typical closed-cell polyolefin foam"
+emissivity = 0.9
+emissivity_status = "UNVERIFIED: typical for PC, glass and solder mask"
+
+# Where the heat goes in each scenario (W), by node: "board" (every part on the main board), "battery" (the pack's
+# own loss and its contacts), "display" (backlight, panel and touch). Each source names its basis.
+[[scenario]]
+id = "playback-screen-off"
+label = "Playback, screen off, single-ended output (power tree §4.9, upper estimate)"
+board = 1.36
+battery = 0.0
+display = 0.0
+basis = "power tree §4.9: 0.92-1.36 W from the battery (est., UNVERIFIED)"
+
+[[scenario]]
+id = "playback-screen-on"
+label = "Playback, screen on at 200 nit, balanced output"
+board = 1.77
+battery = 0.0
+display = 0.30
+basis = "power tree §4.9: 1.36 W + 0.21 W balanced output + 0.2 W GPU and VOP (est.); 0.25 W backlight + 0.05 W panel and touch (est.)"
+
+[[scenario]]
+id = "t1-083"
+label = "T1-083 worst case: 15 W charging, full-scale headphone output, a HAT at its full budget, Wi-Fi transmitting, screen on"
+board = 7.65
+battery = 0.0
+display = 0.30
+basis = "losses inside the body only (power the HAT and the headphones dissipate is outside it): TPS2121 0.28 W (1.67 A at 9 V, 100 mohm maximum, SLVSEA3F §7.5); charger 0.60 W at 15 W (about 96 % at VBUS 9 V, 2S, 1.5 MHz, 1.8 A: SLUSDV2C Figure 6-4, typical, read from the curve); HAT path 0.69 W (5.1 V buck 0.6 W at its 8.16 W budget, power tree §9 item 15, est.; eFuse 0.09 W, §4.6); headphone stage 3.5 W of amplifier, LDO and converter losses at the full-scale sine (§4.1, est.); Wi-Fi 1.49 W (AVDD33 240 mA x 3.3 V + AVDD18 0.39 A x 1.8 V, typical transmit, all counted as heat); SoC, memory and PMIC 0.8 W and pre-regulator 0.11 W (§4.9 upper); audio support 0.18 W (§4.9); battery 0 W (15 W in against about 15 W of demand: the pack neither charges nor discharges); screen 0.3 W"

@@ -1,0 +1,30 @@
+# The T1's pocket floor (case ADR 0007): an aluminium sheet with a polyimide liner on its board face, across the
+# cavity over the pocket's y range (CB-04), its liner's face at the envelope layer's front face (z 2.1). The case
+# core builds the ledges it rests on and the ribs that hold what used to stand on the PC floor; this plan cuts the
+# sheet's holes from the core's own features. Frame: CASE-012, mm.
+
+[sources]
+study = "case/studies/pocket-floor (the matrix and the decision)"
+
+[sheet]
+material = "aluminium 5052-H32"
+thickness_mm = 0.3
+material_status = "decided (case ADR 0007); its values typical, UNVERIFIED until the supplier's sheet"
+edge_clearance_mm = 0.1      # to the walls' inner faces
+hole_clearance_mm = 0.2      # around every core feature that passes through it (overmoulded at high scale)
+contact_clearance_mm = 0.5
+min_web_mm = 0.6           # a cut nearer the sheet's edge than this runs through it (about twice the thickness)   # metal to the battery contacts and the pack's pads at the contact window
+contacts = ["J701", "J702", "J703", "J704", "J705", "J706"]
+contacts_source = "core.toml [floor] battery_contacts (PCB-Z-01, PCB-L-05)"
+
+[liner]
+thickness_mm = 0.05
+material = "polyimide film, adhesive-backed, wrapped over the contact window's edge"
+status = "UNVERIFIED: typical film; chosen with the sheet"
+
+# The sheet rests on a ledge along each side wall; the datum pillars, which stood on the PC floor, get a rib to
+# their nearest side wall instead.
+[core]
+ledge_width_mm = 0.8
+ledge_depth_mm = 0.6
+pillar_rib_mm = 1.2

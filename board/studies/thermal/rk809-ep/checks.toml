@@ -4,7 +4,7 @@ version = 1
 
 [[check]]
 id = "rk809-tj-margin"
-description = "RK809 at 2 W, board as placed: junction at least 10 C under 125 C (internal air 60 C, UNVERIFIED)"
+description = "RK809 at 2 W, board as placed: junction at least 10 C under 125 C (internal air 60 C, bounded by the device model)"
 command = ["python3", "run.py", "--json"]
 pattern = '"case": "board", .*"margin_c": ([-+0-9.eE]+)'
 reduce = "all"

@@ -1,0 +1,408 @@
+# The T1's experience budgets (T1-048): the source of every table in product/docs/specs/experience-budgets.md,
+# rendered and checked by product/records/records.py (RFC 0024). The prose stays in the spec.
+#
+# [[metric]]: `ideal`, `warning` and `hard` are the limits as the spec writes them. `measure` repeats them as
+# numbers where each is a plain comparison with one unit: `better` is "lower" (≤ ideal, > warning, > hard) or
+# "higher" (≥ ideal, < warning, < hard). `course` names a radio row's course. Ids are never renumbered.
+
+schema = "opendap.experience-budgets/v1"
+spec = "product/docs/specs/experience-budgets.md"
+# The spec's status: the structure is confirmed (T1-048); every value is a proposal to confirm and calibrate on
+# the first prototype.
+status = "draft"
+values = "proposal"
+
+[[section]]
+id = "startup"
+title = "Start-up and responsiveness"
+
+[[metric]]
+id = "startup.cold-boot-to-first-sound"
+section = "startup"
+metric = "Cold boot to first sound (resume last track)"
+ideal = "≤ 10 s"
+warning = "> 15 s"
+hard = "> 25 s"
+basis = "Proposal; time to first track is a moment of truth"
+measure = { unit = "s", better = "lower", ideal = 10, warning = 15, hard = 25 }
+
+[[metric]]
+id = "startup.screen-on-to-interactive"
+section = "startup"
+metric = "Screen on (from off) to interactive"
+ideal = "≤ 150 ms"
+warning = "> 300 ms"
+hard = "> 600 ms"
+basis = "Proposal"
+measure = { unit = "ms", better = "lower", ideal = 150, warning = 300, hard = 600 }
+
+[[metric]]
+id = "startup.button-to-action"
+section = "startup"
+metric = "Button press to action (play, pause, volume)"
+ideal = "≤ 50 ms"
+warning = "> 100 ms"
+hard = "> 200 ms"
+basis = "Proposal; about 100 ms is where delay becomes noticeable"
+measure = { unit = "ms", better = "lower", ideal = 50, warning = 100, hard = 200 }
+
+[[metric]]
+id = "startup.touch-to-visual"
+section = "startup"
+metric = "Touch to visual response"
+ideal = "≤ 50 ms"
+warning = "> 100 ms"
+hard = "> 150 ms"
+basis = "Proposal"
+measure = { unit = "ms", better = "lower", ideal = 50, warning = 100, hard = 150 }
+
+[[metric]]
+id = "startup.ui-frame-rate"
+section = "startup"
+metric = "UI frame rate (scrolling, transitions, animations), under any background load"
+ideal = "60 fps (display refresh)"
+warning = "< 55 fps, or any dropped-frame burst"
+hard = "< 50 fps"
+basis = "T1-056, SYS-036"
+
+[[metric]]
+id = "startup.track-change-gap"
+section = "startup"
+metric = "Track change gap (same format)"
+ideal = "0 samples"
+warning = "—"
+hard = "> 0 samples"
+basis = "Gapless is exact or it fails"
+
+[[metric]]
+id = "startup.volume-to-audible"
+section = "startup"
+metric = "Volume input to audible change"
+ideal = "≤ 20 ms"
+warning = "> 50 ms"
+hard = "> 100 ms"
+basis = "T1-057, SYS-037: volume set in the DAC register (proposal)"
+measure = { unit = "ms", better = "lower", ideal = 20, warning = 50, hard = 100 }
+
+[[metric]]
+id = "startup.play-to-first-sound"
+section = "startup"
+metric = "Play or resume input to first sound"
+ideal = "≤ 100 ms"
+warning = "> 200 ms"
+hard = "> 400 ms"
+basis = "T1-057 (proposal)"
+measure = { unit = "ms", better = "lower", ideal = 100, warning = 200, hard = 400 }
+
+[[metric]]
+id = "startup.pause-to-silence"
+section = "startup"
+metric = "Pause input to silence"
+ideal = "≤ 50 ms"
+warning = "> 100 ms"
+hard = "> 200 ms"
+basis = "T1-057, SYS-037 (proposal)"
+measure = { unit = "ms", better = "lower", ideal = 50, warning = 100, hard = 200 }
+
+[[metric]]
+id = "startup.seek-to-new-audio"
+section = "startup"
+metric = "Seek or track skip to new audio"
+ideal = "≤ 150 ms"
+warning = "> 300 ms"
+hard = "> 600 ms"
+basis = "T1-057, SYS-037 (proposal)"
+measure = { unit = "ms", better = "lower", ideal = 150, warning = 300, hard = 600 }
+
+[[metric]]
+id = "startup.interface-state"
+section = "startup"
+metric = "Interface state vs device state"
+ideal = "always equal"
+warning = "any visible mismatch"
+hard = "any mismatch that persists"
+basis = "T1-057"
+
+
+[[section]]
+id = "library"
+title = "Library scale"
+
+[[metric]]
+id = "library.library-size"
+section = "library"
+metric = "Library size handled without degradation"
+ideal = "no fixed limit, tested at 1,000,000 tracks"
+warning = "tested below 500,000"
+hard = "any fixed cap, or tested below 200,000"
+basis = "T1-046"
+
+[[metric]]
+id = "library.open-view"
+section = "library"
+metric = "Open a list or view (any library size)"
+ideal = "≤ 200 ms"
+warning = "> 400 ms"
+hard = "> 1 s"
+basis = "Proposal; SYS-033"
+
+[[metric]]
+id = "library.search-results"
+section = "library"
+metric = "Search results (500,000 tracks)"
+ideal = "≤ 100 ms"
+warning = "> 300 ms"
+hard = "> 1 s"
+basis = "Proposal"
+
+[[metric]]
+id = "library.incremental-rescan"
+section = "library"
+metric = "Incremental rescan after adding 1,000 files"
+ideal = "≤ 10 s, in the background"
+warning = "> 30 s"
+hard = "blocks playback or the UI"
+basis = "Proposal; LB requirements"
+
+[[metric]]
+id = "library.library-start-up-cost"
+section = "library"
+metric = "Start-up cost of the library (any size)"
+ideal = "none (no rebuild at boot)"
+warning = "> 1 s"
+hard = "> 5 s"
+basis = "T1-047: no database rebuild at power-on"
+
+
+[[section]]
+id = "audio"
+title = "Audio output"
+
+[[metric]]
+id = "audio.output-impedance"
+section = "audio"
+metric = "Output impedance"
+ideal = "≤ 0.5 Ω"
+warning = "> 1 Ω"
+hard = "> 2 Ω"
+basis = "Proposal; one-eighth of a 16 Ω IEM is 2 Ω"
+measure = { unit = "Ω", better = "lower", ideal = 0.5, warning = 1, hard = 2 }
+
+[[metric]]
+id = "audio.volume-step"
+section = "audio"
+metric = "Volume step"
+ideal = "≤ 0.5 dB"
+warning = "> 1 dB"
+hard = "> 2 dB"
+basis = "DAC volume resolution"
+measure = { unit = "dB", better = "lower", ideal = 0.5, warning = 1, hard = 2 }
+
+[[metric]]
+id = "audio.channel-balance"
+section = "audio"
+metric = "Channel balance at low volume"
+ideal = "≤ 0.1 dB"
+warning = "> 0.3 dB"
+hard = "> 1 dB"
+basis = "Proposal; volume in the DAC"
+measure = { unit = "dB", better = "lower", ideal = 0.1, warning = 0.3, hard = 1 }
+
+[[metric]]
+id = "audio.pops-and-clicks"
+section = "audio"
+metric = "Audible pops and clicks at any transition"
+ideal = "none"
+warning = "—"
+hard = "any"
+basis = "Proposal"
+
+[[metric]]
+id = "audio.bit-perfect"
+section = "audio"
+metric = "Bit-perfect on every declared path"
+ideal = "100 %"
+warning = "—"
+hard = "any failure"
+basis = "OS-020"
+
+
+[[section]]
+id = "power"
+title = "Power"
+
+[[metric]]
+id = "power.playback-autonomy"
+section = "power"
+metric = "Playback autonomy (core session)"
+ideal = "> 12 h"
+warning = "< 8 h"
+hard = "< 6 h"
+basis = "T1-039"
+
+[[metric]]
+id = "power.standby-drain"
+section = "power"
+metric = "Standby drain"
+ideal = "≤ 1 % per day"
+warning = "> 3 % per day"
+hard = "> 5 % per day"
+basis = "Proposal"
+measure = { unit = "% per day", better = "lower", ideal = 1, warning = 3, hard = 5 }
+
+
+[[section]]
+id = "radio"
+title = "Radio"
+
+[[metric]]
+id = "radio.bt-body"
+section = "radio"
+metric = "Bluetooth audio on the body: T1 in a front, then back, trouser pocket, reference headphones worn, 30 min each, LDAC 990 kb/s held (BODY)"
+course = "BODY"
+ideal = "0 dropouts"
+warning = "any dropout"
+hard = "> 3 dropouts in 30 min"
+basis = "Proposal; a phone in a pocket swings 15–20 dB with body orientation"
+
+[[metric]]
+id = "radio.bt-range-ldac-990"
+section = "radio"
+metric = "Bluetooth range, line of sight, LDAC 990 kb/s held, no dropout (LOS)"
+course = "LOS"
+ideal = "≥ 15 m"
+warning = "< 10 m"
+hard = "< 5 m"
+basis = "Proposal; LDAC 990 and 660 kb/s need about −60 dBm at the headphones"
+measure = { unit = "m", better = "higher", ideal = 15, warning = 10, hard = 5 }
+
+[[metric]]
+id = "radio.bt-range-ldac-adaptive"
+section = "radio"
+metric = "Bluetooth range, line of sight, LDAC adaptive, no dropout (LOS)"
+course = "LOS"
+ideal = "≥ 40 m"
+warning = "< 25 m"
+hard = "< 15 m"
+basis = "Proposal; 330 kb/s holds to about −80 dBm"
+measure = { unit = "m", better = "higher", ideal = 40, warning = 25, hard = 15 }
+
+[[metric]]
+id = "radio.bt-range-one-wall"
+section = "radio"
+metric = "Bluetooth range through one interior wall, LDAC adaptive, no dropout (W1)"
+course = "W1"
+ideal = "≥ 20 m"
+warning = "< 12 m"
+hard = "< 8 m"
+basis = "Proposal; wall loss measured and recorded"
+measure = { unit = "m", better = "higher", ideal = 20, warning = 12, hard = 8 }
+
+[[metric]]
+id = "radio.bt-range-two-walls"
+section = "radio"
+metric = "Bluetooth range through two interior walls, LDAC adaptive, no dropout (W2)"
+course = "W2"
+ideal = "≥ 12 m"
+warning = "< 8 m"
+hard = "< 5 m"
+basis = "Proposal; wall losses measured and recorded"
+measure = { unit = "m", better = "higher", ideal = 12, warning = 8, hard = 5 }
+
+[[metric]]
+id = "radio.bt-wifi-coexistence"
+section = "radio"
+metric = "Bluetooth audio with Wi-Fi streaming 20 Mb/s on the same T1, LDAC 990 kb/s, 3 m, 60 min, Wi-Fi on 2.4 then 5 GHz (COEX)"
+course = "COEX"
+ideal = "0 dropouts"
+warning = "—"
+hard = "any dropout"
+basis = "Board ADR 0018 coexistence gate"
+
+[[metric]]
+id = "radio.wifi-downlink-1m"
+section = "radio"
+metric = "Wi-Fi TCP downlink, 5 GHz 80 MHz, 1 m line of sight"
+ideal = "≥ 350 Mb/s"
+warning = "< 250 Mb/s"
+hard = "< 150 Mb/s"
+basis = "Murata: 384 Mb/s TCP at about 0.9 m (E2B-09-1413 Table 25); SDIO 3.0 bound"
+measure = { unit = "Mb/s", better = "higher", ideal = 350, warning = 250, hard = 150 }
+
+[[metric]]
+id = "radio.wifi-downlink-one-wall"
+section = "radio"
+metric = "Wi-Fi TCP downlink, 10 m through one wall (W1)"
+course = "W1"
+ideal = "≥ 200 Mb/s"
+warning = "< 120 Mb/s"
+hard = "< 60 Mb/s"
+basis = "Proposal"
+measure = { unit = "Mb/s", better = "higher", ideal = 200, warning = 120, hard = 60 }
+
+[[metric]]
+id = "radio.wifi-downlink-two-walls"
+section = "radio"
+metric = "Wi-Fi TCP downlink, 15 m through two walls (W2)"
+course = "W2"
+ideal = "≥ 100 Mb/s"
+warning = "< 50 Mb/s"
+hard = "< 25 Mb/s"
+basis = "Proposal; 2×2 phones carry 150–160 Mb/s at 15 m through walls (reference, not target)"
+measure = { unit = "Mb/s", better = "higher", ideal = 100, warning = 50, hard = 25 }
+
+[[metric]]
+id = "radio.wifi-range-20mbps"
+section = "radio"
+metric = "Range with sustained TCP ≥ 20 Mb/s, two-wall course extended (W2)"
+course = "W2"
+ideal = "≥ 25 m"
+warning = "< 18 m"
+hard = "< 12 m"
+basis = "Proposal; lossless hi-res streaming with margin"
+measure = { unit = "m", better = "higher", ideal = 25, warning = 18, hard = 12 }
+
+[[metric]]
+id = "radio.bt-latency-a2dp"
+section = "radio"
+metric = "Bluetooth audio latency, A2DP (SBC, AAC, LDAC), reference headphones"
+ideal = "≤ 150 ms"
+warning = "> 200 ms"
+hard = "> 300 ms"
+basis = "Android phones average 308–369 ms by codec (SoundGuys)"
+measure = { unit = "ms", better = "lower", ideal = 150, warning = 200, hard = 300 }
+
+[[metric]]
+id = "radio.bt-latency-le-audio"
+section = "radio"
+metric = "Bluetooth audio latency, LE Audio (LC3), when supported"
+ideal = "≤ 60 ms"
+warning = "> 100 ms"
+hard = "> 150 ms"
+basis = "Proposal"
+measure = { unit = "ms", better = "lower", ideal = 60, warning = 100, hard = 150 }
+
+[[metric]]
+id = "radio.wifi-round-trip"
+section = "radio"
+metric = "Wi-Fi round trip to the access point under load, 99th percentile"
+ideal = "≤ 20 ms"
+warning = "> 50 ms"
+hard = "> 150 ms"
+basis = "Proposal"
+measure = { unit = "ms", better = "lower", ideal = 20, warning = 50, hard = 150 }
+
+
+[[section]]
+id = "endurance"
+title = "Endurance"
+
+[[metric]]
+id = "endurance.resources-72h"
+section = "endurance"
+metric = "Memory, file descriptors and response times over 72 h of use"
+ideal = "flat"
+warning = "any upward trend"
+hard = "growth that would exhaust a resource in 30 days"
+basis = "T1-047, SYS-034, TK-017"
+

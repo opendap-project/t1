@@ -178,7 +178,7 @@ repos:
         language: python
         additional_dependencies: ["jsonschema==4.23.0"]
         pass_filenames: false
-        files: ^product/(records/|docs/specs/(experience-budgets|controls-and-status-led|case-board-interface)\.md$|docs/reference/records\.md$)
+        files: ^product/(records/|export/|docs/specs/(experience-budgets|controls-and-status-led|case-board-interface)\.md$|docs/reference/records\.md$)
       - id: touch-blocks-valid
         name: touch faceplate block records valid (odw variant catalog --check)
         entry: odw variant catalog faceplates/touch/blocks --check

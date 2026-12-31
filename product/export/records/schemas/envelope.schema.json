@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/product/records/schemas/envelope.schema.json",
+  "title": "opendap.envelope/v1: a device's body envelope, case walls and thickness stack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "spec", "status", "body", "case", "layer"],
+  "properties": {
+    "schema": {
+      "const": "opendap.envelope/v1",
+      "description": "The record's schema and its version."
+    },
+    "spec": {
+      "type": "string",
+      "pattern": "^product/docs/specs/[a-z0-9-]+\\.md$",
+      "description": "The spec whose stack table is rendered from this record."
+    },
+    "status": {
+      "enum": ["draft", "accepted"],
+      "description": "The spec's status."
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_mm", "height_mm", "thickness_mm", "source"],
+      "description": "The body's outer dimensions.",
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Width (x), mm."},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Height (y), mm."},
+        "thickness_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Thickness (z), mm."},
+        "source": {"type": "string", "minLength": 1, "description": "The requirement or decision the values come from."}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wall_mm", "source"],
+      "description": "What the case takes from the body's outline.",
+      "properties": {
+        "wall_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Wall thickness on every side, mm."},
+        "source": {"type": "string", "minLength": 1, "description": "The decision the value comes from."}
+      }
+    },
+    "layer": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The thickness stack, front (faceplate side) to back; the layers add up to the body's thickness.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "layer", "thickness_mm", "source"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable id, never renumbered."},
+          "layer": {"type": "string", "minLength": 1, "description": "The layer, as the spec's table names it."},
+          "thickness_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Thickness, mm."},
+          "source": {"type": "string", "minLength": 1, "description": "The decision the value comes from."}
+        }
+      }
+    }
+  }
+}

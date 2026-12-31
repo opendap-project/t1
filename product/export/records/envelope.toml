@@ -1,0 +1,77 @@
+# The T1 body envelope and its thickness stack: the dimensions the case, the board, the faceplates and every tool that
+# fits something into the body read. The source of the stack table in product/docs/specs/case-board-interface.md §1.1,
+# rendered and checked by product/records/records.py (RFC 0024's record pattern). The decisions stay in their ADRs.
+#
+# Each value cites the decision it comes from; the check requires the layers to add up to the body's thickness and the
+# body's dimensions to appear in the spec's text. Ids are never renumbered.
+
+schema = "opendap.envelope/v1"
+spec = "product/docs/specs/case-board-interface.md"
+status = "draft"
+
+# T1-031 maximum, ADR 0006 item 1; excludes the side buttons and add-on HATs (T1-031).
+[body]
+width_mm = 62.5
+height_mm = 95.0
+thickness_mm = 25.0
+source = "T1-031; ADR 0006 item 1"
+
+# Board ADR 0025 item 1: walls on all four sides (case-board interface CB-02).
+[case]
+wall_mm = 1.2
+source = "board ADR 0025 item 1"
+
+# The thickness stack, front (faceplate) to back: board ADR 0025 item 2, which keeps board ADR 0016's stack.
+[[layer]]
+id = "lens-oca"
+layer = "Lens and OCA"
+thickness_mm = 0.9
+source = "board ADR 0025 item 2"
+
+[[layer]]
+id = "display"
+layer = "Display module"
+thickness_mm = 5.5
+source = "board ADR 0025 item 2"
+
+[[layer]]
+id = "display-gap"
+layer = "Display-to-board gap"
+thickness_mm = 1.3
+source = "board ADR 0025 item 2 (PCB-Z-03: parts up to 1.0 mm)"
+
+[[layer]]
+id = "board"
+layer = "Main board"
+thickness_mm = 1.2
+source = "board ADR 0025 item 2 (PCB-S-01: at most 1.2 mm)"
+
+[[layer]]
+id = "back-components"
+layer = "Back components under the pocket"
+thickness_mm = 1.5
+source = "board ADR 0025 item 2 (PCB-Z-01)"
+
+[[layer]]
+id = "pocket-floor"
+layer = "Pocket floor"
+thickness_mm = 0.4
+source = "board ADR 0025 item 2"
+
+[[layer]]
+id = "battery"
+layer = "Battery layer"
+thickness_mm = 12.3
+source = "board ADR 0025 item 2; board ADR 0014 pack"
+
+[[layer]]
+id = "back-cover"
+layer = "Back cover"
+thickness_mm = 1.5
+source = "board ADR 0025 item 2"
+
+[[layer]]
+id = "hat-features"
+layer = "HAT case features"
+thickness_mm = 0.4
+source = "board ADR 0025 item 2"

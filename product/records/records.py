@@ -15,6 +15,9 @@ The records, each validated by its schema in product/records/schemas/:
 - envelope.toml (opendap.envelope/v1): the body envelope, case walls and thickness stack, the stack table of
   product/docs/specs/case-board-interface.md.
 
+The export, product/export/ (export.py): the records and their schemas, with component.yaml listing them in the
+component export contract's records domain; render writes it and check fails while it differs.
+
 A generated table sits between `<!-- BEGIN GENERATED product/records/records.py <record>:<block> -->` and
 `<!-- END GENERATED -->` (RFC 0018 §4); the text outside the markers stays hand-written. The whole reference of both
 schemas is generated into product/docs/reference/records.md.
@@ -27,6 +30,9 @@ import pathlib
 import re
 import sys
 import tomllib
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import export  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TOOL = "product/records/records.py"
@@ -317,10 +323,14 @@ def run(mode, root=ROOT):
     want = reference(sch)
     if not ref.exists() or ref.read_text(encoding="utf-8") != want:
         stale.append((ref, want))
+    stale += [(p, d) for p, d in export.stale(root)]
     if mode == "render":
         for path, text in stale:
+            if text is None:
+                path.unlink()
+                continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
+            path.write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
         return 0
     for path, _ in stale:
         print(f"{path.relative_to(root)}: not current; run {FIX}", file=sys.stderr)

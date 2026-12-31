@@ -10,6 +10,8 @@ The facts of the product specs that other components read, kept as data ([RFC 00
 
 The schemas are in `schemas/`, with good and bad fixtures in `tests/fixtures/`. Every key is described in the generated [reference](../docs/reference/records.md). Ids are never renumbered.
 
+Other repositories read the records from the product's export, [`../export/`](../export/), at a tagged t1 release: never from this folder.
+
 ## Tool
 
 ```sh

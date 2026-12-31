@@ -20,7 +20,11 @@ FILES = ("product/records/experience-budgets.toml", "product/records/controls-an
          "product/records/schemas/controls-and-status-led.schema.json",
          "product/records/envelope.toml", "product/records/schemas/envelope.schema.json",
          "product/docs/specs/experience-budgets.md", "product/docs/specs/controls-and-status-led.md",
-         "product/docs/specs/case-board-interface.md", "product/docs/reference/records.md")
+         "product/docs/specs/case-board-interface.md", "product/docs/reference/records.md",
+         # The export, generated from the records (export.py)
+         "product/export/component.yaml",
+         *(f"product/export/records/{n}.toml" for n in records.NAMES),
+         *(f"product/export/records/schemas/{n}.schema.json" for n in records.NAMES))
 CHECKS = {"experience-budgets": records.budget_errors, "controls-and-status-led": records.controls_errors,
           "envelope": records.envelope_errors}
 

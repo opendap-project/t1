@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/product/records/schemas/experience-budgets.schema.json",
+  "title": "opendap.experience-budgets/v1: a device's experience budgets, each metric with its ideal, warning and hard limit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "spec",
+    "status",
+    "values",
+    "section",
+    "metric"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opendap.experience-budgets/v1",
+      "description": "The record's schema and its version."
+    },
+    "spec": {
+      "type": "string",
+      "pattern": "^product/docs/specs/[a-z0-9-]+\\.md$",
+      "description": "The spec whose tables are rendered from this record."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "accepted"
+      ],
+      "description": "The spec's status."
+    },
+    "values": {
+      "enum": [
+        "proposal",
+        "confirmed"
+      ],
+      "description": "Whether the values are proposals or confirmed."
+    },
+    "section": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The spec's sections, in order; each renders one table.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Stable section id."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The spec's heading."
+          }
+        }
+      }
+    },
+    "metric": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per metric, in table order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "section",
+          "metric",
+          "ideal",
+          "warning",
+          "hard",
+          "basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Stable id, `<section>.<name>`; never renumbered."
+          },
+          "section": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The id of the section it belongs to."
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What is measured, as the spec writes it."
+          },
+          "course": {
+            "enum": [
+              "LOS",
+              "W1",
+              "W2",
+              "BODY",
+              "COEX"
+            ],
+            "description": "The radio course the row names (experience budgets, Radio)."
+          },
+          "ideal": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The target, as the spec writes it."
+          },
+          "warning": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Investigate before release, as the spec writes it; `—` where none."
+          },
+          "hard": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The release does not ship, as the spec writes it."
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Requirement ids and sources, or `Proposal`."
+          },
+          "measure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "unit",
+              "better",
+              "ideal",
+              "warning",
+              "hard"
+            ],
+            "description": "The three limits as numbers, where each is a plain comparison with one unit.",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "better": {
+                "enum": [
+                  "lower",
+                  "higher"
+                ]
+              },
+              "ideal": {
+                "type": "number"
+              },
+              "warning": {
+                "type": "number"
+              },
+              "hard": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

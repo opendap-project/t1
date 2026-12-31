@@ -2743,7 +2743,7 @@
   (property "Reference" "D2801" (at 129.54 73.66 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "PMEG2010AEH" (at 129.54 71.12 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "T1_Main_Board:D_SOD-123F" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH_PMEG2010AET.pdf" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH.pdf" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Schottky rectifier, 20 V, 1 A, SOD-123F" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Nexperia" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "MPN" "PMEG2010AEH" (at 133.35 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))

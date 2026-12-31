@@ -84,7 +84,7 @@ def draw_tpm(s, variants):
             "GPIO_00": None, "GPIO_01": None, "GPIO_02": None, "NCI": None, "NC": None, "I2C_PIRQ#": "TPM_PIRQ_N",
             "VDD": "TPM_VDD", "NCI/VDD": "TPM_VDD", "GND": "GND", "NCI/GND": "GND", "EP": "GND"}
     grp(f, lambda: ic_group(
-        s, "SLB9673 TPM 2.0 at I2C2 0x2E (BOM v1 line 122)", "infineon", "SLB9673XU20FW2613XTMA1", pins,
+        s, "SLB9673 TPM 2.0 at I2C2 0x2E (BOM v1 line 122)", "infineon", "SLB9673XU20FW2625XTMA1", pins,
         rows=[[("C_1u_0402", "TPM_VDD", "GND"), ("C_100n_0402", "TPM_VDD", "GND"),
                ("C_100n_0402", "TPM_VDD", "GND"), ("C_100n_0402", "TPM_VDD", "GND")],
               [("R_2k2", "TPM_VDD", "TPM_RST_N")]], pad_left=15.24, rows_dx=5.08))

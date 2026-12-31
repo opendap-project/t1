@@ -261,7 +261,7 @@ PARTS = {
                           Second_Source="Wurth 744373240047 (other land, 1.8 mm: bands only; BOM v1 line 106)",
                           src="compaction study (2026-10-27): TPS62827 and TPS62826 inductor at 1.5 mm; Document 1660-1"),
     "D_PMEG2010AEH": dict(kind="D", value="PMEG2010AEH", Footprint="Diode_SMD:D_SOD-123F",
-                          Datasheet="https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH_PMEG2010AET.pdf",
+                          Datasheet="https://assets.nexperia.com/documents/data-sheet/PMEG2010AEH.pdf",
                           Description="Schottky rectifier, 20 V, 1 A, SOD-123F", Manufacturer="Nexperia",
                           MPN="PMEG2010AEH", spec="", Second_Source="onsemi MBRM120LT1G (BOM v1 line 24)",
                           Manufacturer_2="onsemi", MPN_2="MBRM120LT1G", src="TPS65131 boost rectifier (BOM v1 line 24)"),

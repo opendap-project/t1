@@ -33,9 +33,9 @@ This spec covers the cable: conductors, stack-up, geometry, stiffeners, bend, fa
 
 | Item | Value | Source |
 |---|---|---|
-| Part on the cable, both ends | Hirose **DF40C-50DP-0.4V(51)** header, 50 positions, 0.4 mm pitch, 11.52 × 2.97 mm, 1.14 mm high | Catalog p. 10; Hirose recommends the header on the FPC, as the receptacle "may peel away" from an FPC without enough rigidity (catalog p. 19) |
-| Mating part on the board and on the device-side piece | DF40C-50DS-0.4V(51) receptacle, 12.6 × 3.38 mm, 1.45 ± 0.15 mm high | BOM line 66; catalog p. 4 |
-| Stack height | 1.5 mm (DS + DP) | Catalog p. 3 |
+| Part on the cable, both ends | Hirose **DF40C-50DP-0.4V(51)** header, 50 positions, 0.4 mm pitch, 11.52 × 2.97 mm, 1.14 mm high | Catalog Jan. 2025 p. 14; Hirose recommends the header on the FPC: with a receptacle on a less rigid FPC "there is a risk that contact will fall out" (catalog p. 24) |
+| Mating part on the board and on the device-side piece | DF40C-50DS-0.4V(51) receptacle, 12.6 × 3.38 mm, 1.45 ± 0.15 mm high | BOM line 66; catalog Jan. 2025 p. 8 |
+| Stack height | 1.5 mm (DS + DP) | Catalog Jan. 2025 p. 4 |
 | Usable positions | 46: the four corner contacts are metal fittings | Catalog p. 10 note 3 |
 | Rating | 0.3 A per contact, 30 V; contact resistance ≤ 90 mΩ; 30 mating cycles | Catalog p. 2 |
 | Lock | Yes: the 10- to 50-position parts have the locking feature | Catalog p. 1, p. 10 note 2 |
@@ -191,7 +191,7 @@ Why 5 V only: the HAT `VBUS` input path is rated for 5 V.
 | HAT port controller, `CC` pins | `onsemi/FUSB302B01MPX` | 6.0 V absolute maximum | `onsemi/fusb302bmpx/datasheet` |
 | Input mux, HAT input | `texas-instruments/TPS2121RUXR` | turns the HAT input off above 5.60–6.31 V | `texas-instruments/tps2121ruxr/datasheet` |
 
-Contact margin (BRD-049): DF40 0.3 A per contact (Hirose DF40 catalog 2020, p. 2, `hirose/df40c-50ds-dp-0-4v/datasheet`), 15 contacts per power rail.
+Contact margin (BRD-049): DF40 0.3 A per contact (Hirose DF40 catalog Jan. 2025, p. 5, `hirose/df40c-50ds-dp-0-4v/datasheet`), 15 contacts per power rail.
 
 | Case | Current | Per contact | Of the rating | Limit |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ Contact margin (BRD-049): DF40 0.3 A per contact (Hirose DF40 catalog 2020, p. 2
 |---|---|---|---|
 | HFC-18 [Q0] | Material and thickness | Stainless steel 0.2 mm, under each DF40 header, on the opposite face | The fab offers 0.1–0.5 mm steel [P13]; FR-4 0.4 mm is the alternative where the case gives more height |
 | HFC-19 [Q0] | Extent | The header's land pattern and the fan-out zone (§5), plus ≥ 1.0 mm on every side (the layout sets it) | Hirose: flatness ≤ 0.02 mm under the connector (p. 16) and enough FPC rigidity (p. 19) |
-| HFC-20 [Q0] | Bond | Heat-cured adhesive rated for the DF40 reflow (peak 250 °C, two cycles, catalog p. 16); not the tapes the fab marks "not for reflow" | The fab [P13]; which adhesive the fab uses is **UNVERIFIED** (DFM) |
+| HFC-20 [Q0] | Bond | Heat-cured adhesive rated for the DF40 reflow (peak 250 °C, two cycles, catalog p. 21); not the tapes the fab marks "not for reflow" | The fab [P13]; which adhesive the fab uses is **UNVERIFIED** (DFM) |
 | HFC-21 [Q1] | Edges | Stiffener edges ≥ 1.0 mm from any bend zone; coverlay overlaps the stiffener edge | Strain relief |
 | HFC-22 [Q1] | Mating surface | The stiffener is the surface the case presses to keep the DF40 mated, on top of its lock (§15) | Catalog p. 16: hold the connector with the case if impact or the FPC's counterforce can unmate it |
 
@@ -252,7 +252,7 @@ Hat-standard ADR 0004 requires a coupon (pogo field, DF40 flat cable, HAT pads: 
 | C4 | C2 folded at the 4.2 mm and 2.8 mm radii, held as in the case | TDR across the fold; SDD21 | Change within the ± 10 % band | Q1 |
 | C5 | C2 under current: `VBUS` and `GND` at 4.5 A, then 3.0 A, in still air at 25 °C | Temperature rise of the body and at each DF40 (thermocouple or IR), four-wire drop | ≤ 10 °C at 4.5 A on the body; drop ≤ §9 figures | Q0 |
 | C6 | C2 with EMI film on both coverlays (only if Q2 pre-compliance asks for it) | As C2 | Impedance unchanged within ± 3 % | Q2 |
-| C7 | DF40 mating cycles on C2: 30 cycles (the catalog rating), contact resistance every 5 cycles | Four-wire per power position | ≤ 90 mΩ per contact (catalog p. 2) | Q1 |
+| C7 | DF40 mating cycles on C2: 30 cycles (the catalog rating), contact resistance every 5 cycles | Four-wire per power position | ≤ 90 mΩ per contact (catalog p. 5) | Q1 |
 
 Every cable is also tested as [product ADR 0008](../../../product/docs/adr/0008-flex-test-for-prototypes-and-first-runs.md) decides: the fab's flying-probe net test of every net, then at incoming inspection a continuity and isolation check of every net, mated to the C2 fixture boards and folded at the design radius.
 
@@ -265,7 +265,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 3. **Width** available along the route (≥ 22.7 mm needed).
 4. **Position and orientation** of the device-side piece's DF40 relative to the board's, which sets the face each cable end mates on.
 5. **Height above each mated DF40:** stack 1.5 mm + cable 0.28 mm + steel 0.2 mm + adhesive, about 2.0 mm, plus the retention part.
-6. **Retention:** a pad or bracket pressing each stiffener so the DF40 stays mated under drop and the cable's counterforce (catalog p. 16), on top of its lock; force from Hirose's data (**UNVERIFIED**).
+6. **Retention:** a pad or bracket pressing each stiffener so the DF40 stays mated under drop and the cable's counterforce (catalog p. 21), on top of its lock; force from Hirose's data (**UNVERIFIED**).
 7. **Keying** at both ends against a 180° mating.
 8. **Fixing** of the cable body so the folds stay static, clear of sharp edges, the battery and its contacts.
 9. **Keep-out** from the antennas and their feeds (PCB-R-06).
@@ -275,7 +275,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 ## 16. Open items
 
 1. DF40 contact numbering, and receptacle *n* mating header *n*: Hirose's drawing for approval (the HAT mount's `numbering`, RFC 0025).
-2. Hirose's FPC-rigidity data for the header on an FPC (catalog p. 19); stiffener thickness and the retention force follow it.
+2. Hirose's FPC-rigidity data for the header on an FPC (catalog p. 24); stiffener thickness and the retention force follow it.
 3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (§4); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
 4. The USB 3 Gen 1 channel budget through the full path, with the DF40 and the pogo field measured (C2, C3).
 5. Route, length and width from the case (§15).
@@ -311,7 +311,7 @@ The HFC rows by constraint category (the board's letters plus the flex letters F
 
 ## 20. Sources
 
-- Hirose Electric, DF40 Series catalog (libs parts manifest): pp. 1–4, 10, 16, 19.
+- Hirose Electric, DF40 Series catalog, edition of Jan. 2025 (libs parts manifest, `hirose/df40c-50ds-dp-0-4v/datasheet`): pp. 2, 3, 5, 8, 14, 21, 24. Earlier revisions of this spec cited the 2019 and 2020 editions; the values cited here are unchanged in the 2025 edition.
 - The fab, *Stack-up for FPC*, <https://www.pcbway.com/pcb_prototype/Stack_up_for_FPC.html>, fetched 2026-10-24; [P5], [P8], [P13] as cited in libs' `kicad/` `pcbway-*` rule sets (fetched 2026-10-22).
 - IPC-2221B, *Generic Standard on Printed Board Design*, conductor current-carrying design equation.
 - Hat-standard interface v2, ADR 0004 and its amendment; RFC 0014, RFC 0015.

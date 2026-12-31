@@ -170,12 +170,6 @@ Z" />
 <g style="fill:none; 
 stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
-<path d="M29.3450 23.7973
-L29.3450 23.4027
-" />
-<path d="M30.3550 23.7973
-L30.3550 23.4027
-" />
 <path d="M4.9950 48.7511
 L4.9950 48.5489
 " />
@@ -230,6 +224,12 @@ Z" />
 <g style="fill:none; 
 stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
+<path d="M30.3027 23.8450
+L30.6973 23.8450
+" />
+<path d="M30.3027 24.8550
+L30.6973 24.8550
+" />
 <path d="M9.7950 46.4011
 L9.7950 46.1989
 " />
@@ -881,6 +881,12 @@ L28.3650 74.7950
 " />
 <path d="M25.9350 77.7050
 L28.3650 77.7050
+" />
+<path d="M31.1950 47.6473
+L31.1950 47.2527
+" />
+<path d="M32.2050 47.6473
+L32.2050 47.2527
 " />
 <path d="M5.2650 53.2714
 L5.2650 52.8286
@@ -1555,6 +1561,24 @@ Z" />
 <g style="fill:none; 
 stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
+<path d="M5.1250 21.0250
+L5.1250 22.9750
+" />
+<path d="M6.3250 22.9750
+L7.1750 22.9750
+" />
+<path d="M8.3750 21.0250
+L8.3750 22.9750
+" />
+<path style="fill:#E8B2A7; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 5.8000,19.8500
+5.5000,19.4000
+6.1000,19.4000
+Z" /> 
+</g>
+<g style="fill:none; 
+stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M19.6027 67.0950
 L19.9973 67.0950
 " />
@@ -1687,11 +1711,11 @@ Z" />
 <g style="fill:none; 
 stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
-<path d="M43.6989 87.3950
-L43.9011 87.3950
+<path d="M43.6989 87.4450
+L43.9011 87.4450
 " />
-<path d="M43.6989 88.4050
-L43.9011 88.4050
+<path d="M43.6989 88.4550
+L43.9011 88.4550
 " />
 <path d="M26.0000 13.3250
 L24.4000 13.3250

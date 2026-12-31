@@ -11,5 +11,5 @@
 # checks.toml models from libs (source = "libs") need v0.5.30 or later.
 
 [consumes]
-libs = "v0.3.21"
+libs = "v0.3.22"
 tools = "v0.5.30"

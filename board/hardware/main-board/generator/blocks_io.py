@@ -3,8 +3,8 @@ blk.imu (#43), blk.speaker (#37) and blk.microsd (#4).
 
 Sources: BOM v1 lines 11, 32, 33, 59, 73, 93 and the v1.8 changes (G1, G15, G16); pinout v1 §3
 (Power path and expander, Storage, Audio, Radio and sensors) and the expander port table; feature
-blocks records 4-6, 37, 43; TI SCPS194F (TCA6416A), Microchip 8871F (AT24C02D), ST DS13510
-(LSM6DSV16X), Analog Devices MAX98357A Rev 11, RK3566 HDG 1.1 p. 52; the libs generator data."""
+blocks records 4-6, 37, 43; TI SCPS194F (TCA6416A), Microchip DS20006100B (AT24C02D), ST DS13510
+(LSM6DSV16X), Analog Devices MAX98357A 19-6779 Rev 16, RK3566 HDG 1.1 p. 52; the libs generator data."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def draw_board_id(s, variants):
         {"SCL": "I2C2_SCL", "SDA": "I2C2_SDA", "WP": "GND", "VCC": "vcca1v8_pmu", "GND": "GND"},
         rows=[[("C_100n_0402", "vcca1v8_pmu", "GND")]]))
     s.iface_rows = [["I2C2_SCL, I2C2_SDA", "Bidirectional", "0x50; pull-ups on blk.soc-pmuio"]]
-    s.rail_rows = [["vcca1v8_pmu", "100 nF", "8871F (value: capture choice)"]]
+    s.rail_rows = [["vcca1v8_pmu", "100 nF", "DS20006100B (value: capture choice)"]]
     corner_notes(s, [
         "1. Function: the board identity EEPROM (board revision, variant, serial), read by Blackbird OS.",
         "2. Absent state: never omitted. Supply vcca1v8_pmu, as the rest of I2C2 (G16 proposal).",
@@ -149,11 +149,11 @@ def draw_speaker(s, variants):
     grp(f, pads)
     s.iface_rows = [["SPK_BCLK, SPK_LRCK, SPK_SDIN", "Input", "I2S3_M0 at 3.3 V; 22 Ω at the SoC for the clocks"],
                     ["SPK_SD_MODE", "Input", "GPIO3_A6, SoC pull-down and the 100 kΩ internal pull-down: shutdown"]]
-    s.rail_rows = [["SPK_VDD", "10 µF + 100 nF", "MAX98357A Rev 11 p. 33"]]
+    s.rail_rows = [["SPK_VDD", "10 µF + 100 nF", "MAX98357A Rev 16 p. 33"]]
     corner_notes(s, [
         "1. Function: MAX98357A mono class-D amplifier for the internal speaker (0.7 W, BOM line 33).",
         "2. Absent state: SD_MODE low: shutdown (0.6 µA).",
-        "3. GAIN_SLOT 100 kΩ to VDD: 3 dB, the lowest gain (Rev 11 Table 8), with the Blackbird OS",
+        "3. GAIN_SLOT 100 kΩ to VDD: 3 dB, the lowest gain (Rev 16 Table 8), with the Blackbird OS",
         "   limiter keeping the speaker inside its rating; the gain is a capture choice.",
         "4. SD_MODE driven at 3.3 V selects the left channel; the 0 Ω position takes the select",
         "   resistor of Figure 5 if (L+R)/2 is wanted (pinout v1 B8).",

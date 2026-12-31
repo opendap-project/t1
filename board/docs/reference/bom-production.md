@@ -193,7 +193,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | TPS61160DRVR | TPS61160DRVR | Texas Instruments | `texas-instruments:Texas_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm` | 51 | `blk.fp-backlight` | yes | U5401 |
 | 1 | MAX98357AETE | MAX98357AETE+T | Analog Devices | `analog-devices:Maxim_T1633-4_TQFN-16-1EP_3x3mm_P0.5mm_EP1.1x1.1mm` | 32 | `blk.speaker` | yes | U5501 |
 | 1 | AT24C02D-STUM-T | AT24C02D-STUM-T | Microchip | `microchip:Microchip_5TS1_SOT-23-5_1.6x2.9mm_P0.95mm` | 17 | `blk.board-id` | yes | U5601 |
-| 1 | SLB9673XU20FW2613XTMA1 | SLB9673XU20FW2613XTMA1 | Infineon | `infineon:Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm` | 122 | `blk.tpm` | yes | U5701 |
+| 1 | SLB9673XU20FW2625XTMA1 | SLB9673XU20FW2625XTMA1 | Infineon | `infineon:Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm` | 122 | `blk.tpm` | yes | U5701 |
 | 1 | LSM6DSV16XTR | LSM6DSV16XTR | STMicroelectronics | `stmicroelectronics:ST_LGA-14L_2.5x3mm_P0.5mm` | 59 | `blk.imu` | yes | U6301 |
 | 1 | NT3H2111W0FHKH | NT3H2111W0FHKH | NXP | `nxp:NXP_SOT902-3_XQFN-8_1.6x1.6mm_P0.5mm` | 125 | `blk.nfc-tag` | yes | U6401 |
 | 1 | LP5521YQX | LP5521YQX/NOPB | Texas Instruments | `texas-instruments:Texas_NJA0024A_WQFN-24-1EP_4x5mm_P0.5mm_EP2.4x3.4mm_ThermalVias` | 105 | `blk.status-led` | yes | U6601 |

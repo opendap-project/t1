@@ -7,12 +7,23 @@
 #
 # A frame is given by the area its parts may use inside (`inside`, device frame of PCB-M-04: origin
 # at the board centre, +y towards the top wall, mm). The land stands `keepout_in` outside that,
-# `land` wide, and the land's courtyard reaches `keepout` beyond its outer edge. Parts under the lid are at
-# most height - lid - clearance tall.
+# `land` wide, and the land's courtyard reaches `keepout` beyond its outer edge.
+#
+# Drawing requirement (the maker quotes against it): the assembled frame with lid stands 1.40 +- 0.10 mm
+# from the board surface, so at most 1.50 mm, the PCB-Z-01 limit (a maximum height, can and thermal pad
+# included; no case clearance in it). The +- 0.10 mm is DIN ISO 2768-1 class m for 0.5-3 mm (Table 1, read
+# from a reproduction of the table: UNVERIFIED against the standard's text), the general tolerance class
+# Wurth Elektronik's two-piece WE-SHC drawings cite (datasheet 36703234, frame 36703234 / cover 36713234,
+# revision 001.000, 2020-09-29, p. 1, read from a reseller's copy; the manufacturer's copy not read: its site
+# refused automated access, 2026-12-31; its assembled height is drawn 4.4 +- 0.2 mm on a stamped can). The
+# class and the +- 0.2 mm are UNVERIFIED against Wurth's own copy. Parts under a fitted lid are at most
+# height - 2 x tolerance - lid - clearance tall (the lid at its lowest): 1.10 mm. A frame without its lid
+# (lid_fitted = false) leaves its parts to PCB-Z-01.
 
 [defaults]
 side = "B"                     # PCB-Z-03: no shield cans under the display (front); the back pocket takes them
-height = 1.5                   # frame with lid: the PCB-Z-01 limit, can and thermal pad included
+height = 1.5                   # frame with lid, maximum: the PCB-Z-01 limit, can and thermal pad included
+tolerance = 0.1                # drawn +- on the assembled height (DIN ISO 2768-1 m, above): nominal 1.40 mm
 lid = 0.1                      # capture choice, UNVERIFIED until the maker's drawing
 clearance = 0.1                # lid to the tallest part inside; capture choice, UNVERIFIED
 land = 0.4                     # land width: the 0.2 mm etched wall with 0.1 mm of fillet each side; capture choice, UNVERIFIED until the maker's drawing
@@ -35,6 +46,11 @@ basis = "PCB-T-06, PCB-EMC-03, BOM v1 line 90"
 # the Murata Type 2EL (U5001, 1.3 mm) with its series and matching positions; the U.FL receptacles
 # (J5201, J5202) and the top wall stay outside (PCB-R-13); the RK809 stays to the right
 inside = [-22.9, 27.9, -11.0, 37.6]
+# No lid on the prototype (team-lead decision, 2026-12-31): under a lid drawn 1.40 +- 0.10 mm the Type 2EL
+# (1.3 mm, Product Brief March 2023) needs 1.40 mm and gets 1.20. The frame and its land stay (the frame
+# alone at most 1.50 mm); PCB-T-06 is unmet for the radio until the first EMC pre-scan decides between a
+# lid with a window over the module and a local relief in the pocket floor (board requirements, Context).
+lid_fitted = false
 
 # No frame over the DACs and the headphone stage (placement v1 decision 16, 2026-10-28): most of the
 # stage stands on the front, where PCB-Z-03 allows no can, so a back frame covered little of it.

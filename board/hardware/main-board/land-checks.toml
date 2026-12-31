@@ -133,9 +133,8 @@ source = "Coilcraft XGL4015, Document 1660-3 (revised 02/19/26) p. 3, Recommende
 [[land]]
 footprint = "T1_Main_Board:L_Coilcraft_XxL4020"
 mpns = ["XEL4012-*"]
-status = "unverified"
-source = "Coilcraft XEL4012 data sheet"
-reason = "the parts cache holds no XEL4012 document"
+status = "verified"
+source = "Coilcraft XEL4012, Document 1105-2 (revised 05/04/26) p. 2, Recommended Land Pattern: pads 0.98 x 3.4, 2.37 mm apart; KiCad 0.98 x 3.4 at x +-1.185"
 
 [[land]]
 footprint = "T1_Main_Board:Crystal_SMD_3215-2Pin_3.2x1.5mm"

@@ -43,9 +43,13 @@ def _frame(s, f, variants, x, y):
         "Block": s.block,
         "Footprint": "T1_Main_Board:" + f["footprint"],
         "Datasheet": DRAWING,
-        "Description": "Shield-can frame %s, two-piece etched (frame + lid), %s x %s mm land outside, "
-                       "%s mm with the lid, parts inside up to %s mm; made to order (T1-038)"
-                       % (f["id"], _n(w), _n(h), _n(f["height"]), _n(f["max_h"])),
+        "Description": ("Shield-can frame %s, two-piece etched (frame + lid), %s x %s mm land outside, "
+                        "%s +- %s mm with the lid (%s max), parts inside up to %s mm; made to order (T1-038)"
+                        % (f["id"], _n(w), _n(h), _n(f["nominal"]), _n(f["tolerance"]), _n(f["height"]),
+                           _n(f["max_h"])) if f["lid_fitted"] else
+                        "Shield-can frame %s, etched, %s x %s mm land outside, %s mm max, no lid fitted (the lid "
+                        "waits for the first EMC pre-scan); made to order (T1-038)"
+                        % (f["id"], _n(w), _n(h), _n(f["height"]))),
         "Manufacturer": "Made to order (etched)",
         "MPN": "T1-SHIELD-%s" % f["id"],
         "Alternate": "shield-fit",          # a not-fitted footprint, fitted on measurement (CRAFT-147)
@@ -82,9 +86,11 @@ def draw(s, variants):
         "2. Absent state: dnp in both variants: fitted only if EMC or audio measurements require",
         "   (BOM v1 line 90); the lands and keep-outs stay on the board either way.",
         "3. Two-piece, etched to the board's outline (amended T1-038): frame soldered, lid clipped.",
-        "   Height with lid %s mm (PCB-Z-01, the back pocket); lid %s mm and %s mm clearance leave"
-        % (_n(d["height"]), _n(d["lid"]), _n(d["clearance"])),
-        "   %s mm for the parts inside. None on the front (PCB-Z-03)." % _n(d["max_h"]),
+        "   Height with lid %s +- %s mm, %s mm max (PCB-Z-01, the back pocket); lid %s mm and %s mm"
+        % (_n(d["nominal"]), _n(d["tolerance"]), _n(d["height"]), _n(d["lid"]), _n(d["clearance"])),
+        "   clearance leave %s mm for the parts inside. None on the front (PCB-Z-03)." % _n(d["max_h"]),
+        "   No lid on: " + (", ".join(fr["id"] for fr in frames if not fr["lid_fitted"]) or "none")
+        + " (shields.toml), until the first EMC pre-scan.",
         "4. Geometry: hardware/main-board/shields.toml: land %s mm, keep-out %s mm outside"
         % (_n(d["land"]), _n(d["keepout"])),
         "   (PCB-T-06) and %s mm inside; lid, clearance, land and the inner keep-out UNVERIFIED" % _n(d["keepout_in"]),

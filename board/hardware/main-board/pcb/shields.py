@@ -3,6 +3,9 @@ lands from and the placement reserves (placement v1 decision 15).
 
 A frame is given by the area its parts may use inside (`inside`); its land stands `keepout_in`
 outside that, `land` wide, and the land's courtyard reaches `keepout` beyond the land's outer edge.
+`height` is the frame with its lid at its maximum (the drawing's nominal plus `tolerance`); under a
+fitted lid the parts inside are at most height - 2 x tolerance - lid - clearance tall (the lid at its
+lowest). A frame without a lid (`lid_fitted = false`) leaves its parts to the zone's own limit, `height`.
 Rectangles are (x0, y0, x1, y1) in the device frame, mm, +y up. Pure Python."""
 
 from __future__ import annotations
@@ -26,7 +29,8 @@ def _fmt(v):
 def frames(path=SOURCE, data=None):
     """One dict per frame: id, title, side, basis, inside, land_in (inner edge of the land), land_out,
     court_out (outer courtyard), centre, size (land outer, w x h), max_h (tallest part inside),
-    height (frame with lid) and the footprint name."""
+    height (frame with lid, maximum), tolerance, nominal (height - tolerance), lid_fitted and the
+    footprint name."""
     if data is None:
         with open(path, "rb") as fh:
             data = tomllib.load(fh)
@@ -40,8 +44,11 @@ def frames(path=SOURCE, data=None):
         inside = tuple(float(v) for v in e["inside"])
         if len(inside) != 4 or not (inside[0] < inside[2] and inside[1] < inside[3]):
             raise ValueError("shield frame %s: inside must be (x0, y0, x1, y1) with x0 < x1, y0 < y1" % e.get("id"))
-        max_h = round(keep["height"] - keep["lid"] - keep["clearance"], 4)
-        if max_h <= 0:
+        tol = float(e.get("tolerance", d.get("tolerance", 0.0)))
+        lid_fitted = bool(e.get("lid_fitted", d.get("lid_fitted", True)))
+        under_lid = round(keep["height"] - 2 * tol - keep["lid"] - keep["clearance"], 4)
+        max_h = under_lid if lid_fitted else keep["height"]
+        if under_lid <= 0:
             raise ValueError("shield frame %s: lid and clearance leave no height inside" % e["id"])
         land_in = _grow(inside, keep["keepout_in"])
         land_out = _grow(land_in, keep["land"])
@@ -53,6 +60,7 @@ def frames(path=SOURCE, data=None):
             "centre": (round((inside[0] + inside[2]) / 2, 4), round((inside[1] + inside[3]) / 2, 4)),
             "size": (round(w, 4), round(h, 4)), "land": keep["land"], "keepout": keep["keepout"], "keepout_in": keep["keepout_in"],
             "max_h": max_h, "height": keep["height"], "lid": keep["lid"], "clearance": keep["clearance"],
+            "tolerance": tol, "nominal": round(keep["height"] - tol, 4), "lid_fitted": lid_fitted,
             "footprint": "Shield_Frame_%s_%sx%smm" % (e["id"], _fmt(w), _fmt(h)),
         })
     ids = [f["id"] for f in out]

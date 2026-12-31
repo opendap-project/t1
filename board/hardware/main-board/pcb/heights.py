@@ -46,12 +46,16 @@ OVERRIDES = {
 # land takes the 2.1, 1.5 and 1.2 mm Coilcraft lines). Source in each row.
 BY_MPN = {
     "XGL4012-221MEC": (1.2, "Coilcraft XGL4012: 1.2 mm max (Document 1718 drawing)"),
-    "XEL4012-920NEC": (1.2, "Coilcraft XEL4012-920NE: 4 x 4 x 1.2 mm (SLVSGC5E Table 9-2)"),
+    "XEL4012-920NEC": (1.2, "Coilcraft XEL4012-920: 1.20 mm max, mounted (Document 1105-2, revised 05/04/26, p. 2)"),
     "GRM188R60J476ME15D": (1.0, "Murata SimSurfing product list: 1.0 mm max (2026-10-28)"),
     "XGL4015-102MEC": (1.5, "Coilcraft XGL4015: 1.5 mm max (Document 1660 drawing)"),
     "XGL4015-471MEC": (1.5, "Coilcraft XGL4015: 1.5 mm max (Document 1660 drawing)"),
     "GRM21BR61E226ME44L": (1.45, "Murata SimSurfing product list: 1.45 mm max (2026-10-27)"),
     "GRM219R61C226ME15L": (1.0, "Murata SimSurfing product list: 1.0 mm max (2026-10-27)"),
+    # the parts under the SOC shield lid, at their maximum (the libs STEP models draw the nominal)
+    "RK3566": (0.904, "Rockchip RK3566 datasheet p. 22, Fig. 2-5: A max 0.904 mm (libs bga/rockchip/RK3566.toml)"),
+    "MT53E1G32D2FW-046 IT:C": (1.10, "Micron z42n package code FW: 10 x 14.5 x 1.10 mm max (data sheet p. 4; libs "
+                                     "bga/micron/MT53E1G32D2FW-046.toml)"),
 }
 
 

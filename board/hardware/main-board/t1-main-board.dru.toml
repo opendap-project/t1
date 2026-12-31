@@ -5,6 +5,7 @@
 # t1-main-board.kicad_dru from this file; `odw dru check` (pre-commit hook
 # kicad-dru-composed) fails when that file is stale.
 version = 1
+board_setup = true             # odw dru owns the Board Setup minimums of the project next to it (the fab floor)
 sources = [
   "${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-hdi/pcbway-hdi.kicad_dru",
   "${ODAP_LIBS_DIR}/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru",

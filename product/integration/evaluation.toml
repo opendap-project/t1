@@ -591,6 +591,15 @@ status = "open"
 levels = ["I4"]
 
 [[case]]
+id = "v4-14"
+area = "I4 integrated board"
+conditions = ["Q2"]
+case = "Must-check at the first EMC pre-scan (with v4-07): the radio's shield frame (A5902) without its lid, PCB-T-06 unmet for the radio. Near-field over the Type 2EL and its matching, and radiated pre-scan, frame bare and with a test lid"
+expected = "Decides the radio's lid: none needed, a lid with a window over the module, or a local relief in the pocket floor (+0.2 mm, costed in the case data); recorded in the board requirements' Context"
+status = "open"
+levels = ["I4"]
+
+[[case]]
 id = "v4-09"
 area = "I4 integrated board"
 conditions = ["Q2"]

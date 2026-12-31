@@ -16,9 +16,9 @@ Every evaluation row of the T1's electronics integration, from one part against 
 | I1 block | 6 |  |  |  |  | 6 |
 | I2 domain modules | 30 |  |  |  |  | 30 |
 | I3 domain pairs | 9 |  |  |  |  | 9 |
-| I4 integrated board | 12 |  |  |  |  | 12 |
+| I4 integrated board | 13 |  |  |  |  | 13 |
 | I5 product assembly and I6 in use | 16 |  |  |  |  | 16 |
-| **All** | **77** | **0** | **0** | **0** | **0** | **77** |
+| **All** | **78** | **0** | **0** | **0** | **0** | **78** |
 
 ### By level
 
@@ -116,6 +116,7 @@ Of the 0 cases passed:
 | v4-05 |  | Q2 | ESD at every connector on the bare board | ±4 kV contact, ±8 kV air (IEC 61000-4-2): no damage, criterion B | — | — | open | I4 |
 | v4-06 |  | Q1 | USB DAC mode connected to a computer | Bit-perfect, no added noise (T1-054); ground-loop noise recorded | — | — | open | I4 |
 | v4-07 |  | Q2 | Near-field scan and radiated pre-scan, every domain active; spread spectrum on and off; harmonics of every switching frequency listed against the radio bands | Peaks recorded; no harmonic in a radio channel above the desense budget of V4-02 | — | — | open | I4 |
+| v4-14 |  | Q2 | Must-check at the first EMC pre-scan (with v4-07): the radio's shield frame (A5902) without its lid, PCB-T-06 unmet for the radio. Near-field over the Type 2EL and its matching, and radiated pre-scan, frame bare and with a test lid | Decides the radio's lid: none needed, a lid with a window over the module, or a local relief in the pocket floor (+0.2 mm, costed in the case data); recorded in the board requirements' Context | — | — | open | I4 |
 | v4-09 |  | Q2 | Conducted transmit power per band, rate and regulatory domain with the shipped driver and firmware | At or below Murata's certified values for each domain (T1-075) | — | — | open | I4 |
 | v4-10 |  | Q2 | Maximum wide-band output voltage per EN 50332-2 on each output, gain and load; 1 kHz full-scale sine for reference | Recorded; sets the dose calibration (T1-072, T1-074) | — | — | open | I4 |
 | v4-11 |  | Q2 | Battery single faults: charger misprogrammed, pack NTC open and shorted, cell imbalance, output short | Cell limits never exceeded; the PCM or charger hardware stops each fault (T1-086) | — | — | open | I4 |

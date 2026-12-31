@@ -30,6 +30,17 @@ class Frames(unittest.TestCase):
         self.assertEqual(x["footprint"], "Shield_Frame_X_11.4x7.4mm")
         self.assertEqual(y["land_out"], (19.1, -0.9, 24.9, 4.9))     # a frame's own land overrides the default
 
+    def test_tolerance_and_lid(self):
+        data = {"defaults": dict(FIXTURE["defaults"], tolerance=0.1),
+                "frame": [{"id": "X", "inside": [0.0, 0.0, 10.0, 6.0]},
+                          {"id": "Y", "inside": [20.0, 0.0, 24.0, 4.0], "lid_fitted": False}]}
+        x, y = shields.frames(data=data)
+        self.assertAlmostEqual(x["max_h"], 1.1)        # the lid at its lowest: 1.5 - 0.2 - 0.1 - 0.1
+        self.assertAlmostEqual(x["nominal"], 1.4)
+        self.assertTrue(x["lid_fitted"])
+        self.assertFalse(y["lid_fitted"])
+        self.assertAlmostEqual(y["max_h"], 1.5)        # no lid: the zone's limit
+
     def test_ring_covers_the_band_once(self):
         x = shields.frames(data=FIXTURE)[0]
         ring = shields.ring(x["court_out"], x["inside"])

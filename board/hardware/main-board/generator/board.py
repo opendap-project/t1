@@ -166,15 +166,14 @@ def on_place(block, ref, f, value):
 
 
 def board_setup_rules(pro_text):
-    """The project file with KiCad's Board Setup minimums at the fab rules' floor (../rules/board_setup.py)."""
-    import json
-    sys.path.insert(0, os.path.join(HW, "rules"))
-    import board_setup
-    with open(board_setup.PROJECT + ".kicad_dru", encoding="utf-8") as fh:
-        rules = board_setup.minimums(fh.read())
-    pro = json.loads(pro_text)
-    pro["board"]["design_settings"]["rules"] = rules
-    return json.dumps(pro, indent=2) + "\n"
+    """The project file with KiCad's Board Setup minimums at the fab rules' floor (tools' odw dru boardsetup, the
+    release board/component.toml pins; the manifest t1-main-board.dru.toml sets board_setup = true)."""
+    sys.path.insert(0, HW)
+    import consumes
+    sys.path.insert(0, os.path.join(consumes.dir("tools"), "electronics", "pcb", "dru"))
+    import boardsetup
+    with open(os.path.join(HW, "main-board", "t1-main-board.kicad_dru"), encoding="utf-8") as fh:
+        return boardsetup.applied(pro_text, fh.read())
 
 
 def build(proj, api):

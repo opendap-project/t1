@@ -1,6 +1,6 @@
 (version 1)
-# Composed by `odapkit dru` from hardware/main-board/t1-main-board.dru.toml. Do not edit by hand:
-# edit the sources and run `odapkit dru compose hardware/main-board/t1-main-board.dru.toml`.
+# Composed by `odw dru` from hardware/main-board/t1-main-board.dru.toml. Do not edit by hand:
+# edit the sources and run `odw dru compose hardware/main-board/t1-main-board.dru.toml`.
 
 # Source: ${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-hdi/pcbway-hdi.kicad_dru
 # sha256: 040c35fff7e3acf66ee354da15dc22a6b98faea54786589c4a7a195c884e1d7e

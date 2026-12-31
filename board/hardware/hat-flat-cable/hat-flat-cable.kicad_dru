@@ -1,6 +1,6 @@
 (version 1)
-# Composed by `odapkit dru` from hardware/hat-flat-cable/hat-flat-cable.dru.toml. Do not edit by hand:
-# edit the sources and run `odapkit dru compose hardware/hat-flat-cable/hat-flat-cable.dru.toml`.
+# Composed by `odw dru` from hardware/hat-flat-cable/hat-flat-cable.dru.toml. Do not edit by hand:
+# edit the sources and run `odw dru compose hardware/hat-flat-cable/hat-flat-cable.dru.toml`.
 
 # Source: ${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru
 # sha256: d3368d5f56e8a9e5c22b2426937df5c2ca4a082ea58a2c36e0bed8cbaff16f95

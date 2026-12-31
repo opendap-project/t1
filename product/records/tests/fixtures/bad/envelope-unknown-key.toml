@@ -1,0 +1,22 @@
+# Bad: a price, which is not a dimension.
+# expect: Additional properties are not allowed ('price'
+schema = "opendap.envelope/v1"
+spec = "product/docs/specs/case-board-interface.md"
+status = "draft"
+
+[body]
+width_mm = 62.5
+height_mm = 95.0
+thickness_mm = 25.0
+source = "T1-031"
+
+[case]
+wall_mm = 1.2
+price = 1
+source = "board ADR 0025"
+
+[[layer]]
+id = "all"
+layer = "Everything"
+thickness_mm = 25.0
+source = "board ADR 0025"

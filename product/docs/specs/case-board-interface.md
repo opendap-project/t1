@@ -1,7 +1,7 @@
 # Case and main board interface
 
-- **Status:** Draft v0.1 (2026-10-27). What the case must provide for the main board in the body of [ADR 0006](../adr/0006-body-at-the-maximum-width.md). The values come from the board's placement ([board placement v1](../../../board/docs/specs/placement.md), its tool's report `pcb/placement-result.json`) and the [PCB design constraints](../../../board/docs/specs/pcb-design-constraints.md) (rows PCB-M and PCB-Z); the board side is mirrored there. Nothing here is built or measured yet.
-- **Version:** 0.1
+- **Status:** Draft v0.2 (2026-12-31). What the case must provide for the main board in the body of [ADR 0006](../adr/0006-body-at-the-maximum-width.md). The values come from the board's placement ([board placement v1](../../../board/docs/specs/placement.md), its tool's report `pcb/placement-result.json`) and the [PCB design constraints](../../../board/docs/specs/pcb-design-constraints.md) (rows PCB-M and PCB-Z); the board side is mirrored there. Nothing here is built or measured yet.
+- **Version:** 0.2
 - **Requirements:** T1-014 to T1-016, T1-021, T1-031, T1-040; BRD-038, BRD-049.
 - **Decisions:** [ADR 0006](../adr/0006-body-at-the-maximum-width.md) (body), [board ADR 0025](../../../board/docs/adr/0025-height-zones-in-the-wider-body.md) (height zones, walls, speaker shelf, reliefs), [board ADR 0016](../../../board/docs/adr/0016-front-side-height-under-the-display.md) (thickness stack, superseded by 0025 for the outline only), [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) (battery contacts).
 
@@ -21,6 +21,27 @@ Coordinates are in the T1 system (T1-021: origin at the device centre, x across 
 | CB-08 | Keep a side strip along the pocket's long edges at the side buttons | Left x −29.59 to −25.70 over y 21.50 to 39.72 (Action, Vol+, Vol−; board placement v1.9, all four on the PTS815 land), right x 25.70 to 29.59 over y 26.50 to 32.50 (Main); 2.7 mm (PTS815, 2.5 ± 0.2 mm) high; the courtyards end 0.15 mm outside the pocket footprint; the Action button's deeper travel (T1-022) is the cap's free travel before the switch, so the strip carries the case tolerance; actuators face the side walls | Positions **UNVERIFIED** (controls spec §1.4) | PCB-Z-08 |
 | CB-09 | Provide four mounting bosses at the board's holes | 2.2 mm holes at (±26.05, 42.3) and (±26.8, −27.0); screw M2 or M1.6 class not chosen | **UNVERIFIED** until the case | PCB-M-08, PCB-H |
 | CB-10 | Respect the board's height zones | Back under the pocket 1.5 mm (PCB-Z-01); back bands 14.2 mm (Z-02); front under the display 1.0 mm with a 1.3 mm gap (Z-03); front outside the display 6.8 mm where the faceplate frame leaves room (Z-04, **UNVERIFIED**) | Defined (Z-04 open) | PCB-Z-01 to Z-04 |
+
+### 1.1 Body and thickness stack
+
+The body's envelope, walls and thickness stack are the record [`product/records/envelope.toml`](../../records/envelope.toml) (`opendap.envelope/v1`), which the case, the board and the tools that fit parts into the body read; the table below is rendered from it. The layers add up to the body's 25.0 mm.
+
+<!-- BEGIN GENERATED product/records/records.py product/records/envelope.toml:stack -->
+
+| Layer, front to back | Thickness (mm) | Source |
+|---|---|---|
+| Lens and OCA | 0.9 | board ADR 0025 item 2 |
+| Display module | 5.5 | board ADR 0025 item 2 |
+| Display-to-board gap | 1.3 | board ADR 0025 item 2 (PCB-Z-03: parts up to 1.0 mm) |
+| Main board | 1.2 | board ADR 0025 item 2 (PCB-S-01: at most 1.2 mm) |
+| Back components under the pocket | 1.5 | board ADR 0025 item 2 (PCB-Z-01) |
+| Pocket floor | 0.4 | board ADR 0025 item 2 |
+| Battery layer | 12.3 | board ADR 0025 item 2; board ADR 0014 pack |
+| Back cover | 1.5 | board ADR 0025 item 2 |
+| HAT case features | 0.4 | board ADR 0025 item 2 |
+| **Body** | **25** | T1-031; ADR 0006 item 1 |
+
+<!-- END GENERATED -->
 
 ## 2. Checks
 

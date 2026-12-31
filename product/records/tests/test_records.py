@@ -18,12 +18,15 @@ FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 FILES = ("product/records/experience-budgets.toml", "product/records/controls-and-status-led.toml",
          "product/records/schemas/experience-budgets.schema.json",
          "product/records/schemas/controls-and-status-led.schema.json",
+         "product/records/envelope.toml", "product/records/schemas/envelope.schema.json",
          "product/docs/specs/experience-budgets.md", "product/docs/specs/controls-and-status-led.md",
-         "product/docs/reference/records.md")
+         "product/docs/specs/case-board-interface.md", "product/docs/reference/records.md")
+CHECKS = {"experience-budgets": records.budget_errors, "controls-and-status-led": records.controls_errors,
+          "envelope": records.envelope_errors}
 
 
 def schema_for(path):
-    name = "experience-budgets" if path.name.startswith("experience-budgets") else "controls-and-status-led"
+    name = next(n for n in records.NAMES if path.name.startswith(n.split("-and-")[0]))
     return name, records.schemas()[name]
 
 
@@ -76,6 +79,15 @@ class CommittedRecords(unittest.TestCase):
         self.assertEqual(pat, {"solid": (None, None), "breathing": (2000, None), "slow-blink": (1000, 500),
                                "fast-blink": (250, 125), "single-pulse": (None, 100)})
 
+    def test_the_envelope_tools_read(self):  # T1-031, ADR 0006; board ADR 0025 item 2
+        e = records.load()["envelope"]
+        self.assertEqual((e["body"]["width_mm"], e["body"]["height_mm"], e["body"]["thickness_mm"]), (62.5, 95.0, 25.0))
+        self.assertEqual(e["case"]["wall_mm"], 1.2)
+        self.assertEqual([(x["id"], x["thickness_mm"]) for x in e["layer"]],
+                         [("lens-oca", 0.9), ("display", 5.5), ("display-gap", 1.3), ("board", 1.2),
+                          ("back-components", 1.5), ("pocket-floor", 0.4), ("battery", 12.3), ("back-cover", 1.5),
+                          ("hat-features", 0.4)])
+
 
 class Fixtures(unittest.TestCase):
     def test_good_fixtures_pass(self):
@@ -84,8 +96,7 @@ class Fixtures(unittest.TestCase):
             doc = tomllib.loads(path.read_text(encoding="utf-8"))
             with self.subTest(path.name):
                 self.assertEqual(records.schema_errors(doc, schema, path.name), [])
-                check = records.budget_errors if name == "experience-budgets" else records.controls_errors
-                self.assertEqual(check(doc, path.name), [])
+                self.assertEqual(CHECKS[name](doc, path.name), [])
 
     def test_bad_fixtures_fail_with_their_error(self):
         bad = sorted((FIXTURES / "bad").glob("*.toml"))
@@ -162,6 +173,21 @@ class Consistency(unittest.TestCase):
         c["battery_low_percent"] = 20
         self.assertError(records.controls_errors(c), "'(20 % or less'")
 
+    def test_layers_add_up_to_the_body(self):
+        e = records.load()["envelope"]
+        e["layer"][6]["thickness_mm"] = 12.0
+        self.assertError(records.envelope_errors(e), "the layers add up to 24.7 mm, the body is 25 mm thick")
+
+    def test_duplicate_layer_id(self):
+        e = records.load()["envelope"]
+        e["layer"][1]["id"] = e["layer"][0]["id"]
+        self.assertError(records.envelope_errors(e), "appears twice")
+
+    def test_body_must_match_text(self):
+        e = records.load()["envelope"]
+        e["body"]["width_mm"] = 60.0
+        self.assertError(records.envelope_errors(e), "'60.0 × 95.0 × 25.0 mm' is not in its text")
+
     def test_unknown_pattern_id(self):
         c = self.controls()
         c["state"][0]["pattern_id"] = "strobe"
@@ -204,6 +230,14 @@ class Rendering(unittest.TestCase):
             before = t.read("product/docs/specs/controls-and-status-led.md")
             self.assertEqual(t.run("render"), 1)
             self.assertEqual(t.read("product/docs/specs/controls-and-status-led.md"), before)
+
+    def test_the_stack_table_is_rendered(self):
+        with Tree() as t:
+            t.edit("product/records/envelope.toml", 'layer = "Back cover"', 'layer = "Back lid"')
+            self.assertEqual(t.run("check"), 1)
+            self.assertEqual(t.run("render"), 0)
+            self.assertIn("| Back lid | 1.5 |", t.read("product/docs/specs/case-board-interface.md"))
+            self.assertEqual(t.run("check"), 0)
 
     def test_the_reference_is_current_and_covers_every_key(self):
         with Tree() as t:

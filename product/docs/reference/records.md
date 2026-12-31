@@ -119,3 +119,45 @@ Record: `product/records/controls-and-status-led.toml`. Schema: `product/records
 | `pattern_id` | string | no | The pattern's id, where the state has one. |
 | `every_ms` | integer | no | A single pulse's repeat interval. |
 | `meaning` | string | yes | The IEC 60073 meaning. |
+
+## `opendap.envelope/v1`
+
+A device's body envelope, case walls and thickness stack.
+
+Record: `product/records/envelope.toml`. Schema: `product/records/schemas/envelope.schema.json`.
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `schema` | `"opendap.envelope/v1"` | yes | The record's schema and its version. |
+| `spec` | string | yes | The spec whose stack table is rendered from this record. |
+| `status` | `"draft"` or `"accepted"` | yes | The spec's status. |
+| `body` | object | yes | The body's outer dimensions. |
+| `case` | object | yes | What the case takes from the body's outline. |
+| `layer` | array of tables | yes | The thickness stack, front (faceplate side) to back; the layers add up to the body's thickness. |
+
+### `body`
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `width_mm` | number | yes | Width (x), mm. |
+| `height_mm` | number | yes | Height (y), mm. |
+| `thickness_mm` | number | yes | Thickness (z), mm. |
+| `source` | string | yes | The requirement or decision the values come from. |
+
+### `case`
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `wall_mm` | number | yes | Wall thickness on every side, mm. |
+| `source` | string | yes | The decision the value comes from. |
+
+### `[[layer]]`
+
+The thickness stack, front (faceplate side) to back; the layers add up to the body's thickness.
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | Stable id, never renumbered. |
+| `layer` | string | yes | The layer, as the spec's table names it. |
+| `thickness_mm` | number | yes | Thickness, mm. |
+| `source` | string | yes | The decision the value comes from. |

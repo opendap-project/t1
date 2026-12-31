@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import fabref  # noqa: E402
 import libtable  # noqa: E402
+import stable_ids  # noqa: E402
 
 OX, OY = 100.0, 100.0
 
@@ -329,6 +330,7 @@ def main():
         footprint(board, libs, f, nets)
     for h in spec["holes"]:
         hole(board, h)
+    stable_ids.assign(board)            # UUIDs from what each item is, not from creation order
     board.SetModified()
     pcbnew.SaveBoard(out, board)
     insert_stackup(out, spec["stackup"])

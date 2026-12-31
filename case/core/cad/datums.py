@@ -124,6 +124,33 @@ def pin_load(core, facts):
     return round(simple, 4), round(clamped, 4), round(strain * 1e6, 1)
 
 
+def area_arrays(core, facts):
+    """[(ref, footprint, distance to the pads' midpoint mm, beam strain at its x in microstrain)] for every area-array
+    part between H3 and H4 within the span's y window: the beam simply supported, the load at the pads' midpoint."""
+    d = core["board_datum"]
+    pl = d["pin_load"]
+    (a, b) = holes(facts, ["H3", "H4"])
+    L = b[0] - a[0]
+    px = sum(q[0] for q in d["pads_mm"]) / len(d["pads_mm"])
+    py = sum(q[1] for q in d["pads_mm"]) / len(d["pads_mm"])
+    P = max(pl["force_n"]) * pl["pins"]
+    w, t = facts["board"]["size"][0], facts["board"]["thickness"]
+    inertia = w * t ** 3 / 12
+    sa = px - a[0]
+    out = []
+    for f in facts["parts"]:
+        if not any(k in f["footprint"].upper() for k in pl["area_array"]):
+            continue
+        x, y = f["at"]
+        if not (a[0] < x < b[0] and pl["span_y_mm"][0] <= y <= pl["span_y_mm"][1]):
+            continue
+        s = x - a[0]
+        moment = P * (L - sa) * s / L if s <= sa else P * sa * (L - s) / L
+        ue = moment * (t / 2) / inertia / pl["e_mpa"] * 1e6
+        out.append((f["ref"], f["footprint"].split(":")[-1], round(math.hypot(x - px, y - py), 1), round(ue, 1)))
+    return sorted(out)
+
+
 def matrix(core, p, facts):
     """One row per option: its fit, its error at the pads, the margin left for the plunger's play, pass or fail."""
     d = core["board_datum"]
@@ -165,6 +192,10 @@ def report(core, p, facts):
             "Deflection %.3f mm simply supported, %.3f mm clamped; surface strain %.0f microstrain (simply supported); "
             "E %d MPa (%s). The pins keep contact over that change (their extension margin is 1.6 mm)."
             % (pl["pins"], max(pl["force_n"]), simple, clamped, ue, pl["e_mpa"], pl["e_source"])]
+    aa = area_arrays(core, facts)
+    out += ["", "Area-array parts in the span (y %.1f to %.1f, between H3 and H4), the beam's strain at their x (upper "
+            "bound); the limit is %s:" % (pl["span_y_mm"][0], pl["span_y_mm"][1], pl["limit_source"]), ""]
+    out += ["- %s (%s): %.1f mm from the pads, %.0f microstrain" % r for r in aa] or ["- none"]
     out += ["", "Tolerances: board hole ±%.3f (%s); hole position ±%.3f (%s); case bore ±%.3f and position ±%.3f "
             "(%s); M2 major %.3f to %.3f (%s)." % (d["board_hole_tol_mm"], d["board_hole_tol_source"],
                                                     d["board_hole_position_mm"], d["board_hole_position_source"],

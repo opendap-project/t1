@@ -74,11 +74,13 @@ pin_search_step_mm = 0.25
 # pressed 1.6 mm into a blind reamed hole in the pillar, 0.85 mm into the board (its top below the
 # board's front face at the thinnest board). The dowel is a bought part, not in the core's STEP.
 pin_sites_mm = [[-25.8, -24.55], [27.6, -24.55]]
-pin_sites_status = "the board's H5 (round) and H6 (slot), as the board placement puts them; datums.pin_sites() is the search that proposed them"
+pin_sites_status = "the board's DH1 (round) and DH2 (slot), as the board placement puts them (board ADR 0036); datums.pin_sites() is the search that proposed them"
 # The spring pins' load on the board, between the bottom bosses: a beam the board's full width, simply supported
 # (upper bound) and clamped (lower bound) at H3 and H4, the load at the pads' midpoint. E is a typical FR-4 flexural
-# modulus: UNVERIFIED, an estimate, not a finite-element result.
-pin_load = { force_n = [1.1, 1.5], pins = 2, e_mpa = 20000, e_source = "UNVERIFIED: typical FR-4 flexural modulus" }
+# modulus: UNVERIFIED, an estimate, not a finite-element result. Area-array parts (BGA, CSP footprints) between the
+# bosses within span_y_mm get the beam's strain at their x: an upper bound, since the plate's strain falls off away
+# from the load.
+pin_load = { force_n = [1.1, 1.5], pins = 2, e_mpa = 20000, e_source = "UNVERIFIED: typical FR-4 flexural modulus", area_array = ["BGA", "CSP"], span_y_mm = [-45.8, -17.0], limit_source = "IPC/JEDEC-9704A (strain limit by board thickness and strain rate): not read, UNVERIFIED" }
 dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.6, standard = "ISO 2338 1 h6 x 2.5, stainless" }
 
 # The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),

@@ -17,8 +17,8 @@ Every evaluation row of the T1's electronics integration, from one part against 
 | I2 domain modules | 30 |  |  |  |  | 30 |
 | I3 domain pairs | 9 |  |  |  |  | 9 |
 | I4 integrated board | 13 |  |  |  |  | 13 |
-| I5 product assembly and I6 in use | 16 |  |  |  |  | 16 |
-| **All** | **78** | **0** | **0** | **0** | **0** | **78** |
+| I5 product assembly and I6 in use | 17 |  |  |  |  | 17 |
+| **All** | **79** | **0** | **0** | **0** | **0** | **79** |
 
 ### By level
 
@@ -139,6 +139,7 @@ Of the 0 cases passed:
 | v5-07 |  | Q2 | Radiated spurious emissions of the radio in the case | ≥ 6 dB margin | — | — | open | I5 |
 | v5-08 |  | Q2 | Surface temperatures in the worst case of T1-083, 2 h at 25 °C | Within the IEC 62368-1 TS1 limits | — | — | open | I5 |
 | v5-09 |  | Q3 | Battery replacement with the manual and commercially available tools | Completed without heat, solvents or special tools; time recorded (T1-055, T1-080) | — | — | open | I5 |
+| v5-10 |  | Q1 | Board deflection and strain under the speaker box's spring pins (board ADR 0035): the product assembled with and without the box; a dial indicator on the board's front at the pads' midpoint (-3.05, -35.6) through the faceplate opening, and rectangular strain gauges (IPC/JEDEC-9704A method) on the board's front beside the pads and beside U2301, the nearest area-array part in the span (17.7 mm away) | Deflection within the case's estimate, 0.02 to 0.09 mm; strain about 186 microstrain at the pads and 131 at U2301 (case checks.md, board datum, a beam upper bound); pass when every gauge stays under the IPC/JEDEC-9704A strain limit for a 1.0 mm board at a static strain rate (the limit value is UNVERIFIED: the standard is not read) and the spring pins keep contact | — | — | open | I5 |
 | v6-04 |  | Q2 | Sound dose against EN 50332-3 test signals; warnings; gradual return to RS1; persistence across power-off, crash and battery cut-off; every output and USB DAC mode | Within the standard's tolerance (T1-072, T1-073) | — | — | open | I6 |
 | v6-05 |  | Q3 | EN 18031-1/-2 assessment | Every applicable requirement met (T1-078) | — | — | open | I6 |
 | v6-06 |  | Q2 | Regulatory domain: a country change applies channels, power and access-point restrictions, and shows the domain | As T1-075 | — | — | open | I6 |

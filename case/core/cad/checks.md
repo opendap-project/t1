@@ -328,6 +328,10 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 
 Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.085 mm simply supported, 0.021 mm clamped; surface strain 186 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
+Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A (strain limit by board thickness and strain rate): not read, UNVERIFIED:
+
+- U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 131 microstrain
+
 Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
 
 ## STEP interference against the board export

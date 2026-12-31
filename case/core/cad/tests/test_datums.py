@@ -50,7 +50,7 @@ class Fit(unittest.TestCase):
             self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, s))
 
     def test_recorded_sites_clear(self):
-        """The board's H5 and H6 (the board placement's) pass the same rules the search applies."""
+        """The board's DH1 and DH2 (the board placement's) pass the same rules the search applies."""
         for site in self.d["pin_sites_mm"]:
             self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, site), site)
 
@@ -63,6 +63,11 @@ class Fit(unittest.TestCase):
     def test_pillars_in_the_plan(self):
         ids = {f["id"] for f in self.plan["features"]}
         self.assertTrue({"datum-pillar-1", "datum-pillar-2", "datum-pillar-1-hole", "datum-pillar-2-hole"} <= ids)
+
+    def test_area_arrays_in_span_below_the_peak(self):
+        _, _, peak = datums.pin_load(self.core, self.facts)
+        for ref, _, dist, ue in datums.area_arrays(self.core, self.facts):
+            self.assertLessEqual(ue, peak + 0.1, ref)
 
 
 if __name__ == "__main__":

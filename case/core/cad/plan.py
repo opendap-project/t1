@@ -106,6 +106,17 @@ def plan(core, env, facts):
         feats.append({"id": "speaker-slit", "kind": "box", "op": "cut",
                       "box": [_r(sl["x"][0]), _r(-hy - 1.21), _r(sl["x"][1]), _r(-hy + 0.01)], "z": list(sl["z"])})
 
+    # the board's in-plane datum (board ADR 0035): a pillar per locating pin, from the floor's top to the board's back
+    # face, with the dowel's reamed hole through it and the floor
+    bd = core.get("board_datum")
+    if bd and bd.get("chosen") == "pins":
+        dw = bd["dowel"]
+        for i, (x, y) in enumerate(bd["pin_sites_mm"], 1):
+            feats.append({"id": "datum-pillar-%d" % i, "kind": "cyl", "op": "add", "at": [x, y],
+                          "r": _r(bd["pin_pillar_mm"] / 2), "z": [floor_top, board_back]})
+            feats.append({"id": "datum-pillar-%d-hole" % i, "kind": "cyl", "op": "cut", "at": [x, y],
+                          "r": _r(dw["d_mm"] / 2), "z": [_r(board_back - dw["press_mm"]), board_back]})
+
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]
     br = bm["boss_od_mm"] / 2
@@ -114,8 +125,7 @@ def plan(core, env, facts):
         feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(br),
                       "z": [floor_bot, board_back], "hole": h["ref"]})
         feats.append({"id": "boss-%s-hole" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
-                      "r": _r((bm["datum_bore_mm"] if h["ref"] in bm.get("datum_holes", []) else bm["bore_mm"]) / 2),
-                      "z": [floor_bot, board_back], "hole": h["ref"]})
+                      "r": _r(bm["bore_mm"] / 2), "z": [floor_bot, board_back], "hole": h["ref"]})
         t = bm["rib_mm"] / 2
         sx = hx if x > 0 else -hx
         sy = hy if y > 0 else -hy

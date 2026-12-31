@@ -54,10 +54,10 @@
      - box tower ± 0.10;
      - total ± 0.40 worst case, ± 0.20 RSS. The spring pins' working range covers at least ± 0.40 about nominal.
    - In plane:
-     - the board on its screws in the two bottom bosses ± 0.15 (2.2 mm holes on M2, in the case's 2.1 mm datum bores, CB-09);
+     - the board on two 1.0 mm dowel pins in the case, a round hole and a slot (CB-09): 0.29 mm at the pads at worst case, every clearance and position tolerance included (case checks.md, board datum). Screws as locators give 0.58 mm, because each floats in two clearances;
      - the box in the core ± 0.10;
      - the pin in the box ± 0.10;
-     - total ± 0.35 worst case, ± 0.21 RSS, inside the pads' 0.6 mm half-width.
+     - total 0.49 mm worst case against the pads' 0.6 mm half-width, leaving 0.11 mm for the spring pin's plunger play (**UNVERIFIED** until Mill-Max states it).
 4. **The amplifier's gain strap goes from 3 dB to 6 dB**, so the MAX98357A reaches 2.48 Vrms at full scale (0.77 W into 8 Ω at 1 % THD from 3.7 V).
 5. **Fallback:** the CMS-181325-078L100B-67 in the same box, with leads to a machine-placed JST BM02B-SRSS-TB header beside the pads. Plugging it is a manual step at both scales.
 6. **PCB-Z-09 is withdrawn.** The bottom band keeps the 14.2 mm of PCB-Z-02. The speaker takes no board area beyond its two pads, and the shelf's 1.5 mm limit ends.
@@ -83,6 +83,7 @@
 - **The HAT receptacle** moves to x 16.95, y −31.30 in the board placement. That move, and the pre-rail parts its fold displaces (C2817, C2818, C2819, C806, L2802), are the board placement's work.
 - **Open until the box is designed:**
   - the speaker springs' force and plating (not on the data sheet);
+  - the 0919-0's packaging: tape for machine placement at high scale is not on the catalogue page (at low scale the module board is hand-loaded or loaded from a tray);
   - Mill-Max's recommended land for the 0919-0 (the module board uses 2.0 mm, its 1.83 mm flange plus a margin) and its plunger's radial play;
   - its clips into the core;
   - its front gasket.

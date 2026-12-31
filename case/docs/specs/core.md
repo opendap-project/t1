@@ -1,7 +1,7 @@
 # Case core
 
 - **Status:** Draft. The first generated geometry of the case core; every value marked provisional is open for the maintainers' review (§5).
-- **Version:** 0.7
+- **Version:** 0.8
 - **Date:** 2026-12-31
 - **Scope:** the case core's geometry, how it is generated and checked, what it publishes, and what it gives the board and the faceplates.
 - **Requirements:** CASE-006, CASE-012, CASE-020, CASE-024, CASE-025, CASE-028 here; T1-031 in [`t1`](../../../product/docs/requirements/README.md). Interfaces: the [case and main board interface](../../../product/docs/specs/case-board-interface.md) (CB-01 to CB-10), the [faceplate interface](../../../product/docs/specs/faceplate-interface.md).
@@ -37,7 +37,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
 
 ## 3. Fastening
 
-- **Board:** its back face on the four boss tops (datum A, z 3.754). In plane it is located by the screws in the two bottom bosses, H3 and H4. Their bores are 2.1 mm, against M2's 2.0 mm major diameter (ISO 68-1), so the board sits within ±0.15 mm of them. That is what the speaker box's spring pins need (board ADR 0035). The top bosses keep the 2.4 mm medium bore and absorb the hole spacing. Datum bores are provisional; at high scale they are core pins in the mould.
+- **Board:** its back face on the four boss tops (datum A, z 3.754). In plane it is located by two 1.0 mm dowel pins (ISO 2338 h6), pressed into pillars that stand on the pocket floor beside the bottom bosses, into a round hole and a slot on the board. Screws do not locate it: each floats in two clearances, and the worst case at the speaker pads, 0.58 mm, is over their 0.40 mm budget. The pins give 0.29 mm (checks.md, board datum). Dowels are pressed into reamed holes at low scale, and insert-moulded or pressed after moulding at high scale. The board drops onto them before its screws go in. The sites are provisional until the board places its holes.
 - **Faceplate:** held through the board's four mounting holes. One M2 screw per hole from the back, through the boss and the board, into a thread the faceplate brings to the board's front face (CASE-024). The faceplate's part at each anchor stays within Ø4.6 mm and the display gap's 1.3 mm; the anchors are data in the faceplate interface (`interfaces/faceplate/interface.toml`, `[mechanical] anchors`). PCB-H-01 keeps every courtyard 1.4 mm from the hole edge (Ø5.0 mm free), and every front courtyard clears the Ø4.6 mm envelope. One screw clamps the board between the boss and the faceplate.
 - **Columns:** four corner columns through the board were evaluated first. Each started at its corner and slid along its end wall in 0.25 mm steps over 20 mm, testing the display footprint, the hole keep-outs, every board part and the cavity corner. Every position met a hole keep-out or a board part, so no column is built. The search is kept as a matrix in [checks.md](../../core/cad/checks.md).
 - **Back cover:** snaps on (CASE-025). Its geometry is the next stage.

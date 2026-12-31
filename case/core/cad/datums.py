@@ -1,0 +1,150 @@
+"""The board's in-plane datum for the speaker box's spring pins (board ADR 0035 stack-up).
+
+Each option in core.toml [board_datum] gets its worst-case locating error at a locator (every clearance and position
+tolerance at its worst), its assembly clearance (the tightest fit at its worst, which must stay positive), and the
+error that reaches the speaker pads with both locators at their worst: a point on the locator line moves at most the
+locator error; off the line, the rotation the two errors allow adds (e1 + e2) h / L, h the point's distance from the
+line and L the locators' span. The pads' budget is their half-width less the box in the core and the pin in the box;
+what is left over is the room for the spring pin's plunger play (UNVERIFIED until Mill-Max states it).
+
+pin_sites() searches the board's bottom area for the two locating pins: each a pillar from the pocket floor's top to
+the board's back face, clear of every back part, with its board hole clear of every part on either side, inside the
+outline; the pair with the longest span and the smallest offset from the pads wins.
+"""
+
+from __future__ import annotations
+
+import math
+
+
+def option(d, key):
+    return next(o for o in d["options"] if o["key"] == key)
+
+
+def fit(d, o):
+    """{locator_mm, lateral_mm, assembly_mm}: the error at the round locator, at the second one across the line
+    (a slot's width), and the tightest diametral clearance at assembly."""
+    ht, hp, ct, cp = d["board_hole_tol_mm"], d["board_hole_position_mm"], d["case_bore_tol_mm"], d["case_position_mm"]
+    if "pin_mm" in o:
+        pmin, pmax = o["pin_mm"]
+        loc = (o["board_hole_mm"] + ht - pmin) / 2 + hp + cp
+        lat = (o["slot_mm"][0] + ht - pmin) / 2 + hp + cp
+        return {"locator_mm": round(loc, 4), "lateral_mm": round(lat, 4),
+                "assembly_mm": round(o["board_hole_mm"] - ht - pmax, 4)}
+    smin, smax = d["screw_major_mm"]
+    loc = (o["board_hole_mm"] + ht - smin) / 2 + (o["case_bore_mm"] + ct - smin) / 2 + hp + cp
+    asm = min(o["board_hole_mm"] - ht, o["case_bore_mm"] - ct) - smax
+    return {"locator_mm": round(loc, 4), "lateral_mm": round(loc, 4), "assembly_mm": round(asm, 4)}
+
+
+def at_pads(e1, e2, a, b, p):
+    """The worst displacement at point p of a board located at a (error e1) and b (error e2 across the line)."""
+    L = math.hypot(b[0] - a[0], b[1] - a[1])
+    h = abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / L
+    return round(e1 + (e1 + e2) * h / L, 4)
+
+
+def holes(facts, refs):
+    return [next(h["at"] for h in facts["holes"] if h["ref"] == r) for r in refs]
+
+
+def _clear(box, x, y, r):
+    x0, y0, x1, y1 = box
+    return math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) >= r
+
+
+def site_ok(core, p, facts, s):
+    d = core["board_datum"]
+    x, y = s
+    hx, hy = facts["board"]["size"][0] / 2, facts["board"]["size"][1] / 2
+    hr = option(d, "pins")["board_hole_mm"] / 2
+    if abs(x) > hx - d["pin_board_edge_mm"] - hr or abs(y) > hy - d["pin_board_edge_mm"] - hr:
+        return False
+    for f in facts["parts"]:
+        if not _clear(f["box"], x, y, hr + d["pin_hole_keep_mm"]):
+            return False
+        if f["side"] == "back" and not _clear(f["box"], x, y, d["pin_pillar_mm"] / 2 + d["pin_pillar_keep_mm"]):
+            return False
+    pr = d["pin_pillar_mm"] / 2
+    for f in p["features"]:
+        if f["id"].startswith("relief-") and not _clear(f["box"], x, y, pr):
+            return False
+        if f["id"] == "floor":
+            x0, y0, x1, y1 = f["box"]
+            if not (x0 + pr <= x <= x1 - pr and y0 + pr <= y <= y1 - pr):
+                return False
+    return True
+
+
+def pin_sites(core, p, facts):
+    """The two pins' sites (left, right), or None when no pair is clear."""
+    d = core["board_datum"]
+    step, (ya, yb) = d["pin_search_step_mm"], d["pin_search_y_mm"]
+    hx = facts["board"]["size"][0] / 2
+    ok = []
+    y = ya
+    while y <= yb + 1e-9:
+        x = -hx
+        while x <= hx + 1e-9:
+            if site_ok(core, p, facts, (round(x, 3), round(y, 3))):
+                ok.append((round(x, 3), round(y, 3)))
+            x += step
+        y += step
+    left = [s for s in ok if s[0] < -10]
+    right = [s for s in ok if s[0] > 10]
+    if not left or not right:
+        return None
+    f = fit(d, option(d, "pins"))
+    pads = d["pads_mm"]
+    best = None
+    for a in left:
+        for b in right:
+            e = max(at_pads(f["locator_mm"], f["lateral_mm"], a, b, q) for q in pads)
+            key = (round(e, 4), -round(b[0] - a[0], 2), a, b)
+            if best is None or key < best:
+                best = key
+    return best[2], best[3]
+
+
+def matrix(core, p, facts):
+    """One row per option: its fit, its error at the pads, the margin left for the plunger's play, pass or fail."""
+    d = core["board_datum"]
+    budget = d["pad_half_mm"] - d["box_in_core_mm"] - d["pin_in_box_mm"]
+    rows = []
+    for o in d["options"]:
+        f = fit(d, o)
+        a, b = pin_sites(core, p, facts) or (None, None) if "pin_mm" in o else holes(facts, ["H3", "H4"])
+        if a is None:
+            rows.append(dict(o, **f, at_pads_mm=None, margin_mm=None, sites=None, **{"pass": False}))
+            continue
+        e = max(at_pads(f["locator_mm"], f["lateral_mm"], a, b, q) for q in d["pads_mm"])
+        margin = round(budget - e, 4)
+        rows.append(dict(o, **f, at_pads_mm=e, margin_mm=margin, sites=(a, b),
+                         **{"pass": margin > 0 and f["assembly_mm"] > 0}))
+    return rows
+
+
+def report(core, p, facts):
+    d = core["board_datum"]
+    budget = d["pad_half_mm"] - d["box_in_core_mm"] - d["pin_in_box_mm"]
+    out = ["", "## Board datum for the speaker pins", "",
+           "Worst case for each way of locating the board in plane (datums.py). Pads' budget %.2f mm: half-width %.2f "
+           "less the box in the core %.2f and the pin in the box %.2f. Margin is what is left for the spring pin's "
+           "plunger play (UNVERIFIED). Chosen: **%s**." % (budget, d["pad_half_mm"], d["box_in_core_mm"],
+                                                           d["pin_in_box_mm"], d["chosen"]), "",
+           "| Option | Locators (mm) | At a locator (mm) | Assembly clearance (mm) | At the pads (mm) | Margin (mm) | "
+           "Verdict | DFM, low scale | DFM, high scale | Assembly | Rework |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in matrix(core, p, facts):
+        sites = "none clear" if not r["sites"] else "; ".join("(%.2f, %.2f)" % tuple(s) for s in r["sites"])
+        fmt = lambda v: "-" if v is None else "%.3f" % v  # noqa: E731
+        out.append("| %s | %s | %.3f | %.3f | %s | %s | %s | %s | %s | %s | %s |" % (
+            r["name"], sites, r["locator_mm"], r["assembly_mm"], fmt(r["at_pads_mm"]), fmt(r["margin_mm"]),
+            "pass" if r["pass"] else "fail", r["dfm_low"], r["dfm_high"], r["assembly"], r["rework"]))
+    out += ["", "Tolerances: board hole ±%.3f (%s); hole position ±%.3f (%s); case bore ±%.3f and position ±%.3f "
+            "(%s); M2 major %.3f to %.3f (%s)." % (d["board_hole_tol_mm"], d["board_hole_tol_source"],
+                                                    d["board_hole_position_mm"], d["board_hole_position_source"],
+                                                    d["case_bore_tol_mm"], d["case_position_mm"],
+                                                    d["case_bore_tol_source"], d["screw_major_mm"][0],
+                                                    d["screw_major_mm"][1], d["screw_major_source"])]
+    return out

@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import check  # noqa: E402
+import datums  # noqa: E402
 import hatposes  # noqa: E402
 import hatroute  # noqa: E402
 import plan as planner  # noqa: E402
@@ -85,6 +86,7 @@ def matrices(core, p, facts):
     out += hat_candidates(core, p, facts)
     out += speaker_homes(core, p, facts)
     out += openings_dfm(core, p)
+    out += datums.report(core, p, facts)
     return out, rows
 
 

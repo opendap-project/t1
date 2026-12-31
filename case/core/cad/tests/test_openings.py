@@ -1,4 +1,4 @@
-"""Every wall opening carries its design-for-manufacturing and ingress row; the datum bores are in the plan."""
+"""Every wall opening carries its design-for-manufacturing and ingress row."""
 import os
 import sys
 import unittest
@@ -22,16 +22,6 @@ class Openings(unittest.TestCase):
         lines = build.openings_dfm(self.core, self.plan)
         self.assertEqual(sum(ln.startswith("| ") and not ln.startswith("| Opening") for ln in lines), len(parts) + 1)
 
-    def test_datum_bores(self):
-        bm = self.core["board_mount"]
-        bores = {f["hole"]: f["r"] * 2 for f in self.plan["features"] if f["id"].endswith("-hole")}
-        for h, d in bores.items():
-            want = bm["datum_bore_mm"] if h in bm["datum_holes"] else bm["bore_mm"]
-            self.assertAlmostEqual(d, want, places=3)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class StepGuard(unittest.TestCase):

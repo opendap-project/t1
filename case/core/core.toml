@@ -34,15 +34,48 @@ boss_od_status = "provisional"
 bore_mm = 2.4
 bore_status = "decided"
 bore_source = "ISO 273 medium series clearance for M2 (the screw passes through to the faceplate)"
-# The board's in-plane datums: the two bottom bosses take the screw closer, so the screws locate the board for the
-# speaker box's spring pins (board ADR 0035 stack-up). M2's major diameter is 2.0 mm at most (ISO 68-1), so 2.1 mm
-# passes it with 0.05 a side; the top two keep the medium bore and absorb the hole spacing.
-datum_holes = ["H3", "H4"]
-datum_bore_mm = 2.1
-datum_bore_status = "provisional"
 rib_mm = 1.2
 rib_status = "provisional"
 rib_note = "ribs tie each boss to the nearest walls, as thick as the wall"
+
+# The board's in-plane datum (board ADR 0035 stack-up): the speaker box's spring pins need the board located to the
+# case within what the 1.2 mm pads leave. datums.py computes each option's worst-case fit and its effect at the pads,
+# and searches the board for the locating pins' sites; the matrix is in checks.md. Tolerances marked UNVERIFIED are
+# typical figures until the fab and the case's maker state theirs.
+[board_datum]
+chosen = "pins"
+pad_half_mm = 0.6
+pads_mm = [[-4.3, -35.6], [-1.8, -35.6]]
+box_in_core_mm = 0.10
+pin_in_box_mm = 0.10
+screw_major_mm = [1.886, 1.981]
+screw_major_source = "ISO 965-2, M2 6g external thread major diameter"
+board_hole_tol_mm = 0.05
+board_hole_tol_source = "UNVERIFIED: typical finished NPTH tolerance; the fab states its own"
+board_hole_position_mm = 0.075
+board_hole_position_source = "UNVERIFIED: typical drill-to-copper registration; the fab states its own"
+case_bore_tol_mm = 0.05
+case_bore_tol_source = "a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)"
+case_position_mm = 0.05
+case_position_source = "the case drawing's positional tolerance between the datum features and the speaker box seat"
+# The options compared. Screws locate through their clearances (board hole on the screw, screw in the case bore); a
+# dowel pin locates through one clearance (board hole on the pin). Pins: ISO 2338 1.0 mm h6 (0 / -0.006, ISO 286-2),
+# one into a round hole, one into a slot along the line between them.
+options = [{ key = "screws-case-bore", name = "M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built)", board_hole_mm = 2.2, case_bore_mm = 2.1, dfm_low = "a toleranced 2.1 mm bore machined in the boss", dfm_high = "core pins in the mould", assembly = "none added", rework = "unchanged" },
+           { key = "screws-board-npth", name = "M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm", board_hole_mm = 2.1, case_bore_mm = 2.4, dfm_low = "none added in the case", dfm_high = "none added in the case", assembly = "the screw threads catch in a 2.05 mm hole at worst case", rework = "unchanged" },
+           { key = "pins", name = "Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH", pin_mm = [0.994, 1.0], board_hole_mm = 1.1, slot_mm = [1.1, 1.8], dfm_low = "two stainless dowels pressed into reamed holes in a pillar beside each bottom boss", dfm_high = "the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould)", assembly = "the board drops onto the pins before its screws: one step that also aligns it", rework = "the board lifts off the pins; nothing to undo" }]
+pin_pillar_mm = 2.4
+pin_hole_keep_mm = 0.5
+pin_pillar_keep_mm = 0.2
+pin_board_edge_mm = 1.0
+pin_search_y_mm = [-28.3, -20.0]
+pin_search_step_mm = 0.25
+# The pins' sites, as datums.pin_sites() finds them (a test keeps them equal), and the dowel: ISO 2338 1 h6 x 2.5,
+# pressed 1.6 mm into a blind reamed hole in the pillar, 0.85 mm into the board (its top below the
+# board's front face at the thinnest board). The dowel is a bought part, not in the core's STEP.
+pin_sites_mm = [[-25.8, -24.55], [27.95, -24.55]]
+pin_sites_status = "provisional: the board's holes are the board placement's"
+dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.6, standard = "ISO 2338 1 h6 x 2.5, stainless" }
 
 # The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),
 # fused to the side walls; the reliefs and strips of CB-06 to CB-08 are cut from it (their volumes are the CB rows').
@@ -115,7 +148,7 @@ clearance_status = "provisional"
 # kind of opening (assessment, provisional). A wall with any opening needs one side action in the core's mould.
 dfm = [{ kind = "USB-C", refs = ["J4601"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "none: the receptacle is on the board", ingress = "a sealed (IP-rated) receptacle with a gasket to the wall's inner face; the board's part choice" },
        { kind = "audio jack", refs = ["J3401", "J4001"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "none: the jacks are on the board", ingress = "sealed jacks, or a gasket ring between each jack's front and the wall; the board's part choice" },
-       { kind = "microSD", refs = ["J6201"], tooling_low = "machined or printed with the core", tooling_high = "the top wall's side action", assembly = "none", ingress = "a push-push socket does not seal: a plug or door over the slot, or the slot inside a sealed cover" },
+       { kind = "microSD", refs = ["J6201"], tooling_low = "machined or printed with the core", tooling_high = "the top wall's side action", assembly = "none", ingress = "IP-target item, not a blocker: a push-push socket does not seal, so a plug or door over the slot, or the slot inside a sealed cover" },
        { kind = "side button", refs = ["SW6901", "SW6902", "SW6903", "SW6904"], tooling_low = "machined or printed with the core", tooling_high = "the left and right walls' side actions", assembly = "button caps placed in the openings by hand (low) or fixture (high)", ingress = "an elastomer seal between each cap and the wall, or sealed switches; the board's part choice" },
        { kind = "speaker port", refs = ["speaker"], tooling_low = "machined or printed with the core", tooling_high = "the bottom wall's side action", assembly = "membrane on the wall's inner face, the speaker box's gasket over it", ingress = "IP-rated acoustic membrane on a 1 mm land (board ADR 0035)" }]
 

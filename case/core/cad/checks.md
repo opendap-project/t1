@@ -309,16 +309,28 @@ One row per opening; IP65 is aimed at, never a blocker. 4 walls carry openings, 
 | J3401 (audio jack) | bottom | x -27.68 to -16.91 | -0.85 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the jacks are on the board | sealed jacks, or a gasket ring between each jack's front and the wall; the board's part choice |
 | J4001 (audio jack) | bottom | x -16.95 to -6.16 | -3.05 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the jacks are on the board | sealed jacks, or a gasket ring between each jack's front and the wall; the board's part choice |
 | J4601 (USB-C) | bottom | x -5.67 to 5.67 | 0.14 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the receptacle is on the board | a sealed (IP-rated) receptacle with a gasket to the wall's inner face; the board's part choice |
-| J6201 (microSD) | top | x 5.33 to 21.68 | 1.77 to 4.05 | machined or printed with the core | the top wall's side action | none | a push-push socket does not seal: a plug or door over the slot, or the slot inside a sealed cover |
+| J6201 (microSD) | top | x 5.33 to 21.68 | 1.77 to 4.05 | machined or printed with the core | the top wall's side action | none | IP-target item, not a blocker: a push-push socket does not seal, so a plug or door over the slot, or the slot inside a sealed cover |
 | SW6901 (side button) | right | y 26.16 to 32.84 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | SW6902 (side button) | left | y 27.25 to 33.95 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | SW6903 (side button) | left | y 21.16 to 27.84 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | SW6904 (side button) | left | y 33.38 to 40.06 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | speaker (speaker port) | bottom | x -24.15 to -8.15 | -9.00 to -8.50 | machined or printed with the core | the bottom wall's side action | membrane on the wall's inner face, the speaker box's gasket over it | IP-rated acoustic membrane on a 1 mm land (board ADR 0035) |
 
+## Board datum for the speaker pins
+
+Worst case for each way of locating the board in plane (datums.py). Pads' budget 0.40 mm: half-width 0.60 less the box in the core 0.10 and the pin in the box 0.10. Margin is what is left for the spring pin's plunger play (UNVERIFIED). Chosen: **pins**.
+
+| Option | Locators (mm) | At a locator (mm) | Assembly clearance (mm) | At the pads (mm) | Margin (mm) | Verdict | DFM, low scale | DFM, high scale | Assembly | Rework |
+|---|---|---|---|---|---|---|---|---|---|---|
+| M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built) | (-26.80, -27.00); (26.80, -27.00) | 0.439 | 0.069 | 0.580 | -0.180 | fail | a toleranced 2.1 mm bore machined in the boss | core pins in the mould | none added | unchanged |
+| M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.80, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.712 | -0.312 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
+| Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.95, -24.55) | 0.203 | 0.050 | 0.286 | 0.114 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
+
+Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
+
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10112.2 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 10116.4 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

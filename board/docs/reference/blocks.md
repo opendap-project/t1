@@ -557,9 +557,9 @@ Each output is one module for variants (maintainer request): the parent groups t
 
 | Field | Content |
 |---|---|
-| Bound by | BRD-031 (should); BRD-027 (not met yet: no interlock with FP_3V3, see its Context) |
+| Bound by | BRD-031 (should); BRD-027 (interlocked with FP_3V3; an indicator's presence is not checked in hardware yet, see its Context) |
 | Interface | PDM CLK1, SDI1, MIC_1V8 |
-| Power domain | MIC_1V8 (shared with `blk.mic-main`). Not yet interlocked with the privacy indicator's supply (FP_3V3), as BRD-027 asks: open on the board (BRD-027 Context) |
+| Power domain | MIC_1V8 (shared with `blk.mic-main`), through a TPS22916C enabled by FP_3V3, the privacy indicator's supply (BRD-027) |
 | Measure | Link #35 on its MIC_1V8 branch |
 | Absent state | Unfitted: SDI1 pulled down; CLK1 parked low |
 | Holds / revision | Holds: IM72D128 |

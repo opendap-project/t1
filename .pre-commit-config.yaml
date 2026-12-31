@@ -185,6 +185,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(board/studies/thermal/device/|product/records/envelope\.toml$|case/core/core\.toml$|board/component\.toml$)
+      - id: board-thermal-backstop-tests
+        name: thermal backstop sizing tests (unittest)
+        entry: sh -c 'cd board/studies/thermal/backstop && python3 -m unittest discover -s tests -p "test_*.py"'
+        language: system
+        pass_filenames: false
+        files: ^board/studies/thermal/(backstop|device)/
       - id: case-pocket-floor-study-tests
         name: pocket floor material study tests (unittest)
         entry: sh -c 'cd case/studies/pocket-floor && python3 -m unittest discover -s tests -p "test_*.py"'

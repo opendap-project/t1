@@ -6,7 +6,7 @@
 
 | Column | How it is computed |
 |---|---|
-| Thermal budget | The [device thermal model](../../../board/studies/thermal/device/README.md) run with the floor's conductivity and thickness: the sustained dissipation within IEC 62368-1 TS1 less the margin, held and on a table |
+| Thermal budget | The [device thermal model](../../../board/studies/thermal/device/README.md) run with the floor's conductivity and thickness: the sustained dissipation within IEC 62368-1 TS1 less the governor's 4 °C margin (product ADR 0010), held and on a table |
 | Air at the RK809 | At the table-pose budget |
 | Pack protection | The sheet's tensile strength times its thickness: its resistance to puncture and tearing per unit width, from a board part's edge or a drop |
 | Stiffness | The plate's bending stiffness, E·t³, relative to PC |
@@ -19,13 +19,13 @@ The material values are typical ones (**UNVERIFIED** until the sheet's certified
 
 **Run.** `python3 run.py [--json]`; tests: `python3 -m unittest discover -s tests`.
 
-## Matrix (2026-12-31)
+## Matrix (2026-12-31, TS1 less 4 °C)
 
 | Option | Budget held / table | Air at the RK809 (table) | Puncture | Stiffness | RF (edge to top wall) | Left to the pack | Mass | Insulated edges |
 |---|---|---|---|---|---|---|---|---|
-| PC 0.4 mm, moulded with the core | 2.97 / 2.76 W | 55.0 °C | 24 N/mm | ×1.0 | — | +0.00 mm | 1.6 g | no |
-| Aluminium 5052-H32 0.3 mm + liner | **3.37 / 3.57 W** | **51.1 °C** | 68 N/mm | **×12.8** | 7.75 mm, pass | +0.05 mm | 2.8 g | yes |
-| Stainless 304 0.2 mm + liner | 3.21 / 3.26 W | 52.6 °C | **103 N/mm** | ×10.5 | 7.75 mm, pass | **+0.15 mm** | 5.5 g | yes |
+| PC 0.4 mm, moulded with the core | 2.80 / 2.60 W | 53.4 °C | 24 N/mm | ×1.0 | — | +0.00 mm | 1.6 g | no |
+| Aluminium 5052-H32 0.3 mm + liner | **3.18 / 3.37 W** | **49.8 °C** | 68 N/mm | **×12.8** | 7.75 mm, pass | +0.05 mm | 2.8 g | yes |
+| Stainless 304 0.2 mm + liner | 3.03 / 3.07 W | 51.2 °C | **103 N/mm** | ×10.5 | 7.75 mm, pass | **+0.15 mm** | 5.5 g | yes |
 
 | Option | DFM, low scale (prototype, small batches) | DFM, high scale (production) |
 |---|---|---|
@@ -39,12 +39,12 @@ The material values are typical ones (**UNVERIFIED** until the sheet's certified
 
 **Aluminium 5052-H32, 0.3 mm, with a 0.05 mm polyimide liner on its board face, wrapped over the contact window's edge.** Against PC:
 
-- **Thermal budget:** +0.40 W held and +0.81 W on a table, and the air at the RK809 is 3.9 °C cooler.
+- **Thermal budget:** +0.38 W held and +0.77 W on a table, and the air at the RK809 is 3.6 °C cooler.
 - **Pack protection:** 2.9 times better.
 - **Stiffness:** about 13 times higher.
 - **RF:** passes.
 - **Stack:** fits the layer with 0.05 mm to spare.
 
-It beats stainless on the thermal budget (+0.16 W held, +0.31 W on a table) and on mass. Stainless gives more puncture resistance and 0.10 mm more for the pack. Aluminium's 68 N/mm is already about three times PC's, so its thermal budget, which is what feeds the sustained headphone output before the governor acts, weighs more.
+It beats stainless on the thermal budget (+0.15 W held, +0.30 W on a table) and on mass. Stainless gives more puncture resistance and 0.10 mm more for the pack. Aluminium's 68 N/mm is already about three times PC's, so its thermal budget, which is what feeds the sustained headphone output before the governor acts, weighs more.
 
 The cost is one more part, the liner, and the overmoulded or bonded joint. ADR 0020 stays as it is; the case changes (case ADR 0007).

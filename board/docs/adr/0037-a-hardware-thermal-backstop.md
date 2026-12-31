@@ -1,0 +1,79 @@
+# ADR 0037: A hardware thermal backstop sheds charging, the HAT supply and the headphone rails
+
+- **Status:** Accepted (2026-12-31).
+- **Date:** 2026-12-31
+- **Amends:** [product ADR 0010](../../../product/docs/adr/0010-the-device-governs-its-sustained-dissipation.md) item 4 (the governor's margin 4 °C) and its T1-086 consequence (a hardware backstop under the governor)
+- **Basis:** T1-086 (no safety function on software alone), T1-083 (TS1 in the worst case), T1-091 and [product ADR 0010](../../../product/docs/adr/0010-the-device-governs-its-sustained-dissipation.md) (the governor), BRD-049 (limits visible); the [backstop sizing](../../studies/thermal/backstop/README.md) and the [device thermal model](../../studies/thermal/device/README.md); TI SLVSE13J (TLV7041); BQ25798 SLUSDV2C; the expander's ports (`interfaces/soc-balls/expander.toml`); the power tree (vcc3v3_sys always on).
+
+**Sources.**
+
+- TLV7041 (SLVSE13J):
+  - open-drain output; supply current 335 nA typical, 900 nA maximum (p. 8);
+  - offset ±8 mV maximum, internal hysteresis 2–17 mV (p. 8);
+  - "North West" SOT-23-5 pinout: 1 OUT, 2 V−, 3 IN+, 4 IN−, 5 V+ (p. 3);
+  - below its minimum supply, the power-on reset keeps the open-drain output at high impedance (p. 17);
+  - its inputs are fault tolerant and stay at high impedance when the comparator is unpowered (p. 17).
+- BQ25798 (SLUSDV2C): charging is suspended while TS is below VT5, which is 60 °C with a 103AT NTC (p. 14). That threshold is fixed and no register moves it.
+- vcc3v3_sys is always on: its EN is tied to VSYS_LV, whose EN is tied to VSYS (`blk.pwr-3v3-sys`, `blk.pwr-vsys-lv`).
+
+## Context
+
+- **Why a backstop.** The governor of product ADR 0010 holds the accessible faces within TS1, and it is software. TS1 is a safeguard against thermal burns, so under T1-086 it may not rest on software alone.
+- **What the hardware already limits.** The charger's T5 suspend, its die regulation, and the RK3566 and RK809 thermal shutdowns. They protect the cells and the silicon. None of them limits the headphone stage or the HAT supply.
+- **What happens without the governor.** T1-083's worst case puts the front face at 66.5 °C (device model).
+- **Which sensor.** The device model gives the board node's temperature in two cases:
+  - with the governor holding the face at TS1 less 4 °C: 53.7 °C held, 56.1 °C on a table;
+  - with the face at TS1 (48 °C): 59.9 °C held, 62.9 °C on a table.
+
+  The window between the governed maximum and the coolest TS1 crossing, 56.1–59.9 °C, opens on the board node in both poses. On the pocket floor, by contrast, the hottest governed reading is above the coolest reading at TS1. So the backstop reads the board.
+- **Why a 4 °C margin.** With the governor at TS1 less 3 °C the window is 57.8–59.9 °C. No combination of standard parts keeps the worst-case trip inside it. At 4 °C the chosen values pass with 0.79 °C to spare (the sizing tool).
+
+## Decision
+
+1. **A new block, `blk.thermal-backstop`.**
+   - A TLV7041 comparator, powered from vcc3v3_sys with 100 nF.
+   - An NTC that reads the board's mean temperature, in its own divider: Rtop 31.6 kΩ 0.1 % from vcc3v3_sys, a 100 kΩ NTC to ground, into IN−.
+   - The reference: R1 365 kΩ and R2 301 kΩ, both 0.1 %, into IN+.
+   - The hysteresis: Rh 4.22 MΩ 1 % from IN+ to OUT.
+   - OUT pulled up to vcc3v3_sys by 100 kΩ: the net `THERM_TRIP`, high when tripped.
+2. **Trip and release.**
+   - Trip at a board temperature of 57.8 °C nominal, 56.9–59.1 °C over every part tolerance.
+   - Release at 54.0 °C nominal.
+   - Standby draw 30 µA at 25 °C, from the always-on rail.
+3. **It sheds all three loads at once.** `THERM_TRIP` drives the gates of three DMG1012T N-FETs:
+   - **Charging:** Q1 pulls `BAT_NTC` (the BQ25798 TS pin) to ground. The charger reads the pack as above T5 and suspends charging in hardware. No register setting is needed, and a watchdog reset does not undo it.
+   - **The HAT supply:** Q2 pulls `HAT5V_EN` low on the load side, at the eFuse #A EN and the 5.1 V buck's OR. That turns off the HAT's 5 V.
+   - **The headphone stage:** Q3 pulls `HPA_LDO_EN` low on the load side. That turns off the four headphone LDOs (LT3045 × 2, LT3094 × 2), and with them the stage's dissipation.
+   - Each software driver reaches its enable through a 1 kΩ series resistor, so a FET never shorts a push-pull output: expander P02 for `HAT5V_EN`, SoC ball 1T6 for `HPA_LDO_EN`. The driver-side nets are `HAT5V_EN_IO` and `HPA_LDO_EN_IO`. The software controls and the backstop therefore combine as a wired-AND: either one can turn a load off.
+4. **Readable.** `THERM_TRIP` goes to expander P05. That port was a spare output and becomes an input, so its change raises `EXP_INT_N`. The governor reads it, and the user is told which limit acted and why (BRD-049, product ADR 0010).
+5. **Fails safe.**
+   - A comparator without supply, or one that fails open, leaves `THERM_TRIP` pulled high, so the backstop trips.
+   - When vcc3v3_sys is off, VSYS is gone and nothing dissipates.
+   - The comparator's inputs stay at high impedance when it is unpowered (SLVSE13J p. 17).
+6. **Testable.** `THERM_TRIP` gets a flying-probe target (ADR 0028). Production forces it high and checks that `BAT_NTC`, `HAT5V_EN` and `HPA_LDO_EN` fall. Evaluation v5-15 heats the NTC on the prototype.
+7. **Parts.**
+
+   | Item | Part | Second source |
+   |---|---|---|
+   | Comparator | TI TLV7041DBVR (SOT-23-5) | Microchip MCP6566T-E/OT on the same land: KiCad's symbol library gives both the same pinout, but Microchip's datasheet was not read (**UNVERIFIED**) |
+   | NTC | Murata NCP15WF104F03RC, 100 kΩ 1 %, B25/50 4250 K (0402, the land of the board's 10 kΩ NTC) | Values **UNVERIFIED**; the datasheet was not read |
+   | Resistors | 0.1 % thin film in the YAGEO RT0402 family the board already uses | Their range **UNVERIFIED** until the maker's sheet is read |
+   | FETs | DMG1012T (BOM line 35) | — |
+
+   | DFM | Low scale (prototype) | High scale (production) |
+   |---|---|---|
+   | Assembly | 13 standard SMT parts: one SOT-23-5, three SOT-523, nine 0402 | Same; no special process |
+   | Test | Heat the NTC (v5-15) | A flying-probe step on `THERM_TRIP` |
+   | Area | About 4 × 4 mm for the comparator cluster; the FETs beside their targets | — |
+
+## Consequences
+
+- **The governor works within the backstop.** It holds the face 4 °C under TS1 (product ADR 0010, amended): hold point 2.99 W, board NTC threshold 39 °C, pack NTC 38 °C.
+- **Placement.**
+  - The NTC must read the board's mean: at least about 5 mm from the SoC, the RK809, the OPA1622s and the converters' inductors.
+  - The FETs sit beside their targets.
+  - Placement places them, at a spot router names, without re-placing the board.
+- **Schematic.** The block is drawn by the board's generator (`blk.thermal-backstop`, its parts in `generator/parts.py`) in a follow-up change, with its block record, its BOM lines and the expander's P05.
+- **Prototype calibration.** The prototype measures the board node against the faces (v5-13). The window, the trip and the resistors are then set again from the measurements, using the sizing tool.
+- **Draw.** The 100 kΩ NTC keeps the standby draw at 30 µA. A 10 kΩ NTC would draw about 240 µA.
+- **Open:** the NTC's and MCP6566's datasheets, and the RT0402 range. Each is marked **UNVERIFIED** where it is used.

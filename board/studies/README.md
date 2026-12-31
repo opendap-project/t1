@@ -9,6 +9,7 @@ Each study answers one question about the board and stays runnable for the next 
 | [`spice/output-stage/`](spice/output-stage/README.md) | Headphone output stage and its rails | ngspice, `odw sim` |
 | [`spice/vsys-bucks/`](spice/vsys-bucks/README.md) | VSYS bucks: load steps and loop gain (VSYS buck and MaskROM simulations) | `odw sim batch`, `odw sim` |
 | [`thermal/device/`](thermal/device/README.md) | The whole device in steady state: the accessible faces and the internal air in each scenario, the dissipation the closed body holds within IEC 62368-1 TS1 (T1-083), and the internal air temperature the board-level checks take | Python (tools `sim/thermal.py`), `odw sim` |
+| [`thermal/backstop/`](thermal/backstop/README.md) | The hardware thermal backstop's trip window (from the device model) and its comparator divider and hysteresis, sized over every part tolerance (board ADR 0037) | Python (`run.py`, the device model) |
 | [`thermal/rk809-ep/`](thermal/rk809-ep/README.md) | RK809 exposed pad: the junction temperature at 2 W through the board, and the land's conduction to L5 | Python, `odw sim` |
 | [`layout/bga-escape/`](layout/bga-escape/README.md) | RK3566 BGA escape, decoupling and core planes | KiCad's Python |
 | [`layout/ddr-ballmap/`](layout/ddr-ballmap/README.md) | Does the SoC-to-LPDDR4X connection follow the RK3566 reference (no DQ or CA swap)? | Python |

@@ -4,11 +4,11 @@ version = 1
 
 [[check]]
 id = "device-playback-ts1"
-description = "Playback with the screen on, lying on a table: the hottest face within IEC 62368-1 TS1 (48 C) less the 3 C margin"
+description = "Playback with the screen on, lying on a table: the hottest face within IEC 62368-1 TS1 (48 C) less the 4 C margin"
 command = ["python3", "run.py", "--json"]
 pattern = '"hottest_face_c": ([-+0-9.eE]+), "limit_c": [0-9.]+, "pass": (?:true|false), "pose": "(?:held|table)", "scenario": "playback-screen-on"'
 reduce = "all"
-max = 45.0
+max = 44.0
 unit = "C"
 source = "T1-083 (IEC 62368-1 TS1 > 1 min, 48 C, UL Japan technical brief, Table 42 abridged); model.toml margin"
 

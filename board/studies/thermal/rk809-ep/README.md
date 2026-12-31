@@ -28,7 +28,7 @@ upper bound.
 
 **Pass.** The junction stays at least 10 °C under its 125 °C limit (§6.1) with the air inside the closed body at
 60 °C. The [device thermal model](../device/README.md) bounds the 60 °C: with the dissipation governed to the
-IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 53.0 °C at worst (its check `device-governed-air`). Each
+IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 51.6 °C at worst (its check `device-governed-air`). Each
 option also reports the highest internal air temperature it holds with the margin (Ta max). The 10 °C margin is a
 method choice.
 

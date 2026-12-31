@@ -1,0 +1,47 @@
+# The hardware thermal backstop's sizing inputs (board ADR 0037): a TLV7041 comparator on a board NTC, its divider
+# and hysteresis. run.py reads these, takes the trip window from the device thermal model, and sizes the resistors.
+
+[supply]
+vcc_v = 3.3                     # vcc3v3_sys, always on (blk.pwr-3v3-sys: EN = VSYS_LV); the circuit is ratiometric
+
+[ntc]
+# a 100 kOhm NTC, so the always-on divider draws tens of microamps (a 10 kOhm one, the board's TH_10k, draws about
+# 240 uA at 25 C from vcc3v3_sys); same family and 0402 land as TH_10k
+part = "Murata NCP15WF104F03RC"
+r25_ohm = 100000
+r25_tol = 0.01
+b_k = 4250                      # B25/50
+b_tol = 0.01
+status = "UNVERIFIED: R25, its tolerance, B25/50 and its tolerance from the maker's part code; the datasheet was not read (the maker's site refused automated access, 2026-12-31)"
+
+[comparator]
+part = "TI TLV7041DBVR (SLVSE13J)"
+offset_v = 0.008                # VIO maximum, VS 1.8 V and 5 V (SLVSE13J p. 8)
+hysteresis_v = [0.002, 0.017]   # VHYS minimum and maximum (SLVSE13J p. 8)
+pullup_ohm = 100000             # OUT to vcc3v3_sys: THERM_TRIP, high when tripped
+
+[resistors]
+# the NTC divider and the reference in 0.1 % thin film (the YAGEO RT0402 family the board already uses); Rh 1 %
+tol = {rtop = 0.001, r1 = 0.001, r2 = 0.001, rh = 0.01}
+series = "E96"
+# the reference divider and the hysteresis resistor stay at or above these, so the always-on draw stays small
+min_ref_ohm = 100000
+min_hyst_ohm = 100000
+
+[target]
+# the trip lies between the board node's reading at the governed limit (the face at TS1 less the margin, the hottest
+# pose) and its reading at TS1 itself (the coolest pose), on the device model's nominal inputs: the backstop never
+# acts while the governor holds the face within its limit, and acts before the face reaches TS1
+release_below_trip_c = 5.0
+# the governor's margin under TS1 that the window is taken at: the device model's 3 °C leaves a window narrower than the
+# trip's worst-case spread; product ADR 0010 holds the face 4 °C under TS1 instead (the matrix shows both)
+governor_margins_c = [3.0, 4.0]
+governor_margin_c = 4.0      # cooling this far after a trip clears it (hysteresis), capture choice
+
+# The values built (board ADR 0037): a passing candidate of the governor-at-TS1-less-4-C matrix with the reference
+# below 400 kOhm (within the thin-film range; the RT0402 range is UNVERIFIED until the maker's sheet is read)
+[chosen]
+rtop_ohm = 31600
+r1_ohm = 365000
+r2_ohm = 301000
+rh_ohm = 4220000

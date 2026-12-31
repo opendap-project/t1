@@ -12,8 +12,8 @@ source = "evaluation v5-08 (surface temperatures at 25 C)"
 [limit]
 ts1_c = 48.0
 ts1_source = "IEC 62368-1 TS1 > 1 min, plastic and metal, 48 C (UL Japan technical brief on touch temperature, Table 42, abridged); later editions UNVERIFIED"
-margin_c = 3.0
-margin_note = "method choice: the model's nodes are face averages; a hot spot on a face sits above its node"
+margin_c = 4.0
+margin_note = "method choice: the model's nodes are face averages, so a hot spot on a face sits above its node (3 C); 4 C so the hardware backstop's worst-case trip fits between the governed limit and TS1 (board ADR 0037, studies/thermal/backstop)"
 
 [geometry]
 board_thickness_mm = 1.046

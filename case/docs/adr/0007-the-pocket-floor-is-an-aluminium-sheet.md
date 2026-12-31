@@ -11,11 +11,11 @@
 
   | Option | Budget held / table | Puncture | Stiffness | RF | Left to the pack | Mass |
   |---|---|---|---|---|---|---|
-  | PC 0.4 mm | 2.97 / 2.76 W | 24 N/mm | ×1.0 | — | 0 | 1.6 g |
-  | Aluminium 0.3 mm | 3.37 / 3.57 W | 68 N/mm | ×12.8 | 7.75 mm, pass | +0.05 mm | 2.8 g |
-  | Stainless 0.2 mm | 3.21 / 3.26 W | 103 N/mm | ×10.5 | 7.75 mm, pass | +0.15 mm | 5.5 g |
+  | PC 0.4 mm | 2.80 / 2.60 W | 24 N/mm | ×1.0 | — | 0 | 1.6 g |
+  | Aluminium 0.3 mm | 3.18 / 3.37 W | 68 N/mm | ×12.8 | 7.75 mm, pass | +0.05 mm | 2.8 g |
+  | Stainless 0.2 mm | 3.03 / 3.07 W | 103 N/mm | ×10.5 | 7.75 mm, pass | +0.15 mm | 5.5 g |
 
-  The thermal budget is the dissipation the body sustains within IEC 62368-1 TS1 less a 3 °C margin.
+  The thermal budget is the dissipation the body sustains within IEC 62368-1 TS1 less the governor's 4 °C margin (product ADR 0010).
 
 ## Decision
 
@@ -30,8 +30,8 @@
    The sheet clears every core feature that passes through it by 0.2 mm. Where the holes would leave metal narrower than 0.6 mm, they merge into one notch from the sheet's edge. At each lower corner, the boss, its rib, the datum pillar and the pillar's rib share one notch.
 3. **Low scale:** a laser-cut or etched sheet with the liner laminated, bonded to the ledges. **High scale:** a stamped sheet with its liner, insert-moulded into the core, the bosses and pillars overmoulded through its holes.
 4. **Why aluminium:**
-   - Against PC: +0.40 W of budget held and +0.81 W on a table, 2.9 times the puncture resistance, about 13 times the stiffness, and the RF rule met.
-   - Against stainless: +0.16 W and +0.31 W of budget, at half the mass. Aluminium's puncture resistance is already about three times PC's, so the budget weighs more: it is what feeds the sustained headphone output before the device governs its dissipation (T1-083).
+   - Against PC: +0.38 W of budget held and +0.77 W on a table, 2.9 times the puncture resistance, about 13 times the stiffness, and the RF rule met.
+   - Against stainless: +0.15 W and +0.30 W of budget, at half the mass. Aluminium's puncture resistance is already about three times PC's, so the budget weighs more: it is what feeds the sustained headphone output before the device governs its dissipation (T1-083).
 
 ## Consequences
 

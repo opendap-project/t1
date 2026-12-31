@@ -14,7 +14,7 @@ envelope = "product/records/envelope.toml"
 faceplate_interface = "interfaces/faceplate/interface.toml"
 board_facts = "board/export/t1-main-board.facts.json"
 
-# Plan-view outline of the body: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
+# The body's outline in plan view: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
 # comfortable corner radii"; it states no value).
 [shell]
 corner_radius_mm = 5.0

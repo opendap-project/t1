@@ -169,8 +169,8 @@ def anchor_rows(plan, facts, access_r):
         r = a["od"] / 2
         near = []
         for p in facts["parts"]:
-            if p["z"] is None or p["ref"].startswith("H"):
-                continue
+            if p["z"] is None or p["ref"].startswith("H") or p["ref"] in plan.get("datum_refs", []):
+                continue                            # holes, not parts: the datum holes' overlap is in datums.py
             if p["side"] == "front" and _circle_gap(a["at"], r, p["box"]) < 0:
                 near.append(p["ref"])
         rows.append((a["hole"], "faceplate standoff", 0.0, "fail" if near else "pass",

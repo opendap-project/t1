@@ -40,7 +40,7 @@ Corner radius 3.3 mm, concentric with the cavity's (CB-03 0.5 mm kept); notches:
 |---|---|---|---|---|
 | column-BL | none | J3401 | J4001, R4605 | 81 |
 | column-TL | none | H1 | C5204, J5202 | 81 |
-| column-BR | [10.7, -44.2] | C904, L901, R904 | - | 70 |
+| column-BR | [11.2, -44.2] | C904, L901, R904 | - | 68 |
 | column-TR | none | H2 | J6201, R1004 | 81 |
 
 ## HAT flat cable route (board hat-flat-cable §15)
@@ -49,124 +49,122 @@ The cable leaves J4701 towards the bottom wall and reaches the device-side recep
 
 ### One 180-degree fold
 
-Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 5.397 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 5.397 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
-| -33.44 | -39.11 to -33.44 | C2817, J4601, L2802, speaker | fail |
-| -33.94 | -39.61 to -33.94 | C2817, J4601, L2802, speaker | fail |
-| -34.44 | -40.11 to -34.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -34.94 | -40.61 to -34.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -35.44 | -41.11 to -35.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -35.94 | -41.61 to -35.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -36.44 | -42.11 to -36.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -36.94 | -42.61 to -36.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -37.44 | -43.11 to -37.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -37.94 | -43.61 to -37.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.44 | -44.11 to -38.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.94 | -44.61 to -38.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.44 | -45.11 to -39.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.94 | -45.61 to -39.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -40.44 | -46.11 to -40.44 | C2817, J4601, L2802, L901, speaker | fail |
+| -33.73 | -39.41 to -33.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.23 | -39.91 to -34.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.73 | -40.41 to -34.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -35.23 | -40.91 to -35.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -35.73 | -41.41 to -35.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -36.23 | -41.91 to -36.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -36.73 | -42.41 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -37.23 | -42.91 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -37.73 | -43.41 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.23 | -43.91 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.73 | -44.41 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.23 | -44.91 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.73 | -45.41 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -40.23 | -45.91 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
 
-0 of 15 positions pass.
+0 of 14 positions pass.
 
 ### Two 90-degree bends at HFC-25's radius
 
-Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 4.200 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 4.200 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
-| -33.44 | -37.91 to -33.44 | C2817, J4601, L2802, speaker | fail |
-| -33.94 | -38.41 to -33.94 | C2817, J4601, L2802, speaker | fail |
-| -34.44 | -38.91 to -34.44 | C2817, J4601, L2802, speaker | fail |
-| -34.94 | -39.41 to -34.94 | C2817, J4601, L2802, speaker | fail |
-| -35.44 | -39.91 to -35.44 | C2817, J4601, L2802, speaker | fail |
-| -35.94 | -40.41 to -35.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -36.44 | -40.91 to -36.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -36.94 | -41.41 to -36.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -37.44 | -41.91 to -37.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -37.94 | -42.41 to -37.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.44 | -42.91 to -38.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.94 | -43.41 to -38.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.44 | -43.91 to -39.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.94 | -44.41 to -39.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -40.44 | -44.91 to -40.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -40.94 | -45.41 to -40.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -41.44 | -45.91 to -41.44 | C2817, J4601, L2802, L901, speaker | fail |
+| -33.73 | -38.22 to -33.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.23 | -38.72 to -34.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.73 | -39.22 to -34.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -35.23 | -39.72 to -35.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -35.73 | -40.22 to -35.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -36.23 | -40.72 to -36.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -36.73 | -41.22 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -37.23 | -41.72 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -37.73 | -42.22 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.23 | -42.72 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.73 | -43.22 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.23 | -43.72 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.73 | -44.22 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -40.23 | -44.72 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -40.73 | -45.22 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -41.23 | -45.72 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -41.73 | -46.22 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
 
 0 of 17 positions pass.
 
 ### Two 90-degree bends at HFC-24's radius
 
-Cable: x 1.62 to 24.32 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 2.800 mm (absolute: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 2.800 mm (absolute: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
-| -33.44 | -36.52 to -33.44 | C2817, L2802, speaker | fail |
-| -33.94 | -37.02 to -33.94 | C2817, J4601, L2802, speaker | fail |
-| -34.44 | -37.52 to -34.44 | C2817, J4601, L2802, speaker | fail |
-| -34.94 | -38.02 to -34.94 | C2817, J4601, L2802, speaker | fail |
-| -35.44 | -38.52 to -35.44 | C2817, J4601, L2802, speaker | fail |
-| -35.94 | -39.02 to -35.94 | C2817, J4601, L2802, speaker | fail |
-| -36.44 | -39.52 to -36.44 | C2817, J4601, L2802, speaker | fail |
-| -36.94 | -40.02 to -36.94 | C2817, J4601, L2802, speaker | fail |
-| -37.44 | -40.52 to -37.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -37.94 | -41.02 to -37.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.44 | -41.52 to -38.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -38.94 | -42.02 to -38.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.44 | -42.52 to -39.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -39.94 | -43.02 to -39.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -40.44 | -43.52 to -40.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -40.94 | -44.02 to -40.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -41.44 | -44.52 to -41.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -41.94 | -45.02 to -41.94 | C2817, J4601, L2802, L901, speaker | fail |
-| -42.44 | -45.52 to -42.44 | C2817, J4601, L2802, L901, speaker | fail |
-| -42.94 | -46.02 to -42.94 | C2817, J4601, L2802, L901, speaker | fail |
+| -33.73 | -36.81 to -33.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.23 | -37.31 to -34.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -34.73 | -37.81 to -34.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -35.23 | -38.31 to -35.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -35.73 | -38.81 to -35.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -36.23 | -39.31 to -36.23 | C2817, C2818, C2819, L2802, speaker | fail |
+| -36.73 | -39.81 to -36.73 | C2817, C2818, C2819, L2802, speaker | fail |
+| -37.23 | -40.31 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -37.73 | -40.81 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.23 | -41.31 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -38.73 | -41.81 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.23 | -42.31 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -39.73 | -42.81 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -40.23 | -43.31 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -40.73 | -43.81 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -41.23 | -44.31 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -41.73 | -44.81 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -42.23 | -45.31 to -42.23 | C2817, C2818, C2819, L2802, L901, speaker | fail |
+| -42.73 | -45.81 to -42.73 | C2817, C2818, C2819, L2802, L901, speaker | fail |
 
-0 of 20 positions pass.
+0 of 19 positions pass.
 
 ### The receptacle moved along x (one 180-degree fold at the header's edge)
 
 | Receptacle shift x (mm) | Cable x (mm) | Fold at the header's edge meets | Verdict |
 |---|---|---|---|
-| -24.0 | -22.38 to 0.33 | J3401, J4001, J4601 | fail |
-| -23.0 | -21.38 to 1.32 | J3401, J4001, J4601 | fail |
-| -22.0 | -20.38 to 2.33 | J3401, J4001, J4601 | fail |
-| -21.0 | -19.38 to 3.33 | J3401, J4001, J4601 | fail |
-| -20.0 | -18.38 to 4.33 | J3401, J4001, J4601 | fail |
-| -19.0 | -17.38 to 5.33 | J3401, J4001, J4601 | fail |
-| -18.0 | -16.38 to 6.33 | J4001, J4601, speaker | fail |
-| -17.0 | -15.38 to 7.33 | J4001, J4601, speaker | fail |
-| -16.0 | -14.38 to 8.32 | J4001, J4601, speaker | fail |
-| -15.0 | -13.38 to 9.32 | J4001, J4601, speaker | fail |
-| -14.0 | -12.38 to 10.32 | J4001, J4601, speaker | fail |
-| -13.0 | -11.38 to 11.32 | J4001, J4601, speaker | fail |
-| -12.0 | -10.38 to 12.32 | J4001, J4601, speaker | fail |
-| -11.0 | -9.38 to 13.32 | J4001, J4601, speaker | fail |
-| -10.0 | -8.38 to 14.32 | J4001, J4601, speaker | fail |
-| -9.0 | -7.38 to 15.32 | J4001, J4601, speaker | fail |
-| -8.0 | -6.38 to 16.32 | J4601, speaker | fail |
-| -7.0 | -5.38 to 17.32 | J4601, speaker | fail |
-| -6.0 | -4.38 to 18.32 | J4601, speaker | fail |
-| -5.0 | -3.38 to 19.32 | J4601, speaker | fail |
-| -4.0 | -2.38 to 20.32 | J4601, speaker | fail |
-| -3.0 | -1.38 to 21.32 | J4601, speaker | fail |
-| -2.0 | -0.38 to 22.32 | C2817, J4601, L2802, speaker | fail |
-| -1.0 | 0.62 to 23.32 | C2817, J4601, L2802, speaker | fail |
-| +0.0 | 1.62 to 24.32 | C2817, J4601, L2802, speaker | fail |
-| +1.0 | 2.62 to 25.32 | C2817, J4601, L2802, speaker | fail |
-| +2.0 | 3.62 to 26.32 | C2817, J4601, L2802, speaker | fail |
-| +3.0 | 4.62 to 27.32 | C2817, C2818, C2819, J4601, L2802, speaker | fail |
-| +4.0 | 5.62 to 28.32 | C2817, C2818, C2819, L2802, speaker | fail |
-| +5.0 | 6.62 to 29.32 | C2817, C2818, C2819, L2802, speaker | fail |
-| +6.0 | 7.62 to 30.32 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +7.0 | 8.62 to 31.32 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +8.0 | 9.62 to 32.33 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +9.0 | 10.62 to 33.33 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +10.0 | 11.62 to 34.33 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +11.0 | 12.62 to 35.33 | C2817, C2818, C2819, L2802, speaker, wall | fail |
-| +12.0 | 13.62 to 36.33 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| -24.0 | -18.52 to 4.17 | J3401, J4001, J4601 | fail |
+| -23.0 | -17.52 to 5.17 | J3401, J4001, J4601 | fail |
+| -22.0 | -16.52 to 6.17 | J4001, J4601, speaker | fail |
+| -21.0 | -15.53 to 7.17 | J4001, J4601, speaker | fail |
+| -20.0 | -14.53 to 8.18 | J4001, J4601, speaker | fail |
+| -19.0 | -13.53 to 9.18 | J4001, J4601, speaker | fail |
+| -18.0 | -12.53 to 10.18 | J4001, J4601, speaker | fail |
+| -17.0 | -11.53 to 11.18 | J4001, J4601, speaker | fail |
+| -16.0 | -10.53 to 12.18 | J4001, J4601, speaker | fail |
+| -15.0 | -9.53 to 13.18 | J4001, J4601, speaker | fail |
+| -14.0 | -8.53 to 14.18 | J4001, J4601, speaker | fail |
+| -13.0 | -7.53 to 15.18 | J4001, J4601, speaker | fail |
+| -12.0 | -6.53 to 16.18 | J4001, J4601, speaker | fail |
+| -11.0 | -5.53 to 17.18 | J4601, speaker | fail |
+| -10.0 | -4.53 to 18.18 | J4601, speaker | fail |
+| -9.0 | -3.52 to 19.18 | J4601, speaker | fail |
+| -8.0 | -2.52 to 20.18 | J4601, speaker | fail |
+| -7.0 | -1.52 to 21.18 | J4601, speaker | fail |
+| -6.0 | -0.53 to 22.18 | J4601, L2802, speaker | fail |
+| -5.0 | 0.47 to 23.18 | J4601, L2802, speaker | fail |
+| -4.0 | 1.48 to 24.18 | C2817, J4601, L2802, speaker | fail |
+| -3.0 | 2.48 to 25.18 | C2817, J4601, L2802, speaker | fail |
+| -2.0 | 3.48 to 26.18 | C2817, J4601, L2802, speaker | fail |
+| -1.0 | 4.47 to 27.18 | C2817, C2818, C2819, J4601, L2802, speaker | fail |
+| +0.0 | 5.47 to 28.18 | C2817, C2818, C2819, L2802, speaker | fail |
+| +1.0 | 6.47 to 29.18 | C2817, C2818, C2819, L2802, speaker | fail |
+| +2.0 | 7.47 to 30.18 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +3.0 | 8.47 to 31.18 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +4.0 | 9.47 to 32.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +5.0 | 10.47 to 33.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +6.0 | 11.47 to 34.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +7.0 | 12.47 to 35.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +8.0 | 13.47 to 36.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +9.0 | 14.47 to 37.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +10.0 | 15.47 to 38.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +11.0 | 16.48 to 39.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
+| +12.0 | 17.48 to 40.17 | C2817, C2818, C2819, L2802, speaker, wall | fail |
 
 ## HAT receptacle and cable candidates (hatposes.py)
 
@@ -174,8 +172,8 @@ Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y)
 
 ### c1: the other exit at the present position
 
-- J4701 at 13.10, -31.00, cable leaving -y: hard J4601, speaker; moved C2817, L2802, L901.
-- J4701 at 13.10, -31.00, cable leaving +y: hard J702, J703, J704, J705, J706, battery; moved none.
+- J4701 at 16.95, -31.30, cable leaving -y: hard speaker; moved C2817, C2818, C2819, L2802, L901.
+- J4701 at 16.95, -31.30, cable leaving +y: hard J703, J704, J705, J706, battery; moved C2817.
 
 ### b: the receptacle moved, 22.7 mm cable, one fold
 
@@ -226,11 +224,11 @@ Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y)
 
 | Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
 |---|---|---|---|---|---|
-| 16.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, C806, L2802, L901, speaker | 7 |
+| 16.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 17.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 17.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 18.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
 | 16.95, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
-| 17.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, C806, L2802, L901, speaker | 7 |
-| 16.95, -32.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
-| 17.45, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
 
 Speaker homes: 0 of these 127 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
 
@@ -240,11 +238,11 @@ Speaker homes: 0 of these 127 candidates leave the speaker and its shelf (15 × 
 
 | Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
 |---|---|---|---|---|---|
-| 16.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
+| 16.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, speaker | 5 |
+| 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, speaker | 5 |
+| 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, speaker | 5 |
+| 18.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, speaker | 5 |
 | 16.95, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401, speaker | 6 |
-| 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
-| 17.45, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401, speaker | 6 |
-| 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802, speaker | 6 |
 
 Speaker homes: 0 of these 165 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
 
@@ -254,11 +252,11 @@ Speaker homes: 0 of these 165 candidates leave the speaker and its shelf (15 × 
 
 | Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
 |---|---|---|---|---|---|
-| 16.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802 | 5 |
+| 16.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802 | 4 |
+| 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802 | 4 |
+| 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802 | 4 |
+| 18.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802 | 4 |
 | 16.95, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401 | 5 |
-| 17.45, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802 | 5 |
-| 17.45, -31.80 | -y | 22.7 | 4.20 | C2817, C2818, C2819, L2802, L5401 | 5 |
-| 17.95, -31.30 | -y | 22.7 | 4.20 | C2817, C2818, C2819, C806, L2802 | 5 |
 
 ### S route (two bends the other way, the piece beyond them), 22.7 mm cable at 2.8 mm
 
@@ -328,6 +326,11 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 
 Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.085 mm simply supported, 0.021 mm clamped; surface strain 186 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
+The datum holes beside the screw holes: the faceplate's standoff (4.6 mm) and the boss stand on the board around the screw; a negative gap is the width of the standoff's foot over the datum hole's edge (the dowel stops below the board's front face):
+
+- DH1 by H3: -0.204 mm
+- DH2 by H4: -0.359 mm
+
 Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A (strain limit by board thickness and strain rate): not read, UNVERIFIED:
 
 - U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 131 microstrain
@@ -336,7 +339,7 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-The core's STEP (one valid solid, 10116.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 10115.9 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
@@ -346,4 +349,4 @@ The core's STEP (one valid solid, 10116.1 mm³) against the board's STEP, the bo
 | L601 | 9.85, -18.10, 2.25, 14.15, -13.80, 3.75 | 0.000 | 0.154 | tight |
 | L4401 | 17.55, -18.80, 2.25, 21.85, -14.50, 3.75 | 0.000 | 0.154 | tight |
 
-0 fail, 5 tight over 1746 board items (clearance 0.2 mm).
+0 fail, 5 tight over 1745 board items (clearance 0.2 mm).

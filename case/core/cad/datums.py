@@ -62,6 +62,8 @@ def site_ok(core, p, facts, s):
     if abs(x) > hx - d["pin_board_edge_mm"] - half - 1e-9 or abs(y) > hy - d["pin_board_edge_mm"] - hr:
         return False
     for f in facts["parts"]:
+        if f["ref"] in d.get("datum_refs", []):           # the datum holes' own footprints, once placed
+            continue
         if not _clear(f["box"], x, y, hr + d["pin_hole_keep_mm"]):
             return False
         if f["side"] == "back" and not _clear(f["box"], x, y, d["pin_pillar_mm"] / 2 + d["pin_pillar_keep_mm"]):
@@ -192,6 +194,26 @@ def report(core, p, facts):
             "Deflection %.3f mm simply supported, %.3f mm clamped; surface strain %.0f microstrain (simply supported); "
             "E %d MPa (%s). The pins keep contact over that change (their extension margin is 1.6 mm)."
             % (pl["pins"], max(pl["force_n"]), simple, clamped, ue, pl["e_mpa"], pl["e_source"])]
+    fm = core["faceplate_mount"]
+    rows = []
+    for h in facts["holes"]:
+        if h["ref"] not in d.get("datum_refs", []):
+            continue
+        hx, hy = h["at"]
+        half = (h.get("slot", [h["drill"]])[0]) / 2
+        r = h["drill"] / 2
+        for m in facts["holes"]:
+            if m["ref"].startswith("H"):
+                mx, my = m["at"]
+                # nearest point of the hole (a slot along x, or a circle) to the screw hole's centre
+                nx = min(max(mx, hx - (half - r)), hx + (half - r))
+                gap = math.hypot(mx - nx, my - hy) - r - fm["standoff_od_mm"] / 2
+                if gap < 2.0:
+                    rows.append((h["ref"], m["ref"], round(gap, 3)))
+    out += ["", "The datum holes beside the screw holes: the faceplate's standoff (%.1f mm) and the boss stand on the "
+            "board around the screw; a negative gap is the width of the standoff's foot over the datum hole's edge "
+            "(the dowel stops below the board's front face):" % fm["standoff_od_mm"], ""]
+    out += ["- %s by %s: %.3f mm" % r for r in rows] or ["- none"]
     aa = area_arrays(core, facts)
     out += ["", "Area-array parts in the span (y %.1f to %.1f, between H3 and H4), the beam's strain at their x (upper "
             "bound); the limit is %s:" % (pl["span_y_mm"][0], pl["span_y_mm"][1], pl["limit_source"]), ""]

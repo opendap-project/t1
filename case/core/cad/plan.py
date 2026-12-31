@@ -66,6 +66,12 @@ def _overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def mounting_holes(core, facts):
+    """The board's screw holes: every hole but the in-plane datum's (core.toml [board_datum] datum_refs)."""
+    skip = set(core.get("board_datum", {}).get("datum_refs", []))
+    return [h for h in facts["holes"] if h["ref"] not in skip]
+
+
 def plan(core, env, facts):
     P = planes(env)
     W, H = env["body"]["width_mm"], env["body"]["height_mm"]
@@ -120,7 +126,7 @@ def plan(core, env, facts):
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]
     br = bm["boss_od_mm"] / 2
-    for h in facts["holes"]:
+    for h in mounting_holes(core, facts):
         x, y = h["at"]
         feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(br),
                       "z": [floor_bot, board_back], "hole": h["ref"]})
@@ -158,7 +164,7 @@ def plan(core, env, facts):
     # faceplate keeps within; not case material)
     anchors = []
     if fm.get("anchors") == "board_holes":
-        for h in facts["holes"]:
+        for h in mounting_holes(core, facts):
             anchors.append({"hole": h["ref"], "at": h["at"], "od": fm["standoff_od_mm"], "z": [board_front, seat],
                             "screw": fm["screw"], "screw_from": "back"})
 
@@ -200,6 +206,7 @@ def plan(core, env, facts):
         "board_outline": board_outline(facts, R - wall, feats, env["case"]["board_clearance_mm"]),
         "column_search": search,
         "faceplate_anchors": anchors,
+        "datum_refs": list(core.get("board_datum", {}).get("datum_refs", [])),
     }
 
 

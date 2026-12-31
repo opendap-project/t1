@@ -70,10 +70,13 @@ pin_pillar_keep_mm = 0.2
 pin_board_edge_mm = 1.0
 pin_search_y_mm = [-28.3, -20.0]
 pin_search_step_mm = 0.25
-# The pins' sites, as datums.pin_sites() finds them (a test keeps them equal), and the dowel: ISO 2338 1 h6 x 2.5,
-# pressed 1.6 mm into a blind reamed hole in the pillar, 0.85 mm into the board (its top below the
-# board's front face at the thinnest board). The dowel is a bought part, not in the core's STEP.
+# The pins' sites and the dowel: ISO 2338 1 h6 x 2.5, pressed to the bottom of a 1.8 mm blind reamed hole through
+# the pillar into the floor. Its top stands at z 4.454: with a +/-0.2 length tolerance (UNVERIFIED), 4.254 to
+# 4.654, so at least 0.5 mm in the board and 0.046 mm below its front face at the thinnest board (z 4.70), where the
+# faceplate's standoff foot overlaps the datum holes' edges (checks.md). The dowel is a bought part, not in the
+# core's STEP.
 pin_sites_mm = [[-25.8, -24.55], [27.6, -24.55]]
+datum_refs = ["DH1", "DH2"]
 pin_sites_status = "the board's DH1 (round) and DH2 (slot), as the board placement puts them (board ADR 0036); datums.pin_sites() is the search that proposed them"
 # The spring pins' load on the board, between the bottom bosses: a beam the board's full width, simply supported
 # (upper bound) and clamped (lower bound) at H3 and H4, the load at the pads' midpoint. E is a typical FR-4 flexural
@@ -81,7 +84,7 @@ pin_sites_status = "the board's DH1 (round) and DH2 (slot), as the board placeme
 # bosses within span_y_mm get the beam's strain at their x: an upper bound, since the plate's strain falls off away
 # from the load.
 pin_load = { force_n = [1.1, 1.5], pins = 2, e_mpa = 20000, e_source = "UNVERIFIED: typical FR-4 flexural modulus", area_array = ["BGA", "CSP"], span_y_mm = [-45.8, -17.0], limit_source = "IPC/JEDEC-9704A (strain limit by board thickness and strain rate): not read, UNVERIFIED" }
-dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.6, standard = "ISO 2338 1 h6 x 2.5, stainless" }
+dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.8, length_tol_mm = 0.2, standard = "ISO 2338 1 h6 x 2.5, stainless" }
 
 # The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),
 # fused to the side walls; the reliefs and strips of CB-06 to CB-08 are cut from it (their volumes are the CB rows').
@@ -231,7 +234,7 @@ dfm = [{ mount = "front", tooling_low = "slots machined or printed in the wall",
 # (no class-D output beside the headphone path: AUDIO_ANALOG, x < -6.2 and y < -14, board floorplan). The pads lie on
 # bare board (no courtyard over them, no cable under them); a tower on the module carries the springs up to
 # `spring_reach_mm` from the board. With board_pads set, a home is checked against those pads only.
-contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_pads = [[-4.3, -35.6], [-1.8, -35.6]], board_pads_source = "the board placement: TP5501, TP5502 moved there (1.2 mm pads, their courtyards clear of J4601 and D701)", keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }
+contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_pads = [[-4.3, -35.6], [-1.8, -35.6]], pad_refs = ["TP5501", "TP5502"], board_pads_source = "the board placement: TP5501, TP5502 moved there (1.2 mm pads, their courtyards clear of J4601 and D701)", keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }
 
 # The speaker (board ADR 0035): the CMS-20143-158 in the T1 speaker box, a separate part clipped into the core at the
 # bottom-left corner, under the 3.5 mm and 4.4 mm jacks. The speaker lies flat, front down over a 0.5 mm front gap

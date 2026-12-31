@@ -186,6 +186,7 @@ def contact_site(ss, st, things, mc, grid=0.5):
     lowest thing over the window grown by `clearance`. The site whose springs are shortest, then nearest the module's
     centre. None when no window fits."""
     c = ss["contact"]
+    things = [(r, b) for r, b in things if r not in c.get("pad_refs", [])]   # the pads themselves, once placed
     cl = ss["clearance_mm"]
     n, pad, pitch = c["pads"], c["pad_mm"], c["pitch_mm"]
     long_ = pad + (n - 1) * pitch

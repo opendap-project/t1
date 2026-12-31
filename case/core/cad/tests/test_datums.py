@@ -69,6 +69,17 @@ class Fit(unittest.TestCase):
         for ref, _, dist, ue in datums.area_arrays(self.core, self.facts):
             self.assertLessEqual(ue, peak + 0.1, ref)
 
+    def test_dowel_stays_inside_the_board(self):
+        """The dowel's top, at its longest, stays under the board's front face at the thinnest board, and at its
+        shortest engages the board 0.5 mm or more."""
+        dw = self.d["dowel"]
+        back = self.plan["board"]["back"]
+        t_min = self.facts["board"]["thickness_range"][0]
+        top = back - dw["press_mm"] + dw["length_mm"]
+        self.assertLess(top + dw["length_tol_mm"], back + t_min)
+        self.assertGreaterEqual(top - dw["length_tol_mm"] - back, 0.5 - 1e-9)
+        self.assertLess(dw["press_mm"], back - self.plan["planes"]["pocket-floor"][1])   # blind: the floor stays shut
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # Faceplate interface
 
-- **Status:** Draft, interface **v2.0** (pinout v2, [ADR 0009](../adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)). Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
+- **Status:** Draft, interface **v2.0** (pinout v2, [RFC 0026](https://github.com/opendap-project/rfcs/blob/main/text/0026-faceplate-pinout-v2.md), [ADR 0009](../adr/0009-faceplate-pinout-v2-dsi-pairs-on-one-row.md)). Every decision is in the [decision log](#11-decision-log), the significant ones in [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md) and [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md). Nothing here is built or measured yet.
 - **Version:** 1.0
 - **Requirements:** T1-003, T1-018 to T1-024, T1-036, T1-043, T1-044, T1-059 to T1-063, T1-087; BRD-027, BRD-048, BRD-049; FPT-, FPK- and FPC- requirements of the three faceplates.
 - **Decisions:** [ADR 0001](../adr/0001-faceplate-interface-lives-in-t1.md) (this spec lives in t1), [ADR 0002](../adr/0002-faceplate-controls-use-hid-over-i2c.md) (HID over I2C), [ADR 0004](../adr/0004-faceplate-identity-and-hid-transport.md), [ADR 0005](../adr/0005-faceplate-supply-classes-and-protection.md); [RFC 0001](https://github.com/opendap-project/rfcs/blob/main/text/0001-faceplate-interface-v0-pinout.md) (pinout by function).

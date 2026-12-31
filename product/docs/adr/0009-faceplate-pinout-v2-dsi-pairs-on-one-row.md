@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-31).
 - **Date:** 2026-12-31
-- **Basis:** [faceplate interface](../specs/faceplate-interface.md) §1.1, §7.1, §7.3 and §8 ("DSI pairs on the connector: each pair on contacts of the same row", FH35C catalog p. 1, feature 3); Hirose FH35C catalog, edition 2013.11 (Aug. 1, 2019 stamp), p. 1 (feature 3: differential pairs on identical contacts), pp. 4, 5 (two staggered rows of 26 and 25 contacts, 0.6 mm pitch within a row, offset 0.3 mm); the libs footprint `hirose:Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal` (odd contacts on the 26-land row, even contacts on the 25-land row, marked **UNVERIFIED** in its part data); touch [faceplate flex](../../../faceplates/touch/docs/specs/faceplate-flex.md) §2.3 and open item F1.
+- **Basis:** [RFC 0026](https://github.com/opendap-project/rfcs/blob/main/text/0026-faceplate-pinout-v2.md) (the major revision the interface's §7.1 routes through an RFC); [faceplate interface](../specs/faceplate-interface.md) §1.1, §7.1, §7.3 and §8 ("DSI pairs on the connector: each pair on contacts of the same row", FH35C catalog p. 1, feature 3); Hirose FH35C catalog, edition 2013.11 (Aug. 1, 2019 stamp), p. 1 (feature 3: differential pairs on identical contacts), pp. 4, 5 (two staggered rows of 26 and 25 contacts, 0.6 mm pitch within a row, offset 0.3 mm); the libs footprint `hirose:Hirose_FH35C-51S-0.3SHW_1x51-1MP_P0.3mm_Horizontal` (odd contacts on the 26-land row, even contacts on the 25-land row, marked **UNVERIFIED** in its part data); touch [faceplate flex](../../../faceplates/touch/docs/specs/faceplate-flex.md) §2.3 and open item F1.
 
 ## Context
 
@@ -25,4 +25,4 @@
 - The board's faceplate map (`board/hardware/pinout/faceplate-host.toml`), pinout §8.2 and the faceplate interface §1.1 change with it. The main board's `blk.fp-connector` sheet is regenerated: J5301 does not move, and the DSI ESD arrays keep their lines. The fan-out at J5301 is routed to v2.
 - The touch faceplate flex routes DSI clock and lane 0 on contacts 12/14 (25-land row) and 15/17 (26-land row), each pair on one row of the tail.
 - If Hirose's drawing numbers the contacts differently, the check stops, and the pinout is revised against the drawing before any order.
-- RFC 0001 defined the interface by function and its positions came from the board pinout. The positions change here and the functions stay.
+- RFC 0026 amends RFC 0013's contact positions; RFC 0001's groups and functions stay.

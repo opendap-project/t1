@@ -41,6 +41,7 @@ repos:
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
       - id: kicad-dru-composed
         exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
+      - id: kicad-python-compat  # code that imports pcbnew runs under KiCad's Python (3.9)
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.0
     hooks:

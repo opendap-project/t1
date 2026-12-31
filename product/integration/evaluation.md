@@ -17,8 +17,8 @@ Every evaluation row of the T1's electronics integration, from one part against 
 | I2 domain modules | 30 |  |  |  |  | 30 |
 | I3 domain pairs | 9 |  |  |  |  | 9 |
 | I4 integrated board | 13 |  |  |  |  | 13 |
-| I5 product assembly and I6 in use | 18 |  |  |  |  | 18 |
-| **All** | **80** | **0** | **0** | **0** | **0** | **80** |
+| I5 product assembly and I6 in use | 19 |  |  |  |  | 19 |
+| **All** | **81** | **0** | **0** | **0** | **0** | **81** |
 
 ### By level
 
@@ -141,6 +141,7 @@ Of the 0 cases passed:
 | v5-09 |  | Q3 | Battery replacement with the manual and commercially available tools | Completed without heat, solvents or special tools; time recorded (T1-055, T1-080) | — | — | open | I5 |
 | v5-10 |  | Q1 | Board deflection and strain under the speaker box's spring pins (board ADR 0035): the product assembled with and without the box; a dial indicator on the board's front at the pads' midpoint (-3.05, -35.6) through the faceplate opening, and rectangular strain gauges (IPC/JEDEC-9704A method) on the board's front beside the pads and beside U2301, the nearest area-array part in the span (17.7 mm away) | Deflection within the case's estimate, 0.02 to 0.09 mm; strain about 186 microstrain at the pads and 131 at U2301 (case checks.md, board datum, a beam upper bound). No numeric limit is cited for a static load (IPC/JEDEC-9704A not read, UNVERIFIED); for reference, TI's WCSP board-level tests passed 20,000 key-push cycles at 1300 microstrain with daisy-chain resistance under 1.2 times its initial value (TI SBVA017, Table 3). Pass: U2301 functions and its supply continuity is unchanged before and after 1,000 cycles of seating and removing the speaker box, the gauges staying under 1300 microstrain, and the spring pins keep contact | — | — | open | I5 |
 | v5-11 |  | Q1 | Speaker box (case ADR 0004): the springs' window measured on assembled boxes (module board underside to the speaker's front face, by section or by a depth gauge through the pegs' holes before staking); a leak test of the closed box with the duct sealed; the box fitted into the core and the spring pins' compression read from the board's height | Window 4.10 to 4.25 mm on every box; no leak beyond the test's threshold (threshold UNVERIFIED until the acoustic measurement sets it); the spring pins within 1.78 to 2.58 mm compression; the speaker's response within its data sheet in the 1.2 cm3 back volume | — | — | open | I5 |
+| v5-12 |  | Q1 | Back cover snap (case ADR 0005): fit and removal on assembled cores; the removal force with a spudger at the pry scallop and by pulling the plate; repeated removal and refitting; the plate's play on its seats; the seal's compression | Every hook snaps with the plate pressed by hand; no play on the seats; the plate removed with a spudger and refitted at least as many times as battery replacement needs (count UNVERIFIED until the maintainers set it) with no cracked hook and no loss of retention; the seal compressed all round | — | — | open | I5 |
 | v6-04 |  | Q2 | Sound dose against EN 50332-3 test signals; warnings; gradual return to RS1; persistence across power-off, crash and battery cut-off; every output and USB DAC mode | Within the standard's tolerance (T1-072, T1-073) | — | — | open | I6 |
 | v6-05 |  | Q3 | EN 18031-1/-2 assessment | Every applicable requirement met (T1-078) | — | — | open | I6 |
 | v6-06 |  | Q2 | Regulatory domain: a country change applies channels, power and access-point restrictions, and shows the domain | As T1-075 | — | — | open | I6 |

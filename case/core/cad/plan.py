@@ -93,6 +93,17 @@ def speaker_mount(core, facts):
     return out
 
 
+def back_cover_catches(core):
+    """The back cover's core features (case/back-cover/cad/plan.py, loaded by path: it shares this module's name)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("back_cover_plan",
+                                                  os.path.join(REPO, "case", "back-cover", "cad", "plan.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    cover, _, env = mod.inputs()
+    return mod.plan(cover, core, env)["core_features"]
+
+
 def mounting_holes(core, facts):
     """The board's screw holes: every hole but the in-plane datum's (core.toml [board_datum] datum_refs)."""
     skip = set(core.get("board_datum", {}).get("datum_refs", []))
@@ -143,6 +154,11 @@ def plan(core, env, facts):
     # its ear, their undersides its seats; a dowel's blind hole in each (pressed from below) and the screw's tap hole
     if "speaker_box" in core.get("sources", {}):
         feats += speaker_mount(core, facts)
+
+    # the back cover's catches (case ADR 0005): a recess in a wall's inner face per snap hook, a seat ledge beside
+    # each, and a pry scallop in the back rim
+    if "back_cover" in core.get("sources", {}):
+        feats += back_cover_catches(core)
 
     # the board's in-plane datum (board ADR 0035): a pillar per locating pin, from the floor's top to the board's back
     # face, with the dowel's reamed hole through it and the floor

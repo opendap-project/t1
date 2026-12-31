@@ -14,6 +14,7 @@ envelope = "product/records/envelope.toml"
 faceplate_interface = "interfaces/faceplate/interface.toml"
 board_facts = "board/export/t1-main-board.facts.json"
 speaker_box = "case/speaker-box/box.toml"
+back_cover = "case/back-cover/cover.toml"
 
 # The body's outline in plan view: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
 # comfortable corner radii"; it states no value).

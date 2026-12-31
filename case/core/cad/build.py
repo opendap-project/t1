@@ -240,6 +240,7 @@ def component_yaml(props, density):
             "# committed with. The mass uses the provisional density in core.toml ([material]).\n"
             "name: case\nversion: %s\ninterfaces: []\nfiles:\n  - path: %s\n    domain: mechanics\n"
             "  - path: t1-speaker-box.step\n    domain: mechanics\n"
+            "  - path: t1-back-cover.step\n    domain: mechanics\n"
             "mechanics:\n  mass_g: %s\n  center_of_gravity_mm: [%s, %s, %s]\n" % (
                 committed_version() or "v0.3.0", STEP, mass, com[0], com[1], com[2]))
 

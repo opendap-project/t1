@@ -10,6 +10,8 @@ files:
     domain: mechanics
   - path: t1-speaker-box.step
     domain: mechanics
+  - path: t1-back-cover.step
+    domain: mechanics
 mechanics:
   mass_g: 12.2
-  center_of_gravity_mm: [0.301, 1.101, 0.412]
+  center_of_gravity_mm: [0.297, 1.101, 0.416]

@@ -1,0 +1,50 @@
+# The T1 basic back cover (CASE-025, case ADR 0005): a plate inset in the core's back opening, held by snap hooks
+# into recesses in the core walls' inner faces, seated on ledges beside them. Every position is in the device frame
+# (CASE-012: origin at the device centre, +x across, +y toward the top wall, +z toward the faceplate, mm).
+# cad/plan.py turns this into features; cad/build.py builds, checks and exports them.
+
+[sources]
+core = "case/core/core.toml"
+speaker_box = "case/speaker-box/box.toml"
+
+# The plate: the core cavity's outline less clearance a side, the back-cover layer of the envelope (z -12.1 to
+# -10.6, product/records/envelope.toml).
+[plate]
+material = "polycarbonate"
+clearance_mm = 0.1
+seal = { low = "an adhesive closed-cell foam strip on the plate's edge", high = "a TPE lip overmoulded on the plate's edge" }
+seal_source = "IP65 aimed at, never a blocker (board ADR 0035 ingress note); seal compression UNVERIFIED"
+
+# The hooks: cantilevers from the plate's inner face along the walls, each nose into a recess in the wall's inner
+# face. A wall is "left", "right", "top" or "bottom"; at is the position along it (y on left and right, x on top and
+# bottom). The sites avoid the speaker box and its mount, the HAT cable's volumes, the battery and the wall openings
+# (cad/check.py). A seat ledge stands beside each hook, on the +along side unless seat_side = -1.
+[hook]
+thickness_mm = 0.8          # across the wall
+width_mm = 4.0              # along the wall
+length_mm = 5.0             # from the plate's inner face to the nose's top
+nose_depth_mm = 0.35        # the undercut into the recess
+nose_height_mm = 0.9
+lead_angle_deg = 30
+retention_angle_deg = 60
+gap_to_wall_mm = 0.05
+interference_mm = 0.03      # the recess's lower face this much above the nose's: the hooks pull the plate onto its seats
+sites = [{ wall = "left", at = -34.5 }, { wall = "left", at = 0.0 }, { wall = "left", at = 30.0 },
+         { wall = "right", at = -20.0 }, { wall = "right", at = 10.0 }, { wall = "right", at = 30.0 },
+         { wall = "top", at = -15.0 }, { wall = "top", at = 15.0 }, { wall = "bottom", at = 23.0, seat_side = -1 }]
+
+# Polycarbonate for a snap fit (UNVERIFIED until the resin's data sheet): flexural modulus and the permissible strain
+# of a hook flexed repeatedly (about 60 % of the single-use value), and the friction against the core.
+[material]
+e_mpa = 2300
+strain_allowed = 0.024
+mu = 0.4
+source = "UNVERIFIED: typical unfilled polycarbonate values from snap-fit design guides; the resin's data sheet replaces them"
+
+# The core's side: a recess per hook (depth = the nose's undercut + clearance), a seat ledge beside each hook, and a
+# pry scallop in the core's back rim beside the bottom hook to lift the plate with a spudger.
+[core]
+recess_clearance_mm = 0.05
+recess_overrun_mm = 0.3     # above the nose's top
+seat = { length_mm = 2.0, depth_mm = 0.8, height_mm = 0.6, offset_mm = 3.5 }
+pry = { wall = "bottom", at = 25.0, width_mm = 2.0, depth_mm = 0.6 }

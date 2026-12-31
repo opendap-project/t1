@@ -51,6 +51,16 @@ class Model(unittest.TestCase):
         # the basis's terms on the board: TPS2121, charger, HAT path, headphone stage, Wi-Fi, SoC, pre-regulator, audio
         self.assertAlmostEqual(worst["board"], 0.28 + 0.60 + 0.69 + 3.5 + 1.49 + 0.8 + 0.11 + 0.18, places=6)
 
+    def test_governor_thresholds_bound_every_case(self):
+        """The threshold is the lowest reading over the poses and the sweep, and the hold power the lowest budget."""
+        rows = run.rows()
+        g = next(r for r in rows if "governor" in r)
+        sweeps = [r for r in rows if "sensitivity" in r]
+        self.assertAlmostEqual(g["w_hold"], min(r["w_min"] for r in sweeps), places=3)
+        for name, _ in run.SENSORS:
+            self.assertLessEqual(g[name]["threshold_c"], g[name]["max_c"])
+            self.assertLess(g[name]["threshold_c"], 45.0 + 15)
+
 
 if __name__ == "__main__":
     unittest.main()

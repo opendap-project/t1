@@ -9,7 +9,7 @@ study = "case/studies/pocket-floor (the matrix and the decision)"
 [sheet]
 material = "aluminium 5052-H32"
 thickness_mm = 0.3
-material_status = "decided (case ADR 0007); its values typical, UNVERIFIED until the supplier's sheet"
+material_status = "decided (case ADR 0007); its values typical, UNVERIFIED until the sheet's certified values"
 edge_clearance_mm = 0.1      # to the walls' inner faces
 hole_clearance_mm = 0.2      # around every core feature that passes through it (overmoulded at high scale)
 contact_clearance_mm = 0.5

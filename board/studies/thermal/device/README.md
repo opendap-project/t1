@@ -26,10 +26,11 @@
 - **Scenarios** (`model.toml`, with the basis of every term):
   - playback with the screen off, from the power tree's §4.9 upper estimate;
   - playback with the screen on, on the balanced output;
-  - T1-083's worst case: 15 W charging, full-scale headphone output, a HAT at its full budget, Wi-Fi transmitting, and the screen on. Only the losses inside the body count; the power the HAT and the headphones take leaves it. That is 7.95 W into the body: the charger at 96 % efficiency (BQ25798, SLUSDV2C Figure 6-4, typical) 0.60 W, the headphone stage 3.5 W, Wi-Fi 1.49 W, the SoC 0.8 W, the HAT path 0.69 W, the power path 0.28 W, the pre-regulator 0.11 W, audio support 0.18 W and the screen 0.30 W.
+  - T1-083's worst case: 15 W charging, full-scale headphone output, a HAT at its full budget, Wi-Fi transmitting, and the screen on. Only the losses inside the body count; the power the HAT and the headphones take leaves it. That is 7.95 W into the body: the charger at 96 % efficiency (BQ25798, SLUSDV2C Figure 6-4, typical) 0.60 W, 3.5 W in the headphone stage, Wi-Fi 1.49 W, the SoC 0.8 W, the HAT path 0.69 W, the power path 0.28 W, the pre-regulator 0.11 W, audio support 0.18 W and the screen 0.30 W.
 - **Air at the RK809.** This is the mean temperature of the board and the pocket floor: the back-component gap, where U1101 sits, has a linear profile.
 - **Budget.** The factor on the worst case's heat sources that brings the hottest accessible face to TS1 less the 3 °C margin: the sustained dissipation the body holds. It assumes the governor scales every source by the same factor. The model reports the air at the RK809 at that point.
 - **Sweep.** The budget is recomputed with each UNVERIFIED input at the ends of its range: the display stack's conductivity, the foam's conductivity and thickness, the PC's and the floor sheet's conductivity, the pack-to-floor film and the emissivity.
+- **Governor.** Each on-board sensor's node (board NTC: the pocket floor; pack NTC: the battery; the SoC's TSADC: the board, a lower bound) at the budget, over both poses and the sweep: the lowest reading is the threshold at which the governor holds the dissipation.
 - **Bound.** Every outer face at one temperature (perfect spreading, held). No internal design does better.
 
 **Limits.**
@@ -57,10 +58,11 @@
 
 - **Budget** (TS1 less margin, limited at the front face): 3.37 W held and 3.57 W on a table. Over the sweep it can fall to 3.17 W and 3.39 W (emissivity 0.8). At the budget the air at the RK809 is 48.1 °C held and 51.1 °C on a table, up to 50.2 °C and 53.0 °C over the sweep (display stack at half its conductivity).
 - **Bound:** with perfect spreading, the worst case's 7.95 W puts every face at 58.4 °C. TS1 less margin allows 4.35 W.
+- **Governor thresholds** ([product ADR 0010](../../../../product/docs/adr/0010-the-device-governs-its-sustained-dissipation.md)): at TS1 less the margin, at the 3.17 W hold point, the board NTC reads at least 40.3 °C (up to 45.8), the pack NTC 39.4 °C (up to 45.8) and the SoC node 53.9 °C (up to 60.1), over both poses and the sweep.
 - **Floor material:** with a 0.4 mm PC floor the budget was 2.97 W held and 2.76 W on a table ([pocket floor study](../../../../case/studies/pocket-floor/README.md)).
 
 **What follows.**
 
-1. T1-083's worst case is about 2.5 times what the closed body holds within TS1. The bound shows that no internal design reaches it. TS1 is met only if the device governs its dissipation: it lowers what it can (charging current, the HAT budget, the headphone stage's limit) as its temperature rises, and keeps the sustained total within the budget.
+1. T1-083's worst case is about 2.5 times what the closed body holds within TS1. The bound shows that no internal design reaches it. TS1 is met only if the device governs its dissipation (the owner's decision, product ADR 0010): it lowers what it can (charging current, the HAT budget, the headphone stage's limit) as its temperature rises, and keeps the sustained total within the budget.
 2. With the dissipation governed, the internal air stays within the RK809 study's 60 °C: 53.0 °C at worst.
 3. Playback with the screen on uses 2.07 W of a budget of at least 3.17 W. Sustained work above about 3.2 W (Wi-Fi streaming with the screen on, a HAT drawing power) reaches the governor.

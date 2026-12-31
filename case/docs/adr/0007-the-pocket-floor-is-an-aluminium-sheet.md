@@ -7,7 +7,7 @@
 ## Context
 
 - The case core built the pocket floor as a 0.4 mm polycarbonate plate, moulded with the walls. Board ADR 0020 asks for a metal floor with an insulated window edge. The case and the board disagreed.
-- The study compared PC 0.4 mm, aluminium 5052-H32 0.3 mm and stainless 304 0.2 mm, each metal with a 0.05 mm liner:
+- The matrix compared PC 0.4 mm, aluminium 5052-H32 0.3 mm and stainless 304 0.2 mm, each metal with a 0.05 mm liner:
 
   | Option | Budget held / table | Puncture | Stiffness | RF | Left to the pack | Mass |
   |---|---|---|---|---|---|---|
@@ -41,6 +41,6 @@
 - Board ADR 0020 and the case now agree, and ADR 0020 stays as it is.
 - The device thermal model takes the aluminium floor.
 - **UNVERIFIED:**
-  - the material values, until the supplier's sheet;
+  - the material values, until the sheet's certified values replace them;
   - the liner's part;
   - the sheet's support along its edges that have no ledge (the top end, and the left edge beside the side buttons), under the pack's preload. The prototype checks the sheet's flatness with the pack fitted.

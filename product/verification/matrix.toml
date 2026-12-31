@@ -805,7 +805,7 @@ verifies = ["T1-082"]
 [[case]]
 id = "t1-083"
 area = "product"
-case = "Evaluation rows: V5-08 (I5)."
+case = "Evaluation rows: V5-08, V5-13 (I5)."
 conditions = ["test"]
 expected = "Accessible surfaces shall stay within the IEC 62368-1 TS1 touch-temperature limits in the worst case: 15 W charging, full-scale headphone output, a HAT at its full budget and Wi-Fi transmitting. Level Q2."
 status = "planned"
@@ -861,3 +861,13 @@ expected = "The display of each faceplate shall use the best display technology 
 status = "open"
 levels = []
 verifies = ["T1-090"]
+
+[[case]]
+id = "t1-091"
+area = "product"
+case = "Evaluation rows: V5-13 (I5), V5-14 for the hazard analysis (T1-086); thresholds from the device thermal model (board/studies/thermal/device, check device-ts1-budget)."
+conditions = ["simulation", "test"]
+expected = "The T1 shall govern its sustained dissipation so its accessible surfaces stay within the IEC 62368-1 TS1 limits (T1-083): charging current first, then the HAT power budget, the headphone stage's output limit last; thresholds and order as data; an active limit, its value and its reason visible. Level Q2."
+status = "planned"
+levels = ["I5"]
+verifies = ["T1-091"]

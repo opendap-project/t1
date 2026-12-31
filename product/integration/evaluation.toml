@@ -790,6 +790,26 @@ expected = "Every hook snaps with the plate pressed by hand; no play on the seat
 status = "open"
 levels = ["I5"]
 verifies = ["CASE-025", "T1-055"]
+
+[[case]]
+id = "v5-13"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Governed steady state (ADR 0010): T1-083's worst-case load with the governor active, 2 h at 25 °C, held in still air and lying on its back cover on an insulating surface; the accessible faces, the board NTC, the pack NTC and the TSADC logged; the sustained dissipation at the hold point; the order in which the limits engage; the indication shown"
+expected = "The hottest accessible face within TS1 less 3 °C (45 °C); the limits engage in the order charging, HAT budget, headphone limit; the active limit, its value and its reason shown; the model's thresholds and hold point (board NTC 40 °C, pack NTC 39 °C, 3.17 W) replaced by the measured ones"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-083", "T1-091"]
+
+[[case]]
+id = "v5-14"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q2"]
+case = "Ungoverned case for the hazard analysis (T1-086, ADR 0010): T1-083's worst-case load with the governor not running, held in still air, until steady state or until a hardware limit acts; the accessible faces and which hardware limit acts, at what temperature"
+expected = "Recorded, not passed or failed: the faces' temperatures (the model gives 66.5 °C at the front) and the hardware limits that act, for the hazard analysis"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-086"]
 [[case]]
 id = "v6-04"
 area = "I5 product assembly and I6 in use"

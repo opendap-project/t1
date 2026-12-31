@@ -52,7 +52,32 @@ def budget(thermal, env, core, model, pose, scenario_id="t1-083"):
     total = sum(s["w"] for s in net["sources"])
     return {"budget": scenario_id, "pose": pose, "factor": round(f, 4), "w": round(f * total, 3),
             "w_full": round(total, 3), "limiting_face": face,
-            "air_rk809_c": round((t["board"] + t["floor"]) / 2.0, 2), "board_c": round(t["board"], 2)}
+            "air_rk809_c": round((t["board"] + t["floor"]) / 2.0, 2), "board_c": round(t["board"], 2),
+            "floor_c": round(t["floor"], 2), "battery_c": round(t["battery"], 2)}
+
+
+# The governor's inputs (product ADR 0010): the node each on-board sensor reads. The board NTC (BOM line 48) is pressed
+# against the pocket floor; the pack NTC (on the BQ25798 TS) sits in the pack; the RK3566's TSADC reads the SoC die,
+# at or above the board node.
+SENSORS = (("board-ntc", "floor_c"), ("pack-ntc", "battery_c"), ("soc-tsadc", "board_c"))
+
+
+def governor(thermal, env, core, model):
+    """Each sensor's reading when the hottest accessible face reaches TS1 less the margin under the T1-083 sources
+    scaled down together: the lowest over both poses and the sweep is the threshold at which the governor must hold
+    the sustained dissipation (it then reads no higher anywhere in the range), the highest shows the spread."""
+    cases = []
+    for pose in POSES:
+        cases.append(budget(thermal, env, core, model, pose))
+        for table, key, factors in SWEEP:
+            for f in factors:
+                m = {k: dict(v) if isinstance(v, dict) else v for k, v in model.items()}
+                m[table][key] = model[table][key] * f
+                cases.append(budget(thermal, env, core, m, pose))
+    out = {"governor": "t1-083", "w_hold": min(c["w"] for c in cases)}
+    for name, key in SENSORS:
+        out[name] = {"threshold_c": min(c[key] for c in cases), "max_c": max(c[key] for c in cases)}
+    return out
 
 
 # The UNVERIFIED inputs and the range each is swept over (a factor on the value, or the value itself).
@@ -109,6 +134,7 @@ def rows():
     out += [budget(thermal, env, core, model, pose) for pose in POSES]
     out += sensitivity(thermal, env, core, model)
     out.append(isothermal_bound(thermal, env, core, model))
+    out.append(governor(thermal, env, core, model))
     return out
 
 
@@ -116,6 +142,9 @@ def main(argv):
     for row in rows():
         if "--json" in argv:
             print(json.dumps(row, sort_keys=True))
+        elif "governor" in row:
+            print("governor  hold %.2f W; at TS1 less margin the sensors read at least: %s" % (row["w_hold"], ", ".join(
+                "%s %.1f C (up to %.1f)" % (n, row[n]["threshold_c"], row[n]["max_c"]) for n, _ in SENSORS)))
         elif "bound" in row:
             print("bound  perfect spreading, held: %.2f W puts every face at %.1f C; TS1 less margin allows %.2f W" % (
                 row["w_full"], row["face_c"], row["w_at_limit"]))

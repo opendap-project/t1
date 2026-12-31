@@ -1,4 +1,4 @@
-# The pocket floor's material (case study, README): the options and the values the matrix reads. Each value names
+# The pocket floor's material (README): the options and the values the matrix reads. Each value names
 # its source and status. The layer is 0.4 mm (envelope "pocket-floor"); its front face stays at z 2.1, 0.154 mm
 # from the tallest back parts under the pocket (case core spec §7), so a thinner floor leaves the rest to the pack.
 
@@ -39,7 +39,7 @@ k_w_mk = 138
 e_gpa = 70
 tensile_mpa = 228
 density_g_cm3 = 2.68
-source = "UNVERIFIED: typical 5052-H32 values; the supplier's sheet replaces them"
+source = "UNVERIFIED: typical 5052-H32 values; the sheet's certified values replace them"
 
 [[option]]
 id = "ss304-0.2"
@@ -50,4 +50,4 @@ k_w_mk = 16.2
 e_gpa = 193
 tensile_mpa = 515
 density_g_cm3 = 8.0
-source = "UNVERIFIED: typical annealed 304 values; the supplier's sheet replaces them"
+source = "UNVERIFIED: typical annealed 304 values; the sheet's certified values replace them"

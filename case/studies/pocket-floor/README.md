@@ -15,7 +15,7 @@
 | Mass | Over the pocket |
 | Insulated edges | Whether the contact window and the cover-detect hole need an insulated edge |
 
-The material values are typical ones (**UNVERIFIED** until a supplier's sheet replaces them).
+The material values are typical ones (**UNVERIFIED** until the sheet's certified values replace them).
 
 **Run.** `python3 run.py [--json]`; tests: `python3 -m unittest discover -s tests`.
 

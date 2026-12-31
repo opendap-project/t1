@@ -98,10 +98,22 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
             dy = max(r[1] - hy, 0, hy - r[3])
             if (dx * dx + dy * dy) ** 0.5 < rr - 1e-6:
                 out.append(("PCB-H-05" if ref.startswith("C") else "PCB-H-01", ref, "courtyard within %.1f mm of the hole edge" % ring_add))
-        if not ref.startswith(("J", "SW")):
-            e = g.B01_EDGE
-            if r[0] < -g.HX + e - 1e-6 or r[2] > g.HX - e + 1e-6 or r[1] < -g.HY + e - 1e-6 or r[3] > g.HY - e + 1e-6:
-                out.append(("PCB-B-01", ref, "courtyard within 0.3 mm of the edge"))
+    out += edge_findings(placed)
+    return out
+
+
+def edge_findings(placed):
+    """PCB-B-01: a courtyard keeps 0.3 mm from the rounded outline. J* and SW* sit on the edge: their courtyard
+    may reach the board's box but not leave it, and its corner may cross a rounded corner's arc, which only its
+    margin does (their pads keep KiCad's copper-to-edge clearance, checked by the DRC)."""
+    out = []
+    for ref, p in placed.items():
+        r = p["rect"]
+        if ref.startswith(("J", "SW")):
+            if r[0] < -g.HX - 1e-6 or r[2] > g.HX + 1e-6 or r[1] < -g.HY - 1e-6 or r[3] > g.HY + 1e-6:
+                out.append(("PCB-B-01", ref, "courtyard leaves the board"))
+        elif not g.rect_in_outline(r, g.B01_EDGE - 1e-6):
+            out.append(("PCB-B-01", ref, "courtyard within 0.3 mm of the edge"))
     return out
 
 

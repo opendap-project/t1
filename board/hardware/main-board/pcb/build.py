@@ -275,7 +275,7 @@ def main():
                 break
         _, variant, placer, placed, failed = best
 
-        spec = {"seed": 7, "copper_layers": 6, "stackup": stackup_spec(), "outline": [-g.HX, -g.HY, g.HX, g.HY],
+        spec = {"seed": 7, "copper_layers": 6, "stackup": stackup_spec(), "outline": [-g.HX, -g.HY, g.HX, g.HY], "corner_radius": g.CORNER_R,
                 "title_block": {"title": "OpenDAP T1 main board", "revision": "A", "date": ISSUE_DATE,
                                 "company": "The OpenDAP Project",
                                 "comment1": "Placement stage: parts placed, not routed",

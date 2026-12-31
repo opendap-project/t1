@@ -440,16 +440,16 @@
   {
    "at": [
     25.85,
-    -42.55
+    -42.4
    ],
    "box": [
     24.585,
-    -45.405,
+    -45.255,
     27.115,
-    -39.695
+    -39.545
    ],
    "edges": {
-    "bottom": 0.395
+    "bottom": 0.545
    },
    "mpn": "WSL12065L000FEA",
    "ref": "R904",
@@ -19616,16 +19616,16 @@
   {
    "at": [
     25.85,
-    -42.55
+    -42.4
    ],
    "box": [
     24.585,
-    -45.405,
+    -45.255,
     27.115,
-    -39.695
+    -39.545
    ],
    "edges": {
-    "bottom": 0.395
+    "bottom": 0.545
    },
    "footprint": "vishay:R_Vishay_WSL1206_2m-5m9",
    "height": 0.89,
@@ -23543,7 +23543,7 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "a2740174693cd555e99ceb6aa5f1069e6a03318d466285c758a99416091e0e3f"
+  "sha256": "1d187817b8d6c0c75eadcdfab7d4aa1f8041e612911c4fb47a21c054d5966eab"
  },
  "step": {
   "back_face_z": -0.055,

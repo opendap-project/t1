@@ -57,6 +57,35 @@ def rect_shape(board, r, layer, width):
     board.Add(s)
 
 
+def outline_shape(board, r, radius, width):
+    """Edge.Cuts: the board box with its four corners rounded to radius (four lines and four arcs)."""
+    if radius <= 0:
+        rect_shape(board, r, "Edge.Cuts", width)
+        return
+    x0, y0, x1, y1 = r
+    k = radius * (1 - 0.5 ** 0.5)
+    for a, b in (((x0 + radius, y0), (x1 - radius, y0)), ((x1, y0 + radius), (x1, y1 - radius)),
+                 ((x1 - radius, y1), (x0 + radius, y1)), ((x0, y1 - radius), (x0, y0 + radius))):
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(P(*a))
+        s.SetEnd(P(*b))
+        s.SetLayer(lid(board, "Edge.Cuts"))
+        s.SetWidth(mm(width))
+        board.Add(s)
+    for (sx, sy), (mx, my), (ex, ey) in (
+            ((x1 - radius, y0), (x1 - k, y0 + k), (x1, y0 + radius)),
+            ((x1, y1 - radius), (x1 - k, y1 - k), (x1 - radius, y1)),
+            ((x0 + radius, y1), (x0 + k, y1 - k), (x0, y1 - radius)),
+            ((x0, y0 + radius), (x0 + k, y0 + k), (x0 + radius, y0))):
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_ARC)
+        s.SetArcGeometry(P(sx, sy), P(mx, my), P(ex, ey))
+        s.SetLayer(lid(board, "Edge.Cuts"))
+        s.SetWidth(mm(width))
+        board.Add(s)
+
+
 def text(board, t):
     tx = pcbnew.PCB_TEXT(board)
     tx.SetText(t["text"])
@@ -281,7 +310,7 @@ def main():
             tb.SetComment(int(k[7:]) - 1, v)
         else:
             getattr(tb, "Set" + k.capitalize())(v)
-    rect_shape(board, spec["outline"], "Edge.Cuts", 0.05)
+    outline_shape(board, spec["outline"], spec.get("corner_radius", 0.0), 0.05)
     for d in spec["drawings"]:
         rect_shape(board, d["rect"], d["layer"], d.get("width", 0.1))
     for t in spec["texts"]:

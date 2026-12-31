@@ -10,8 +10,10 @@ as the floorplan study (studies/layout/floorplan/floorplan.toml).
 
 from __future__ import annotations
 
+import math
 import os
 import sys
+import tomllib
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4, "interfaces"))
 import interfaces  # noqa: E402  (t1 interfaces/interfaces.py: the display footprint, the faceplate interface's datum)
@@ -19,15 +21,57 @@ import interfaces  # noqa: E402  (t1 interfaces/interfaces.py: the display footp
 OX, OY = 100.0, 100.0
 
 # Outline (PCB-M-01, M-02; board ADR 0025): body 62.5 x 95.0 mm (T1-031 maximum, t1 ADR 0006) less
-# 1.2 mm walls (case interface, ADR 0025) = cavity 60.1 x 92.6 mm, less 0.5 mm per side (UNVERIFIED)
-# = 59.1 x 91.6 mm; square corners until the case gives its radii (CRAFT-35). The body grows evenly
-# about the device centre (PCB-M-04), so the pocket, the display and every fixed part keep their
-# device-frame positions; the extra width and height go to the edges and the bands.
+# 1.2 mm walls (case interface, ADR 0025) = cavity 60.1 x 92.6 mm, less 0.5 mm per side (CB-03)
+# = 59.1 x 91.6 mm. The body grows evenly about the device centre (PCB-M-04), so the pocket, the display
+# and every fixed part keep their device-frame positions; the extra width and height go to the edges
+# and the bands. The walls, the board clearance and the corner radius are the product envelope's
+# (product/records/envelope.toml [case]); the corners are concentric with the cavity's: the case's
+# radius less the wall and the clearance (CRAFT-35), PROVISIONAL while the case's radius is.
+_ENVELOPE = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4, "product", "records",
+                         "envelope.toml")
+with open(_ENVELOPE, "rb") as _fh:
+    _CASE = tomllib.load(_fh)["case"]
 BODY = (62.5, 95.0)
-WALL = 1.2
-CLEARANCE = 0.5
+WALL = _CASE["wall_mm"]
+CLEARANCE = _CASE["board_clearance_mm"]
 BW, BH = BODY[0] - 2 * WALL - 2 * CLEARANCE, BODY[1] - 2 * WALL - 2 * CLEARANCE
 HX, HY = BW / 2, BH / 2
+CORNER_R = round(_CASE["corner_radius_mm"] - WALL - CLEARANCE, 4)
+CORNER_STATUS = _CASE.get("corner_radius_status", "confirmed")
+
+
+def inside_outline(x, y, margin=0.0):
+    """True when the device-frame point lies inside the rounded outline shrunk by margin mm."""
+    ax, ay = abs(x), abs(y)
+    if ax > HX - margin + 1e-9 or ay > HY - margin + 1e-9:
+        return False
+    cx, cy = HX - CORNER_R, HY - CORNER_R
+    if ax <= cx or ay <= cy:
+        return True
+    return math.hypot(ax - cx, ay - cy) <= CORNER_R - margin + 1e-9
+
+
+def rect_in_outline(r, margin=0.0):
+    """True when a rectangle (x0, y0, x1, y1) lies wholly inside the outline shrunk by margin."""
+    return all(inside_outline(x, y, margin) for x in (r[0], r[2]) for y in (r[1], r[3]))
+
+
+def corner_cut_rects(margin=0.0, step=0.1):
+    """Rectangles that cover, in each of the four corners, the area outside the outline shrunk by margin (a
+    staircase over the arc, each strip closed from the arc's lowest point over the strip to the edge)."""
+    cx, cy, rm = HX - CORNER_R, HY - CORNER_R, CORNER_R - margin
+    out = []
+    n = int(math.ceil(CORNER_R / step))
+    for i in range(n):
+        x0, x1 = cx + i * step, min(cx + (i + 1) * step, HX)
+        dx = x1 - cx
+        y0 = cy + math.sqrt(rm * rm - dx * dx) if dx < rm else cy
+        for sx in (1, -1):
+            for sy in (1, -1):
+                xa, xb = sorted((sx * x0, sx * x1))
+                ya, yb = sorted((sy * y0, sy * HY))
+                out.append((xa, ya, xb, yb))
+    return out
 
 # Height areas (ADR 0016; PCB-Z-01 to Z-04)
 # The display footprint is the faceplate interface's datum (interfaces/faceplate/interface.toml [mechanical]):

@@ -1927,10 +1927,12 @@
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 896,
+  "kept": 895,
   "mode": "incremental",
   "new": [],
-  "placed_again": {},
+  "placed_again": {
+   "R904": "named to move"
+  },
   "removed": []
  },
  "placement_variant": {
@@ -7160,7 +7162,7 @@
   ],
   "R904": [
    25.85,
-   -42.55,
+   -42.4,
    90,
    "F",
    "POWER"

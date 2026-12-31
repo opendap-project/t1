@@ -139,6 +139,8 @@ class Placer:
             for r in ((-g.HX, -g.HY, g.HX, -g.HY + e), (-g.HX, g.HY - e, g.HX, g.HY),
                       (-g.HX, -g.HY, -g.HX + e, g.HY), (g.HX - e, -g.HY, g.HX, g.HY)):
                 m.set_rect(r, False, grow=0.0)
+        for r in g.corner_cut_rects(g.B01_EDGE + 0.05 if not edge_ok else 0.05):   # the rounded corners
+            m.set_rect(r, False, grow=0.0)
         ring = g.HOLE_D / 2 + (g.H05_MLCC if cap else g.H01_RING)
         for hx, hy in g.HOLES:      # the ring around each hole (PCB-H-01, H-05 for capacitors)
             m.clear_disc(hx, hy, ring)

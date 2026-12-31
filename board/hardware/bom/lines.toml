@@ -1038,7 +1038,7 @@ qty = "1"
 status = "Proposed"
 driver = "none (hardware-tied to mic power)"
 second_source = "Kento KT-0603R"
-notes = "BRD-027: gate on MIC_1V8, so the LED cannot light without mic power; anode from FP_3V3, not 1.8 V (a red LED needs ≈ 2 V)"
+notes = "BRD-027: gate on MIC_VDD (MIC_1V8 through a TPS22916C enabled by FP_3V3, on the faceplate flex), so the LED cannot light without mic power; anode from FP_3V3, not 1.8 V (a red LED needs ≈ 2 V)"
 
 [[line]]
 line = 81
@@ -2204,6 +2204,7 @@ id = "ck/pts815sjm250smtrlfs/datasheet"
 [[datasheet]]
 part = "19-217/R6C-AL1M2VY/6T"
 id = "everlight/19-217-r6c-al1m2vy-6t/datasheet"
+note = "DSE-0014128 Rev. 3 (Everlight Europe copy)"
 
 [[datasheet]]
 part = "E35GH-I-MW800-CB"

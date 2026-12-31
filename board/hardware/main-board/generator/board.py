@@ -1,13 +1,13 @@
 """The T1 main board's schematic: the board plugin odw sch generate runs (plugin API 1).
 
-    odw sch generate board/hardware/t1-main-board/schematic.toml [--check]
+    odw sch generate board/hardware/main-board/schematic.toml [--check]
 
 schematic.toml (beside this folder) names the project and the libraries; this plugin draws the board on the
 engine (tools electronics/schematic/gen, docs/specs/schematic-generator.md) from the board's data: the pinout
 (hardware/pinout/pinout.csv), the expander ports (interfaces/soc-balls/expander.toml), the rails
 (power/rails.toml), the net classes (hardware/rules/netclasses.toml), the variant files (hardware/variants/*.toml)
 and the block definitions in this folder (blocks_*.py, parts.py), whose values cite the board documents and data
-sheets. Outputs, written through the engine into hardware/t1-main-board/: the .kicad_pro, every .kicad_sch,
+sheets. Outputs, written through the engine into hardware/main-board/: the .kicad_pro, every .kicad_sch,
 sym-lib-table, fp-lib-table, the [schematic] table of t1-main-board.craft.toml (the craft check configuration),
 and the project-local library in hardware/lib/. Edit the plugin, never the outputs, and run it again.
 """
@@ -26,7 +26,7 @@ from powerdata import RAILS
 
 API = 1
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(HERE)                  # hardware/t1-main-board
+PROJECT_DIR = os.path.dirname(HERE)                  # hardware/main-board
 HW = os.path.dirname(PROJECT_DIR)                    # hardware
 
 

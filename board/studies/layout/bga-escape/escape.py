@@ -10,7 +10,7 @@ Inputs (read only):
 - the RK3566 footprint from libs kicad/, the release board/component.toml pins (hardware/libsdir.py:
   ODAP_LIBS_DIR, or the workspace's libs checkout at that tag; ODAP_KICAD_LIB_DIR names a kicad/ folder);
 - the ball nets from hardware/pinout/pinout.csv;
-- the composed T1 rules hardware/t1-main-board/t1-main-board.kicad_dru, copied next to the study
+- the composed T1 rules hardware/main-board/t1-main-board.kicad_dru, copied next to the study
   board as bga-escape-<stack>.kicad_dru.
 
 The SoC sits on the back of the board (ADR 0016), so the study places the footprint flipped on

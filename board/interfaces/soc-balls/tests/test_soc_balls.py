@@ -14,7 +14,7 @@ import tomllib
 import unittest
 
 BOARD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-sys.path.insert(0, os.path.join(BOARD, "hardware", "t1-main-board", "generator"))
+sys.path.insert(0, os.path.join(BOARD, "hardware", "main-board", "generator"))
 
 import pinout  # noqa: E402
 
@@ -22,7 +22,7 @@ COLUMNS = ["ball", "pad", "function", "domain", "voltage", "net", "block", "rese
 BALL = re.compile(r"1?[A-Z]{1,2}\d{1,2}")
 PINOUT_DOC = os.path.join(BOARD, "docs", "specs", "pinout.md")
 RAILS = os.path.join(BOARD, "power", "rails.toml")
-EXPANDER_SHEET = os.path.join(BOARD, "hardware", "t1-main-board", "gpio-expander.kicad_sch")
+EXPANDER_SHEET = os.path.join(BOARD, "hardware", "main-board", "gpio-expander.kicad_sch")
 
 
 def csv_rows():

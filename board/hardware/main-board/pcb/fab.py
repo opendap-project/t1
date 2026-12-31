@@ -2,11 +2,11 @@
 """The T1 main board's fab package: tools' fab-package.sh with the T1's arguments.
 
 Usage:
-    python3 hardware/t1-main-board/pcb/fab.py [--out DIR] [--variant NAME] [--skip-checks]
+    python3 hardware/main-board/pcb/fab.py [--out DIR] [--variant NAME] [--skip-checks]
 
 Runs tools' `electronics/pcb/fab-package.sh` (the `/opendap:fab-package` engine) on
 `t1-main-board.kicad_pro` with `--stackup ../stackup/stackup-v3.toml`, `--notes fab-notes.toml` and the
-notes' title. The package (default `hardware/t1-main-board/fab/t1-main-board-<git describe>/`; `fab/` is
+notes' title. The package (default `hardware/main-board/fab/t1-main-board-<git describe>/`; `fab/` is
 never committed) holds ERC/DRC-checked Gerbers and drill, the paste layers without the parts not fitted in
 the variant (the base population without --variant), pick-and-place, BOM, PDFs, STEP, IPC-2581, the
 interactive BOM, `t1-main-board-stackup.svg` and `.pdf` and `t1-main-board-fab-notes.md`.

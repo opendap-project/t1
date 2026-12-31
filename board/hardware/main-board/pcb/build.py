@@ -3,8 +3,8 @@
 
 Run from anywhere with Python 3.11 or later (KiCad 10 installed):
 
-    python3 hardware/t1-main-board/pcb/build.py            # board + placement-result.json
-    python3 hardware/t1-main-board/pcb/build.py --drc      # and KiCad's DRC with the composed rules
+    python3 hardware/main-board/pcb/build.py            # board + placement-result.json
+    python3 hardware/main-board/pcb/build.py --drc      # and KiCad's DRC with the composed rules
 
 Steps: export the netlist with kicad-cli; read every footprint's geometry with KiCad's Python
 (fpgeom.py); take part heights from the 3D models (heights.py); place (placement.py, plan.py);

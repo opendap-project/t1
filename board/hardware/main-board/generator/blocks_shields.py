@@ -13,7 +13,7 @@ from draw import Flow, Group, corner_notes, unit_box, unit_extent
 from localparts import shields
 from sch import snap, snap_up
 
-DRAWING = "https://github.com/opendap-project/t1/blob/main/board/hardware/t1-main-board/shields.toml"
+DRAWING = "https://github.com/opendap-project/t1/blob/main/board/hardware/main-board/shields.toml"
 
 
 def sheet(proj):
@@ -85,7 +85,7 @@ def draw(s, variants):
         "   Height with lid %s mm (PCB-Z-01, the back pocket); lid %s mm and %s mm clearance leave"
         % (_n(d["height"]), _n(d["lid"]), _n(d["clearance"])),
         "   %s mm for the parts inside. None on the front (PCB-Z-03)." % _n(d["max_h"]),
-        "4. Geometry: hardware/t1-main-board/shields.toml: land %s mm, keep-out %s mm outside"
+        "4. Geometry: hardware/main-board/shields.toml: land %s mm, keep-out %s mm outside"
         % (_n(d["land"]), _n(d["keepout"])),
         "   (PCB-T-06) and %s mm inside; lid, clearance, land and the inner keep-out UNVERIFIED" % _n(d["keepout_in"]),
         "   until the maker's drawing.",

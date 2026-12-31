@@ -11,7 +11,7 @@ import sys
 import unittest
 
 BOARD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-sys.path.insert(0, os.path.join(BOARD, "hardware", "t1-main-board", "generator"))
+sys.path.insert(0, os.path.join(BOARD, "hardware", "main-board", "generator"))
 
 import powerdata  # noqa: E402
 
@@ -20,7 +20,7 @@ import consumes  # noqa: E402  board/hardware: the releases the board pins
 
 sheettree = consumes.core_kicad("sheettree")   # the sheets the root reaches, block folders included
 
-PROJECT = os.path.join(BOARD, "hardware", "t1-main-board")
+PROJECT = os.path.join(BOARD, "hardware", "main-board")
 POWER_TREE = os.path.join(BOARD, "docs", "specs", "power-tree.md")
 POWER_SYMBOL = re.compile(r'\(lib_id "power:(?:VCC|GND)"\).*?\(property "Value" "([^"]*)"', re.S)
 

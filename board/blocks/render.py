@@ -24,7 +24,7 @@ BOARD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCKS = os.path.join(BOARD, "blocks")
 OUT = os.path.join(BOARD, "docs", "reference", "blocks.md")
 VARIANTS = os.path.join(BOARD, "hardware", "variants")
-SHEETS = os.path.join(BOARD, "hardware", "t1-main-board")
+SHEETS = os.path.join(BOARD, "hardware", "main-board")
 GROUPS = ("Compute and storage", "Power", "HAT", "Faceplate interface", "Audio", "Radio and sensors",
           "Controls and debug")
 # record rows in the order of RFC 0011 §1, as (label, top-level key or None, [note] key or None)

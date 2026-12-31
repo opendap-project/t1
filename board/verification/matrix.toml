@@ -105,7 +105,7 @@ verifies = ["BRD-004"]
 [[case]]
 id = "brd-005"
 area = "board"
-case = "Design: board/docs/specs/bom.md (spec), board/blocks/rp2354.toml (block), board/hardware/t1-main-board/generator/blocks_should.py (design data)."
+case = "Design: board/docs/specs/bom.md (spec), board/blocks/rp2354.toml (block), board/hardware/main-board/generator/blocks_should.py (design data)."
 conditions = ["analysis"]
 expected = "Helper microcontrollers may assist and orchestrate, but shall never sit in a data path or limit capabilities."
 status = "designed"
@@ -205,7 +205,7 @@ verifies = ["BRD-015"]
 [[case]]
 id = "brd-016"
 area = "board"
-case = "Evaluation rows: V2-C03 (I2). Design: board/docs/specs/pinout.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/buttons.toml (block), board/hardware/t1-main-board/generator/blocks_io.py (design data)."
+case = "Evaluation rows: V2-C03 (I2). Design: board/docs/specs/pinout.md (spec), product/docs/specs/electronics-integration-verification.md (spec), board/blocks/buttons.toml (block), board/hardware/main-board/generator/blocks_io.py (design data)."
 conditions = ["analysis", "test"]
 expected = "The board shall provide a MaskROM button for recovery flashing."
 status = "planned"
@@ -485,7 +485,7 @@ verifies = ["BRD-052"]
 [[case]]
 id = "brd-053"
 area = "board"
-case = "Design: board/docs/specs/feature-blocks.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/hardware/rules/constraints.toml (design data), board/hardware/t1-main-board/generator/blocks_should.py (design data), and 1 more."
+case = "Design: board/docs/specs/feature-blocks.md (spec), board/docs/specs/pcb-design-constraints.md (spec), board/docs/adr/0013-production-variant.md (ADR), board/docs/adr/0018-antennas-and-certification-route.md (ADR), board/hardware/rules/constraints.toml (design data), board/hardware/main-board/generator/blocks_should.py (design data), and 1 more."
 conditions = ["analysis"]
 expected = "The board shall support assembly variants: prototypes populate every option to validate the full functionality, and production variants may leave optional parts unpopulated (DNP) or fit lower-cost equivalents on the same footprint, without a board respin. Every optional part is marked as such in the BOM, with its variant."
 status = "designed"

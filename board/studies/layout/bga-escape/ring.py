@@ -74,7 +74,7 @@ def stated_counts(text):
 
 
 def main(argv):
-    sys.path[:0] = [os.path.join(BOARD, "hardware"), os.path.join(BOARD, "hardware", "t1-main-board", "generator")]
+    sys.path[:0] = [os.path.join(BOARD, "hardware"), os.path.join(BOARD, "hardware", "main-board", "generator")]
     import libsdir
     import pinout
     with open(os.path.join(libsdir.kicad_dir(), FP), encoding="utf-8") as fh:

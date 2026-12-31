@@ -155,7 +155,7 @@ def footprint_file(fpid, dirs):
 
 def netlist_rows(net_path, data, fp_dirs, zone_of_block, rails):
     """Test pads and 100 nF capacitors of the netlist, with their size gate and area."""
-    sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "t1-main-board", "pcb"))
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "main-board", "pcb"))
     import netlist as nlmod  # noqa: E402
     nl = nlmod.load(net_path)
     rules = data["rules"]
@@ -253,8 +253,8 @@ def main(argv=None):
         data = tomllib.load(fh)
     res = evaluate(data)
     if args.netlist:
-        sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "t1-main-board", "pcb"))
-        sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "t1-main-board", "generator"))
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "main-board", "pcb"))
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "hardware", "main-board", "generator"))
         import plan  # noqa: E402
         from parts import RAILS_0201  # noqa: E402
         from powerdata import RAILS  # noqa: E402

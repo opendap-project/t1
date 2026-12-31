@@ -195,7 +195,7 @@ verifies = ["T1-014"]
 [[case]]
 id = "t1-015"
 area = "product"
-case = "Design: board/docs/specs/pcb-design-constraints.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/hardware/t1-main-board/generator/blocks_io.py (design data)."
+case = "Design: board/docs/specs/pcb-design-constraints.md (spec), case/docs/specs/industrial-design.md (spec), product/docs/specs/controls-and-status-led.md (spec), board/hardware/main-board/generator/blocks_io.py (design data)."
 conditions = ["analysis"]
 expected = "The right edge shall carry the **Main / Power** button."
 status = "designed"
@@ -285,7 +285,7 @@ verifies = ["T1-025"]
 [[case]]
 id = "t1-026"
 area = "product"
-case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), board/blocks/current-monitors.toml (block), board/blocks/debug.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/t1-main-board/generator/blocks_instr.py (design data)."
+case = "Design: board/docs/specs/bom.md (spec), board/docs/specs/power-tree.md (spec), board/blocks/current-monitors.toml (block), board/blocks/debug.toml (block), board/hardware/bom/lines.toml (design data), board/hardware/main-board/generator/blocks_instr.py (design data)."
 conditions = ["analysis"]
 expected = "Every technical promise shall be verified at least in software (or simulation) until it can be measured on hardware, and the tooling to debug it shall exist."
 status = "designed"

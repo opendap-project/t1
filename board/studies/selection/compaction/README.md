@@ -24,7 +24,7 @@ Availability and cost are read by `odw parts matrix` and kept privately; `candid
 
 ```sh
 K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
-$K sch export netlist --format kicadsexpr -o /tmp/t1.net hardware/t1-main-board/t1-main-board.kicad_sch
+$K sch export netlist --format kicadsexpr -o /tmp/t1.net hardware/main-board/t1-main-board.kicad_sch
 python3 studies/selection/compaction/compaction.py --netlist /tmp/t1.net
 ```
 

@@ -89,13 +89,13 @@ repos:
         entry: python3 -m unittest discover -s board/power/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/(power/|hardware/t1-main-board/|docs/specs/power-tree\.md)
+        files: ^board/(power/|hardware/main-board/|docs/specs/power-tree\.md)
       - id: board-soc-balls-tests
         name: board SoC ball map checks (unittest)
         entry: python3 -m unittest discover -s board/interfaces/soc-balls/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/(interfaces/|hardware/pinout/|hardware/t1-main-board/|power/rails\.toml|docs/specs/pinout\.md)
+        files: ^board/(interfaces/|hardware/pinout/|hardware/main-board/|power/rails\.toml|docs/specs/pinout\.md)
       - id: board-rules-tests
         name: board PCB constraint data checks (unittest)
         entry: python3 -m unittest discover -s board/hardware/rules/tests -p 'test_*.py'
@@ -110,22 +110,22 @@ repos:
         files: ^board/studies/selection/compaction/
       - id: board-pcb-tests
         name: main board PCB build tests (unittest)
-        entry: python3 -m unittest discover -s board/hardware/t1-main-board/pcb/tests -p 'test_*.py'
+        entry: python3 -m unittest discover -s board/hardware/main-board/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^board/hardware/t1-main-board/pcb/
+        files: ^board/hardware/main-board/pcb/
       - id: faceplate-interface-current
         name: faceplate interface data current (interfaces.py check, interfaces tests)
         entry: sh -c 'python3 interfaces/interfaces.py check && python3 -m unittest discover -s interfaces/tests'
         language: system
         pass_filenames: false
-        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/t1-main-board/generator/blocks_faceplate\.py)
+        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/main-board/generator/blocks_faceplate\.py)
       - id: board-blocks-current
         name: board block catalog current (render --check, tests)
         entry: sh -c 'python3 board/blocks/render.py --check && python3 -m unittest discover -s board/blocks/tests'
         language: system
         pass_filenames: false
-        files: ^board/(blocks/|hardware/variants/|docs/reference/blocks\.md|hardware/t1-main-board/.*\.kicad_sch)
+        files: ^board/(blocks/|hardware/variants/|docs/reference/blocks\.md|hardware/main-board/.*\.kicad_sch)
       - id: board-bom-tests
         name: board BOM line tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/bom/tests
@@ -137,10 +137,10 @@ repos:
         entry: python3 board/hardware/bom/bom.py check
         language: system
         pass_filenames: false
-        files: ^board/(hardware/bom/|hardware/variants/|hardware/t1-main-board/.*\.kicad_sch)
+        files: ^board/(hardware/bom/|hardware/variants/|hardware/main-board/.*\.kicad_sch)
       - id: board-generator-golden
         name: main board schematic current (odw sch generate --check, pinned libs and tools)
-        entry: odw sch generate board/hardware/t1-main-board/schematic.toml --check
+        entry: odw sch generate board/hardware/main-board/schematic.toml --check
         language: system
         pass_filenames: false
         files: ^(board/(hardware/|power/|interfaces/|component\.toml)|interfaces/)

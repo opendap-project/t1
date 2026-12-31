@@ -1,6 +1,6 @@
 # The T1 main board's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the board
 # plugin, generator/board.py, which draws every sheet from the board's data.
-#   odw sch generate board/hardware/t1-main-board/schematic.toml [--check]
+#   odw sch generate board/hardware/main-board/schematic.toml [--check]
 schema = "opendap.schematic/v1"
 plugin = "generator/board.py"
 

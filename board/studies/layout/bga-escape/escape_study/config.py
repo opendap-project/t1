@@ -13,7 +13,7 @@ import libsdir  # noqa: E402  board/hardware: the pinned libs checkout (D-LIBS-P
 
 BOARD_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PINOUT = os.path.join(BOARD_REPO, "hardware", "pinout", "pinout.csv")
-DRU = os.path.join(BOARD_REPO, "hardware", "t1-main-board", "t1-main-board.kicad_dru")
+DRU = os.path.join(BOARD_REPO, "hardware", "main-board", "t1-main-board.kicad_dru")
 FP_LIB = "rockchip.pretty"
 FP_NAME = "Rockchip_FCCSP-565L_15.5x14.4mm_P0.4mm_P0.65mm_Ball0.25mm_Pad0.25mm_NSMD"
 

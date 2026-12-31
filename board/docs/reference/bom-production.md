@@ -43,7 +43,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 2 | 4.7 µF | GRM21BR71C475KE51L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2901 C2905 |
 | 18 | 22 µF | GRM219R61C226ME15L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2902 C2903 C2904 C2906 C2907 C2908 C2911 C2912 C2913 C2914 C2915 C2916 C2917 C2918 C2919 C2920 C2921 C2922 |
 | 5 | 470 nF | GRM188R71C474KA88D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-rails`, `blk.maskrom` | yes | C2909 C2910 C2923 C2924 C4102 |
-| 24 | 100 pF | GRM1885C1H101JA01D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-bal`, `blk.hpa-se` | yes | C3001 C3002 C3003 C3004 C3007 C3008 C3009 C3010 C3201 C3202 C3203 C3204 C3207 C3208 C3209 C3210 C3301 C3302 C3303 C3304 C3307 C3308 C3309 C3310 |
+| 24 | 100 pF | GCM1885C1H101JA16D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-bal`, `blk.hpa-se` | yes | C3001 C3002 C3003 C3004 C3007 C3008 C3009 C3010 C3201 C3202 C3203 C3204 C3207 C3208 C3209 C3210 C3301 C3302 C3303 C3304 C3307 C3308 C3309 C3310 |
 | 1 | 100 nF | GRM188R72A104KA35D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.usb-c` | yes | C4601 |
 | 1 | 10 µF | C1608X7R1A106K080AC | TDK | `T1_Main_Board:C_0603_1608Metric` | — | `blk.radio` | yes | C5104 |
 | 1 | 10 pF | GRM0335C1H100JA01D | Murata | `T1_Main_Board:C_0201_0603Metric` | — | `blk.antennas` | yes | C5205 |

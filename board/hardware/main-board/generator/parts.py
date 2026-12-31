@@ -113,8 +113,9 @@ PARTS = {
     "C_5n6_C0G": _c("5.6 nF", "GRM1555C1H562JE01D", "0402", 50, "C0G",
                     src="board ADR 0026 item 4: CC from SLVSGC5E Eq. 24 (5.16 nF)"),
     "R_82R5": _r("82.5 Ω", "82R5", src="board ADR 0026 item 4: RZ from SLVSGC5E Eq. 15 at 45.7 µF effective"),
-    "C_100p_0603": _c("100 pF", "GRM1885C1H101JA01D", "0603", 50, "C0G",
-                      src="HP-amp network C1 = C2 100 pF C0G 0603 50 V (BOM v1 line 108)"),
+    "C_100p_0603": _c("100 pF", "GCM1885C1H101JA16D", "0603", 50, "C0G",
+                      src="HP-amp network C1 = C2 100 pF C0G 0603 50 V (BOM v1 line 108); "
+                          "successor of GRM1885C1H101JA01D (not recommended for new designs; lifecycle sweep, 2026-12-31)"),
     "C_220n_0402": _c("220 nF", "GRM155R61A224KE19D", "0402", 10, "X5R",
                       src="TPS65131 VREF 220 nF (BOM v1 line 111)"),
     "C_470n_0603": _c("470 nF", "GRM188R71C474KA88D", "0603", 16, "X7R",
@@ -127,7 +128,6 @@ PARTS = {
     "C_22u_1206_16V": _c("22 µF", "GRM31CZ71C226ME15L", "1206", 16, "X7R",
                          src="LMR33630C COUT 3 x 22 µF 16 V X7R (BOM v1 line 118); successor of GRM31CR71C226ME15L "
                              "(GRM code check, 2026-12-31; DC bias UNVERIFIED: no maker curve)"),
-    "C_1u_0603_25V": _c("1 µF", "GRM188R71E105KA12D", "0603", 25, "X7R"),
     # resistors --------------------------------------------------------------------------------
     "R_0_0402": _r("0 Ω", "0R"),
     "R_0_0603": _r("0 Ω", "0R", size="0603", src="vccio6_1v8 link, 0603 (BOM v1 line 141, pinout v1 B1)"),

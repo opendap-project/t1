@@ -26,7 +26,7 @@ sources = "PCB-G-10"
 
 [[question]]
 id = "Q4"
-text = "Can you fill and cap the 0.20 mm plated through vias inside exposed pads?"
+text = "Do you resin-fill and cap, plated over (IPC-4761 type VII), the plated through vias inside exposed pads? The order requires it: in several lands they sit under the paste windows."
 sources = "PCB-G-04, PCB-G-10"
 
 [[question]]
@@ -114,7 +114,7 @@ confirm = "Q3"
 
 [[note]]
 section = "Vias"
-text = "Thermal vias in exposed pads: filled and capped."
+text = "Thermal vias in exposed pads: resin-filled and capped, plated over (IPC-4761 type VII). Required: in several lands they sit under the paste windows and would wick solder if left open."
 sources = "PCB-G-10"
 confirm = "Q4"
 

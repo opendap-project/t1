@@ -149,5 +149,34 @@ class Incremental(unittest.TestCase):
         self.assertEqual(_pos(a), _pos(b))
 
 
+class UnderBga(unittest.TestCase):
+    """A BGA capacitor placed again goes to the ball a full run gives it (place_under_bga(only))."""
+
+    def _stub(self):
+        from types import SimpleNamespace as N
+        comps = {"U1": N(ref="U1", block="blk.x", nets={"/R", "GND"}, pins={"1": "/R", "2": "/R", "3": "/R"})}
+        for i in range(3):
+            comps["C%d" % i] = N(ref="C%d" % i, block="blk.x", nets={"/R", "GND"}, pins={})
+        calls = []
+        stub = N(nl=N(components=comps), placed={"U1": None},
+                 local=lambda ref: {"courtyard": (0, 0, 1, 1)},
+                 pad_xy=lambda ref, pin: (float(pin), 0.0),
+                 place_part=lambda ref, target=None, sides=(): calls.append((ref, target)) or True)
+        return stub, calls
+
+    def test_only_places_the_named_capacitors_at_their_full_run_targets(self):
+        old = placement.plan.UNDER_BGA
+        placement.plan.UNDER_BGA = {"blk.x": "U1"}
+        try:
+            full, fcalls = self._stub()
+            placement.Placer.place_under_bga(full)
+            part, pcalls = self._stub()
+            placement.Placer.place_under_bga(part, only={"C2"})
+        finally:
+            placement.plan.UNDER_BGA = old
+        self.assertEqual([c[0] for c in pcalls], ["C2"])
+        self.assertEqual(pcalls[0], dict((r, (r, t)) for r, t in fcalls)["C2"])
+
+
 if __name__ == "__main__":
     unittest.main()

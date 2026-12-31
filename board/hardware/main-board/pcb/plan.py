@@ -38,14 +38,19 @@ TEST_PAD_SIDES = ("F", "B")
 # The faceplate connection area carries the FH35C and its ESD only (ADR 0016 item 1, floorplan v1 §2)
 FACEPLATE_REFS = {"J5301", "U5301", "U5302", "U5303", "U5304", "U5305", "U5306", "U5307", "U5308", "D5301"}
 
-# ---- fixed parts: ref -> (x, y, rotation, side, reason). "edge:bottom"/"edge:top" as y puts the
+# ---- fixed parts: ref -> (x, y, rotation, side, reason). A part on the back is placed as KiCad's
+# Flip left-right followed by SetOrientationDegrees(rot) (packer.transform): its local y is mirrored,
+# a top/bottom mirror, so at rotation 0 a ball on the footprint's left stays on the left and a ball
+# at its top goes to the bottom. Rotation 180 on the back is the left/right mirror. Check a back
+# part's ball groups against the parts they serve with FACING below, never by assumption.
+# The rest of the fixed-part syntax: "edge:bottom"/"edge:top" as y puts the
 # courtyard against that edge with the mouth outward (rotation chosen by build.py as in the floorplan
 # study); x then is the courtyard centre.
 SOC = (0.0, 10.0)
 FIXED = {
-    "U1301": (SOC[0], SOC[1], 0, "B", "RK3566 on the back at the floorplan's and escape study's position (ADR 0016 item 3)"),
-    "U2101": (16.9, 11.0, 0, "B", "LPDDR4X right of the SoC (its DDR balls face right after the flip); 2.05 mm courtyard gap to the SoC (PCB-D-01)"),
-    "U3801": (-17.75, 12.0, 0, "B", "eMMC left of the SoC (eMMC balls face left after the flip); floorplan v1"),
+    "U1301": (SOC[0], SOC[1], 180, "B", "RK3566 on the back at the floorplan's and escape study's position (ADR 0016 item 3); rotation 180, the left/right mirror, puts its DDR balls toward the LPDDR4X, its eMMC balls toward the eMMC and its DSI balls toward the FH35C (FACING)"),
+    "U2101": (16.9, 11.0, 0, "B", "LPDDR4X right of the SoC, facing the SoC's DDR balls, channels A and B in the SoC's order (FACING_ORDER); 2.05 mm courtyard gap to the SoC (PCB-D-01)"),
+    "U3801": (-17.75, 12.0, 180, "B", "eMMC left of the SoC (floorplan v1); rotation 180 puts its signal balls toward the SoC (FACING)"),
     "U1101": (-4.8, 25.0, 0, "B", "RK809-5 above the SoC on the back, next to the vdd_cpu buck, with room for its five 1.2 mm inductors (back only); 2 mm from the SoC and eMMC courtyards (PCB-D-01). Floorplan v1 had it below the SoC, where the grown audio and power zones leave 10 x 8 mm. Placement v1.3: 1.1 mm lower and 1.2 mm right (was -6.0, 25.7), at the SoC's and eMMC's 2 mm, so its top row of pins stands 1.3 mm from the radio zone and all 27 of its capacitors find room within their bound (capacitor proximity). Placement v1.6: 0.4 mm higher (was -4.8, 24.6), clear of the SoC shield frame's land and keep-out (decision 15)"),
     "U3501": (-16.0, 24.5, 0, "F", "RP2354A on the front (floorplan v1), above the eMMC: its exposed pad's thermal vias must not land under the eMMC's balls, and the audio zone grew up to y 6"),
     "U2501": (-20.0, -18.0, 0, "B", "CS43198 left channel on the back under the pocket (floorplan v1)"),
@@ -233,6 +238,29 @@ EDGE_OK = ("J", "SW")
 # Decoupling under a BGA, on the front under its ball field (ADR 0016 item 3, PCB-P-10):
 # capacitors of these blocks whose nets are only a rail and GND
 UNDER_BGA = {"blk.soc-power": "U1301", "blk.lpddr4x": "U2101", "blk.emmc": "U3801"}
+
+# Interface direction (facing.py): (part, partner, interface, must). The part's balls on the signal
+# nets it shares with the partner have their centroid on the partner's side of the part's centre. A
+# must row fails the build; the others are reported. The RK3566 has its interfaces on every edge of
+# its ball field, so one orientation cannot face them all: the LPDDR4X channels (PCB-I-05), the eMMC
+# and the DSI link come first, being the widest and fastest buses; the HAT USB 3 pairs, the PMIC's and
+# the RP2354A's control lines take the longer way.
+FACING = [
+    ("U1301", "U2101", "LPDDR4X channels A and B", True),
+    ("U1301", "U3801", "eMMC HS400", True),
+    ("U3801", "U1301", "eMMC HS400", True),
+    ("U1301", "J5301", "DSI to the faceplate", True),
+    ("U2101", "U1301", "LPDDR4X channels A and B (symmetric ball map: reported)", False),
+    ("U1301", "J4701", "HAT USB 3", False),
+    ("U1301", "U1101", "PMIC control", False),
+    ("U1101", "U1301", "PMIC control", False),
+    ("U1301", "U3501", "RP2354A control", False),
+]
+# Two groups of one interface keep their order across it (facing.order): (part, partner, interface,
+# group A, group B), the groups as regular expressions on the net names
+FACING_ORDER = [
+    ("U1301", "U2101", "LPDDR4X channel A beside channel A", r"_A$", r"_B$"),
+]
 
 # Footprint fields the product rules read (hardware/rules/README.md, conventions); set here until
 # the symbols carry them

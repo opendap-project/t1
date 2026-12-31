@@ -17,7 +17,8 @@ the search places every part (placement variants below).
 Steps: export the netlist with kicad-cli; read every footprint's geometry with KiCad's Python
 (fpgeom.py); take part heights from the 3D models (heights.py); place (placement.py, plan.py);
 check what DRC does not (checks.py) and that every converter's and IC's capacitors stand within
-their bound of the pins they serve (proximity.py: the build fails otherwise); write the board
+their bound of the pins they serve (proximity.py: the build fails otherwise) and that the interfaces
+plan.FACING names face their partners (facing.py: a must row fails the build); write the board
 with KiCad's Python (kicad_write.py); report
 the area budget and occupancy (occupancy.py) in placement-result.json. Nothing here is edited by
 hand: change plan.py or the tools and run again. The same inputs give the same board.
@@ -44,6 +45,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import incremental  # noqa: E402
 import kicadcli  # noqa: E402  board/hardware: $KICAD_CLI, KiCad.app, PATH
 import checks  # noqa: E402
+import facing  # noqa: E402
 import geometry as g  # noqa: E402
 import heights as hmod  # noqa: E402
 import netlist as nlmod  # noqa: E402
@@ -347,6 +349,10 @@ def main():
         sides[p.side] += 1
     prox = proximity.check(nl, placer.pad_xy, set(placed), placement.is_switch_node)
     prox_bad = [r for r in prox if not r["ok"]]
+    centre = lambda r: (placed[r].x, placed[r].y)  # noqa: E731
+    facing_rows = facing.check(nl, placer.pad_xy, centre, plan.FACING)
+    order_rows = facing.order(nl, placer.pad_xy, centre, plan.FACING_ORDER)
+    facing_bad = [r for r in facing_rows if r["must"] and not r["ok"]] + [r for r in order_rows if not r["ok"]]
     result = {
         "parts": len(nl.components), "placed": len(placed), "failed": failed,
         "per_side": sides, "board_only": [f[0] for f in plan.FIDUCIALS] + ["H1", "H2", "H3", "H4"],
@@ -383,6 +389,8 @@ def main():
             "violations": prox_bad,
             "rows": {r["ref"]: [r["role"], r["owner"], r["nearest"], r["mm"]] for r in prox},
         },
+        "interface_facing": facing_rows,
+        "interface_order": order_rows,
         "positions": {r: [p.x, p.y, p.rot, p.side, p.zone] for r, p in sorted(placed.items())},
         "placement_variant": {"index": variant, "options": placement.Placer.VARIANTS[variant]},
         "signatures": incremental.signatures(placer),
@@ -410,12 +418,22 @@ def main():
     for r in prox_bad:
         print("  proximity: %s (%s of %s) %.2f mm from %s, bound %.1f mm" % (
             r["ref"], r["role"], r["owner"], r["mm"], r["nearest"], r["bound"]))
+    print("interface facing: %d checked, %d must rows and %d orders failing" % (
+        len(facing_rows) + len(order_rows), len(facing_bad) - sum(1 for r in order_rows if not r["ok"]),
+        sum(1 for r in order_rows if not r["ok"])))
+    for r in facing_rows:
+        if not r["ok"]:
+            print("  facing: %s balls for %s (%d nets) %.2f mm toward %s%s" % (
+                r["part"], r["what"], r["nets"], r["mm"], r["partner"], "" if r["must"] else " (reported)"))
+    for r in order_rows:
+        if not r["ok"]:
+            print("  order: %s groups cross between %s and %s" % (r["what"], r["part"], r["partner"]))
     if want_drc:
         d = result["drc"]
         print("DRC: %d errors, %d warnings, %d unconnected" % (d["errors"], d["warnings"], d["unconnected"]))
     # a capacitor beyond its bound or a rail without a probe target fails the build, as a part
     # without a place does
-    return 1 if (failed or prox_bad or probe_findings) else 0
+    return 1 if (failed or prox_bad or probe_findings or facing_bad) else 0
 
 
 def rail_nets(nl):

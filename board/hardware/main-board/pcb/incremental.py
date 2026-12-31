@@ -6,7 +6,7 @@ Every other part keeps the position the last placement-result.json gives it, wit
 - a part whose signature (footprint, height, courtyard, holes; signatures()) changed is checked
   where it stands: kept if its side, zone, height area and room still take it, else placed again by
   the search into the free space of its legal zones;
-- a part named in `move` is placed again;
+- a part named in `move` is placed again (BGA decoupling under its ball field, as in a full run);
 - a part new to the schematic is placed; a part gone from it is dropped.
 
 A part placed again that finds no room stops the run with NoRoom, naming for each such part the
@@ -197,9 +197,11 @@ def run(placer, kept: dict, edge_rot, move=()) -> dict:
     if pairs:
         raise Conflict(sorted(set(pairs)))
     todo = sorted(set(again) | set(new), key=lambda r: (r.startswith("C"), r))
+    # BGA decoupling placed again goes under its ball field as in a full run
+    placer.place_under_bga(only=set(todo))
     noroom = {}
     for r in todo:
-        if placer.place_part(r):
+        if r in placer.placed or placer.place_part(r):
             continue
         reason = again.get(r, "new part")
         placer.failed.pop(r, None)

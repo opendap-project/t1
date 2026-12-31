@@ -696,9 +696,11 @@ class Placer:
                     return z
         return zones[0]
 
-    def place_under_bga(self):
+    def place_under_bga(self, only=None):
         """BGA decoupling on the front under the ball field, each capacitor at the nearest ball of
-        its rail (ADR 0016 item 3; escape study: one ground stack per capacitor next to a rail via)."""
+        its rail (ADR 0016 item 3; escape study: one ground stack per capacitor next to a rail via).
+        only: the capacitors to place (an incremental run); the others keep their turn in the
+        spread over the balls, so each capacitor gets the target a full run gives it."""
         for block, bga in plan.UNDER_BGA.items():
             if bga not in self.placed:
                 continue
@@ -714,12 +716,14 @@ class Placer:
             for c in caps:
                 rail = [n for n in c.nets if nlmod.short(n) != "GND"][0]
                 pins = balls.get(rail, [])
+                k = used.get(rail, 0)
+                used[rail] = k + 1
+                if only is not None and c.ref not in only:
+                    continue
                 if not pins:
                     self.place_part(c.ref, sides=("F",))
                     continue
                 # spread the rail's capacitors over its balls
-                k = used.get(rail, 0)
-                used[rail] = k + 1
                 pts = [self.pad_xy(bga, p) for p in sorted(pins)]
                 pts.sort(key=lambda p: (p[1], p[0]))
                 tgt = pts[(k * 7) % len(pts)] if len(pts) > 1 else pts[0]

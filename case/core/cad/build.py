@@ -10,6 +10,7 @@ checks.md holds the evaluation matrices: the plan's checks against the board fac
 search and the STEP interference rows (fail, tight, allowed), each STEP item named from the board facts. FreeCAD runs
 at nice 10, one process (freecadcmd, $FREECADCMD).
 """
+import hashlib
 import json
 import os
 import re
@@ -227,6 +228,26 @@ def interfere(step, p, facts, tmp):
     return out
 
 
+def file_sha256(path):
+    """A file's sha256, or its Git LFS pointer's oid (the same value: LFS stores the content's sha256), so the record
+    agrees between a checkout with the LFS content and one with the pointer only."""
+    if not os.path.exists(path):
+        return "missing"
+    with open(path, "rb") as fh:
+        data = fh.read()
+    m = re.match(rb"version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\n", data)
+    return m.group(1).decode() if m else hashlib.sha256(data).hexdigest()
+
+
+def interference_inputs(p):
+    """The interference section's first lines: the inputs it was computed from. --check recomputes them, so a plan,
+    core STEP or board STEP that changed without a rebuild fails the hook."""
+    plan = hashlib.sha256(planner.dumps(p).encode()).hexdigest()
+    return ["", "## STEP interference against the board export", "",
+            "Inputs: plan sha256 %s; core STEP sha256 %s; board STEP sha256 %s." % (
+                plan[:16], file_sha256(os.path.join(EXPORT, STEP))[:16], file_sha256(BOARD_STEP)[:16])]
+
+
 def step_lift(p, facts):
     return round(p["board"]["back"] - facts["step"]["seat_z"]["back"], 4)
 
@@ -261,7 +282,7 @@ def main(argv):
     p = planner.plan(core, env, facts)
     out, rows = matrices(core, p, facts)
     if "--check" in argv:
-        text = "\n".join(out)
+        text = "\n".join(out + interference_inputs(p))
         have = open(CHECKS).read() if os.path.exists(CHECKS) else ""
         if not have.startswith(text):
             print("build: %s is not what the data gives: python3 %s" % (CHECKS, __file__))
@@ -286,7 +307,7 @@ def main(argv):
             fh.write(text)
         with open(os.path.join(EXPORT, "component.yaml"), "w") as fh:
             fh.write(component_yaml(props, core["material"]["density_g_cm3"]))
-        out += ["", "## STEP interference against the board export", "",
+        out += interference_inputs(p) + ["",
                 "The core's STEP (one valid solid, %.1f mm³) against the board's STEP, the board's back face on the "
                 "boss tops (z = %.3f mm; the STEP lifted %.3f mm, its back seat on them); rows that fail, are tight or "
                 "allowed." % (props["volume_mm3"], p["board"]["back"], step_lift(p, facts)), ""]

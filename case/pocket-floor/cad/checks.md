@@ -12,6 +12,11 @@ The sheet: x -29.95 to 29.95, y -28.55 to 38.55, z 1.75 to 2.05 (aluminium 5052-
 
 ## STEP interference
 
+Inputs: sheet plan sha256 cf83770c41dfb4cd; sheet STEP sha256 4e91ef467ce807b1; board STEP sha256 4750693b1e9ee09e; core STEP sha256 590635b73f37d10f.
+
 The sheet's STEP (one valid solid, 1009.2 mm³) against the board's (0.2 mm, the board on its boss tops) and the core's (contact allowed).
 
-Not run: the board's STEP was exported from board 9e51a399f5a4, the board is now 34647aded288. A STEP older than the board is refused; regenerate it with `board/hardware/main-board/pcb/export.py --step` (at a tagged state).
+| Pair | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
+|---|---|---|---|---|
+
+0 fail, 0 tight.

@@ -339,6 +339,12 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
+Inputs: plan sha256 4db76c06acf919bc; core STEP sha256 590635b73f37d10f; board STEP sha256 4750693b1e9ee09e.
+
 The core's STEP (one valid solid, 8850.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
-Not run: the board's STEP was exported from board 9e51a399f5a4, the board is now 34647aded288. A STEP older than the board is refused; regenerate it with `board/hardware/main-board/pcb/export.py --step` (at a tagged state).
+| Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
+|---|---|---|---|---|
+| board | -29.55, -45.80, 3.84, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
+
+0 fail, 1 tight over 1745 board items (clearance 0.2 mm).

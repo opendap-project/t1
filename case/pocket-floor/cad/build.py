@@ -117,12 +117,25 @@ def interfere(tmp, step, lift):
     return out
 
 
+def interference_inputs(p):
+    """The interference section's first lines: the sheet's plan, its STEP, the board's and the core's STEP hashes.
+    --check recomputes them, so an input that changed without a rebuild fails the hook."""
+    import hashlib
+    core_build = _load("core_build", os.path.join(CORE_CAD, "build.py"))
+    plan = hashlib.sha256(json.dumps({"features": p["pocket_floor"]}, sort_keys=True).encode()).hexdigest()
+    return ["", "## STEP interference", "",
+            "Inputs: sheet plan sha256 %s; sheet STEP sha256 %s; board STEP sha256 %s; core STEP sha256 %s." % (
+                plan[:16], core_build.file_sha256(os.path.join(EXPORT, STEP))[:16],
+                core_build.file_sha256(core_build.BOARD_STEP)[:16],
+                core_build.file_sha256(os.path.join(EXPORT, "t1-case-core.step"))[:16])]
+
+
 def main(argv):
     core, p, facts = core_plan()
     out, r = report(p, facts)
     if "--check" in argv:
         have = open(CHECKS).read() if os.path.exists(CHECKS) else ""
-        if not have.startswith("\n".join(out)):
+        if not have.startswith("\n".join(out + interference_inputs(p))):
             print("build: %s is not what the data gives: python3 %s" % (CHECKS, __file__))
             return 1
         return 0
@@ -146,7 +159,7 @@ def main(argv):
                       "PRODUCT('%s','%s'" % (STEP, STEP), text)
         with open(os.path.join(EXPORT, STEP), "w") as fh:
             fh.write(text)
-        out += ["", "## STEP interference", "",
+        out += interference_inputs(p) + ["",
                 "The sheet's STEP (one valid solid, %.1f mm³) against the board's (0.2 mm, the board on its boss tops) "
                 "and the core's (contact allowed)." % props["volume_mm3"], ""]
         core_build = _load("core_build", os.path.join(CORE_CAD, "build.py"))

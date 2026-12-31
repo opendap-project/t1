@@ -84,7 +84,7 @@ repos:
         entry: python3 case/pocket-floor/cad/build.py --check
         language: system
         pass_filenames: false
-        files: ^(case/pocket-floor/|case/core/|case/back-cover/cover\.toml$|board/export/t1-main-board\.facts\.json$|product/records/envelope\.toml$)
+        files: ^(case/pocket-floor/|case/core/|case/back-cover/cover\.toml$|case/export/t1-(case-core|pocket-floor)\.step$|board/export/t1-main-board\.(facts\.json|step)$|product/records/envelope\.toml$)
       - id: case-back-cover-tests
         name: case back cover planner and checks tests (unittest)
         entry: python3 -m unittest discover -s case/back-cover/cad/tests -p 'test_*.py'
@@ -98,13 +98,14 @@ repos:
         pass_filenames: false
         files: ^(case/back-cover/|case/speaker-box/|case/core/core\.toml$|product/records/envelope\.toml$)
       - id: case-core-checks-current
-        # The plan checks only (no FreeCAD): the STEP and its interference rows come from build.py at a case change.
-        # Board commits do not trigger it: the case is rebuilt against the board export at tagged board states.
+        # No FreeCAD: the plan checks, and the sha256 of the inputs the interference rows were computed from (the
+        # plan, the core's STEP, the board's STEP). A board STEP export (at a tagged board state) triggers it: that
+        # commit carries the case rebuild (case/core/cad/build.py, then case/pocket-floor/cad/build.py).
         name: case core checks current (build.py --check)
         entry: python3 case/core/cad/build.py --check
         language: system
         pass_filenames: false
-        files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|case/pocket-floor/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+        files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|case/pocket-floor/|case/export/t1-case-core\.step$|board/export/t1-main-board\.step$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-export-valid
         name: case export follows the component export contract (odw component validate)
         entry: odw component validate case/export

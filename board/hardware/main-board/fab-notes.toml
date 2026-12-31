@@ -69,6 +69,11 @@ id = "Q13"
 text = "Some lands could not be checked against a maker's drawing, or carry our own choice where the drawing gives none: the Yageo chip resistors (0201 to 0805) and the NCP15 thermistor, the TDK C1608 capacitors (on Murata's 0603 land), the XEL4012 inductor, the LSM6DSV16X LGA-14 (ST TN0018 not read), the exposed-pad paste and via patterns of the QFN and VSON parts, and the mask and stencil of the Murata Type 2EL module. Please flag any land, paste aperture or via-in-pad your DFM review would change."
 sources = "land-checks.toml; libs generator data (UNVERIFIED notes)"
 
+[[question]]
+id = "Q14"
+text = "Which lead-free paste and reflow profile will you use? We need the peak between 235 and 245 °C (the SoC allows 245 ± 5 °C), on both passes."
+sources = "RK3566 Hardware Design Guide V1.1.0 p. 99"
+
 [[note]]
 section = "Board"
 text = "IPC-6012 Class 2."
@@ -137,9 +142,15 @@ confirm = "Q5"
 
 [[note]]
 section = "Assembly"
-text = "Double-sided assembly: front parts of 1.0 mm or less; the back carries the BGAs, connectors and the radio module."
-sources = "PCB-Z-03"
+text = "Double-sided assembly: front parts of 1.0 mm or less, reflowed first; the back carries the BGAs, connectors, jacks and the radio module and is reflowed second, so none of them hangs under the board in the second pass. The front parts hang in it."
+sources = "PCB-Z-03; prototype assembly check (tools odw pcb readiness), 2026-12-31"
 confirm = "Q9"
+
+[[note]]
+section = "Assembly"
+text = "Lead-free reflow peak between 235 and 245 °C: the RK3566 allows 245 ± 5 °C, the lowest maximum on the board; every other part with a stated maximum allows 250 °C or more."
+sources = "RK3566 Hardware Design Guide V1.1.0 p. 99, Table 5-1; Vishay document 31052 p. 2 (235 °C minimum lead-free peak, after J-STD-020C); prototype assembly check, 2026-12-31"
+confirm = "Q14"
 
 [[note]]
 section = "Assembly"

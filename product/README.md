@@ -17,7 +17,7 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 
 ## License
 
-This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
+This folder follows the [REUSE](https://reuse.software) layout: license texts live in the root's `LICENSES/` and the root's `REUSE.toml` maps each path to its license.
 
 - Default (docs, renders): **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
 - `assembly/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`)

@@ -23,7 +23,7 @@ Main board of the OpenDAP T1: the SoC-based single board computer, its auxiliary
 
 ## License
 
-This repository follows the [REUSE](https://reuse.software) layout: license texts live in `LICENSES/` and `REUSE.toml` maps each path to its license.
+This folder follows the [REUSE](https://reuse.software) layout: license texts live in the root's `LICENSES/` and the root's `REUSE.toml` maps each path to its license.
 
 - Default: **Creative Commons Attribution-ShareAlike 4.0** (`CC-BY-SA-4.0`)
 - `blocks/`, `hardware/`, `interfaces/`, `power/`: **CERN Open Hardware Licence v2 – Strongly Reciprocal** (`CERN-OHL-S-2.0`); their Python tools and tests **GNU GPL v3.0 or later**

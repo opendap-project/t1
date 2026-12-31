@@ -5,18 +5,19 @@
 # the board's own frame.
 
 [board]
-# x0, y0, x1, y1: inside the speaker box's cavity (case core.toml [speaker] box, less its 0.8 mm wall and 0.2 mm
-# clearance) and over the speaker and the pins' column. Provisional with the box.
-outline_mm = [-26.35, -37.8, -0.15, -31.0]
+# x0, y0, x1, y1: the speaker box's lid (case/speaker-box/box.toml): the body's main outline less 0.05 mm a side, on
+# the walls' tops through the box's adhesive frame, over the speaker and the pins' column.
+outline_mm = [-27.5, -45.95, 1.2, -28.8]
 corner_radius_mm = 0.5
 thickness_mm = 0.6
 status = "provisional"
-source = "board ADR 0035 (module board, 0.6 mm); case core.toml [speaker] box and tower"
+source = "board ADR 0035 (module board, 0.6 mm); case ADR 0004 (the box's lid); case/speaker-box/box.toml"
 
 [speaker]
 # CMS-20143-158S, back face up, springs on its +y long edge, (+) at the +x end (data sheet p. 2, the spring
-# drawing's back view turned 90 degrees clockwise). Centre from case core.toml [speaker] speaker; 20 x 14 nominal.
-centre_mm = [-16.15, -38.9]
+# drawing's back view turned 90 degrees clockwise). Centre: the speaker box's nominal speaker (case/speaker-box,
+# plan.speaker_box); 20 x 14 nominal.
+centre_mm = [-16.15, -37.75]
 size_mm = [20.0, 14.0]
 mpn = "CMS-20143-158S"
 source = "Same Sky CMS-20143-158X data sheet, 12/01/2025, p. 2"
@@ -54,7 +55,8 @@ spk_p_via_mm = [-6.75, -36.1]
 spk_n_y_mm = -37.0
 spk_n_via_mm = [-3.05, -37.0]
 
-# Location in the box: two 1.0 mm unplated holes over the box's pegs, beside the pins (provisional with the box).
+# The box's pegs (case/speaker-box/box.toml [pegs]): two locate the board beside the pins, one beside the left
+# spring holds it; all three are heat-staked after the board is placed. 0.9 mm unplated holes over 0.8 mm pegs.
 [holes]
-drill_mm = 1.0
-at_mm = [[-5.3, -32.2], [-1.2, -32.2]]
+drill_mm = 0.9
+at_mm = [[-4.6, -32.2], [-1.2, -32.2], [-23.5, -29.95]]

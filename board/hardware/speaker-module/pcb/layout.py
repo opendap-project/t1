@@ -133,7 +133,7 @@ def plan(data=None, meta=None, notes=None):
             {"at": B(nv), "drill": via["drill_mm"], "diameter": via["diameter_mm"], "net": "SPK_N"}]
     lines = (meta["title"], "Rev %s  %s" % (meta["rev"], meta["date"]), "CERN-OHL-S-2.0",
              "\u00a9 %s The OpenDAP Project" % meta["date"][:4])
-    texts = [{"layer": "F.SilkS", "text": t, "at": (9.7, r4(0.9 + 1.45 * i)), "size": 0.8} for i, t in enumerate(lines)]
+    texts = [{"layer": "F.SilkS", "text": t, "at": (12.0, r4(9.0 + 1.45 * i)), "size": 0.8} for i, t in enumerate(lines)]
     if notes:
         texts.append({"layer": "User.Comments", "text": notes, "at": (r4(W + 5.0), 0.0), "size": 0.8,
                       "justify": "left-top"})

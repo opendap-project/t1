@@ -5,6 +5,7 @@ The physical case of the OpenDAP T1: the core with its basic back cover, the dev
 ## Layout
 
 - `core/` — main enclosure, including the basic back cover. A HAT replaces the back cover with a HAT case, following the OpenDAP HAT Standard.
+- `speaker-box/` — the speaker box: the speaker, its module board as the lid, screwed into the core.
 - `hat-mount/` — the HAT's device-side piece, fixed to the core.
 - `export/`
 - `docs/` — requirements and ADRs

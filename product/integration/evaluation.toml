@@ -771,6 +771,16 @@ status = "open"
 levels = ["I5"]
 verifies = ["T1-016"]
 
+
+[[case]]
+id = "v5-11"
+area = "I5 product assembly and I6 in use"
+conditions = ["Q1"]
+case = "Speaker box (case ADR 0004): the springs' window measured on assembled boxes (module board underside to the speaker's front face, by section or by a depth gauge through the pegs' holes before staking); a leak test of the closed box with the duct sealed; the box fitted into the core and the spring pins' compression read from the board's height"
+expected = "Window 4.10 to 4.25 mm on every box; no leak beyond the test's threshold (threshold UNVERIFIED until the acoustic measurement sets it); the spring pins within 1.78 to 2.58 mm compression; the speaker's response within its data sheet in the 1.2 cm3 back volume"
+status = "open"
+levels = ["I5"]
+verifies = ["T1-016"]
 [[case]]
 id = "v6-04"
 area = "I5 product assembly and I6 in use"

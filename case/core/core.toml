@@ -13,6 +13,7 @@ schema = "opendap.case-core/v1"
 envelope = "product/records/envelope.toml"
 faceplate_interface = "interfaces/faceplate/interface.toml"
 board_facts = "board/export/t1-main-board.facts.json"
+speaker_box = "case/speaker-box/box.toml"
 
 # The body's outline in plan view: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
 # comfortable corner radii"; it states no value).
@@ -245,7 +246,7 @@ contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_p
 box = [-27.55, -46.0, -10.55, 1.25, -28.75, -3.0]
 speaker = [-26.25, -46.0, -9.0, -6.05, -31.8, -4.3]
 back_volume_cc = 1.314
-slit = { x = [-24.15, -8.15], z = [-9.0, -8.5], status = "provisional: length; height is the front gap" }
+slit = { x = [-24.15, -8.15], z = [-9.55, -9.0], status = "provisional: length; height and z are the speaker box's duct (case/speaker-box/box.toml)" }
 membrane_land_mm = 1.0
 tower = [-4.9, -36.2, -1.2, -35.0]
 status = "the box's contacts, clips and front gasket open (board ADR 0035)"

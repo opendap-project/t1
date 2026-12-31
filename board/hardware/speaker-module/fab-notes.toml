@@ -19,7 +19,7 @@ confirm = "Q1"
 
 [[note]]
 section = "Board"
-text = "Surface finish ENIG. Green solder mask both sides, white silk on the top. Through vias only, tented on neither side."
+text = "Surface finish ENIG. Green solder mask both sides, white silk on the top. Through vias only, tented on both sides: the board is the speaker box's lid and must not leak air. Three 0.9 mm unplated holes (H301 to H303)."
 sources = "pcbway-multilayer"
 confirm = ""
 
@@ -31,7 +31,7 @@ confirm = "Q1"
 
 [[note]]
 section = "Assembly"
-text = "Two Mill-Max 0919-0-15-20-89-14-11-0 spring pins (J201, J202) reflowed on the top face, upright within 2 degrees; no other part."
+text = "Two Mill-Max 0919-0-15-20-89-14-11-0 spring pins (J301, J302) reflowed on the top face, upright within 2 degrees; no other part."
 sources = "board ADR 0035; Mill-Max catalogue p. 23.1"
 confirm = ""
 

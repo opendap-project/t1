@@ -29,15 +29,17 @@ class Plan(unittest.TestCase):
     def dev(self, p):
         return layout.to_device(self.data, p)
 
-    def test_board_inside_the_speaker_box(self):
-        core = tomllib.loads(pathlib.Path(T1, "case", "core", "core.toml").read_text())
-        bx = core["speaker"]["box"]
-        x0, y0, x1, y1 = self.data["board"]["outline_mm"]
-        inset = core["speaker_search"]["wall_mm"] + core["speaker_search"]["clearance_mm"]
-        self.assertGreaterEqual(x0, bx[0] + inset - 1e-6)
-        self.assertGreaterEqual(y0, bx[1] + inset - 1e-6)
-        self.assertLessEqual(x1, bx[3] - inset + 1e-6)
-        self.assertLessEqual(y1, bx[4] - inset + 1e-6)
+    def test_board_is_the_speaker_box_lid(self):
+        """The outline is the speaker box's module board, its holes the box's pegs (case/speaker-box)."""
+        box = tomllib.loads(pathlib.Path(T1, "case", "speaker-box", "box.toml").read_text())
+        x0, y0, x1, y1 = box["body"]["outline_mm"]
+        self.assertEqual(self.data["board"]["outline_mm"], [round(x0 + 0.05, 3), round(y0 + 0.05, 3),
+                                                             round(x1 - 0.05, 3), round(y1 - 0.05, 3)])
+        self.assertEqual(self.data["holes"]["at_mm"], box["pegs"]["locate"] + box["pegs"]["stake"])
+        self.assertEqual(self.data["holes"]["drill_mm"], box["pegs"]["board_hole_mm"])
+        sp = box["speaker"]
+        y0 = y0 + box["body"]["wall_mm"] + sp["size_tol_mm"][1] + sp["clearance_mm"]
+        self.assertEqual(self.data["speaker"]["centre_mm"], [sp["centre_x_mm"], round(y0 + sp["size_mm"][1] / 2, 3)])
 
     def test_pins_over_the_main_board_pads(self):
         core = tomllib.loads(pathlib.Path(T1, "case", "core", "core.toml").read_text())

@@ -66,6 +66,33 @@ def _overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def speaker_box_plan(core, facts):
+    """The speaker box's plan (case/speaker-box/cad/plan.py, loaded by path: it shares this module's name)."""
+    import importlib.util
+    path = os.path.join(REPO, "case", "speaker-box", "cad", "plan.py")
+    spec = importlib.util.spec_from_file_location("speaker_box_plan", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    box = mod.load_toml(os.path.join(REPO, core["sources"]["speaker_box"]))
+    return box, mod.plan(box, core, facts)
+
+
+def speaker_mount(core, facts):
+    box, bp = speaker_box_plan(core, facts)
+    m = box["mount"]
+    dw = m["dowel"]
+    out = []
+    for lug in bp["lugs"]:
+        out.append({"id": lug["id"], "kind": "box", "op": "add", "box": lug["box"], "z": lug["z"]})
+    for key, lug in (("dowel_slot", bp["lugs"][0]), ("dowel_round", bp["lugs"][1])):
+        out.append({"id": "speaker-%s" % key.replace("_", "-"), "kind": "cyl", "op": "cut", "at": bp["sites"][key],
+                    "r": _r(dw["d_mm"] / 2), "z": [_r(lug["z"][0] - 0.01), _r(lug["z"][0] + dw["press_mm"])]})
+    lug = bp["lugs"][1]
+    out.append({"id": "speaker-screw-tap", "kind": "cyl", "op": "cut", "at": bp["sites"]["screw"],
+                "r": _r(m["tap_drill_mm"] / 2), "z": [_r(lug["z"][0] - 0.01), _r(lug["z"][1] - 0.3)]})
+    return out
+
+
 def mounting_holes(core, facts):
     """The board's screw holes: every hole but the in-plane datum's (core.toml [board_datum] datum_refs)."""
     skip = set(core.get("board_datum", {}).get("datum_refs", []))
@@ -111,6 +138,11 @@ def plan(core, env, facts):
         sl = core["speaker"]["slit"]
         feats.append({"id": "speaker-slit", "kind": "box", "op": "cut",
                       "box": [_r(sl["x"][0]), _r(-hy - 1.21), _r(sl["x"][1]), _r(-hy + 0.01)], "z": list(sl["z"])})
+
+    # the speaker box's mount (case ADR 0004): a lug from the left wall over its fin and one from the bottom wall over
+    # its ear, their undersides its seats; a dowel's blind hole in each (pressed from below) and the screw's tap hole
+    if "speaker_box" in core.get("sources", {}):
+        feats += speaker_mount(core, facts)
 
     # the board's in-plane datum (board ADR 0035): a pillar per locating pin, from the floor's top to the board's back
     # face, with the dowel's reamed hole through it and the floor

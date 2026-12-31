@@ -109,8 +109,8 @@
 	(footprint "T1_Speaker_Module:LocationHole_NPTH"
 		(layer "F.Cu")
 		(uuid "0fe7a975-edca-405d-aa2d-d26ba7bb4240")
-		(at 75.15 51.2)
-		(descr "Location hole 1.0 mm, unplated")
+		(at 76.3 53.4)
+		(descr "Location hole 0.9 mm, unplated")
 		(property "Reference" "H302"
 			(at 0 -2.2 0)
 			(layer "F.SilkS")
@@ -219,7 +219,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.75 0)
+			(end 0.7 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -230,7 +230,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 0.5 0)
+			(end 0.45 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -241,8 +241,8 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 1 1)
-			(drill 1)
+			(size 0.9 0.9)
+			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(uuid "ed6675a2-b290-4be1-b3dd-09d07b43acf9")
 		)
@@ -251,7 +251,7 @@
 	(footprint "T1_Speaker_Module:MillMax_0919-0_SMT"
 		(layer "F.Cu")
 		(uuid "76f13f3a-6c37-4769-988d-ef95c46f66c7")
-		(at 72.05 54.6)
+		(at 73.2 56.8)
 		(descr "Mill-Max 0919-0 SMT spring pin, land 2.00 mm (UNVERIFIED)")
 		(property "Reference" "J301"
 			(at -1.15 -2 0)
@@ -392,7 +392,7 @@
 	(footprint "T1_Speaker_Module:MillMax_0919-0_SMT"
 		(layer "F.Cu")
 		(uuid "92c14a83-3dd2-4474-920a-32ce049c7823")
-		(at 74.55 54.6)
+		(at 75.7 56.8)
 		(descr "Mill-Max 0919-0 SMT spring pin, land 2.00 mm (UNVERIFIED)")
 		(property "Reference" "J302"
 			(at -0.15 -2 0)
@@ -533,8 +533,8 @@
 	(footprint "T1_Speaker_Module:LocationHole_NPTH"
 		(layer "F.Cu")
 		(uuid "a09a67f6-f306-477d-9798-78ebf9be053f")
-		(at 71.05 51.2)
-		(descr "Location hole 1.0 mm, unplated")
+		(at 72.9 53.4)
+		(descr "Location hole 0.9 mm, unplated")
 		(property "Reference" "H301"
 			(at 0 -2.2 0)
 			(layer "F.SilkS")
@@ -643,7 +643,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 0.75 0)
+			(end 0.7 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -654,7 +654,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 0.5 0)
+			(end 0.45 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -665,18 +665,160 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 1 1)
-			(drill 1)
+			(size 0.9 0.9)
+			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(uuid "3a5d053e-734e-490d-a780-4f2241627396")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "T1_Speaker_Module:LocationHole_NPTH"
+		(layer "F.Cu")
+		(uuid "a945dd97-d1ed-4562-a152-df01952996b7")
+		(at 54 51.15)
+		(descr "Location hole 0.9 mm, unplated")
+		(property "Reference" "H303"
+			(at 0 -2.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a1e4abc9-74ce-4045-be5a-cbdaa94fb8c7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "LocationHole"
+			(at 0 2.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eaf73a53-b161-4c60-9d99-51e76c56d1d2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7dd5ecc8-71a7-4f3f-ba69-929013f33eb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Location hole over a speaker box peg"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06b7ac84-edf0-4484-823b-5c1d5c134407")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Block" "blk.t1-speaker-module-pins"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5c96c4d1-7ef4-43b0-b804-7a57fa4e388d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "~"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0dfb003a-4045-4687-bcc6-4ed3090240a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "~"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c25c8a56-953d-405d-b928-087aec48e22d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "pins.kicad_sch"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2301758e-4161-4460-80b2-f3fb67066306")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetname" "Pins and holes"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8c73fcb5-c420-435a-bbb1-5b1fa41a67b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/e940be33-6351-5358-ae0e-c0e348f2e332/6f90498f-1c3d-5b17-8252-a97565154667")
+		(sheetname "Pins and holes")
+		(sheetfile "pins.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0.7 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "816a6418-bf30-418e-92c7-3d47576b60eb")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 0.45 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "55019cb4-0f96-412b-a049-9c80738fe53f")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 0.9 0.9)
+			(drill 0.9)
+			(layers "*.Cu" "*.Mask")
+			(uuid "a534bcda-e42e-4188-897e-9ac7573e2aed")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "T1_Speaker_Module:SpeakerSpringLand"
 		(layer "B.Cu")
 		(uuid "22f59d8c-3508-40ae-a004-f48697642a07")
-		(at 69.25 52.425 180)
-		(descr "CMS-20143-158S spring contact land (data sheet p. 2), 1.60 x 3.95 mm")
+		(at 70.75 53.475 180)
+		(descr "CMS-20143-158S spring contact land (data sheet p. 2), 2.30 x 3.95 mm")
 		(property "Reference" "TP201"
 			(at 0 2.2 0)
 			(layer "B.SilkS")
@@ -793,8 +935,8 @@
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -1.05 2.225)
-			(end 1.05 -2.225)
+			(start -1.4 2.225)
+			(end 1.4 -2.225)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -804,8 +946,8 @@
 			(uuid "27b6db5e-0f6e-42f5-88c9-da7e28133296")
 		)
 		(fp_rect
-			(start -0.8 1.975)
-			(end 0.8 -1.975)
+			(start -1.15 1.975)
+			(end 1.15 -1.975)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -816,7 +958,7 @@
 		)
 		(pad "1" smd rect
 			(at 0 0 180)
-			(size 1.6 3.95)
+			(size 2.3 3.95)
 			(layers "B.Cu" "B.Mask")
 			(net "/SPK_P")
 			(uuid "93628b53-2a86-4a99-b032-8349935fa5b4")
@@ -826,8 +968,8 @@
 	(footprint "T1_Speaker_Module:SpeakerSpringLand"
 		(layer "B.Cu")
 		(uuid "531a94f6-a2fb-4118-bb65-309c70cb1cc1")
-		(at 51.15 52.425 180)
-		(descr "CMS-20143-158S spring contact land (data sheet p. 2), 1.60 x 3.95 mm")
+		(at 51.95 53.475 180)
+		(descr "CMS-20143-158S spring contact land (data sheet p. 2), 2.30 x 3.95 mm")
 		(property "Reference" "TP202"
 			(at 0 2.2 0)
 			(layer "B.SilkS")
@@ -944,8 +1086,8 @@
 		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -1.05 2.225)
-			(end 1.05 -2.225)
+			(start -1.4 2.225)
+			(end 1.4 -2.225)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -955,8 +1097,8 @@
 			(uuid "6d8cc126-c455-4471-b4ba-1f4decd33ae9")
 		)
 		(fp_rect
-			(start -0.8 1.975)
-			(end 0.8 -1.975)
+			(start -1.15 1.975)
+			(end 1.15 -1.975)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -967,7 +1109,7 @@
 		)
 		(pad "1" smd rect
 			(at 0 0 180)
-			(size 1.6 3.95)
+			(size 2.3 3.95)
 			(layers "B.Cu" "B.Mask")
 			(net "/SPK_N")
 			(uuid "c65b5356-93f8-491c-85d6-6e4e5a78a23f")
@@ -986,7 +1128,7 @@
 		(uuid "aab47cc4-a2c6-4049-92ca-eddf55542cfb")
 	)
 	(gr_line
-		(start 50 56.3)
+		(start 50 66.65)
 		(end 50 50.5)
 		(stroke
 			(width 0.05)
@@ -997,7 +1139,7 @@
 	)
 	(gr_line
 		(start 50.5 50)
-		(end 75.7 50)
+		(end 78.2 50)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1006,9 +1148,9 @@
 		(uuid "4c0aa0e9-bd1a-44f7-b2a4-bc366ffe6fe5")
 	)
 	(gr_arc
-		(start 50.5 56.8)
-		(mid 50.146447 56.653553)
-		(end 50 56.3)
+		(start 50.5 67.15)
+		(mid 50.146447 67.003553)
+		(end 50 66.65)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1017,9 +1159,9 @@
 		(uuid "ec1cee64-018d-47c3-b9a9-e311be82e9a8")
 	)
 	(gr_arc
-		(start 75.7 50)
-		(mid 76.053553 50.146447)
-		(end 76.2 50.5)
+		(start 78.2 50)
+		(mid 78.553553 50.146447)
+		(end 78.7 50.5)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1028,8 +1170,8 @@
 		(uuid "952cbb4d-833f-4db6-9346-33fd13490f63")
 	)
 	(gr_line
-		(start 75.7 56.8)
-		(end 50.5 56.8)
+		(start 78.2 67.15)
+		(end 50.5 67.15)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1038,8 +1180,8 @@
 		(uuid "d007dd25-7d71-4089-9ed4-0a84fca896d9")
 	)
 	(gr_line
-		(start 76.2 50.5)
-		(end 76.2 56.3)
+		(start 78.7 50.5)
+		(end 78.7 66.65)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1048,9 +1190,9 @@
 		(uuid "09ee952f-2d14-42ff-bb12-1dfdd8deab06")
 	)
 	(gr_arc
-		(start 76.2 56.3)
-		(mid 76.053553 56.653553)
-		(end 75.7 56.8)
+		(start 78.7 66.65)
+		(mid 78.553553 67.003553)
+		(end 78.2 67.15)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -1059,9 +1201,9 @@
 		(uuid "278505c0-c531-4757-b84a-ee3886b2d2b6")
 	)
 	(gr_text "OpenDAP T1 speaker module"
-		(at 59.7 50.9 0)
+		(at 62 59 0)
 		(layer "F.SilkS")
-		(uuid "70b59f8d-c1b6-4b74-a193-27f64031e2bc")
+		(uuid "80a9e30a-f5a9-45cd-8fe9-133752591d05")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -1070,9 +1212,9 @@
 		)
 	)
 	(gr_text "Rev A  2026-12-31"
-		(at 59.7 52.35 0)
+		(at 62 60.45 0)
 		(layer "F.SilkS")
-		(uuid "cb002094-7d56-46cf-be61-71e099271b0f")
+		(uuid "30c51b04-a22c-43a1-be1f-7c11906170e3")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -1081,9 +1223,9 @@
 		)
 	)
 	(gr_text "CERN-OHL-S-2.0"
-		(at 59.7 53.8 0)
+		(at 62 61.9 0)
 		(layer "F.SilkS")
-		(uuid "61331f1e-35e0-433e-8199-3c6d60a04e4a")
+		(uuid "25b1134a-6640-4fee-a84a-5864d219ce0a")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -1092,9 +1234,9 @@
 		)
 	)
 	(gr_text "© 2026 The OpenDAP Project"
-		(at 59.7 55.25 0)
+		(at 62 63.35 0)
 		(layer "F.SilkS")
-		(uuid "98a4133c-4b06-4800-818e-2f74ec705ef5")
+		(uuid "a40f8ae5-8e7b-45e1-8634-feb8e4a8d664")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -1102,10 +1244,10 @@
 			)
 		)
 	)
-	(gr_text "Fabrication notes\nBoard\n1. Rigid FR-4, 2 copper layers, finished thickness 0.6 mm, +/-0.10 mm.\n2. Surface finish ENIG. Green solder mask both sides, white silk on the top. Through vias only,\n   tented on neither side.\nContacts\n3. The two rectangular lands on the bottom face (TP201, TP202) are spring contact surfaces: no\n   paste, no silk, no mask over them, no marks or probe damage.\nAssembly\n4. Two Mill-Max 0919-0-15-20-89-14-11-0 spring pins (J201, J202) reflowed on the top face, upright\n   within 2 degrees; no other part.\nTest\n5. Flying-probe net test of both nets, opens and shorts; probe the pin lands, never the bottom\n   contact lands."
-		(at 81.2 50 0)
+	(gr_text "Fabrication notes\nBoard\n1. Rigid FR-4, 2 copper layers, finished thickness 0.6 mm, +/-0.10 mm.\n2. Surface finish ENIG. Green solder mask both sides, white silk on the top. Through vias only,\n   tented on both sides: the board is the speaker box's lid and must not leak air. Three 0.9 mm\n   unplated holes (H301 to H303).\nContacts\n3. The two rectangular lands on the bottom face (TP201, TP202) are spring contact surfaces: no\n   paste, no silk, no mask over them, no marks or probe damage.\nAssembly\n4. Two Mill-Max 0919-0-15-20-89-14-11-0 spring pins (J301, J302) reflowed on the top face, upright\n   within 2 degrees; no other part.\nTest\n5. Flying-probe net test of both nets, opens and shorts; probe the pin lands, never the bottom\n   contact lands."
+		(at 83.7 50 0)
 		(layer "Cmts.User")
-		(uuid "976adc47-3d65-45a7-936b-cb418fa3808b")
+		(uuid "0bd8578b-0332-465d-a884-7670ba0dbb5e")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -1117,9 +1259,9 @@
 	(dimension
 		(type aligned)
 		(layer "Dwgs.User")
-		(uuid "0873a1cd-fa98-42ed-be79-c8d2b98e6e57")
+		(uuid "094df263-1c9b-40ea-a883-259faaa57bea")
 		(pts
-			(xy 50 50) (xy 50 56.8)
+			(xy 50 50) (xy 50 67.15)
 		)
 		(height 3)
 		(format
@@ -1141,7 +1283,7 @@
 		(gr_text ""
 			(at 0 0 0)
 			(layer "Dwgs.User")
-			(uuid "0873a1cd-fa98-42ed-be79-c8d2b98e6e57")
+			(uuid "094df263-1c9b-40ea-a883-259faaa57bea")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1152,9 +1294,9 @@
 	(dimension
 		(type aligned)
 		(layer "Dwgs.User")
-		(uuid "8d1de087-fa4b-499a-bad8-6bf7d8432752")
+		(uuid "87c0a1f7-4623-4585-9cc8-570e501a0691")
 		(pts
-			(xy 50 56.8) (xy 76.2 56.8)
+			(xy 50 67.15) (xy 78.7 67.15)
 		)
 		(height 3)
 		(format
@@ -1176,7 +1318,7 @@
 		(gr_text ""
 			(at 0 0 0)
 			(layer "Dwgs.User")
-			(uuid "8d1de087-fa4b-499a-bad8-6bf7d8432752")
+			(uuid "87c0a1f7-4623-4585-9cc8-570e501a0691")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1185,84 +1327,84 @@
 		)
 	)
 	(segment
-		(start 69.6 55.1)
-		(end 71.55 55.1)
+		(start 70.75 57.3)
+		(end 72.7 57.3)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/SPK_P")
-		(uuid "8bbee25c-b47a-419e-a923-68a0ea348212")
+		(uuid "ab778d59-33f9-4d5f-aba5-c5e5d080abfa")
 	)
 	(segment
-		(start 71.55 55.1)
-		(end 72.05 54.6)
+		(start 72.7 57.3)
+		(end 73.2 56.8)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/SPK_P")
-		(uuid "f0f0f8b4-97f1-4b6c-8fac-3bae30445d62")
+		(uuid "bac2ebf4-674e-4df6-aa68-ab229a055893")
 	)
 	(via
-		(at 69.6 55.1)
+		(at 70.75 57.3)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "/SPK_P")
-		(uuid "a75f88cd-b607-4cc2-b8be-c39fe2f45134")
+		(uuid "24af54b6-e57a-41c8-83ff-c81747d55040")
 	)
 	(segment
-		(start 69.6 54.4)
-		(end 69.6 55.1)
+		(start 70.75 55.45)
+		(end 70.75 57.3)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "/SPK_P")
-		(uuid "6f7a5cf9-b60a-4d3e-b76d-18c6ffec9e2a")
+		(uuid "417edc6f-65d5-48db-bd83-d38f20e677d0")
 	)
 	(segment
-		(start 73.3 56)
-		(end 74.55 54.75)
+		(start 75.7 56.95)
+		(end 75.7 56.8)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/SPK_N")
-		(uuid "5b5e6d87-be19-4902-bbd7-f1872fb19629")
+		(uuid "4f6b486d-35df-4693-a63f-1709182eaa99")
 	)
 	(segment
-		(start 74.55 54.75)
-		(end 74.55 54.6)
+		(start 74.45 58.2)
+		(end 75.7 56.95)
 		(width 0.4)
 		(layer "F.Cu")
 		(net "/SPK_N")
-		(uuid "9de18896-419f-4af6-bb04-8fb62d05d6e9")
+		(uuid "b34253c6-06c6-4556-80cc-908219dcc49c")
 	)
 	(via
-		(at 73.3 56)
+		(at 74.45 58.2)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "/SPK_N")
-		(uuid "8c688c59-4a3c-4246-99a0-77f7329bbe4c")
+		(uuid "24948307-622b-45c3-9b68-a89e942c1e66")
 	)
 	(segment
-		(start 51.75 56)
-		(end 73.3 56)
+		(start 51.95 57.6)
+		(end 52.55 58.2)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "/SPK_N")
-		(uuid "4007cacb-9a9c-40b4-aa7e-66b7a44dc573")
+		(uuid "08c724e6-ff75-43d9-addb-ce76b43fd186")
 	)
 	(segment
-		(start 51.15 54.4)
-		(end 51.15 55.4)
+		(start 52.55 58.2)
+		(end 74.45 58.2)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "/SPK_N")
-		(uuid "76ee53b4-5318-4602-9cd1-bddb08ca293c")
+		(uuid "2227a030-ab98-4218-a823-f4c08d3b894f")
 	)
 	(segment
-		(start 51.15 55.4)
-		(end 51.75 56)
+		(start 51.95 55.45)
+		(end 51.95 57.6)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "/SPK_N")
-		(uuid "a35c82a2-51be-48aa-800b-1cf5a4b6a1f4")
+		(uuid "ad4c7ce8-553c-4276-a1dc-4ddccafdf359")
 	)
 	(embedded_fonts no)
 )

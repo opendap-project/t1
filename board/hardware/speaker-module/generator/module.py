@@ -1,5 +1,5 @@
 """The T1 speaker module board's schematic (schematic engine plugin API 1): the speaker's two spring lands, the two
-spring pins to the main board and the two location holes, from ../module.toml. Run by
+spring pins to the main board and the location holes (the box's pegs), from ../module.toml. Run by
 `odw sch generate board/hardware/speaker-module/schematic.toml`.
 
 Nothing here is edited by hand afterwards: change the data and run it again."""
@@ -30,7 +30,7 @@ def build(proj, api):
     sh = proj.sheet("lands.kicad_sch", "blk.t1-speaker-module-lands", "Speaker lands",
                     "TP201-TP202: the speaker's spring contact lands, back face", "A4")
     ph = proj.sheet("pins.kicad_sch", "blk.t1-speaker-module-pins", "Pins and holes",
-                    "J301-J302 spring pins to the main board, H301-H302 location holes", "A4")
+                    "J301-J302 spring pins to the main board, H301-H303 holes over the box's pegs", "A4")
     proj.number([root, sh, ph])
     for s in proj.sheets:
         s.base = int(s.page) * 100

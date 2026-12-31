@@ -42,10 +42,11 @@ One through via of the land conducts 22.6 °C/W to L5 and one filled microvia 31
 
 | Option | Vias | Land to L5 | Tj at 2 W, Ta 60 °C | Margin | Ta max | Result |
 |---|---|---|---|---|---|---|
-| Land as drawn (the board today) | 9 through, 0.254 mm | 2.52 °C/W | 109.0 °C | 16.0 °C | 66.0 °C | pass |
+| Land as drawn | 9 through, 0.254 mm | 2.52 °C/W | 109.0 °C | 16.0 °C | 66.0 °C | pass |
 | Land + 16 microvias L6–L5 | 9 + 16 | 1.11 °C/W | 106.2 °C | 18.8 °C | 68.8 °C | pass |
 | Land + 24 microvias: the paste-free channels | 9 + 24 | 0.87 °C/W | 105.7 °C | 19.3 °C | 69.3 °C | pass |
 | Land + 40 microvias: channels and aperture centres | 9 + 40 | 0.60 °C/W | 105.2 °C | 19.8 °C | 69.8 °C | pass |
+| The board as placed: the 24 channel microvias | 9 + 24 | 0.87 °C/W | 105.7 °C | 19.3 °C | 69.3 °C | pass |
 
 The land as drawn passes the junction budget with 16 °C of margin. It does not meet the secondary metric (2.52 against
 1.2 °C/W): the package's own θJA dominates the path, and the land adds 5 °C at 2 W.
@@ -55,7 +56,7 @@ under the pad is the pad itself, L5 is the ground plane, and the paste-free chan
 paste aperture. The 24 channel microvias bring the land to 0.87 °C/W (within the secondary metric) and the junction
 3.3 °C lower. The 16 under the apertures add 0.5 °C more and put holes under paste, so they are left out. Microvias
 cannot be part of a footprint (a footprint's holes go through the board), so they are board vias, placed with the
-route.
+route: the main board's `pcb/ep_microvias.py` writes them into the route data, and the board carries them.
 
 **Pattern for the board (24 microvias, 0.125 mm laser drill in a 0.275 mm land).** The land's 4 × 4 paste apertures
 (1.00 mm at 1.45 mm pitch) leave 0.45 mm paste-free channels at x and y = −1.45, 0 and +1.45 mm from the pad centre,

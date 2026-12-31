@@ -1927,12 +1927,10 @@
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 895,
+  "kept": 896,
   "mode": "incremental",
   "new": [],
-  "placed_again": {
-   "R904": "named to move"
-  },
+  "placed_again": {},
   "removed": []
  },
  "placement_variant": {

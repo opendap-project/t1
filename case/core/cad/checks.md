@@ -331,7 +331,7 @@ The datum holes beside the screw holes: the faceplate's standoff (4.6 mm) and th
 - DH1 by H3: -0.204 mm
 - DH2 by H4: -0.359 mm
 
-Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A (strain limit by board thickness and strain rate): not read, UNVERIFIED:
+Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A not read, UNVERIFIED; reference: TI WCSP board-level tests passed 20,000 key-push cycles at 1300 microstrain (TI SBVA017, Table 3):
 
 - U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 131 microstrain
 

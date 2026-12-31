@@ -54,7 +54,7 @@ Of the 0 cases passed:
 | v1-03 |  | Q1 | Master clock levels, duty and edges into the CS43198 | `studies/spice/mclk-divider` checks (ADR 0019; the attenuator study of ADR 0010 is withdrawn) | — | — | open | I1 |
 | v1-04 |  | Q1 | Headphone stage at full scale into 16 and 32 Ω, both outputs | ADR 0012 and 0015 figures; rail headroom | — | — | open | I1 |
 | v1-05 |  | Q1 | Every block reviewed against its datasheet application circuit | Checklist item per part, deviations justified | — | — | open | I1 |
-| v1-06 |  | Q1 | Microphone privacy interlock: MIC_EN high with FP_IO_EN low, then both high, then FP_IO_EN low again; measure MIC_AMB_VDD (MK3901 VDD) and the touch faceplate's MIC_VDD, and the privacy LED's anode supply | Both microphone supplies below 0.1 V whenever FP_3V3 is off, whatever MIC_EN is; both at 1.8 V only with MIC_EN and FP_IO_EN high, the privacy LED lit (BRD-027) | — | — | open | I1 |
+| v1-06 |  | Q1 | Microphone privacy interlock: MIC_EN high with FP_IO_EN low, then both high, then FP_IO_EN low again; measure MIC_AMB_VDD (MK3901 VDD) and the touch faceplate's MIC_VDD, and the privacy LED's anode supply. Then with the indicator absent (PRIV_IND, faceplate contact 38, left open), FP_3V3 on and MIC_EN high; and with the expander's P14 driven high as an output | Both microphone supplies below 0.1 V whenever FP_3V3 is off, whatever MIC_EN is; both at 1.8 V only with MIC_EN and FP_IO_EN high, the privacy LED lit. With the indicator absent, FP_3V3 on and MIC_EN high, the ambient microphone is off (MIC_AMB_VDD below 0.1 V, PRIV_IND below 0.35 V), also with P14 driven high (BRD-027, faceplate interface v3.0 §2.1) | — | — | open | I1 |
 
 ## I2 domain modules
 

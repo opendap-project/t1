@@ -51,6 +51,15 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
                 ov = zmod.intersect(a, b)
                 if ov and (ov[2] - ov[0]) > 1e-4 and (ov[3] - ov[1]) > 1e-4:
                     out.append(("courtyard overlap", ra, "%s on %s" % (rb, s)))
+    pads_by_side = {"F": [], "B": []}
+    for ref, p in placed.items():
+        pads_by_side[p["side"]] += [(ref, q) for q in p.get("pads", ())]
+    for ref, p in placed.items():      # filled thermal vias against the other side's pads (decision 21)
+        other = "B" if p["side"] == "F" else "F"
+        hit = sorted({rb for v in p.get("vias", ()) for rb, q in pads_by_side[other]
+                      if (lambda ov: ov and (ov[2] - ov[0]) > 1e-4 and (ov[3] - ov[1]) > 1e-4)(zmod.intersect(v, q))})
+        if hit:
+            out.append(("PCB-V-01 thermal via to a pad", ref, "%s on %s" % (", ".join(hit), other)))
     for ref, p in placed.items():      # through holes against the other side's courtyards
         other = "B" if p["side"] == "F" else "F"
         for hr in p.get("holes", ()):

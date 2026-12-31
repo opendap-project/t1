@@ -26,6 +26,13 @@ def _bbox(items):
     return [min(xs), min(ys), max(xs), max(ys)]
 
 
+def filled_thermal_via(p) -> bool:
+    """A thermal via of an exposed pad: a plated hole with KiCad's heatsink property and no mask
+    opening on the back (the footprint at the front), which PCB-G-10 has filled and capped."""
+    return (p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and p.GetProperty() == pcbnew.PAD_PROP_HEATSINK
+            and not p.IsOnLayer(pcbnew.B_Mask))
+
+
 def measure(fp) -> dict:
     """Geometry of a footprint placed at the origin, rotation 0, front side."""
     fp.SetPosition(pcbnew.VECTOR2I(0, 0))
@@ -38,21 +45,29 @@ def measure(fp) -> dict:
     if court is None:          # no courtyard drawn: pads grown by 0.25 mm (IPC-7351 nominal excess)
         court = [pads[0] - 0.25, pads[1] - 0.25, pads[2] + 0.25, pads[3] + 0.25] if pads else [-0.5, -0.5, 0.5, 0.5]
     # through holes reach the other side: every plated or unplated hole (connector pins, shell
-    # stakes, pegs, and the thermal vias of exposed pads), as its pad's box grown by PCB-V-01's
-    # 0.13 mm
-    holes = []
+    # stakes, pegs), as its pad's box grown by PCB-V-01's 0.13 mm, which no courtyard on the other
+    # side may meet. An exposed pad's thermal via is not one of them (filled_thermal_via): it is
+    # resin-filled and capped (PCB-G-10) and masked on the other side, so a part may stand over it
+    # and only PCB-V-01's copper clearance applies, which DRC checks (placement decision 21)
+    holes, vias, pad_rects = [], [], []
     pad_pos = {}
     for p in fp.Pads():
         num = p.GetNumber()
         if num and num not in pad_pos:
             pad_pos[num] = [round(pcbnew.ToMM(p.GetPosition().x), 4), round(pcbnew.ToMM(p.GetPosition().y), 4)]
+        b = _bbox([p.GetBoundingBox()])
+        grown = [round(b[0] - 0.13, 4), round(b[1] - 0.13, 4), round(b[2] + 0.13, 4), round(b[3] + 0.13, 4)]
+        if filled_thermal_via(p):
+            vias.append(grown)          # PCB-V-01 against the other side's pads only
+            continue
         if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
-            b = _bbox([p.GetBoundingBox()])
-            holes.append([round(b[0] - 0.13, 4), round(b[1] - 0.13, 4), round(b[2] + 0.13, 4), round(b[3] + 0.13, 4)])
+            holes.append(grown)
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
+            pad_rects.append([round(v, 4) for v in b])
     models = [{"file": m.m_Filename, "offset_z": m.m_Offset.z, "scale_z": m.m_Scale.z,
                "rot_x": m.m_Rotation.x, "rot_y": m.m_Rotation.y} for m in fp.Models() if m.m_Show]
     return {"courtyard": [round(v, 4) for v in court], "pads": [round(v, 4) for v in pads] if pads else None,
-            "holes": holes, "pad_pos": pad_pos, "pad_count": len(fp.Pads()), "models": models}
+            "holes": holes, "vias": vias, "pad_rects": pad_rects, "pad_pos": pad_pos, "pad_count": len(fp.Pads()), "models": models}
 
 
 def load(libs: dict, fpid: str):

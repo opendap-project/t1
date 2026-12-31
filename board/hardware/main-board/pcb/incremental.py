@@ -86,26 +86,11 @@ def _legal_where_it_stands(placer, ref, x, y, rot, side) -> str:
     span = placer.occ[side].cells(placer.rect_at(ref, x, y, side, rot))
     if span is None or not m.all_set(span):
         return "outside its zone or height area"
-    if not _room(placer, ref, x, y, side, rot):
+    if not placer.room_at(ref, x, y, side, rot):
         hit = _crossing(placer, ref, x, y, rot, side)
         return "crosses %s (--move %s keeps it in place)" % (", ".join(hit), ",".join(hit)) if hit else \
             "meets a reserved area"
     return ""
-
-
-def _room(placer, ref, x, y, side, rot) -> bool:
-    """No placed courtyard or hole meets the part there. Unlike Placer.fits, the BGA rework clearance
-    (bga_keep) is not applied: it bars what the search places after the BGA, and a kept position the
-    full run accepted stays accepted."""
-    span = placer.occ[side].cells(placer.rect_at(ref, x, y, side, rot))
-    if span is None or placer.occ[side].any_set(span):
-        return False
-    other = "B" if side == "F" else "F"
-    for hr in placer.holes_at(ref, x, y, side, rot):
-        sp = placer.occ[other].cells(hr)
-        if sp is None or placer.occ[other].any_set(sp):
-            return False
-    return True
 
 
 def _cells_cross(grid, a, b) -> bool:
@@ -121,6 +106,7 @@ def _crossing(placer, ref, x, y, rot, side) -> list:
     occupancy grid's cells."""
     rect = placer.rect_at(ref, x, y, side, rot)
     holes = placer.holes_at(ref, x, y, side, rot)
+    vias, pads = placer.vias_at(ref, x, y, side, rot), placer.pads_at(ref, x, y, side, rot)
     other = "B" if side == "F" else "F"
     out = []
     for o, q in placer.placed.items():
@@ -130,8 +116,12 @@ def _crossing(placer, ref, x, y, rot, side) -> list:
         if q.side == side:
             if any(_cells_cross(placer.occ[side], rect, r) for r in rects):
                 out.append(o)
-        elif any(_cells_cross(placer.occ[other], h, r) for h in holes for r in rects) or any(
-                _cells_cross(placer.occ[side], h, rect) for h in placer.holes_at(o, q.x, q.y, q.side, q.rot)):
+            continue
+        g_o, g_s = placer.occ[other], placer.occ[side]
+        if any(_cells_cross(g_o, h, r) for h in holes for r in rects) or any(
+                _cells_cross(g_s, h, rect) for h in placer.holes_at(o, q.x, q.y, q.side, q.rot)) or any(
+                _cells_cross(g_o, v, pr) for v in vias for pr in placer.pads_at(o, q.x, q.y, q.side, q.rot)) or any(
+                _cells_cross(g_s, v, pr) for v in placer.vias_at(o, q.x, q.y, q.side, q.rot) for pr in pads):
             out.append(o)
     return sorted(out)
 

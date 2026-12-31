@@ -60,6 +60,10 @@ class Placer:
         self.failed = {}
         self.occ = {s: packer.Grid(-g.HX, -g.HY, g.HX, g.HY) for s in SIDES}
         self.bga_keep = {s: packer.Grid(-g.HX, -g.HY, g.HX, g.HY) for s in SIDES}
+        # filled thermal vias (placement decision 21): their lands on the far side (via_occ) and the
+        # placed pads (pad_occ), for PCB-V-01 copper to copper; the search still keeps courtyards off them
+        self.via_occ = {s: packer.Grid(-g.HX, -g.HY, g.HX, g.HY) for s in SIDES}
+        self.pad_occ = {s: packer.Grid(-g.HX, -g.HY, g.HX, g.HY) for s in SIDES}
         self.zone_rects = self._zones()
         self._masks = {}
         self.offsets = packer.offsets()
@@ -153,7 +157,16 @@ class Placer:
         return packer.at(b, x, y)
 
     def holes_at(self, ref, x, y, side, rot):
-        return [packer.at(packer.box(hb, side, rot), x, y) for hb in self.local(ref).get("holes", [])]
+        return self._boxes_at(ref, "holes", x, y, side, rot)
+
+    def vias_at(self, ref, x, y, side, rot):
+        return self._boxes_at(ref, "vias", x, y, side, rot)
+
+    def pads_at(self, ref, x, y, side, rot):
+        return self._boxes_at(ref, "pad_rects", x, y, side, rot)
+
+    def _boxes_at(self, ref, key, x, y, side, rot):
+        return [packer.at(packer.box(hb, side, rot), x, y) for hb in self.local(ref).get(key, [])]
 
     def pad_xy(self, ref, pin):
         p = self.placed[ref]
@@ -176,23 +189,45 @@ class Placer:
         other = "B" if side == "F" else "F"
         for hr in self.holes_at(ref, x, y, side, rot):
             self.occ[other].set_rect(hr)
+        for vr in self.vias_at(ref, x, y, side, rot):
+            self.via_occ[other].set_rect(vr)
+        for pr in self.pads_at(ref, x, y, side, rot):
+            self.pad_occ[side].set_rect(pr)
         if ref in plan.REWORK_BGA:
             d = g.D01_BGA
             self.bga_keep[side].set_rect((r[0] - d, r[1] - d, r[2] + d, r[3] + d))
         self.placed[ref] = Placed(ref, x, y, rot, side, zone, r, tuple(zones_) or (zone,))
 
     def fits(self, ref, x, y, side, rot, m):
+        """The search's test: courtyards stay off every hole and filled via (conservative)."""
         r = self.rect_at(ref, x, y, side, rot)
         span = self.occ[side].cells(r)
-        if span is None or not m.all_set(span) or self.occ[side].any_set(span):
+        if span is None or not m.all_set(span) or self.occ[side].any_set(span) or self.via_occ[side].any_set(span):
             return False
         if ref not in plan.REWORK_BGA and self.bga_keep[side].any_set(span):
             return False
         other = "B" if side == "F" else "F"
-        for hr in self.holes_at(ref, x, y, side, rot):
+        for hr in self.holes_at(ref, x, y, side, rot) + self.vias_at(ref, x, y, side, rot):
             sp = self.occ[other].cells(hr)
-            if sp is None or self.occ[other].any_set(sp):
+            if sp is None or self.occ[other].any_set(sp) or self.via_occ[other].any_set(sp):
                 return False
+        return True
+
+    def room_at(self, ref, x, y, side, rot):
+        """A kept position's test (incremental.py): courtyards apart, holes off the far side's
+        courtyards, and filled vias only PCB-V-01 from pads (placement decision 21); no BGA rework
+        clearance, which bars only what the search places after the BGA."""
+        span = self.occ[side].cells(self.rect_at(ref, x, y, side, rot))
+        if span is None or self.occ[side].any_set(span):
+            return False
+        other = "B" if side == "F" else "F"
+        for grid, boxes in ((self.occ[other], self.holes_at(ref, x, y, side, rot)),
+                            (self.pad_occ[other], self.vias_at(ref, x, y, side, rot)),
+                            (self.via_occ[side], self.pads_at(ref, x, y, side, rot))):
+            for b in boxes:
+                sp = grid.cells(b)
+                if sp is None or grid.any_set(sp):
+                    return False
         return True
 
     # ---------------------------------------------------------------- search
@@ -222,7 +257,7 @@ class Placer:
         best = None
         for s in sides:
             m = self.mask(zones, s, h, edge_ok, cap)
-            occ = self.occ[s].rows
+            occ = [o | v for o, v in zip(self.occ[s].rows, self.via_occ[s].rows)]
             keep = self.bga_keep[s].rows if ref not in plan.REWORK_BGA else None
             free = [a & ~o & ~k for a, o, k in zip(m.rows, occ, keep)] if keep else [a & ~o for a, o in zip(m.rows, occ)]
             shapes = {}
@@ -775,6 +810,10 @@ class Placer:
         other = "B" if p.side == "F" else "F"
         for hr in self.holes_at(ref, p.x, p.y, p.side, p.rot):
             self.occ[other].set_rect(hr, False)
+        for vr in self.vias_at(ref, p.x, p.y, p.side, p.rot):
+            self.via_occ[other].set_rect(vr, False)
+        for pr in self.pads_at(ref, p.x, p.y, p.side, p.rot):
+            self.pad_occ[p.side].set_rect(pr, False)
         for f in self.frames.values():          # a cleared neighbour never opens a frame's ring
             for q in frame_ring(f):
                 self.occ[f["side"]].set_rect(q, grow=0.0)

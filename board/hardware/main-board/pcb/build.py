@@ -266,7 +266,8 @@ def main():
     window = {r for r, c in nl.components.items() if c.footprint.startswith("kyocera-avx:")}
     fixed = set(plan.FIXED) | window
     pl = {r: {"side": p.side, "zone": p.zone, "rect": p.rect, "zones": p.zones,
-              "holes": placer.holes_at(r, p.x, p.y, p.side, p.rot)} for r, p in placed.items()}
+              "holes": placer.holes_at(r, p.x, p.y, p.side, p.rot), "vias": placer.vias_at(r, p.x, p.y, p.side, p.rot),
+              "pads": placer.pads_at(r, p.x, p.y, p.side, p.rot)} for r, p in placed.items()}
     # a shield frame is checked as the four rectangles of its courtyard ring (placement v1 decision 15)
     for r, f in placer.frames.items():
         p = pl.pop(r)

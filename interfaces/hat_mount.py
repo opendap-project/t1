@@ -14,7 +14,10 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
-import tomllib
+try:
+    import tomllib
+except ImportError:  # KiCad 10's Python is 3.9: the tomli it ships (the board's pcbnew scripts import these)
+    import tomli as tomllib
 
 GROUPS = ("Fitting", "Power", "Ground", "Pair", "Low-speed", "Spare")
 SCHEMAS = (("interfaces/faceplate/interface.toml", "interface"), ("interfaces/faceplate/power.toml", "faceplate-power"), ("interfaces/faceplate/contacts.toml", "interface-contacts"),

@@ -7,9 +7,11 @@ import pathlib
 import shutil
 import sys
 import tempfile
+import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+KICAD_PY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
 sys.path.insert(0, str(ROOT / "interfaces"))
 import interfaces  # noqa: E402
 
@@ -157,6 +159,18 @@ class NegativeControls(unittest.TestCase):
         with Tree() as t:
             t.edit(FILES[2], 'contact = 1\nnet = "GND"', 'contact = 1\nnet = "FP_X"')
             self.assertEqual(t.run(), 1)
+
+
+
+class KicadPython(unittest.TestCase):
+    """The board's pcbnew scripts import interfaces through its geometry (KiCad 10's Python is 3.9, no tomllib)."""
+
+    @unittest.skipUnless(pathlib.Path(KICAD_PY).is_file(), "KiCad is not installed")
+    def test_display_rect_under_kicads_python(self):
+        code = "import sys; sys.path.insert(0, sys.argv[1]); import interfaces; print(interfaces.display_rect())"
+        r = subprocess.run([KICAD_PY, "-I", "-c", code, str(ROOT / "interfaces")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), str(interfaces.display_rect()))
 
 
 if __name__ == "__main__":

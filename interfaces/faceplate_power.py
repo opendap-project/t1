@@ -4,7 +4,10 @@ and the caps are checked against the spec's prose (§2.2, §2.3, §6, FI-E03). C
 
 from __future__ import annotations
 
-import tomllib
+try:
+    import tomllib
+except ImportError:  # KiCad 10's Python is 3.9: the tomli it ships (the board's pcbnew scripts import these)
+    import tomli as tomllib
 
 POWER = "interfaces/faceplate/power.toml"
 

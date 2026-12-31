@@ -24,7 +24,10 @@ from __future__ import annotations
 import pathlib
 import re
 import sys
-import tomllib
+try:
+    import tomllib
+except ImportError:  # KiCad 10's Python is 3.9: the tomli it ships (the board's pcbnew scripts import these)
+    import tomli as tomllib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import faceplate_power  # noqa: E402  (the faceplate's rails and backlight caps)

@@ -57,7 +57,7 @@ test_points = "fit"
 "blk.jack-bal" = { state = "fit" }
 "blk.hp-out-se" = { state = "fit", note = "3.5 mm output module: blk.hpa-se and blk.jack-se together" }
 "blk.hp-out-bal" = { state = "fit", note = "4.4 mm output module: blk.hpa-bal and blk.jack-bal together" }
-"blk.speaker" = { state = "fit" }
+"blk.speaker" = { state = "fit", params = { speaker = { mpn = "Same Sky CMS-20143-158S", vrms_max_long_term = 3.10, z_min_ohm = 6.4, source = "CMS-20143-158X data sheet rev 1.0 p. 1 (6.4 ohm minimum at 2 kHz); 1.5 W nominal from the maker's catalogue", unverified = ["long-term power rating (the sheet gives only a short-term 2.0 W maximum)", "impedance minimum away from 2 kHz"] } }, note = "Speaker limit as data (BRD-049, SYS-040): fitting the fallback CMS-181325-078L100B-67 changes this param to 2.18 Vrms at 6.8 ohm (BOM line 33)" }
 "blk.mic-ambient" = { state = "fit" }
 "blk.radio" = { state = "fit" }
 "blk.antennas" = { state = "fit" }

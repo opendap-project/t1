@@ -4,6 +4,7 @@ id = "blk.speaker"
 function = "MAX98357A, speaker contacts"
 requirements = [{ id = "BRD-012", priority = "must" }]
 alternates = [{ name = "max98360a" }]
+params = ["speaker"]
 interface = "I2S3 (BCLK, LRCK, SDO at 3.3 V), `SPK_SD` (SD_MODE), VSYS_LV, speaker spring contacts"
 power_domain = "SD_MODE shutdown; always supplied"
 measure = "Link #17 (VDD, VSYS_LV branch)"

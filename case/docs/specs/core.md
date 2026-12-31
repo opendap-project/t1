@@ -1,7 +1,7 @@
 # Case core
 
 - **Status:** Draft. The first generated geometry of the case core; every value marked provisional is open for the maintainers' review (§5).
-- **Version:** 0.1
+- **Version:** 0.2
 - **Date:** 2026-12-31
 - **Scope:** the case core's geometry, how it is generated and checked, what it publishes, and what it gives the board and the faceplates.
 - **Requirements:** CASE-006, CASE-012, CASE-020, CASE-024, CASE-025, CASE-028 here; T1-031 in [`t1`](../../../product/docs/requirements/README.md). Interfaces: the [case and main board interface](../../../product/docs/specs/case-board-interface.md) (CB-01 to CB-10), the [faceplate interface](../../../product/docs/specs/faceplate-interface.md).
@@ -44,7 +44,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
 
 ## 4. Checks and results
 
-`build.py` writes the evaluation matrices to [checks.md](../../core/cad/checks.md); `build.py --check` (a pre-commit hook) fails when they are not what the data gives. Three checks run:
+`build.py` writes the evaluation matrices to [checks.md](../../core/cad/checks.md); `build.py --check` (a pre-commit hook) fails when they are not what the data gives. Four checks run:
 
 1. **The plan against the board facts:**
    - material inside every part's courtyard box and height range, and inside the board;
@@ -54,7 +54,8 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
    - the back parts that reach into the battery layer;
    - every opening against its part.
 2. **The STEP interference** (`odw mech interfere`, tools v0.5.56 or later): the core's solid against the board's 1,743 solids, with a 0.2 mm clearance.
-3. **Determinism:** the STEP is stamped with a fixed time and product names.
+3. **The HAT cable's route** (`cad/hatroute.py`): the cable leaves the board's receptacle and reaches the device-side piece. Each route is tested against the case material, the board's back parts and the speaker (data sheet: 15 × 11 × 2.5 mm, ±0.2 mm). Three variants: one 180° fold, and two 90° bends at the HFC-25 radius or at the HFC-24 radius. A sweep also moves the receptacle along x.
+4. **Determinism:** the STEP is stamped with a fixed time and product names.
 
 Results on the board export of t1 23508e8:
 
@@ -65,8 +66,9 @@ Results on the board export of t1 23508e8:
 | Back parts near the floor | Eight items 0.069 to 0.119 mm from the floor's front face: their models stand 1.53 to 1.58 mm, PCB-Z-01 allows 1.5 mm | Tight, under the 0.2 mm clearance; a board model or zone item |
 | Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
 | Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
+| HAT flat cable route (board hat-flat-cable §15) | No route passes. Leaving J4701 towards the bottom wall, the cable (22.7 mm, HFC-28) needs a free box between its legs (z 2.11 to −8.96): 5.68 mm along y for one 180° fold (inside radius 5.40 mm), 4.48 mm with two 90° bends at 4.2 mm (HFC-25) or 3.08 mm at 2.8 mm (HFC-24). Under J4701 that box meets the speaker and its shelf (CB-05), J4601, L2802 and C2817; moving the receptacle along x anywhere in the bottom band still meets J3401, J4001 or J4601 | The device-side piece's position cannot be chosen yet. It needs a board or product decision: free a 22.7 mm slot in the bottom band (move the speaker, CB-05, and the parts under the fold), move the receptacle, or redraw the cable. The matrices are in checks.md |
 
-The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side; the three inductors are 0.046 mm over, reported with their numbers.
+The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the case's side; the three inductors are 0.046 mm over, reported with their numbers. The HAT cable's missing route is a matter of layout, not thickness: the stack leaves the fold 11.07 mm of height, which is more than enough.
 
 ## 5. Provisional values, for the owner's review
 
@@ -80,6 +82,7 @@ The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the ca
 | Speaker pad windows | Ø2.5 mm | Room for the speaker's spring contacts |
 | Density for the export's mass | 1.20 g/cm³ (**UNVERIFIED**) | CASE-020, the denser of PC and ABS; no grade chosen |
 | Grip zones | Not set | Industrial design §6, open |
+| Device-side receptacle height | 1.5 mm above the back cover's inner face | The same mated stack as on the board (§15 item 5) |
 
 ## 6. Export
 

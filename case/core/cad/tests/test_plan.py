@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 import check  # noqa: E402
+import hatroute  # noqa: E402
 import plan  # noqa: E402
 
 ENV = {"body": {"width_mm": 62.5, "height_mm": 95.0, "thickness_mm": 25.0}, "case": {"wall_mm": 1.2},
@@ -161,6 +162,46 @@ class Check(unittest.TestCase):
 
     def test_opening_holds_part(self):
         self.assertEqual(self.verdict("J1", "opening-J1-bottom"), ["pass"])
+
+
+HAT = {"board_receptacle": "J9", "thickness_mm": 0.28, "mated_stack_mm": 1.5, "device_stack_mm": 1.5,
+       "width_mm": 22.7, "design_radius_mm": 4.2, "min_radius_mm": 2.8, "speaker_height_mm": 2.7}
+
+
+class HatRoute(unittest.TestCase):
+    def setUp(self):
+        self.core = dict(copy.deepcopy(CORE), hat_cable=HAT)
+        self.core["shelf"]["footprint"] = [20.0, -45.0, 28.0, -40.0]          # the speaker out of the cable's way
+        self.facts = copy.deepcopy(FACTS)
+        self.facts["parts"] = [part("J9", "back", [-7.0, -33.44, 7.0, -28.57], 1.6)]
+        self.facts["edge_parts"] = []
+        self.p = plan.plan(self.core, ENV, self.facts)
+
+    def test_fold_radius_from_the_height(self):
+        ri, verdict, _ = hatroute.candidates(self.core, self.p, self.facts)
+        # leg 1: 3.754 - 1.5 - 0.14; leg 2: -10.6 + 1.5 + 0.14; r = (z1 - z2 - t) / 2
+        self.assertAlmostEqual(ri["z1"], 2.114, places=3)
+        self.assertAlmostEqual(ri["z2"], -8.96, places=3)
+        self.assertAlmostEqual(ri["r"], 5.397, places=3)
+        self.assertEqual(verdict, "design")
+
+    def test_a_free_band_passes(self):
+        _, _, rows = hatroute.candidates(self.core, self.p, self.facts)
+        self.assertEqual(rows[0]["met"], [])
+
+    def test_a_back_part_in_the_fold_fails(self):
+        self.facts["parts"].append(part("L9", "back", [0.0, -37.0, 3.0, -35.0], 3.0))
+        _, _, rows = hatroute.candidates(self.core, self.p, self.facts)
+        self.assertIn("L9", rows[0]["met"])
+
+    def test_the_bend_radius_sets_the_room_along_y(self):
+        _, verdict, rows = hatroute.candidates(self.core, self.p, self.facts, bend=2.8)
+        self.assertEqual(verdict, "absolute")
+        self.assertAlmostEqual(rows[0]["fold_y"][1] - rows[0]["fold_y"][0], 3.08, places=3)
+
+    def test_the_sweep_reaches_the_wall(self):
+        rows = hatroute.sweep(self.core, self.p, self.facts, lo=20.0, hi=20.0)
+        self.assertIn("wall", rows[0]["met"])
 
 
 if __name__ == "__main__":

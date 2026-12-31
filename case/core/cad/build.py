@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import check  # noqa: E402
+import hatroute  # noqa: E402
 import plan as planner  # noqa: E402
 
 REPO = planner.REPO
@@ -68,6 +69,18 @@ def matrices(core, p, facts):
         c = s["candidates"]
         out.append("| %s | %s | %s | %s | %d |" % (s["column"], s["chosen"] or "none", ", ".join(c[0]["met"]) or "-",
                                                   ", ".join(c[-1]["met"]) or "-", len(c)))
+    out += ["", "## HAT flat cable route (board hat-flat-cable §15)", "",
+            "The cable leaves J4701 towards the bottom wall and reaches the device-side receptacle on the back "
+            "cover's plane. Each route is a box the width of the cable (HFC-28) and the height between its two "
+            "legs; along y it takes r + t (bend r) beyond the fold's start. Every row meets something: no route "
+            "exists in the board's present layout (§15 open).", ""]
+    for bend, label in ((None, "One 180-degree fold"), (core["hat_cable"]["design_radius_mm"], "Two 90-degree bends "
+                         "at HFC-25's radius"), (core["hat_cable"]["min_radius_mm"], "Two 90-degree bends at "
+                                                                                       "HFC-24's radius")):
+        ri, verdict_r, routes = hatroute.candidates(core, p, facts, 0.0, bend)
+        out += ["### %s" % label, ""] + hatroute.table(ri, verdict_r, routes) + [""]
+    out += ["### The receptacle moved along x (one 180-degree fold at the header's edge)", ""]
+    out += hatroute.sweep_table(hatroute.sweep(core, p, facts))
     return out, rows
 
 

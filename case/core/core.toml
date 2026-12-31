@@ -105,3 +105,24 @@ clearance_status = "provisional"
 density_g_cm3 = 1.20
 density_status = "provisional"
 density_note = "UNVERIFIED: no grade chosen; replace with the chosen grade's data sheet value"
+
+# The HAT flat cable's route (board hat-flat-cable §15): what the case reads to place the fold and the device-side
+# piece. The stack heights are §15 item 5's; the speaker's height is its data sheet's.
+[hat_cable]
+board_receptacle = "J4701"
+board_receptacle_source = "board export: the DF40C-50DS on the board's back"
+thickness_mm = 0.28
+thickness_source = "hat-flat-cable §15 item 5 (cable 0.28 mm)"
+mated_stack_mm = 1.5
+mated_stack_source = "hat-flat-cable §15 item 5 (stack 1.5 mm)"
+device_stack_mm = 1.5
+device_stack_status = "provisional"
+device_stack_note = "the device-side piece's receptacle on its inner face in the back cover's plane, the same 1.5 mm mated stack"
+width_mm = 22.7
+width_source = "HFC-28"
+design_radius_mm = 4.2
+design_radius_source = "HFC-25"
+min_radius_mm = 2.8
+min_radius_source = "HFC-24"
+speaker_height_mm = 2.7
+speaker_height_source = "Same Sky CMS-151125-078X-67 data sheet rev 1.06: 15 x 11 x 2.5 mm, tolerance +-0.2 mm"

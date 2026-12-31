@@ -131,13 +131,15 @@ repos:
         entry: python3 -m unittest discover -s board/hardware/bom/tests
         language: system
         pass_filenames: false
-        files: ^board/(hardware/bom/|docs/specs/bom\.md)
+        files: ^board/(hardware/bom/|docs/specs/bom\.md|component\.toml$)
+      # Libs (the part record) and tools (odw-variant) come from the pinned checkouts (hardware/consumes.py): no odw
+      # on the PATH.
       - id: board-bom-check
-        name: board BOM lines match the schematic (bom.py check, about 6 s)
+        name: board BOM lines match the schematic, datasheets the libs part record (bom.py check, about 6 s)
         entry: python3 board/hardware/bom/bom.py check
         language: system
         pass_filenames: false
-        files: ^board/(hardware/bom/|hardware/variants/|hardware/main-board/.*\.kicad_sch)
+        files: ^board/(hardware/bom/|hardware/variants/|hardware/main-board/.*\.kicad_sch|component\.toml$|docs/specs/bom\.md$)
       - id: board-generator-golden
         name: main board schematic current (odw sch generate --check, pinned libs and tools)
         entry: odw sch generate board/hardware/main-board/schematic.toml --check

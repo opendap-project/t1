@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""bom: BOM v1 §2 from hardware/bom/lines.toml, and one BOM per variant generated from the schematic.
+"""bom: BOM v1 §2 and §Datasheets from hardware/bom/lines.toml, and one BOM per variant generated from the schematic.
 
-Run from the board folder (or anywhere) with Python 3.11 or later and `odw` on the PATH:
+Run from the board folder (or anywhere) with Python 3.11 or later; libs and tools come from the checkouts at the tags
+board/component.toml pins (hardware/consumes.py: ODAP_LIBS_DIR and ODAP_TOOLS_DIR, or the workspace's), so no `odw`
+on the PATH is needed:
 
     python3 hardware/bom/bom.py render     # rewrite BOM v1 §2 and docs/reference/bom-<variant>.md
     python3 hardware/bom/bom.py check      # exit 1 when a page is stale or the lines and the schematic disagree
 
 - BOM v1 §2: one table per section, between <!-- generated:bom-<section>:start --> and :end --> markers.
-- docs/reference/bom-<variant>.md: `odw variant bom <variant> --json` for every variant in hardware/variants/
+- BOM v1 §Datasheets: one row per [[datasheet]] (datasheets.py), the files' URL, revision, date and sha256 read
+  from the libs part record (parts/manifest.toml, opendap.part/v1) by id.
+- docs/reference/bom-<variant>.md: the pinned tools' `odw variant bom <variant> --json` (electronics/bin/odw-variant)
+  for every variant in hardware/variants/
   (the schematic's parts with the variant's DNP and alternates applied), each row with the BOM line its part
   belongs to.
 - The check: every part the schematic places, other than a generic capacitor or resistor (footprint C_* or R_*,
   BOM v1 §5), is in the `mpns` of a line or in [[unlisted]] with a reason; no line and [[unlisted]] claim one part
-  twice; an `mpns` entry of a removed line is an error.
+  twice; an `mpns` entry of a removed line is an error; every [[datasheet]] id is in the libs part record.
 """
 
 from __future__ import annotations
@@ -23,6 +28,11 @@ import re
 import subprocess
 import sys
 import tomllib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # hardware/: consumes.py
+import consumes  # noqa: E402  the pinned libs and tools (D-LIBS-PIN)
+import datasheets  # noqa: E402
 
 BOARD = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LINES = os.path.join(BOARD, "hardware", "bom", "lines.toml")
@@ -54,9 +64,12 @@ def replace_block(text, name, body):
     return text[:m.start()] + f"{start}\n\n{body}\n\n{end}" + text[m.end():]
 
 
-def render_spec(doc, text):
+def render_spec(doc, text, files=None):
+    """§2 from the lines; with the libs part record's files (datasheets.manifest), §Datasheets too."""
     for section in doc["sections"]:
         text = replace_block(text, f"bom-{section}", section_table(doc, section))
+    if files is not None:
+        text = replace_block(text, "bom-datasheets", datasheets.table(doc.get("datasheet", []), files))
     return text
 
 
@@ -72,13 +85,13 @@ def variants():
     return out
 
 
-def schematic_bom(variant):
-    """`odw variant bom <variant> --json`: the schematic's parts with the variant applied."""
-    try:
-        p = subprocess.run(["odw", "variant", "bom", variant, "--json"], cwd=BOARD, capture_output=True, text=True,
-                           check=False)
-    except FileNotFoundError:
-        raise SystemExit("bom: odw is not on the PATH (tools' electronics: odw variant bom)")
+def schematic_bom(variant, tools):
+    """The pinned tools' `odw variant bom <variant> --json`: the schematic's parts with the variant applied."""
+    exe = os.path.join(tools, "electronics", "bin", "odw-variant")
+    if not os.access(exe, os.X_OK):
+        raise SystemExit(f"bom: no odw-variant in the pinned tools checkout {tools}")
+    p = subprocess.run([exe, "bom", variant, "--json"], cwd=BOARD, capture_output=True, text=True, check=False,
+                       stdin=subprocess.DEVNULL)
     if p.returncode not in (0, 1):
         raise SystemExit(f"bom: odw variant bom {variant} failed: {p.stderr.strip() or p.stdout.strip()}")
     return json.loads(p.stdout)
@@ -152,8 +165,15 @@ def run(mode):
     errors = []
     with open(SPEC, encoding="utf-8") as fh:
         text = fh.read()
-    pages = {SPEC: render_spec(doc, text)}
-    boms = {v: schematic_bom(v) for v in variants()}
+    files = datasheets.manifest(consumes.dir("libs"))
+    errors += datasheets.errors(doc.get("datasheet", []), files)
+    if errors:  # a row the part record cannot render: report it, render nothing
+        for e in errors:
+            print(f"bom: {e}", file=sys.stderr)
+        return 1
+    pages = {SPEC: render_spec(doc, text, files)}
+    tools = consumes.dir("tools")
+    boms = {v: schematic_bom(v, tools) for v in variants()}
     for v, bom in boms.items():
         pages[os.path.join(REF, f"bom-{v}.md")] = variant_page(doc, v, bom)
     for path, new in pages.items():

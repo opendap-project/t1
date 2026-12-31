@@ -1,8 +1,8 @@
-# The T1 main board and touch faceplate bill of materials, one entry per BOM line (opendap.t1.bom-lines/v1).
-# BOM v1 §2 is rendered from it, and the per-variant BOMs in docs/reference/ are generated from the schematic
-# (python3 hardware/bom/bom.py render | check, from the board folder). `mpns` names the orderable parts the
-# schematic places for the line: every part the schematic places, other than a generic capacitor or resistor
-# (footprint C_* or R_*, BOM v1 §5), is in the `mpns` of a line or in [[unlisted]] with its reason.
+# The T1 main board and touch faceplate bill of materials, one entry per BOM line (opendap.t1.bom-lines/v1). BOM v1 §2
+# and §Datasheets ([[datasheet]], at the end) are rendered from it, and the per-variant BOMs in docs/reference/ are
+# generated from the schematic (python3 hardware/bom/bom.py render | check, from the board folder). `mpns` names the
+# orderable parts the schematic places for the line: every part the schematic places, other than a generic capacitor
+# or resistor (footprint C_* or R_*, BOM v1 §5), is in the `mpns` of a line or in [[unlisted]] with its reason.
 
 schema = "opendap.t1.bom-lines/v1"
 
@@ -1891,3 +1891,566 @@ mpns = ["SN74AXC1T45DCKR"]
 [[unlisted]]
 mpn = "BAT54J,115"
 reason = "TPS2121 OVx forcing diode: a capture choice in the BAT54 family of line 78 (generator parts.py, D_BAT54J)"
+
+# BOM v1 §Datasheets, one row per document the BOM cites (bom.py, datasheets.py): `id` names a file of the libs
+# part record (parts/manifest.toml at the pinned libs tag), which holds its URL, revision, date and sha256; a document
+# the part record does not hold gives its own manufacturer, url, revision, date and file cells. `part` is the MPN cell
+# with its context, `note` what the row adds.
+
+[[datasheet]]
+part = "RK3566"
+id = "rockchip/rk3566/datasheet"
+
+[[datasheet]]
+part = "RK3566 (full, RK3568 family)"
+id = "rockchip/rk3566/datasheet-2"
+
+[[datasheet]]
+part = "RK809-5"
+id = "rockchip/rk809-5/datasheet"
+
+[[datasheet]]
+part = "TPS62870Z4WRXSR (ADR 0026)"
+id = "texas-instruments/tps62870z4wrxsr/datasheet"
+
+[[datasheet]]
+part = "XGL4012 series (XGL4012-102MEC, alternate of lines 40 and 92)"
+id = "coilcraft/xgl4012-221mec/datasheet"
+
+[[datasheet]]
+part = "DFE252012F-R47M"
+id = "murata/dfe252012f-r47m/datasheet"
+
+[[datasheet]]
+part = "DFE252012F-4R7M"
+id = "murata/dfe252012f-4r7m/datasheet"
+
+[[datasheet]]
+part = "DFE201610E-2R2M"
+id = "murata/dfe201610e-2r2m/datasheet"
+
+[[datasheet]]
+part = "TPS62A01"
+id = "texas-instruments/tps62a01/datasheet"
+
+[[datasheet]]
+part = "MT53E1G32D2FW-046 (ADR 0022)"
+id = "micron/mt53e1g32d2fw-046/datasheet"
+note = "distributor copy of z42n"
+
+[[datasheet]]
+part = "CXDB5CBAM-MA-B (ADR 0022)"
+id = "cxmt/cxdb5cbam-ma-b/datasheet"
+note = "LCSC copy"
+
+[[datasheet]]
+part = "TPS7A1006PDSER"
+id = "texas-instruments/tps7a1006pdser/datasheet"
+
+[[datasheet]]
+part = "KLMBG2JETD-B041"
+manufacturer = "Samsung"
+url = "no public datasheet (NDA)"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded"
+
+[[datasheet]]
+part = "DM3AT-SF-PEJM5"
+id = "hirose/dm3at-sf-pejm5/datasheet"
+note = "series page"
+
+[[datasheet]]
+part = "RP2354A"
+id = "raspberry-pi/rp2354a/datasheet"
+
+[[datasheet]]
+part = "RP2354A (hardware design guide)"
+id = "raspberry-pi/rp2354a/datasheet-2"
+
+[[datasheet]]
+part = "AOTA-B201610S3R3-101-T"
+id = "abracon/aota-b201610s3r3-101-t/datasheet"
+
+[[datasheet]]
+part = "ABM8-272-T3 (second source, line 14)"
+id = "abracon/abm8-272-t3/datasheet"
+
+[[datasheet]]
+part = "NX3225GA-24MHZ-STD-CRG-2"
+id = "ndk/nx3225ga-24mhz-std-crg-2/datasheet"
+note = "distributor copy of the NDK sheet"
+
+[[datasheet]]
+part = "SC-32S"
+manufacturer = "Seiko Instruments"
+url = "<https://www.lcsc.com/product-detail/C97604.html> (LCSC product page)"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded"
+
+[[datasheet]]
+part = "AT24C02D-STUM-T"
+id = "microchip/at24c02d-stum-t/datasheet"
+
+[[datasheet]]
+part = "CS43198-CNZR"
+id = "cirrus-logic/cs43198-cnzr/datasheet"
+
+[[datasheet]]
+part = "OPA1622IDRCR"
+id = "texas-instruments/opa1622idrcr/datasheet"
+
+[[datasheet]]
+part = "NSC5083D-45.158M, NSC5083D-49.152M (NZ2520SDA, 3.3 V)"
+id = "ndk/nsc5083d-45-158m/datasheet"
+
+[[datasheet]]
+part = "SN74AUC1G74DCUR"
+id = "texas-instruments/sn74auc1g74dcur/datasheet"
+
+[[datasheet]]
+part = "TPS65131RGER"
+id = "texas-instruments/tps65131rger/datasheet"
+
+[[datasheet]]
+part = "PMEG2010AEH"
+id = "nexperia/pmeg2010aeh/datasheet"
+note = "HTTP 403 from this host"
+
+[[datasheet]]
+part = "MBRM120LT1G"
+id = "onsemi/mbrm120lt1g/datasheet"
+
+[[datasheet]]
+part = "TPS62840DLCR"
+id = "texas-instruments/tps62840dlcr/datasheet"
+
+[[datasheet]]
+part = "TPS7A2018PDBVR"
+id = "texas-instruments/tps7a2018pdbvr/datasheet"
+
+[[datasheet]]
+part = "LP5907 (alternative)"
+id = "texas-instruments/lp5907/datasheet"
+
+[[datasheet]]
+part = "SJ2-35954D-SMT-TR"
+id = "same-sky/sj2-35954d-smt-tr/datasheet"
+note = "series SJ2-3595X-SMT; the earlier `sj2-3595xd-smt.pdf` URL returns 404"
+
+[[datasheet]]
+part = "Pentaconn 4.4 mm jack"
+id = "nippon-dics/pentaconn-4-4-mm-jack/datasheet"
+note = "no public drawing"
+
+[[datasheet]]
+part = "GT-3321667P-01"
+id = "g-switch/gt-3321667p-01/datasheet"
+note = "LCSC product page"
+
+[[datasheet]]
+part = "MAX98357AETE+T"
+id = "analog-devices/max98357aete-t/datasheet"
+note = "timeout"
+
+[[datasheet]]
+part = "CMS-151125-078S-67"
+id = "same-sky/cms-151125-078s-67/datasheet"
+
+[[datasheet]]
+part = "IM73D122V01XTMA1"
+id = "infineon/im73d122v01xtma1/datasheet"
+
+[[datasheet]]
+part = "DMG1012T-7"
+id = "diodes-inc/dmg1012t-7/datasheet"
+
+[[datasheet]]
+part = "TPD1E10B06DPYR"
+id = "texas-instruments/tpd1e10b06dpyr/datasheet"
+
+[[datasheet]]
+part = "ERA-3AEB series"
+id = "panasonic/era-3aeb-series/datasheet"
+
+[[datasheet]]
+part = "FUSB302BMPX"
+id = "onsemi/fusb302bmpx/datasheet"
+
+[[datasheet]]
+part = "TPS259470ARPWR"
+id = "texas-instruments/tps259470arpwr/datasheet"
+
+[[datasheet]]
+part = "TPS2121RUXR"
+id = "texas-instruments/tps2121ruxr/datasheet"
+
+[[datasheet]]
+part = "NCP15XH103F03RC"
+id = "murata/ncp15xh103f03rc/datasheet"
+
+[[datasheet]]
+part = "TPS22919DCKR (alternative, line 50)"
+id = "texas-instruments/tps22919dckr/datasheet"
+
+[[datasheet]]
+part = "TPS22916CYFPR"
+id = "texas-instruments/tps22916cyfpr/datasheet"
+
+[[datasheet]]
+part = "TPS61160DRVR"
+id = "texas-instruments/tps61160drvr/datasheet"
+
+[[datasheet]]
+part = "TPS22950YBHR"
+id = "texas-instruments/tps22950ybhr/datasheet"
+
+[[datasheet]]
+part = "TPS22945DCKR"
+id = "texas-instruments/tps22945dckr/datasheet"
+
+[[datasheet]]
+part = "TPS22946YZPR (alternative)"
+id = "texas-instruments/tps22946yzpr/datasheet"
+
+[[datasheet]]
+part = "XFL3012-223MEC"
+id = "coilcraft/xfl3012-223mec/datasheet"
+
+[[datasheet]]
+part = "INA236AIDDFR"
+id = "texas-instruments/ina236aiddfr/datasheet"
+
+[[datasheet]]
+part = "INA226AIDGSR (not usable, line 54)"
+id = "texas-instruments/ina226aidgsr/datasheet"
+
+[[datasheet]]
+part = "INA238 (alternative)"
+id = "texas-instruments/ina238/datasheet"
+
+[[datasheet]]
+part = "LBES5PL2EL-923"
+manufacturer = "Murata"
+url = "<https://www.murata.com/en-us/products/productdetail?partno=LBES5PL2EL-923>"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded (datasheet link 404)"
+
+[[datasheet]]
+part = "U.FL-R-SMT-1(10)"
+id = "hirose/u-fl-r-smt-1/datasheet"
+note = "series page"
+
+[[datasheet]]
+part = "146187-0050 (alternate, Japan only)"
+id = "molex/146187-0050/datasheet"
+
+[[datasheet]]
+part = "LSM6DSV16XTR"
+id = "stmicroelectronics/lsm6dsv16xtr/datasheet"
+
+[[datasheet]]
+part = "VEML6030"
+id = "vishay/veml6030/datasheet"
+
+[[datasheet]]
+part = "USB4105-GF-A"
+id = "gct/usb4105-gf-a/datasheet"
+
+[[datasheet]]
+part = "TPD4E05U06DQAR"
+id = "texas-instruments/tpd4e05u06dqar/datasheet"
+
+[[datasheet]]
+part = "TPD1E04U04DPYR (alternative)"
+id = "texas-instruments/tpd1e04u04dpyr/datasheet"
+
+[[datasheet]]
+part = "TPD8S300ARUKR"
+id = "texas-instruments/tpd8s300arukr/datasheet"
+
+[[datasheet]]
+part = "TPD4S311A (alternative)"
+id = "texas-instruments/tpd4s311a/datasheet"
+
+[[datasheet]]
+part = "TVS2200DRVR"
+id = "texas-instruments/tvs2200drvr/datasheet"
+
+[[datasheet]]
+part = "TVS0500DRVR"
+id = "texas-instruments/tvs0500drvr/datasheet"
+
+[[datasheet]]
+part = "P70-1000045R (alternate, line 67)"
+id = "harwin/p70-1000045r/datasheet"
+
+[[datasheet]]
+part = "FH35C-51S-0.3SHW(50)"
+id = "hirose/fh35c-51s-0-3shw/datasheet"
+note = "series page"
+
+[[datasheet]]
+part = "PTS815SJG250SMTRLFS"
+id = "ck/pts815sjm250smtrlfs/datasheet"
+note = "as PTS815SJM250SMTRLFS"
+
+[[datasheet]]
+part = "PTS815SJM250SMTRLFS"
+id = "ck/pts815sjm250smtrlfs/datasheet"
+
+[[datasheet]]
+part = "19-217/R6C-AL1M2VY/6T"
+id = "everlight/19-217-r6c-al1m2vy-6t/datasheet"
+note = "LCSC product page"
+
+[[datasheet]]
+part = "E35GH-I-MW800-CB"
+id = "focus-lcds/e35gh-i-mw800-cb/datasheet"
+
+[[datasheet]]
+part = "GT911"
+id = "goodix/gt911/datasheet"
+note = "programming guide copy; source URL not recorded (Goodix publishes no public datasheet)"
+
+[[datasheet]]
+part = "FH12-20S-0.5SH(55), FH12-6S-0.5SH(55)"
+id = "hirose/fh12-20s-0-5sh/datasheet"
+note = "series page"
+
+[[datasheet]]
+part = "Radxa ZERO 3W schematic (reference)"
+id = "radxa/radxa-zero-3w-schematic/datasheet"
+
+[[datasheet]]
+part = "TCA6416ARTWR"
+id = "texas-instruments/tca6416artwr/datasheet"
+
+[[datasheet]]
+part = "SN74AXC1T45DCKR"
+id = "texas-instruments/sn74axc1t45dckr/datasheet"
+
+[[datasheet]]
+part = "BAT54,215"
+id = "nexperia/bat54/datasheet"
+
+[[datasheet]]
+part = "TPS7A2031PDBVR"
+id = "texas-instruments/tps7a2031pdbvr/datasheet"
+
+[[datasheet]]
+part = "SN74LVC1G57DCKR"
+id = "texas-instruments/sn74lvc1g57dckr/datasheet"
+
+[[datasheet]]
+part = "SN74LVC1G58DCKR"
+id = "texas-instruments/sn74lvc1g58dckr/datasheet"
+
+[[datasheet]]
+part = "ECS-2016MV-120-BN-TR"
+id = "ecs/ecs-2016mv-120-bn-tr/datasheet"
+
+[[datasheet]]
+part = "PMEG6010CEH,115"
+id = "nexperia/pmeg6010ceh/datasheet"
+note = "HTTP 403 from this host; copy from the LCSC mirror; downloaded copy sha256 00cb4092481811245afeadff66d4bf266ff5486c7ca28fb47e822868f8689bee"
+
+[[datasheet]]
+part = "Radxa ROCK 3C schematic (RK809-5 reference)"
+id = "radxa/radxa-rock-3c-schematic/datasheet"
+
+[[datasheet]]
+part = "TPS62826DMQR, TPS62827DMQR"
+id = "texas-instruments/tps62826dmqr/datasheet"
+
+[[datasheet]]
+part = "LP5521YQX/NOPB"
+id = "texas-instruments/lp5521yqx-nopb/datasheet"
+
+[[datasheet]]
+part = "LP5009, LP5012 (rejected, line 105)"
+id = "texas-instruments/lp5009/datasheet"
+
+[[datasheet]]
+part = "19-337/R6GHBHC-A01/2T"
+id = "everlight/19-337-r6ghbhc-a01-2t/datasheet"
+
+[[datasheet]]
+part = "DF40C-50DP-0.4V(51), DF40C-50DS-0.4V(51)"
+id = "hirose/df40c-100ds-dp-0-4v/datasheet"
+note = "HTTP 403 / HTML"
+
+[[datasheet]]
+part = "LT3045EDD#TRPBF"
+id = "analog-devices/lt3045edd-trpbf/datasheet"
+note = "the analog.com datasheet URL was not reachable from this host; copy from the LCSC mirror"
+
+[[datasheet]]
+part = "LT3094EDD#TRPBF, LT3094EDD#PBF"
+id = "analog-devices/lt3094edd-trpbf/datasheet"
+note = "the analog.com datasheet URL was not reachable from this host; copy from the LCSC mirror"
+
+[[datasheet]]
+part = "744373240047 (alternate, lines 106 and 130)"
+id = "wurth-elektronik/744373240047/datasheet"
+note = "figures first read from the WE-LHMI product page, 2026-10-22"
+
+[[datasheet]]
+part = "XFL4015-471MEC (alternate, line 106)"
+id = "coilcraft/xfl4015-471mec/datasheet"
+
+[[datasheet]]
+part = "RT0603 series (RT0603BRD071KL, RT0603BRD071K62L, RT0603BRD0760K4L), RC0603 series (RC0603FR-071RL, -07523RL, -0713KL, -07475KL, -07100KL)"
+manufacturer = "Yageo"
+url = "<https://www.yageo.com/en/ProductSearch/PartNumberSearch> (series datasheets)"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded"
+
+[[datasheet]]
+part = "BQ25798RQMR"
+id = "texas-instruments/bq25798rqmr/datasheet"
+
+[[datasheet]]
+part = "BQ28Z610DRZR-R1"
+id = "texas-instruments/bq28z610drzr-r1/datasheet"
+
+[[datasheet]]
+part = "TPS62136RGXR"
+id = "texas-instruments/tps62136rgxr/datasheet"
+
+[[datasheet]]
+part = "TPS62903RPJR"
+id = "texas-instruments/tps62903rpjr/datasheet"
+
+[[datasheet]]
+part = "XGL4015-102MEC (lines 40, 92), XGL4015-471MEC (lines 106, 130)"
+id = "coilcraft/xgl4015-102mec/datasheet"
+note = "downloaded 2026-12-26"
+
+[[datasheet]]
+part = "XGL4020-102MEC (alternate, lines 40 and 92), XGL4020-152MEC"
+id = "coilcraft/xgl4020-102mec/datasheet"
+
+[[datasheet]]
+part = "XEL4020-152MEC (second source, line 114)"
+id = "coilcraft/xel4020-152mec/datasheet"
+
+[[datasheet]]
+part = "0451005.MRL"
+id = "littelfuse/0451005-mrl/datasheet"
+note = "LCSC mirror; littelfuse.com HTTP 403"
+
+[[datasheet]]
+part = "WSL12065L000FEA"
+id = "vishay/wsl12065l000fea/datasheet"
+
+[[datasheet]]
+part = "LMR33630CRNXR"
+id = "texas-instruments/lmr33630crnxr/datasheet"
+
+[[datasheet]]
+part = "SNVA856B, Working With Inverting Buck-Boost Converters (application note)"
+id = "texas-instruments/lmr33630crnxr/other"
+
+[[datasheet]]
+part = "LMR33620CRNXR (second source)"
+manufacturer = "Texas Instruments"
+url = "<https://www.ti.com/lit/ds/symlink/lmr33620.pdf>"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded (limits from SNVA856B §4.2 via the output-stage simulation)"
+
+[[datasheet]]
+part = "XGL4020-222MEC"
+id = "coilcraft/xgl4020-222mec/datasheet"
+
+[[datasheet]]
+part = "XAL4020-222MEC (second source)"
+id = "coilcraft/xal4020-102mec/datasheet"
+
+[[datasheet]]
+part = "DMP3099L-7"
+id = "diodes-inc/dmp3099l-7/datasheet"
+
+[[datasheet]]
+part = "CSD17575Q3"
+id = "texas-instruments/csd17575q3/datasheet"
+
+[[datasheet]]
+part = "BQ25792EVM / BQ25798EVM user guide (ship FET source)"
+id = "texas-instruments/csd17575q3/other"
+
+[[datasheet]]
+part = "TPS3808G01DBVR"
+id = "texas-instruments/tps3808g01dbvr/datasheet"
+
+[[datasheet]]
+part = "SN74LVC2G66DCUR"
+id = "texas-instruments/sn74lvc2g66dcur/datasheet"
+
+[[datasheet]]
+part = "TCA9406 (not usable, line 133: VCCB ≥ 2.3 V)"
+id = "texas-instruments/tca9406dcur/datasheet"
+
+[[datasheet]]
+part = "INA236BIDDFR"
+id = "texas-instruments/ina236aiddfr/datasheet"
+note = "as INA236AIDDFR (same data sheet)"
+
+[[datasheet]]
+part = "WSL1206R0200FEA"
+id = "vishay/wsl12065l000fea/datasheet"
+note = "as WSL12065L000FEA (Document 30100)"
+
+[[datasheet]]
+part = "RC0603JR-070RL, RC1206JR-070RL, RC0603FR-0710RL, RL0603FR-070R1L"
+manufacturer = "Yageo"
+url = "<https://www.yageo.com> (RC and RL series data sheets)"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded (the series PDF URL tried answered 404)"
+
+[[datasheet]]
+part = "KLMAG1JETD-B041"
+manufacturer = "Samsung"
+url = "no public datasheet (NDA)"
+revision = "UNVERIFIED"
+date = "UNVERIFIED"
+file = "not downloaded"
+
+[[datasheet]]
+part = "Murata Type 2EL/2DL Hardware Application Note (line 55 supply figures)"
+id = "murata/lbes5pl2el-923/other"
+note = "libs `parts/manifest.toml` (LBES5PL2EL-923)"
+
+[[datasheet]]
+part = "WSL12063L000FEA (ADR 0017)"
+id = "vishay/wsl12065l000fea/datasheet"
+note = "as WSL12065L000FEA (Document 30100; 0.002–0.0059 Ω pad row)"
+
+[[datasheet]]
+part = "146153-0050 (ADR 0018)"
+manufacturer = "Molex"
+url = "Molex customer drawing 1461531050 rev. B1 (series 146153; the -0050's own drawing not obtained), URL in the libs parts manifest (ADR 0018)"
+revision = "UNVERIFIED here"
+date = "UNVERIFIED"
+file = "not downloaded"
+
+[[datasheet]]
+part = "70-9258-001-120-006 (ADR 0020)"
+id = "kyocera-avx/70-9258-001-120-006/datasheet"
+
+[[datasheet]]
+part = "70-9258-001-120-006 drawing"
+id = "kyocera-avx/70-9258-001-120-006/other"
+
+[[datasheet]]
+part = "70-9258-001-120-006 product specification"
+manufacturer = "KYOCERA AVX"
+url = "not published"
+revision = "201-01-252"
+date = "UNVERIFIED"
+file = "not downloaded (§7 item 42)"

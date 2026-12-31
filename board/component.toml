@@ -1,13 +1,14 @@
 # The T1 main board as a component: the releases it consumes, each pinned to a tag (D-LIBS-PIN).
-# Its KiCad projects reach libs through the path variable ${ODAP_LIBS_DIR} (library tables, 3D models, drawing
-# sheet) and its rule manifests and outputs.toml through "${ODAP_LIBS_DIR}/..."; tools' electronics wrappers
-# (odw dru, odw render, the craft check, odw variant, the kicad-erc and kicad-drc hooks, the fab package) set it to
-# the workspace's libs checkout, which must be at this tag. The board's own scripts (generator, placement tool,
-# studies) read ODAP_LIBS_DIR: see hardware/libsdir.py. tools is pinned for the schematic engine (odw sch
-# generate, which reads hardware/main-board/schematic.toml), for tools' core/kicad reader and for TestBoard,
-# the base of the rule test boards (electronics/pcb/dru), which the board's scripts load through
-# hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag).
+# Its KiCad projects reach libs through the path variable ${ODAP_LIBS_DIR} (library tables, 3D models, drawing sheet)
+# and its rule manifests and outputs.toml through "${ODAP_LIBS_DIR}/..."; tools' electronics wrappers (odw dru, odw
+# render, the craft check, odw variant, the kicad-erc and kicad-drc hooks, the fab package) set it to the workspace's
+# libs checkout, which must be at this tag. The board's own scripts (generator, placement tool, studies) read
+# ODAP_LIBS_DIR: see hardware/libsdir.py. The BOM script (hardware/bom/bom.py) reads the libs part record
+# (parts/manifest.toml) and runs tools' odw-variant through hardware/consumes.py, at these tags. tools is pinned for
+# the schematic engine (odw sch generate, which reads hardware/main-board/schematic.toml), for tools' core/kicad
+# reader and for TestBoard, the base of the rule test boards (electronics/pcb/dru), which the board's scripts load
+# through hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag).
 
 [consumes]
-libs = "v0.3.18"
+libs = "v0.3.19"
 tools = "v0.5.28"

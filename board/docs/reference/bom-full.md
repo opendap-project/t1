@@ -167,7 +167,7 @@ The parts the schematic places, with the variant file `hardware/variants/full.to
 | 1 | TPS7A2031PDBVR | TPS7A2031PDBVR | Texas Instruments | `texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm` | 29 | `blk.mclk` | yes | U2402 |
 | 3 | TPS7A2018PDBVR | TPS7A2018PDBVR | Texas Instruments | `texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm` | 29, 132 | `blk.dac-l`, `blk.dac-r`, `blk.mclk` | yes | U2403 U2502 U2602 |
 | 2 | SN74AUC1G74DCUR | SN74AUC1G74DCUR | Texas Instruments | `texas-instruments:Texas_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm` | 139 | `blk.mclk` | yes | U2404 U2405 |
-| 2 | CS43198-CNZR | CS43198-CNZR | Cirrus Logic | `cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias` | 18 | `blk.dac-l`, `blk.dac-r` | yes | U2501 U2601 |
+| 2 | CS43198-CNZR | CS43198-CNZR | Cirrus Logic | `cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias` | 18 | `blk.dac-l`, `blk.dac-r` | yes | U2501 U2601 |
 | 1 | TPS65131RGER | TPS65131RGER | Texas Instruments | `texas-instruments:Texas_RGE0024B_VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm_ThermalVias` | 22 | `blk.hpa-rails` | yes | U2801 |
 | 1 | LMR33630CRNXR | LMR33630CRNXR | Texas Instruments | `texas-instruments:Texas_RNX0012B_VQFN-HR-12_2x3mm_P0.5mm` | 116 | `blk.hpa-rails` | yes | U2802 |
 | 2 | LT3045EDD | LT3045EDD#TRPBF | Analog Devices | `analog-devices:Analog_DD_DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm` | 25 | `blk.hpa-rails` | yes | U2901 U2902 |

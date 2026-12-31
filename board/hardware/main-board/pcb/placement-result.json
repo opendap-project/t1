@@ -1611,21 +1611,6 @@
    "sides": "FB"
   }
  },
- "drc": {
-  "by_type": {
-   "warning | assertion_failure | OpenDAP CRAFT-45 [Q2]: Via from the set": 106,
-   "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
-   "warning | isolated_copper | ": 1,
-   "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3,
-   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to vias": 8,
-   "warning | track_dangling | ": 199,
-   "warning | via_dangling | ": 2
-  },
-  "errors": 0,
-  "schematic_parity": 0,
-  "unconnected": 499,
-  "warnings": 322
- },
  "failed": {},
  "floorplan_budget_real_courtyards": {
   "AUDIO": {
@@ -1836,18 +1821,11 @@
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 892,
+  "kept": 896,
   "mode": "incremental",
-  "new": [
-   "C3903",
-   "R3903",
-   "R3904",
-   "U3901"
-  ],
+  "new": [],
   "placed_again": {},
-  "removed": [
-   "R5308"
-  ]
+  "removed": []
  },
  "placement_variant": {
   "index": 0,
@@ -9580,9 +9558,9 @@
   "U2403": "37c7ead1a644022e",
   "U2404": "45f5f1654daf0ab8",
   "U2405": "45f5f1654daf0ab8",
-  "U2501": "43355ccd13a44f59",
+  "U2501": "ee77e6ba25d63a2e",
   "U2502": "37c7ead1a644022e",
-  "U2601": "43355ccd13a44f59",
+  "U2601": "ee77e6ba25d63a2e",
   "U2602": "37c7ead1a644022e",
   "U2801": "74daa7d2e1391b92",
   "U2802": "8644cc13582b265a",

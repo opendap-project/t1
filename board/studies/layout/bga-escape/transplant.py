@@ -10,7 +10,8 @@ microvias, the through vias) and the rail planes (zones on L2 and L1); it leaves
 planes (the board's planes.py draws them) and its rule areas. A via becomes the board's route-profile via of
 its layer span: through, l6-l5 or l6-l4. Writes route data (opendap.route/v1, odw route apply) with the board's
 placement digest (odw route's, from the tools release the board pins or ODAP_TOOLS_DIR) and prints a summary;
-exits 1 when a study net has no board net or two.
+exits 1 when a study net has no board net or two. The board's pcb/route_stamp.py then replaces the digest with
+the placement scope the build checks.
 """
 
 import json

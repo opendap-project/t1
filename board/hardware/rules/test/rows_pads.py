@@ -151,7 +151,7 @@ class PadRows:
 
     def teardrop_row(self, name):
         def build(x, y, fail):
-            v = self.via(x, y, 0.1, 0.25, pcbnew.VIATYPE_MICROVIA, (pcbnew.F_Cu, pcbnew.In1_Cu))
+            v = self.via(x, y, 0.125, 0.275, pcbnew.VIATYPE_MICROVIA, (pcbnew.F_Cu, pcbnew.In1_Cu))
             v.SetTeardropsEnabled(not fail)
         self.add_row(name, tbm.ROW_H, build)
 

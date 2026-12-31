@@ -31,7 +31,7 @@
 |---|---|---|
 | Layers | 6 | PCB-S-03 (v0.15) |
 | Build | HDI 2+2+2: one double-sided 0.43 mm core (L3–L4), then two sequential laminations per side | The fab 1+N+1 to 6+N+6 [P3] |
-| Microvias | L1–L2 and L6–L5: 0.10 mm laser, 0.25 mm land (PCB-G-03), in 120 µm of 2116: aspect 1.2 (**UNVERIFIED**, DFM review; the fab's published limit is a dielectric ≤ 0.15 mm [P3]). L2–L3 and L5–L4: in 90 µm of 3313 (aspect 0.9 at 0.10 mm); the escape study models this level at 0.125 mm / 0.275 mm. Stacked and copper-filled | Laser 4 mil standard, 8 mil maximum, dielectric ≤ 0.15 mm [P3]; copper-filled stacking [P2, P16] |
+| Microvias | Every laser level 0.125 mm, 0.275 mm land (PCB-G-03, ADR 0032): L1–L2 and L6–L5 in 120 µm of 2116, aspect 0.96; L2–L3 and L5–L4 in 90 µm of 3313, aspect 0.72; under the fab's published blind-via aspect ratio of 1:1 (its rigid-flex capabilities). A thinner outer prepreg is not an option: PCB-R-03 and PCB-S-12 keep it at 115 µm or more. Stacked and copper-filled | Laser 4 mil standard, 8 mil maximum, dielectric ≤ 0.15 mm [P3]; copper-filled stacking [P2, P16] |
 | Through vias | 0.20 mm drill, 0.46 mm pad (PCB-G-04's 0.45 mm raised to keep the fab's 5 mil ring [P1]); aspect ratio 1.046 / 0.20 = 5.2 | [P1] |
 | Non-functional pads | Removed on inner layers for signal and ground through vias under the SoC (KiCad padstack "remove unconnected layers", start and end kept); power vias keep theirs | BGA escape study; the fab's handling **UNVERIFIED** (DFM review) |
 | Buried vias | None | — |
@@ -175,7 +175,7 @@ The RSS fits every window; the arithmetic worst case fits only RF50, as in v1 an
 
 | Item | Level | Closes it |
 |---|---|---|
-| The fab confirms the stack, the 0.43 mm core as dielectric thickness, Dk at frequency, the 25 µm on L2/L5, the 0.10 mm laser in 120 µm of 2116 (aspect 1.2) on the first level, the thickness tolerance at 1.046 mm, the removal of non-functional pads | Q0 | DFM review |
+| The fab confirms the stack, the 0.43 mm core as dielectric thickness, Dk at frequency, the 25 µm on L2/L5, the 0.125 mm laser in 120 µm of 2116 (aspect 0.96) on the first level, the thickness tolerance at 1.046 mm, the removal of non-functional pads | Q0 | DFM review |
 | Core-rail PDN impedance with the 90 µm pairing, the shared L2 plane, the L1 feeds and the front decoupling, against Rockchip's targets. Screened 2026-10-28 with the decoupling as placed (placement v1.9), the steps of power tree v0.12 and Rockchip's 60 mV ripple (23 mV on vcc_ddr), board alone, no package capacitance: every core rail stays under its target from about 0.5 MHz up to 11.8 MHz (vdd_cpu at its 4.8 A worst-case step; 18.4 MHz at its 3.0 A design current), 21.4 MHz (vdd_logic), 13.5 MHz (vdd_gpu), 17.7 MHz (vdd_npu) and 14.9 MHz (vcc_ddr); above that the package's own capacitance has to hold the rail (not published). vdd_cpu at 4.8 A, vdd_gpu, vdd_npu and vcc_ddr also exceed the target between 0.2 and 0.5 MHz, inside the converters' control range (load-step checks: ADR 0026 for vdd_cpu); vdd_gpu and vdd_npu peak at about twice their target there, their bulk being at the RK809 | Q1 | PDN simulation at layout, with the package |
 | Coupons for every class in §5, measured | Q1 | First fab order |
 | Loss budget of USB 3 at these widths | Q1 | Layout |

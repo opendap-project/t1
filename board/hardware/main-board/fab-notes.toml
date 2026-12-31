@@ -16,12 +16,12 @@ sources = "PCB-S-01, PCB-S-02, stackup v3"
 
 [[question]]
 id = "Q2"
-text = "Do you laser-drill and copper-fill a 0.10 mm microvia through 120 um of prepreg (aspect 1.2:1), stacked over two laser levels (L1-L2-L3 and L6-L5-L4)?"
+text = "Do you laser-drill and copper-fill a 0.125 mm microvia with a 0.275 mm land through 120 um of prepreg (aspect 0.96:1) and through 90 um (0.72:1), stacked over two laser levels (L1-L2-L3 and L6-L5-L4)?"
 sources = "PCB-S-02, PCB-G-03"
 
 [[question]]
 id = "Q3"
-text = "Are microvias in SMD pads (0201 pads, 0.10 mm via, 0.25 mm land) copper-filled flat and capped so that they are solderable (IPC-4761 type VII)? What dimple or bump do you hold?"
+text = "Are microvias in SMD pads (0201 pads, 0.125 mm via, 0.275 mm land) copper-filled flat and capped so that they are solderable (IPC-4761 type VII)? What dimple or bump do you hold?"
 sources = "PCB-G-10"
 
 [[question]]
@@ -101,7 +101,7 @@ confirm = ""
 
 [[note]]
 section = "Vias"
-text = "Laser microvias: 0.10 mm drill, 0.25 mm land, stacked and copper-filled L1-L2-L3 and L6-L5-L4."
+text = "Laser microvias: 0.125 mm drill, 0.275 mm land on both levels, stacked and copper-filled L1-L2-L3 and L6-L5-L4."
 sources = "PCB-S-02, PCB-G-03"
 confirm = "Q2"
 

@@ -26,7 +26,7 @@ layers = ["B.Cu", "In3.Cu"]
 pad_mm = 0.275
 drill_mm = 0.125
 stack = [
-  { layers = ["B.Cu", "In4.Cu"], pad_mm = 0.25, drill_mm = 0.1 },
+  { layers = ["B.Cu", "In4.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
   { layers = ["In4.Cu", "In3.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
 ]
 
@@ -34,8 +34,8 @@ stack = [
 [[via]]
 name = "l6-l5"
 layers = ["B.Cu", "In4.Cu"]
-pad_mm = 0.25
-drill_mm = 0.1
+pad_mm = 0.275
+drill_mm = 0.125
 
 # PCB-S-17: every net stays in the zones its ZONE_ classes name, except inside a corridor.
 [confine]
@@ -206,3 +206,8 @@ nets = ["*"]
 name = "signals"
 nets = ["*"]
 exclude = ["class:PWR_BAT", "class:PWR_VSYS", "class:PWR_VBUS", "class:PWR_5V1", "class:PWR_HAT5V", "vdd_*", "vcc_ddr", "vcc0v6_ddr", "vcca_1v8", "vdda_0v9", "unconnected-*"]
+
+# Stage S2: the LPDDR4X channels between the RK3566 escape (S1, protected wiring) and U2101, on L6 and L4.
+[[stage]]
+name = "S2-ddr"
+nets = ["class:DDR_50SE", "class:DDR_100D"]

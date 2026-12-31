@@ -47,7 +47,9 @@ def main():
                      area="BGA_ESCAPE")
     tb.width_row(P + "PCB-G-02 [Q1]: Track width in the BGA escape", pcbnew.F_Cu,
                  area="BGA_ESCAPE")
-    tb.via_diameter_row(P + "PCB-G-03 [Q1]: Microvia diameter", 0.1, *micro)
+    tb.via_diameter_row(P + "PCB-G-03 [Q1]: Microvia diameter", 0.125, *micro)
+    # ring 0.1 mm: the failing drill keeps the via over the diameter rule
+    tb.via_drill_row(P + "PCB-G-03 [Q1]: Microvia drill", 0.1, *micro)
     tb.via_diameter_row(P + "PCB-G-04 [Q1]: Mechanical via diameter", 0.2)
     tb.edge_row(P + "PCB-G-05 [Q1]: Copper to board edge", width=0.2)
     # L4 (In3.Cu), the inner signal layer: no zone rule acts on it outside the corridors

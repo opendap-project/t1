@@ -44,8 +44,9 @@ REAL_BOARD = os.environ.get("ESCAPE_BOARD", "")
 REAL_REF = os.environ.get("ESCAPE_REF", "U1301")
 
 HOLE_HOLE = 11 * 0.0254      # PCBWay HDI via hole to hole (mechanical)
-MV_D, MV_H = 0.25, 0.10      # first laser level: land / drill (PCB-G-03)
-MV2_D, MV2_H = 0.275, 0.125  # second laser level: land / drill (UNVERIFIED)
+# first laser level: land / drill (PCB-G-03, ADR 0032); ESCAPE_MV=<land>,<drill> runs another
+MV_D, MV_H = (float(v) for v in os.environ.get("ESCAPE_MV", "0.275,0.125").split(","))
+MV2_D, MV2_H = 0.275, 0.125  # second laser level: land / drill (PCB-G-03, ADR 0032)
 TH_D, TH_H = 0.46, 0.20      # through via: pad / drill (PCB-G-04 0.45 mm, raised to keep PCBWay's 5 mil ring [P1])
 PAD_D = 0.25                 # BGA land (libs kicad/ footprint)
 EPS = 0.004                  # grid safety margin

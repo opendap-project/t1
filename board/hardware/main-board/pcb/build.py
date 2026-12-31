@@ -210,11 +210,20 @@ def apply_route(tmp):
     route_py = os.path.join(consumes.dir("tools"), "electronics", "pcb", "route", "route.py")
     with open(data) as fh:
         route = json.load(fh)
-    want = route.get("placement_digest")
-    got = run([KICAD_PY, os.path.join(os.path.dirname(route_py), "kicadboard.py"), "digest", PCB]).strip()
-    if want != got:
-        raise SystemExit("route/route.json was routed on another placement (%s, the board is %s): route again"
-                         % (want, got))
+    if "placement_scope" in route:
+        # the parts within reach of the route (route_scope.py): a change elsewhere keeps the route
+        import route_scope
+        import route_stamp
+        changed = route_scope.check(route["placement_scope"], route_stamp.read_parts(PCB), route)
+        if changed:
+            raise SystemExit("route/route.json: the placement under the route changed (%s): route again"
+                             % ", ".join(changed))
+    else:
+        want = route.get("placement_digest")
+        got = run([KICAD_PY, os.path.join(os.path.dirname(route_py), "kicadboard.py"), "digest", PCB]).strip()
+        if want != got:
+            raise SystemExit("route/route.json was routed on another placement (%s, the board is %s): route again"
+                             % (want, got))
     os.environ["KICAD_PYTHON"] = KICAD_PY
     run([sys.executable, route_py, "apply", PCB, data, os.path.join(ROUTE_DATA, "profile.toml"), "--fill"])
     print("route data applied (stage %s): %d tracks, %d vias, %d zones" % (

@@ -55,6 +55,14 @@ class PhysicalRows:
             self.via(x, y, drill, self.v(dia, fail), vtype, layers)
         self.add_row(name, tbm.ROW_H, build)
 
+    def via_drill_row(self, name, ring, vtype=None, layers=None):
+        drill = self.rule(name).value("hole_size")
+
+        def build(x, y, fail):
+            d = self.v(drill, fail)
+            self.via(x, y, d, d + 2 * ring, vtype, layers)
+        self.add_row(name, tbm.ROW_H, build)
+
     def edge_row(self, name, width, area=None):
         gap = self.rule(name).value("edge_clearance")
 

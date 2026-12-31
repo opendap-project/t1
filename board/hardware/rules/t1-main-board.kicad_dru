@@ -47,10 +47,17 @@
 	(constraint track_width (min 0.0762mm))
 )
 
-# PCB-G-03: laser microvia land 0.25 mm (0.10 mm drill keeps the 3 mil ring).
+# PCB-G-03: laser microvia 0.125 mm drill, 0.275 mm land (ADR 0032): aspect 0.96
+# in the 120 um outer prepreg, under the fab's published 1:1; the land keeps the
+# 3 mil ring.
 (rule "T1 PCB-G-03 [Q1]: Microvia diameter"
 	(condition "A.Type == 'Via' && A.Via_Type == 'Micro'")
-	(constraint via_diameter (min 0.25mm))
+	(constraint via_diameter (min 0.275mm))
+)
+
+(rule "T1 PCB-G-03 [Q1]: Microvia drill"
+	(condition "A.Type == 'Via' && A.Via_Type == 'Micro'")
+	(constraint hole_size (min 0.125mm))
 )
 
 # PCB-G-04: mechanical via pad 0.45 mm minimum (0.20 mm drill).

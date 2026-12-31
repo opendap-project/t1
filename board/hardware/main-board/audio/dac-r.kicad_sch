@@ -322,7 +322,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias"
+		(property "Footprint" "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -376,7 +376,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias*"
+		(property "ki_fp_filters" "QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias*"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1803,7 +1803,7 @@
 (symbol (lib_id "cirrus-logic:CS43198-CNZR") (at 147.32 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ea23af5-46ea-5aae-ab02-64d5f6a7933b")
   (property "Reference" "U2601" (at 156.21 62.23 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "CS43198-CNZR" (at 156.21 59.69 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias" (at 147.32 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Footprint" "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias" (at 147.32 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Datasheet" "https://www.cirrus.com/docs/ds/cs43198-datasheet.pdf" (at 147.32 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Description" "Stereo 32-bit audio DAC with pseudodifferential headphone-capable outputs, 40-pin QFN 5 x 5 mm, 0.4 mm pitch, exposed pad" (at 147.32 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Manufacturer" "Cirrus Logic" (at 147.32 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))

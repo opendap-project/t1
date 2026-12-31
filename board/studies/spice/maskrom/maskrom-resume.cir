@@ -18,7 +18,7 @@ foreach sup 0 1
   if $sup = 0
     set tds = ( 120m 350m )
   else
-    set tds = ( 1.21 3.43 )
+    set tds = ( 1.45 4.14 )
   end
   foreach td $tds
     alterparam TD = $td

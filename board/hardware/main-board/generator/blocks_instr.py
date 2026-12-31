@@ -350,12 +350,12 @@ def draw_maskrom(s, variants):
     from draw import part, tp
     f = Flow(s)
     grp(f, lambda: ic_group(
-        s, "Boot window: TPS3808G01, 1.21-3.43 s (BOM v1 line 97)", "texas-instruments", "TPS3808G01DBVR",
+        s, "Boot window: TPS3808G01, 1.45-4.14 s (BOM v1 line 97)", "texas-instruments", "TPS3808G01DBVR",
         {"SENSE": "MASKROM_SENSE", "MR": None, "CT": "MASKROM_CT", "RESET": "WINDOW_N", "VDD": "vcca1v8_pmu",
          "GND": "GND"},
         rows=[[("C_100n_0402", "vcca1v8_pmu", "GND"), ("R_100k", "vcca1v8_pmu", "WINDOW_N")],
               [("R_280k", "vcca1v8_pmu", "MASKROM_SENSE"), ("R_100k", "MASKROM_SENSE", "GND"),
-               ("C_390n_0603", "MASKROM_CT", "GND")]]))
+               ("C_470n_0603_CT", "MASKROM_CT", "GND")]]))
     grp(f, lambda: ic_group(
         s, "Both keys: SN74LVC1G57 (BOM v1 line 98)", "texas-instruments", "SN74LVC1G57DCKR",
         {"In0": "VOLDN_N", "In1": "GND", "In2": "MASKROM_KEY", "Y": "MASKROM_BOTH", "VCC": "vcca1v8_pmu",
@@ -398,20 +398,20 @@ def draw_maskrom(s, variants):
     ]
     s.rail_rows = [
         ["vcca1v8_pmu", "100 nF at the TPS3808 and at each gate", "SBVS050N (0.1 µF at VDD); gates: capture choice"],
-        ["MASKROM_CT", "390 nF X7R ±10 %", "BOM v1 line 97: td = CT / 175 nF + 0.5 ms"],
+        ["MASKROM_CT", "470 nF X7R ±10 %", "BOM v1 line 97: td = CT / 175 nF + 0.5 ms"],
     ]
     corner_notes(s, [
         "1. Function: MaskROM entry from the buttons (BRD-035, BRD-043 must; board ADR 0009): Power and Vol-",
         "   held at a cold power-on pull eMMC_D0 low, so the BootROM falls through to USB download.",
         "2. Absent state: never omitted (always on, vcca1v8_pmu); the gate pull-down holds the FET off",
         "   and D0 free while vcca1v8_pmu is down (feature-block record 48).",
-        "3. Window: TPS3808G01 on vcca1v8_pmu, SENSE 280 kΩ / 100 kΩ (trip 1.54 V), CT 390 nF: td 2.23 s",
-        "   typical, 1.21-3.43 s (the ±40 % of the 130 pF and 180 nF rows, td linear in CT: SBVS050N §7.3.2,",
+        "3. Window: TPS3808G01 on vcca1v8_pmu, SENSE 280 kΩ / 100 kΩ (trip 1.54 V), CT 470 nF: td 2.69 s",
+        "   typical, 1.45-4.14 s (the ±40 % of the 130 pF and 180 nF rows, td linear in CT: SBVS050N §7.3.2,",
         "   220 nA to 1.23 V; CT ±10 %); WINDOW_N is RESET, open drain, 100 kΩ to vcca1v8_pmu; MR open.",
         "4. Logic on vcca1v8_pmu (Schmitt inputs): 1G57 In2 = PWRON through the BAT54 with 100 kΩ up, In1",
         "   = GND, In0 = Vol-: high when both are pressed; 1G58 In2 = WINDOW_N, In1 = VCC, In0 = that: high",
         "   only inside the window, into the DMG1012T gate (100 kΩ down); its drain pulls D0 through 1 kΩ.",
-        "5. Simulated (studies/spice/maskrom): D0 held 1.20-3.42 s after RESETB, never at resume, normal boot",
+        "5. Simulated (studies/spice/maskrom): D0 held 1.44-4.13 s after RESETB, never at resume, normal boot",
         "   untouched; the 1 kΩ stub costs 0.04 V of HS200 margin. A warm restart keeps vcca1v8_pmu up and",
         "   does not reopen the window: MaskROM through the buttons needs a full power-off.",
         "6. PCB: the 1 kΩ sits on the D0 trace with a stub of 3 mm or less (BOM v1 line 35).",

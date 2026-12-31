@@ -53,6 +53,10 @@ BY_MPN = {
     "XGL4015-471MEC": (1.5, "Coilcraft XGL4015: 1.5 mm max (Document 1660 drawing)"),
     "GRM21BR61E226ME44L": (1.45, "Murata SimSurfing product list: 1.45 mm max (2026-10-27)"),
     "GRM219R61C226ME15L": (1.0, "Murata SimSurfing product list: 1.0 mm max (2026-10-27)"),
+    "GRM21BZ71E475KE15L": (1.45, "Murata SimSurfing product list: 1.45 mm max (2026-12-31)"),
+    "GRM21BZ71H475KE15L": (1.45, "Murata SimSurfing product list: 1.45 mm max (2026-12-31)"),
+    "GRM21BR71C475KE51L": (1.4, "Murata SimSurfing product list: 1.4 mm max (2026-12-31)"),
+    "GRM31CZ71C226ME15L": (1.9, "Murata SimSurfing product list: 1.9 mm max (2026-12-31)"),
     # the parts under the SOC shield lid, at their maximum (the libs STEP models draw the nominal)
     "RK3566": (0.904, "Rockchip RK3566 datasheet p. 22, Fig. 2-5: A max 0.904 mm (libs bga/rockchip/RK3566.toml)"),
     "MT53E1G32D2FW-046 IT:C": (1.10, "Micron z42n package code FW: 10 x 14.5 x 1.10 mm max (data sheet p. 4; libs "

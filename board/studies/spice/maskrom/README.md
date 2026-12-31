@@ -47,4 +47,6 @@ Each run takes under a minute.
 5. **Levels hold, with thin margin at cold.** The pressed PWRON_N level through the BAT54 is 307 mV at −20 °C with the 20 kΩ pull-up, against the 350 mV VT− minimum (43 mV margin); 100 kΩ gives 261 mV (89 mV). The PWRON idle-voltage concern of BOM line 78 is closed: In2 stays above VT+ max for any VCC_RTC ≥ 0.6 V, below the RK809's own 1.26 V VIH.
 6. **Fix:** window supervisor **TPS3839G18 on vcc_1v8 → TPS3808G01 on vcca1v8_pmu** (SENSE divider 280 kΩ / 100 kΩ, 1.54 V; **CT 390 nF** → td 1.21–3.43 s; RESET pull-up 100 kΩ); PWRON_N pull-up **20 kΩ → 100 kΩ**; D0 series resistor **100 Ω → 1 kΩ** at the D0 trace; optional 100 kΩ gate pull-down on the DMG1012T. Simulated: D0 held 1.20–3.42 s after RESETB, nothing at resume, normal boot untouched.
 
+**Rerun, 2026-12-31 (ngspice 47): CT 470 nF.** No 390 nF X7R 0603 is in production in Murata's product list (GRM code check, 2026-12-31), so CT is 470 nF, GRM188R71C474KA88D: td = CT / 175 nF = 2.69 s typical, **1.45–4.14 s** with SBVS050N's ±40 % and CT ± 10 %. The keys are now held to 6.0 s in `maskrom-cold.cir`, so that the longest window ends before the release. Simulated: D0 held **1.44–4.13 s** after RESETB at 0.32 V maximum, nothing at resume, normal boot untouched. Every check in `checks.toml` passes.
+
 ---

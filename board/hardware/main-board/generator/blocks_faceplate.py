@@ -194,7 +194,7 @@ def draw_backlight(s, variants):
         part(s, "Diode", "PMEG6010CEH", 116.84, 116.84, {"1": "BL_LEDA", "2": "BL_SW"}, key="D_PMEG6010CEH", angle=180,
              prefix="D", ref_at=(116.84, 116.84 - 6.35), val_at=(116.84, 116.84 - 3.81), stub=5.08)
         g.add((96.52, 106.68, 137.16, 119.38))
-        g.add(prow(s, 101.6, 137.16, [("C_1u_0603_50V", "BL_LEDA", "GND")]))
+        g.add(prow(s, 101.6, 137.16, [("C_4u7_0805_50V", "BL_LEDA", "GND")]))
         return g.close()
     grp(f, stage)
     s.iface_rows = [

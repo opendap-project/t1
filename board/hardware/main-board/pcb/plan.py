@@ -200,6 +200,7 @@ TARGET = {
 
 # Parts placed at their own target (contact pads for parts mounted in the case, edge pads)
 PART_TARGET = {
+    "C5403": ((8.05, -39.40), "B", "TPS61160 output, 0805 for SLVS791E's 0.47 µF at 22 V (GRM21BZ71H475KE15L keeps 1.06 µF)"),
     "TP5801": ((g.HX - 1.25, -14.0), "B", "cover-detect pad at the board edge (ADR 0020 item 7, PCB-L-10)"),
     "TP5802": ((g.HX - 1.25, -17.5), "B", "cover-detect ground pad at the board edge (ADR 0020 item 7)"),
     # placement v1.6: the 1.45 mm SOT-23-5 audio parts take their room first, next to their DACs and

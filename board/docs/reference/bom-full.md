@@ -2,25 +2,25 @@
 
 # Main board BOM, variant `full`
 
-The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 205 rows, 811 parts fitted, 10 not fitted.
+The parts the schematic places, with the variant file `hardware/variants/full.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 204 rows, 811 parts fitted, 10 not fitted.
 
 | Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |
 |---|---|---|---|---|---|---|---|---|
 | 36 | 100 nF | GRM155R71C104KA88D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.charger`, `blk.current-monitors`, `blk.dac-l`, `blk.dac-r`, `blk.gauge`, `blk.hat-5v`, `blk.hpa-bal`, `blk.hpa-rails`, `blk.hpa-se`, `blk.mclk`, `blk.mic-ambient`, `blk.speaker` | yes | C501 C801 C804 C805 C806 C2401 C2408 C2409 C2503 C2504 C2506 C2603 C2604 C2606 C2804 C2812 C3005 C3006 C3011 C3012 C3205 C3206 C3211 C3212 C3305 C3306 C3311 C3312 C3902 C4201 C4202 C4203 C4204 C4205 C4805 C5502 |
 | 9 | 1 µF | GRM155R61E105KA12D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.charger`, `blk.gauge`, `blk.hat-5v`, `blk.usb-vbus-out` | yes | C502 C503 C802 C4501 C4502 C4503 C4504 C4801 C4802 |
-| 4 | 4.7 µF | GRM188R61A475KE15D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.charger`, `blk.dac-l`, `blk.dac-r`, `blk.fp-backlight` | yes | C601 C2507 C2607 C5401 |
+| 4 | 4.7 µF | GRM188R6YA475KE15D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.charger`, `blk.dac-l`, `blk.dac-r`, `blk.fp-backlight` | yes | C601 C2507 C2607 C5401 |
 | 3 | 47 nF | GRM155R71C473KA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.charger` | yes | C602 C603 C604 |
 | 7 | 10 µF | GRM188R61E106MA73D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.charger` | yes | C605 C606 C612 C613 C614 C615 C616 |
 | 3 | 100 nF | GRM155R71H104KE14D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.charger` | yes | C607 C611 C617 |
 | 7 | 10 µF | GRM21BR61E106KA73L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.charger`, `blk.hpa-rails` | yes | C608 C609 C610 C618 C619 C2814 C2815 |
-| 18 | 2.2 µF | GRM155R61A225KE95D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.dac-l`, `blk.dac-r`, `blk.emmc`, `blk.gauge` | yes | C803 C2505 C2508 C2510 C2512 C2513 C2514 C2515 C2516 C2605 C2608 C2610 C2612 C2613 C2614 C2615 C2616 C3801 |
+| 18 | 2.2 µF | GRM155R61A225KE01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.dac-l`, `blk.dac-r`, `blk.emmc`, `blk.gauge` | yes | C803 C2505 C2508 C2510 C2512 C2513 C2514 C2515 C2516 C2605 C2608 C2610 C2612 C2613 C2614 C2615 C2616 C3801 |
 | 4 | 22 µF | GRM21BR61E226ME44L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.pwr-5v1`, `blk.pwr-vsys-lv` | yes | C901 C4402 C4403 C4404 |
 | 1 | 3.3 nF | GRM155R71H332KA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.pwr-vsys-lv` | yes | C902 |
 | 2 | 22 µF | GRM21BR61C226ME44L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.pwr-vsys-lv` | yes | C903 C904 |
-| 1 | 4.7 µF | GRM188R70J475KE19D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.pwr-3v3-sys` | yes | C1001 |
+| 1 | 4.7 µF | GRM188Z71C475KE21D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.pwr-3v3-sys` | yes | C1001 |
 | 2 | 120 pF | GRM1555C1H121JA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.pwr-3v3-sys`, `blk.radio` | yes | C1002 C5106 |
 | 4 | 22 µF | GRM188R61A226ME15D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.lpddr4x`, `blk.pmic`, `blk.pwr-3v3-sys` | yes | C1003 C1109 C2112 C2113 |
-| 17 | 10 µF | GRM188R61A106KE69D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.microsd`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.radio`, `blk.soc`, `blk.speaker` | yes | C1004 C1101 C1103 C1106 C1108 C1116 C1117 C1118 C1119 C1120 C1121 C1328 C5001 C5002 C5003 C5501 C6201 |
+| 17 | 10 µF | GRM188Z71A106KA73D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.microsd`, `blk.pmic`, `blk.pwr-3v3-sys`, `blk.radio`, `blk.soc`, `blk.speaker` | yes | C1004 C1101 C1103 C1106 C1108 C1116 C1117 C1118 C1119 C1120 C1121 C1328 C5001 C5002 C5003 C5501 C6201 |
 | 12 | 22 µF | GRM188R60J226MEA0D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.pmic`, `blk.radio`, `blk.soc`, `blk.vdd-cpu` | yes | C1102 C1104 C1105 C1107 C1208 C1311 C1312 C1313 C1318 C1321 C1323 C5105 |
 | 43 | 1 µF | GRM155C71A105KE11D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply`, `blk.fp-connector`, `blk.fp-display`, `blk.haptics`, `blk.hat-5v`, `blk.hpa-rails`, `blk.lpddr4x`, `blk.mic-ambient`, `blk.mic-main`, `blk.pmic`, `blk.radio`, `blk.rp2354`, `blk.soc`, `blk.status-led`, `blk.tpm`, `blk.usb-c` | yes | C1110 C1111 C1112 C1113 C1122 C1123 C1124 C1125 C1126 C1127 C1128 C1129 C1130 C1131 C1132 C1133 C1134 C1135 C1335 C1337 C2111 C2301 C2302 C2813 C3516 C3517 C3901 C3903 C4602 C4603 C4804 C5103 C5301 C5302 C5303 C5701 C6001 C6002 C6501 C6601 C6602 C6801 C6802 |
 | 72 | 100 nF | GRM033R61A104KE15D | Murata | `T1_Main_Board:C_0201_0603Metric` | — | `blk.board-id`, `blk.gpio-expander`, `blk.hat-signals`, `blk.imu`, `blk.lpddr4x`, `blk.maskrom`, `blk.microsd`, `blk.nfc-tag`, `blk.pmic`, `blk.radio`, `blk.rp2354`, `blk.soc`, `blk.tpm`, `blk.usb-c`, `blk.vdd-cpu` | yes | C1114 C1115 C1202 C1204 C1205 C1303 C1308 C1314 C1319 C1322 C1324 C1325 C1326 C1329 C1330 C1331 C1334 C1336 C1338 C1339 C1340 C1341 C1342 C1343 C1344 C1345 C1346 C1347 C1348 C1349 C2101 C2102 C2103 C2104 C2105 C2106 C2107 C2108 C2109 C2110 C2115 C3501 C3502 C3503 C3504 C3505 C3506 C3507 C3509 C3510 C3511 C3513 C3514 C4101 C4103 C4104 C4604 C4701 C4702 C5004 C5101 C5102 C5601 C5702 C5703 C5704 C6202 C6301 C6302 C6401 C6701 C6702 |
@@ -31,25 +31,24 @@ The parts the schematic places, with the variant file `hardware/variants/full.to
 | 6 | 1 nF | GRM155R71H102KA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.hat-5v`, `blk.soc`, `blk.usb-vbus-out` | yes | C1304 C1305 C1306 C1307 C4505 C4803 |
 | 16 | 4.7 µF | GRM155R60J475ME47D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.hpa-rails`, `blk.lpddr4x`, `blk.rp2354`, `blk.soc` | yes | C1309 C1310 C1315 C1316 C1317 C1320 C1327 C1332 C1333 C2114 C2116 C2805 C2806 C3508 C3512 C3515 |
 | 1 | 4.7 µF | GRM155R61A475MEAAD | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply` | yes | C2303 |
-| 1 | 10 µF | GRM155R60G106ME44D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply` | yes | C2304 |
+| 1 | 10 µF | GRM155R60G106ME15D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.audio-supply` | yes | C2304 |
 | 8 | 2.2 µF | GRM155R61C225KE11D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.dac-l`, `blk.dac-r`, `blk.mclk` | yes | C2402 C2403 C2404 C2405 C2501 C2502 C2601 C2602 |
 | 3 | 10 nF | GRM155R71H103KA88D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.mclk`, `blk.pwr-5v1` | yes | C2406 C2407 C4401 |
 | 4 | 15 µF | C1608X5R0J156M080AC | TDK | `T1_Main_Board:C_0603_1608Metric` | — | `blk.dac-l`, `blk.dac-r` | yes | C2509 C2511 C2609 C2611 |
 | 1 | 15 pF | GRM1555C1H150JA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.hpa-rails` | yes | C2801 |
-| 1 | 10 nF | GRM1555C1H103JA01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.hpa-rails` | yes | C2802 |
+| 1 | 10 nF | GRM1555C1H103JE01D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.hpa-rails` | yes | C2802 |
 | 2 | 220 nF | GRM155R61A224KE19D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.fp-backlight`, `blk.hpa-rails` | yes | C2803 C5402 |
-| 5 | 4.7 µF | GRM21BR71E475KA73L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2807 C2808 C2809 C2810 C2816 |
-| 3 | 22 µF | GRM31CR71C226ME15L | Murata | `T1_Main_Board:C_1206_3216Metric` | — | `blk.hpa-rails` | yes | C2817 C2818 C2819 |
-| 2 | 4.7 µF | GRM21BR71C475KA73L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2901 C2905 |
+| 5 | 4.7 µF | GRM21BZ71E475KE15L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2807 C2808 C2809 C2810 C2816 |
+| 3 | 22 µF | GRM31CZ71C226ME15L | Murata | `T1_Main_Board:C_1206_3216Metric` | — | `blk.hpa-rails` | yes | C2817 C2818 C2819 |
+| 2 | 4.7 µF | GRM21BR71C475KE51L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2901 C2905 |
 | 18 | 22 µF | GRM219R61C226ME15L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.hpa-rails` | yes | C2902 C2903 C2904 C2906 C2907 C2908 C2911 C2912 C2913 C2914 C2915 C2916 C2917 C2918 C2919 C2920 C2921 C2922 |
-| 4 | 470 nF | GRM188R71C474KA88D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-rails` | yes | C2909 C2910 C2923 C2924 |
+| 5 | 470 nF | GRM188R71C474KA88D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-rails`, `blk.maskrom` | yes | C2909 C2910 C2923 C2924 C4102 |
 | 24 | 100 pF | GRM1885C1H101JA01D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.hpa-bal`, `blk.hpa-se` | yes | C3001 C3002 C3003 C3004 C3007 C3008 C3009 C3010 C3201 C3202 C3203 C3204 C3207 C3208 C3209 C3210 C3301 C3302 C3303 C3304 C3307 C3308 C3309 C3310 |
-| 1 | 390 nF | GRM188R71C394KA01D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.maskrom` | yes | C4102 |
-| 1 | 100 nF | GRM188R71H104KA93D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.usb-c` | yes | C4601 |
+| 1 | 100 nF | GRM188R72A104KA35D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.usb-c` | yes | C4601 |
 | 1 | 10 µF | C1608X7R1A106K080AC | TDK | `T1_Main_Board:C_0603_1608Metric` | — | `blk.radio` | yes | C5104 |
 | 1 | 10 pF | GRM0335C1H100JA01D | Murata | `T1_Main_Board:C_0201_0603Metric` | — | `blk.antennas` | yes | C5205 |
 | 2 | 1 µF | GRM033R60J105MEA2D | Murata | `T1_Main_Board:C_0201_0603Metric` | — | `blk.fp-connector`, `blk.mic-main` | yes | C5304 C6502 |
-| 1 | 1 µF | GRM188R71H105KA12D | Murata | `T1_Main_Board:C_0603_1608Metric` | — | `blk.fp-backlight` | yes | C5403 |
+| 1 | 4.7 µF | GRM21BZ71H475KE15L | Murata | `T1_Main_Board:C_0805_2012Metric` | — | `blk.fp-backlight` | yes | C5403 |
 | 2 | 470 nF | GRM155R61A474KE15D | Murata | `T1_Main_Board:C_0402_1005Metric` | — | `blk.status-led` | yes | C6603 C6604 |
 | 4 | BAT54J | BAT54J,115 | Nexperia | `T1_Main_Board:D_SOD-323F` | — | `blk.charger`, `blk.pwr-5v1` | yes | D501 D502 D4401 D4402 |
 | 16 | TPD1E10B06 | TPD1E10B06DPYR | Texas Instruments | `texas-instruments:Texas_DPY0002A_X1SON-2_1.0x0.6mm_P0.65mm` | 36, 74, 75, 142, 143 | `blk.buttons`, `blk.charger`, `blk.cover-detect`, `blk.fp-connector`, `blk.jack-bal`, `blk.jack-se` | yes | D702 D703 D3401 D3402 D3403 D4001 D4002 D4003 D4004 D4005 D5301 D5801 D6901 D6902 D6903 D6904 |

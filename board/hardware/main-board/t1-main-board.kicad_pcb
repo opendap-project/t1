@@ -13262,7 +13262,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13273,7 +13273,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13320,7 +13320,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13368,7 +13368,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26839,7 +26839,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26850,7 +26850,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26897,7 +26897,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26945,7 +26945,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -29979,7 +29979,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30025,7 +30025,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34642,7 +34642,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -34688,7 +34688,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41715,7 +41715,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -41726,7 +41726,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -41773,7 +41773,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41821,7 +41821,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43119,7 +43119,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R6YA475KE15D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -43130,7 +43130,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 4.7 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 35 V, X5R, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -43165,7 +43165,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A475KE15D"
+		(property "MPN" "GRM188R6YA475KE15D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43213,7 +43213,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "35 V X5R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45155,7 +45155,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45201,7 +45201,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45947,7 +45947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45958,7 +45958,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -45993,7 +45993,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46041,7 +46041,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49580,7 +49580,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49626,7 +49626,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50980,7 +50980,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50991,7 +50991,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51026,7 +51026,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51074,7 +51074,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51203,7 +51203,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51249,7 +51249,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52677,7 +52677,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -52688,7 +52688,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -52735,7 +52735,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52783,7 +52783,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54960,7 +54960,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54971,7 +54971,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55006,7 +55006,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -55054,7 +55054,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57166,7 +57166,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -57177,7 +57177,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -57224,7 +57224,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57272,7 +57272,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59706,7 +59706,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -59752,7 +59752,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70318,7 +70318,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -70364,7 +70364,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83477,7 +83477,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -83488,7 +83488,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -83535,7 +83535,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83583,7 +83583,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83917,7 +83917,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -83928,7 +83928,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -83963,7 +83963,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84011,7 +84011,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87269,7 +87269,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87280,7 +87280,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 100 nF, 50 V, X7R, 0603"
+		(property "Description" "Capacitor, 100 nF, 100 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87315,7 +87315,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "GRM188R72A104KA35D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87363,7 +87363,7 @@
 				)
 			)
 		)
-		(property "Spec" "50 V X7R"
+		(property "Spec" "100 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98880,7 +98880,7 @@
 				)
 			)
 		)
-		(property "Value" "390 nF"
+		(property "Value" "470 nF"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -98892,7 +98892,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71C394KA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71C474KA88D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -98903,7 +98903,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 390 nF, 16 V, X7R, 0603"
+		(property "Description" "Capacitor, 470 nF, 16 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -98938,7 +98938,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71C394KA01D"
+		(property "MPN" "GRM188R71C474KA88D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99636,7 +99636,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -99682,7 +99682,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108365,7 +108365,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -108376,7 +108376,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -108411,7 +108411,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108459,7 +108459,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109674,7 +109674,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -109685,7 +109685,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -109720,7 +109720,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109768,7 +109768,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -112165,7 +112165,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -112211,7 +112211,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -115292,7 +115292,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H103JA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H103JE01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -115338,7 +115338,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H103JA01D"
+		(property "MPN" "GRM1555C1H103JE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -115700,7 +115700,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -115746,7 +115746,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -117365,7 +117365,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -117411,7 +117411,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -121199,7 +121199,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121245,7 +121245,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -121860,7 +121860,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121906,7 +121906,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -125412,7 +125412,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R70J475KE19D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71C475KE21D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -125423,7 +125423,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 4.7 µF, 6.3 V, X7R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 16 V, X7R, 0603"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -125458,7 +125458,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R70J475KE19D"
+		(property "MPN" "GRM188Z71C475KE21D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -125506,7 +125506,7 @@
 				)
 			)
 		)
-		(property "Spec" "6.3 V X7R"
+		(property "Spec" "16 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -127122,7 +127122,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -127133,7 +127133,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -127168,7 +127168,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -127216,7 +127216,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -130134,7 +130134,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -130180,7 +130180,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -131175,7 +131175,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -131186,7 +131186,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -131233,7 +131233,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -131281,7 +131281,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -134952,7 +134952,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -134998,7 +134998,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -138461,7 +138461,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -138507,7 +138507,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -142932,7 +142932,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R6YA475KE15D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -142944,7 +142944,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 4.7 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 35 V, X5R, 0603"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -142981,7 +142981,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A475KE15D"
+		(property "MPN" "GRM188R6YA475KE15D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -143029,7 +143029,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "35 V X5R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -143340,14 +143340,14 @@
 			)
 		)
 	)
-	(footprint "T1_Main_Board:C_0603_1608Metric"
+	(footprint "T1_Main_Board:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "17204571-2d7e-444e-bd28-f6de840cfd3b")
-		(at 108.05 139.15)
-		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf); per Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM18, both rows: a 0.7-0.8, b 0.7, c 0.8 (T1 main board, placement v1 decision 23); courtyard at IPC-7351 level C, 0.1 mm (T1 main board, placement v1 decision 18)")
+		(at 108.05 139.4)
+		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing); per Murata GRM033R61A104KE15-01A p. 27, Table 2 (reflow), GRM21, all three rows: a 1.2, b 0.6, c 1.25 (T1 main board, placement v1 decision 23); courtyard at IPC-7351 level C, 0.1 mm (T1 main board, placement v1 decision 18)")
 		(tags "capacitor")
 		(property "Reference" "C5403"
-			(at 0 1.43 180)
+			(at 0 1.68 180)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "b3eb8dd0-cdf4-486e-9447-0278dd4a381d")
@@ -143359,8 +143359,8 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1 µF"
-			(at 0 -1.43 180)
+		(property "Value" "4.7 µF"
+			(at 0 -1.68 180)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "dd30b2f0-600f-4dab-baae-1ac7e6a89d46")
@@ -143372,7 +143372,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H105KA12D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71H475KE15L"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -143384,7 +143384,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 1 µF, 50 V, X7R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 50 V, X7R, 0805"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -143421,7 +143421,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H105KA12D"
+		(property "MPN" "GRM21BZ71H475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -143487,8 +143487,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.1406 -0.425)
-			(end 0.1406 -0.425)
+			(start -0.2613 -0.655)
+			(end 0.2613 -0.655)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -143497,8 +143497,8 @@
 			(uuid "a69c804d-decf-4234-b1ab-f26b5571224c")
 		)
 		(fp_line
-			(start -0.1406 0.425)
-			(end 0.1406 0.425)
+			(start -0.2613 0.655)
+			(end 0.2613 0.655)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -143507,8 +143507,8 @@
 			(uuid "80191b63-b79c-4c11-957b-99141ea6564d")
 		)
 		(fp_rect
-			(start -1.18 0.5)
-			(end 1.18 -0.5)
+			(start -1.3 0.73)
+			(end 1.3 -0.73)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -143518,8 +143518,8 @@
 			(uuid "5ab45305-9c8a-4eea-a354-8bfdc15f142f")
 		)
 		(fp_rect
-			(start -0.8 0.4)
-			(end 0.8 -0.4)
+			(start -1 0.625)
+			(end 1 -0.625)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -143534,30 +143534,30 @@
 			(uuid "4db1d7b9-e3d2-44ca-8e97-45762b5f92cc")
 			(effects
 				(font
-					(size 0.476 0.476)
-					(thickness 0.071)
+					(size 0.524 0.524)
+					(thickness 0.079)
 				)
 				(justify mirror)
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.725 0)
-			(size 0.7 0.8)
+			(at -0.9 0)
+			(size 0.6 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/BL_LEDA")
 			(uuid "689c75f5-9c1c-47ee-8e82-1a402b924875")
 		)
 		(pad "2" smd roundrect
-			(at 0.725 0)
-			(size 0.7 0.8)
+			(at 0.9 0)
+			(size 0.6 1.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "de080185-b525-4c72-bb53-a0306e6fa4fd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -146089,7 +146089,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71E475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71E475KE15L"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -146138,7 +146138,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -151686,7 +151686,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CR71C226ME15L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CZ71C226ME15L"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -151735,7 +151735,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71C226ME15L"
+		(property "MPN" "GRM31CZ71C226ME15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -157710,7 +157710,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71E475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -157759,7 +157759,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -163569,7 +163569,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CR71C226ME15L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CZ71C226ME15L"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -163618,7 +163618,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71C226ME15L"
+		(property "MPN" "GRM31CZ71C226ME15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -163798,7 +163798,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71C475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71C475KE51L"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -163847,7 +163847,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71C475KA73L"
+		(property "MPN" "GRM21BR71C475KE51L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -186342,7 +186342,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -186354,7 +186354,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -186391,7 +186391,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -186439,7 +186439,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -187430,7 +187430,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -187442,7 +187442,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -187479,7 +187479,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -187527,7 +187527,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -193685,7 +193685,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R6YA475KE15D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -193697,7 +193697,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 4.7 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 35 V, X5R, 0603"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -193734,7 +193734,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A475KE15D"
+		(property "MPN" "GRM188R6YA475KE15D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -193782,7 +193782,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "35 V X5R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -195217,7 +195217,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -195266,7 +195266,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -196624,7 +196624,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71C475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71C475KE51L"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -196673,7 +196673,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71C475KA73L"
+		(property "MPN" "GRM21BR71C475KE51L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -197050,7 +197050,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71E475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71E475KE15L"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -197099,7 +197099,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -197696,7 +197696,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE95D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R61A225KE01D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -197745,7 +197745,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A225KE95D"
+		(property "MPN" "GRM155R61A225KE01D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -199198,7 +199198,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CR71C226ME15L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CZ71C226ME15L"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -199247,7 +199247,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71C226ME15L"
+		(property "MPN" "GRM31CZ71C226ME15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -202562,7 +202562,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71E475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71E475KE15L"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -202611,7 +202611,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -209225,7 +209225,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R60G106ME44D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R60G106ME15D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -209274,7 +209274,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60G106ME44D"
+		(property "MPN" "GRM155R60G106ME15D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -209434,7 +209434,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A106KE69D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -209446,7 +209446,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 10 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 10 µF, 10 V, X7R, 0603"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -209483,7 +209483,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188Z71A106KA73D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -209531,7 +209531,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "10 V X7R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -211363,7 +211363,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71E475KA73L"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BZ71E475KE15L"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -211412,7 +211412,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71E475KA73L"
+		(property "MPN" "GRM21BZ71E475KE15L"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -212193,7 +212193,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61A475KE15D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R6YA475KE15D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -212205,7 +212205,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Capacitor, 4.7 µF, 10 V, X5R, 0603"
+		(property "Description" "Capacitor, 4.7 µF, 35 V, X5R, 0603"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -212242,7 +212242,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A475KE15D"
+		(property "MPN" "GRM188R6YA475KE15D"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -212290,7 +212290,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 V X5R"
+		(property "Spec" "35 V X5R"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

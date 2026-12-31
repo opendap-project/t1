@@ -8,7 +8,7 @@ Each study answers one question about the board and stays runnable for the next 
 | [`spice/mclk-divider/`](spice/mclk-divider/README.md) | Master clock levels, duty and edges from the divider into the CS43198 ([ADR 0019](../docs/adr/0019-master-clock-divided-from-twice-the-frequency.md)) | `odw sim batch`, `odw sim` |
 | [`spice/output-stage/`](spice/output-stage/README.md) | Headphone output stage and its rails | ngspice, `odw sim` |
 | [`spice/vsys-bucks/`](spice/vsys-bucks/README.md) | VSYS bucks: load steps and loop gain (VSYS buck and MaskROM simulations) | `odw sim batch`, `odw sim` |
-| [`thermal/rk809-ep/`](thermal/rk809-ep/README.md) | RK809 exposed pad: the land's conduction to the L5 ground plane against the package's θJB | Python, `odw sim` |
+| [`thermal/rk809-ep/`](thermal/rk809-ep/README.md) | RK809 exposed pad: the junction temperature at 2 W through the board, and the land's conduction to L5 | Python, `odw sim` |
 | [`layout/bga-escape/`](layout/bga-escape/README.md) | RK3566 BGA escape, decoupling and core planes | KiCad's Python |
 | [`layout/floorplan/`](layout/floorplan/README.md) | Zones and area budget per zone and side ([floorplan](../docs/specs/floorplan.md)) | `odw pcb floorplan` |
 | [`selection/compaction/`](selection/compaction/README.md) | Smaller parts where the design's stresses allow them | Python |

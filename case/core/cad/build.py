@@ -154,7 +154,8 @@ def interfere(step, p, facts, tmp):
         return ["odw mech interfere did not run (exit %d): %s" % (r.returncode, (r.stderr or r.stdout).strip()[:200])]
     res = json.load(open(rep))
     out = ["| Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |", "|---|---|---|---|---|"]
-    for row in res["rows"]:
+    order = {"fail": 0, "tight": 1, "allowed": 2}
+    for row in sorted(res["rows"], key=lambda r: (order.get(r["verdict"], 3), r["b"]["bbox"])):
         bb = row["b"]["bbox"]
         out.append("| %s | %s | %.3f | %s | %s |" % (name_item(bb, facts, p["board"]["front"]),
                                                    ", ".join("%.2f" % v for v in bb), row["volume_mm3"],

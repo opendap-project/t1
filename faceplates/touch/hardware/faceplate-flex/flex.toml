@@ -1,0 +1,20 @@
+# The touch faceplate flex's design data (spec: ../../docs/specs/faceplate-flex.md). Every value cites its source;
+# PROVISIONAL marks a value the faceplate mechanics or the case set later (spec §9, open items F5 and F7), and
+# UNVERIFIED a value no primary source confirms yet. By hand: the generators read it.
+
+[connector]
+# The board's faceplate connector and the tail that mates it (spec §2; faceplate interface §1.1, §8)
+board_ref = "J5301"
+board_part = "Hirose FH35C-51S-0.3SHW(50)"
+board_pcb = "../../../../board/hardware/main-board/t1-main-board.kicad_pcb"
+tail_footprint = "fpc-tail:FPC-Tail_Hirose_FH35C-51S_P0.3mm"
+# Insertion side: the FH35C's fittings and side tabs are on its FPC insertion side, next to the 26-land row, the
+# actuator on the far side (FH35C catalog p. 3, detail a and top view). In the libs land pattern that row is at +y,
+# so on the main board (J5301 at rotation 0) the tail enters from KiCad +y: device -y, the display's bottom edge.
+entry_toward_kicad_y = 1
+entry_cite = "FH35C catalog p. 3 (detail a: FPC from the fitting side; top view: fittings by the 26-land row)"
+# Face: the FH35C has a top and a bottom contact (catalog p. 1, feature 1), so either face of the tail mates. The
+# tail goes in with its contacts toward the display (away from the board): with the libs numbering, contact n of the
+# tail then meets contact n of the board (pcb/tests/test_mating.py). The other face would meet contact 52 - n.
+contacts_face = "display"
+face_cite = "FH35C catalog p. 1, feature 1 (top and bottom contact); libs numbering UNVERIFIED (BOM open question 57)"

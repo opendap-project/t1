@@ -4,10 +4,18 @@ Each `[stack.<name>]` table gives a stack in the engine's keys (see config.py): 
 SoC side (SIG, GND, PWR), `signals` (escape layers after the SoC's own), `core` and `sys` (the plane layer of each
 rail group), and the optional switches `front_joins`, `decap`, `front_feed`, `plane_joins` and `plane_join_set`;
 `note` is free text. A name the study already has, an unknown key or a layer whose role does not fit is refused, so
-a variant runs on the same engine as the study's own stacks. Pure Python: no KiCad needed.
+a variant runs on the same engine as the study's own stacks. Pure Python: no KiCad needed. It runs under KiCad's
+Python (3.9 in KiCad 10, no tomllib: tomli, which KiCad ships, is read instead), and reads TOML only when
+ESCAPE_STACKS is set.
 """
 
-import tomllib
+
+def _toml():
+    try:
+        import tomllib
+    except ImportError:  # Python < 3.11 (KiCad's)
+        import tomli as tomllib
+    return tomllib
 
 REQUIRED = ("roles", "signals", "core", "sys")
 OPTIONAL = ("front_joins", "decap", "front_feed", "plane_joins", "plane_join_set")
@@ -36,7 +44,7 @@ def _errors(name, s):
 def load(path):
     """{name: stack dict} from the file, without notes; SystemExit naming every problem."""
     with open(path, "rb") as f:
-        doc = tomllib.load(f)
+        doc = _toml().load(f)
     found = doc.get("stack", {})
     errors = [e for name, s in found.items() for e in _errors(name, s)]
     if errors:

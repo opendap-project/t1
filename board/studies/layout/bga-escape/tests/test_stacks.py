@@ -46,6 +46,15 @@ class Load(unittest.TestCase):
         self.assertEqual(stacks.from_env({}), {})
 
 
+class KiCadPython(unittest.TestCase):
+    def test_importing_reads_no_toml(self):  # KiCad 10's Python is 3.9: importing the module must not need tomllib
+        import subprocess
+        code = "import sys; sys.modules['tomllib'] = None; from escape_study import stacks; print(stacks.from_env({}))"
+        r = subprocess.run([sys.executable, "-c", code], cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."),
+                           capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "{}"), r.stderr)
+
+
 class Refuse(unittest.TestCase):
     def fails(self, text, needle):
         with self.assertRaises(SystemExit) as e:

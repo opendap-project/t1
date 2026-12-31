@@ -177,7 +177,7 @@ levels = ["I4"]
 id = "gauge"
 area = "power"
 case = "Fuel gauge on the first M-PWR module: storage drain at the pack, SHUTDOWN after the sequence of item 3 and wake on adapter plug-in, whether RPACK(PD) is permanently connected, the three read-back values"
-expected = "Storage drain <= 5 µA; values recorded in the parts-lib sheet; CC Gain calibration and the golden image per pack stay open"
+expected = "Storage drain <= 5 µA; the three read-back values recorded as the gauge's production configuration (ADR 0017); CC Gain calibration and the golden image per pack stay open"
 evidence = "Source: ADR 0017 item 6; BOM §7 item 22"
 status = "open"
 levels = ["I2"]

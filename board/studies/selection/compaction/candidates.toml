@@ -110,7 +110,7 @@ irms_a = 8.0
 h_mm = 2.1
 land4020 = true
 sourcing = "conditional"
-source = "Coilcraft Document 1529-1 (parts-lib sheet)"
+source = "Coilcraft Document 1529-1"
 
 [[inductor.part]]
 mpn = "XGL4020-222MEC"
@@ -219,7 +219,7 @@ irms_a = 9.1
 h_mm = 1.6
 land4020 = false
 sourcing = "conditional"
-source = "Coilcraft Document 769-1, revised 03/10/26 (parts-lib sheet: 1.60 mm maximum); TI's TPS6282x list (BOM v1 line 106); land against the 4020 land UNVERIFIED"
+source = "Coilcraft Document 769-1, revised 03/10/26 (1.60 mm maximum); TI's TPS6282x list (BOM v1 line 106); land against the 4020 land UNVERIFIED"
 
 # ---- capacitors over 1.0 mm: thinner parts of the same value, rating and dielectric -------------
 [[mlcc.position]]

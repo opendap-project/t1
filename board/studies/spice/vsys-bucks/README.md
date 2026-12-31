@@ -13,7 +13,7 @@ Results are below.
 
 | File | What it is |
 |---|---|
-| `dcs-buck-generic.lib` | Open behavioural model of a DCS-Control-class buck (constant on-time, ripple emulation, integrator, current limits, power save). Not a TI model. Calibrated against TI's TPS62136 model (`check` group). |
+| `models/dcs-buck-generic.lib` | Open behavioural model of a DCS-Control-class buck (constant on-time, ripple emulation, integrator, current limits, power save), from libs [`spice/`](https://github.com/opendap-project/libs/tree/main/spice) at the release `board/component.toml` pins; `run.py` copies it into `models/` (ignored by git) before each run. Not a TI model. Calibrated against TI's TPS62136 model (`check` group). |
 | `tps62903-5v1-step.cir` | TPS62903 load step 0.1 → 1.6 → 0.1 A, generic model. TI's TPS62903 models are encrypted PSpice (SLVMDN8) or SIMPLIS (SLVMDP3) and do not run in ngspice. |
 | `tps62903-5v1-loop.cir` | TPS62903 loop gain at one frequency (voltage injection), generic model. |
 | `tps62136-3v8-step.cir` | TPS62136 load step 0.1 → 2.0 → 0.1 A with TI's transient model. |

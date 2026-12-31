@@ -1,7 +1,7 @@
 * Calibration check: loop gain of the generic model with TPS62136 parameters,
 * same injection and load as tps62136-3v8-loop.cir.
 .param VIN=8.8 CO=30u FINJ=100k TSTART=0.4m TSTOP=0.6m
-.include dcs-buck-generic.lib
+.include models/dcs-buck-generic.lib
 VIN vin 0 {VIN}
 XU vin sw vs fb 0 DCSBUCK params: TONSEL=2 KTON=250n PFM=0 RHS=0.1 RLS=0.039
 + ILIMH=5.6 ILIML=5.6 VREF=0.7 TOFFMIN=80n

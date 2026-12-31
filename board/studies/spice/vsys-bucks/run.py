@@ -26,6 +26,10 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
+sys.path.insert(0, str(HERE.parents[2] / "hardware"))  # board/hardware: consumes.py
+import consumes  # noqa: E402
+
+GENERIC = "dcs-buck-generic.lib"   # libs spice/: the generic DCS-Control-class buck model
 
 # ---------------------------------------------------------------- cases
 
@@ -89,6 +93,16 @@ GROUPS = {
 }
 
 # ---------------------------------------------------------------- running
+
+
+def generic_model():
+    """Copy libs' spice/dcs-buck-generic.lib, from the release board/component.toml pins, into models/ (ignored
+    by git, like the vendor model), where the generic netlists include it."""
+    data = (Path(consumes.dir("libs")) / "spice" / GENERIC).read_bytes()
+    dst = HERE / "models" / GENERIC
+    if not dst.is_file() or dst.read_bytes() != data:
+        dst.parent.mkdir(exist_ok=True)
+        dst.write_bytes(data)
 
 
 def batch(cases):
@@ -227,6 +241,7 @@ def print_loops(cases):
 
 def main():
     RES.mkdir(exist_ok=True)
+    generic_model()
     args = sys.argv[1:]
     as_json = "--json" in args
     args = [a for a in args if a != "--json"]

@@ -3,7 +3,7 @@
 * VFB 0.7 V, 15 pF internal feed-forward) under the same load step as
 * tps62136-3v8-step.cir, to compare against TI's model.
 .param VIN=7.4 CO=30u L=1.5u PFM=0 ILO=0.1 IHI=2.0
-.include dcs-buck-generic.lib
+.include models/dcs-buck-generic.lib
 VIN vin 0 {VIN}
 XU vin sw vout fb 0 DCSBUCK params: TONSEL=2 KTON=250n PFM={PFM} RHS=0.1 RLS=0.039
 + ILIMH=5.6 ILIML=5.6 VREF=0.7 TOFFMIN=80n

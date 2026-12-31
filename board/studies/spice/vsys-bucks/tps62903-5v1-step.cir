@@ -5,7 +5,7 @@
 * (1.0 uH, 9.0 mOhm DCR max). CO is the EFFECTIVE output capacitance.
 * run.py overrides the .param line below for each corner.
 .param VIN=8.8 CO=10u L=1u RHS=0.062 ILIMH=4.6 PFM=1 ILO=0.1 IHI=1.6
-.include dcs-buck-generic.lib
+.include models/dcs-buck-generic.lib
 VIN vin 0 {VIN}
 XU vin sw vout fb 0 DCSBUCK params: TONSEL=2 KTON=100n PFM={PFM} RHS={RHS} RLS=0.022
 + ILIMH={ILIMH} ILIML=4.4 VREF=0.6 TOFFMIN=80n

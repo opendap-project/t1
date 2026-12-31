@@ -9,5 +9,5 @@
 # hardware/consumes.py (ODAP_TOOLS_DIR, or the workspace's tools checkout at this tag).
 
 [consumes]
-libs = "v0.3.16"
+libs = "v0.3.18"
 tools = "v0.5.25"

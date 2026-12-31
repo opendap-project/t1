@@ -4,7 +4,7 @@
 * Generic DCS-Control-class model; see tps62903-5v1-step.cir for the values.
 * run.py sets FINJ, the stop time and the output file for each point.
 .param VIN=8.8 CO=10u FINJ=100k TSTART=0.4m TSTOP=0.6m
-.include dcs-buck-generic.lib
+.include models/dcs-buck-generic.lib
 VIN vin 0 {VIN}
 XU vin sw vs fb 0 DCSBUCK params: TONSEL=2 KTON=100n PFM=0 RHS=0.062 RLS=0.022
 + ILIMH=4.6 ILIML=4.4 VREF=0.6 TOFFMIN=80n

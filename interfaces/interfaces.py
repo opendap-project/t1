@@ -24,12 +24,16 @@ import re
 import sys
 import tomllib
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import hat_mount  # noqa: E402  (the T1 HAT mount, RFC 0025)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FACEPLATE = ROOT / "interfaces" / "faceplate"
 HOST = ROOT / "board" / "hardware" / "pinout" / "faceplate-host.toml"
 IFACE_SPEC = ROOT / "product" / "docs" / "specs" / "faceplate-interface.md"
 PINOUT_SPEC = ROOT / "board" / "docs" / "specs" / "pinout.md"
 FLEX_SPEC = ROOT / "faceplates" / "touch" / "docs" / "specs" / "faceplate-flex.md"
+HAT_SPEC = ROOT / "board" / "docs" / "specs" / "hat-flat-cable.md"
 GROUPS = ("Ground", "Display", "I2C", "SPI/DBI", "Touch", "Panel", "Interrupts", "Status LED", "Microphone",
           "Detect", "Spare GPIO", "Power", "Reserved")
 FIX = "python3 interfaces/interfaces.py render"
@@ -193,13 +197,19 @@ def identity_errors(model, text):
 # ---- commands ---------------------------------------------------------------------------------------------------
 
 
-def run(mode, root=ROOT):
-    model = load(root)
-    errors = data_errors(model)
-    for name, path, table in BLOCKS:
+def run(mode, root=ROOT, manifest=None):
+    """Render or check every interface; manifest: the libs part record (default: the release the board pins)."""
+    model, hat = load(root), hat_mount.load(root)
+    hat_errors = hat_mount.data_errors(hat)
+    errors = data_errors(model) + hat_errors + hat_mount.schema_errors(root)
+    errors += hat_mount.part_errors(hat, hat_mount.libs_manifest() if manifest is None else manifest)
+    blocks = [(n, p, lambda t=t: t(model)) for n, p, t in BLOCKS]
+    if not hat_errors:  # its tables need a whole contact map
+        blocks += [(n, HAT_SPEC, lambda t=t: t(hat)) for n, t in hat_mount.BLOCKS]
+    for name, path, table in blocks:
         path = root / path.relative_to(ROOT)
         text = path.read_text(encoding="utf-8")
-        new = replace_block(text, name, table(model))
+        new = replace_block(text, name, table())
         if new != text:
             if mode == "render":
                 path.write_text(new, encoding="utf-8")

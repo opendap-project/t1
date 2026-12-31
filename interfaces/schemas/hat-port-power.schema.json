@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/interfaces/schemas/hat-port-power.schema.json",
+  "title": "opendap.t1.hat-port-power/v1: the T1's power on the HAT port: what it sources and sinks, the parts that limit it and the mount's contact margin",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "interface",
+    "source",
+    "sink",
+    "limit",
+    "trip",
+    "contact"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opendap.t1.hat-port-power/v1"
+    },
+    "interface": {
+      "const": "hat-mount"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "voltage",
+        "levels",
+        "note"
+      ],
+      "properties": {
+        "voltage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "voltages",
+        "max_a",
+        "note"
+      ],
+      "properties": {
+        "voltages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "max_a": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limit": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "what",
+          "part",
+          "datasheet",
+          "value"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 1
+          },
+          "part": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+/[^/\\s]+$"
+          },
+          "datasheet": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+/datasheet$"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "trip": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "what",
+          "part",
+          "datasheet",
+          "max_a"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 1
+          },
+          "part": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+/[^/\\s]+$"
+          },
+          "datasheet": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+/[a-z0-9-]+/datasheet$"
+          },
+          "max_a": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "part",
+        "datasheet",
+        "source",
+        "rating_a",
+        "interface_rating_a",
+        "fault_ceiling_a"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+/[^/\\s]+$"
+        },
+        "datasheet": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+/datasheet$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rating_a": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "interface_rating_a": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fault_ceiling_a": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

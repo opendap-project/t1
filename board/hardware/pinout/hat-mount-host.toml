@@ -1,0 +1,18 @@
+# The main board's nets on the HAT mount (t1 interfaces/hat-mount, RFC 0025): one board net per interface line.
+# The generator (main-board/generator/blocks_usb.py, blk.hat-signals) reads the receptacle's contact map as the
+# interface's contacts with these nets; interfaces/interfaces.py checks that every line has one. A line not listed
+# (metal fitting, spare) has no net.
+
+schema = "opendap.t1.hat-mount-host/v1"
+interface = "hat-mount"
+
+[nets]
+VBUS = "HAT_5V"
+GND = "GND"
+CC = "HAT_CC"
+"SSTX+" = "HAT_SSTX_C_P"
+"SSTX−" = "HAT_SSTX_C_N"
+"SSRX+" = "HAT_USB3_SSRX_P"
+"SSRX−" = "HAT_USB3_SSRX_N"
+"D+" = "HAT_DP_C"
+"D−" = "HAT_DM_C"

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/interfaces/schemas/interface-contacts.schema.json",
+  "title": "opendap.interface-contacts/v1: the contacts of an interface the T1 owns: contact, line, group",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "interface",
+    "contact"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opendap.interface-contacts/v1"
+    },
+    "interface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contact": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contact",
+          "line",
+          "group"
+        ],
+        "properties": {
+          "contact": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identity_core": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

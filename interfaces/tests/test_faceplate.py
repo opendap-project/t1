@@ -15,7 +15,12 @@ import interfaces  # noqa: E402
 
 FILES = ("interfaces/faceplate/interface.toml", "interfaces/faceplate/contacts.toml",
          "board/hardware/pinout/faceplate-host.toml", "product/docs/specs/faceplate-interface.md",
-         "board/docs/specs/pinout.md", "faceplates/touch/docs/specs/faceplate-flex.md")
+         "board/docs/specs/pinout.md", "faceplates/touch/docs/specs/faceplate-flex.md",
+         # the HAT mount, which the same run checks (test_hat_mount.py)
+         "interfaces/hat-mount/interface.toml", "interfaces/hat-mount/contacts.toml", "interfaces/hat-mount/power.toml",
+         "board/hardware/pinout/hat-mount-host.toml", "board/docs/specs/hat-flat-cable.md",
+         *(f"interfaces/schemas/{n}.schema.json" for n in ("interface", "interface-contacts", "hat-mount-host",
+                                                            "hat-port-power")))
 
 
 class Tree:

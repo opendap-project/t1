@@ -4,9 +4,9 @@
 - **Version:** 1
 - **Decisions:** [RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md): HATs are USB only (hats `standard/` [interface v2](https://github.com/opendap-project/hats/blob/main/standard/docs/specs/interface-v2.md)) and the HAT connector is the pogo field on the device-side piece. The cable carries one USB port, with a DF40C-50 at each end.
 - **Requirements:** BRD-013 (this repository owns the flat cable), BRD-042 (nothing in the high-speed paths limits the link), BRD-049 (margin below every rating), BRD-055 (prototype fab processes), BRD-060 (constraints with limits); hats `standard/` HCS-004, HCS-023, HCS-027, HCS-028.
-- **Inputs:** hats `standard/` interface v2 §4, §5.1 and §9.2, [ADR 0004](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0004-pogo-part-and-field-geometry.md) (coupon); [ADR 0002](../adr/0002-hat-signals-leave-the-board-over-a-flat-cable.md); [BOM v1](bom.md) lines 65–69, 102; [PCB design constraints](pcb-design-constraints.md) PCB-I-01, PCB-I-02, PCB-I-14, PCB-R-06, PCB-P-20, PCB-P-21; libs `kicad/` [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); libs generator data `kicad/generator/parts/hirose/DF40C-50DS-0.4V(51).toml`; the Hirose DF40 catalog; the fab's *Stack-up for FPC* page (fetched 2026-10-24).
+- **Inputs:** hats `standard/` interface v2 §4 and §5.1; the T1 HAT mount ([`interfaces/hat-mount/`](../../../interfaces/hat-mount/): contact map, the T1's power on the port; [RFC 0025](https://github.com/opendap-project/rfcs/blob/main/text/0025-the-t1-hat-mount-as-a-t1-interface.md)); [ADR 0004](https://github.com/opendap-project/hats/blob/main/standard/docs/adr/0004-pogo-part-and-field-geometry.md) (coupon); [ADR 0002](../adr/0002-hat-signals-leave-the-board-over-a-flat-cable.md); [BOM v1](bom.md) lines 65–69, 102; [PCB design constraints](pcb-design-constraints.md) PCB-I-01, PCB-I-02, PCB-I-14, PCB-R-06, PCB-P-20, PCB-P-21; libs `kicad/` [`pcbway-flex`](https://github.com/opendap-project/libs/tree/main/kicad/design-rules/pcbway-flex); libs generator data `kicad/generator/parts/hirose/DF40C-50DS-0.4V(51).toml`; the Hirose DF40 catalog; the fab's *Stack-up for FPC* page (fetched 2026-10-24).
 - **Computation:** impedance, loss, coupling, the EMI-film comparison and the power sizing with tools' `odw stackup` (2D finite-element field solver, [method](https://github.com/opendap-project/tools/blob/main/electronics/pcb/stackup/docs/stackup-method.md)) on [`hardware/hat-flat-cable/stackup.toml`](../../hardware/hat-flat-cable/stackup.toml) (`check`, `loss`, `coupling`, `conductor`; 2026-12-22 and 2026-12-24); the film comparison on libs' standard 0.204 mm stack-up (`kicad/stackups/pcbway-flex-4l-0.204.toml`).
-- **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the case* = a value the case repository sets; this spec assumes a range and says so. Rule IDs `HFC-nn` carry their RFC 0010 quality level; an untagged item is Q1. Positions are DF40 contact numbers as in interface v2 §9.2.
+- **Conventions:** **UNVERIFIED** = no primary source checked. *Input from the case* = a value the case repository sets; this spec assumes a range and says so. Rule IDs `HFC-nn` carry their RFC 0010 quality level; an untagged item is Q1. Positions are DF40 contact numbers as in the T1 HAT mount's contact map ([`interfaces/hat-mount/`](../../../interfaces/hat-mount/), RFC 0025).
 
 ## Summary
 
@@ -44,13 +44,15 @@ This spec covers the cable: conductors, stack-up, geometry, stiffeners, bend, fa
 | Flatness under the connector | ≤ 0.02 mm at the connector's centre against its two ends | Catalog p. 16, item 4 |
 | Data rate | Not published by Hirose for the standard type (**UNVERIFIED**) | — |
 
-**Contact numbering (UNVERIFIED).** Interface v2 §9.2 numbers contacts 1, 3, 5 … on row A and 2, 4, 6 … on row B, 1 and 2 at the same end; which end is contact 1, and that receptacle contact *n* mates header contact *n*, are confirmed on Hirose's drawing for approval before the cable layout (interface v2 §11 item 5).
+**Contact numbering (UNVERIFIED).** The HAT mount's data numbers contacts 1, 3, 5 … on row A and 2, 4, 6 … on row B, 1 and 2 at the same end; which end is contact 1, and that receptacle contact *n* mates header contact *n*, are confirmed on Hirose's drawing for approval before the cable layout (§16 item 1).
 
 ## 3. Conductor map, end to end
 
 The cable joins position *n* at the board end to position *n* at the device-side end, for every *n*: the two headers are placed with contact 1 on the same cable edge, so every conductor runs straight and none crosses another outside the stiffened areas. A fold in the case changes which face a connector is on, never the map.
 
 Classes: **P** `VBUS` pour, **G** ground (L1 and L4 planes), **D90** 90 Ω pair, **LS** low-speed, **—** spare (pad only, no conductor), **MF** metal fitting.
+
+<!-- generated:hat-mount-contacts:start -->
 
 | Row A | Net | Class, cable layer | Row B | Net | Class, cable layer |
 |---|---|---|---|---|---|
@@ -66,7 +68,11 @@ Classes: **P** `VBUS` pour, **G** ground (L1 and L4 planes), **D90** 90 Ω pair,
 | 47 | spare | — | 48 | GND | G |
 | 49 | metal fitting | MF | 50 | metal fitting | MF |
 
-Count, as interface v2 §9.2: 42 conductors (`VBUS` 15, `GND` 15 + 5 pair grounds, 3 pairs, `CC`), 4 spare positions, 4 metal fittings. Spare positions get pads and no conductor; a later interface revision that uses them comes with a new cable revision.
+Count, from the interface data: 42 conductors (`VBUS` 15, `GND` 15 + 5 pair grounds, 3 pairs, `CC`), 4 spare positions, 4 metal fittings.
+
+<!-- generated:hat-mount-contacts:end -->
+
+Spare positions get pads and no conductor; a later interface revision that uses them comes with a new cable revision.
 
 ## 4. Stack-up
 
@@ -154,7 +160,7 @@ Sizing rule (BRD-049, as the interface's contacts): each conductor is rated at a
 ID HFC-14 is retired and not reused.
 
 - **At the connectors:** each power pad carries ≤ 0.3 A at the fault ceiling (the DF40 rating; 0.20 A, 67 %, at 3.0 A) and has at least one via to its pour, two where they fit (HFC-16 [Q0]). A 0.15 mm via with 15 µm plating (plating **UNVERIFIED** for the fab flex) rates about 0.75 A at 10 °C by the same equation.
-- **The T1's own limits** stay inside the ceiling: eFuse #A 1.981 A maximum out (44 %), TPS2121 IN2 2.95 A maximum in (66 %) (BOM lines 44, 45).
+- **The T1's own limits** stay inside the ceiling: eFuse #A 1.981 A maximum out (44 %), TPS2121 IN2 2.95 A maximum in (66 %) (§9.1).
 - **Neck-downs:** none along the body; a narrower route from the case changes the width (the fab's 18 µm inner-copper option [P13] would take `VBUS` to about 12 mm, at a new impedance computation).
 
 **Voltage drop** (round trip, `VBUS` and `GND` conductors plus both DF40 pairs at the catalog's 90 mΩ maximum per contact, 15 contacts per rail; copper at 20 °C):
@@ -167,6 +173,34 @@ ID HFC-14 is retired and not reused.
 | 100 mm | Fault ceiling, 4.5 A | 153 mV (3.1 %) | 108 mV |
 
 At the T1's 1.5 A offer the drop is half the continuous figure: 51 mV at 100 mm, so a sink HAT sees about 4.97 V from the T1's nominal 5.02 V at the board (5.1 V less the drops of eFuses #D and #A, [power tree](power-tree.md)), inside vSafe5V.
+
+### 9.1 The T1's power on the port
+
+The T1's capabilities on the HAT port and the parts that set them, from the HAT mount's [`power.toml`](../../../interfaces/hat-mount/power.toml) (RFC 0025).
+
+<!-- generated:hat-mount-power:start -->
+
+- **Source:** 5 V at Default and 1.5 A. 1.5 A while its main USB-C is not sourcing power: the two share one 5 V budget (board power tree §4.6). It does not source 3.0 A or voltages above 5 V.
+- **Sink:** vSafe5V only, up to 3.0 A. Its sink capabilities on the HAT port list vSafe5V alone. A source HAT offering higher PD voltages still charges the T1 at 5 V, up to 3.0 A within the T1's input limit.
+
+Why 5 V only: the HAT `VBUS` input path is rated for 5 V.
+
+| Part of the input path | Part | Limit | Datasheet |
+|---|---|---|---|
+| `VBUS` TVS, on the device-side piece | `texas-instruments/TVS0500DRVR` | 5 V stand-off, 7.5 V minimum breakdown | `texas-instruments/tvs0500drvr/datasheet` |
+| HAT port controller, `CC` pins | `onsemi/FUSB302B01MPX` | 6.0 V absolute maximum | `onsemi/fusb302bmpx/datasheet` |
+| Input mux, HAT input | `texas-instruments/TPS2121RUXR` | turns the HAT input off above 5.60–6.31 V | `texas-instruments/tps2121ruxr/datasheet` |
+
+Contact margin (BRD-049): DF40 0.3 A per contact (Hirose DF40 catalog 2020, p. 2, `hirose/df40c-50ds-dp-0-4v/datasheet`), 15 contacts per power rail.
+
+| Case | Current | Per contact | Of the rating | Limit |
+|---|---|---|---|---|
+| Interface rating, continuous | 3.0 A | 0.200 A | 67 % | ≤ 70 % |
+| Interface fault ceiling | 4.5 A | 0.300 A | 100 % | ≤ 100 % |
+| eFuse #A, `VBUS` out | 1.981 A | 0.132 A | 44 % | ≤ 70 % |
+| Input mux IN2, `VBUS` in | 2.95 A | 0.197 A | 66 % | ≤ 70 % |
+
+<!-- generated:hat-mount-power:end -->
 
 ## 10. Shielding
 
@@ -240,7 +274,7 @@ C2 and C3 also go into the end-to-end channel of hats `standard/` ADR 0004 (pogo
 
 ## 16. Open items
 
-1. DF40 contact numbering, and receptacle *n* mating header *n*: Hirose's drawing for approval (interface v2 §11 item 5).
+1. DF40 contact numbering, and receptacle *n* mating header *n*: Hirose's drawing for approval (the HAT mount's `numbering`, RFC 0025).
 2. Hirose's FPC-rigidity data for the header on an FPC (catalog p. 19); stiffener thickness and the retention force follow it.
 3. Fab DFM review: the L2 impedance with L3 voided as a custom request; the 20 µm adhesive under L1 in the 4-layer build (§4); DK and post-lamination thickness of the bonding sheet; loss tangent; reflow-capable stiffener adhesive; flex assembly of a 0.4 mm DF40 on a steel stiffener; coverlay openings; plating thickness in flex vias.
 4. The USB 3 Gen 1 channel budget through the full path, with the DF40 and the pogo field measured (C2, C3).

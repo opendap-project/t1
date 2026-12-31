@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opendap-project/t1/blob/main/interfaces/schemas/hat-mount-host.schema.json",
+  "title": "opendap.t1.hat-mount-host/v1: the main board's net for each line of the T1 HAT mount",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "interface",
+    "nets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opendap.t1.hat-mount-host/v1"
+    },
+    "interface": {
+      "const": "hat-mount"
+    },
+    "nets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Z0-9_]+$"
+      }
+    }
+  }
+}

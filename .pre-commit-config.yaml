@@ -116,11 +116,12 @@ repos:
         pass_filenames: false
         files: ^board/hardware/main-board/pcb/
       - id: faceplate-interface-current
-        name: faceplate interface data current (interfaces.py check, interfaces tests)
-        entry: sh -c 'python3 interfaces/interfaces.py check && python3 -m unittest discover -s interfaces/tests'
-        language: system
+        name: interface data current, faceplate and HAT mount (interfaces.py check, interfaces tests)
+        entry: sh -c 'python interfaces/interfaces.py check && python -m unittest discover -s interfaces/tests'
+        language: python
+        additional_dependencies: ["jsonschema==4.23.0"]
         pass_filenames: false
-        files: ^(interfaces/|board/hardware/pinout/faceplate-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/pinout\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/main-board/generator/blocks_faceplate\.py)
+        files: ^(interfaces/|board/hardware/pinout/(faceplate|hat-mount)-host\.toml|product/docs/specs/faceplate-interface\.md|board/docs/specs/(pinout|hat-flat-cable)\.md|faceplates/touch/docs/specs/faceplate-flex\.md|board/hardware/main-board/generator/blocks_(faceplate|usb)\.py)
       - id: board-blocks-current
         name: board block catalog current (render --check, tests)
         entry: sh -c 'python3 board/blocks/render.py --check && python3 -m unittest discover -s board/blocks/tests'

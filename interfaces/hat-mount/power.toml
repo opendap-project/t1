@@ -1,0 +1,63 @@
+# The T1's power on the HAT port (RFC 0025; formerly hats standard/ interface v2 §5.2, the T1 bullet, and the DF40
+# counts of §5.1). The HAT flat cable §9.1 is rendered from it (python3 interfaces/interfaces.py render | check).
+# Parts by library part key (<maker>/<MPN>) and the libs part record id of the datasheet each value comes from.
+
+schema = "opendap.t1.hat-port-power/v1"
+interface = "hat-mount"
+
+# What the T1 offers a sink HAT (board power tree §4.6).
+[source]
+voltage = "5 V"
+levels = ["Default", "1.5 A"]
+note = "1.5 A while its main USB-C is not sourcing power: the two share one 5 V budget (board power tree §4.6). It does not source 3.0 A or voltages above 5 V."
+
+# What the T1 takes from a source HAT (board power tree §4.6–§4.7).
+[sink]
+voltages = ["vSafe5V"]
+max_a = 3.0
+note = "Its sink capabilities on the HAT port list vSafe5V alone. A source HAT offering higher PD voltages still charges the T1 at 5 V, up to 3.0 A within the T1's input limit."
+
+# Why the T1 accepts 5 V only (board decision, 2026-10-25, RFC 0015): its HAT VBUS input path is rated for 5 V.
+[[limit]]
+what = "`VBUS` TVS, on the device-side piece"
+part = "texas-instruments/TVS0500DRVR"
+datasheet = "texas-instruments/tvs0500drvr/datasheet"
+value = "5 V stand-off, 7.5 V minimum breakdown"
+
+[[limit]]
+what = "HAT port controller, `CC` pins"
+part = "onsemi/FUSB302B01MPX"
+datasheet = "onsemi/fusb302bmpx/datasheet"
+value = "6.0 V absolute maximum"
+
+[[limit]]
+what = "Input mux, HAT input"
+part = "texas-instruments/TPS2121RUXR"
+datasheet = "texas-instruments/tps2121ruxr/datasheet"
+value = "turns the HAT input off above 5.60–6.31 V"
+
+# The T1's own trips on the port, against the interface's 3.0 A rating and 4.5 A fault ceiling (BRD-049).
+[[trip]]
+what = "eFuse #A, `VBUS` out"
+part = "texas-instruments/TPS259470ARPWR"
+datasheet = "texas-instruments/tps259470arpwr/datasheet"
+max_a = 1.981
+
+[[trip]]
+what = "Input mux IN2, `VBUS` in"
+part = "texas-instruments/TPS2121RUXR"
+datasheet = "texas-instruments/tps2121ruxr/datasheet"
+max_a = 2.95
+
+# The DF40 contact and its margin at the interface's ratings (hats standard/ interface v2 §5.1).
+# Margin rule (BRD-049): each contact at or below 70 % of its rating in continuous use, at or below 100 % at the
+# fault ceiling. The contacts per rail are counted from contacts.toml (VBUS, and the GND contacts that are not pair
+# grounds).
+[contact]
+name = "DF40"
+part = "hirose/DF40C-50DS-0.4V(51)"
+datasheet = "hirose/df40c-50ds-dp-0-4v/datasheet"
+source = "Hirose DF40 catalog 2020, p. 2"
+rating_a = 0.3
+interface_rating_a = 3.0
+fault_ceiling_a = 4.5

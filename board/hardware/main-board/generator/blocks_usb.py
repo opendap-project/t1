@@ -3,15 +3,25 @@ blk.hat-5v (#15) and blk.hat-signals (#19).
 
 Sources: BOM v1 lines 41, 44, 61-70, 91, 92, 102, 121; power tree v0 §2, §4.6, §4.7; pinout v1
 (USB balls, SARADC_VIN2/VIN3, expander P01-P03, P15-P17, USBC_INT_N, HAT_PD_INT_N); feature blocks
-records 9, 14-16, 19; hats standard/ interface v2 §9.2; RFC 0014, RFC 0015; RK3566 HDG 1.1 pp. 55-56;
+records 9, 14-16, 19; the T1 HAT mount (t1 interfaces/hat-mount/, RFC 0025); RFC 0014, RFC 0015; RK3566 HDG 1.1 pp. 55-56;
 the libs generator data (FUSB302BMPX, TPD8S300ARUKR, TPD4E05U06DQAR, TVS2200DRVR, TPS259470ARPWR,
 TPS62903RPJR)."""
 
 from __future__ import annotations
 
+import os
+import sys
+
 from blocks_audio import grp, ic_group, two_pin_box
 from draw import Flow, Group, corner_notes, ic, part, prow, side_collector, tp
 from sch import snap
+
+# The DF40C-50 receptacle's contacts: contact -> board net (None: metal fitting or spare), from the T1 HAT mount's
+# contact map (interfaces/hat-mount/) and the board's nets (hardware/pinout/hat-mount-host.toml), after their checks
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[os.pardir] * 4, "interfaces"))
+import hat_mount  # noqa: E402  (t1 interfaces/hat_mount.py)
+
+HAT_MOUNT = hat_mount.nets()
 
 
 def sheets(proj):
@@ -247,14 +257,9 @@ def draw_hat_5v(s, variants):
 
 def draw_hat_signals(s, variants):
     f = Flow(s)
-    pins = {"1": None, "2": None, "49": None, "50": None}
-    for n in range(3, 32, 2):
-        pins[str(n)] = "HAT_5V"
-    for n in range(4, 33, 2):
-        pins[str(n)] = "GND"
-    pins.update({"33": "GND", "34": "HAT_CC", "35": "HAT_SSTX_C_P", "36": None, "37": "HAT_SSTX_C_N", "38": None,
-                 "39": "GND", "40": None, "41": "HAT_USB3_SSRX_P", "42": "GND", "43": "HAT_USB3_SSRX_N",
-                 "44": "HAT_DP_C", "45": "GND", "46": "HAT_DM_C", "47": None, "48": "GND"})
+    # the order the symbol's pins were first listed in (fittings, power, then 33-48), which the drawing follows
+    order = [1, 2, 49, 50, *range(3, 32, 2), *range(4, 33, 2), *range(33, 49)]
+    pins = {str(n): HAT_MOUNT[n] for n in order}
     def receptacle():
         # the 15 VBUS contacts (odd, left) and the ground contacts on the right share one vertical
         # collector each, clear of the signal labels, with one symbol at its end (CRAFT-171)

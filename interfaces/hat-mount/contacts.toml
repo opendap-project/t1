@@ -1,0 +1,262 @@
+# The T1 HAT mount's contacts on the DF40C-50: contact, line and group (RFC 0025; formerly hats standard/ interface v2
+# §9.2). The HAT flat cable §3 table is rendered from it and the main board generator reads it through
+# board/hardware/pinout/hat-mount-host.toml (python3 interfaces/interfaces.py render | check).
+# Power ground: the 15 GND contacts on 4–32 face the 15 VBUS contacts; the other 5 are the pair grounds.
+
+schema = "opendap.interface-contacts/v1"
+interface = "hat-mount"
+
+[[contact]]
+contact = 1
+line = "metal fitting"
+group = "Fitting"
+
+[[contact]]
+contact = 2
+line = "metal fitting"
+group = "Fitting"
+
+[[contact]]
+contact = 3
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 4
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 5
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 6
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 7
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 8
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 9
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 10
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 11
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 12
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 13
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 14
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 15
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 16
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 17
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 18
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 19
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 20
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 21
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 22
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 23
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 24
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 25
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 26
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 27
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 28
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 29
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 30
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 31
+line = "VBUS"
+group = "Power"
+
+[[contact]]
+contact = 32
+line = "GND"
+group = "Ground"
+
+[[contact]]
+contact = 33
+line = "GND"
+group = "Ground"
+role = "pair ground"
+
+[[contact]]
+contact = 34
+line = "CC"
+group = "Low-speed"
+
+[[contact]]
+contact = 35
+line = "SSTX+"
+group = "Pair"
+
+[[contact]]
+contact = 36
+line = "spare"
+group = "Spare"
+
+[[contact]]
+contact = 37
+line = "SSTX−"
+group = "Pair"
+
+[[contact]]
+contact = 38
+line = "spare"
+group = "Spare"
+
+[[contact]]
+contact = 39
+line = "GND"
+group = "Ground"
+role = "pair ground"
+
+[[contact]]
+contact = 40
+line = "spare"
+group = "Spare"
+
+[[contact]]
+contact = 41
+line = "SSRX+"
+group = "Pair"
+
+[[contact]]
+contact = 42
+line = "GND"
+group = "Ground"
+role = "pair ground"
+
+[[contact]]
+contact = 43
+line = "SSRX−"
+group = "Pair"
+
+[[contact]]
+contact = 44
+line = "D+"
+group = "Pair"
+
+[[contact]]
+contact = 45
+line = "GND"
+group = "Ground"
+role = "pair ground"
+
+[[contact]]
+contact = 46
+line = "D−"
+group = "Pair"
+
+[[contact]]
+contact = 47
+line = "spare"
+group = "Spare"
+
+[[contact]]
+contact = 48
+line = "GND"
+group = "Ground"
+role = "pair ground"
+
+[[contact]]
+contact = 49
+line = "metal fitting"
+group = "Fitting"
+
+[[contact]]
+contact = 50
+line = "metal fitting"
+group = "Fitting"

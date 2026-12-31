@@ -52,7 +52,7 @@ Every sheet carries the block's notes (function, absent state, constraint IDs, A
 | 44 | `pwr-5v1.kicad_sch` | `blk.pwr-5v1` | TPS62903 5.1 V source, enabled by either port (OR of HAT5V_EN, USB_SRC_ON) |
 | 45 | `usb-vbus-out.kicad_sch` | `blk.usb-vbus-out` | eFuse #D (shared limiter) and eFuse #C (USB-C source), TPS259470A (RFC 0015) |
 | 46 | `usb-c.kicad_sch` | `blk.usb-c` | USB4105 receptacle, TVS2200, TPD8S300A, TPD4E05U06, FUSB302B, VBUSDET divider |
-| 47 | `hat-signals.kicad_sch` | `blk.hat-signals` | DF40C-50DS flat-cable receptacle (interface v2 §9.2), USB 3 TX AC coupling |
+| 47 | `hat-signals.kicad_sch` | `blk.hat-signals` | DF40C-50DS flat-cable receptacle (contact map: the T1 HAT mount, `interfaces/hat-mount/`), USB 3 TX AC coupling |
 | 48 | `hat-5v.kicad_sch` | `blk.hat-5v` | eFuse #A, FUSB302B01 (USB PD on the HAT port), VBUS discharge (RFC 0014) |
 | 49-51 | `radio/` | `blk.radio`, `-module`, `-power` | Murata Type 2EL by unit with its SDIO series positions; TPS22916C AVDD33, TPS62826 AVDD18, links #11, #12, SN74AXC1T45 PDn hold |
 | 52 | `antennas.kicad_sch` | `blk.antennas` | ANT0 and ANT1 paths with matching positions, U.FL, the 10 pF shared link (ADR 0018) |

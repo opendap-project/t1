@@ -61,7 +61,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
    - the distances to the microphones, the radio (its parts, its area, the antenna wall), the IMU and the amplifier;
    - the connection: springs on a tower of the module to two pads on bare back-side board, outside the analog audio area (AUDIO_ANALOG, x < −6.2 and y < −14, so no class-D output runs beside the headphone path), clear of the cable, otherwise a flex or wires;
    - the port's use.
-   Design for manufacturing (both scales) and the ingress target are tabulated per mount. Result: a side-firing module under the jacks, ported through the bottom wall, takes 2.1 cm³ and moves no part. Its springs reach two pads at x −5.05 to −1.05, y −36.3 to −34.8, beside the USB-C, from a tower up to z 2.45 (`cad/checks.md`).
+   Design for manufacturing (both scales) and the ingress target are tabulated per mount. Result: a side-firing module under the jacks, ported through the bottom wall, takes 2.1 cm³ and moves no part. Its springs reach the board's two 1.2 mm pads at (−4.30, −35.60) and (−1.80, −35.60), beside the USB-C (TP5501 and TP5502 moved there), from a tower that may rise to the board, so any spring length fits (`cad/checks.md`).
 5. **Determinism:** the STEP is stamped with a fixed time and product names.
 
 Results on the board export (board facts from t1 a269666):

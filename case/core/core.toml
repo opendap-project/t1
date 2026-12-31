@@ -174,5 +174,5 @@ dfm = [{ mount = "front", tooling_low = "slots machined or printed in the wall",
 # The speaker's contacts: springs from the module to two pads on the board's back, outside the analog audio area
 # (no class-D output beside the headphone path: AUDIO_ANALOG, x < -6.2 and y < -14, board floorplan). The pads lie on
 # bare board (no courtyard over them, no cable under them); a tower on the module carries the springs up to
-# `spring_reach_mm` from the board.
-contact = { pads = 2, pad_mm = 1.5, pitch_mm = 2.5, board_edge_mm = 0.5, keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }
+# `spring_reach_mm` from the board. With board_pads set, a home is checked against those pads only.
+contact = { pads = 2, pad_mm = 1.2, pitch_mm = 2.5, board_edge_mm = 0.5, board_pads = [[-4.3, -35.6], [-1.8, -35.6]], board_pads_source = "the board placement: TP5501, TP5502 moved there (1.2 mm pads, their courtyards clear of J4601 and D701)", keepout = [[-31.25, -47.5, -6.2, -14.0]], keepout_source = "board floorplan AUDIO_ANALOG rule area (x < -6.2, y < -14)", status = "provisional: pad size, pitch and edge distance" }

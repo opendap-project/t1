@@ -182,7 +182,7 @@ def chamber(spk, ax, sgn, st, things, w, cl, step=0.25):
 
 def contact_site(ss, st, things, mc, grid=0.5):
     """Where the module's springs meet the board: a window for the pads (their pitch along x or y) on bare board over
-    the module's footprint, `board_edge_mm` inside the board's outline, outside the keep-out areas, with a tower from the module's top to `clearance` below the
+    the module's footprint (or, with `board_pads` set, at those pads only), `board_edge_mm` inside the board's outline, outside the keep-out areas, with a tower from the module's top to `clearance` below the
     lowest thing over the window grown by `clearance`. The site whose springs are shortest, then nearest the module's
     centre. None when no window fits."""
     c = ss["contact"]
@@ -191,6 +191,13 @@ def contact_site(ss, st, things, mc, grid=0.5):
     long_ = pad + (n - 1) * pitch
     edge = c["board_edge_mm"]
     best = None
+    fixed = c.get("board_pads")
+    if fixed:
+        xs, ys = [q[0] for q in fixed], [q[1] for q in fixed]
+        win = [min(xs) - pad / 2, min(ys) - pad / 2, max(xs) + pad / 2, max(ys) + pad / 2]
+        if not (mc[0] <= win[0] and win[2] <= mc[3] and mc[1] <= win[1] and win[3] <= mc[4]):
+            return None
+        return _site(st, things, mc, win, cl, c["keepout"])
     for wx, wy in ((long_, pad), (pad, long_)):
         x = mc[0]
         while x + wx <= mc[3] + 1e-9:
@@ -217,6 +224,18 @@ def contact_site(ss, st, things, mc, grid=0.5):
                 y += grid
             x += grid
     return best[1] if best else None
+
+
+def _site(st, things, mc, win, cl, keepout):
+    if any(win[0] < k[2] and k[0] < win[2] and win[1] < k[3] and k[1] < win[3] for k in keepout):
+        return None
+    if any(_hit([win[0], win[1], mc[5], win[2], win[3], st["board_back"]], b) for _, b in things):
+        return None
+    g = [win[0] - cl, win[1] - cl, mc[5], win[2] + cl, win[3] + cl, st["board_back"]]
+    low = min([b[2] for _, b in things if _hit(g, b)] + [st["board_back"] + cl])
+    tower = max(mc[5], low - cl)
+    return {"window": [round(v, 3) for v in win], "tower_top": round(tower, 3),
+            "spring_mm": round(st["board_back"] - tower, 3)}
 
 
 def evaluate(core, p, facts, st=None, refused=None):
@@ -304,9 +323,9 @@ def conn(r):
     if not r["pads"]:
         return r["connection"]
     w = r["pads"]
-    return "%s: pads in x %.2f..%.2f, y %.2f..%.2f; tower to z %.2f, springs %.1f mm or longer" % (
-        r["connection"], w["window"][0], w["window"][2], w["window"][1], w["window"][3], w["tower_top"],
-        w["spring_mm"])
+    length = "any spring length" if w["spring_mm"] < 0.05 else "springs %.1f mm or longer" % w["spring_mm"]
+    return "%s: pads in x %.2f..%.2f, y %.2f..%.2f; tower up to z %.2f, %s" % (
+        r["connection"], w["window"][0], w["window"][2], w["window"][1], w["window"][3], w["tower_top"], length)
 
 
 def report(core, p, facts):

@@ -264,10 +264,19 @@ Hat-standard ADR 0004 requires a coupon (pogo field, DF40 flat cable, HAT pads: 
 | C1 | Fab impedance coupon on the cable panel, D90 | TDR | Within HFC-02 (± 10 %) | Q1 |
 | C2 | The production cable at 100 mm with both DF40 headers, mated to fixture boards carrying DF40C-50DS receptacles and coaxial launches, plus a 2×-thru fixture for de-embedding (IEEE P370 style) | TDR mated; SDD21, SDD11, NEXT and FEXT to 10 GHz between the three pairs | TDR within ± 15 % across the connector region and ± 10 % on the cable; SDD21 against §7; crosstalk recorded against the USB 3 Gen 1 budget (**UNVERIFIED** until derived) | Q1 |
 | C3 | The same at 40 mm | As C2 | As C2 | Q1 |
-| C4 | C2 folded at the 4.2 mm and 2.8 mm radii, held as in the case | TDR across the fold; SDD21 | Change within the ± 10 % band | Q1 |
+| C4 | C2 folded at the 4.2 mm and 2.8 mm radii, held as in the case, on the mandrel jig below | TDR across the fold; SDD21 | Change within the ± 10 % band | Q1 |
 | C5 | C2 under current: `VBUS` and `GND` at 4.5 A, then 3.0 A, in still air at 25 °C | Temperature rise of the body and at each DF40 (thermocouple or IR), four-wire drop | ≤ 10 °C at 4.5 A on the body; drop ≤ §9 figures | Q0 |
 | C6 | C2 with EMI film on both coverlays (only if Q2 pre-compliance asks for it) | As C2 | Impedance unchanged within ± 3 % | Q2 |
 | C7 | DF40 mating cycles on C2: 30 cycles (the catalog rating), contact resistance every 5 cycles | Four-wire per power position | ≤ 90 mΩ per contact (catalog p. 5) | Q1 |
+
+C4's jig is dimensioned data, [`board/verification/hat-flat-cable/c4-jig.toml`](../../verification/hat-flat-cable/c4-jig.toml), checked against the cable's plan by its tests. There is one setup per radius. Each setup is a block as thick as the mandrel's diameter, with a full-radius end. The cable wraps that end with L4 against it, so each leg lies flat on one face, and both headers face outward to mate with the C2 fixture boards.
+
+| Radius | Inside arc | Block (thickness × length × width) | Clamps, from the J201 end | Stiffener relief |
+|---|---|---|---|---|
+| 4.2 mm (HFC-25) | 13.19 mm | 8.4 × 53.0 × 30.0 mm | 31.4–41.4 mm and 58.6–68.6 mm | 0.3 mm deep, 12.0 mm from each end |
+| 2.8 mm (HFC-24) | 8.80 mm | 5.6 × 54.0 × 30.0 mm | 33.6–43.6 mm and 56.4–66.4 mm | 0.3 mm deep, 12.0 mm from each end |
+
+The arc is centred on the bend line at 50 mm and lies inside the bend zone. The clamps press only the plain body, at least 1.0 mm clear of the bend zone, the stiffeners and the header areas (HFC-26). The headers facing outward follow the §15 assumption.
 
 Every cable is also tested as [product ADR 0008](../../../product/docs/adr/0008-flex-test-for-prototypes-and-first-runs.md) decides: the fab's flying-probe net test of every net, then at incoming inspection a continuity and isolation check of every net, mated to the C2 fixture boards and folded at the design radius.
 
@@ -334,7 +343,7 @@ The coupon members, as drawn:
 | C2 cable | `hardware/hat-flat-cable/`, the production cable | Drawn |
 | C3 | `hardware/hat-flat-cable-c3/`: the cable's generator on a `cable.toml` that extends the cable's, 40 mm, no fold (measured flat) | Drawn |
 | C2, C3 fixture boards and 2×-thru | A rigid board with one DF40C-50DS and coaxial launches; the 2×-thru of its launch halves | Not drawn: waits for a 10 GHz coaxial launch in libs |
-| C4 | C2 held on mandrels of 4.2 mm and 2.8 mm radius: a jig, not a board | Not drawn |
+| C4 | C2 held on mandrels of 4.2 mm and 2.8 mm radius: a jig, not a board (§14) | Dimensioned: `board/verification/hat-flat-cable/c4-jig.toml`; no 3D model yet |
 
 ## 20. Sources
 

@@ -1,0 +1,60 @@
+# Coupon C4 of the T1 HAT flat cable (board/docs/specs/hat-flat-cable.md §14): the C2 cable folded once, 180
+# degrees, on a mandrel of the design radius (HFC-25, 4.2 mm) and on one of the absolute minimum (HFC-24, 2.8 mm),
+# held as in the case, for TDR across the fold and SDD21. A jig, not a board: its dimensioned data, checked against
+# the cable's plan by board/hardware/hat-flat-cable/pcb/tests/test_c4_jig.py. Lengths in millimetres, measured
+# along the cable from the J201 end (the cable's y), the frame of hardware/hat-flat-cable/.
+#
+# Each setup is one block: a plate as thick as the mandrel's diameter whose end is a full radius, the mandrel. The
+# cable wraps its round end with the coverlay of L4 against it, so each leg lies flat on one face of the block and
+# both headers (on L1) face outward, where the C2 fixture boards mate them; the block takes their mating force.
+# The block is relieved under each stiffener so a leg lies flat from the fold to its stiffener. One clamp bar per
+# leg presses the plain body against the block, clear of the bend zone, the stiffeners and the headers' areas by
+# HFC-26's 1.0 mm. A 3D model can follow from these figures.
+
+[cable]
+length_mm = 100.0                 # the C2 cable (cable.toml [body])
+width_mm = 22.7
+fold_at_mm = 50.0                 # the cable's bend line (cable.toml [[fold]], layer Bend.Lines)
+header_face = "outside"           # L1, the headers' face, on the outside of the fold: in the case the body end's
+                                  # header faces the board and the device-side end's faces the device-side piece,
+                                  # away from each other (spec §1, §15; ASSUMPTION until the case gives the route)
+
+[[setup]]
+mandrel_radius_mm = 4.2           # inside radius of the fold (HFC-25, design)
+arc_mm = 13.19                 # the inside arc, pi * r, centred on the bend line; inside BEND1 (13.19 mm)
+[setup.block]
+thickness_mm = 8.4             # the mandrel's diameter: the legs lie on its two faces
+length_mm = 53.0                 # from the round end, past each leg's end (43.4 mm flat run) by about 5 mm
+width_mm = 30.0                   # the cable's 22.7 mm and 3.65 mm either side
+relief_depth_mm = 0.3             # under each stiffener (0.2 mm steel, cable.toml [stiffener])
+relief_from_end_mm = 12.0         # the stiffener's 10.89 mm from each cable end, and 1.1 mm more
+[[setup.clamp]]
+leg = "J201"
+from_mm = 31.4
+to_mm = 41.4                   # 2.0 mm clear of the bend zone, which starts at 43.4
+width_mm = 30.0
+[[setup.clamp]]
+leg = "J301"
+from_mm = 58.6
+to_mm = 68.6                   # 2.0 mm clear of the bend zone, which ends at 56.6
+width_mm = 30.0
+
+[[setup]]
+mandrel_radius_mm = 2.8           # inside radius of the fold (HFC-24, absolute minimum)
+arc_mm = 8.8                 # the inside arc, pi * r, centred on the bend line; inside BEND1 (13.19 mm)
+[setup.block]
+thickness_mm = 5.6             # the mandrel's diameter: the legs lie on its two faces
+length_mm = 54.0                 # from the round end, past each leg's end (45.6 mm flat run) by about 5 mm
+width_mm = 30.0                   # the cable's 22.7 mm and 3.65 mm either side
+relief_depth_mm = 0.3             # under each stiffener (0.2 mm steel, cable.toml [stiffener])
+relief_from_end_mm = 12.0         # the stiffener's 10.89 mm from each cable end, and 1.1 mm more
+[[setup.clamp]]
+leg = "J201"
+from_mm = 33.6
+to_mm = 43.6                   # 2.0 mm clear of the bend zone, which starts at 45.6
+width_mm = 30.0
+[[setup.clamp]]
+leg = "J301"
+from_mm = 56.4
+to_mm = 66.4                   # 2.0 mm clear of the bend zone, which ends at 54.4
+width_mm = 30.0

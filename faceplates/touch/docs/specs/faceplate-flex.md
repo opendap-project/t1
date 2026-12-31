@@ -135,9 +135,9 @@ Every ground contact is connected (interface §3); reserved contacts get a pad a
 | 36 | FP_DET# | used | Faceplate `GND`, ≤ 100 Ω (interface §2.1) | short to the plane |
 | 37, 38 | GPIO0, GPIO1 | not used | — | pad only |
 | 39 | GND | used | L2 plane | via |
-| 40 | MIC_1V8 | used | Microphone VDD; privacy LED (BOM line 80) and its resistor, so the LED cannot light without microphone power (BRD-027) | supply |
+| 40 | MIC_1V8 | used | Microphone VDD; gate of the privacy LED's DMG1012T switch (BOM line 80), so the LED cannot light without microphone power (BRD-027) | supply |
 | 41 | FP_1V8 | used | FH12-20S contact 7 (IOVCC); SN74AXC1T45 VCCB | supply |
-| 42, 43 | FP_3V3 | used | FH12-6S contact 6 (CTP VDD, GT911); identity controller; VEML6030; SN74AXC1T45 VCCA | supply, both contacts joined on the flex |
+| 42, 43 | FP_3V3 | used | FH12-6S contact 6 (CTP VDD, GT911); identity controller; VEML6030; SN74AXC1T45 VCCA; privacy LED anode through 680 Ω | supply, both contacts joined on the flex |
 | 44 | FP_VCI | used | FH12-20S contact 6 (VCI) | supply |
 | 45 | BL_LEDK | used | FH12-20S contact 2 (LEDK) | backlight |
 | 46 | BL_LEDA | used | FH12-20S contact 4 (LEDA) | backlight |
@@ -147,8 +147,11 @@ Count: 32 contacts used, as interface §7.5 lists for the touch faceplate (DSI l
 
 - **FH12-20S, other contacts** (display spec p. 5): `GND` 10, 13, 16, 19, 20 to the L2 plane; NC 1, 3, 5, 8, 11, 12 left unconnected.
 - **FH12-6S contact 5** (`GND`) to the L2 plane.
-- **Reset translator.** One SN74AXC1T45 (BOM line 96), for `LCD_RST#`; the panel tail has no TE pin (BOM line 81), so contact 27 stays unconnected.
-- **Microphone channel select** and the microphone's other pins follow its datasheet and the board's PDM channel plan (not transcribed here, **UNVERIFIED**).
+- **Reset translator.** One SN74AXC1T45 (BOM line 96), for `LCD_RST#`; the panel tail has no TE pin (BOM line 81), so contact 27 stays unconnected. DIR to VCCA (FP_3V3): A (`LCD_RST#`, 3.3 V side) drives B (FP_1V8 side) to FH12-20S contact 9 (SN74AXC1T45 Table 7-1).
+- **Ambient light sensor.** VEML6030 ADDR to `GND`: I2C address 0x10 (VEML6030 datasheet 84366 p. 9); 100 nF at VDD.
+- **Microphone.** IM73D122 LR to `GND`, as the board's ambient microphone (data on the falling clock edge, IM73D122 datasheet v1.00 Table 8); 1 µF and 100 nF at VDD (Table 5 note 4, §3.5).
+- **Privacy LED.** A red LED cannot light from 1.8 V (19-217/R6C VF 1.70 to 2.20 V at 5 mA, DSE-0014128 Rev. 3 p. 3), so its anode comes from FP_3V3 through 680 Ω (about 2 mA) and a DMG1012T switches its cathode, gate on MIC_1V8 (BOM line 80): the LED lights only while the microphone is powered (BRD-027).
+- **Decoupling** stays within interface §2.2: FP_3V3 300 nF in all (≤ 10 µF), FP_1V8 200 nF, FP_VCI 1.1 µF, MIC_1V8 1.1 µF (each ≤ 4.7 µF).
 - **Identity controller:** part not chosen yet (interface BC7); its pins are placeholders: VDD from FP_3V3, I2C, HID_INT#, `GND`, and its programming pads.
 - **FH12 orientation.** Both FH12 are bottom-contact: the module tail's conductors face the faceplate flex (FH12 catalog p. 3). Contact 1's position on each connector and the tail's insertion side are checked on the Hirose drawing and the Focus master drawing (**UNVERIFIED**).
 

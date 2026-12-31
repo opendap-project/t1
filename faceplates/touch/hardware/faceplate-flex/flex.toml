@@ -18,3 +18,31 @@ entry_cite = "FH35C catalog p. 3 (detail a: FPC from the fitting side; top view:
 # tail then meets contact n of the board (pcb/tests/test_mating.py). The other face would meet contact 52 - n.
 contacts_face = "display"
 face_cite = "FH35C catalog p. 1, feature 1 (top and bottom contact); libs numbering UNVERIFIED (BOM open question 57)"
+
+[nets]
+# The net each used interface line takes on the flex (spec §4; line names: interfaces/faceplate/contacts.toml). A
+# line not listed has no conductor: its tail pad carries a no-connect (reserved, or not used by this faceplate).
+"GND" = "GND"
+"I2C_SCL" = "I2C_SCL"
+"I2C_SDA" = "I2C_SDA"
+"DSI_D0+" = "DSI_D0_P"
+"DSI_D0−" = "DSI_D0_N"
+"DSI_CLK+" = "DSI_CLK_P"
+"DSI_CLK−" = "DSI_CLK_N"
+"TP_INT" = "TP_INT"
+"TP_RST#" = "TP_RST_N"
+"LCD_RST#" = "LCD_RST_N"
+"HID_INT#" = "HID_INT_N"
+"ALS_INT#" = "ALS_INT_N"
+"LED_R" = "LED_R"
+"LED_G" = "LED_G"
+"LED_B" = "LED_B"
+"PDM_CLK" = "PDM_CLK"
+"PDM_DATA" = "PDM_DATA"
+"FP_DET#" = "GND"            # interface §2.1: ground on the faceplate, <= 100 ohm; spec §4: short to the plane
+"MIC_1V8" = "MIC_1V8"
+"FP_1V8" = "FP_1V8"
+"FP_3V3" = "FP_3V3"
+"FP_VCI" = "FP_VCI"
+"BL_LEDK" = "BL_LEDK"
+"BL_LEDA" = "BL_LEDA"

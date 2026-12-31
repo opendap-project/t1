@@ -1,0 +1,20 @@
+# The touch faceplate flex's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the plugin,
+# generator/flex.py, which draws the tail, the display connectors and the faceplate's parts from flex.toml and the
+# faceplate interface's contact map.
+#   odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "generator/flex.py"
+
+[project]
+name = "faceplate-flex"
+namespace = "5b1e8c4a-7d29-4f36-9a0b-2c8e6f13d7a4"   # every uuid of the project derives from it
+date = "2026-12-31"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power", "Connector", "Device", "Transistor_FET"]
+local = "Faceplate_Touch"
+local_symbols = "../lib/symbols/Faceplate_Touch.kicad_sym"
+fp_stock = ["Capacitor_SMD", "Resistor_SMD", "LED_SMD", "Package_TO_SOT_SMD"]

@@ -6,7 +6,7 @@ name: board
 version: v0.3.0
 interfaces:
   - name: faceplate
-    version: "2"
+    version: "3"
   - name: hat-mount
     version: "1"
 files:

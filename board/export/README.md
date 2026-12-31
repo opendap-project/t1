@@ -24,4 +24,4 @@ python3 board/hardware/main-board/pcb/export.py --step     # also the STEP (kica
 python3 board/hardware/main-board/pcb/export.py --check    # exit 1 when the facts are not what the board file gives
 ```
 
-The export is regenerated at tagged board states, not on every routing commit. The facts are byte-stable; the STEP is not (kicad-cli orders its colour entities differently from one run to the next, with the same geometry), which is why `--check` compares the facts. `--version` sets the release tag in `component.yaml`; without it the committed tag is kept.
+The facts follow every commit of the board file: a pre-commit hook runs `export.py --check`, and a board commit regenerates them (`export.py`). The STEP is regenerated only at tagged board states, so between tags it can lag the facts. The facts are byte-stable; the STEP is not (kicad-cli orders its colour entities differently from one run to the next, with the same geometry), which is why `--check` compares the facts. `--version` sets the release tag in `component.yaml`; without it the committed tag is kept.

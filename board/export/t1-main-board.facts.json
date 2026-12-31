@@ -75,13 +75,13 @@
     -33.6
    ],
    "box": [
-    26.905,
+    26.955,
     -35.795,
-    28.995,
+    28.945,
     -31.405
    ],
    "edges": {
-    "right": 0.555
+    "right": 0.605
    },
    "mpn": "GRM31CR71C226ME15L",
    "ref": "C2818",
@@ -98,13 +98,13 @@
     -38.45
    ],
    "box": [
-    26.705,
+    26.755,
     -40.645,
-    28.795,
+    28.745,
     -36.255
    ],
    "edges": {
-    "right": 0.755
+    "right": 0.805
    },
    "mpn": "GRM31CR71C226ME15L",
    "ref": "C2819",
@@ -121,13 +121,13 @@
     -7.7
    ],
    "box": [
-    -28.775,
-    -9.295,
-    -27.025,
-    -6.105
+    -28.675,
+    -9.045,
+    -27.125,
+    -6.355
    ],
    "edges": {
-    "left": 0.775
+    "left": 0.875
    },
    "mpn": "GRM219R61C226ME15L",
    "ref": "C2912",
@@ -144,13 +144,13 @@
     -9.3
    ],
    "box": [
-    -29.195,
-    -10.175,
-    -26.005,
-    -8.425
+    -28.945,
+    -10.075,
+    -26.255,
+    -8.525
    ],
    "edges": {
-    "left": 0.355
+    "left": 0.605
    },
    "mpn": "GRM219R61C226ME15L",
    "ref": "C2919",
@@ -833,10 +833,10 @@
     42.6
    ],
    "box": [
-    -1.725,
-    41.975,
-    1.025,
-    43.225
+    -1.575,
+    42.055,
+    0.875,
+    43.145
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -883,10 +883,10 @@
     40.9
    ],
    "box": [
-    3.375,
-    39.525,
-    4.625,
-    42.275
+    3.455,
+    39.675,
+    4.545,
+    42.125
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -908,10 +908,10 @@
     40.9
    ],
    "box": [
-    2.075,
-    39.525,
-    3.325,
-    42.275
+    2.155,
+    39.675,
+    3.245,
+    42.125
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -933,10 +933,10 @@
     22.65
    ],
    "box": [
-    -11.875,
-    22.025,
-    -9.125,
-    23.275
+    -11.725,
+    22.105,
+    -9.275,
+    23.195
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -958,10 +958,10 @@
     22.05
    ],
    "box": [
-    -11.775,
-    21.425,
-    -9.025,
-    22.675
+    -11.625,
+    21.505,
+    -9.175,
+    22.595
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -983,10 +983,10 @@
     22.65
    ],
    "box": [
-    -14.675,
-    22.025,
-    -11.925,
-    23.275
+    -14.525,
+    22.105,
+    -12.075,
+    23.195
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1008,10 +1008,10 @@
     29.35
    ],
    "box": [
-    -14.525,
-    28.725,
-    -11.775,
-    29.975
+    -14.375,
+    28.805,
+    -11.925,
+    29.895
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1033,10 +1033,10 @@
     29.3
    ],
    "box": [
-    -0.725,
-    28.675,
-    2.025,
-    29.925
+    -0.575,
+    28.755,
+    1.875,
+    29.845
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1058,10 +1058,10 @@
     27.25
    ],
    "box": [
-    1.875,
-    26.625,
-    4.625,
-    27.875
+    2.025,
+    26.705,
+    4.475,
+    27.795
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1083,10 +1083,10 @@
     25.95
    ],
    "box": [
-    1.875,
-    25.325,
-    4.625,
-    26.575
+    2.025,
+    25.405,
+    4.475,
+    26.495
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1108,10 +1108,10 @@
     25.85
    ],
    "box": [
-    5.875,
-    25.225,
-    8.625,
-    26.475
+    6.025,
+    25.305,
+    8.475,
+    26.395
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1133,10 +1133,10 @@
     24.55
    ],
    "box": [
-    5.875,
-    23.925,
-    8.625,
-    25.175
+    6.025,
+    24.005,
+    8.475,
+    25.095
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1264,7 +1264,7 @@
     22.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -1289,7 +1289,7 @@
     22.995
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -1308,10 +1308,10 @@
     25.35
    ],
    "box": [
-    -8.875,
-    23.975,
-    -7.625,
-    26.725
+    -8.795,
+    24.125,
+    -7.705,
+    26.575
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1333,10 +1333,10 @@
     24.35
    ],
    "box": [
-    -10.525,
-    22.975,
-    -9.275,
-    25.725
+    -10.445,
+    23.125,
+    -9.355,
+    25.575
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1358,10 +1358,10 @@
     28.45
    ],
    "box": [
-    -9.175,
-    27.075,
-    -7.925,
-    29.825
+    -9.095,
+    27.225,
+    -8.005,
+    29.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1383,10 +1383,10 @@
     28.45
    ],
    "box": [
-    -2.375,
-    27.075,
-    -1.125,
-    29.825
+    -2.295,
+    27.225,
+    -1.205,
+    29.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1408,10 +1408,10 @@
     21.55
    ],
    "box": [
-    -8.275,
-    20.925,
-    -5.525,
-    22.175
+    -8.125,
+    21.005,
+    -5.675,
+    22.095
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1433,10 +1433,10 @@
     21.55
    ],
    "box": [
-    -4.975,
-    20.175,
-    -3.725,
-    22.925
+    -4.895,
+    20.325,
+    -3.805,
+    22.775
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1808,10 +1808,10 @@
     27.45
    ],
    "box": [
-    23.025,
-    26.825,
-    25.775,
-    28.075
+    23.175,
+    26.905,
+    25.625,
+    27.995
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1839,7 +1839,7 @@
     29.995
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -1858,10 +1858,10 @@
     27.45
    ],
    "box": [
-    21.425,
-    26.075,
-    22.675,
-    28.825
+    21.505,
+    26.225,
+    22.595,
+    28.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -1889,7 +1889,7 @@
     30.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -1914,7 +1914,7 @@
     26.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -1983,10 +1983,10 @@
     23.9
    ],
    "box": [
-    15.375,
-    23.275,
-    18.125,
-    24.525
+    15.525,
+    23.355,
+    17.975,
+    24.445
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -2004,14 +2004,14 @@
   },
   {
    "at": [
-    4.3,
-    13.9
+    3.35,
+    5.2
    ],
    "box": [
-    3.345,
-    13.395,
-    5.255,
-    14.405
+    2.395,
+    4.695,
+    4.305,
+    5.705
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2029,14 +2029,14 @@
   },
   {
    "at": [
-    9.25,
-    11.7
+    8.85,
+    10.65
    ],
    "box": [
-    8.745,
-    10.745,
-    9.755,
-    12.655
+    8.345,
+    9.695,
+    9.355,
+    11.605
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2064,7 +2064,7 @@
     21.595
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -2079,14 +2079,14 @@
   },
   {
    "at": [
-    -18.7,
-    19.3
+    -5.5,
+    12.05
    ],
    "box": [
-    -19.205,
-    18.345,
-    -18.195,
-    20.255
+    -6.005,
+    11.095,
+    -4.995,
+    13.005
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2104,14 +2104,14 @@
   },
   {
    "at": [
-    5.5,
-    17.75
+    -5.75,
+    19.8
    ],
    "box": [
-    4.545,
-    17.245,
-    6.455,
-    18.255
+    -6.255,
+    18.845,
+    -5.245,
+    20.755
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2119,7 +2119,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R71H102KA01D",
    "ref": "C1305",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1 nF",
    "z": [
@@ -2129,14 +2129,14 @@
   },
   {
    "at": [
-    8.1,
-    8.0
+    9.65,
+    1.0
    ],
    "box": [
-    7.595,
-    7.045,
-    8.605,
-    8.955
+    9.145,
+    0.045,
+    10.155,
+    1.955
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2154,14 +2154,14 @@
   },
   {
    "at": [
-    5.5,
-    0.75
+    14.3,
+    0.55
    ],
    "box": [
-    4.545,
-    0.245,
-    6.455,
-    1.255
+    13.345,
+    0.045,
+    15.255,
+    1.055
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2189,7 +2189,7 @@
     -2.705
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -2204,14 +2204,14 @@
   },
   {
    "at": [
-    0.3,
-    5.8
+    -1.6,
+    11.6
    ],
    "box": [
-    -0.205,
-    4.845,
-    0.805,
-    6.755
+    -2.555,
+    11.095,
+    -0.645,
+    12.105
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2219,7 +2219,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1309",
-   "rotation": -90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "4.7 \u00b5F",
    "z": [
@@ -2229,14 +2229,14 @@
   },
   {
    "at": [
-    1.0,
-    7.7
+    -0.3,
+    13.15
    ],
    "box": [
-    0.045,
-    7.195,
-    1.955,
-    8.205
+    -0.805,
+    12.195,
+    0.205,
+    14.105
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2244,7 +2244,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1310",
-   "rotation": 180.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "4.7 \u00b5F",
    "z": [
@@ -2254,14 +2254,14 @@
   },
   {
    "at": [
-    0.3,
-    4.15
+    -2.9,
+    14.55
    ],
    "box": [
-    -1.075,
-    3.525,
-    1.675,
-    4.775
+    -3.445,
+    13.325,
+    -2.355,
+    15.775
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -2269,31 +2269,6 @@
    "height_source": "3D model",
    "mpn": "GRM188R60J226MEA0D",
    "ref": "C1311",
-   "rotation": 180.0,
-   "side": "front",
-   "value": "22 \u00b5F",
-   "z": [
-    0.0,
-    0.8
-   ]
-  },
-  {
-   "at": [
-    3.1,
-    10.2
-   ],
-   "box": [
-    2.475,
-    8.825,
-    3.725,
-    11.575
-   ],
-   "edges": {},
-   "footprint": "T1_Main_Board:C_0603_1608Metric",
-   "height": 0.8,
-   "height_source": "3D model",
-   "mpn": "GRM188R60J226MEA0D",
-   "ref": "C1312",
    "rotation": 90.0,
    "side": "front",
    "value": "22 \u00b5F",
@@ -2304,22 +2279,22 @@
   },
   {
    "at": [
-    3.0,
-    4.6
+    -2.95,
+    16.35
    ],
    "box": [
-    2.375,
-    3.225,
-    3.625,
-    5.975
+    -4.175,
+    15.805,
+    -1.725,
+    16.895
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
    "height": 0.8,
    "height_source": "3D model",
    "mpn": "GRM188R60J226MEA0D",
-   "ref": "C1313",
-   "rotation": -90.0,
+   "ref": "C1312",
+   "rotation": 0.0,
    "side": "front",
    "value": "22 \u00b5F",
    "z": [
@@ -2329,17 +2304,42 @@
   },
   {
    "at": [
-    -2.25,
+    -4.0,
+    14.55
+   ],
+   "box": [
+    -4.545,
+    13.325,
+    -3.455,
+    15.775
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0603_1608Metric",
+   "height": 0.8,
+   "height_source": "3D model",
+   "mpn": "GRM188R60J226MEA0D",
+   "ref": "C1313",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "22 \u00b5F",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.25,
     9.0
    ],
    "box": [
-    -2.995,
+    1.505,
     8.605,
-    -1.505,
+    2.995,
     9.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -2354,14 +2354,14 @@
   },
   {
    "at": [
-    -0.3,
-    10.3
+    1.6,
+    10.95
    ],
    "box": [
-    -0.805,
-    9.345,
-    0.205,
-    11.255
+    0.645,
+    10.445,
+    2.555,
+    11.455
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2369,6 +2369,31 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1315",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "4.7 \u00b5F",
+   "z": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "at": [
+    0.05,
+    10.95
+   ],
+   "box": [
+    -0.455,
+    9.995,
+    0.555,
+    11.905
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0402_1005Metric",
+   "height": 0.5,
+   "height_source": "3D model",
+   "mpn": "GRM155R60J475ME47D",
+   "ref": "C1316",
    "rotation": 90.0,
    "side": "front",
    "value": "4.7 \u00b5F",
@@ -2379,39 +2404,14 @@
   },
   {
    "at": [
-    0.8,
-    9.7
+    -0.4,
+    9.4
    ],
    "box": [
-    0.295,
-    8.745,
-    1.305,
-    10.655
-   ],
-   "edges": {},
-   "footprint": "T1_Main_Board:C_0402_1005Metric",
-   "height": 0.5,
-   "height_source": "3D model",
-   "mpn": "GRM155R60J475ME47D",
-   "ref": "C1316",
-   "rotation": -90.0,
-   "side": "front",
-   "value": "4.7 \u00b5F",
-   "z": [
-    0.0,
-    0.5
-   ]
-  },
-  {
-   "at": [
-    1.9,
-    9.8
-   ],
-   "box": [
-    1.395,
-    8.845,
-    2.405,
-    10.755
+    -1.355,
+    8.895,
+    0.555,
+    9.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2419,7 +2419,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1317",
-   "rotation": -90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "4.7 \u00b5F",
    "z": [
@@ -2429,14 +2429,14 @@
   },
   {
    "at": [
-    -3.4,
-    13.35
+    -0.65,
+    8.3
    ],
    "box": [
-    -4.775,
-    12.725,
-    -2.025,
-    13.975
+    -1.875,
+    7.755,
+    0.575,
+    8.845
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -2444,7 +2444,7 @@
    "height_source": "3D model",
    "mpn": "GRM188R60J226MEA0D",
    "ref": "C1318",
-   "rotation": 180.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "22 \u00b5F",
    "z": [
@@ -2454,22 +2454,22 @@
   },
   {
    "at": [
-    -1.6,
-    10.95
+    1.0,
+    8.4
    ],
    "box": [
-    -2.345,
-    10.555,
-    -0.855,
-    11.345
+    0.605,
+    7.655,
+    1.395,
+    9.145
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1319",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -2479,14 +2479,14 @@
   },
   {
    "at": [
-    -1.65,
-    11.9
+    2.25,
+    6.4
    ],
    "box": [
-    -2.605,
-    11.395,
-    -0.695,
-    12.405
+    1.295,
+    5.895,
+    3.205,
+    6.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2504,14 +2504,14 @@
   },
   {
    "at": [
-    -0.6,
-    14.2
+    4.65,
+    7.0
    ],
    "box": [
-    -1.975,
-    13.575,
-    0.775,
-    14.825
+    4.105,
+    5.775,
+    5.195,
+    8.225
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -2519,7 +2519,7 @@
    "height_source": "3D model",
    "mpn": "GRM188R60J226MEA0D",
    "ref": "C1321",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "22 \u00b5F",
    "z": [
@@ -2529,72 +2529,22 @@
   },
   {
    "at": [
-    2.9,
-    8.4
+    -2.9,
+    10.3
    ],
    "box": [
-    2.155,
-    8.005,
-    3.645,
-    8.795
+    -3.645,
+    9.905,
+    -2.155,
+    10.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1322",
-   "rotation": 180.0,
-   "side": "front",
-   "value": "100 nF",
-   "z": [
-    0.0,
-    0.3
-   ]
-  },
-  {
-   "at": [
-    5.15,
-    10.05
-   ],
-   "box": [
-    3.775,
-    9.425,
-    6.525,
-    10.675
-   ],
-   "edges": {},
-   "footprint": "T1_Main_Board:C_0603_1608Metric",
-   "height": 0.8,
-   "height_source": "3D model",
-   "mpn": "GRM188R60J226MEA0D",
-   "ref": "C1323",
    "rotation": 0.0,
-   "side": "front",
-   "value": "22 \u00b5F",
-   "z": [
-    0.0,
-    0.8
-   ]
-  },
-  {
-   "at": [
-    -3.6,
-    6.4
-   ],
-   "box": [
-    -4.345,
-    6.005,
-    -2.855,
-    6.795
-   ],
-   "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
-   "height": 0.3,
-   "height_source": "3D model",
-   "mpn": "GRM033R61A104KE15D",
-   "ref": "C1324",
-   "rotation": 180.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -2605,16 +2555,66 @@
   {
    "at": [
     -4.2,
-    8.4
+    10.45
    ],
    "box": [
-    -4.945,
-    8.005,
-    -3.455,
-    8.795
+    -4.745,
+    9.225,
+    -3.655,
+    11.675
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0603_1608Metric",
+   "height": 0.8,
+   "height_source": "3D model",
+   "mpn": "GRM188R60J226MEA0D",
+   "ref": "C1323",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "22 \u00b5F",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    4.2,
+    11.6
+   ],
+   "box": [
+    3.455,
+    11.205,
+    4.945,
+    11.995
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
+   "height": 0.3,
+   "height_source": "3D model",
+   "mpn": "GRM033R61A104KE15D",
+   "ref": "C1324",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "100 nF",
+   "z": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "at": [
+    3.6,
+    13.55
+   ],
+   "box": [
+    2.855,
+    13.155,
+    4.345,
+    13.945
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -2629,22 +2629,22 @@
   },
   {
    "at": [
-    -4.2,
-    7.6
+    2.45,
+    13.55
    ],
    "box": [
-    -4.945,
-    7.205,
-    -3.455,
-    7.995
+    2.055,
+    12.805,
+    2.845,
+    14.295
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1326",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -2654,14 +2654,14 @@
   },
   {
    "at": [
-    -4.9,
-    6.2
+    4.9,
+    13.55
    ],
    "box": [
-    -5.405,
-    5.245,
-    -4.395,
-    7.155
+    4.395,
+    12.595,
+    5.405,
+    14.505
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2669,7 +2669,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1327",
-   "rotation": -90.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "4.7 \u00b5F",
    "z": [
@@ -2679,14 +2679,14 @@
   },
   {
    "at": [
-    -2.5,
-    3.85
+    5.05,
+    15.8
    ],
    "box": [
-    -3.875,
-    3.225,
-    -1.125,
-    4.475
+    4.505,
+    14.575,
+    5.595,
+    17.025
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -2694,7 +2694,7 @@
    "height_source": "3D model",
    "mpn": "GRM188R61A106KE69D",
    "ref": "C1328",
-   "rotation": 180.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "10 \u00b5F",
    "z": [
@@ -2704,21 +2704,46 @@
   },
   {
    "at": [
-    -2.7,
-    7.2
+    3.05,
+    11.6
    ],
    "box": [
-    -3.445,
-    6.805,
-    -1.955,
-    7.595
+    2.655,
+    10.855,
+    3.445,
+    12.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1329",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "100 nF",
+   "z": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "at": [
+    1.0,
+    12.9
+   ],
+   "box": [
+    0.255,
+    12.505,
+    1.745,
+    13.295
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
+   "height": 0.3,
+   "height_source": "3D model",
+   "mpn": "GRM033R61A104KE15D",
+   "ref": "C1330",
    "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
@@ -2729,47 +2754,22 @@
   },
   {
    "at": [
-    -1.0,
-    7.1
+    3.6,
+    12.75
    ],
    "box": [
-    -1.745,
-    6.705,
-    -0.255,
-    7.495
+    2.855,
+    12.355,
+    4.345,
+    13.145
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
-   "height": 0.3,
-   "height_source": "3D model",
-   "mpn": "GRM033R61A104KE15D",
-   "ref": "C1330",
-   "rotation": 180.0,
-   "side": "front",
-   "value": "100 nF",
-   "z": [
-    0.0,
-    0.3
-   ]
-  },
-  {
-   "at": [
-    -3.75,
-    9.2
-   ],
-   "box": [
-    -4.495,
-    8.805,
-    -3.005,
-    9.595
-   ],
-   "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1331",
-   "rotation": 180.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -2779,14 +2779,14 @@
   },
   {
    "at": [
-    -1.85,
-    6.15
+    3.6,
+    10.3
    ],
    "box": [
-    -2.805,
-    5.645,
-    -0.895,
-    6.655
+    2.645,
+    9.795,
+    4.555,
+    10.805
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2804,14 +2804,14 @@
   },
   {
    "at": [
-    -3.35,
-    5.05
+    6.0,
+    12.9
    ],
    "box": [
-    -4.305,
-    4.545,
-    -2.395,
-    5.555
+    5.495,
+    11.945,
+    6.505,
+    13.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2819,7 +2819,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R60J475ME47D",
    "ref": "C1333",
-   "rotation": 180.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "4.7 \u00b5F",
    "z": [
@@ -2829,17 +2829,17 @@
   },
   {
    "at": [
-    -3.6,
-    10.0
+    -0.3,
+    7.1
    ],
    "box": [
-    -4.345,
-    9.605,
-    -2.855,
-    10.395
+    -1.045,
+    6.705,
+    0.445,
+    7.495
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -2854,14 +2854,14 @@
   },
   {
    "at": [
-    1.6,
-    12.3
+    5.95,
+    11.25
    ],
    "box": [
-    1.095,
-    11.345,
-    2.105,
-    13.255
+    4.995,
+    10.745,
+    6.905,
+    11.755
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -2869,7 +2869,7 @@
    "height_source": "3D model",
    "mpn": "GRM155C71A105KE11D",
    "ref": "C1335",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1 \u00b5F",
    "z": [
@@ -2879,96 +2879,21 @@
   },
   {
    "at": [
-    2.9,
-    6.4
+    0.3,
+    6.3
    ],
    "box": [
-    2.155,
-    6.005,
-    3.645,
-    6.795
+    -0.445,
+    5.905,
+    1.045,
+    6.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1336",
-   "rotation": 180.0,
-   "side": "front",
-   "value": "100 nF",
-   "z": [
-    0.0,
-    0.3
-   ]
-  },
-  {
-   "at": [
-    -1.0,
-    13.0
-   ],
-   "box": [
-    -1.955,
-    12.495,
-    -0.045,
-    13.505
-   ],
-   "edges": {},
-   "footprint": "T1_Main_Board:C_0402_1005Metric",
-   "height": 0.5,
-   "height_source": "3D model",
-   "mpn": "GRM155C71A105KE11D",
-   "ref": "C1337",
-   "rotation": 180.0,
-   "side": "front",
-   "value": "1 \u00b5F",
-   "z": [
-    0.0,
-    0.5
-   ]
-  },
-  {
-   "at": [
-    1.6,
-    6.4
-   ],
-   "box": [
-    1.205,
-    5.655,
-    1.995,
-    7.145
-   ],
-   "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
-   "height": 0.3,
-   "height_source": "3D model",
-   "mpn": "GRM033R61A104KE15D",
-   "ref": "C1338",
-   "rotation": -90.0,
-   "side": "front",
-   "value": "100 nF",
-   "z": [
-    0.0,
-    0.3
-   ]
-  },
-  {
-   "at": [
-    4.9,
-    9.0
-   ],
-   "box": [
-    4.155,
-    8.605,
-    5.645,
-    9.395
-   ],
-   "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
-   "height": 0.3,
-   "height_source": "3D model",
-   "mpn": "GRM033R61A104KE15D",
-   "ref": "C1339",
    "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
@@ -2979,17 +2904,92 @@
   },
   {
    "at": [
-    -5.5,
-    9.7
+    5.85,
+    8.9
    ],
    "box": [
-    -5.895,
-    8.955,
-    -5.105,
-    10.445
+    5.345,
+    7.945,
+    6.355,
+    9.855
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0402_1005Metric",
+   "height": 0.5,
+   "height_source": "3D model",
+   "mpn": "GRM155C71A105KE11D",
+   "ref": "C1337",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "1 \u00b5F",
+   "z": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "at": [
+    1.8,
+    7.7
+   ],
+   "box": [
+    1.405,
+    6.955,
+    2.195,
+    8.445
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
+   "height": 0.3,
+   "height_source": "3D model",
+   "mpn": "GRM033R61A104KE15D",
+   "ref": "C1338",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "100 nF",
+   "z": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "at": [
+    2.9,
+    7.7
+   ],
+   "box": [
+    2.505,
+    6.955,
+    3.295,
+    8.445
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
+   "height": 0.3,
+   "height_source": "3D model",
+   "mpn": "GRM033R61A104KE15D",
+   "ref": "C1339",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "100 nF",
+   "z": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "at": [
+    3.7,
+    7.7
+   ],
+   "box": [
+    3.305,
+    6.955,
+    4.095,
+    8.445
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3004,22 +3004,22 @@
   },
   {
    "at": [
-    -3.6,
-    12.3
+    5.5,
+    10.3
    ],
    "box": [
-    -4.345,
-    11.905,
-    -2.855,
-    12.695
+    4.755,
+    9.905,
+    6.245,
+    10.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1341",
-   "rotation": 180.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -3029,22 +3029,22 @@
   },
   {
    "at": [
-    1.6,
-    5.25
+    -3.6,
+    12.9
    ],
    "box": [
-    0.855,
-    4.855,
-    2.345,
-    5.645
+    -4.345,
+    12.505,
+    -2.855,
+    13.295
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1342",
-   "rotation": 180.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -3054,17 +3054,17 @@
   },
   {
    "at": [
-    3.6,
-    7.2
+    -1.6,
+    14.2
    ],
    "box": [
-    2.855,
-    6.805,
-    4.345,
-    7.595
+    -2.345,
+    13.805,
+    -0.855,
+    14.595
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3079,17 +3079,17 @@
   },
   {
    "at": [
-    4.4,
-    8.0
+    -4.2,
+    12.1
    ],
    "box": [
-    3.655,
-    7.605,
-    5.145,
-    8.395
+    -4.945,
+    11.705,
+    -3.455,
+    12.495
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3104,17 +3104,17 @@
   },
   {
    "at": [
-    -4.2,
-    10.95
+    3.75,
+    9.0
    ],
    "box": [
-    -4.945,
-    10.555,
-    -3.455,
-    11.345
+    3.005,
+    8.605,
+    4.495,
+    9.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3129,17 +3129,17 @@
   },
   {
    "at": [
-    -3.05,
-    11.15
+    4.9,
+    9.0
    ],
    "box": [
-    -3.445,
-    10.405,
-    -2.655,
-    11.895
+    4.505,
+    8.255,
+    5.295,
+    9.745
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3154,17 +3154,17 @@
   },
   {
    "at": [
-    3.6,
-    12.9
+    -3.6,
+    7.1
    ],
    "box": [
-    2.855,
-    12.505,
-    4.345,
-    13.295
+    -4.345,
+    6.705,
+    -2.855,
+    7.495
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3179,22 +3179,22 @@
   },
   {
    "at": [
-    2.9,
-    12.1
+    -4.9,
+    7.7
    ],
    "box": [
-    2.155,
-    11.705,
-    3.645,
-    12.495
+    -5.295,
+    6.955,
+    -4.505,
+    8.445
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1348",
-   "rotation": 180.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -3204,22 +3204,22 @@
   },
   {
    "at": [
-    4.9,
-    12.3
+    -2.9,
+    7.9
    ],
    "box": [
-    4.505,
-    11.555,
-    5.295,
-    13.045
+    -3.645,
+    7.505,
+    -2.155,
+    8.295
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C1349",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -3239,7 +3239,7 @@
     4.545
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3264,7 +3264,7 @@
     9.095
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3289,7 +3289,7 @@
     12.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3314,7 +3314,7 @@
     14.945
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3339,7 +3339,7 @@
     9.095
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3364,7 +3364,7 @@
     10.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3389,7 +3389,7 @@
     13.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3414,7 +3414,7 @@
     4.545
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3439,7 +3439,7 @@
     10.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3464,7 +3464,7 @@
     12.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -3508,10 +3508,10 @@
     11.95
    ],
    "box": [
-    11.125,
-    11.325,
-    13.875,
-    12.575
+    11.275,
+    11.405,
+    13.725,
+    12.495
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -3533,10 +3533,10 @@
     13.3
    ],
    "box": [
-    19.925,
-    12.675,
-    22.675,
-    13.925
+    20.075,
+    12.755,
+    22.525,
+    13.845
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -3589,7 +3589,7 @@
     7.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -4110,10 +4110,10 @@
     -18.2
    ],
    "box": [
-    -16.825,
-    -19.575,
-    -15.575,
-    -16.825
+    -16.745,
+    -19.425,
+    -15.655,
+    -16.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4160,10 +4160,10 @@
     -19.5
    ],
    "box": [
-    -26.225,
-    -20.125,
-    -23.475,
-    -18.875
+    -26.075,
+    -20.045,
+    -23.625,
+    -18.955
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4210,10 +4210,10 @@
     -15.6
    ],
    "box": [
-    -24.725,
-    -16.975,
-    -23.475,
-    -14.225
+    -24.645,
+    -16.825,
+    -23.555,
+    -14.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4512,10 +4512,10 @@
     -18.2
    ],
    "box": [
-    -8.325,
-    -19.575,
-    -7.075,
-    -16.825
+    -8.245,
+    -19.425,
+    -7.155,
+    -16.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4562,10 +4562,10 @@
     -16.15
    ],
    "box": [
-    -19.625,
-    -16.775,
-    -16.875,
-    -15.525
+    -19.475,
+    -16.695,
+    -17.025,
+    -15.605
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4612,10 +4612,10 @@
     -15.4
    ],
    "box": [
-    -16.075,
-    -16.775,
-    -14.825,
-    -14.025
+    -15.995,
+    -16.625,
+    -14.905,
+    -14.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -4912,10 +4912,10 @@
     -8.85
    ],
    "box": [
-    7.775,
-    -10.445,
-    9.525,
-    -7.255
+    7.875,
+    -10.195,
+    9.425,
+    -7.505
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -4937,10 +4937,10 @@
     -11.95
    ],
    "box": [
-    1.205,
-    -12.825,
-    4.395,
-    -11.075
+    1.455,
+    -12.725,
+    4.145,
+    -11.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -4962,10 +4962,10 @@
     -14.45
    ],
    "box": [
-    1.075,
-    -16.045,
-    2.825,
-    -12.855
+    1.175,
+    -15.795,
+    2.725,
+    -13.105
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -4987,10 +4987,10 @@
     -15.1
    ],
    "box": [
-    -0.725,
-    -16.695,
-    1.025,
-    -13.505
+    -0.625,
+    -16.445,
+    0.925,
+    -13.755
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5087,10 +5087,10 @@
     -37.2
    ],
    "box": [
-    20.075,
-    -38.795,
-    21.825,
-    -35.605
+    20.175,
+    -38.545,
+    21.725,
+    -35.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5112,10 +5112,10 @@
     -37.2
    ],
    "box": [
-    18.275,
-    -38.795,
-    20.025,
-    -35.605
+    18.375,
+    -38.545,
+    19.925,
+    -35.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5137,10 +5137,10 @@
     -39.7
    ],
    "box": [
-    18.655,
-    -40.575,
-    21.845,
-    -38.825
+    18.905,
+    -40.475,
+    21.595,
+    -38.925
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5163,9 +5163,9 @@
    ],
    "box": [
     22.105,
-    -35.195,
+    -35.145,
     26.495,
-    -33.105
+    -33.155
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_1206_3216Metric",
@@ -5187,13 +5187,13 @@
     -33.6
    ],
    "box": [
-    26.905,
+    26.955,
     -35.795,
-    28.995,
+    28.945,
     -31.405
    ],
    "edges": {
-    "right": 0.555
+    "right": 0.605
    },
    "footprint": "T1_Main_Board:C_1206_3216Metric",
    "height": 1.6,
@@ -5214,13 +5214,13 @@
     -38.45
    ],
    "box": [
-    26.705,
+    26.755,
     -40.645,
-    28.795,
+    28.745,
     -36.255
    ],
    "edges": {
-    "right": 0.755
+    "right": 0.805
    },
    "footprint": "T1_Main_Board:C_1206_3216Metric",
    "height": 1.6,
@@ -5241,10 +5241,10 @@
     -9.05
    ],
    "box": [
-    -20.775,
-    -10.645,
-    -19.025,
-    -7.455
+    -20.675,
+    -10.395,
+    -19.125,
+    -7.705
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5266,10 +5266,10 @@
     -9.75
    ],
    "box": [
-    -24.295,
-    -10.625,
-    -21.105,
-    -8.875
+    -24.045,
+    -10.525,
+    -21.355,
+    -8.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5291,10 +5291,10 @@
     -10.75
    ],
    "box": [
-    -23.495,
-    -11.625,
-    -20.305,
-    -9.875
+    -23.245,
+    -11.525,
+    -20.555,
+    -9.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5316,10 +5316,10 @@
     -7.25
    ],
    "box": [
-    -22.625,
-    -8.845,
-    -20.875,
-    -5.655
+    -22.525,
+    -8.595,
+    -20.975,
+    -5.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5341,10 +5341,10 @@
     -3.45
    ],
    "box": [
-    -23.395,
-    -4.325,
-    -20.205,
-    -2.575
+    -23.145,
+    -4.225,
+    -20.455,
+    -2.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5366,10 +5366,10 @@
     -3.5
    ],
    "box": [
-    -19.775,
-    -5.095,
-    -18.025,
-    -1.905
+    -19.675,
+    -4.845,
+    -18.125,
+    -2.155
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5391,10 +5391,10 @@
     -1.75
    ],
    "box": [
-    -21.845,
-    -2.625,
-    -18.655,
-    -0.875
+    -21.595,
+    -2.525,
+    -18.905,
+    -0.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5416,10 +5416,10 @@
     -6.0
    ],
    "box": [
-    -20.495,
-    -6.875,
-    -17.305,
-    -5.125
+    -20.245,
+    -6.775,
+    -17.555,
+    -5.225
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5441,10 +5441,10 @@
     -5.0
    ],
    "box": [
-    -23.275,
-    -5.625,
-    -20.525,
-    -4.375
+    -23.125,
+    -5.545,
+    -20.675,
+    -4.455
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5466,10 +5466,10 @@
     -4.25
    ],
    "box": [
-    -24.125,
-    -5.625,
-    -22.875,
-    -2.875
+    -24.045,
+    -5.475,
+    -22.955,
+    -3.025
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5491,10 +5491,10 @@
     -0.8
    ],
    "box": [
-    -25.395,
-    -1.675,
-    -22.205,
-    0.075
+    -25.145,
+    -1.575,
+    -22.455,
+    -0.025
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5516,13 +5516,13 @@
     -7.7
    ],
    "box": [
-    -28.775,
-    -9.295,
-    -27.025,
-    -6.105
+    -28.675,
+    -9.045,
+    -27.125,
+    -6.355
    ],
    "edges": {
-    "left": 0.775
+    "left": 0.875
    },
    "footprint": "T1_Main_Board:C_0805_2012Metric",
    "height": 1.0,
@@ -5543,10 +5543,10 @@
     1.0
    ],
    "box": [
-    -23.995,
-    0.125,
-    -20.805,
-    1.875
+    -23.745,
+    0.225,
+    -21.055,
+    1.775
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5568,10 +5568,10 @@
     0.75
    ],
    "box": [
-    -20.775,
-    -0.845,
-    -19.025,
-    2.345
+    -20.675,
+    -0.595,
+    -19.125,
+    2.095
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5593,10 +5593,10 @@
     2.8
    ],
    "box": [
-    -23.995,
-    1.925,
-    -20.805,
-    3.675
+    -23.745,
+    2.025,
+    -21.055,
+    3.575
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5614,14 +5614,14 @@
   },
   {
    "at": [
-    -19.2,
-    3.25
+    -26.1,
+    1.95
    ],
    "box": [
-    -20.795,
-    2.375,
-    -17.605,
-    4.125
+    -26.875,
+    0.605,
+    -25.325,
+    3.295
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5629,7 +5629,7 @@
    "height_source": "Murata SimSurfing product list: 1.0 mm max (2026-10-27)",
    "mpn": "GRM219R61C226ME15L",
    "ref": "C2916",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "22 \u00b5F",
    "z": [
@@ -5643,10 +5643,10 @@
     -6.6
    ],
    "box": [
-    -26.975,
-    -8.195,
-    -25.225,
-    -5.005
+    -26.875,
+    -7.945,
+    -25.325,
+    -5.255
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5668,10 +5668,10 @@
     -0.35
    ],
    "box": [
-    -26.625,
-    -1.945,
-    -24.875,
-    1.245
+    -26.525,
+    -1.695,
+    -24.975,
+    0.995
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5693,13 +5693,13 @@
     -9.3
    ],
    "box": [
-    -29.195,
-    -10.175,
-    -26.005,
-    -8.425
+    -28.945,
+    -10.075,
+    -26.255,
+    -8.525
    ],
    "edges": {
-    "left": 0.355
+    "left": 0.605
    },
    "footprint": "T1_Main_Board:C_0805_2012Metric",
    "height": 1.0,
@@ -5720,10 +5720,10 @@
     -7.25
    ],
    "box": [
-    -25.175,
-    -8.845,
-    -23.425,
-    -5.655
+    -25.075,
+    -8.595,
+    -23.525,
+    -5.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5745,10 +5745,10 @@
     -7.25
    ],
    "box": [
-    -24.425,
-    -8.845,
-    -22.675,
-    -5.655
+    -24.325,
+    -8.595,
+    -22.775,
+    -5.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5770,10 +5770,10 @@
     -9.75
    ],
    "box": [
-    -26.695,
-    -10.625,
-    -23.505,
-    -8.875
+    -26.445,
+    -10.525,
+    -23.755,
+    -8.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -5795,10 +5795,10 @@
     -2.85
    ],
    "box": [
-    -24.675,
-    -4.225,
-    -23.425,
-    -1.475
+    -24.595,
+    -4.075,
+    -23.505,
+    -1.625
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5820,10 +5820,10 @@
     -3.1
    ],
    "box": [
-    -25.425,
-    -4.475,
-    -24.175,
-    -1.725
+    -25.345,
+    -4.325,
+    -24.255,
+    -1.875
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5845,10 +5845,10 @@
     -0.5
    ],
    "box": [
-    -19.875,
-    -1.875,
-    -18.625,
-    0.875
+    -19.795,
+    -1.725,
+    -18.705,
+    0.725
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5870,10 +5870,10 @@
     -1.45
    ],
    "box": [
-    -14.575,
-    -2.075,
-    -11.825,
-    -0.825
+    -14.425,
+    -1.995,
+    -11.975,
+    -0.905
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5891,14 +5891,14 @@
   },
   {
    "at": [
-    -16.95,
-    3.4
+    -19.8,
+    7.35
    ],
    "box": [
-    -17.575,
-    2.025,
-    -16.325,
-    4.775
+    -21.025,
+    6.805,
+    -18.575,
+    7.895
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5906,7 +5906,7 @@
    "height_source": "3D model",
    "mpn": "GRM1885C1H101JA01D",
    "ref": "C3003",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 pF",
    "z": [
@@ -5916,14 +5916,14 @@
   },
   {
    "at": [
-    -12.4,
-    4.0
+    -6.75,
+    4.7
    ],
    "box": [
-    -13.025,
-    2.625,
-    -11.775,
-    5.375
+    -7.295,
+    3.475,
+    -6.205,
+    5.925
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -5995,10 +5995,10 @@
     -6.9
    ],
    "box": [
-    -17.275,
-    -8.275,
-    -16.025,
-    -5.525
+    -17.195,
+    -8.125,
+    -16.105,
+    -5.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6020,10 +6020,10 @@
     -2.2
    ],
    "box": [
-    -11.775,
-    -3.575,
-    -10.525,
-    -0.825
+    -11.695,
+    -3.425,
+    -10.605,
+    -0.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6045,10 +6045,10 @@
     -6.9
    ],
    "box": [
-    -18.525,
-    -7.525,
-    -15.775,
-    -6.275
+    -18.375,
+    -7.445,
+    -15.925,
+    -6.355
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6070,10 +6070,10 @@
     -1.7
    ],
    "box": [
-    -10.475,
-    -3.075,
-    -9.225,
-    -0.325
+    -10.395,
+    -2.925,
+    -9.305,
+    -0.475
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6145,10 +6145,10 @@
     -8.7
    ],
    "box": [
-    -14.675,
-    -9.325,
-    -11.925,
-    -8.075
+    -14.525,
+    -9.245,
+    -12.075,
+    -8.155
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6170,10 +6170,10 @@
     -6.35
    ],
    "box": [
-    -8.575,
-    -7.725,
-    -7.325,
-    -4.975
+    -8.495,
+    -7.575,
+    -7.405,
+    -5.125
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6195,10 +6195,10 @@
     -2.9
    ],
    "box": [
-    -10.075,
-    -4.275,
-    -8.825,
-    -1.525
+    -9.995,
+    -4.125,
+    -8.905,
+    -1.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6220,10 +6220,10 @@
     -4.85
    ],
    "box": [
-    -7.675,
-    -6.225,
-    -6.425,
-    -3.475
+    -7.595,
+    -6.075,
+    -6.505,
+    -3.625
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6295,10 +6295,10 @@
     -8.2
    ],
    "box": [
-    -18.525,
-    -8.825,
-    -15.775,
-    -7.575
+    -18.375,
+    -8.745,
+    -15.925,
+    -7.655
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6320,10 +6320,10 @@
     -9.5
    ],
    "box": [
-    -18.525,
-    -10.125,
-    -15.775,
-    -8.875
+    -18.375,
+    -10.045,
+    -15.925,
+    -8.955
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6345,10 +6345,10 @@
     -3.55
    ],
    "box": [
-    -8.775,
-    -4.925,
-    -7.525,
-    -2.175
+    -8.695,
+    -4.775,
+    -7.605,
+    -2.325
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6370,10 +6370,10 @@
     -8.55
    ],
    "box": [
-    -9.275,
-    -9.175,
-    -6.525,
-    -7.925
+    -9.125,
+    -9.095,
+    -6.675,
+    -8.005
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6445,10 +6445,10 @@
     -9.5
    ],
    "box": [
-    -8.575,
-    -10.875,
-    -7.325,
-    -8.125
+    -8.495,
+    -10.725,
+    -7.405,
+    -8.275
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6470,10 +6470,10 @@
     -10.6
    ],
    "box": [
-    -8.425,
-    -11.975,
-    -7.175,
-    -9.225
+    -8.345,
+    -11.825,
+    -7.255,
+    -9.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6495,10 +6495,10 @@
     -12.3
    ],
    "box": [
-    -8.325,
-    -13.675,
-    -7.075,
-    -10.925
+    -8.245,
+    -13.525,
+    -7.155,
+    -11.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6520,10 +6520,10 @@
     -3.55
    ],
    "box": [
-    -7.475,
-    -4.925,
-    -6.225,
-    -2.175
+    -7.395,
+    -4.775,
+    -6.305,
+    -2.325
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6595,10 +6595,10 @@
     -14.65
    ],
    "box": [
-    -11.125,
-    -15.275,
-    -8.375,
-    -14.025
+    -10.975,
+    -15.195,
+    -8.525,
+    -14.105
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6620,10 +6620,10 @@
     -13.4
    ],
    "box": [
-    -8.425,
-    -14.775,
-    -7.175,
-    -12.025
+    -8.345,
+    -14.625,
+    -7.255,
+    -12.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6645,10 +6645,10 @@
     -15.95
    ],
    "box": [
-    -11.125,
-    -16.575,
-    -8.375,
-    -15.325
+    -10.975,
+    -16.495,
+    -8.525,
+    -15.405
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6670,10 +6670,10 @@
     -10.8
    ],
    "box": [
-    -18.525,
-    -11.425,
-    -15.775,
-    -10.175
+    -18.375,
+    -11.345,
+    -15.925,
+    -10.255
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -6751,7 +6751,7 @@
     26.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6776,7 +6776,7 @@
     -0.405
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6801,7 +6801,7 @@
     -0.605
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6826,7 +6826,7 @@
     -0.255
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6851,7 +6851,7 @@
     0.095
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6876,7 +6876,7 @@
     -1.755
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6901,7 +6901,7 @@
     0.095
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6941,17 +6941,17 @@
   },
   {
    "at": [
-    7.25,
-    0.4
+    0.85,
+    3.9
    ],
    "box": [
-    6.505,
-    0.005,
-    7.995,
-    0.795
+    0.105,
+    3.505,
+    1.595,
+    4.295
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6966,17 +6966,17 @@
   },
   {
    "at": [
-    8.75,
-    0.4
+    2.85,
+    2.25
    ],
    "box": [
-    8.005,
-    0.005,
-    9.495,
-    0.795
+    2.105,
+    1.855,
+    3.595,
+    2.645
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -6991,17 +6991,17 @@
   },
   {
    "at": [
-    10.25,
-    0.4
+    4.35,
+    2.25
    ],
    "box": [
-    9.505,
-    0.005,
-    10.995,
-    0.795
+    3.605,
+    1.855,
+    5.095,
+    2.645
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7051,7 +7051,7 @@
     26.695
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7076,7 +7076,7 @@
     29.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7116,14 +7116,14 @@
   },
   {
    "at": [
-    2.65,
-    2.2
+    5.35,
+    5.1
    ],
    "box": [
-    2.145,
-    1.245,
-    3.155,
-    3.155
+    4.395,
+    4.595,
+    6.305,
+    5.605
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -7131,7 +7131,7 @@
    "height_source": "3D model",
    "mpn": "GRM155C71A105KE11D",
    "ref": "C3516",
-   "rotation": -90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1 \u00b5F",
    "z": [
@@ -7166,13 +7166,13 @@
   },
   {
    "at": [
-    -20.5,
+    -15.0,
     14.55
    ],
    "box": [
-    -21.455,
+    -15.955,
     14.045,
-    -19.545,
+    -14.045,
     15.055
    ],
    "edges": {},
@@ -7241,6 +7241,31 @@
   },
   {
    "at": [
+    13.9,
+    24.25
+   ],
+   "box": [
+    13.395,
+    23.295,
+    14.405,
+    25.205
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0402_1005Metric",
+   "height": 0.5,
+   "height_source": "3D model",
+   "mpn": "GRM155C71A105KE11D",
+   "ref": "C3903",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "1 \u00b5F",
+   "z": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "at": [
     25.75,
     0.85
    ],
@@ -7251,7 +7276,7 @@
     1.245
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7270,10 +7295,10 @@
     1.4
    ],
    "box": [
-    27.025,
-    0.025,
-    28.275,
-    2.775
+    27.105,
+    0.175,
+    28.195,
+    2.625
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -7301,7 +7326,7 @@
     10.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7326,7 +7351,7 @@
     12.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7495,10 +7520,10 @@
     -16.4
    ],
    "box": [
-    22.075,
-    -17.995,
-    23.825,
-    -14.805
+    22.175,
+    -17.745,
+    23.725,
+    -15.055
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -7520,10 +7545,10 @@
     -13.4
    ],
    "box": [
-    19.305,
-    -14.275,
-    22.495,
-    -12.525
+    19.555,
+    -14.175,
+    22.245,
+    -12.625
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -7545,10 +7570,10 @@
     -18.9
    ],
    "box": [
-    22.055,
-    -19.775,
-    25.245,
-    -18.025
+    22.305,
+    -19.675,
+    24.995,
+    -18.125
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -7695,10 +7720,10 @@
     -25.75
    ],
    "box": [
-    -4.325,
-    -26.375,
-    -1.575,
-    -25.125
+    -4.175,
+    -26.295,
+    -1.725,
+    -25.205
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -7776,7 +7801,7 @@
     -29.005
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7801,7 +7826,7 @@
     -29.005
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7826,7 +7851,7 @@
     -28.205
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -7970,10 +7995,10 @@
     35.75
    ],
    "box": [
-    -16.625,
-    35.125,
-    -13.875,
-    36.375
+    -16.475,
+    35.205,
+    -14.025,
+    36.295
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -7995,10 +8020,10 @@
     30.65
    ],
    "box": [
-    -15.625,
-    30.025,
-    -12.875,
-    31.275
+    -15.475,
+    30.105,
+    -13.025,
+    31.195
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8020,10 +8045,10 @@
     35.0
    ],
    "box": [
-    -21.375,
-    33.625,
-    -20.125,
-    36.375
+    -21.295,
+    33.775,
+    -20.205,
+    36.225
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8051,7 +8076,7 @@
     30.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8151,7 +8176,7 @@
     32.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8176,7 +8201,7 @@
     32.345
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8220,10 +8245,10 @@
     41.6
    ],
    "box": [
-    -21.325,
-    40.225,
-    -20.075,
-    42.975
+    -21.245,
+    40.375,
+    -20.155,
+    42.825
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8245,10 +8270,10 @@
     41.15
    ],
    "box": [
-    -20.025,
-    39.775,
-    -18.775,
-    42.525
+    -19.945,
+    39.925,
+    -18.855,
+    42.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8301,7 +8326,7 @@
     36.595
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "",
@@ -8326,7 +8351,7 @@
     43.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "",
@@ -8351,7 +8376,7 @@
     32.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "",
@@ -8376,7 +8401,7 @@
     43.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "",
@@ -8401,7 +8426,7 @@
     32.395
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM0335C1H100JA01D",
@@ -8501,7 +8526,7 @@
     -12.155
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R60J105MEA2D",
@@ -8520,10 +8545,10 @@
     -36.6
    ],
    "box": [
-    9.925,
-    -37.975,
-    11.175,
-    -35.225
+    10.005,
+    -37.825,
+    11.095,
+    -35.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8570,10 +8595,10 @@
     -39.15
    ],
    "box": [
-    6.675,
-    -39.775,
-    9.425,
-    -38.525
+    6.825,
+    -39.695,
+    9.275,
+    -38.605
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8595,10 +8620,10 @@
     -42.15
    ],
    "box": [
-    12.875,
-    -42.775,
-    15.625,
-    -41.525
+    13.025,
+    -42.695,
+    15.475,
+    -41.605
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8651,7 +8676,7 @@
     22.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8701,7 +8726,7 @@
     21.595
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8716,17 +8741,17 @@
   },
   {
    "at": [
-    -2.1,
-    17.15
+    -2.9,
+    19.05
    ],
    "box": [
-    -2.495,
-    16.405,
-    -1.705,
-    17.895
+    -3.295,
+    18.305,
+    -2.505,
+    19.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -8741,22 +8766,22 @@
   },
   {
    "at": [
-    2.1,
-    14.45
+    -3.7,
+    19.05
    ],
    "box": [
-    1.355,
-    14.055,
-    2.845,
-    14.845
+    -4.095,
+    18.305,
+    -3.305,
+    19.795
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
    "ref": "C5704",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -8820,10 +8845,10 @@
     -16.4
    ],
    "box": [
-    6.875,
-    -17.025,
-    9.625,
-    -15.775
+    7.025,
+    -16.945,
+    9.475,
+    -15.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8920,10 +8945,10 @@
     -15.15
    ],
    "box": [
-    7.825,
-    -16.525,
-    9.075,
-    -13.775
+    7.905,
+    -16.375,
+    8.995,
+    -13.925
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8945,10 +8970,10 @@
     -17.95
    ],
    "box": [
-    7.825,
-    -19.325,
-    9.075,
-    -16.575
+    7.905,
+    -19.175,
+    8.995,
+    -16.725
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -8995,10 +9020,10 @@
     -17.6
    ],
    "box": [
-    -0.345,
-    -18.475,
-    2.845,
-    -16.725
+    -0.095,
+    -18.375,
+    2.595,
+    -16.825
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9020,10 +9045,10 @@
     -1.65
    ],
    "box": [
-    13.555,
-    -2.525,
-    16.745,
-    -0.775
+    13.805,
+    -2.425,
+    16.495,
+    -0.875
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9045,10 +9070,10 @@
     -6.9
    ],
    "box": [
-    19.925,
-    -8.495,
-    21.675,
-    -5.305
+    20.025,
+    -8.245,
+    21.575,
+    -5.555
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9095,10 +9120,10 @@
     -12.8
    ],
    "box": [
-    11.525,
-    -13.425,
-    14.275,
-    -12.175
+    11.675,
+    -13.345,
+    14.125,
+    -12.255
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9120,10 +9145,10 @@
     -14.25
    ],
    "box": [
-    14.375,
-    -15.625,
-    15.625,
-    -12.875
+    14.455,
+    -15.475,
+    15.545,
+    -13.025
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9145,10 +9170,10 @@
     -14.25
    ],
    "box": [
-    14.525,
-    -15.625,
-    15.775,
-    -12.875
+    14.605,
+    -15.475,
+    15.695,
+    -13.025
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9170,10 +9195,10 @@
     -11.85
    ],
    "box": [
-    11.525,
-    -12.475,
-    14.275,
-    -11.225
+    11.675,
+    -12.395,
+    14.125,
+    -11.305
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9195,10 +9220,10 @@
     -11.5
    ],
    "box": [
-    11.325,
-    -12.125,
-    14.075,
-    -10.875
+    11.475,
+    -12.045,
+    13.925,
+    -10.955
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9245,10 +9270,10 @@
     -10.9
    ],
    "box": [
-    21.325,
-    -12.495,
-    23.075,
-    -9.305
+    21.425,
+    -12.245,
+    22.975,
+    -9.555
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9270,10 +9295,10 @@
     -13.2
    ],
    "box": [
-    23.125,
-    -14.795,
-    24.875,
-    -11.605
+    23.225,
+    -14.545,
+    24.775,
+    -11.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9295,10 +9320,10 @@
     28.7
    ],
    "box": [
-    12.375,
-    27.325,
-    13.625,
-    30.075
+    12.455,
+    27.475,
+    13.545,
+    29.925
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0603_1608Metric",
@@ -9326,7 +9351,7 @@
     28.645
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9351,7 +9376,7 @@
     20.945
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9376,7 +9401,7 @@
     22.595
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9401,7 +9426,7 @@
     22.445
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9451,7 +9476,7 @@
     -13.455
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R60J105MEA2D",
@@ -9576,7 +9601,7 @@
     -7.005
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9601,7 +9626,7 @@
     -7.005
    ],
    "edges": {},
-   "footprint": "Capacitor_SMD:C_0201_0603Metric",
+   "footprint": "T1_Main_Board:C_0201_0603Metric",
    "height": 0.3,
    "height_source": "3D model",
    "mpn": "GRM033R61A104KE15D",
@@ -9822,10 +9847,10 @@
     -42.2
    ],
    "box": [
-    20.075,
-    -43.795,
-    21.825,
-    -40.605
+    20.175,
+    -43.545,
+    21.725,
+    -40.855
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9872,10 +9897,10 @@
     -42.4
    ],
    "box": [
-    18.275,
-    -43.995,
-    20.025,
-    -40.805
+    18.375,
+    -43.745,
+    19.925,
+    -41.055
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -9897,10 +9922,10 @@
     -42.55
    ],
    "box": [
-    26.725,
-    -44.145,
-    28.475,
-    -40.955
+    26.825,
+    -43.895,
+    28.375,
+    -41.205
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0805_2012Metric",
@@ -12278,14 +12303,14 @@
   },
   {
    "at": [
-    4.55,
-    11.15
+    -5.8,
+    7.6
    ],
    "box": [
-    3.805,
-    10.755,
-    5.295,
-    11.545
+    -6.195,
+    6.855,
+    -5.405,
+    8.345
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -12293,7 +12318,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-071ML",
    "ref": "R1301",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1 M\u03a9",
    "z": [
@@ -12303,14 +12328,14 @@
   },
   {
    "at": [
-    7.3,
-    10.3
+    -5.8,
+    9.1
    ],
    "box": [
-    6.555,
-    9.905,
-    8.045,
-    10.695
+    -6.195,
+    8.355,
+    -5.405,
+    9.845
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -12318,7 +12343,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-0722RL",
    "ref": "R1302",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "22 \u03a9",
    "z": [
@@ -12628,13 +12653,13 @@
   },
   {
    "at": [
-    10.25,
+    10.35,
     19.2
    ],
    "box": [
-    9.505,
+    9.605,
     18.805,
-    10.995,
+    11.095,
     19.595
    ],
    "edges": {},
@@ -12728,14 +12753,14 @@
   },
   {
    "at": [
-    -18.9,
-    17.9
+    -3.05,
+    11.75
    ],
    "box": [
-    -19.645,
-    17.505,
-    -18.155,
-    18.295
+    -3.445,
+    11.005,
+    -2.655,
+    12.495
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -12743,7 +12768,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-0710KL",
    "ref": "R1319",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "10 k\u03a9",
    "z": [
@@ -12753,14 +12778,14 @@
   },
   {
    "at": [
-    -2.7,
-    8.0
+    3.6,
+    14.35
    ],
    "box": [
-    -3.445,
-    7.605,
-    -1.955,
-    8.395
+    2.855,
+    13.955,
+    4.345,
+    14.745
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -12778,14 +12803,14 @@
   },
   {
    "at": [
-    0.65,
-    11.45
+    -2.45,
+    17.3
    ],
    "box": [
-    0.255,
-    10.705,
-    1.045,
-    12.195
+    -3.195,
+    16.905,
+    -1.705,
+    17.695
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -12793,7 +12818,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-074K7L",
    "ref": "R1321",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "4.7 k\u03a9",
    "z": [
@@ -12978,14 +13003,14 @@
   },
   {
    "at": [
-    -1.0,
-    5.2
+    7.2,
+    3.0
    ],
    "box": [
-    -1.745,
-    4.805,
-    -0.255,
-    5.595
+    6.455,
+    2.605,
+    7.945,
+    3.395
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -13029,13 +13054,13 @@
   {
    "at": [
     -5.8,
-    1.85
+    2.6
    ],
    "box": [
     -6.195,
-    1.105,
+    1.855,
     -5.405,
-    2.595
+    3.345
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -13103,14 +13128,14 @@
   },
   {
    "at": [
-    9.75,
-    3.95
+    8.35,
+    0.4
    ],
    "box": [
-    9.355,
-    3.205,
-    10.145,
-    4.695
+    7.605,
+    0.005,
+    9.095,
+    0.795
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -13118,7 +13143,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-07100KL",
    "ref": "R1334",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 k\u03a9",
    "z": [
@@ -13128,14 +13153,14 @@
   },
   {
    "at": [
-    -7.45,
-    17.5
+    -12.8,
+    15.3
    ],
    "box": [
-    -8.195,
-    17.105,
-    -6.705,
-    17.895
+    -13.545,
+    14.905,
+    -12.055,
+    15.695
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -13153,14 +13178,14 @@
   },
   {
    "at": [
-    -3.55,
-    17.0
+    -1.25,
+    12.9
    ],
    "box": [
-    -4.295,
-    16.605,
-    -2.805,
-    17.395
+    -1.645,
+    12.155,
+    -0.855,
+    13.645
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -13168,7 +13193,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-07100KL",
    "ref": "R1336",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "100 k\u03a9",
    "z": [
@@ -13178,14 +13203,14 @@
   },
   {
    "at": [
-    -5.3,
-    19.35
+    -5.2,
+    1.2
    ],
    "box": [
-    -6.275,
-    18.835,
-    -4.325,
-    19.865
+    -6.175,
+    0.685,
+    -4.225,
+    1.715
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0402_1005Metric",
@@ -13203,14 +13228,14 @@
   },
   {
    "at": [
-    -16.0,
-    17.05
+    -3.65,
+    1.1
    ],
    "box": [
-    -16.975,
-    16.535,
-    -15.025,
-    17.565
+    -4.165,
+    0.125,
+    -3.135,
+    2.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0402_1005Metric",
@@ -13218,7 +13243,7 @@
    "height_source": "3D model",
    "mpn": "RC0402JR-070RL",
    "ref": "R1338",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "0 \u03a9",
    "z": [
@@ -13228,14 +13253,14 @@
   },
   {
    "at": [
-    -5.4,
-    15.3
+    -1.75,
+    3.8
    ],
    "box": [
-    -8.255,
-    14.035,
-    -2.545,
-    16.565
+    -3.015,
+    0.945,
+    -0.485,
+    6.655
    ],
    "edges": {},
    "footprint": "vishay:R_Vishay_WSL1206_2m-5m9",
@@ -13243,7 +13268,7 @@
    "height_source": "Vishay WSL1206: H 0.025 +- 0.010 in (doc 30100 p. 2), the maximum",
    "mpn": "WSL12065L000FEA",
    "ref": "R1339",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "5 m\u03a9",
    "z": [
@@ -13253,14 +13278,14 @@
   },
   {
    "at": [
-    -2.35,
-    1.8
+    0.95,
+    5.2
    ],
    "box": [
-    -2.975,
-    0.425,
-    -1.725,
-    3.175
+    -0.425,
+    4.575,
+    2.325,
+    5.825
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -13268,7 +13293,7 @@
    "height_source": "3D model",
    "mpn": "RC0603JR-070RL",
    "ref": "R1340",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "0 \u03a9",
    "z": [
@@ -14482,14 +14507,14 @@
   },
   {
    "at": [
-    -19.0,
-    4.8
+    -18.6,
+    2.75
    ],
    "box": [
-    -20.375,
-    4.175,
-    -17.625,
-    5.425
+    -19.975,
+    2.125,
+    -17.225,
+    3.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14507,14 +14532,14 @@
   },
   {
    "at": [
-    -16.2,
-    5.45
+    -16.35,
+    3.15
    ],
    "box": [
-    -17.575,
-    4.825,
-    -14.825,
-    6.075
+    -16.975,
+    1.775,
+    -15.725,
+    4.525
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14522,7 +14547,7 @@
    "height_source": "3D model",
    "mpn": "RT0603BRD071K62L",
    "ref": "R3002",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1.62 k\u03a9",
    "z": [
@@ -14557,14 +14582,14 @@
   },
   {
    "at": [
-    -9.8,
-    2.7
+    -11.65,
+    3.25
    ],
    "box": [
-    -10.425,
-    1.325,
-    -9.175,
-    4.075
+    -13.025,
+    2.625,
+    -10.275,
+    3.875
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14572,7 +14597,7 @@
    "height_source": "3D model",
    "mpn": "RT0603BRD071K62L",
    "ref": "R3004",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1.62 k\u03a9",
    "z": [
@@ -14582,14 +14607,14 @@
   },
   {
    "at": [
-    -19.0,
-    6.1
+    -18.7,
+    4.05
    ],
    "box": [
-    -20.375,
-    5.475,
-    -17.625,
-    6.725
+    -20.075,
+    3.425,
+    -17.325,
+    4.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14607,14 +14632,14 @@
   },
   {
    "at": [
-    -16.2,
-    6.75
+    -17.85,
+    5.35
    ],
    "box": [
-    -17.575,
-    6.125,
-    -14.825,
-    7.375
+    -19.225,
+    4.725,
+    -16.475,
+    5.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14632,14 +14657,14 @@
   },
   {
    "at": [
-    -11.1,
-    4.0
+    -9.6,
+    2.7
    ],
    "box": [
-    -11.725,
-    2.625,
-    -10.475,
-    5.375
+    -10.225,
+    1.325,
+    -8.975,
+    4.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14657,14 +14682,14 @@
   },
   {
    "at": [
-    -13.7,
-    6.0
+    -11.65,
+    4.55
    ],
    "box": [
-    -14.325,
-    4.625,
-    -13.075,
-    7.375
+    -13.025,
+    3.925,
+    -10.275,
+    5.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14672,7 +14697,7 @@
    "height_source": "3D model",
    "mpn": "RT0603BRD071K62L",
    "ref": "R3008",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1.62 k\u03a9",
    "z": [
@@ -14683,13 +14708,13 @@
   {
    "at": [
     -8.5,
-    0.65
+    -0.1
    ],
    "box": [
     -9.125,
-    -0.725,
+    -1.475,
     -7.875,
-    2.025
+    1.275
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14707,14 +14732,14 @@
   },
   {
    "at": [
-    -11.65,
-    6.05
+    -8.3,
+    2.7
    ],
    "box": [
-    -13.025,
-    5.425,
-    -10.275,
-    6.675
+    -8.925,
+    1.325,
+    -7.675,
+    4.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14722,7 +14747,7 @@
    "height_source": "3D model",
    "mpn": "RC0603FR-071RL",
    "ref": "R3010",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1 \u03a9",
    "z": [
@@ -14907,13 +14932,13 @@
   },
   {
    "at": [
-    -7.2,
+    -7.0,
     2.05
    ],
    "box": [
-    -7.825,
+    -7.625,
     0.675,
-    -6.575,
+    -6.375,
     3.425
    ],
    "edges": {},
@@ -14932,14 +14957,14 @@
   },
   {
    "at": [
-    -8.5,
-    3.45
+    -8.85,
+    4.75
    ],
    "box": [
-    -9.125,
-    2.075,
-    -7.875,
-    4.825
+    -10.225,
+    4.125,
+    -7.475,
+    5.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -14947,7 +14972,7 @@
    "height_source": "3D model",
    "mpn": "RC0603FR-071RL",
    "ref": "R3019",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1 \u03a9",
    "z": [
@@ -14957,14 +14982,14 @@
   },
   {
    "at": [
-    -8.85,
-    5.5
+    -10.0,
+    6.05
    ],
    "box": [
-    -10.225,
-    4.875,
-    -7.475,
-    6.125
+    -11.375,
+    5.425,
+    -8.625,
+    6.675
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15132,14 +15157,14 @@
   },
   {
    "at": [
-    -8.1,
-    6.8
+    -12.8,
+    5.85
    ],
    "box": [
-    -9.475,
-    6.175,
-    -6.725,
-    7.425
+    -14.175,
+    5.225,
+    -11.425,
+    6.475
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15157,14 +15182,14 @@
   },
   {
    "at": [
-    -10.9,
-    7.35
+    -7.95,
+    6.8
    ],
    "box": [
-    -12.275,
-    6.725,
-    -9.525,
-    7.975
+    -8.575,
+    5.425,
+    -7.325,
+    8.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15172,7 +15197,7 @@
    "height_source": "3D model",
    "mpn": "RT0603BRD071K62L",
    "ref": "R3204",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1.62 k\u03a9",
    "z": [
@@ -15232,14 +15257,14 @@
   },
   {
    "at": [
-    -8.1,
-    8.1
+    -10.0,
+    7.35
    ],
    "box": [
-    -9.475,
-    7.475,
-    -6.725,
-    8.725
+    -11.375,
+    6.725,
+    -8.625,
+    7.975
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15257,14 +15282,14 @@
   },
   {
    "at": [
-    -10.9,
-    8.65
+    -12.8,
+    7.15
    ],
    "box": [
-    -12.275,
-    8.025,
-    -9.525,
-    9.275
+    -14.175,
+    6.525,
+    -11.425,
+    7.775
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15282,14 +15307,14 @@
   },
   {
    "at": [
-    -13.7,
-    8.05
+    -14.85,
+    6.0
    ],
    "box": [
-    -15.075,
-    7.425,
-    -12.325,
-    8.675
+    -15.475,
+    4.625,
+    -14.225,
+    7.375
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15297,7 +15322,7 @@
    "height_source": "3D model",
    "mpn": "RC0603FR-071RL",
    "ref": "R3209",
-   "rotation": 0.0,
+   "rotation": 90.0,
    "side": "front",
    "value": "1 \u03a9",
    "z": [
@@ -15307,14 +15332,14 @@
   },
   {
    "at": [
-    -9.55,
-    9.95
+    -10.55,
+    8.65
    ],
    "box": [
-    -10.925,
-    9.325,
-    -8.175,
-    10.575
+    -11.925,
+    8.025,
+    -9.175,
+    9.275
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15332,14 +15357,14 @@
   },
   {
    "at": [
-    -16.5,
-    8.05
+    -16.9,
+    6.65
    ],
    "box": [
-    -17.875,
-    7.425,
-    -15.125,
-    8.675
+    -18.275,
+    6.025,
+    -15.525,
+    7.275
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15357,14 +15382,14 @@
   },
   {
    "at": [
-    -22.2,
-    4.35
+    -21.5,
+    4.25
    ],
    "box": [
-    -23.575,
-    3.725,
-    -20.825,
-    4.975
+    -22.875,
+    3.625,
+    -20.125,
+    4.875
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15432,14 +15457,14 @@
   },
   {
    "at": [
-    -13.7,
-    9.35
+    -13.35,
+    8.45
    ],
    "box": [
-    -15.075,
-    8.725,
-    -12.325,
-    9.975
+    -14.725,
+    7.825,
+    -11.975,
+    9.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15457,14 +15482,14 @@
   },
   {
    "at": [
-    -11.6,
-    10.7
+    -7.75,
+    8.85
    ],
    "box": [
-    -12.225,
-    9.325,
-    -10.975,
-    12.075
+    -9.125,
+    8.225,
+    -6.375,
+    9.475
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -15472,7 +15497,7 @@
    "height_source": "3D model",
    "mpn": "RT0603BRD071K62L",
    "ref": "R3216",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "1.62 k\u03a9",
    "z": [
@@ -16282,14 +16307,14 @@
   },
   {
    "at": [
-    -11.05,
-    21.0
+    -14.25,
+    19.9
    ],
    "box": [
-    -11.795,
-    20.605,
-    -10.305,
-    21.395
+    -14.995,
+    19.505,
+    -13.505,
+    20.295
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16307,14 +16332,14 @@
   },
   {
    "at": [
-    -0.75,
-    7.9
+    -3.75,
+    8.8
    ],
    "box": [
-    -1.495,
-    7.505,
-    -0.005,
-    8.295
+    -4.495,
+    8.405,
+    -3.005,
+    9.195
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16382,14 +16407,14 @@
   },
   {
    "at": [
-    -19.85,
-    16.8
+    -17.0,
+    14.4
    ],
    "box": [
-    -20.595,
-    16.405,
-    -19.105,
-    17.195
+    -17.745,
+    14.005,
+    -16.255,
+    14.795
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16407,14 +16432,14 @@
   },
   {
    "at": [
-    -22.25,
-    14.7
+    -18.5,
+    14.4
    ],
    "box": [
-    -22.995,
-    14.305,
-    -21.505,
-    15.095
+    -19.245,
+    14.005,
+    -17.755,
+    14.795
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16432,14 +16457,14 @@
   },
   {
    "at": [
-    -23.4,
-    14.75
+    -17.15,
+    15.2
    ],
    "box": [
-    -23.795,
-    14.005,
-    -23.005,
-    15.495
+    -17.895,
+    14.805,
+    -16.405,
+    15.595
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16447,7 +16472,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-0710KL",
    "ref": "R3803",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "10 k\u03a9",
    "z": [
@@ -16457,14 +16482,14 @@
   },
   {
    "at": [
-    -22.3,
-    15.85
+    -15.65,
+    15.5
    ],
    "box": [
-    -22.695,
+    -16.395,
     15.105,
-    -21.905,
-    16.595
+    -14.905,
+    15.895
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -16472,7 +16497,7 @@
    "height_source": "3D model",
    "mpn": "RC0201FR-0710KL",
    "ref": "R3804",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "10 k\u03a9",
    "z": [
@@ -16482,14 +16507,14 @@
   },
   {
    "at": [
-    -18.45,
-    15.4
+    -19.3,
+    15.45
    ],
    "box": [
-    -19.075,
-    14.025,
-    -17.825,
-    16.775
+    -20.675,
+    14.825,
+    -17.925,
+    16.075
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -16497,7 +16522,7 @@
    "height_source": "3D model",
    "mpn": "RL0603FR-070R1L",
    "ref": "R3805",
-   "rotation": 90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 m\u03a9",
    "z": [
@@ -16507,14 +16532,14 @@
   },
   {
    "at": [
-    -20.5,
-    15.75
+    -16.5,
+    16.55
    ],
    "box": [
-    -21.875,
-    15.125,
-    -19.125,
-    16.375
+    -17.875,
+    15.925,
+    -15.125,
+    17.175
    ],
    "edges": {},
    "footprint": "T1_Main_Board:R_0603_1608Metric",
@@ -16575,6 +16600,56 @@
    "rotation": 90.0,
    "side": "front",
    "value": "22 \u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
+    12.55,
+    0.4
+   ],
+   "box": [
+    11.805,
+    0.005,
+    13.295,
+    0.795
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-074K7L",
+   "ref": "R3903",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "4.7 k\u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
+    12.55,
+    1.2
+   ],
+   "box": [
+    11.805,
+    0.805,
+    13.295,
+    1.595
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-07100KL",
+   "ref": "R3904",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "100 k\u03a9",
    "z": [
     0.0,
     0.23
@@ -18109,31 +18184,6 @@
   },
   {
    "at": [
-    -5.1,
-    -26.0
-   ],
-   "box": [
-    -5.845,
-    -26.395,
-    -4.355,
-    -25.605
-   ],
-   "edges": {},
-   "footprint": "Resistor_SMD:R_0201_0603Metric",
-   "height": 0.23,
-   "height_source": "3D model",
-   "mpn": "RC0201FR-07100KL",
-   "ref": "R5308",
-   "rotation": 0.0,
-   "side": "front",
-   "value": "100 k\u03a9",
-   "z": [
-    0.0,
-    0.23
-   ]
-  },
-  {
-   "at": [
     15.0,
     -36.4
    ],
@@ -18235,13 +18285,13 @@
   {
    "at": [
     -2.1,
-    15.65
+    18.75
    ],
    "box": [
     -2.495,
-    14.905,
+    18.005,
     -1.705,
-    16.395
+    19.495
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -19009,13 +19059,13 @@
   },
   {
    "at": [
-    -3.95,
+    -2.35,
     0.5
    ],
    "box": [
-    -4.695,
+    -3.095,
     0.105,
-    -3.205,
+    -1.605,
     0.895
    ],
    "edges": {},
@@ -19034,14 +19084,14 @@
   },
   {
    "at": [
-    -4.65,
-    1.3
+    -0.85,
+    -0.2
    ],
    "box": [
-    -5.395,
-    0.905,
-    -3.905,
-    1.695
+    -1.595,
+    -0.595,
+    -0.105,
+    0.195
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -19059,14 +19109,14 @@
   },
   {
    "at": [
-    -3.5,
-    1.65
+    -5.0,
+    2.5
    ],
    "box": [
-    -3.895,
-    0.905,
-    -3.105,
-    2.395
+    -5.395,
+    1.755,
+    -4.605,
+    3.245
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -19134,14 +19184,14 @@
   },
   {
    "at": [
-    -4.65,
-    2.1
+    4.65,
+    0.4
    ],
    "box": [
-    -5.395,
-    1.705,
-    -3.905,
-    2.495
+    3.905,
+    0.005,
+    5.395,
+    0.795
    ],
    "edges": {},
    "footprint": "Resistor_SMD:R_0201_0603Metric",
@@ -19750,14 +19800,14 @@
   },
   {
    "at": [
-    -3.35,
-    18.95
+    -7.65,
+    18.85
    ],
    "box": [
-    -4.295,
-    18.005,
-    -2.405,
-    19.895
+    -8.595,
+    17.905,
+    -6.705,
+    19.795
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -19775,14 +19825,14 @@
   },
   {
    "at": [
-    -7.65,
-    18.85
+    -9.55,
+    18.55
    ],
    "box": [
-    -8.595,
-    17.905,
-    -6.705,
-    19.795
+    -10.495,
+    17.605,
+    -8.605,
+    19.495
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -19851,13 +19901,13 @@
   {
    "at": [
     -14.05,
-    19.35
+    18.55
    ],
    "box": [
     -14.995,
-    18.405,
+    17.605,
     -13.105,
-    20.295
+    19.495
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -19900,14 +19950,14 @@
   },
   {
    "at": [
-    -14.05,
-    17.45
+    -19.1,
+    19.35
    ],
    "box": [
-    -14.995,
-    16.505,
-    -13.105,
-    18.395
+    -20.045,
+    18.405,
+    -18.155,
+    20.295
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20000,14 +20050,14 @@
   },
   {
    "at": [
-    5.45,
-    16.25
+    -4.9,
+    5.1
    ],
    "box": [
-    4.505,
-    15.305,
-    6.395,
-    17.195
+    -5.845,
+    4.155,
+    -3.955,
+    6.045
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20025,14 +20075,14 @@
   },
   {
    "at": [
-    7.35,
-    16.25
+    3.05,
+    3.6
    ],
    "box": [
-    6.405,
-    15.305,
-    8.295,
-    17.195
+    2.105,
+    2.655,
+    3.995,
+    4.545
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20075,14 +20125,14 @@
   },
   {
    "at": [
-    -6.15,
-    13.05
+    -15.7,
+    8.35
    ],
    "box": [
-    -7.095,
-    12.105,
-    -5.205,
-    13.995
+    -16.645,
+    7.405,
+    -14.755,
+    9.295
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20100,14 +20150,14 @@
   },
   {
    "at": [
-    -9.25,
-    16.4
+    -10.1,
+    10.25
    ],
    "box": [
-    -10.195,
-    15.455,
-    -8.305,
-    17.345
+    -11.045,
+    9.305,
+    -9.155,
+    11.195
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20125,14 +20175,14 @@
   },
   {
    "at": [
-    -9.25,
-    14.5
+    -20.2,
+    5.85
    ],
    "box": [
-    -10.195,
-    13.555,
-    -8.305,
-    15.445
+    -21.145,
+    4.905,
+    -19.255,
+    6.795
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20150,14 +20200,14 @@
   },
   {
    "at": [
-    -6.85,
-    10.95
+    -17.6,
+    8.25
    ],
    "box": [
-    -7.795,
-    10.005,
-    -5.905,
-    11.895
+    -18.545,
+    7.305,
+    -16.655,
+    9.195
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20175,14 +20225,14 @@
   },
   {
    "at": [
-    -8.75,
-    12.6
+    -7.2,
+    10.45
    ],
    "box": [
-    -9.695,
-    11.655,
-    -7.805,
-    13.545
+    -8.145,
+    9.505,
+    -6.255,
+    11.395
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20225,14 +20275,14 @@
   },
   {
    "at": [
-    8.55,
-    18.15
+    -5.5,
+    15.5
    ],
    "box": [
-    7.605,
-    17.205,
-    9.495,
-    19.095
+    -6.445,
+    14.555,
+    -4.555,
+    16.445
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20275,14 +20325,14 @@
   },
   {
    "at": [
-    9.25,
-    16.25
+    -7.4,
+    15.0
    ],
    "box": [
-    8.305,
-    15.305,
-    10.195,
-    17.195
+    -8.345,
+    14.055,
+    -6.455,
+    15.945
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20325,14 +20375,14 @@
   },
   {
    "at": [
-    -0.75,
-    2.25
+    -7.65,
+    16.9
    ],
    "box": [
-    -1.695,
-    1.305,
-    0.195,
-    3.195
+    -8.595,
+    15.955,
+    -6.705,
+    17.845
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20350,14 +20400,14 @@
   },
   {
    "at": [
-    4.15,
-    2.25
+    6.55,
+    16.4
    ],
    "box": [
-    3.205,
-    1.305,
-    5.095,
-    3.195
+    5.605,
+    15.455,
+    7.495,
+    17.345
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20375,14 +20425,14 @@
   },
   {
    "at": [
-    4.6,
-    4.15
+    -9.3,
+    15.0
    ],
    "box": [
-    3.655,
-    3.205,
-    5.545,
-    5.095
+    -10.245,
+    14.055,
+    -8.355,
+    15.945
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20400,14 +20450,14 @@
   },
   {
    "at": [
-    5.3,
-    6.05
+    7.5,
+    14.5
    ],
    "box": [
-    4.355,
-    5.105,
-    6.245,
-    6.995
+    6.555,
+    13.555,
+    8.445,
+    15.445
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20425,14 +20475,14 @@
   },
   {
    "at": [
-    -0.75,
-    0.35
+    -11.2,
+    16.65
    ],
    "box": [
-    -1.695,
-    -0.595,
-    0.195,
-    1.295
+    -12.145,
+    15.705,
+    -10.255,
+    17.595
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20450,14 +20500,14 @@
   },
   {
    "at": [
-    6.5,
-    4.15
+    7.9,
+    12.6
    ],
    "box": [
-    5.555,
-    3.205,
-    7.445,
-    5.095
+    6.955,
+    11.655,
+    8.845,
+    13.545
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20475,14 +20525,14 @@
   },
   {
    "at": [
-    6.05,
-    2.25
+    8.45,
+    16.4
    ],
    "box": [
-    5.105,
-    1.305,
-    6.995,
-    3.195
+    7.505,
+    15.455,
+    9.395,
+    17.345
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20500,14 +20550,14 @@
   },
   {
    "at": [
-    7.2,
-    6.05
+    7.35,
+    9.75
    ],
    "box": [
-    6.255,
-    5.105,
-    8.145,
-    6.995
+    6.405,
+    8.805,
+    8.295,
+    10.695
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20525,14 +20575,14 @@
   },
   {
    "at": [
-    6.6,
-    7.95
+    -13.1,
+    16.65
    ],
    "box": [
-    5.655,
-    7.005,
-    7.545,
-    8.895
+    -14.045,
+    15.705,
+    -12.155,
+    17.595
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20550,14 +20600,14 @@
   },
   {
    "at": [
-    8.4,
-    4.15
+    8.55,
+    18.3
    ],
    "box": [
-    7.455,
-    3.205,
-    9.345,
-    5.095
+    7.605,
+    17.355,
+    9.495,
+    19.245
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20575,14 +20625,14 @@
   },
   {
    "at": [
-    7.95,
-    2.25
+    6.15,
+    6.95
    ],
    "box": [
-    7.005,
-    1.305,
-    8.895,
-    3.195
+    5.205,
+    6.005,
+    7.095,
+    7.895
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20600,14 +20650,14 @@
   },
   {
    "at": [
-    9.85,
-    2.25
+    -18.85,
+    17.05
    ],
    "box": [
-    8.905,
-    1.305,
-    10.795,
-    3.195
+    -19.795,
+    16.105,
+    -17.905,
+    17.995
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20625,14 +20675,14 @@
   },
   {
    "at": [
-    9.1,
-    6.05
+    -20.75,
+    17.05
    ],
    "box": [
-    8.155,
-    5.105,
-    10.045,
-    6.995
+    -21.695,
+    16.105,
+    -19.805,
+    17.995
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20650,14 +20700,14 @@
   },
   {
    "at": [
-    -9.55,
-    18.3
+    5.5,
+    3.6
    ],
    "box": [
-    -10.495,
-    17.355,
-    -8.605,
-    19.245
+    4.555,
+    2.655,
+    6.445,
+    4.545
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20675,14 +20725,14 @@
   },
   {
    "at": [
-    -11.15,
-    16.4
+    6.35,
+    1.65
    ],
    "box": [
-    -12.095,
-    15.455,
-    -10.205,
-    17.345
+    5.405,
+    0.705,
+    7.295,
+    2.595
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20700,14 +20750,14 @@
   },
   {
    "at": [
-    -13.05,
-    14.95
+    8.05,
+    7.1
    ],
    "box": [
-    -13.995,
-    14.005,
-    -12.105,
-    15.895
+    7.105,
+    6.155,
+    8.995,
+    8.045
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20725,14 +20775,14 @@
   },
   {
    "at": [
-    -4.85,
-    3.55
+    7.4,
+    5.05
    ],
    "box": [
-    -5.795,
-    2.605,
-    -3.905,
-    4.495
+    6.455,
+    4.105,
+    8.345,
+    5.995
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20750,14 +20800,14 @@
   },
   {
    "at": [
-    -14.95,
-    15.55
+    8.9,
+    3.15
    ],
    "box": [
-    -15.895,
-    14.605,
-    -14.005,
-    16.495
+    7.955,
+    2.205,
+    9.845,
+    4.095
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -20800,14 +20850,14 @@
   },
   {
    "at": [
-    -16.85,
-    15.5
+    9.3,
+    5.05
    ],
    "box": [
-    -17.795,
-    14.555,
-    -15.905,
-    16.445
+    8.355,
+    4.105,
+    10.245,
+    5.995
    ],
    "edges": {},
    "footprint": "opendap-generic:TestPoint_Pad_D0.8mm",
@@ -21344,7 +21394,7 @@
    "height_source": "3D model",
    "mpn": "RK3566",
    "ref": "U1301",
-   "rotation": 0.0,
+   "rotation": 180.0,
    "side": "back",
    "value": "RK3566",
    "z": [
@@ -21639,7 +21689,7 @@
     -14.865
    ],
    "edges": {},
-   "footprint": "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias",
+   "footprint": "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias",
    "height": 0.75,
    "height_source": "3D model",
    "mpn": "CS43198-CNZR",
@@ -21691,7 +21741,7 @@
     -14.865
    ],
    "edges": {},
-   "footprint": "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.5x3.5mm_ThermalVias",
+   "footprint": "cirrus-logic:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm_ThermalVias",
    "height": 0.75,
    "height_source": "3D model",
    "mpn": "CS43198-CNZR",
@@ -22125,12 +22175,37 @@
    "height_source": "3D model",
    "mpn": "KLMBG2JETD-B041",
    "ref": "U3801",
-   "rotation": 0.0,
+   "rotation": 180.0,
    "side": "back",
    "value": "KLMBG2JETD-B041",
    "z": [
     -1.766,
     -1.046
+   ]
+  },
+  {
+   "at": [
+    12.65,
+    23.65
+   ],
+   "box": [
+    11.965,
+    22.465,
+    13.335,
+    24.335
+   ],
+   "edges": {},
+   "footprint": "texas-instruments:Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm",
+   "height": 0.5,
+   "height_source": "3D model",
+   "mpn": "TPS22916CYFPR",
+   "ref": "U3901",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "TPS22916CYFPR",
+   "z": [
+    0.0,
+    0.5
    ]
   },
   {
@@ -23366,14 +23441,14 @@
   },
   {
    "at": [
-    7.0,
-    12.8
+    11.1,
+    14.6
    ],
    "box": [
-    5.305,
-    10.705,
-    8.695,
-    15.295
+    9.405,
+    12.505,
+    12.795,
+    17.095
    ],
    "edges": {},
    "footprint": "ndk:Crystal_SMD_NDK_NX3225GA-4Pin_3.2x2.5mm",
@@ -23468,7 +23543,7 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "09439fadb20c7e2a35ba94a3c361f7a7df3833c9f912d47239a578a13ceb0eee"
+  "sha256": "33338e8ff7fddb75bc32305154042af3053e4f888fe15ff876d8335a49e84dd8"
  },
  "step": {
   "back_face_z": -0.055,

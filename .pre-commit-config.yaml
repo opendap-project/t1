@@ -63,11 +63,12 @@ repos:
         files: ^case/core/
       - id: case-core-checks-current
         # The plan checks only (no FreeCAD): the STEP and its interference rows come from build.py at a case change.
+        # Board commits do not trigger it: the case is rebuilt against the board export at tagged board states.
         name: case core checks current (build.py --check)
         entry: python3 case/core/cad/build.py --check
         language: system
         pass_filenames: false
-        files: ^(case/core/|product/records/envelope\.toml$|board/export/|interfaces/faceplate/interface\.toml$)
+        files: ^(case/core/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-export-valid
         name: case export follows the component export contract (odw component validate)
         entry: odw component validate case/export
@@ -141,9 +142,15 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/hardware/main-board/pcb/
+      - id: board-export-facts-current
+        # The facts follow every board commit (KiCad's Python reads the board, seconds); the STEP is regenerated
+        # only at tagged states (export.py --step), so between tags it can lag the facts.
+        name: board export facts current (export.py --check)
+        entry: python3 board/hardware/main-board/pcb/export.py --check
+        language: system
+        pass_filenames: false
+        files: ^board/(?:hardware/main-board/(?:t1-main-board\.kicad_pcb$|pcb/(?:export|heights|shields))|export/)
       - id: board-export-valid
-        # The facts are checked against the board file only at tagged states (export.py --check), not here: the
-        # export follows the tags, and routing commits change the board file between them.
         name: board export follows the component export contract (odw component validate)
         entry: odw component validate board/export
         language: system

@@ -6,7 +6,14 @@ millimetres; KiCad draws the board centre at (100, 100) mm with its y down. z = 
 towards the display), +z towards the display, the board between z = -thickness and 0; a back part hangs below
 -thickness. A part's box is its placed courtyard (the outline placement keeps clear, KLC F5.3), not its body; its
 height is heights.py's (the 3D model, or the data sheet value that decides a height zone, with its source). The
-STEP of the export carries the bodies.
+STEP of the export carries the bodies. For an edge part whose body overhangs the outline (a jack, the USB-C, a
+button), the courtyard can stop short of the body: the case side takes the body at the edge from the STEP.
+A part's rotation is KiCad's orientation as drawn (degrees), for a back part too: not mirrored to the front view.
+
+The thickness is the stack-up's nominal value; thickness_range adds the fab's +-0.10 mm (PCB-S-01, stack-up §1).
+"step" places the STEP against the board: kicad-cli's board body is the dielectric and inner copper only (body_z,
+z = 0 at its back), the outer copper and mask lie outside it (back_face_z is the board's back face), and each model is
+seated KICAD_SEAT beyond the outer layers (seat_z), as kicad-cli 10.0.7 draws it.
 
 A part "reaches" an edge when its box comes within EDGE_NEAR of the outline there: the edge parts (jacks, USB-C,
 buttons, microSD, connectors at the edge) the case opens or relieves. A negative distance is an overhang past the
@@ -19,6 +26,8 @@ SCHEMA = "opendap.board-facts/v1"
 OX, OY = 100.0, 100.0          # geometry.py: KiCad's position of the board centre
 EDGE_NEAR = 1.0                # mm: a box this close to the outline reaches that edge
 ND = 4                         # decimals kept: 0.1 um, below every board grid
+THICKNESS_TOL = 0.10           # mm, the fab's board thickness tolerance (PCB-S-01, stack-up §1)
+KICAD_SEAT = 0.030             # mm, kicad-cli 10.0.7: a model's seat beyond the outer copper and mask (measured)
 
 
 def _r(v):
@@ -73,13 +82,23 @@ def document(raw, sha256):
                  "the front face (F.Cu), +z towards the display; millimetres",
         "board": {"name": raw["board"], "outline": outline,
                   "size": [_r(outline[2] - outline[0]), _r(outline[3] - outline[1])],
-                  "thickness": _r(t), "z": [_r(-t), 0.0]},
+                  "thickness": _r(t), "thickness_range": [_r(t - THICKNESS_TOL), _r(t + THICKNESS_TOL)],
+                  "z": [_r(-t), 0.0]},
+        "step": step_frame(t, raw["outer"]),
         "edge_near_mm": EDGE_NEAR,
         "holes": holes,
         "edge_parts": [{k: p[k] for k in ("ref", "mpn", "side", "at", "rotation", "box", "z", "edges")}
                        for p in parts if p["edges"]],
         "parts": parts,
     }
+
+
+def step_frame(t, outer):
+    """Where the STEP's board and models sit, in the STEP's own z (z = 0 at the back of kicad-cli's board body)."""
+    body = t - outer["front"] - outer["back"]
+    return {"body_z": [0.0, _r(body)], "back_face_z": _r(-outer["back"]), "front_face_z": _r(body + outer["front"]),
+            "seat_z": {"front": _r(body + outer["front"] + KICAD_SEAT), "back": _r(-outer["back"] - KICAD_SEAT)},
+            "source": "kicad-cli 10.0.7, measured on the T1 board's STEP"}
 
 
 def dumps(doc):

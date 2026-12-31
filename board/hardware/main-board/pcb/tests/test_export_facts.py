@@ -10,7 +10,8 @@ import export_facts as ef  # noqa: E402
 
 RAW = {
     "board": "t1-main-board",
-    "thickness": 1.2,
+    "thickness": 1.046,
+    "outer": {"front": 0.055, "back": 0.055},
     "outline": [70.45, 54.2, 129.55, 145.8],
     "footprints": [
         {"ref": "J4001", "value": "GT-3321667P-01", "mpn": "GT-3321667P-01",
@@ -64,7 +65,7 @@ class Document(unittest.TestCase):
         self.assertEqual(d["source"], {"file": "t1-main-board.kicad_pcb", "sha256": "abc123"})
         self.assertEqual(d["board"]["outline"], [-29.55, -45.8, 29.55, 45.8])
         self.assertEqual(d["board"]["size"], [59.1, 91.6])
-        self.assertEqual(d["board"]["z"], [-1.2, 0.0])
+        self.assertEqual(d["board"]["z"], [-1.046, 0.0])
 
     def test_parts_sorted_and_framed(self):
         refs = [p["ref"] for p in self.doc["parts"]]
@@ -72,7 +73,7 @@ class Document(unittest.TestCase):
         j = self.doc["parts"][2]
         self.assertEqual(j["at"], [-14.8, -38.65])
         self.assertEqual(j["box"], [-21.0, -46.6, -8.6, -32.0])
-        self.assertEqual(j["z"], [-6.6, -1.2])
+        self.assertEqual(j["z"], [-6.446, -1.046])
         self.assertEqual(j["edges"], {"bottom": -0.8})
 
     def test_holes(self):
@@ -84,6 +85,22 @@ class Document(unittest.TestCase):
     def test_deterministic(self):
         self.assertEqual(ef.dumps(self.doc), ef.dumps(ef.document(RAW, "abc123")))
         self.assertTrue(ef.dumps(self.doc).endswith("\n"))
+
+
+class Thickness(unittest.TestCase):
+    def test_range_carries_the_fab_tolerance(self):
+        b = ef.document(RAW, "abc")["board"]
+        self.assertEqual(b["thickness"], 1.046)
+        self.assertEqual(b["thickness_range"], [0.946, 1.146])     # PCB-S-01, the fab's +-0.10 mm
+
+
+class StepFrame(unittest.TestCase):
+    def test_seats_match_kicad_cli(self):
+        # kicad-cli 10.0.7 on the T1 board: body z 0..0.936, front models from 1.021, back models up to -0.085
+        st = ef.document(RAW, "abc")["step"]
+        self.assertEqual(st["body_z"], [0.0, 0.936])
+        self.assertEqual(st["seat_z"], {"front": 1.021, "back": -0.085})
+        self.assertEqual(st["back_face_z"], -0.055)
 
 
 class Step(unittest.TestCase):

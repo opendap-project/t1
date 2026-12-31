@@ -17,15 +17,17 @@ def _box(b):
 
 
 def _field(fp, name):
-    try:
-        f = fp.GetFieldByName(name)
-    except Exception:
-        return ""
-    return f.GetText() if f is not None else ""
+    """A footprint field's text, "" when the footprint has none (KiCad 9 and 10 have no GetFieldByName)."""
+    for f in fp.GetFields():
+        if f.GetName() == name:
+            return f.GetText()
+    return ""
 
 
 def footprint(fp):
     back = fp.GetLayer() == pcbnew.B_Cu
+    if hasattr(fp, "BuildCourtyardCaches"):   # a board file KiCad has not checked has no courtyard cache yet
+        fp.BuildCourtyardCaches()
     cy = fp.GetCourtyard(pcbnew.B_CrtYd if back else pcbnew.F_CrtYd)
     if cy.OutlineCount():
         court = _box(cy.BBox())

@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -90,9 +91,20 @@ def facts():
             sys.stderr.write(r.stdout + r.stderr)
             raise SystemExit("export: reading the board failed")
         data = json.load(open(raw))
+    data["outer"] = outer_layers(open(PCB).read())
     for f in data["footprints"]:
         f["height"], f["height_source"] = part_height(f)
     return ef.dumps(ef.document(data, sha256(PCB)))
+
+
+def outer_layers(text):
+    """The outer copper and mask thickness on each side, from the board file's stack-up."""
+    th = dict(re.findall(r'\(layer "([FB]\.(?:Cu|Mask))"\s*\(type "[^"]*"\)(?:\s*\(color "[^"]*"\))?\s*\(thickness '
+                         r'([0-9.]+)\)', text))
+    if len(th) != 4:
+        raise SystemExit("export: the stack-up's outer copper and mask thicknesses were not found")
+    return {"front": round(float(th["F.Cu"]) + float(th["F.Mask"]), 4),
+            "back": round(float(th["B.Cu"]) + float(th["B.Mask"]), 4)}
 
 
 def part_height(f):

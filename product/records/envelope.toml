@@ -16,10 +16,17 @@ height_mm = 95.0
 thickness_mm = 25.0
 source = "T1-031; ADR 0006 item 1"
 
-# Board ADR 0025 item 1: walls on all four sides (case-board interface CB-02).
+# Board ADR 0025 item 1: walls on all four sides (case-board interface CB-02). The corner radius is the case's
+# provisional value (the industrial design spec asks for comfortable radii and states none), open for review; the
+# board's corner radius follows from it: corner_radius_mm - wall_mm - board_clearance_mm, concentric with the cavity.
 [case]
 wall_mm = 1.2
 source = "board ADR 0025 item 1"
+corner_radius_mm = 5.0
+corner_radius_status = "provisional"
+corner_radius_source = "case core spec §5 (case/docs/specs/core.md)"
+board_clearance_mm = 0.5
+board_clearance_source = "case-board interface CB-03"
 
 # The thickness stack, front (faceplate) to back: board ADR 0025 item 2, which keeps board ADR 0016's stack.
 [[layer]]

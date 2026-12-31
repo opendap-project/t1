@@ -150,6 +150,11 @@ Record: `product/records/envelope.toml`. Schema: `product/records/schemas/envelo
 |---|---|---|---|
 | `wall_mm` | number | yes | Wall thickness on every side, mm. |
 | `source` | string | yes | The decision the value comes from. |
+| `corner_radius_mm` | number | no | The body's plan-view corner radius on its outer face, mm. |
+| `corner_radius_status` | `"decided"` or `"provisional"` | no | Decided by the maintainers, or the case's provisional value, open for review. |
+| `corner_radius_source` | string | no | Where the radius comes from. |
+| `board_clearance_mm` | number | no | Board outline to cavity on every side, mm (CB-03). The board's corner radius is corner_radius_mm - wall_mm - board_clearance_mm, concentric with the cavity. |
+| `board_clearance_source` | string | no | Where the clearance comes from. |
 
 ### `[[layer]]`
 

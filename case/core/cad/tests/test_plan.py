@@ -10,13 +10,13 @@ import check  # noqa: E402
 import hatroute  # noqa: E402
 import plan  # noqa: E402
 
-ENV = {"body": {"width_mm": 62.5, "height_mm": 95.0, "thickness_mm": 25.0}, "case": {"wall_mm": 1.2},
+ENV = {"body": {"width_mm": 62.5, "height_mm": 95.0, "thickness_mm": 25.0}, "case": {"wall_mm": 1.2, "corner_radius_mm": 5.0, "board_clearance_mm": 0.5},
        "layer": [{"id": i, "thickness_mm": t} for i, t in (
            ("lens-oca", 0.9), ("display", 5.5), ("display-gap", 1.3), ("board", 1.2), ("back-components", 1.5),
            ("pocket-floor", 0.4), ("battery", 12.3), ("back-cover", 1.5), ("hat-features", 0.4))]}
 
 CORE = {
-    "shell": {"corner_radius_mm": 5.0, "edge_radius_mm": 0.8},
+    "shell": {"edge_radius_mm": 0.8},
     "board_mount": {"screw": "M2", "boss_od_mm": 5.0, "bore_mm": 2.4, "rib_mm": 1.2},
     "floor": {"pocket": [-25.65, -28.55, 25.65, 38.55], "relief_clearance_mm": 0.3},
     "shelf": {"footprint": [6.0, -45.0, 21.0, -34.0], "pads": [[10.5, -39.5]], "pad_window_mm": 2.5},

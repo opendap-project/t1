@@ -38,8 +38,18 @@
       "description": "What the case takes from the body's outline.",
       "properties": {
         "wall_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Wall thickness on every side, mm."},
-        "source": {"type": "string", "minLength": 1, "description": "The decision the value comes from."}
-      }
+        "source": {"type": "string", "minLength": 1, "description": "The decision the value comes from."},
+        "corner_radius_mm": {"type": "number", "exclusiveMinimum": 0,
+                             "description": "The body's plan-view corner radius on its outer face, mm."},
+        "corner_radius_status": {"enum": ["decided", "provisional"],
+                                 "description": "Decided by the maintainers, or the case's provisional value, open for review."},
+        "corner_radius_source": {"type": "string", "minLength": 1, "description": "Where the radius comes from."},
+        "board_clearance_mm": {"type": "number", "minimum": 0,
+                               "description": "Board outline to cavity on every side, mm (CB-03). The board's corner radius is corner_radius_mm - wall_mm - board_clearance_mm, concentric with the cavity."},
+        "board_clearance_source": {"type": "string", "minLength": 1, "description": "Where the clearance comes from."}
+      },
+      "dependentRequired": {"corner_radius_mm": ["corner_radius_status", "corner_radius_source"],
+                            "board_clearance_mm": ["board_clearance_source"]}
     },
     "layer": {
       "type": "array",

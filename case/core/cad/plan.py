@@ -78,7 +78,7 @@ def plan(core, env, facts):
     seat = P["display-gap"][0]                              # the faceplate's back plane: the display's back face
     walls_z = [P["back-cover"][1], P["lens-oca"][0]]        # walls from the back cover's outer face to the front
     sh = core["shell"]
-    R = sh["corner_radius_mm"]
+    R = env["case"]["corner_radius_mm"]                     # the envelope record carries it (provisional there)
 
     def zb(z):
         return _r(board_front + z)
@@ -182,7 +182,7 @@ def plan(core, env, facts):
         "board": {"front": board_front, "back": board_back, "outline": facts["board"]["outline"]},
         "features": feats,
         "board_corner_relief": corner_relief(feats, facts, fm),
-        "board_outline": board_outline(facts, R - wall, feats),
+        "board_outline": board_outline(facts, R - wall, feats, env["case"]["board_clearance_mm"]),
         "column_search": search,
         "faceplate_anchors": anchors,
     }
@@ -253,13 +253,13 @@ def corner_relief(feats, facts, fm):
     return out
 
 
-def board_outline(facts, rin, feats):
+def board_outline(facts, rin, feats, clearance=0.5):
     """The board outline the case gives the board: the facts' rectangle with its corners rounded concentric with the
     cavity's (the cavity's inner radius less the board's 0.5 mm clearance, CB-03), less a notch at each column the
     outline reaches (corner_relief). The board's owner applies it; until then the check measures against it."""
     o = facts["board"]["outline"]
     notches = [{"at": c["at"], "radius": c["radius"]} for c in corner_relief(feats, facts, None) if c["board_reaches"]]
-    return {"rect": o, "corner_radius": _r(rin - 0.5), "notches": notches}
+    return {"rect": o, "corner_radius": _r(rin - clearance), "notches": notches}
 
 
 def dumps(p):

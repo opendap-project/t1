@@ -28,7 +28,7 @@ The board seats by its back face, so the 0.154 mm between its nominal thickness 
 
 The plan is an ordered list of features (add or cut), built in that order by FreeCAD and read in that order by the checks:
 
-1. **Shell and cavity.** A rounded rectangle 62.5 × 95.0 mm, corner radius 5.0 mm (provisional), walls 1.2 mm (CB-02), from the back cover's outer face to the front face.
+1. **Shell and cavity.** A rounded rectangle 62.5 × 95.0 mm, corner radius 5.0 mm (provisional), walls 1.2 mm (CB-02), from the back cover's outer face to the front face. The radius is published in the [envelope record](../../../product/records/envelope.toml) (`[case] corner_radius_mm`, with its status), beside the board clearance (`board_clearance_mm`, CB-03). The board's corner radius follows from them: 5.0 − 1.2 − 0.5 = 3.3 mm, concentric with the cavity.
 2. **Pocket floor.** A 0.4 mm plate over the pocket's y range (CB-04), fused to the side walls.
 3. **Speaker shelf.** The floor's plane over CB-05's footprint, carried to the bottom wall, with a window at each spring-contact pad (TP5501, TP5502).
 4. **Board bosses.** Ø5.0 mm (provisional) at the four holes (CB-09), from the floor's back face to the board's back face, each tied to its nearest walls by 1.2 mm ribs, with an M2 clearance bore (ISO 273 medium, 2.4 mm).

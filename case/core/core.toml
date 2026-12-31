@@ -17,8 +17,7 @@ board_facts = "board/export/t1-main-board.facts.json"
 # The body's outline in plan view: a rounded rectangle (industrial design §2.1: "rounded rectangular enclosure with
 # comfortable corner radii"; it states no value).
 [shell]
-corner_radius_mm = 5.0
-corner_radius_status = "provisional"
+# The plan-view corner radius is in the envelope record ([case] corner_radius_mm, provisional): the board reads it there.
 edge_radius_mm = 0.8
 edge_radius_status = "provisional"
 edge_radius_note = "front and back outer edges; below the 1.2 mm wall so the fillet leaves wall material"

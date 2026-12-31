@@ -9,6 +9,7 @@ rerun gives the same board; fills nothing (the route stage fills every zone at i
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -41,8 +42,11 @@ def shape(ops):
 
 
 def main():
-    with open(sys.argv[1]) as fh:
-        plane_list = json.load(fh)
+    with open(sys.argv[1], "rb") as fh:
+        raw = fh.read()
+    plane_list = json.loads(raw)
+    # reproducible UUIDs (KiCad writes zones in UUID order), a seed of their own: the plane data's digest
+    pcbnew.KIID.SeedGenerator(int.from_bytes(hashlib.sha256(raw).digest()[:4], "big") or 1)
     path = sys.argv[2]
     board = pcbnew.LoadBoard(path)
     names = {p["name"] for p in plane_list}

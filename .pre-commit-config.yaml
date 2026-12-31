@@ -27,7 +27,7 @@ repos:
     hooks:
       - id: reuse
   - repo: https://github.com/opendap-project/tools
-    rev: v0.5.55
+    rev: v0.5.59
     hooks:
       - id: no-stray-files
       - id: docs-check
@@ -301,7 +301,7 @@ repos:
 # >>> odw sync: managed block from the workspace templates; edit them, not this block
   # Visual outputs (RFC 0021): stamps current before each commit, regenerated before each push
   - repo: https://github.com/opendap-project/tools
-    rev: v0.5.55
+    rev: v0.5.59
     hooks:
       - id: outputs-current
       - id: outputs-regenerate

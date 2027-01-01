@@ -16,7 +16,7 @@
   - 8-P keeps the core-rail plane pair (L2/L3) and adds a second stripline, L6;
   - 8-D gives three striplines but drops the plane pair, and its L3/L4 broadside coupling is 12.35 % (PCB-S-12 and S-20 not met).
 - **8-P's figures:**
-  - 1.052 mm nominal, 1.157 mm at the worst tolerance;
+  - 1.052 mm nominal. At the worst thickness tolerance it is 1.152 mm with the fab's ±0.10 mm (PCB-S-01), or 1.157 mm with ±10 %; the candidate study takes the worse of the two, 1.157 mm;
   - every impedance track at 77.5 µm or more, over the 3 mil floor.
   - flow capacity λ 1.460 on the placement as it stands, with L6 added as a third routing layer and 3 × W on both striplines (lever matrix); the bottleneck shrinks to a 0.6 × 0.3 mm spot.
 
@@ -46,12 +46,12 @@ The maintainers decided the layer count. The stack, candidate 8-P, was chosen wi
 ## Consequences
 
 - **Cost and DFM.** One process class above v3 at both scales: one more press, two more layers and a buried drill, with the same laser levels. At prototype scale the DFM review is the check. At production scale, layer registration across three presses drives the yield; warp is checked on the first panels (candidate study, "DFM at both scales").
-- **Thickness in the body's stack (T1-031).** The case and board interface's thickness stack (its §1.1) gives the main board a 1.2 mm layer, PCB-S-01's maximum, not its nominal thickness. The 25.0 mm body therefore holds at 1.052 mm, and also at the fab's worst case of 1.152 mm.
+- **Thickness in the body's stack (T1-031).** The case and board interface's thickness stack (its §1.1) gives the main board a 1.2 mm layer, PCB-S-01's maximum, not its nominal thickness. The 25.0 mm body therefore holds at 1.052 mm and at the worst thickness, 1.157 mm (the worse of the fab's +0.10 mm and +10 %, candidate study).
   - **Front face.** The board's front face stays at z +4.8, the top of its layer (case core spec §1). The board grows towards the back by 0.006 mm, so its back face (datum A, the boss tops) moves from +3.754 to +3.748.
   - **Back clearance.** The 1.5 mm back parts under the pocket go from 0.154 mm to 0.148 mm above the pocket floor.
     - The clearance is fixed by the datums, the boss tops and the floor, so the board's thickness tolerance does not reduce it.
     - It stays the open item it was: the pocket floor's check of the sheet face against the lowest back part, under its 0.2 mm limit, where the liner insulates (case ADR 0007, pocket-floor checks).
-  - **Tolerance.** The board seats on its back face, so the fab's ±0.10 mm moves only the front face. The display-to-board gap absorbs that: 1.3 mm for front parts of at most 1.0 mm (PCB-Z-03).
+  - **Tolerance.** The board seats on its back face, so its thickness tolerance moves only the front face. The display-to-board gap absorbs that: 1.3 mm for front parts of at most 1.0 mm (PCB-Z-03), so at least 0.195 mm stays at the worst thickness.
   - **Who recomputes.** The case and its datums are rebuilt against the new back face.
 - **Placement.** The U2101 move (+4.5 mm) and the relocation of U4101–U4103 are dropped unless v4's route needs them.
 - **Applied in a following change:**

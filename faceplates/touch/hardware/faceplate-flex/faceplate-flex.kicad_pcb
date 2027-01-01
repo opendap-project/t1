@@ -997,7 +997,7 @@
 			(uuid "9529dbd3-2c95-45c0-be5d-cdfaa5e0dbf0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-523.step"
+		(model "${OPENDAP_KICAD_3DMODELS}/diodes-inc.3dshapes/SOT-523.step"
 			(offset
 				(xyz 0 0 0)
 			)

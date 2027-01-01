@@ -54,7 +54,7 @@ class Figures(unittest.TestCase):
         pages = instructions.build()
         for name in figures.plan(doc()):
             self.assertIn("data:image/png;base64,", pages["page-%s.svg" % name[5:]])
-        self.assertIn("the faceplate&apos;s display, lens and sleeves", pages["page-07.svg"].replace("'", "&apos;"))
+        self.assertIn("the faceplate&apos;s lens and sleeves, and its display but as its envelope", pages["page-07.svg"].replace("'", "&apos;"))
 
     def test_a_model_of_several_files_with_an_offset(self):
         d = doc()

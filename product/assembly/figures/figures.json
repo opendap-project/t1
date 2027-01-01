@@ -176,7 +176,8 @@
  "step-07": {
   "added": [
    "faceplate",
-   "faceplate-frame"
+   "faceplate-frame",
+   "faceplate-display"
   ],
   "context": [
    "core",
@@ -192,7 +193,7 @@
    },
    "faceplate": {
     "file": "faceplates/touch/export/t1-touch-faceplate-flex.step",
-    "not_drawn": "the faceplate's display, lens and sleeves (its flex and frame are exported; the flex flat)",
+    "not_drawn": "the faceplate's lens and sleeves, and its display but as its envelope (its flex, frame and display envelope are exported; the flex flat)",
     "offset_mm": [
      0.0,
      0.0,
@@ -200,6 +201,12 @@
     ],
     "sha256": [
      "a5e8897570160bc4dbbb5027534282a7a2654bdb71073c02ab9d82fcc6db9d99"
+    ]
+   },
+   "faceplate-display": {
+    "file": "faceplates/touch/export/t1-touch-faceplate-display-envelope.step",
+    "sha256": [
+     "61f0c62da8d4bd8c5108ecd7c75e6c61d4c9d7d0e0e8f1330b1910076726d61b"
     ]
    },
    "faceplate-frame": {

@@ -42,13 +42,16 @@ The touch faceplate's frame ([ADR 0003](../../docs/adr/0003-the-frame-is-glass-f
 
 ## Checks
 
-The STEP is checked against its neighbours with `odw mech interfere` (one OCC thread). The results are in the table below.
+The STEP is checked against its neighbours with `odw mech interfere cad/interfere.toml` (one OCC thread), together with the display module's envelope (`export/t1-touch-faceplate-display-envelope.step`: its largest outline, the E35GH's size plus ±0.3, pushed into the datum corner, from the seat through its 5.5 layer), so no check runs without the display's body. The envelope against the frame is checked on the plan instead (`cad/tests`): inside it the frame has material only in the fingers' bumps, which the largest module deflects by design. The results are in the table below.
 
 | Pair | Clearance asked | Result |
 |---|---|---|
 | Frame and the case core (its pads, walls and bosses) | 0.02 | 0 fail, 0 tight |
 | Frame and the faceplate flex with its parts, its back face (L2) at z 6.15 | 0.1 | 0 fail; 1 tight, 0.05 where the flex passes over H1's and H3's rings: the anchor stack's channel clearance below the flex (`hardware/anchor-stack.toml`). The arm's inside corner into the neck clears its relief by the channel's 0.15 grow |
 | Frame and the main board with its parts (the board's STEP lifted 3.833, its back on the core's bosses) | 0.1 | 1 fail: C2912's model stands 1.25 over the board (z 6.11), above the seat, under the frame's left band and the flex's arm; the board's facts give it 1.0 |
+| Display envelope and the faceplate flex | 0 | 1 fail: the flex's neck band (y −40.0 to −39.4), drawn flat at z 6.15, inside the display's footprint above the seat; its fold under the display is open (faceplate flex, input F5) |
+| Display envelope and the main board | 0.1 | 10 fail, 1 tight: the 22 µF capacitors C2903, C2907, C2911, C2913 to C2917, C2920 and C2922 (and C2912, tight) under the display: their models stand 1.25 over the board (z 6.11), above the seat; the board's facts give them 1.0 |
+| Display envelope and the case core | 0 | 0 fail |
 
 **Picture.** The faceplate-location tool carries the module's place in the pocket. Pushed against its datum walls, only their ±0.05 counts: with the location, the frame moves the picture ±0.115 RSS. Left to float, the module's own outline would make that ±0.27. Adding the active area's place in the module (±0.3, **UNVERIFIED**) gives ±0.32 RSS.
 

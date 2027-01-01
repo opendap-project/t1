@@ -82,6 +82,19 @@ def display_pocket(i):
     return _box(x0, y1 - span[1], x0 + span[0], y1)
 
 
+def display_envelope(i):
+    """The display module's envelope: its largest outline (the nominal size plus the general tolerance) pushed into the
+    datum corner, from the seat through the display's layer. The module itself is not modelled; this box stands for it
+    in every interference check and figure."""
+    d = i["t"]["display"]
+    (dw, dh), (dx, dy) = i["display"]
+    w, h = dw + d["outline_tol_mm"], dh + d["outline_tol_mm"]
+    x0 = dx - dw / 2 if "left" in d["datum"] else dx + dw / 2 - w
+    y1 = dy + dh / 2 if "top" in d["datum"] else dy - dh / 2 + h
+    return {"id": "display-envelope", "kind": "box", "op": "add", "box": _box(x0, y1 - h, x0 + w, y1),
+            "z": [i["seat"], round(i["seat"] + i["display_t"], 4)]}
+
+
 def fingers(i, pocket):
     """The fingers on the pocket's far walls: each bump (add) and the cuts that free its beam, as the lands'."""
     d = i["t"]["display"]
@@ -163,7 +176,7 @@ def plan(i):
     return {"features": f, "facts": {"edge": [round(v, 4) for v in edge], "radius": round(radius, 4),
                                      "pocket": pocket, "lens": lens, "ledge_z": round(front, 4),
                                      "top_z": round(top, 4), "seat_z": seat, "ring_z0": round(ring_z0, 4),
-                                     "port": port}}
+                                     "port": port, "display_envelope": display_envelope(i)}}
 
 
 def lens_port(p, lens, t, pocket):

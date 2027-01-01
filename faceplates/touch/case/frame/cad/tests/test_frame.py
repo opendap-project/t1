@@ -1,6 +1,7 @@
 """The touch faceplate frame's plan, checks and drawing checks (no FreeCAD)."""
 import copy
 import os
+import re
 import sys
 import unittest
 
@@ -97,6 +98,55 @@ class Frame(unittest.TestCase):
         b = next(f for f in self.p["features"] if f["id"] == "flex-channel-foot-corner")["box"]
         self.assertGreaterEqual(b[2] + 1e-9, arm[2] + pcb["inner_radius"] + g)
         self.assertGreaterEqual(b[3] + 1e-9, y + pcb["inner_radius"] + g)
+
+    def test_the_display_envelope_is_the_largest_module_in_the_datum_corner_inside_the_pocket(self):
+        env, pk = self.p["facts"]["display_envelope"], self.p["facts"]["pocket"]
+        (w, h), tol = self.i["display"][0], self.i["t"]["display"]["outline_tol_mm"]
+        b = env["box"]
+        self.assertAlmostEqual(b[2] - b[0], w + tol, places=6)
+        self.assertAlmostEqual(b[3] - b[1], h + tol, places=6)
+        self.assertAlmostEqual(b[0], pk[0], places=6)       # the left datum wall
+        self.assertAlmostEqual(b[3], pk[3], places=6)       # the top datum wall
+        self.assertLess(b[2], pk[2])
+        self.assertGreater(b[1], pk[1])
+        self.assertEqual(env["z"], [self.p["facts"]["seat_z"], self.p["facts"]["ledge_z"]])
+
+    def test_inside_the_display_envelope_the_frame_has_material_only_in_the_fingers_bumps(self):
+        """The largest module against the frame (interfere.toml leaves this pair to the plan): every point just inside
+        the envelope's sides and back, on a 0.1 grid, is empty but where a finger's bump stands."""
+        env = self.p["facts"]["display_envelope"]
+        (x0, y0, x1, y1), (z0, z1) = env["box"], env["z"]
+        bumps = [f for f in self.p["features"] if re.fullmatch(r"finger-\d+", f["id"])]
+
+        def in_bump(x, y, z):
+            return any(b["box"][0] <= x <= b["box"][2] and b["box"][1] <= y <= b["box"][3] and
+                       b["z"][0] <= z <= b["z"][1] for b in bumps)
+        pts, e = [], 0.02
+        zs = [z0 + e] + [z0 + (z1 - z0) * k / 20 for k in range(1, 20)] + [z1 - e]
+        for k in range(int((x1 - x0) / 0.1) + 1):
+            x = min(x0 + 0.1 * k, x1)
+            pts += [(x, y0 + e, z) for z in zs] + [(x, y1 - e, z) for z in zs]
+        for k in range(int((y1 - y0) / 0.1) + 1):
+            y = min(y0 + 0.1 * k, y1)
+            pts += [(x0 + e, y, z) for z in zs] + [(x1 - e, y, z) for z in zs]
+        for k in range(0, int((x1 - x0) / 0.5) + 1):
+            for j in range(0, int((y1 - y0) / 0.5) + 1):
+                pts.append((min(x0 + 0.5 * k, x1 - e), min(y0 + 0.5 * j, y1 - e), z0 + e))
+        hits = [q for q in pts if plan_solid(self.p, *q) and not in_bump(*q)]
+        self.assertEqual(hits[:5], [])
+        self.assertTrue(any(plan_solid(self.p, *q) for q in pts if in_bump(*q)))   # the bumps do reach it
+
+    def test_the_interference_set_carries_the_display_and_finds_every_step(self):
+        import tomllib
+        path = os.path.join(os.path.dirname(HERE), "interfere.toml")
+        with open(path, "rb") as fh:
+            spec = tomllib.load(fh)
+        names = {b["name"] for b in spec["body"]}
+        self.assertTrue({"frame", "display", "flex", "core", "board"} <= names)
+        for b in spec["body"]:
+            self.assertTrue(os.path.isfile(os.path.join(os.path.dirname(path), b["step"])), b["step"])
+        pairs = {(q["a"], q["b"]) for q in spec["pair"]}
+        self.assertTrue({("display", "flex"), ("display", "board"), ("display", "core")} <= pairs)
 
     def test_the_lens_port_meets_the_glass_rules_and_fails_at_the_band_edge(self):
         port = self.p["facts"]["port"]

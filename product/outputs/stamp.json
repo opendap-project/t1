@@ -94,12 +94,12 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-07.blend": "66c809e0308718b37f1e8596bff034bb09f94aa6edc5e2843734463dfd7b01f7"
+    "assembly/figures/step-07.blend": "42e4d9628d4aa0b1dfeff682e5102d353f8a2cd57cda8485cb63ea57296c3b82"
    },
    "name": "figure-step-07",
    "options": "5757bd840939b8ea82450f73d68090ac376551633358ed61f48db2f5b64e8f18",
    "outputs": {
-    "figure-step-07/render/iso.png": "e2c8da3afef3914ac39ac269fff6537f23b5889cf7411f0df2590dd3eb496351"
+    "figure-step-07/render/iso.png": "aadfcb91883031c913e78351c67343ffcef0999aa4dfc733431db63b805690c2"
    },
    "path": "assembly/figures/step-07.blend",
    "programs": {
@@ -191,7 +191,7 @@
     "assembly/instructions/page-04.svg": "fe6df8055279d3472490a48e7333153fbea66ce4d8b92dac418d0b513decd230",
     "assembly/instructions/page-05.svg": "bc1878bf393e1a80f63066f693777b72c09f09d9bbc039e66e6653ae81eeb34d",
     "assembly/instructions/page-06.svg": "7a639b5e583fae71661afcdf616a16738977c0fd790813dab20d5e364c6393f1",
-    "assembly/instructions/page-07.svg": "faa246dbec8e9327194d9de83ad14a10769e5ad08525d7c85f06d3186172c87b",
+    "assembly/instructions/page-07.svg": "0f305fd1fc9a974e6d757fcc583a937a647331577c90cc7f4683272724f2890e",
     "assembly/instructions/page-08.svg": "f5577600b149ad7f27f45104bd080ad0e4f9cc3a2d243bc5a26039a1bd7d0c46",
     "assembly/instructions/page-09.svg": "95f6aab73dcaf18e9a409105709a8d65b2d29b5cb2e5c1242e664ec76044dc17",
     "assembly/instructions/page-10.svg": "9482c89be42b527551db82c1c8a0ce6d8ee5f9f9baa0f412337394cc3e2d505c",
@@ -201,7 +201,7 @@
    "name": "t1-assembly-instructions",
    "options": "069370dfe8601bd10bc92e50ce61c55d372df64830cc262add0aa39e4f6b9944",
    "outputs": {
-    "t1-assembly-instructions/t1-assembly-instructions.pdf": "3e742351f4b192fae382e58b9f0364256970b882495e0deb82a59b7147678c58"
+    "t1-assembly-instructions/t1-assembly-instructions.pdf": "726c479b2dbb270e8de7c2f43431abd718461be689bb10b0e46000b76b160cef"
    },
    "path": "assembly/instructions/page-00.svg",
    "programs": {

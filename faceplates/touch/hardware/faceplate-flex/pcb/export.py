@@ -30,7 +30,8 @@ EXPORT = os.path.join(COMPONENT, "export")
 RECORD = "t1-touch-faceplate.step.json"
 SIDES = ("flex",)
 # The frame's STEP and fab drawing (faceplates/touch/case/frame/cad/build.py and drawing.py write them).
-MECHANICAL = ("t1-touch-faceplate-frame.step", "t1-touch-faceplate-frame-drawing.svg")
+MECHANICAL = ("t1-touch-faceplate-frame.step", "t1-touch-faceplate-display-envelope.step",
+              "t1-touch-faceplate-frame-drawing.svg")
 FRAME_PROPS = os.path.join(COMPONENT, "case", "frame", "cad", "props.json")   # the frame's mass, only the frame's
 VERSION = "v0.3.0"          # the t1 release tag this export is committed with (set at the release, --version)
 STAMP = "2027-01-01T00:00:00"

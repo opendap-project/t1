@@ -1,0 +1,62 @@
+# The frame's interference set (`odw mech interfere faceplates/touch/case/frame/cad/interfere.toml`, one OCC thread):
+# the frame and the display module's envelope against their neighbours, each placed as the device holds it. Paths are
+# relative to this file. The display module is not modelled; its envelope (build.py) stands for it, so no check runs
+# without the display's body.
+schema = "opendap.interfere-spec/v1"
+
+[[body]]
+name = "frame"
+step = "../../../export/t1-touch-faceplate-frame.step"
+
+[[body]]
+name = "display"
+step = "../../../export/t1-touch-faceplate-display-envelope.step"
+
+[[body]]
+name = "core"
+step = "../../../../../case/export/t1-case-core.step"
+
+# The faceplate flex as exported, drawn flat: its back face (L2) at the anchor stack's level over the seat.
+[[body]]
+name = "flex"
+step = "../../../export/t1-touch-faceplate-flex.step"
+translate = [0, 0, 6.15]
+split = true
+
+# The main board: its back face on the core's bosses (case core checks: lifted 3.833).
+[[body]]
+name = "board"
+step = "../../../../../board/export/t1-main-board.step"
+translate = [0, 0, 3.833]
+split = true
+
+[[pair]]
+a = "frame"
+b = "core"
+
+[[pair]]
+a = "frame"
+b = "flex"
+clearance_mm = 0.1
+
+[[pair]]
+a = "frame"
+b = "board"
+clearance_mm = 0.1
+
+# The display against the frame is not here: the largest module deflects the fingers' bumps by design, and both are
+# one solid each, so an allow box could only take the whole of them. cad/tests/test_frame.py checks it on the plan:
+# inside the envelope the frame has material only in the fingers' bumps.
+
+[[pair]]
+a = "display"
+b = "core"
+
+[[pair]]
+a = "display"
+b = "flex"
+
+[[pair]]
+a = "display"
+b = "board"
+clearance_mm = 0.1

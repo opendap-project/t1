@@ -122,6 +122,10 @@ grow_mm = 0.15                  # the flex outline tolerance (+-0.1, flex.toml) 
 # arm meets the head, and the arm's corner into the foot (inner_radius); the channel takes a box round each.
 corners_from = { pcb = "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb" }
 stack_from = "faceplates/touch/hardware/anchor-stack.toml#layer"
+# The foot in the gap (faceplate flex option C, input F5): south of the display's pocket the foot is taped to the
+# frame's underside, a face below the seat; the frame takes a shelf there down to that face instead of the channel,
+# over the foot's x range and the channel's grow, clipped to the frame's outline. The foot's pockets start at it.
+foot_face_z_mm = 5.99           # faceplate flex (C): the seat less 0.11, +-0.1 (ISO 2768-m)
 pockets = [
   { name = "foot", box = [-26.75, -46.2, 11.45, -40.2], top_z = 8.43, parts = "J301, J302 (FH12, 2.0 over the flex's back face) and the foot's passives" },
   { name = "foot-j301", box = [11.45, -45.55, 17.3, -40.2], top_z = 8.43, parts = "J301 moved east (flex option c: its STEP x 4.0 to 17.1, y -45.35 to -40.75, top 8.283), plus 0.2; stops north of land 6's slot" },

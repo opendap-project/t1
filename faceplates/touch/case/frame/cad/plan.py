@@ -139,6 +139,20 @@ def plan(i):
     ring_z0 = i["board_z"] + t["anchors"]["ring_above_board_mm"]
     f = [{"id": "frame-body", "kind": "rrect", "op": "add", "size": [2 * edge[0], 2 * edge[1]], "radius": radius,
           "z": [seat, top]}]
+    face = t["flex"].get("foot_face_z_mm")                  # the foot in the gap: no channel over it, a shelf
+    g = t["flex"]["grow_mm"]
+    if face is not None:                # before the rings, so its cuts never reach them
+        foot = i["flex"][0]
+        f += [{"id": "foot-shelf", "kind": "rrect", "op": "add", "size": [2 * edge[0], 2 * edge[1]], "radius": radius,
+               "z": [face, seat]},
+              {"id": "foot-shelf-north", "kind": "box", "op": "cut", "box": _box(-edge[0] - 1, pocket[1], edge[0] + 1,
+                                                                              edge[1] + 1), "z": [face - 0.01, seat]},
+              {"id": "foot-shelf-west", "kind": "box", "op": "cut", "box": _box(-edge[0] - 1, -edge[1] - 1,
+                                                                             foot[0] - g, pocket[1]),
+               "z": [face - 0.01, seat]},
+              {"id": "foot-shelf-east", "kind": "box", "op": "cut", "box": _box(foot[2] + g, -edge[1] - 1,
+                                                                             edge[0] + 1, pocket[1]),
+               "z": [face - 0.01, seat]}]
     for n, (x, y) in enumerate(i["anchors"], 1):
         r = min(i["ring_r"], edge[0] - abs(x), edge[1] - abs(y))
         f.append({"id": "ring-%d" % n, "kind": "cyl", "op": "add", "at": [x, y], "r": round(r, 4),
@@ -150,10 +164,9 @@ def plan(i):
     bore = i["sleeve_od"] / 2 - t["anchors"].get("knurl_depth_mm", 0.0)    # the knurl's root
     f += [{"id": "sleeve-bore-%d" % n, "kind": "cyl", "op": "cut", "at": [x, y], "r": round(bore, 4),
            "z": [ring_z0 - 0.01, seat + 0.01]} for n, (x, y) in enumerate(i["anchors"], 1)]
-    g = t["flex"]["grow_mm"]
     f += [{"id": "flex-channel-%s" % name, "kind": "box", "op": "cut", "z": [seat, round(seat + i["flex_stack"], 4)],
            "box": _box(b[0] - g, b[1] - g, b[2] + g, b[3] + g)}
-          for name, b in zip(("foot", "arm", "head"), i["flex"])]
+          for name, b in zip(("foot", "arm", "head"), i["flex"]) if not (face is not None and name == "foot")]
     foot, arm, head = i["flex"]
     pcb, ch = i["pcb"], round(seat + i["flex_stack"], 4)
     (bx, by), ir = pcb["bend_centre"], pcb["inner_radius"]
@@ -162,8 +175,11 @@ def plan(i):
            "box": _box(arm[2], by, bx, head[1] + g)},
           {"id": "flex-channel-foot-corner", "kind": "box", "op": "cut", "z": [seat, ch],
            "box": _box(arm[2], foot[3], arm[2] + ir + g, corner_y + ir + g)}]
+    floor = seat if face is None else face
+    assert floor <= seat
     f += [{"id": "flex-pocket-%s" % p["name"], "kind": "box", "op": "cut", "box": p["box"],
-           "z": [seat, p["top_z"]]} for p in t["flex"]["pockets"]]
+           "z": [round(floor - 0.01, 4) if p["name"].startswith("foot") and face is not None else seat, p["top_z"]]}
+          for p in t["flex"]["pockets"]]
     lp = t["lens"].get("port")
     if lp:                              # the microphone's bore, from its pocket's ceiling (the gasket) to the ledge
         ceiling = next(q["top_z"] for q in t["flex"]["pockets"] if q["name"] == lp["bore_from_pocket"])

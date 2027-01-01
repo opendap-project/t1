@@ -148,6 +148,19 @@ class Frame(unittest.TestCase):
         pairs = {(q["a"], q["b"]) for q in spec["pair"]}
         self.assertTrue({("display", "flex"), ("display", "board"), ("display", "core")} <= pairs)
 
+    def test_the_foot_shelf_is_the_flex_face_south_of_the_display_over_the_foot_only(self):
+        """The foot in the gap (flex option C): below the seat the frame has material only in the rings and, south of
+        the display's pocket over the foot's x range, down to the foot's face; the foot's pockets open from it."""
+        face, seat = self.i["t"]["flex"]["foot_face_z_mm"], self.p["facts"]["seat_z"]
+        foot, g, pk = self.i["flex"][0], self.i["t"]["flex"]["grow_mm"], self.p["facts"]["pocket"]
+        z = (face + seat) / 2
+        self.assertTrue(plan_solid(self.p, -28.0, -45.0, z))               # over the foot, west of its pockets
+        self.assertFalse(plan_solid(self.p, 0.0, -42.4, z))                # in the foot's pocket (the microphone)
+        self.assertFalse(plan_solid(self.p, 0.0, pk[1] + 0.05, z))         # under the display
+        self.assertFalse(plan_solid(self.p, foot[2] + g + 0.05, -45.0, z))  # east of the foot
+        self.assertFalse(plan_solid(self.p, -28.0, -45.0, face - 0.02))
+        self.assertTrue(plan_solid(self.p, -28.0, -45.0, seat + 0.1))      # no channel over the foot: the shelf holds
+
     def test_the_lens_port_meets_the_glass_rules_and_fails_at_the_band_edge(self):
         port = self.p["facts"]["port"]
         self.assertEqual(port["at"][0], 0.0)                  # FPT-024: centred below the display
@@ -169,7 +182,7 @@ class Frame(unittest.TestCase):
     def test_below_the_seat_only_the_rings(self):
         seat = self.p["facts"]["seat_z"]
         low = [f["id"] for f in self.p["features"] if f["op"] == "add" and f["z"][0] < seat]
-        self.assertTrue(low and all(n.startswith("ring-") for n in low))
+        self.assertTrue(low and all(n.startswith("ring-") or n == "foot-shelf" for n in low))
         cut = next(f for f in self.p["features"] if f["id"] == "display-pocket")
         full = self.i["t"]["anchors"].get("ring_full")
         self.assertEqual(cut["z"][0] >= seat, bool(full))     # a full ring stays under the display's corner

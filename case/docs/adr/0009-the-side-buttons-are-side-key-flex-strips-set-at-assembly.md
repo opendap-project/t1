@@ -3,7 +3,7 @@
 - **Status:** Accepted (2027-01-01).
 - **Amends:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) item 1 (the ledges' 1.0 mm margin at each button opening).
 - **Date:** 2027-01-01
-- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the board's [side-key flex spec](../../../board/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
+- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the [side-key-link study](../../studies/side-key-link/README.md) (the connection options and reaching the locks with the board in); the board's [side-key flex spec](../../../board/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
 
 ## Context
 
@@ -33,6 +33,8 @@
    - right: Main at y 29.5.
 
    Each strip's stainless steel stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
+   - **Assembly order.** The tails are mated on the bench, with the board out of the case. Board and strips then go into the core together, each strip onto its rib. Each strip is set and locked from the back (items 4 and 6), before the pack and the pocket floor.
+   - **Rejected alternatives** (side-key-link study): the FH35C on the board's front with the tail through a board slot (the tail's turn needs x 30.64 outside the display footprint, and the board ends at 29.55), and AVX 9258 spring contacts on the board's back (a 7.0 mm land fits two contacts where the left strip needs four, and none on the right).
 3. **Caps.** Each cap slides in its wall opening. Its flange sits in a counterbore of the wall's inner face, leaving a 0.6 mm skin outside. Its free travel runs from the flange on the counterbore's floor, at rest, to an inward stop of the core:
    - **0.6 mm** for Action (T1-022, deeper);
    - **0.35 mm** for the others;
@@ -44,33 +46,36 @@
      - a shim at rest: the stop's window is narrower than its tolerance, so a hard press would go through the switch;
      - setting to the switch's closing point: it is not stated, so the set could crush a bottomed switch.
 5. **The load path.** Every press ends on the cap's inward stop, with at most the set force on the switch, far below its 30 N. An over-press goes into the core, never through the strip.
-6. **The lock:** thread-forming screws for plastics, 1.4 mm, through slots 2.4 mm long along the press axis, into core bosses: two on the left strip, one on the right with a locating pin in a second slot (the diode D4101 leaves no room for a second screw; case wall-band study).
-   - The left pair's clamp holds 21.4 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 10.7 N against 3.2 N.
-   - The screw's drive is **PH0**, the bit that already opens the device (touch faceplate ADR 0003 item 5, the speaker box's M1.6). A 1.4 mm plastics screw with a PH0 recess is **UNVERIFIED**: the makers' pages were not read. If the sourcing check finds none, a second bit is the cost.
+6. **The lock:** ISO 7045 M1.6 × 3 PH0 screws, A2-70, driven from the back through slots 2.6 mm long along the press axis in the rib, into M1.6 nuts fixed on the strips. Each screw clamps the rib between its head and the stiffener: two on the left strip, one on the right with a locating pin in a second slot (the diode D4101 leaves no room for a second screw; case wall-band study).
+   - The locks sit at x ±27.5, inboard of the band's centre, so the driver's column from the back clears the back cover's seats at the wall. The rib is 1.5 mm deep under each lock, so the screw's tip stays under the board at the longest length tolerance (z 3.482 against 3.748), with 0.80 mm of thread in the nut at the shortest.
+   - The left pair's clamp holds 31.2 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 15.6 N against 3.2 N.
+   - The screw is the speaker box's M1.6 with its **PH0** drive, the bit that already opens the device (touch faceplate ADR 0003 item 5): no second bit. The M1.6 nut on the strip is **UNVERIFIED**: no part has been read. The sourcing check confirms it.
+   - A thread-forming screw into a core boss from the strip's side holds as much, but its head sits under the board and cannot be reached once the board is in.
    - The strip's pressure-sensitive adhesive holds it only until the screws go in. A heat stake or a UV tack carries no cited capacity along a slot.
-   - **Rework:** unscrew, re-set, screw again. The flex is never peeled.
+   - **Rework:** loosen from the back, re-set, tighten. The flex is never peeled.
 7. **Manufacturing, at prototype and small-batch scale and at production scale:**
 
    | Item | Low scale (prototype, small batches) | High scale (production) |
    |---|---|---|
    | Strips | The faceplate flex's fab and rules, two strips per panel | Panelised with the faceplate flex |
    | Caps | Machined or printed PC, the flange's thickness and the stop's depth toleranced | Moulded PC; the same two dimensions held on the tool |
-   | Set and lock | A force gauge or a calibrated spring plunger on a hand setting tool; a hand screwdriver | A fixture with a force-controlled pusher and an automatic screwdriver |
+   | Set and lock | From the back: a force gauge or a calibrated spring plunger on a hand setting tool, the loosely started screw as the handle; a hand PH0 screwdriver | A fixture with a force-controlled pusher and an automatic screwdriver, from the back |
    | Test | Switch actuation through the FH35C after the set (product ADR 0008 option C) | Same, on the fixture |
-   | Repair | Unscrew the strip, unlatch the FH35C; every part replaceable with common tools (T1-055) | Same |
+   | Repair | Open the back, unscrew the strip, lift the board with the strips, unlatch the FH35C; every part replaceable with common tools (T1-055) | Same |
 
 ## Consequences
 
 - **Board:** SW6901 to SW6904 and their lands leave the board. Two FH35C-9S-0.3SHW go on the back, mouth toward the wall (side-key flex spec, K1), after the DDR commit C.
 - **Case core rebuild:**
-  - the strips' rib faces at z 1.742, their three screw bosses and the right strip's locating pin;
+  - the strips' rib faces at z 1.742, their three lock slots at x ±27.5 with the rib 1.5 mm deep under each, and the right strip's locating pin;
   - the sheet notched at both strips and the right wall's upper ledge starting at y 34.10 (case wall-band study);
   - the caps' openings, counterbores and inward stops;
   - the ledges in front of the pocket floor cut against the strips and the caps' flanges instead of the switch reliefs (ADR 0008's 1.0 mm margin is replaced by the real envelope).
-- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips, two FH35C-9S, three screws, and the setting tool in the assembly sequence.
+- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips with their three M1.6 nuts, two FH35C-9S, three M1.6 × 3 PH0 screws, and the setting tool in the assembly sequence.
 - **UNVERIFIED:**
   - where the EVQ-P7 closes within its travel;
   - the screws' clamp factors and PC's relaxation under the clamp;
+  - the M1.6 nut on the strip;
   - the caps' and the core's drawing tolerances;
   - the switches' placement on the strip;
   - whether one set is enough for the left strip's three switches.

@@ -32,9 +32,9 @@ class Study(unittest.TestCase):
         self.assertGreater(rows["action"]["dead"][0], rows["other"]["dead"][1] - 0.2)
         self.assertGreater(sum(rows["action"]["dead"]), sum(rows["other"]["dead"]))
 
-    def test_only_the_screws_computed_clamp_passes_on_each_strip(self):
+    def test_only_the_back_screw_passes_on_each_strip(self):
         for q, load_n, rows in self.r["strips"]:
-            self.assertEqual([o["key"] for o, cap, ok in rows if ok], ["screw"], q["name"])
+            self.assertEqual([o["key"] for o, cap, ok in rows if ok], ["back-screw"], q["name"])
 
     def test_the_left_load_is_action_and_one_volume_key(self):
         q, load_n, _ = self.r["strips"][0]

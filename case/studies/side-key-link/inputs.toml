@@ -1,0 +1,49 @@
+# How the side-key strips connect to the board and how they are set and locked with the board in place (README).
+# Four options on one matrix; geometry from the case core's plan, the board export (back parts, display footprint)
+# and the wall-band study's strips. Frame CASE-012, mm.
+
+version = 1
+
+[strip]
+# From the wall-band study: the rib face, the stack above it, each strip's band and span.
+pad_z_mm = 2.198               # the flex's top face: rib 1.742 + stainless 0.3 + flex 0.156
+x_mm = [25.90, 29.85]          # |x| of the strip's band
+lines = { left = 4, right = 2 }
+lines_source = "board side-key flex spec section 2: left Action, Vol+, Vol- and GND; right Main and GND"
+span_y_mm = { left = [21.5, 39.5], right = [25.8, 33.9] }
+
+[spring]
+# KYOCERA AVX 70-9258-001-110-006, the low-height type of the board's battery contact family (TDS-BTB-0026 Rev 1;
+# sales drawing 70-9258-001-1X0-00XS rev F, sheet 1): deflected height 1.00 to 1.80 mm, solder pad 7.00 x 2.70 mm,
+# body 1.6 mm wide, mating pad 4.00 x 2.50 mm; rated for 50 G shock and 2.7 G random vibration (TDS-BTB-0026).
+mpn = "70-9258-001-110-006"
+working_mm = [1.0, 1.8]
+land_mm = [7.0, 2.7]           # along the finger, across it
+spacing_mm = 0.5               # between lands in a column (design choice)
+search_step_mm = 0.25
+# A contact column stands from the pad face to the board: no back part, stop or boss may enter it.
+part_clearance_mm = 0.2
+other_families = "smaller SMT spring contacts and pogo pins: not read (the makers' pages gave no dimensions, or refused); Mill-Max's ultra-low-profile pogo connectors stand 2.54 mm above the board (read 2027-01-01), more than the gap"
+
+[front]
+# The FH35C on the board's front, the tail up through a board slot outside the display footprint and over onto the
+# front: the flex turns twice (up, then down to the connector) at the absolute least radius, and the whole turn stays
+# outside the display footprint, inside the board's outline.
+bend_min_mm = 1.2              # faceplate flex FFX-29 (absolute)
+flex_mm = 0.156
+display_clearance_mm = 0.2     # core.toml display_clearance_mm
+edge_web_mm = 0.5              # the slot's edge to the board's outline (design choice; no board rule read for slots)
+
+[back]
+# The FH35C on the board's back (board side-key flex spec, K1): the tails mated on the bench with the board out of the
+# case; board and strips go in together, each strip landing on its rib; each strip is set and locked from the back,
+# through its rib, before the pocket floor: an ISO 7045 M1.6 PH0 screw (the speaker box's) from under the rib through an
+# x-slot in the rib into an M1.6 nut on the strip, and the loosely started screw is the setting tool's handle.
+screw = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70"
+screw_length_mm = 3.0
+screw_length_tol_mm = 0.24     # ISO 4759-1 product grade A, js15 over 3 to 6 mm: not read, UNVERIFIED
+boss_depth_mm = 1.5            # the rib deepened to 1.5 under each lock, so the screw's tip stays under the board
+nut_height_mm = 1.0            # an M1.6 threaded nut fixed on the strip (UNVERIFIED: no part read)
+engagement_min_mm = 0.8        # the least thread in the nut: half the diameter (design choice)
+column_r_mm = 1.6              # the driver's column from the back cover's plane to the rib (PH0 bit, 3.0 mm shank, with clearance)
+back_z_mm = -10.6              # the back cover's inner face: the column is open once the cover and pack are out

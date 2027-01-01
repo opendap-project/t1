@@ -17,15 +17,16 @@ It then sizes the lock against the load the strips carry, and the slots against 
 - **Setting by force at the stop passes.** The cap is held on its inward stop. The strip is pushed until the bottomed switch pushes back with twice its operating force (4.4 N Action, 3.2 N the others), then locked.
   - At rest, the dead travel is 0.30 to 0.50 mm for Action and 0.05 to 0.25 mm for the others. Only the cap's free-travel tolerance remains in it: the knob's ±0.2, the switch's placement and the core's tolerances are taken out by the set.
   - Every press ends on the cap's stop with at most the set force on the switch.
-- **Slots.** The set position falls within ±0.45 mm at worst case (RSS ±0.25), so the strip's slots are 2.4 mm long for the screw.
-- **The lock is a thread-forming screw for plastics: two on the left strip, one on the right.** The left pair's clamp holds 21.4 N along the press axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 10.7 N against 3.2 N. The strip's adhesive, a heat stake or a UV tack carry no cited capacity:
-  - the slot runs along the press axis, so a stake holds by friction only;
-  - no adhesive product has been chosen.
+- **Slots.** The set position falls within ±0.45 mm at worst case (RSS ±0.25), so the rib's slots are 2.6 mm long for the M1.6 screw.
+- **The lock is an M1.6 PH0 screw driven from the back into a nut on the strip: two on the left strip, one on the right.** It clamps the rib between its head and the stiffener. The left pair's clamp holds 31.2 N along the press axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 15.6 N against 3.2 N.
+  - A thread-forming screw into a core boss holds as much, but its head sits on the strip under the board and cannot be reached once the board is in ([side-key-link study](../side-key-link/)).
+  - The strip's adhesive, a heat stake or a UV tack carry no cited capacity: the slot runs along the press axis, so a stake holds by friction only, and no adhesive product has been chosen.
 
-  The screw also reworks cleanly: unscrew, re-set, screw again, with the flex untouched.
+  The screw also reworks cleanly: loosen from the back, re-set, tighten, with the flex untouched.
 - **UNVERIFIED:**
   - the closing point;
   - the screw's clamp factors and PC's relaxation;
+  - the M1.6 nut on the strip (no part read);
   - the cap's and the core's drawing tolerances;
   - the switch's placement on the strip.
 

@@ -55,7 +55,7 @@ def strips(c):
             out.append(box("%s switch y %g" % (n, y), n, (sx - lx / 2, y - ly / 2, sx + lx / 2, y + ly / 2),
                            (z2, _r(z2 + h))))
         ex, ey, eh = s["lock_envelope_mm"]
-        cx = (x0 + x1) / 2
+        cx = q["side"] * s["lock_x_mm"]
         for y in q["slot_y_mm"]:
             out.append(box("%s lock y %g" % (n, y), n, (cx - ex / 2, y - ey / 2, cx + ex / 2, y + ey / 2),
                            (z2, _r(z2 + eh))))

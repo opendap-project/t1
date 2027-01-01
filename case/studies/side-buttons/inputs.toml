@@ -93,7 +93,7 @@ dfm_high = "a dispenser and a UV station"
 
 [[lock_option]]
 key = "screw"
-name = "A thread-forming screw for plastics, 1.4 mm, through the slot into a core boss, clamping the stainless stiffener"
+name = "A thread-forming screw for plastics, 1.4 mm, through the strip's slot into a core boss, clamping the stainless stiffener"
 torque_n_m = 0.03
 nut_factor = 0.2
 friction = 0.2
@@ -103,6 +103,23 @@ rework = "unscrew, re-set, screw again into the same boss"
 dfm_low = "a hand screwdriver, the strip held by the setting tool"
 dfm_high = "an automatic screwdriver on the setting fixture"
 d_mm = 1.4
+access = false
+access_note = "its head sits on the strip's face, under the board: it cannot be reached once the board is in (case side-key-link study)"
+
+[[lock_option]]
+key = "back-screw"
+name = "An ISO 7045 M1.6 x 3 PH0 screw driven from the back through the rib's slot into an M1.6 nut on the strip, clamping the rib between its head and the stiffener"
+torque_n_m = 0.05
+nut_factor = 0.2
+friction = 0.2
+relaxation = 0.5
+capacity_source = "clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to the PC rib's relaxation under the head: every factor UNVERIFIED typical"
+rework = "loosen from the back, re-set, tighten; the nut stays on the strip"
+dfm_low = "a hand PH0 screwdriver from the back, the loosely started screw as the setting handle"
+dfm_high = "an automatic screwdriver from the back on the setting fixture"
+d_mm = 1.6
+access = true
+access_note = "driven from the back, through the driver's column the case side-key-link study checks, with the board in"
 
 [adjust]
 # What the strip's slots must absorb: where the set position falls, unit to unit. Each term along the press axis.

@@ -57,12 +57,12 @@ def locks(c, strip, load_n):
     out = []
     lk = c["lock"]
     for o in c["lock_option"]:
-        if o["key"] == "screw":
+        if "torque_n_m" in o:
             clamp = o["torque_n_m"] * 1000 / (o["nut_factor"] * o["d_mm"])
             cap = _r(clamp * o["friction"] * o["relaxation"] * strip["screws"])
         else:
             cap = o["capacity_n"]
-        out.append((o, cap, cap >= lk["margin"] * load_n - 1e-9))
+        out.append((o, cap, o.get("access", True) and cap >= lk["margin"] * load_n - 1e-9))
     return out
 
 
@@ -83,7 +83,7 @@ def evaluate(c=None):
     terms = c["adjust"]["terms_mm"].values()
     worst = _r(sum(terms))
     rss = _r(sum(v * v for v in terms) ** 0.5)
-    screw = next(o for o in c["lock_option"] if o["key"] == "screw")
+    screw = next(o for o in c["lock_option"] if o["key"] == "back-screw")
     slot = _r(screw["d_mm"] + 2 * (worst + c["adjust"]["margin_mm"]))
     return {"rows": rows, "best": best, "strips": strips, "adjust": (worst, rss, slot)}
 
@@ -103,10 +103,10 @@ def report(r, c=None):
     out += ["", "**Chosen: %s** (%s)." % (r["best"]["key"], r["best"]["name"]), "",
             "## The range the strip's slots absorb", "",
            "The set position falls within +-%.3f mm at worst case (RSS +-%.3f): the knob, the switch's placement, the "
-           "core and the cap. The slots are %.2f mm long for the %.1f mm screw, %.2f mm of margin each way. Only the "
+           "core and the cap. The rib's slots are %.2f mm long for the %.1f mm screw, %.2f mm of margin each way. Only the "
            "cap's free travel reaches the dead travel; the set takes the others out." % (
                r["adjust"][0], r["adjust"][1], r["adjust"][2], next(o["d_mm"] for o in c["lock_option"]
-                                                                     if o["key"] == "screw"),
+                                                                     if o["key"] == "back-screw"),
                c["adjust"]["margin_mm"]), "",
            "## Holding the set strip", "",
             "Load: the switches of one strip pushing back at the set force while their caps sit on their stops, the "
@@ -115,11 +115,12 @@ def report(r, c=None):
         out += ["### The %s strip" % q["name"], "",
                 "Load: %.1f N (%d of its %d switches at once); %d screw%s." % (
                     load_n, q["simultaneous"], len(q["switches"]), q["screws"], "" if q["screws"] == 1 else "s"),
-                "", "| Lock | Capacity | Source | Rework | Low scale | High scale | Result |",
-                "|---|---|---|---|---|---|---|"]
+                "", "| Lock | Capacity | Source | Reached with the board in | Rework | Low scale | High scale | Result |",
+                "|---|---|---|---|---|---|---|---|"]
         for o, cap, ok in rows_:
-            out.append("| %s | %.1f N | %s | %s | %s | %s | %s |" % (
-                o["key"], cap, o["capacity_source"], o["rework"], o["dfm_low"], o["dfm_high"],
+            out.append("| %s | %.1f N | %s | %s | %s | %s | %s | %s |" % (
+                o["key"], cap, o["capacity_source"], ("yes: " if o.get("access", True) else "no: ") +
+                o.get("access_note", "applied before the board"), o["rework"], o["dfm_low"], o["dfm_high"],
                 "pass" if ok else "fail"))
         out.append("")
     out.pop()

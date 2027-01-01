@@ -33,11 +33,12 @@ def channel_points(pitch, n):
     return sorted({(round(x, 4), round(y, 4)) for x, y in pts})
 
 
-# The RK809's 5.49 mm exposed pad (U1101, back): 24 microvias L6-L5 (0.125 mm drill, 0.275 mm land, ADR 0032) on
+# The RK809's 5.49 mm exposed pad (U1101, back): 24 microvias L8-L7 (0.125 mm drill, 0.275 mm land, ADR 0032) on
 # GND in the paste-free channels of the land's 4 x 4 apertures at 1.45 mm pitch (studies/thermal/rk809-ep, README
-# "Pattern for the board": 0.87 C/W from the pad to L5).
+# "Pattern for the board": 0.87 C/W from the pad to the ground next to the back, computed on stackup v3's L6-L5;
+# stackup v4's L8-L7 is the same laser level through the same 120 um of 2116 to a 25 um plane).
 PADS = [
-    {"ref": "U1101", "net": "GND", "via": "l6-l5", "points": channel_points(1.45, 4),
+    {"ref": "U1101", "net": "GND", "via": "l8-l7", "points": channel_points(1.45, 4),
      "source": "studies/thermal/rk809-ep"},
 ]
 

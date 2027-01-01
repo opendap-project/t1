@@ -1935,24 +1935,11 @@
  },
  "placeholders": [],
  "placement_mode": {
-  "changed": [
-   "U7001"
-  ],
-  "kept": 903,
+  "changed": [],
+  "kept": 913,
   "mode": "incremental",
   "new": [],
-  "placed_again": {
-   "C7001": "named to move",
-   "Q7005": "named to move",
-   "R7001": "named to move",
-   "R7002": "named to move",
-   "R7003": "named to move",
-   "R7004": "named to move",
-   "R7005": "named to move",
-   "R7006": "named to move",
-   "RT7001": "named to move",
-   "U7001": "named to move"
-  },
+  "placed_again": {},
   "removed": []
  },
  "placement_variant": {

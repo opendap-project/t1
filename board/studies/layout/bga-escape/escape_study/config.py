@@ -78,6 +78,14 @@ STACKS = {
     "v3": dict(roles=["SIG", "GND", "SIG", "GND", "PWR", "PWR"],
                signals=[2], core=4, sys=4, front_joins=True, decap=True, front_feed=True,
                plane_joins=True, plane_join_set="sys"),
+    # stackup v4: 8 layers, HDI 2+4+2, core-zone map P P G F G F G F (L1..L8; docs/specs/stackup.md, ADR 0038):
+    # v3's core-zone roles with one more stripline and ground between them. L8 (k = 0) the SoC side, L7 ground,
+    # L6 (k = 2) the stripline the stacked microvias reach, L5 ground, L4 (k = 4) the second stripline (buried
+    # L3-L6 via or through via; the escape keeps to L8 and L6, as v3 kept to L6 and L4), L3 ground, L2 (k = 6)
+    # the core and system rails, L1 the front
+    "v4": dict(roles=["SIG", "GND", "SIG", "GND", "SIG", "GND", "PWR", "PWR"],
+               signals=[2], core=6, sys=6, front_joins=True, decap=True, front_feed=True,
+               plane_joins=True, plane_join_set="sys"),
 }
 # ESCAPE_STACKS=<file.toml> adds candidate stacks of the same form ([stack.<name>], escape_study/stacks.py).
 STACKS = stacks.merge(STACKS, stacks.from_env(os.environ))

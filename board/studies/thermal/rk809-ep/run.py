@@ -43,7 +43,7 @@ THETA_JB = 12.0
 TJ_MAX_C = 125.0
 MARGIN_C = 10.0                        # method choice: the junction stays 10 °C under its limit
 # The air inside the closed body at the worst case: 60 °C. The device thermal model (../device) bounds it: with the
-# dissipation governed to the IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 51.6 °C at worst over its
+# dissipation governed to the IEC 62368-1 TS1 budget (T1-083), the air at the RK809 reaches 51.5 °C at worst over its
 # sweep of UNVERIFIED inputs (its check device-governed-air keeps it within this value). ta_max_c reports the highest
 # internal air temperature each option holds with the margin.
 AMBIENT_C = 60.0

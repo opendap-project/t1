@@ -74,7 +74,7 @@ def geometry(env, core, model):
         planes[layer["id"]] = (z, z - layer["thickness_mm"])
         z -= layer["thickness_mm"]
     board_front = planes["board"][0]                     # the board's front face at the layer's top
-    board_back = board_front - g["board_thickness_mm"]     # its back face: datum A, z 3.754 (case core spec §7)
+    board_back = board_front - g["board_thickness_mm"]     # its back face: datum A, z 3.748 (case core spec §7; ADR 0038)
     px0, py0, px1, py1 = core["floor"]["pocket"]
     pw, ph = px1 - px0, py1 - py0
     bat = planes["battery"]

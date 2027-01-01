@@ -18,11 +18,11 @@ class Model(unittest.TestCase):
         cls.env, cls.core, cls.model = network.inputs()
 
     def test_gaps_from_the_stack(self):
-        """Board front at the board layer's top (4.8), back at datum A (3.754): 1.3 mm to the display, 1.654 to the
+        """Board front at the board layer's top (4.8), back at datum A (3.748): 1.3 mm to the display, 1.648 to the
         pocket floor (2.1)."""
         gm = network.geometry(self.env, self.core, self.model)
         self.assertAlmostEqual(gm["gap_front"], 1.3, places=6)
-        self.assertAlmostEqual(gm["gap_back"], 1.654, places=6)
+        self.assertAlmostEqual(gm["gap_back"], 1.648, places=6)
 
     def test_energy_leaves_through_the_outer_faces(self):
         sc = self.model["scenario"][0]

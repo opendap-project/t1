@@ -3,7 +3,7 @@
 - **Status:** Draft v1 (2026-10-25; §7 added 2026-10-27 from [placement v1](placement.md); §1 outline, bands and holes for the 62.5 × 95.0 mm body of [ADR 0025](../adr/0025-height-zones-in-the-wider-body.md), 2026-10-27: the zones are drawn from the board edges, so they follow the outline; the area figures of §2.1 are the 55.3 × 90.1 mm study's). Basis: the maintainers' direction of 2026-10-25: the board is dense, with parts on both sides; functions are grouped into isolated zones that share the physical layers, each zone using the layers under it for its own needs, so the board needs as few layers and as few full-layer grounds as the zones allow. Nothing here is placed by a designer, routed or measured: it is the plan placement starts from.
 - **Version:** 1
 - **Study board:** [`studies/layout/floorplan/`](../../studies/layout/floorplan/): `floorplan.py` builds a KiCad board with the outline, the zones and corridors as named rule areas, the height and battery areas, the mounting holes and every part whose position the product fixes (libs footprints), and computes the area budget of §2.1 (written on each run to `floorplan-v1.result.json`, not committed). DRC with the composed T1 rules: **0 errors**; warnings in §6 item 3.
-- **Inputs:** [PCB design constraints](pcb-design-constraints.md) v0.14 (PCB-M, PCB-Z, PCB-L, PCB-R rows), [ADR 0016](../adr/0016-front-side-height-under-the-display.md), [ADR 0020](../adr/0020-battery-connected-through-contacts.md), [feature blocks](feature-blocks.md), [BOM v1](bom.md) v1.14, the [HAT flat cable](hat-flat-cable.md) v1 ([RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)), [pinout v1](pinout.md), [stackup v3](stackup.md) (layer references updated from stackup v2 on 2026-10-25). Footprints: libs `kicad/` `88508b6`.
+- **Inputs:** [PCB design constraints](pcb-design-constraints.md) v0.14 (PCB-M, PCB-Z, PCB-L, PCB-R rows), [ADR 0016](../adr/0016-front-side-height-under-the-display.md), [ADR 0020](../adr/0020-battery-connected-through-contacts.md), [feature blocks](feature-blocks.md), [BOM v1](bom.md) v1.14, the [HAT flat cable](hat-flat-cable.md) v1 ([RFC 0014](https://github.com/opendap-project/rfcs/blob/main/text/0014-hat-interface-v2-usb-only.md), [RFC 0015](https://github.com/opendap-project/rfcs/blob/main/text/0015-hat-connector-pogo-field-and-usb-c-port-hat.md)), [pinout v1](pinout.md), [stackup v4](stackup.md) (layer references updated from stackup v2 on 2026-10-25, from stackup v3 on 2027-01-01). Footprints: libs `kicad/` `88508b6`.
 
 ## 1. Outline, sides and heights
 
@@ -13,7 +13,7 @@
 | Frame | Origin at the board centre, x across, y along, +y towards the top wall | PCB-M-04 |
 | Front (L1), under the display | Parts ≤ 1.0 mm; display 54.46 × 82.94 mm, centre 1.5 mm toward the top (**PROVISIONAL**, the faceplate interface's datum, its decision log D18) | PCB-Z-03, ADR 0016 |
 | Front, faceplate connection area | ≈ 54 × 10 mm at the display's bottom edge: FH35C and its ESD only | ADR 0016 item 1 (size **UNVERIFIED**) |
-| Back (L6), under the pocket | 51.3 mm wide, from 17.25 mm above the bottom edge to 7.25 mm below the top edge (y −28.55 to 38.55, unchanged in the device frame); parts ≤ 1.5 mm; battery-contact window exception | PCB-Z-01, PCB-L-05 |
+| Back (L8), under the pocket | 51.3 mm wide, from 17.25 mm above the bottom edge to 7.25 mm below the top edge (y −28.55 to 38.55, unchanged in the device frame); parts ≤ 1.5 mm; battery-contact window exception | PCB-Z-01, PCB-L-05 |
 | Back, bands | Bottom band 17.25 mm, top band 7.25 mm, side strips 3.9 mm from the board edge; parts ≤ 14.2 mm; the speaker in its own case box under the jacks, on the board only as two spring pads (ADR 0035; PCB-Z-09 withdrawn) | PCB-Z-02, ADR 0035 |
 | Mounting holes | (−26.05, 41.57), (26.05, 41.3), (−26.05, −27.0) and (26.8, −27.0) mm, 2.2 mm (placement v1.26; **UNVERIFIED** until the case) | PCB-M-08, PCB-H |
 
@@ -50,28 +50,36 @@ The board as a whole fits at 78 %. The tall parts do not fit their bands (§6 it
 
 ## 3. Layer roles per zone
 
-On [stackup v3](stackup.md) (§3 there is the reference): six layers, one full-layer ground (L5). Roles: **F** fast routing (every neighbour ground), **G** ground, **P** power plane or pour.
+On [stackup v4](stackup.md): eight layers, two full-layer grounds (L5, L7). Stackup v4 §3 is the reference; this is a copy. Roles: **F** fast routing (every neighbour ground), **G** ground, **P** power plane or pour.
 
-| Zone | L1 | L2 | L3 | L4 | L5 | L6 |
-|---|---|---|---|---|---|---|
-| CORE | P: SoC decoupling, core-rail pours between the capacitors, low-speed routing | P: SoC core and system rails (with L3 across 90 µm) | G | F: escape, LPDDR4X, eMMC, microSD, SDIO | G | F: SoC, LPDDR4X, eMMC |
-| AUDIO | F | G | G | F: MCLK, I2S, audio analog; audio rails as tracks | G | F |
-| POWER | F: switch nodes over the L2 ground | G | P: battery path, VSYS | P: battery path, VSYS | G | F |
-| RADIO | F: RF line option (over L3, L2 cut out) | G | G | P, or G under an L6 RF line | G (cut out under an L6 line) | F: module, RF line |
-| IO | F: HAT `VBUS` and USB-C `VBUS` pours | G | G | F: USB 2, USB 3, DSI | G | F |
-| FACEPLATE (front only) | F: FH35C | G | — | — | — | — |
-| Corridors | F | G | G | F | G | F |
+| Zone | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 |
+|---|---|---|---|---|---|---|---|---|
+| CORE | P: SoC decoupling, core-rail pours between the capacitors, low-speed routing | P: SoC core and system rails (with L3 across 90 µm) | G | F: LPDDR4X, eMMC, microSD, SDIO | G | F: escape, LPDDR4X, eMMC | G | F: SoC, LPDDR4X, eMMC |
+| AUDIO | F | G | G | F: MCLK, I2S, audio analog; audio rails as tracks | G | F: as L4 | G | F |
+| POWER | F: switch nodes over the L2 ground | G | P: battery path, VSYS | P: battery path, VSYS | G | F | G | F |
+| RADIO | F: RF line option (over L3, L2 cut out) | G | G | P or F | G | G under an L8 RF line, else F | G (cut out under an L8 line) | F: module, RF line |
+| IO | F: HAT `VBUS` and USB-C `VBUS` pours | G | G | F: USB 2, USB 3, DSI | G | F: USB 2, USB 3, DSI | G | F |
+| FACEPLATE (front only) | F: FH35C | G | — | — | — | — | — | — |
+| Corridors | F | G | G | F | G | F | G | F |
 
-**Why these maps** (stackup v3 §3): the SoC's escape needs one inner fast layer two laser levels from the SoC side, L4, with ground on both sides (L3, L5); the core and system rails then share L2, paired with the L3 ground (PCB-S-12, S-20), and the core rails also pour on L1 between the decoupling capacitors. MCLK runs on L4 between L3 and L5 (PCB-I-09). The I/O zone's nine pairs use L4 besides the outer layers; its `VBUS` paths are outer pours (PCB-P-22). The power zone pours on L3 and L4 (PCB-P-01, P-23), with L2 and L5 ground under the switch nodes (PCB-P-08). The radio zone makes L4 ground under an L6 RF line, 235 µm under it (PCB-R-03), or runs the line on L1 over L3.
+**Why these maps** (stackup v4 §3):
+
+- **Escape.** The SoC's escape needs one inner fast layer two laser levels from the SoC side: L6, with ground on both sides (L5, L7).
+- **Third LPDDR4X layer.** L4, between L3 and L5, is reached by the buried via.
+- **Rails.** The core and system rails share L2, paired with the L3 ground (PCB-S-12, S-20). The core rails also pour on L1 between the decoupling capacitors.
+- **MCLK** runs on L4 or L6 between two grounds (PCB-I-09).
+- **I/O zone.** Its nine pairs use L4 and L6 besides the outer layers. Its `VBUS` paths are outer pours (PCB-P-22).
+- **Power zone.** It pours on L3 and L4 (PCB-P-01, P-23), with L2, L5 and L7 ground under the switch nodes (PCB-P-08).
+- **Radio zone.** L6 is ground under an L8 RF line, 235 µm under it (PCB-R-03); otherwise the line runs on L1 over L3.
 
 ## 4. Isolation
 
-1. **One ground.** L5 is the full-layer ground. L2 (all zones but the core), L3 (all zones but the power zone) and L4 (under an L6 RF line) are zone-local grounds, each stitched to L5 by ground vias on the PCB-S-13 grid and along every edge of its area (PCB-S-19). No split, no slot along a zone boundary (PCB-A-01).
+1. **One ground.** L5 and L7 are the full-layer grounds. L2 (all zones but the core), L3 (all zones but the power zone) and L6 (under an L8 RF line) are zone-local grounds, each stitched to L5 and L7 by ground vias on the PCB-S-13 grid and along every edge of its area (PCB-S-19). No split, no slot along a zone boundary (PCB-A-01).
 2. **Fences.** Ground via fences along every boundary of the power and radio zones and along the audio zone's boundary with the power zone, at ≤ 2.5 mm pitch (**UNVERIFIED**: λ/10 at 6 GHz in FR-4, the PCB-S-13 value), CHK.
-3. **Corridors.** Nets cross zones only in the declared corridors: core–audio (x −11 to −5, y −11 to −5: I2S, DAC control, enables), core–IO (x −4 to 4, y −11 to −5: USB-C USB 2, HAT USB 3 and USB 2, DSI), core–power (x 8 to 14, y −11 to −5: converter control, sense, enables), core–radio (x −22 to −12, y 27 to 33: SDIO, UART, PCM, control), IO–faceplate (x ±9.5, y −31.5 to −27.5: DSI and faceplate control). Under a corridor L2, L3 and L5 are ground (PCB-S-18, DRC), so no crossing changes reference; at a layer change in a corridor the ground via of PCB-S-10 sits next to the signal via.
-4. **Edges of zone-local grounds.** A fast trace keeps 1.02 mm (pairs) or 0.30 mm (DDR) from the edge of its reference area (stackup v3 §4.1), the same values as from a cut-out.
+3. **Corridors.** Nets cross zones only in the declared corridors: core–audio (x −11 to −5, y −11 to −5: I2S, DAC control, enables), core–IO (x −4 to 4, y −11 to −5: USB-C USB 2, HAT USB 3 and USB 2, DSI), core–power (x 8 to 14, y −11 to −5: converter control, sense, enables), core–radio (x −22 to −12, y 27 to 33: SDIO, UART, PCM, control), IO–faceplate (x ±9.5, y −31.5 to −27.5: DSI and faceplate control). Under a corridor L2, L3, L5 and L7 are ground (PCB-S-18, DRC), so no crossing changes reference; at a layer change in a corridor the ground via of PCB-S-10 sits next to the signal via.
+4. **Edges of zone-local grounds.** A fast trace keeps 1.02 mm (pairs) or 0.30 mm (DDR) from the edge of its reference area (stackup v4 §4.1), the same values as from a cut-out.
 5. **Audio.** The `AUDIO_ANALOG` area (x < −6.2, y < −14) keeps foreign tracks out on every layer (PCB-A-07) and every pour but ground off its inner layers, the audio rails running as tracks (PCB-A-20); switch nodes ≥ 5 mm away (PCB-A-06); the amplifier-rail converters (TPS65131, LMR33630C) sit in the power zone next to the audio boundary, their LDOs inside it.
-6. **Switch nodes** stay in the power zone, except the PMIC's and the vdd_cpu buck's next to the SoC (core zone), which have ground on L3 and L5 under them and keep their switch-node copper off L1 over the L2 rail plane (PCB-P-08).
+6. **Switch nodes** stay in the power zone, except the PMIC's and the vdd_cpu buck's next to the SoC (core zone), which have ground on L3, L5 and L7 under them and keep their switch-node copper off L1 over the L2 rail plane (PCB-P-08).
 
 The DRC side (rules and test rows in [`hardware/rules/`](../../hardware/rules/)): PCB-S-17 (foreign track in a zone, six rules), PCB-S-18 (corridor references), PCB-S-14 per zone (no impedance class on L1 in the core zone nor on L4 in the power and radio zones), PCB-S-25 (ground layers per zone), PCB-P-22 (I/O zone `VBUS` on the outer layers only), PCB-A-20 (no inner pour in the analog audio area). Fences, stitching pitch, edge margins and layer-change vias are CHK items.
 

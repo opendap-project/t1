@@ -2,7 +2,7 @@
 
 - **Status:** Accepted (2026-12-31).
 - **Date:** 2026-12-31
-- **Basis:** [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) items 2 and 9 (a metal pocket floor, a contact window with an insulating liner and an insulated edge); CB-04 (the pocket); PCB-R-07 (the radiator at least 5 mm from metal); the envelope's pocket-floor layer (0.4 mm, front face z 2.1); the case core spec §7 (the tallest back parts 0.154 mm from the floor's front face); the [pocket floor study](../../studies/pocket-floor/README.md) (matrix and decision); the [device thermal model](../../../board/studies/thermal/device/README.md).
+- **Basis:** [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) items 2 and 9 (a metal pocket floor, a contact window with an insulating liner and an insulated edge); CB-04 (the pocket); PCB-R-07 (the radiator at least 5 mm from metal); the envelope's pocket-floor layer (0.4 mm, front face z 2.1); the case core spec §7 (the tallest back parts 0.150 mm from the floor's front face); the [pocket floor study](../../studies/pocket-floor/README.md) (matrix and decision); the [device thermal model](../../../board/studies/thermal/device/README.md).
 
 ## Context
 
@@ -36,7 +36,7 @@
 ## Consequences
 
 - `case/pocket-floor/` generates the sheet: `case/export/t1-pocket-floor.step` and its checks.
-  - The liner sits 0.154 mm from the lowest back part, and the sheet 0.204 mm.
+  - The liner sits 0.150 mm from the lowest back part, and the sheet 0.200 mm: with the board 1.052 mm (stack-up v4) the floor stands 0.002 mm under its layer's front face to keep them.
   - The STEP interference against the board (0.2 mm) and the core waits for a board STEP exported from the current board. The build refuses an older one. Until then, the plan's clearances above cover the sheet: it is flat, between z 1.75 and 2.1.
 - Board ADR 0020 and the case now agree, and ADR 0020 stays as it is.
 - The device thermal model takes the aluminium floor.

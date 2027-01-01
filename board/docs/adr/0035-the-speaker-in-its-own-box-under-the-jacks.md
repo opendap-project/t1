@@ -49,11 +49,11 @@
 3. **Stack-up to the 1.2 mm pads (provisional):**
    - The speaker's springs: the module board within 4.1 to 4.25 mm of the speaker's front seat, a 0.15 mm window held inside the box (seat and board ledge in one part).
    - Along z, to the board:
-     - board back face 3.754 ± 0.10 mm (board thickness range);
+     - board back face 3.748 mm: the board seats by it, so its thickness tolerance moves only its front face (board ADR 0038);
      - board seat on the bosses ± 0.10;
      - box seat in the core ± 0.10;
      - box tower ± 0.10;
-     - total ± 0.40 worst case, ± 0.20 RSS. The spring pins' working range covers at least ± 0.40 about nominal.
+     - total ± 0.30 worst case, ± 0.17 RSS. The spring pins' working range covers at least ± 0.40 about nominal.
    - In plane:
      - the board on two 1.0 mm dowel pins in the case, a round hole and a slot (CB-09): 0.29 mm at the pads at worst case, every clearance and position tolerance included (case checks.md, board datum). Screws as locators give 0.58 mm, because each floats in two clearances;
      - the box in the core ± 0.10;

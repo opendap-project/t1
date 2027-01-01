@@ -1,8 +1,9 @@
 """The board's planes (routing stage S0), in the device frame (pure Python).
 
-Stackup v3 §3 and §4.2: L5 (In4.Cu) is the full-layer ground; L2 (In1.Cu) is ground in every zone but the core,
+Stackup v4 §3 and §4.2: L5 (In4.Cu) and L7 (In6.Cu) are the full-layer grounds; L2 (In1.Cu) is ground in every
+zone but the core,
 where it is the core and system rails' plane; L3 (In2.Cu) is ground in every zone but the power zone, where it
-carries the battery path and VSYS. Corridors keep L2, L3 and L5 ground (PCB-S-18). Each plane is a list of
+carries the battery path and VSYS. Corridors keep L2, L3, L5 and L7 ground (PCB-S-18). Each plane is a list of
 operations on rectangles, applied in order: add, then subtract, then add again.
 """
 
@@ -27,6 +28,7 @@ def planes():
     """Every plane of stage S0."""
     return [
         ground_plane("GND_L5", "In4.Cu", None),
+        ground_plane("GND_L7", "In6.Cu", None),
         ground_plane("GND_L2", "In1.Cu", "CORE"),
         ground_plane("GND_L3", "In2.Cu", "POWER"),
     ]

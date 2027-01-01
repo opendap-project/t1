@@ -5,7 +5,7 @@ from __future__ import annotations
 import geometry as g
 import plan
 
-CU = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
+CU = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"]
 LAYER_SPEC = {
     None: CU,
     "front": ["F.Cu", "In1.Cu"],

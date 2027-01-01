@@ -47,12 +47,13 @@ CLASSES = ("PWR_BAT", "PWR_VSYS", "PWR_VBUS", "PWR_5V1",
            "ZONE_CORE", "ZONE_AUDIO", "ZONE_POWER", "ZONE_IO", "ZONE_RADIO", "ZONE_FACEPLATE",
            "ZONE_SHARED")
 
-# Stackup v3: six copper layers. L1 = F.Cu, L2 = In1.Cu (L1's reference,
+# Stackup v4: eight copper layers. L1 = F.Cu, L2 = In1.Cu (L1's reference,
 # cut under an L1 RF line), L3 = In2.Cu (RF ground of an L1 line), L4 =
-# In3.Cu (the stripline), L5 = In4.Cu (full ground, cut under an L6 RF
-# line), L6 = B.Cu.
+# In3.Cu (a stripline), L5 = In4.Cu (full ground), L6 = In5.Cu (a stripline,
+# RF ground of an L8 line), L7 = In6.Cu (full ground, cut under an L8 RF
+# line), L8 = B.Cu.
 L2, L3, L4, L5 = pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu
-L6 = pcbnew.B_Cu
+L6, L7, L8 = pcbnew.In5_Cu, pcbnew.In6_Cu, pcbnew.B_Cu
 
 CRT = 0.6      # courtyard square of a generic small part
 EDGE_W = 0.05  # Edge.Cuts line width (testboard): physical rules measure
@@ -188,9 +189,11 @@ class ProductBoard(TestBoard):
             fp.Add(s)
         return fp
 
-    def hole(self, x, y, drill, plated=False, pad=None, net=None):
-        """A mounting hole H<n>: NPTH, or plated with a round pad."""
+    def hole(self, x, y, drill, plated=False, pad=None, net=None, ref=None):
+        """A mounting hole H<n> (or REF): NPTH, or plated with a round pad."""
         fp = self.part("H", x, y)
+        if ref:
+            fp.SetReference(ref)
         if plated:
             self.pad(fp, x, y, pad or drill + 0.6, kind="pth", drill=drill, net=net)
         else:

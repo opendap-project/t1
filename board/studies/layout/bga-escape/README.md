@@ -4,7 +4,7 @@ A KiCad study of how the RK3566 (FCCSP565L, 0.4 mm ring and 0.65 mm core) escape
 
 | File | What it is |
 |---|---|
-| `escape.py` | Builds the study board for one stack (`ESCAPE_STACK`: `v3` stackup v3, the default; `z8` the superseded stackup v2; `v1-10l` stackup v1). Run with KiCad's Python |
+| `escape.py` | Builds the study board for one stack (`ESCAPE_STACK`: `v3` stackup v3, the default; `v4` stackup v4, eight layers; `z8` the superseded stackup v2; `v1-10l` stackup v1). Run with KiCad's Python |
 | `escape_study/` | The study as a package: `config.py` (inputs, stacks, rules, rails, decoupling list), `stacks.py` (extra stacks from a file, `ESCAPE_STACKS`; fixture tests in `tests/`), `grid.py` (routing grid and A*), `shapes.py` (geometry without KiCad, tested in `tests/`), `study.py` (the `Study` class: board, router state, the escape run), and its steps as mixins: `route.py`, `supply.py` (the placed board: its pads as obstacles, the power balls joined to their rail), `vias.py`, `planes.py`, `connect.py`, `decap.py`, `output.py` |
 | `check.py` | Checks a run's result against this README: the study closes (DRC 0 errors and 0 unconnected, no failed ball, no via in a land, no ground island, every rail one piece), item 1's counts and every rail row of the feed table are the result's. Any Python 3.11; fixture tests in `tests/` |
 | `transplant.py` | Moves a run on the placed board (`ESCAPE_BOARD`) into route data for the board (routing stage S1): the study's copper at the SoC's position, each net renamed after the board's net on the same ball; L6, L5, L4 and L2 tracks, the through vias, the ground and stacked microvias, the rail planes on L2 and L1; not the study's ground planes or rule areas. Run with KiCad's Python, then the board's `pcb/route_stamp.py` (the placement scope the build checks); exits 1 when a study net has no board net or two |
@@ -55,5 +55,17 @@ Study roles from the SoC side: L6 signal (the SoC), L5 ground, L4 signal (stacke
 | other PMU and I/O rails | L2 | 0.1 A each | 1–2 | 1–2 (1) | 0.12–8.25 mm; vccio_sd track | 0.06 mm |
 
 vdd_logic's balls sit in the middle of the core, surrounded by the other core rails; the script opens feed corridors for it on L2 between the other rails' areas.
+
+## On stackup v4 (stack `v4`)
+
+[Stackup v4](../../../docs/specs/stackup.md) (ADR 0038) keeps v3's core-zone roles and adds a stripline and a ground between L4 and the SoC side: L8 signal (the SoC), L7 ground, L6 signal (stacked microvias L8–L7–L6), L5 ground, L4 signal, L3 ground, L2 the core and system rails, L1 front. The microvia dielectrics are v3's (120 µm and 90 µm), so the escape keeps to L8 and L6 as v3's kept to L6 and L4. `transplant.py` picks the layer map by the study board's copper layer count (via names `l8-l7`, `l8-l6`).
+
+Run on the placed board (2027-01-01, `ESCAPE_STACK=v4 ESCAPE_BOARD=<board>`, so without the decoupling model; KiCad 10.0.7, libs v0.3.40, 9 mil inner hole-to-copper):
+
+1. **Escape.** The 238 used signal balls escape, 136 on L8 and 102 on L6 through stacked microvias, none failed.
+2. **Vias.** 103 stacked microvias, 187 ground microvias and 62 through vias.
+3. **Joins.** Every rail is one piece after joins: vcc3v3_sys, vcca1v8_pmu, vcca_1v8 and vdda_0v9, on L6 and L1.
+4. **DRC.** 0 errors and 0 unconnected items, with no ground island.
+5. **On the board.** The board's S1 route data (`hardware/main-board/route/route.json`) is this run transplanted. The board builds with it at 0 DRC errors.
 
 The superseded stack `z8` (stackup v2) remains runnable without the decoupling model.

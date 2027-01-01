@@ -59,10 +59,12 @@ def rows(p, facts):
             continue
         if low is None or z < low[0]:
             low = (z, q["ref"])
-    out = [("liner face to the lowest back part over the sheet", "%.3f" % (low[0] - lv["liner_top"]), ">= 0.150",
-            "pass" if low[0] - lv["liner_top"] >= 0.15 - 1e-9 else "fail", low[1]),
-           ("sheet face to the same part", "%.3f" % (low[0] - lv["sheet_top"]), ">= 0.200",
-            "pass" if low[0] - lv["sheet_top"] >= 0.2 - 1e-9 else "fail", "the liner insulates the rest")]
+    data = _load("pocket_floor_plan", os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.py")).load()
+    lc, sc = data["liner"]["clearance_mm"], data["sheet"]["clearance_mm"]
+    out = [("liner face to the lowest back part over the sheet", "%.3f" % (low[0] - lv["liner_top"]), ">= %.3f" % lc,
+            "pass" if low[0] - lv["liner_top"] >= lc - 1e-9 else "fail", low[1]),
+           ("sheet face to the same part", "%.3f" % (low[0] - lv["sheet_top"]), ">= %.3f" % sc,
+            "pass" if low[0] - lv["sheet_top"] >= sc - 1e-9 else "fail", "the liner insulates the rest")]
     holes = [f for f in p["pocket_floor"] if f["op"] == "cut"]
     members = [m for f in holes for m in f.get("members", [f["id"]])]
     notches = [f for f in holes if "members" in f]

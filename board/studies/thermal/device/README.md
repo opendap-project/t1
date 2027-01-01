@@ -14,7 +14,7 @@
   - the ambient air at 25 °C (evaluation v5-08).
 - **Paths.**
   - Board to display: the 1.3 mm display-to-board air gap.
-  - Board to pocket floor: the 1.654 mm back-component air gap, plus the four PC bosses. The floor is an aluminium sheet, 0.3 mm thick ([case ADR 0007](../../../../case/docs/adr/0007-the-pocket-floor-is-an-aluminium-sheet.md)), and spreads heat along its plane to the walls.
+  - Board to pocket floor: the 1.648 mm back-component air gap, plus the four PC bosses. The floor is an aluminium sheet, 0.3 mm thick ([case ADR 0007](../../../../case/docs/adr/0007-the-pocket-floor-is-an-aluminium-sheet.md)), and spreads heat along its plane to the walls.
   - Board to walls: the 0.5 mm edge gap.
   - Display to lens: through the 6.4 mm display stack.
   - Pocket floor to pack: an air film.
@@ -54,9 +54,9 @@
 |---|---|---|---|---|---|
 | Playback, screen off | held / table | 1.36 W | 33.8 / 33.6 °C (front) | 35.3 / 36.2 °C | 38.3 / 38.9 °C |
 | Playback, screen on, balanced | held / table | 2.07 W | 38.6 / 38.0 °C (front) | 39.5 / 40.6 °C | 43.9 / 44.5 °C |
-| T1-083 worst case | held / table | 7.95 W | 66.5 / 64.0 °C (front) | 73.7 / 76.9 °C | 88.7 / 90.3 °C |
+| T1-083 worst case | held / table | 7.95 W | 66.5 / 64.0 °C (front) | 73.7 / 76.9 °C | 88.7 / 90.2 °C |
 
-- **Budget** (TS1 less margin, limited at the front face): 3.18 W held and 3.37 W on a table. Over the sweep it can fall to 2.99 W and 3.19 W (emissivity 0.8). At the budget the air at the RK809 is 46.9 °C held and 49.8 °C on a table, up to 48.9 °C and 51.6 °C over the sweep (display stack at half its conductivity).
+- **Budget** (TS1 less margin, limited at the front face): 3.18 W held and 3.37 W on a table. Over the sweep it can fall to 2.99 W and 3.20 W (emissivity 0.8). At the budget the air at the RK809 is 46.9 °C held and 49.8 °C on a table, up to 48.9 °C and 51.5 °C over the sweep (display stack at half its conductivity).
 - **Bound:** with perfect spreading, the worst case's 7.95 W puts every face at 58.4 °C. TS1 less margin allows 4.10 W.
 - **Governor thresholds** ([product ADR 0010](../../../../product/docs/adr/0010-the-device-governs-its-sustained-dissipation.md)): at TS1 less the margin, at the 2.99 W hold point, the board NTC reads at least 39.5 °C (up to 44.8), the pack NTC 38.7 °C (up to 44.8) and the SoC node 52.4 °C (up to 58.3), over both poses and the sweep.
 - **Floor material:** with a 0.4 mm PC floor the budget is 2.80 W held and 2.60 W on a table ([pocket floor study](../../../../case/studies/pocket-floor/README.md)).
@@ -64,5 +64,5 @@
 **What follows.**
 
 1. T1-083's worst case is about 2.7 times what the closed body holds within TS1. The bound shows that no internal design reaches it. TS1 is met only if the device governs its dissipation (the owner's decision, product ADR 0010): it lowers what it can (charging current, the HAT budget, the headphone stage's limit) as its temperature rises, and keeps the sustained total within the budget.
-2. With the dissipation governed, the internal air stays within the RK809 study's 60 °C: 51.6 °C at worst.
+2. With the dissipation governed, the internal air stays within the RK809 study's 60 °C: 51.5 °C at worst.
 3. Playback with the screen on uses 2.07 W of a budget of at least 2.99 W. Sustained work above about 3 W (Wi-Fi streaming with the screen on, a HAT drawing power) reaches the governor.

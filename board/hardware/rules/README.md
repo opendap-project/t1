@@ -13,14 +13,14 @@ Impedance-controlled net classes are named `<name>_<ohms>D` (differential) or `<
 
 ## Layers
 
-The board is the 6-layer [stackup v3](../../docs/specs/stackup.md), with layer roles by zone (its §3). The rules name KiCad's layers:
+The board is the 8-layer [stackup v4](../../docs/specs/stackup.md), with layer roles by zone (its §3). The rules name KiCad's layers:
 
-| Stackup | L1 | L2 | L3 | L4 | L5 | L6 |
-|---|---|---|---|---|---|---|
-| KiCad | `F.Cu` | `In1.Cu` | `In2.Cu` | `In3.Cu` | `In4.Cu` | `B.Cu` |
-| Role | signal (decoupling and core-rail pours in the core zone) | ground (core and system rails in the core zone) | ground (pours in the power zone) | signal (stripline; pours in the power zone, power or RF ground in the radio zone) | ground, full layer | signal |
+| Stackup | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 |
+|---|---|---|---|---|---|---|---|---|
+| KiCad | `F.Cu` | `In1.Cu` | `In2.Cu` | `In3.Cu` | `In4.Cu` | `In5.Cu` | `In6.Cu` | `B.Cu` |
+| Role | signal (decoupling and core-rail pours in the core zone) | ground (core and system rails in the core zone) | ground (pours in the power zone) | signal (stripline; pours in the power zone, power or signal in the radio zone) | ground, full layer | signal (stripline; RF ground under an L8 line) | ground, full layer | signal |
 
-Per-class widths are rules on `(layer outer)` (L1, L6) and `(layer inner)` (L4); PCB-S-14 keeps impedance classes off every other inner layer, so "inner" means L4 for them, and its zone rules keep them off L1 in the core zone and off L4 in the power and radio zones. Each width rule is min / opt / max = the stackup width −5 % / exact / +5 %: a 5 % width error moves the impedance by 2–3 %, a third of the fab's ±10 % window, so the rule catches a wrong width while leaving the fab's own corners alone. LPDDR4X keeps 3 × W from every other net on L4 (PCB-S-24). The ground layers of each zone take no other net's tracks or fills (PCB-S-25: L5 everywhere, L2 outside the core zone, L3 outside the power zone), and the I/O zone's `VBUS` nets stay on the outer layers (PCB-P-22).
+Per-class widths are rules on `(layer outer)` (L1, L8), on L4 (`In3.Cu`) and on L6 (`In5.Cu`); PCB-S-14 keeps impedance classes off every other inner layer, and its zone rules keep them off L1 in the core zone and off L4 in the power and radio zones. Each width rule is min / opt / max = the stackup width −5 % / exact / +5 % (the L6 D100 minimum held at 0.075 mm): a 5 % width error moves the impedance by 2–3 %, a third of the fab's ±10 % window, so the rule catches a wrong width while leaving the fab's own corners alone. LPDDR4X keeps 3 × W from every other net on L4 and on L6 (PCB-S-24). The ground layers of each zone take no other net's tracks or fills (PCB-S-25: L5 and L7 everywhere, L2 outside the core zone, L3 outside the power zone), and the I/O zone's `VBUS` nets stay on the outer layers (PCB-P-22).
 
 ## Severity
 
@@ -54,7 +54,7 @@ The rules find objects by reference prefix, footprint field, pad fabrication pro
 | RK3566 escape | Rule area `BGA_ESCAPE` (existing) | PCB-G-02, W-01, V-01 |
 | Analog audio | Rule area `AUDIO_ANALOG` (existing) | PCB-A-07, A-20 |
 | Differential pair | Net names ending in `_P` / `_N` (or `+` / `-`), so KiCad couples the pair | PCB-I-01, I-02, I-04, I-05 (pair gap) |
-| RF ground cut-out | Rule area `RF_CUTOUT`: the L2 (L5) cut-out under the RF line, 1.6 mm wide and 0.6 mm past each end, on the cut layer and the pour layer of the line's side only (`In1.Cu` + `In2.Cu` for an L1 line, `In4.Cu` + `In3.Cu` for L6), with "keep out copper fills" set so the plane's fill stays out | PCB-R-03 |
+| RF ground cut-out | Rule area `RF_CUTOUT`: the L2 (L7) cut-out under the RF line, 1.6 mm wide and 0.6 mm past each end, on the cut layer and the pour layer of the line's side only (`In1.Cu` + `In2.Cu` for an L1 line, `In6.Cu` + `In5.Cu` for L8), with "keep out copper fills" set so the plane's fill stays out | PCB-R-03 |
 | Zones | Rule areas `ZONE_CORE`, `ZONE_AUDIO`, `ZONE_POWER`, `ZONE_IO`, `ZONE_RADIO`, `ZONE_FACEPLATE` (one or more per zone, an area may cover only some layers) and `ZONE_CORRIDOR` ([floorplan v1](../../docs/specs/floorplan.md)) | PCB-S-14 by zone, S-17, S-18, S-25, P-22 |
 | Zone of a net | Net class `ZONE_<NAME>` or `ZONE_SHARED` besides the signal class (`netclasses.toml`) | PCB-S-17 |
 
@@ -70,7 +70,7 @@ odw dru test hardware/rules/test/t1-main-board-rules-test.kicad_pcb hardware/rul
 
 Every rule fires exactly once in the FAIL column and nothing fires in the PASS column. `odw dru test` (tools v0.5.32 or later) runs the DRC check of the tools release `../../component.toml` pins, whatever tools checkout runs the command.
 
-Rules that overlap the fab and craft rule sets are left to them: silkscreen to pads and vias, silk sizes, 45° routing, acute angles (CRAFT-41, 135° minimum), short segments and the via set live in libs `kicad/` `opendap-craft`. The composition `pcbway-hdi` + `opendap-craft` + these rules compiles under KiCad 10.0.7 with every T1 rule still firing on the test board. The test board has six copper layers (stackup v3); its GND objects are joined by a bus on L5 (`In4.Cu`, the full-layer ground, which takes GND), so the board reports no unconnected items.
+Rules that overlap the fab and craft rule sets are left to them: silkscreen to pads and vias, silk sizes, 45° routing, acute angles (CRAFT-41, 135° minimum), short segments and the via set live in libs `kicad/` `opendap-craft`. The composition `pcbway-hdi` + `opendap-craft` + these rules compiles under KiCad 10.0.7 with every T1 rule still firing on the test board. The test board has eight copper layers (stackup v4); its GND objects are joined by a bus on L5 (`In4.Cu`, the full-layer ground, which takes GND), so the board reports no unconnected items.
 
 ## Not checked by DRC
 

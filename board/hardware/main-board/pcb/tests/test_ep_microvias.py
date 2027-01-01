@@ -48,7 +48,7 @@ class Apply(unittest.TestCase):
         pos = {"U1101": [-4.8, 25.0, 0, "B", "POWER"]}
         route, n = ep.apply(route, pos)
         self.assertEqual(n, 24)
-        self.assertIn({"net": "GND", "via": "l6-l5", "at": [95.2, 75.725]}, route["vias"])
+        self.assertIn({"net": "GND", "via": "l8-l7", "at": [95.2, 75.725]}, route["vias"])
         self.assertEqual(ep.apply(route, pos)[1], 0)
 
 

@@ -1,4 +1,4 @@
-"""planes.py: the ground planes of routing stage S0 (stackup v3 §3, §4.2; PCB-S-18)."""
+"""planes.py: the ground planes of routing stage S0 (stackup v4 §3, §4.2; PCB-S-18)."""
 
 import os
 import sys
@@ -15,13 +15,15 @@ def by_name():
 
 
 class Planes(unittest.TestCase):
-    def test_three_ground_planes_on_l5_l2_l3(self):
+    def test_four_ground_planes_on_l5_l7_l2_l3(self):
         p = by_name()
         self.assertEqual({n: (q["layer"], q["net"]) for n, q in p.items()},
-                         {"GND_L5": ("In4.Cu", "GND"), "GND_L2": ("In1.Cu", "GND"), "GND_L3": ("In2.Cu", "GND")})
+                         {"GND_L5": ("In4.Cu", "GND"), "GND_L7": ("In6.Cu", "GND"), "GND_L2": ("In1.Cu", "GND"),
+                          "GND_L3": ("In2.Cu", "GND")})
 
-    def test_l5_is_the_full_outline(self):
+    def test_l5_and_l7_are_the_full_outline(self):
         self.assertEqual(by_name()["GND_L5"]["ops"], [("add", planes.OUTLINE)])
+        self.assertEqual(by_name()["GND_L7"]["ops"], [("add", planes.OUTLINE)])
 
     def test_l2_leaves_the_core_and_keeps_the_corridors(self):
         ops = by_name()["GND_L2"]["ops"]

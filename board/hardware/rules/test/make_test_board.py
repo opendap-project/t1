@@ -23,7 +23,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from productboard import (HERE, L2, L3, L4, L5, NAME, P, RULES, TEST_BOARD_IGNORED_CHECKS,  # noqa: E402
+from productboard import (HERE, L2, L3, L4, L5, L6, L7, NAME, P, RULES, TEST_BOARD_IGNORED_CHECKS,  # noqa: E402
                           ProductBoard, pcbnew)
 from rows_pads import PadRows  # noqa: E402
 from rows_physical import PhysicalRows  # noqa: E402
@@ -35,7 +35,8 @@ class ProductTestBoard(PhysicalRows, PadRows, SignalRows, ProductBoard):
 
 
 def main():
-    tb = ProductTestBoard(NAME, RULES, copper_layers=6)
+    tb = ProductTestBoard(NAME, RULES, copper_layers=8)
+    tb._prefix["H"] = 2    # H1 and H2 are the sleeve-joint holes (PCB-H-01, H-02): only their rows name them
     micro = (pcbnew.VIATYPE_MICROVIA, (pcbnew.F_Cu, pcbnew.In1_Cu))
     fid = pcbnew.PAD_PROP_FIDUCIAL_GLBL
     tp = pcbnew.PAD_PROP_TESTPOINT
@@ -52,8 +53,8 @@ def main():
     tb.via_drill_row(P + "PCB-G-03 [Q1]: Microvia drill", 0.1, *micro)
     tb.via_diameter_row(P + "PCB-G-04 [Q1]: Mechanical via diameter", 0.2)
     tb.edge_row(P + "PCB-G-05 [Q1]: Copper to board edge", width=0.2)
-    # L4 (In3.Cu), the inner signal layer: no zone rule acts on it outside the corridors
-    tb.hole_to_copper_row(P + "PCB-G-11 [Q1]: Hole to copper, inner layers (six-layer row)", 0.5, 0.1,
+    # L4 (In3.Cu), an inner signal layer: no zone rule acts on it outside the corridors
+    tb.hole_to_copper_row(P + "PCB-G-11 [Q1]: Hole to copper, inner layers (eight-layer row)", 0.5, 0.1,
                           layer=pcbnew.In3_Cu)
 
     # Voltage spacing (PCB-V)
@@ -77,7 +78,7 @@ def main():
                      net_a="SW_NODE", net_b="AUDIO_ANALOG")
     tb.foreign_track_row(P + "PCB-A-07 [Q1]: Foreign track in the analog audio area",
                          "AUDIO_ANALOG", lambda: tb.class_net("AUDIO_ANALOG"))
-    mclk_w = tb.rule(P + "PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (inner)") \
+    mclk_w = tb.rule(P + "PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (L4)") \
         .value("track_width", "opt")
     tb.clearance_row(P + "PCB-I-09 [Q1]: Master clock to other nets", width=mclk_w,
                      net_a="MCLK_50SE", layer=L4, width_b=0.1)
@@ -86,6 +87,9 @@ def main():
     # Mounting holes (PCB-H)
     tb.hole_to_part_row(P + "PCB-H-01 [Q1]: Part under the screw head", 2.2, "R")
     tb.hole_to_copper_row(P + "PCB-H-02 [Q1]: Copper under the screw head", 2.2, 0.2)
+    tb.hole_to_part_row(P + "PCB-H-01 [Q1]: Part under the screw head, sleeve joint", 2.2, "R", ref="H1")
+    tb.hole_to_copper_row(P + "PCB-H-02 [Q1]: Copper under the screw head, sleeve joint", 2.2, 0.2,
+                          ref="H2")
     tb.plated_hole_net_row(P + "PCB-H-03 [Q2]: Plated mounting hole on GND", 2.2)
     tb.hole_to_edge_row(P + "PCB-H-04 [Q1]: Mounting hole to board edge", 2.2)
     tb.hole_to_part_row(P + "PCB-H-05 [Q1]: MLCC to mounting hole", 2.2, "C")
@@ -122,8 +126,9 @@ def main():
                          tb._pair_width(L4, netclass))
 
     # Stackup layers and impedance classes (PCB-S-14, PCB-I, PCB-R-03)
+    # fail_width 0.1: on L2 no class width rule applies, so a narrower track would also fire PCB-G-01
     tb.layer_row(P + "PCB-S-14 [Q1]: Impedance class on a plane layer", "USB2_90D",
-                 tb._pair_width(L4, "USB2_90D"), L2, L4)
+                 tb._pair_width(L4, "USB2_90D"), L2, L4, fail_width=0.1)
     tb.layer_row(P + "PCB-S-14 [Q1]: Master clock on an outer layer", "MCLK_50SE",
                  mclk_w, pcbnew.F_Cu, L4, fail_width=0.1)
     rf_w = tb.rule(P + "PCB-I-07 [Q1]: RF line width").value("track_width", "opt")
@@ -132,26 +137,34 @@ def main():
     for rule, layer, netclass in (
             ("PCB-I-05/06/08 [Q1]: 50 ohm single-ended width (outer)", pcbnew.F_Cu,
              "DDR_50SE"),
-            ("PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (inner)", L4, "MCLK_50SE"),
+            ("PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (L4)", L4, "MCLK_50SE"),
+            ("PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (L6)", L6, "DDR_50SE"),
             ("PCB-I-01/02 [Q1]: 90 ohm pair width (outer)", pcbnew.B_Cu, "USB3_90D"),
-            ("PCB-I-01/02 [Q1]: 90 ohm pair width (inner)", L4, "USB2_90D"),
+            ("PCB-I-01/02 [Q1]: 90 ohm pair width (L4)", L4, "USB2_90D"),
+            ("PCB-I-01/02 [Q1]: 90 ohm pair width (L6)", L6, "USB3_90D"),
             ("PCB-I-04/05 [Q1]: 100 ohm pair width (outer)", pcbnew.F_Cu, "MIPI_100D"),
-            ("PCB-I-04/05 [Q1]: 100 ohm pair width (inner)", L4, "DDR_100D"),
+            ("PCB-I-04/05 [Q1]: 100 ohm pair width (L4)", L4, "DDR_100D"),
+            ("PCB-I-04/05 [Q1]: 100 ohm pair width (L6)", L6, "MIPI_100D"),
             ("PCB-I-07 [Q1]: RF line width", pcbnew.F_Cu, "RF_50SE")):
         tb.band_width_row(P + rule, layer, netclass)
     tb.pair_gap_row(P + "PCB-I-01/02 [Q1]: 90 ohm pair gap (outer)", pcbnew.F_Cu,
                     "USB2_90D")
-    tb.pair_gap_row(P + "PCB-I-01/02 [Q1]: 90 ohm pair gap (inner)", L4,
+    tb.pair_gap_row(P + "PCB-I-01/02 [Q1]: 90 ohm pair gap (L4)", L4,
                     "USB3_90D")
+    tb.pair_gap_row(P + "PCB-I-01/02 [Q1]: 90 ohm pair gap (L6)", L6,
+                    "USB2_90D")
     tb.pair_gap_row(P + "PCB-I-04/05 [Q1]: 100 ohm pair gap (outer)", pcbnew.B_Cu,
                     "DDR_100D")
-    tb.pair_gap_row(P + "PCB-I-04/05 [Q1]: 100 ohm pair gap (inner)", L4,
+    tb.pair_gap_row(P + "PCB-I-04/05 [Q1]: 100 ohm pair gap (L4)", L4,
                     "MIPI_100D")
+    tb.pair_gap_row(P + "PCB-I-04/05 [Q1]: 100 ohm pair gap (L6)", L6,
+                    "DDR_100D")
     tb.clearance_row(P + "PCB-I-07 [Q1]: RF line to same-layer ground", width=rf_w,
                      net_a="RF_50SE", width_b=0.2, gnd_b=True)
-    tb.clearance_row(P + "PCB-S-24 [Q1]: LPDDR4X spacing on the inner layer",
-                     width=tb._pair_width(L4, "DDR_50SE"), net_a="DDR_50SE", layer=L4,
-                     width_b=0.1)
+    for rule, layer in (("PCB-S-24 [Q1]: LPDDR4X spacing on L4", L4),
+                        ("PCB-S-24 [Q1]: LPDDR4X spacing on L6", L6)):
+        tb.clearance_row(P + rule, width=tb._pair_width(layer, "DDR_50SE"), net_a="DDR_50SE",
+                         layer=layer, width_b=0.1)
     # The PASS track of the cut-out row is on L4, outside the area's layers:
     # the area applies only on the side it is drawn for.
     tb.rf_cutout_row(P + "PCB-R-03 [Q1]: Copper in the RF ground cut-out", L2, L4, False,
@@ -167,6 +180,8 @@ def main():
                       "ZONE_CORRIDOR", "AUDIO_REF", L3, L4, width=0.2)
     tb.zone_layer_row(P + "PCB-S-25 [Q1]: Foreign copper on the full-layer ground", "ZONE_CORE",
                       "AUDIO_REF", L5, L4, width=0.2)
+    tb.zone_layer_row(P + "PCB-S-25 [Q1]: Foreign copper on the full-layer ground", "ZONE_IO",
+                      "AUDIO_REF", L7, L6, width=0.2)
     tb.zone_layer_row(P + "PCB-S-25 [Q1]: Foreign copper on L2 outside the core zone", "ZONE_IO",
                       "AUDIO_REF", L2, L4, width=0.2)
     tb.zone_layer_row(P + "PCB-S-25 [Q1]: Foreign copper on L3 outside the power zone",

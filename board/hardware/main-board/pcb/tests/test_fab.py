@@ -18,7 +18,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--title") + 1], "OpenDAP T1 main board")
         for flag in ("--stackup", "--notes"):
             self.assertTrue(os.path.isfile(cmd[cmd.index(flag) + 1]), flag)
-        self.assertTrue(cmd[cmd.index("--stackup") + 1].endswith("stackup-v3.toml"))
+        self.assertTrue(cmd[cmd.index("--stackup") + 1].endswith("stackup-v4.toml"))
         self.assertEqual(cmd[-3:], ["--variant", "production", "--skip-checks"])
 
 

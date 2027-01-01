@@ -12,7 +12,7 @@ Core interface: dowels at (17.70, -41.20) round and (-28.65, -41.20) slot, M1.6 
 |---|---|---|---|---|
 | springs' window, low scale | 4.110 to 4.240 | 4.100 to 4.250 | pass | the walls' tops to the rim's top +-0.025, two adhesive layers +-0.020 |
 | springs' window, high scale | 4.100 to 4.250 | 4.100 to 4.250 | pass | the walls' tops to the rim's top +-0.035, two adhesive layers +-0.020 |
-| spring pins' working height | 7.454 | 7.450 nominal (board ADR 0035) | pass | the module board's top to the main board's back face |
+| spring pins' working height | 7.448 | 7.450 nominal (board ADR 0035) | pass | the module board's top to the main board's back face |
 | box at the spring pins, low scale | 0.064 | 0.10 (board ADR 0035) | pass | dowels 46.3 mm apart, the pins 21.5 mm from the round one; hole positions +-0.025 |
 | box at the spring pins, high scale | 0.083 | 0.10 (board ADR 0035) | pass | dowels 46.3 mm apart, the pins 21.5 mm from the round one; hole positions +-0.035 |
 | body's corner in the cavity's corner | 0.195 | >= 0.000 | pass | cavity corner radius 3.8, body corner radius 0.5 |

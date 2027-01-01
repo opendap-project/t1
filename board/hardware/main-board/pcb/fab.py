@@ -5,7 +5,7 @@ Usage:
     python3 hardware/main-board/pcb/fab.py [--out DIR] [--variant NAME] [--skip-checks]
 
 Runs tools' `odw pcb fab` (`electronics/bin/odw-pcb fab`, the `/opendap:electronics-fab-package` tool) on
-`t1-main-board.kicad_pro` with `--stackup ../stackup/stackup-v3.toml`, `--notes fab-notes.toml` and the
+`t1-main-board.kicad_pro` with `--stackup ../stackup/stackup-v4.toml`, `--notes fab-notes.toml` and the
 notes' title. The package (default `hardware/main-board/fab/t1-main-board-<git describe>/`; `fab/` is
 never committed) holds ERC/DRC-checked Gerbers and drill, the paste layers without the parts not fitted in
 the variant (the base population without --variant), pick-and-place, BOM, PDFs, STEP, IPC-2581, the
@@ -25,7 +25,7 @@ import tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD_DIR = os.path.dirname(HERE)
 PRO = os.path.join(BOARD_DIR, "t1-main-board.kicad_pro")
-STACKUP = os.path.join(BOARD_DIR, "..", "stackup", "stackup-v3.toml")
+STACKUP = os.path.join(BOARD_DIR, "..", "stackup", "stackup-v4.toml")
 NOTES = os.path.join(BOARD_DIR, "fab-notes.toml")
 sys.path.insert(0, os.path.join(BOARD_DIR, ".."))
 import kicadcli  # noqa: E402  board/hardware: KiCad's environment (ODAP_LIBS_DIR at the pinned libs)

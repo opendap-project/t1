@@ -5,10 +5,10 @@
 
 Run the study first on the placed board (ESCAPE_BOARD=BOARD, which also turns the decoupling model off), then
 this: it moves the study's copper to the SoC's position on the board and renames every net after the board's
-net on the same ball of the SoC. It keeps the escape (L6 and L4 tracks, the stacked microvias, the ground
+net on the same ball of the SoC. It keeps the escape (the SoC side's and the stripline's tracks, the stacked microvias, the ground
 microvias, the through vias) and the rail planes (zones on L2 and L1); it leaves out the study's own ground
 planes (the board's planes.py draws them) and its rule areas. A via becomes the board's route-profile via of
-its layer span: through, l6-l5 or l6-l4. Writes route data (opendap.route/v1, odw route apply) with the board's
+its layer span: through, or the ground and stacked microvias (l6-l5, l6-l4 on stack v3; l8-l7, l8-l6 on v4). Writes route data (opendap.route/v1, odw route apply) with the board's
 placement digest (odw route's, from the tools release the board pins or ODAP_TOOLS_DIR) and prints a summary;
 exits 1 when a study net has no board net or two. The board's pcb/route_stamp.py then replaces the digest with
 the placement scope the build checks.
@@ -31,9 +31,12 @@ sys.path.insert(0, os.path.join(consumes.dir("tools"), "electronics", "pcb", "ro
 import kicadboard  # noqa: E402  odw route's placement digest
 
 LAYERS = {pcbnew.F_Cu: "F.Cu", pcbnew.In1_Cu: "In1.Cu", pcbnew.In2_Cu: "In2.Cu", pcbnew.In3_Cu: "In3.Cu",
-          pcbnew.In4_Cu: "In4.Cu", pcbnew.B_Cu: "B.Cu"}
-KEEP_TRACKS = {"B.Cu", "In4.Cu", "In3.Cu", "In1.Cu"}   # L6, L5 (ground dog-bones), L4, L2 joins; not L1
+          pcbnew.In4_Cu: "In4.Cu", pcbnew.In5_Cu: "In5.Cu", pcbnew.In6_Cu: "In6.Cu", pcbnew.B_Cu: "B.Cu"}
 KEEP_ZONES = {"In1.Cu", "F.Cu"}                        # the rail planes: L2, and L1 between the capacitors
+# Per study copper-layer count: the escape's layers (the SoC side, its ground next to it, the stripline the stacked
+# microvias reach) and the board's via names. Stack v3 (6): L6 B.Cu, L5 In4.Cu, L4 In3.Cu. Stack v4 (8): L8 B.Cu,
+# L7 In6.Cu, L6 In5.Cu.
+ESCAPE = {6: ("In4.Cu", "In3.Cu", "l6-l5", "l6-l4"), 8: ("In6.Cu", "In5.Cu", "l8-l7", "l8-l6")}
 
 
 def mm(v):
@@ -104,6 +107,8 @@ def main():
     def pt(v):
         return [round(pcbnew.ToMM(v.x) + dx, 6), round(pcbnew.ToMM(v.y) + dy, 6)]
 
+    gnd_l, mv_l, via_gnd, via_mv = ESCAPE[study.GetCopperLayerCount()]
+    keep_tracks = {"B.Cu", gnd_l, mv_l, "In1.Cu"}   # the SoC side, ground dog-bones, the stripline, L2 joins; not L1
     tracks, vias, zones, micro = [], [], [], {}
     for t in study.GetTracks():
         n = net(t.GetNetname())
@@ -116,17 +121,17 @@ def main():
                 micro.setdefault((tuple(pt(t.GetPosition())), n), set()).add((top, bot))
             continue
         layer = LAYERS[t.GetLayer()]
-        if n and layer in KEEP_TRACKS:
+        if n and layer in keep_tracks:
             tracks.append({"net": n, "layer": layer, "width_mm": mm(t.GetWidth()),
                            "points": [pt(t.GetStart()), pt(t.GetEnd())]})
     skipped = 0
     for (at, n), spans in sorted(micro.items(), key=lambda kv: kv[0][0]):
         if not n:
             continue
-        if spans == {("In4.Cu", "B.Cu")} or spans == {("B.Cu", "In4.Cu")}:
-            vias.append({"net": n, "via": "l6-l5", "at": list(at)})
-        elif {frozenset(s) for s in spans} == {frozenset(("B.Cu", "In4.Cu")), frozenset(("In4.Cu", "In3.Cu"))}:
-            vias.append({"net": n, "via": "l6-l4", "at": list(at)})
+        if spans == {(gnd_l, "B.Cu")} or spans == {("B.Cu", gnd_l)}:
+            vias.append({"net": n, "via": via_gnd, "at": list(at)})
+        elif {frozenset(s) for s in spans} == {frozenset(("B.Cu", gnd_l)), frozenset((gnd_l, mv_l))}:
+            vias.append({"net": n, "via": via_mv, "at": list(at)})
         else:
             skipped += 1   # front-side stacks of the decoupling model (off on the placed board)
     allowed = core_area(board, pcbnew.In1_Cu, dx, dy)

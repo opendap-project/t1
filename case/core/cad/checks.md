@@ -23,7 +23,7 @@ Courtyard boxes and heights from the board facts against the plan's material (ch
 | H2 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
 | H3 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
 | H4 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
-| J4001 | battery layer | 4.446 | pass | a pack relief (CB-06): the pack keeps out of 4.446 mm of the battery layer here |
+| J4001 | battery layer | 4.452 | pass | a pack relief (CB-06): the pack keeps out of 4.452 mm of the battery layer here |
 | parts | battery layer | 0.000 | pass | no back part over the pocket reaches the battery layer, the battery contacts aside |
 | J3401 | opening-J3401-bottom | 0.000 | pass | the part's box within the opening |
 | J4001 | opening-J4001-bottom | 0.000 | pass | the part's box within the opening |
@@ -53,7 +53,7 @@ The cable leaves J4701 towards the bottom wall and reaches the device-side recep
 
 ### One 180-degree fold
 
-Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 5.397 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radius 5.394 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radi
 
 ### Two 90-degree bends at HFC-25's radius
 
-Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 4.200 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radius 4.200 mm (design: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radi
 
 ### Two 90-degree bends at HFC-24's radius
 
-Cable: x 5.47 to 28.18 mm; leg 1 at z 2.114, leg 2 at z -8.960; fold inside radius 2.800 mm (absolute: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
+Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radius 2.800 mm (absolute: HFC-25 asks >= 4.2, HFC-24 >= 2.8).
 
 | Fold start y (mm) | Fold spans y (mm) | Meets | Verdict |
 |---|---|---|---|
@@ -228,11 +228,11 @@ Every receptacle centre on the back face (0.5 mm grid) and every exit (±x, ±y)
 
 | Receptacle centre (mm) | Cable leaves | Width (mm) | Inside radius (mm) | Moved set | Moved |
 |---|---|---|---|---|---|
-| 16.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
-| 17.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
-| 17.95, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
-| 18.45, -31.30 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
-| 16.95, -31.80 | -y | 22.7 | 5.40 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
+| 16.95, -31.30 | -y | 22.7 | 5.39 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 17.45, -31.30 | -y | 22.7 | 5.39 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 17.95, -31.30 | -y | 22.7 | 5.39 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 18.45, -31.30 | -y | 22.7 | 5.39 | C2817, C2818, C2819, L2802, L901, speaker | 6 |
+| 16.95, -31.80 | -y | 22.7 | 5.39 | C2817, C2818, C2819, L2802, L5401, L901, speaker | 7 |
 
 Speaker homes: 0 of these 127 candidates leave the speaker and its shelf (15 × 11 mm, either way round) a pose in the bottom band clear of the jacks, the USB-C, the walls and the cable (1 mm grid).
 
@@ -328,7 +328,7 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 | M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.05, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.714 | -0.314 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
 | Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.60, -24.55) | 0.203 | 0.050 | 0.287 | 0.113 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
 
-Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.082 mm simply supported, 0.021 mm clamped; surface strain 184 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
+Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.081 mm simply supported, 0.020 mm clamped; surface strain 182 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
 The datum holes beside the screw holes: the faceplate's standoff (3.8 mm) and the boss stand on the board around the screw; a negative gap is the width of the standoff's foot over the datum hole's edge (the dowel stops below the board's front face):
 
@@ -337,18 +337,18 @@ The datum holes beside the screw holes: the faceplate's standoff (3.8 mm) and th
 
 Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A not read, UNVERIFIED; reference: TI WCSP board-level tests passed 20,000 key-push cycles at 1300 microstrain (TI SBVA017, Table 3):
 
-- U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 129 microstrain
+- U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 127 microstrain
 
 Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 2b576b3224c9fa67; core STEP sha256 bcaabae43eeb52a0; board STEP sha256 c4dbc02b2239bb8a.
+Inputs: plan sha256 05c4ec0330f0af36; core STEP sha256 f51814954977353b; board STEP sha256 cefb726e2e2fe416.
 
-The core's STEP (one valid solid, 8803.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 8802.7 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
-| board | -29.55, -45.80, 3.84, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
+| board | -29.55, -45.80, 3.83, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
 
 0 fail, 1 tight over 1763 board items (clearance 0.2 mm).

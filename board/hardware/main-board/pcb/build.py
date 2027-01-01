@@ -63,7 +63,7 @@ BOARD_REPO = os.path.abspath(os.path.join(PROJECT, "..", ".."))
 NAME = "t1-main-board"
 SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
 PCB = os.path.join(PROJECT, NAME + ".kicad_pcb")
-STACKUP = os.path.join(BOARD_REPO, "hardware", "stackup", "stackup-v3.toml")
+STACKUP = os.path.join(BOARD_REPO, "hardware", "stackup", "stackup-v4.toml")
 RESULT = os.path.join(HERE, "placement-result.json")
 # committed route data: its presence switches the build to incremental placement (an engineering
 # change after routing never re-places a zone)
@@ -81,13 +81,14 @@ def run(cmd):
     return r.stdout
 
 
-# ------------------------------------------------------------------ stackup (stackup v3)
+# ------------------------------------------------------------------ stackup (stackup v4)
 
 def stackup_spec():
-    """KiCad stackup layers from hardware/stackup/stackup-v3.toml (stackup v3 §2)."""
+    """KiCad stackup layers from hardware/stackup/stackup-v4.toml (stackup v4 §2)."""
     with open(STACKUP, "rb") as fh:
         st = tomllib.load(fh)
-    cu_names = {"L1": "F.Cu", "L2": "In1.Cu", "L3": "In2.Cu", "L4": "In3.Cu", "L5": "In4.Cu", "L6": "B.Cu"}
+    cu_names = {"L1": "F.Cu", "L2": "In1.Cu", "L3": "In2.Cu", "L4": "In3.Cu", "L5": "In4.Cu", "L6": "In5.Cu",
+                "L7": "In6.Cu", "L8": "B.Cu"}
     layers = [{"name": "F.SilkS", "type": "Top Silk Screen"}, {"name": "F.Paste", "type": "Top Solder Paste"}]
     nd = 0
     total = 0.0
@@ -276,7 +277,7 @@ def main():
                 break
         _, variant, placer, placed, failed = best
 
-        spec = {"seed": 7, "copper_layers": 6, "stackup": stackup_spec(), "outline": [-g.HX, -g.HY, g.HX, g.HY], "corner_radius": g.CORNER_R,
+        spec = {"seed": 7, "copper_layers": 8, "stackup": stackup_spec(), "outline": [-g.HX, -g.HY, g.HX, g.HY], "corner_radius": g.CORNER_R,
                 "title_block": {"title": "OpenDAP T1 main board", "revision": "A", "date": ISSUE_DATE,
                                 "company": "The OpenDAP Project",
                                 "comment1": "Placement stage: parts placed, not routed",

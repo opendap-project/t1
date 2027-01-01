@@ -8,7 +8,7 @@
 # face, case envelope); the board's back face on the boss tops (datum A, case core spec §7); the board's front face
 # (board export); the seat, which is the display module's back face (envelope: the display layer's back face).
 head_seat_z_mm = 1.7
-board_back_z_mm = 3.754
+board_back_z_mm = 3.748
 board_front_z_mm = 4.8
 seat_z_mm = 6.1
 body_mm = 25.0                 # T1-031: the maximum, and the envelope's sum (product/records/envelope.toml)

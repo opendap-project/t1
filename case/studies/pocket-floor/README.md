@@ -11,7 +11,7 @@
 | Pack protection | The sheet's tensile strength times its thickness: its resistance to puncture and tearing per unit width, from a board part's edge or a drop |
 | Stiffness | The plate's bending stiffness, E·t³, relative to PC |
 | RF | The metal's nearest edge to the top wall, where the radiator sits, against PCB-R-07's 5 mm |
-| Thickness stack | What the floor and its liner leave to the pack inside the 0.4 mm layer. The floor's front face stays at z 2.1, 0.154 mm from the tallest back parts |
+| Thickness stack | What the floor and its liner leave to the pack inside the 0.4 mm layer. The floor's front face stays at z 2.1 or just under it (2.098 with the 1.052 mm board), 0.150 mm from the tallest back parts |
 | Mass | Over the pocket |
 | Insulated edges | Whether the contact window and the cover-detect hole need an insulated edge |
 

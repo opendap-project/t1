@@ -1,7 +1,7 @@
 # Fabrication and assembly notes for the T1 main board: the hand-kept part.
 #
 # pcb/fab.py runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md from this file, the
-# board's facts (layers, thickness, finish, vias, the parts not fitted) and hardware/stackup/stackup-v3.toml.
+# board's facts (layers, thickness, finish, vias, the parts not fitted) and hardware/stackup/stackup-v4.toml.
 # Each note cites the requirement it states. A note the fab has not confirmed names its question
 # (`confirm`): the notes print "to confirm with the fab (Qn)" and list the questions at the end.
 # Values come from the cited requirements; none is set here that a requirement does not state.
@@ -12,11 +12,11 @@ title = "OpenDAP T1 main board"
 [[question]]
 id = "Q1"
 text = "Please confirm or replace the stack-up (stack-up drawing) with your materials, and the finished thickness: we need 1.0 to 1.2 mm."
-sources = "PCB-S-01, PCB-S-02, stackup v3"
+sources = "PCB-S-01, PCB-S-02, stackup v4"
 
 [[question]]
 id = "Q2"
-text = "Do you laser-drill and copper-fill a 0.125 mm microvia with a 0.275 mm land through 120 um of prepreg (aspect 0.96:1) and through 90 um (0.72:1), stacked over two laser levels (L1-L2-L3 and L6-L5-L4)?"
+text = "Do you laser-drill and copper-fill a 0.125 mm microvia with a 0.275 mm land through 120 um of prepreg (aspect 0.96:1) and through 90 um (0.72:1), stacked over two laser levels (L1-L2-L3 and L8-L7-L6)?"
 sources = "PCB-S-02, PCB-G-03"
 
 [[question]]
@@ -37,7 +37,7 @@ sources = "PCB-G-02"
 [[question]]
 id = "Q6"
 text = "Please run your impedance calculation for the classes in the impedance table on your stack-up, return the widths and gaps you will etch, and confirm the impedance coupons on the panel and their report."
-sources = "PCB-I-01 to PCB-I-09, stackup v3"
+sources = "PCB-I-01 to PCB-I-09, stackup v4"
 
 [[question]]
 id = "Q7"
@@ -79,6 +79,11 @@ id = "Q15"
 text = "The two datum holes (DH1, round 1.10 mm, and DH2, a 1.10 x 1.80 mm slot along x; NPTH, +-0.05 mm) locate the board in its case on dowel pins. What position tolerance do you hold for an NPTH hole and a routed slot against the copper pattern? We assume +-0.075 mm."
 sources = "case CB-09"
 
+[[question]]
+id = "Q16"
+text = "Do you drill buried vias L3-L6 (0.20 mm drill, 0.46 mm pad) in the L3-L6 inner sub-laminate, resin-filled and capped, in an HDI 2+4+2 build with three presses? May a copper-filled microvia (L6-L7) land on a capped buried via, or must it be staggered from it?"
+sources = "PCB-S-02, ADR 0038"
+
 [[note]]
 section = "Board"
 text = "IPC-6012 Class 2."
@@ -111,7 +116,7 @@ confirm = ""
 
 [[note]]
 section = "Vias"
-text = "Laser microvias: 0.125 mm drill, 0.275 mm land on both levels, stacked and copper-filled L1-L2-L3 and L6-L5-L4."
+text = "Laser microvias: 0.125 mm drill, 0.275 mm land on both levels, stacked and copper-filled L1-L2-L3 and L8-L7-L6."
 sources = "PCB-S-02, PCB-G-03"
 confirm = "Q2"
 
@@ -123,9 +128,9 @@ confirm = "Q15"
 
 [[note]]
 section = "Vias"
-text = "Mechanical vias L1-L6: 0.20 mm drill or larger, 0.45 mm pad or larger. No buried vias."
-sources = "PCB-S-02, PCB-G-04"
-confirm = ""
+text = "Mechanical vias L1-L8: 0.20 mm drill or larger, 0.45 mm pad or larger. Buried vias L3-L6 in the inner sub-laminate: 0.20 mm drill, 0.46 mm pad, resin-filled and capped."
+sources = "PCB-S-02, PCB-G-04, ADR 0038"
+confirm = "Q16"
 
 [[note]]
 section = "Vias"

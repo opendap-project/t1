@@ -27,9 +27,16 @@ class Floor(unittest.TestCase):
         cls.data = _load("floor_plan_t", os.path.join(CAD, "plan.py")).load()
 
     def test_levels_by_hand(self):
-        """Liner face 2.1 (the layer's front), sheet 2.05 to 1.75."""
-        self.assertEqual(self.p["pocket_floor_levels"], {"liner_top": 2.1, "sheet_top": 2.05, "sheet_bot": 1.75,
+        """Datum A 3.748 less the 1.5 mm back parts is 2.248; the liner's face 0.15 under it, 2.098 (under the layer's
+        2.1); the sheet 2.048 to 1.748, 0.2 under the parts."""
+        self.assertEqual(self.p["pocket_floor_levels"], {"liner_top": 2.098, "sheet_top": 2.048, "sheet_bot": 1.748,
                                                          "layer_bot": 1.7})
+
+    def test_the_layer_front_bounds_a_thinner_board(self):
+        """Datum A 3.754 (the 1.046 mm board): 2.254 less 0.15 is above the layer, so the liner stays at 2.1."""
+        fp = _load("floor_plan_t", os.path.join(CAD, "plan.py"))
+        lv = fp.levels(fp.load(), {"pocket-floor": [2.1, 1.7]}, 3.754)
+        self.assertEqual((lv["liner_top"], lv["sheet_top"]), (2.1, 2.05))
 
     def test_the_core_has_no_pc_floor(self):
         ids = [f["id"] for f in self.p["features"]]

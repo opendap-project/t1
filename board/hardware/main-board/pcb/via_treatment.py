@@ -4,7 +4,7 @@
 
 ADR 0031: a plated through via that touches an SMD pad or has its hole within 0.2 mm of one (PCB-D-10), or that
 stands in the RK3566 escape area (rule area BGA_ESCAPE), is resin-filled and capped (IPC-4761 type VII); other
-through vias stay open. The laser microvias are copper-filled and plated over by the build (stackup v3 §1) and are
+through vias stay open. The laser microvias are copper-filled and plated over by the build (stackup v4 §1) and are
 marked filled and capped. The mark is what PCB-D-10 reads. Every via also gets teardrops (PCB-W-02). A rerun gives
 the same board.
 """

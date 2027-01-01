@@ -1,5 +1,5 @@
 # The pocket floor's material (README): the options and the values the matrix reads. Each value names
-# its source and status. The layer is 0.4 mm (envelope "pocket-floor"); its front face stays at z 2.1, 0.154 mm
+# its source and status. The layer is 0.4 mm (envelope "pocket-floor"); its front face stays at z 2.1 or just under it (2.098 with the 1.052 mm board), 0.150 mm
 # from the tallest back parts under the pocket (case core spec §7), so a thinner floor leaves the rest to the pack.
 
 [layer]

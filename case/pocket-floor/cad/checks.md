@@ -6,17 +6,19 @@ The sheet: x -29.95 to 29.95, y -28.55 to 38.55, z 1.75 to 2.05 (aluminium 5052-
 
 | Check | Value | Limit | Verdict | Note |
 |---|---|---|---|---|
-| liner face to the lowest back part over the sheet | 0.154 | >= 0.150 | pass | A5901 |
-| sheet face to the same part | 0.204 | >= 0.200 | pass | the liner insulates the rest |
+| liner face to the lowest back part over the sheet | 0.150 | >= 0.150 | pass | A5901 |
+| sheet face to the same part | 0.200 | >= 0.200 | pass | the liner insulates the rest |
 | holes and windows cut | 9 (5 notches from the edge) | every core cut and solid through the floor | pass | 29 core features: boss-H3, boss-H3-collar, boss-H3-counterbore, boss-H3-hole, boss-H4, boss-H4-collar, boss-H4-counterbore, boss-H4-hole, cover-detect-hole, datum-pillar-1, datum-pillar-1-hole, datum-pillar-1-rib, datum-pillar-2, datum-pillar-2-hole, datum-pillar-2-rib, relief-J4001, relief-J6201, relief-J701, relief-J702, relief-J703, relief-J704, relief-J705, relief-J706, relief-SW6901, relief-SW6902, relief-SW6903, relief-SW6904, rib-H3-side, rib-H4-side |
 
 ## STEP interference
 
-Inputs: sheet plan sha256 07f63623ea828a9b; sheet STEP sha256 0fce284b141eceba; board STEP sha256 c4dbc02b2239bb8a; core STEP sha256 bcaabae43eeb52a0.
+Inputs: sheet plan sha256 aaf7ad9d9cccd00f; sheet STEP sha256 b0648ac96a6d4c23; board STEP sha256 cefb726e2e2fe416; core STEP sha256 f51814954977353b.
 
 The sheet's STEP (one valid solid, 1007.0 mm³) against the board's (0.2 mm, the board on its boss tops) and the core's (contact allowed).
 
 | Pair | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
+| floor/board | -23.60, 27.20, 2.25, -10.30, 38.30, 3.75 | 0.000 | 0.200 | tight |
+| floor/board | -10.00, 0.55, 2.25, 24.15, 20.30, 3.75 | 0.000 | 0.200 | tight |
 
-0 fail, 0 tight.
+0 fail, 2 tight.

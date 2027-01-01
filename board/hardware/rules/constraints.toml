@@ -277,7 +277,7 @@ enforced_by = ["CHK"]
 id = "PCB-S-11"
 level = "Q1"
 section = "3"
-title = "Layer change that swaps the reference between ground and a power plane gets a stitching capacitor; classes PCB-I-01 to I-06 and I-09 never reference a power plane. With stackup v3 no impedance class routes next to a power area (PCB-S-14 by zone); the stitching capacitor applies to low-speed routes on L1 over the core zone's L2 rail plane"
+title = "Layer change that swaps the reference between ground and a power plane gets a stitching capacitor; classes PCB-I-01 to I-06 and I-09 never reference a power plane. With stackup v4 no impedance class routes next to a power area (PCB-S-14 by zone); the stitching capacitor applies to low-speed routes on L1 over the core zone's L2 rail plane"
 enforced_by = ["REV", "CHK"]
 
 [[constraint]]
@@ -300,7 +300,7 @@ open = [8, 12]
 id = "PCB-S-14"
 level = "Q1"
 section = "3"
-title = "Impedance-controlled classes (_<ohms>D, _<ohms>SE) route only on L1, L4 and L6, and only where the layer's references are ground in its zone: not on L1 in the core zone, not on L4 in the power and radio zones; MCLK_50SE on L4 only (PCB-I-09), RF_50SE on L1/L6 only (PCB-I-07). KiCad layers: L1 F.Cu, L4 In3.Cu, L6 B.Cu"
+title = "Impedance-controlled classes (_<ohms>D, _<ohms>SE) route only on L1, L4, L6 and L8, and only where the layer's references are ground in its zone: not on L1 in the core zone, not on L4 in the power and radio zones; MCLK_50SE on L4 or L6 only (PCB-I-09), RF_50SE on L1/L8 only (PCB-I-07). KiCad layers: L1 F.Cu, L4 In3.Cu, L6 In5.Cu, L8 B.Cu"
 enforced_by = ["DRC"]
 drc = "rules"
 open = [12]
@@ -331,7 +331,7 @@ drc = "rules"
 id = "PCB-S-18"
 level = "Q1"
 section = "3"
-title = "Under a corridor the references of the routing layers (L2, L3, L5) carry only ground, so a crossing changes no reference"
+title = "Under a corridor the references of the routing layers (L2, L3, L5, L7) carry only ground, so a crossing changes no reference"
 enforced_by = ["DRC"]
 drc = "rules"
 
@@ -339,7 +339,7 @@ drc = "rules"
 id = "PCB-S-19"
 level = "Q2"
 section = "3"
-title = "Every zone-local ground (L2, L3, and L4 under an L6 RF line, where they are ground) stitched to the full-layer L5 ground on the PCB-S-13 grid and along every edge of its area; no slot along a zone boundary (PCB-A-01)"
+title = "Every zone-local ground (L2, L3, and L6 under an L8 RF line, where they are ground) stitched to the full-layer L5 and L7 grounds on the PCB-S-13 grid and along every edge of its area; no slot along a zone boundary (PCB-A-01)"
 enforced_by = ["CHK"]
 
 [[constraint]]
@@ -353,7 +353,7 @@ enforced_by = ["REV", "SIM"]
 id = "PCB-S-21"
 level = "Q1"
 section = "3"
-title = "The interleaved analog rails vcca_1v8 and vdda_0v9 (and any rail left in pieces on L2) are joined by short tracks on L4, on L2 through the other rails' pours (never through a core rail's feed), or on L1; each join is drawn as one track, with no neck where two joins meet (PCB-W-01); rails that do not reach the package edge on L2 (vcc0v6_ddr, vccio6_1v8, vccio_sd, vdda_0v9) are fed by a track (trade 2)"
+title = "The interleaved analog rails vcca_1v8 and vdda_0v9 (and any rail left in pieces on L2) are joined by short tracks on L6, on L2 through the other rails' pours (never through a core rail's feed), or on L1; each join is drawn as one track, with no neck where two joins meet (PCB-W-01); rails that do not reach the package edge on L2 (vcc0v6_ddr, vccio6_1v8, vccio_sd, vdda_0v9) are fed by a track (trade 2)"
 enforced_by = ["DRC", "REV"]
 drc = "via"
 drc_via = ["PCB-W-01"]
@@ -362,7 +362,7 @@ drc_via = ["PCB-W-01"]
 id = "PCB-S-22"
 level = "Q1"
 section = "3"
-title = "The core zone routes on L4 and L6, with low-speed nets on L1 between the decoupling; there is no spare routing layer and no fallback layer. A routing shortfall found at placement goes back to the maintainers as a stackup question, under PCB-S-03 (trade 8)"
+title = "The core zone routes the LPDDR4X on L8, L6 and L4, with low-speed nets on L1 between the decoupling; the SoC reaches L6 through the stacked microvias and L4 through the buried via (trade 8)"
 enforced_by = ["REV"]
 open = [12]
 
@@ -370,7 +370,7 @@ open = [12]
 id = "PCB-S-23"
 level = "Q2"
 section = "3"
-title = "Heat spreading under the SoC with six copper layers checked against the SoC's and the board's thermal limits (trade 9)"
+title = "Heat spreading under the SoC with eight copper layers checked against the SoC's and the board's thermal limits (trade 9)"
 enforced_by = ["SIM", "verification"]
 open = [12]
 
@@ -378,7 +378,7 @@ open = [12]
 id = "PCB-S-24"
 level = "Q1"
 section = "3"
-title = "LPDDR4X (DDR_50SE, DDR_100D) on L4 keeps 3 × W from every other net, the two halves of a DQS or CK pair excepted: L4 lies 430 µm under L3 and 90 µm over L5, so its edge coupling is higher (trade 7)"
+title = "LPDDR4X (DDR_50SE, DDR_100D) on the striplines L4 and L6 keeps 3 × W from every other net, the two halves of a DQS or CK pair excepted: at 2 × W both striplines couple more than the outer layers (trade 7)"
 enforced_by = ["DRC", "NC"]
 drc = "rules"
 
@@ -386,7 +386,7 @@ drc = "rules"
 id = "PCB-S-25"
 level = "Q1"
 section = "3"
-title = "The ground layers of each zone carry only ground (tracks and fills; vias pass): L5 under every zone; L2 in every zone but the core; L3 in every zone but the power zone"
+title = "The ground layers of each zone carry only ground (tracks and fills; vias pass): L5 and L7 under every zone; L2 in every zone but the core; L3 in every zone but the power zone"
 enforced_by = ["DRC"]
 drc = "rules"
 
@@ -465,7 +465,7 @@ enforced_by = ["REV"]
 id = "PCB-G-10"
 level = "Q1"
 section = "4"
-title = "Via treatment: a via in a pad is filled and capped (IPC-4761 type VII); the exposed-pad thermal vias, the through vias within 0.2 mm of an SMD pad and those in the RK3566 escape area are resin-filled and capped too, a stated fab requirement ([ADR 0031](../adr/0031-through-vias-in-and-near-pads-resin-filled-and-capped.md)): they sit in and beside the decoupling pads under the SoC and under the paste windows, where they would wick solder if left open. Every decoupling capacitor reaches its plane through a copper-filled microvia in its pad, the build's own laser via (stackup v3 §1), not a via beside the pad (routing stage). On the other side an exposed-pad thermal via is covered by solder mask, so a part may stand over it: its land keeps PCB-V-01's 0.13 mm copper clearance to the other side's pads, which DRC checks, and no courtyard keep-out; a hole that is not filled and capped keeps the other side's courtyards off its land grown by 0.13 mm (placement decision 21)"
+title = "Via treatment: a via in a pad is filled and capped (IPC-4761 type VII); the exposed-pad thermal vias, the through vias within 0.2 mm of an SMD pad and those in the RK3566 escape area are resin-filled and capped too, a stated fab requirement ([ADR 0031](../adr/0031-through-vias-in-and-near-pads-resin-filled-and-capped.md)): they sit in and beside the decoupling pads under the SoC and under the paste windows, where they would wick solder if left open. Every decoupling capacitor reaches its plane through a copper-filled microvia in its pad, the build's own laser via (stackup v4 §1), not a via beside the pad (routing stage). On the other side an exposed-pad thermal via is covered by solder mask, so a part may stand over it: its land keeps PCB-V-01's 0.13 mm copper clearance to the other side's pads, which DRC checks, and no courtyard keep-out; a hole that is not filled and capped keeps the other side's courtyards off its land grown by 0.13 mm (placement decision 21)"
 enforced_by = ["DRC", "REV", "fab-notes"]
 drc = "via"
 drc_via = ["PCB-D-10"]
@@ -682,7 +682,7 @@ enforced_by = ["CHK"]
 id = "PCB-P-22"
 level = "Q0"
 section = "6"
-title = "I/O zone: no inner layer carries power (L2, L3, L5 ground, L4 the fast layer), so HAT VBUS (PWR_HAT5V), USB-C VBUS (PWR_VBUS) and the 5.1 V source (PWR_5V1) run as outer pours there (trade 3)"
+title = "I/O zone: no inner layer carries power (L2, L3, L5, L7 ground, L4 and L6 the fast layers), so HAT VBUS (PWR_HAT5V), USB-C VBUS (PWR_VBUS) and the 5.1 V source (PWR_5V1) run as outer pours there (trade 3)"
 enforced_by = ["DRC", "CHK"]
 drc = "rules"
 
@@ -690,7 +690,7 @@ drc = "rules"
 id = "PCB-P-23"
 level = "Q0"
 section = "6"
-title = "Power zone: the battery path and VSYS pour on the two inner pour layers L3 and L4, with L1 and L6 copper where the width asks for it; L2 and L5 stay ground under the switch nodes (PCB-P-08) (trade 4)"
+title = "Power zone: the battery path and VSYS pour on the two inner pour layers L3 and L4, with L1 and L8 copper where the width asks for it; L2, L5 and L7 stay ground under the switch nodes (PCB-P-08) (trade 4)"
 enforced_by = ["DRC", "CHK"]
 drc = "via"
 drc_via = ["PCB-S-25"]
@@ -965,7 +965,7 @@ open = [8]
 id = "PCB-A-20"
 level = "Q1"
 section = "7"
-title = "Under AUDIO_ANALOG there is no audio power layer: the audio rails (PWR_AMP, PWR_AUDIO) run as tracks (PCB-P-06) on L1, L4 or L6; L2, L3 and L5 stay ground (PCB-S-25); L4 carries only the zone's analog, reference, MCLK and DAC serial-port nets and the audio rails; no inner layer carries a pour of any net but ground (trade 5). The partition rules PCB-A-01 and A-07 apply"
+title = "Under AUDIO_ANALOG there is no audio power layer: the audio rails (PWR_AMP, PWR_AUDIO) run as tracks (PCB-P-06) on L1, L4, L6 or L8; L2, L3, L5 and L7 stay ground (PCB-S-25); L4 and L6 carry only the zone's analog, reference, MCLK and DAC serial-port nets and the audio rails; no inner layer carries a pour of any net but ground (trade 5). The partition rules PCB-A-01 and A-07 apply"
 enforced_by = ["DRC"]
 drc = "rules"
 
@@ -986,7 +986,7 @@ enforced_by = ["REV"]
 id = "PCB-R-03"
 level = "Q1"
 section = "8"
-title = "RF trace: a copy of Murata's U.FL layout. 50 Ω microstrip over a solid ground 230–240 µm below it (inner-plane cut-outs in the HDI stack, never over a change of dielectric or ground), width within ±0.25 mm of Murata's, 7–25 mm long; ≥ 0.8 mm copper keep-out under the U.FL. Stackup v3: 235 µm (L1→L3, L6→L4), width 391 µm (Murata's rule W = 1.8 × H gives 423 µm, within ±0.25 mm); rule area RF_CUTOUT marks the L2 (L5) void and the L3 (L4) pour"
+title = "RF trace: a copy of Murata's U.FL layout. 50 Ω microstrip over a solid ground 230–240 µm below it (inner-plane cut-outs in the HDI stack, never over a change of dielectric or ground), width within ±0.25 mm of Murata's, 7–25 mm long; ≥ 0.8 mm copper keep-out under the U.FL. Stackup v4: 235 µm (L1→L3, L8→L6), width 391 µm (Murata's rule W = 1.8 × H gives 423 µm, within ±0.25 mm); rule area RF_CUTOUT marks the L2 (L7) void and the L3 (L6) pour"
 enforced_by = ["DRC", "REV"]
 drc = "rules"
 open = [12]

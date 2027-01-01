@@ -72,8 +72,8 @@ post = [26.35, -18.75, 28.95, -12.75]
 pill_mm = { size = [2.2, 5.6], height = 1.0, compression = 0.4 }
 pill_status = "UNVERIFIED: a conductive silicone (carbon) pill of the kind keypads use; its compression range and contact resistance from the chosen part"
 floor_hole_clearance_mm = 0.3
-board_thickness_mm = 1.046
-board_thickness_source = "case core spec §7: the board 1.046 mm, its front face at the board layer's top, its back face datum A (z 3.754)"
+board_thickness_mm = 1.052
+board_thickness_source = "case core spec §7: the board 1.052 mm (stack-up v4), its front face at the board layer's top, its back face datum A (z 3.748)"
 tolerance = { low = 0.05, high = 0.05, pill = 0.1 }
 tolerance_note = "per dimension in the stack: datum A to the cover seats (core), the post's length (cover), the pill's height (part, UNVERIFIED)"
 compression_window_mm = [0.15, 0.65]

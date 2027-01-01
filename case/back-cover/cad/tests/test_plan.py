@@ -64,9 +64,9 @@ class Detect(unittest.TestCase):
         cls.p = plan.plan(cls.cover, cls.core, cls.env)
 
     def test_post_top_by_hand(self):
-        """Datum A 3.754 less the 1.0 mm pill plus its 0.4 mm compression."""
+        """Datum A 3.748 less the 1.0 mm pill plus its 0.4 mm compression."""
         post = next(f for f in self.p["features"] if f["id"] == "detect-post")
-        self.assertAlmostEqual(post["z"][1], 3.754 - 1.0 + 0.4, places=6)
+        self.assertAlmostEqual(post["z"][1], 3.748 - 1.0 + 0.4, places=6)
 
     def test_floor_hole_clears_the_post(self):
         post = next(f for f in self.p["features"] if f["id"] == "detect-post")["box"]

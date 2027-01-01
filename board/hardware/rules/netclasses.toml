@@ -4,16 +4,17 @@
 # (t1-main-board.kicad_dru): a net in one of these classes gets the
 # constraints listed with it. IDs refer to docs/specs/pcb-design-constraints.md.
 # Impedance-controlled classes get their widths and gaps from
-# hardware/stackup/stackup-v3.toml (stackup v3, docs/specs/stackup.md §5),
+# hardware/stackup/stackup-v4.toml (stackup v4, docs/specs/stackup.md §5),
 # to be confirmed by the fab's DFM review. Keys: `stackup` names the stack;
-# `width_outer_um` / `gap_outer_um` hold for L1 and L6, `width_inner_um` /
-# `gap_inner_um` for L4 (drawn width; gap edge to edge within a pair);
-# `spacing_inner_um` is the minimum edge-to-edge space to any other net on L4
-# (PCB-S-24); `layers` are the only layers the class may route on (stackup
-# v3 §4, PCB-S-14), and only in the zones where the layer's references are
-# ground (stackup v3 §3: not L1 in the core zone, not L4 in the power and
-# radio zones). KiCad layer names on the 6-layer board: L1 = F.Cu, L2..L5 =
-# In1.Cu..In4.Cu, L6 = B.Cu.
+# `width_outer_um` / `gap_outer_um` hold for L1 and L8, `width_inner_um` /
+# `gap_inner_um` for L4 and `width_l6_um` / `gap_l6_um` for L6, the two
+# striplines (drawn width; gap edge to edge within a pair);
+# `spacing_inner_um` / `spacing_l6_um` is the minimum edge-to-edge space to
+# any other net on L4 / L6 (PCB-S-24); `layers` are the only layers the class
+# may route on (stackup v4 §4, PCB-S-14), and only in the zones where the
+# layer's references are ground (stackup v4 §3: not L1 in the core zone, not
+# L4 in the power and radio zones). KiCad layer names on the 8-layer board:
+# L1 = F.Cu, L2..L7 = In1.Cu..In6.Cu, L8 = B.Cu.
 # Zone classes (ZONE_<NAME>, ZONE_SHARED, end of file) are assigned to every
 # net besides its signal class (floorplan v1 §4, PCB-S-17).
 # The KiCad project's net classes are generated from this file; `patterns`
@@ -124,9 +125,10 @@ patterns = ["*HPSE_REF_?"]
 name = "MCLK_50SE"
 signals = "22.5792 MHz and 24.576 MHz oscillator outputs, the attenuator, CS43198 XTI; each branch at most 20 mm (the attenuator study of ADR 0010, withdrawn)"
 impedance_ohm = 50
-stackup = "stackup-v3"
-width_inner_um = 102.5
-layers = ["L4"]
+stackup = "stackup-v4"
+width_inner_um = 90.5
+width_l6_um = 79.5
+layers = ["L4", "L6"]
 constraints = ["PCB-I-09", "PCB-S-14"]
 patterns = ["*MCLK_OSC", "*MCLK_L", "*MCLK_R", "*DIV?_Q"]
 
@@ -134,10 +136,11 @@ patterns = ["*MCLK_OSC", "*MCLK_L", "*MCLK_R", "*DIV?_Q"]
 name = "I2S_50SE"
 signals = "SoC to CS43198 ASP: SCLK, LRCK, SDIN"
 impedance_ohm = 50
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 188.0
-width_inner_um = 102.5
-layers = ["L1", "L4", "L6"]
+width_inner_um = 90.5
+width_l6_um = 79.5
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-08", "PCB-A-12", "PCB-S-14"]
 patterns = ["*I2S_BCLK", "*I2S_LRCK", "*I2S_SDO0", "*DAC?_SCLK", "*DAC?_LRCK", "*DAC?_SDIN"]
 
@@ -145,12 +148,14 @@ patterns = ["*I2S_BCLK", "*I2S_LRCK", "*I2S_SDO0", "*DAC?_SCLK", "*DAC?_LRCK", "
 name = "USB2_90D"
 signals = "Main USB-C D+/D- (OTG0), HAT D+/D- (USB3 HOST1 USB 2.0 pair)"
 differential_ohm = 90
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 126.0
 gap_outer_um = 100.0
-width_inner_um = 97.0
+width_inner_um = 95.5
 gap_inner_um = 150.0
-layers = ["L1", "L4", "L6"]
+width_l6_um = 86.0
+gap_l6_um = 150.0
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-01", "PCB-I-10", "PCB-S-14"]
 patterns = [
     "*USBC_DP",
@@ -167,12 +172,14 @@ patterns = [
 name = "USB3_90D"
 signals = "HAT SSTX+/-, SSRX+/- (USB3 HOST1)"
 differential_ohm = 90
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 126.0
 gap_outer_um = 100.0
-width_inner_um = 97.0
+width_inner_um = 95.5
 gap_inner_um = 150.0
-layers = ["L1", "L4", "L6"]
+width_l6_um = 86.0
+gap_l6_um = 150.0
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-02", "PCB-I-10", "PCB-S-14"]
 patterns = ["*HAT_USB3_SS*", "*HAT_SSTX_C_?"]
 
@@ -180,12 +187,14 @@ patterns = ["*HAT_USB3_SS*", "*HAT_SSTX_C_?"]
 name = "MIPI_100D"
 signals = "Faceplate DSI lanes (DSI only: the HAT CSI-2 lanes are withdrawn, RFC 0014)"
 differential_ohm = 100
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 135.5
 gap_outer_um = 175.0
-width_inner_um = 89.0
+width_inner_um = 85.5
 gap_inner_um = 250.0
-layers = ["L1", "L4", "L6"]
+width_l6_um = 77.5
+gap_l6_um = 300.0
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-04", "PCB-I-10", "PCB-S-14"]
 patterns = ["*FP_DSI_*"]
 
@@ -193,11 +202,13 @@ patterns = ["*FP_DSI_*"]
 name = "DDR_50SE"
 signals = "LPDDR4X DQ, DM and CA (command and address)"
 impedance_ohm = 50
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 188.0
-width_inner_um = 102.5
-spacing_inner_um = 307.5
-layers = ["L1", "L4", "L6"]
+width_inner_um = 90.5
+width_l6_um = 79.5
+spacing_inner_um = 271.5
+spacing_l6_um = 238.5
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-05", "PCB-S-14", "PCB-S-24"]
 patterns = [
     "*DDR_DQ?_?",
@@ -213,13 +224,16 @@ patterns = [
 name = "DDR_100D"
 signals = "LPDDR4X DQS and CK pairs"
 differential_ohm = 100
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 135.5
 gap_outer_um = 175.0
-width_inner_um = 89.0
+width_inner_um = 85.5
 gap_inner_um = 250.0
-spacing_inner_um = 307.5
-layers = ["L1", "L4", "L6"]
+width_l6_um = 77.5
+gap_l6_um = 300.0
+spacing_inner_um = 271.5
+spacing_l6_um = 238.5
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-05", "PCB-S-14", "PCB-S-24"]
 patterns = ["*DDR_DQS?P_?", "*DDR_DQS?N_?", "*DDR_CLKP_?", "*DDR_CLKN_?"]
 
@@ -227,10 +241,11 @@ patterns = ["*DDR_DQS?P_?", "*DDR_DQS?N_?", "*DDR_CLKP_?", "*DDR_CLKN_?"]
 name = "EMMC_SD_50SE"
 signals = "eMMC HS200, microSD SDR104 and the SDIO bus to the radio: clock, command and data"
 impedance_ohm = 50
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 188.0
-width_inner_um = 102.5
-layers = ["L1", "L4", "L6"]
+width_inner_um = 90.5
+width_l6_um = 79.5
+layers = ["L1", "L4", "L6", "L8"]
 constraints = ["PCB-I-06", "PCB-S-14"]
 patterns = [
     "*EMMC_CLK*",
@@ -252,10 +267,10 @@ patterns = [
 name = "RF_50SE"
 signals = "Radio module RF pins to the U.FL connectors"
 impedance_ohm = 50
-stackup = "stackup-v3"
+stackup = "stackup-v4"
 width_outer_um = 391.0
-layers = ["L1", "L6"]
-reference = "L3 under an L1 line, L4 (radio zone ground) under an L6 line; L2 (L5) cut out 1.6 mm wide (rule area RF_CUTOUT), same-layer ground >= 0.6 mm from the line"
+layers = ["L1", "L8"]
+reference = "L3 under an L1 line, L6 (radio zone ground) under an L8 line; L2 (L7) cut out 1.6 mm wide (rule area RF_CUTOUT), same-layer ground >= 0.6 mm from the line"
 constraints = ["PCB-I-07", "PCB-R-01", "PCB-R-03", "PCB-S-14"]
 
 # Zone classes (floorplan v1 §2, §4): every net carries one of them besides its

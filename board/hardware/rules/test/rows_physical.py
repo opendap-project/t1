@@ -84,13 +84,13 @@ class PhysicalRows:
                         0.2 if fail else width, pcbnew.F_Cu, net)
         self.add_row(name, max(tbm.ROW_H, width + 2.5), build)
 
-    def hole_to_part_row(self, name, drill, prefix):
-        """A mounting hole and a part's courtyard to its right."""
+    def hole_to_part_row(self, name, drill, prefix, ref=None):
+        """A mounting hole (reference REF, or the next H<n>) and a part's courtyard to its right."""
         gap = self.rule(name).value("physical_hole_clearance")
 
         def build(x, y, fail):
             hx = x + drill / 2
-            self.hole(hx, y, drill)
+            self.hole(hx, y, drill, ref=ref)
             cx = hx + drill / 2 + self.v(gap, fail) + CRT / 2
             self.part(prefix, cx, y, CRT)
             self.widen(cx + CRT)
@@ -108,11 +108,11 @@ class PhysicalRows:
             self.widen(px + pad)
         self.add_row(name, max(tbm.ROW_H, drill + 2.0), build)
 
-    def hole_to_copper_row(self, name, drill, width, layer=pcbnew.F_Cu):
+    def hole_to_copper_row(self, name, drill, width, layer=pcbnew.F_Cu, ref=None):
         gap = self.rule(name).value("hole_clearance")
 
         def build(x, y, fail):
-            self.hole(x + drill / 2, y, drill)
+            self.hole(x + drill / 2, y, drill, ref=ref)
             ty = y + drill / 2 + self.v(gap, fail) + width / 2
             self.track(x - 1, ty, x + drill + 1, ty, width, layer)
         self.add_row(name, max(tbm.ROW_H, drill + gap + 2.0), build)

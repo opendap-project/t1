@@ -66,17 +66,17 @@
 	(constraint via_diameter (min 0.45mm))
 )
 
-# PCB-G-11: mechanical hole to inner-layer copper at the fab's six-layer row,
-# >= 8 mil normal [P1, "minimum isolation ring (inner layer)", 6 layers,
-# re-read 2026-10-28]. The composed fab rules (libs kicad/ pcbway-hdi) carry
-# the 8-layer row, 9 mil; stackup v3 is six layers. KiCad applies the last
+# PCB-G-11: mechanical hole to inner-layer copper at the fab's eight-layer
+# row, >= 9 mil [P1, "minimum isolation ring (inner layer)"; stackup v4 is
+# eight layers]. The composed fab rules (libs kicad/ pcbway-hdi) carry the
+# same row; this rule states it for the product. KiCad applies the last
 # matching rule, so this one decides. Laser microvias keep the fab's own
 # rule: the laser drill (4 mil standard [P3]; 0.10 mm in the fab's published
 # 8- and 10-layer HDI examples) does not depend on the layer count.
-(rule "T1 PCB-G-11 [Q1]: Hole to copper, inner layers (six-layer row)"
+(rule "T1 PCB-G-11 [Q1]: Hole to copper, inner layers (eight-layer row)"
 	(layer inner)
 	(condition "A.Type == 'Pad' || (A.Type == 'Via' && A.Via_Type != 'Micro')")
-	(constraint hole_clearance (min 8mil))
+	(constraint hole_clearance (min 9mil))
 )
 
 # PCB-G-05: copper to board edge 0.30 mm (fab 0.20 mm plus the outline
@@ -219,8 +219,9 @@
 
 # PCB-I-09: the master clock runs on an inner layer between two ground
 # planes, with spacing to every other signal; no guard traces (Hubing,
-# LearnEMC). Spacing 3 x W: stackup v3 sets W = 102.5 um on L4, so 3 x W =
-# 0.3075 mm (arithmetic); the rule keeps 0.31 mm, which meets it. UNVERIFIED
+# LearnEMC). Spacing 3 x W: stackup v4 sets W = 90.5 um on L4 and 79.5 um on
+# L6, so 3 x W = 0.2715 and 0.2385 mm (arithmetic); the rule keeps 0.31 mm,
+# which meets both. UNVERIFIED
 # until the fab's DFM review confirms the stackup. The branch length limit
 # (20 mm per branch, the withdrawn attenuator study of ADR 0010) is a CHK item. Pads of one
 # footprint are left out (as PCB-V-01): the pitch of the part's own pins
@@ -235,7 +236,7 @@
 
 # --- Zones (PCB-S-16 to PCB-S-18; floorplan v1, docs/specs/floorplan.md) ---
 # The board is divided into zones that share the physical layers, each using
-# the layers under it for its own roles (stackup v3 §3). Each zone is one or
+# the layers under it for its own roles (stackup v4 §3). Each zone is one or
 # more rule areas ZONE_<NAME>; the declared crossings are rule areas
 # ZONE_CORRIDOR. Every net carries the net class of its zone, ZONE_<NAME>,
 # besides its signal class (KiCad 10 nets may carry several classes), or
@@ -275,23 +276,23 @@
 )
 
 # PCB-S-18: under a corridor the references of the routing layers (L2 for L1,
-# L3 and L5 for L4, L5 for L6) are ground, so a crossing changes no
-# reference: no copper of another net on In1.Cu, In2.Cu or In4.Cu inside
-# ZONE_CORRIDOR. Zones without a net (rule areas) are left out.
+# L3 and L5 for L4, L5 and L7 for L6, L7 for L8) are ground, so a crossing
+# changes no reference: no copper of another net on In1.Cu, In2.Cu, In4.Cu
+# or In6.Cu inside ZONE_CORRIDOR. Zones without a net (rule areas) are left out.
 (rule "T1 PCB-S-18 [Q1]: Foreign copper on a corridor reference layer"
-	(condition "A.intersectsArea('ZONE_CORRIDOR') && (A.Layer == 'In1.Cu' || A.Layer == 'In2.Cu' || A.Layer == 'In4.Cu') && A.NetName != 'GND' && (A.Type != 'Zone' || A.NetName != '')")
+	(condition "A.intersectsArea('ZONE_CORRIDOR') && (A.Layer == 'In1.Cu' || A.Layer == 'In2.Cu' || A.Layer == 'In4.Cu' || A.Layer == 'In6.Cu') && A.NetName != 'GND' && (A.Type != 'Zone' || A.NetName != '')")
 	(constraint disallow track via zone)
 )
 
-# PCB-S-25: the ground layers of each zone carry only ground (stackup v3
-# §3): L5 (In4.Cu) under every zone, the full-layer ground; L2 (In1.Cu) in
+# PCB-S-25: the ground layers of each zone carry only ground (stackup v4
+# §3): L5 (In4.Cu) and L7 (In6.Cu) under every zone, the full-layer grounds; L2 (In1.Cu) in
 # every zone but the core, where it is the core and system rails' plane; L3
 # (In2.Cu) in every zone but the power zone, where it is a battery and VSYS
 # pour layer. Vias pass through (their antipads are the fab's); tracks and
 # fills of another net are refused. Rule areas (zones without a net) are left
 # out. Corridors are PCB-S-18. Partition rules with no numeric value: errors.
 (rule "T1 PCB-S-25 [Q1]: Foreign copper on the full-layer ground"
-	(condition "A.Layer == 'In4.Cu' && A.NetName != 'GND' && A.Type != 'Via' && (A.Type != 'Zone' || A.NetName != '')")
+	(condition "(A.Layer == 'In4.Cu' || A.Layer == 'In6.Cu') && A.NetName != 'GND' && A.Type != 'Via' && (A.Type != 'Zone' || A.NetName != '')")
 	(constraint disallow track zone)
 )
 
@@ -305,8 +306,8 @@
 	(constraint disallow track zone)
 )
 
-# PCB-P-22: in the I/O zone no inner layer carries power (stackup v3 §3: L2,
-# L3 and L5 ground, L4 the fast layer), so the HAT VBUS (PWR_HAT5V), the
+# PCB-P-22: in the I/O zone no inner layer carries power (stackup v4 §3: L2,
+# L3, L5 and L7 ground, L4 and L6 the fast layers), so the HAT VBUS (PWR_HAT5V), the
 # USB-C VBUS (PWR_VBUS) and the 5.1 V source (PWR_5V1) run as outer pours
 # (PCB-P-03, P-04, P-20 outer widths). Vias pass through. A partition rule
 # with no numeric value: an error.
@@ -315,9 +316,9 @@
 	(constraint disallow track zone)
 )
 
-# PCB-A-20: stackup v3 has no audio power layer: under AUDIO_ANALOG the audio
-# rails (PWR_AMP, PWR_AUDIO) run as tracks (PCB-P-06), L2, L3 and L5 stay
-# ground (PCB-S-25) and L4 carries the zone's MCLK, DAC serial-port, analog
+# PCB-A-20: stackup v4 has no audio power layer: under AUDIO_ANALOG the audio
+# rails (PWR_AMP, PWR_AUDIO) run as tracks (PCB-P-06), L2, L3, L5 and L7 stay
+# ground (PCB-S-25) and L4 and L6 carry the zone's MCLK, DAC serial-port, analog
 # and reference nets (PCB-A-07 keeps foreign tracks out on every layer). This
 # rule refuses a pour of any net but GND on an inner layer of the area.
 (rule "T1 PCB-A-20 [Q1]: Inner pour in the analog audio area"
@@ -327,27 +328,28 @@
 
 
 # --- Stackup layers and impedance classes (PCB-S-14, PCB-I, PCB-R-03) ---
-# Stackup v3 (docs/specs/stackup.md, hardware/stackup/stackup-v3.toml):
-# six copper layers, roles by zone. KiCad names: L1 = F.Cu, L2 = In1.Cu,
-# L3 = In2.Cu, L4 = In3.Cu, L5 = In4.Cu, L6 = B.Cu. Routing layers L1, L4, L6;
-# L5 a full-layer ground; L2 and L3 ground by zone (L2 the core and system
-# rails' plane in the core zone, L3 a pour layer in the power zone); L4 the
-# stripline, a pour layer in the power zone and power or RF ground in the
-# radio zone.
+# Stackup v4 (docs/specs/stackup.md, hardware/stackup/stackup-v4.toml,
+# ADR 0038): eight copper layers, roles by zone. KiCad names: L1 = F.Cu,
+# L2 = In1.Cu, L3 = In2.Cu, L4 = In3.Cu, L5 = In4.Cu, L6 = In5.Cu,
+# L7 = In6.Cu, L8 = B.Cu. Routing layers L1, L4, L6, L8; L5 and L7 full-layer
+# grounds; L2 and L3 ground by zone (L2 the core and system rails' plane in
+# the core zone, L3 a pour layer in the power zone); L4 a stripline, a pour
+# layer in the power zone and power or ground in the radio zone; L6 a
+# stripline and the RF ground under an L8 line.
 #
 # Impedance classes are the net classes named <name>_<ohms>D or
 # <name>_<ohms>SE (README.md), matched here with the same wildcards the craft
 # rules use for their exemption. BAT_SENSE also matches '*_???SE' ("_SENSE")
 # and is not an impedance class, so the rules leave it out by name.
 
-# PCB-S-14: impedance classes route only on L1, L4 and L6, never on a plane
-# layer (stackup v3 §4). A layer partition with no numeric value: an error.
+# PCB-S-14: impedance classes route only on L1, L4, L6 and L8, never on a
+# plane layer (stackup v4 §4). A layer partition with no numeric value: an error.
 (rule "T1 PCB-S-14 [Q1]: Impedance class on a plane layer"
-	(condition "(A.NetClass == '*_??D' || A.NetClass == '*_???D' || A.NetClass == '*_??SE' || A.NetClass == '*_???SE') && !A.hasNetclass('BAT_SENSE') && A.Layer != 'F.Cu' && A.Layer != 'In3.Cu' && A.Layer != 'B.Cu'")
+	(condition "(A.NetClass == '*_??D' || A.NetClass == '*_???D' || A.NetClass == '*_??SE' || A.NetClass == '*_???SE') && !A.hasNetclass('BAT_SENSE') && A.Layer != 'F.Cu' && A.Layer != 'In3.Cu' && A.Layer != 'In5.Cu' && A.Layer != 'B.Cu'")
 	(constraint disallow track)
 )
 
-# PCB-S-14 with the zone maps (stackup v3 §3): L1's reference L2 is the
+# PCB-S-14 with the zone maps (stackup v4 §3): L1's reference L2 is the
 # core and system rails' plane in the core zone; L4 is a pour layer in the
 # power zone (L3 too) and power or ground in the radio zone. Corridors keep
 # every reference (PCB-S-18).
@@ -361,34 +363,34 @@
 	(constraint disallow track)
 )
 
-# PCB-S-14 with PCB-I-09: the master clock is a stripline, L4 only.
+# PCB-S-14 with PCB-I-09: the master clock is a stripline, L4 or L6.
 (rule "T1 PCB-S-14 [Q1]: Master clock on an outer layer"
 	(condition "A.hasNetclass('MCLK_50SE') && (A.Layer == 'F.Cu' || A.Layer == 'B.Cu')")
 	(constraint disallow track)
 )
 
-# PCB-S-14 with PCB-I-07: the RF line is a microstrip, L1 or L6 only.
+# PCB-S-14 with PCB-I-07: the RF line is a microstrip, L1 or L8 only.
 (rule "T1 PCB-S-14 [Q1]: RF line on an inner layer"
 	(condition "A.hasNetclass('RF_50SE') && A.Layer != 'F.Cu' && A.Layer != 'B.Cu'")
 	(constraint disallow track)
 )
 
-# Track widths per class and layer (PCB-I-01 to I-09; stackup v3 §5).
+# Track widths per class and layer (PCB-I-01 to I-09; stackup v4 §5).
 # KiCad holds one width per net class, so the widths are per-layer rules on
-# the class names: outer = L1/L6, inner = L4 (PCB-S-14 keeps the classes
-# off the other inner layers). Each rule is min / opt / max = the computed
+# the class names: outer = L1/L8, then L4 (In3.Cu) and L6 (In5.Cu), the two
+# striplines (PCB-S-14 keeps the classes off the other inner layers). Each rule is min / opt / max = the computed
 # width -5 % / exact / +5 %. Why 5 %: the drawn width is the class width, so
 # any departure is a mistake (another class's or layer's width, a default
-# track); a 5 % width error moves Z by 2-3 % (stackup v3 §5.1), a third of
+# track); a 5 % width error moves Z by 2-3 % (stackup v4 §5.1), a third of
 # the fab's +-10 % window, which the fab's own corners need. The minimum
 # never goes below 0.075 mm, the fab's published HDI 3/3 mil order option:
 # these rules come after the fab's 3 mil (0.0762 mm) track rule and replace
 # it for these classes (PCB-G-01 exception, constraints v0.11). Inside
 # BGA_ESCAPE the escape floor PCB-G-02 applies instead. Widths rest on
-# stackup v3, whose thicknesses, Dk and etch are assumptions until the fab's
+# stackup v4, whose thicknesses, Dk and etch are assumptions until the fab's
 # DFM review: every rule here is UNVERIFIED, a warning, until then.
 
-# UNVERIFIED (stackup v3, DFM review): SE50 outer 188.0 um (120 um of 2116
+# UNVERIFIED (stackup v4, DFM review): SE50 outer 188.0 um (120 um of 2116
 # to the reference; stackup v2: 134.5 um).
 (rule "T1 PCB-I-05/06/08 [Q1]: 50 ohm single-ended width (outer)"
 	(severity warning)
@@ -397,15 +399,23 @@
 	(constraint track_width (min 0.1786mm) (opt 0.188mm) (max 0.1974mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): SE50 inner (L4) 102.5 um, MCLK included.
-(rule "T1 PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (inner)"
+# UNVERIFIED (stackup v4, DFM review): SE50 L4 90.5 um, MCLK included.
+(rule "T1 PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (L4)"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "(A.hasNetclass('DDR_50SE') || A.hasNetclass('EMMC_SD_50SE') || A.hasNetclass('I2S_50SE') || A.hasNetclass('MCLK_50SE')) && !A.intersectsArea('BGA_ESCAPE')")
-	(constraint track_width (min 0.0974mm) (opt 0.1025mm) (max 0.1076mm))
+		(constraint track_width (min 0.086mm) (opt 0.0905mm) (max 0.095mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): D90 outer 126.0 um.
+# UNVERIFIED (stackup v4, DFM review): SE50 L6 79.5 um, MCLK included.
+(rule "T1 PCB-I-05/06/08/09 [Q1]: 50 ohm single-ended width (L6)"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "(A.hasNetclass('DDR_50SE') || A.hasNetclass('EMMC_SD_50SE') || A.hasNetclass('I2S_50SE') || A.hasNetclass('MCLK_50SE')) && !A.intersectsArea('BGA_ESCAPE')")
+		(constraint track_width (min 0.0755mm) (opt 0.0795mm) (max 0.0835mm))
+)
+
+# UNVERIFIED (stackup v4, DFM review): D90 outer 126.0 um.
 (rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair width (outer)"
 	(severity warning)
 	(layer outer)
@@ -413,15 +423,23 @@
 	(constraint track_width (min 0.1197mm) (opt 0.126mm) (max 0.1323mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): D90 inner (L4) 97.0 um.
-(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair width (inner)"
+# UNVERIFIED (stackup v4, DFM review): D90 L4 95.5 um.
+(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair width (L4)"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "(A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')) && !A.intersectsArea('BGA_ESCAPE')")
-	(constraint track_width (min 0.0922mm) (opt 0.097mm) (max 0.1018mm))
+		(constraint track_width (min 0.0907mm) (opt 0.0955mm) (max 0.1003mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): D100 outer 135.5 um.
+# UNVERIFIED (stackup v4, DFM review): D90 L6 86.0 um.
+(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair width (L6)"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "(A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')) && !A.intersectsArea('BGA_ESCAPE')")
+		(constraint track_width (min 0.0817mm) (opt 0.086mm) (max 0.0903mm))
+)
+
+# UNVERIFIED (stackup v4, DFM review): D100 outer 135.5 um.
 (rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair width (outer)"
 	(severity warning)
 	(layer outer)
@@ -429,15 +447,23 @@
 	(constraint track_width (min 0.1287mm) (opt 0.1355mm) (max 0.1422mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): D100 inner (L4) 89.0 um.
-(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair width (inner)"
+# UNVERIFIED (stackup v4, DFM review): D100 L4 85.5 um.
+(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair width (L4)"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "(A.hasNetclass('MIPI_100D') || A.hasNetclass('DDR_100D')) && !A.intersectsArea('BGA_ESCAPE')")
-	(constraint track_width (min 0.0846mm) (opt 0.089mm) (max 0.0934mm))
+		(constraint track_width (min 0.0812mm) (opt 0.0855mm) (max 0.0898mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): RF50 391 um over L3 (L4) with L2 (L5)
+# UNVERIFIED (stackup v4, DFM review): D100 L6 77.5 um (the -5 % band held at the 0.075 mm option).
+(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair width (L6)"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "(A.hasNetclass('MIPI_100D') || A.hasNetclass('DDR_100D')) && !A.intersectsArea('BGA_ESCAPE')")
+		(constraint track_width (min 0.075mm) (opt 0.0775mm) (max 0.0814mm))
+)
+
+# UNVERIFIED (stackup v4, DFM review): RF50 391 um over L3 (L6) with L2 (L7)
 # cut out (PCB-I-07, PCB-R-03). Murata's own rule gives 423 um, within the
 # +-0.25 mm Murata allows.
 (rule "T1 PCB-I-07 [Q1]: RF line width"
@@ -447,22 +473,30 @@
 	(constraint track_width (min 0.3715mm) (opt 0.391mm) (max 0.4105mm))
 )
 
-# PCB-S-24: LPDDR4X on the inner layer keeps 3 x W from every other net
-# (stackup v3 §4.4: L4 lies 430 um under L3 and 90 um over L5, so its edge
-# coupling is higher than an inner layer between two near grounds; near-end
-# coupling of two SE50 traces at 3 x W spacing 1.85 %, at 2 x W 3.81 %).
-# 3 x 102.5 um = 0.3075 mm (arithmetic). Placed before the pair gaps, which
-# decide between the two halves of a DQS or CK pair. Outside BGA_ESCAPE,
-# where the escape floor decides. UNVERIFIED until the fab's DFM review
-# confirms the stackup.
-(rule "T1 PCB-S-24 [Q1]: LPDDR4X spacing on the inner layer"
+# PCB-S-24: LPDDR4X on the striplines keeps 3 x W from every other net
+# (stackup v4 §4.4, ADR 0038): near-end coupling of two SE50 traces at 3 x W
+# is 0.93 % on L4 and 1.16 % on L6, at 2 x W 2.70 % and 3.10 %, against the
+# outer layer's 2.32 % at PCB-I-05's 2 x W. 3 x 90.5 um = 0.2715 mm on L4,
+# 3 x 79.5 um = 0.2385 mm on L6 (arithmetic). Placed before the pair gaps,
+# which decide between the two halves of a DQS or CK pair. Outside
+# BGA_ESCAPE, where the escape floor decides. UNVERIFIED until the fab's DFM
+# review confirms the stackup.
+(rule "T1 PCB-S-24 [Q1]: LPDDR4X spacing on L4"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "(((A.hasNetclass('DDR_50SE') || A.hasNetclass('DDR_100D')) && B.NetName != 'GND') || ((B.hasNetclass('DDR_50SE') || B.hasNetclass('DDR_100D')) && A.NetName != 'GND')) && !A.intersectsArea('BGA_ESCAPE') && !B.intersectsArea('BGA_ESCAPE')")
-	(constraint clearance (min 0.3075mm))
+	(constraint clearance (min 0.2715mm))
 )
 
-# Gap within a differential pair, edge to edge, per layer (stackup v3 §5),
+# UNVERIFIED (stackup v4, DFM review): L6 3 x 79.5 um.
+(rule "T1 PCB-S-24 [Q1]: LPDDR4X spacing on L6"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "(((A.hasNetclass('DDR_50SE') || A.hasNetclass('DDR_100D')) && B.NetName != 'GND') || ((B.hasNetclass('DDR_50SE') || B.hasNetclass('DDR_100D')) && A.NetName != 'GND')) && !A.intersectsArea('BGA_ESCAPE') && !B.intersectsArea('BGA_ESCAPE')")
+	(constraint clearance (min 0.2385mm))
+)
+
+# Gap within a differential pair, edge to edge, per layer (stackup v4 §5),
 # as a clearance between the two nets of a pair (isCoupledDiffPair): the
 # minimum of a 5 % band like the widths, never below PCB-G-01's 0.1 mm
 # general space. KiCad's own diff_pair_gap constraint would also check the
@@ -472,7 +506,7 @@
 # maximum gap is a CHK item and the router takes the gap from the KiCad net
 # class.
 
-# UNVERIFIED (stackup v3, DFM review): 90 ohm outer gap 100 um, at the
+# UNVERIFIED (stackup v4, DFM review): 90 ohm outer gap 100 um, at the
 # 0.1 mm floor (the general clearance; kept so the class carries its gap).
 (rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair gap (outer)"
 	(severity warning)
@@ -481,15 +515,23 @@
 	(constraint clearance (min 0.1mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): 90 ohm inner gap 150 um, -5 %.
-(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair gap (inner)"
+# UNVERIFIED (stackup v4, DFM review): 90 ohm L4 gap 150 um, -5 %.
+(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair gap (L4)"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "A.isCoupledDiffPair() && (A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')) && !A.intersectsArea('BGA_ESCAPE')")
-	(constraint clearance (min 0.1425mm))
+		(constraint clearance (min 0.1425mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): 100 ohm outer gap 175 um, -5 %.
+# UNVERIFIED (stackup v4, DFM review): 90 ohm L6 gap 150 um, -5 %.
+(rule "T1 PCB-I-01/02 [Q1]: 90 ohm pair gap (L6)"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "A.isCoupledDiffPair() && (A.hasNetclass('USB2_90D') || A.hasNetclass('USB3_90D')) && !A.intersectsArea('BGA_ESCAPE')")
+		(constraint clearance (min 0.1425mm))
+)
+
+# UNVERIFIED (stackup v4, DFM review): 100 ohm outer gap 175 um, -5 %.
 (rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair gap (outer)"
 	(severity warning)
 	(layer outer)
@@ -497,15 +539,23 @@
 	(constraint clearance (min 0.1663mm))
 )
 
-# UNVERIFIED (stackup v3, DFM review): 100 ohm inner gap 250 um, -5 %.
-(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair gap (inner)"
+# UNVERIFIED (stackup v4, DFM review): 100 ohm L4 gap 250 um, -5 %.
+(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair gap (L4)"
 	(severity warning)
-	(layer inner)
+	(layer "In3.Cu")
 	(condition "A.isCoupledDiffPair() && (A.hasNetclass('MIPI_100D') || A.hasNetclass('DDR_100D')) && !A.intersectsArea('BGA_ESCAPE')")
-	(constraint clearance (min 0.2375mm))
+		(constraint clearance (min 0.2375mm))
 )
 
-# PCB-I-07: same-layer ground keeps 0.6 mm from the RF line (stackup v3
+# UNVERIFIED (stackup v4, DFM review): 100 ohm L6 gap 300 um, -5 %.
+(rule "T1 PCB-I-04/05 [Q1]: 100 ohm pair gap (L6)"
+	(severity warning)
+	(layer "In5.Cu")
+	(condition "A.isCoupledDiffPair() && (A.hasNetclass('MIPI_100D') || A.hasNetclass('DDR_100D')) && !A.intersectsArea('BGA_ESCAPE')")
+		(constraint clearance (min 0.285mm))
+)
+
+# PCB-I-07: same-layer ground keeps 0.6 mm from the RF line (stackup v4
 # §4.5). Pads are left out (the module's and the U.FL's own ground pads
 # follow Murata's copied layout, PCB-R-03). Zone fills follow the rule, so
 # the pour pulls back by itself. UNVERIFIED (solver on the assumed stack,
@@ -517,20 +567,20 @@
 	(constraint clearance (min 0.6mm))
 )
 
-# PCB-R-03: rule area RF_CUTOUT = the L2 (L5) cut-out under the RF line,
-# 1.6 mm wide centred on it and 0.6 mm past each end (stackup v3 §4.5),
+# PCB-R-03: rule area RF_CUTOUT = the L2 (L7) cut-out under the RF line,
+# 1.6 mm wide centred on it and 0.6 mm past each end (stackup v4 §4.5),
 # drawn on the cut layer and the pour layer of the line's side only: In1.Cu
-# and In2.Cu for an L1 line, In4.Cu and In3.Cu for an L6 line. The area
+# and In2.Cu for an L1 line, In6.Cu and In5.Cu for an L8 line. The area
 # keeps out zone fills on the cut layer (its own keepout setting); these
 # rules catch tracks and vias there, and any copper of another net on the
-# L3 (L4) ground pour under the line. Partition rules: errors.
+# L3 (L6) ground pour under the line. Partition rules: errors.
 (rule "T1 PCB-R-03 [Q1]: Copper in the RF ground cut-out"
-	(condition "A.intersectsArea('RF_CUTOUT') && (A.Layer == 'In1.Cu' || A.Layer == 'In4.Cu')")
+	(condition "A.intersectsArea('RF_CUTOUT') && (A.Layer == 'In1.Cu' || A.Layer == 'In6.Cu')")
 	(constraint disallow track via zone)
 )
 
 (rule "T1 PCB-R-03 [Q1]: Foreign copper on the RF ground pour"
-	(condition "A.intersectsArea('RF_CUTOUT') && (A.Layer == 'In2.Cu' || A.Layer == 'In3.Cu') && A.NetName != 'GND'")
+	(condition "A.intersectsArea('RF_CUTOUT') && (A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu') && A.NetName != 'GND'")
 	(constraint disallow track via zone)
 )
 
@@ -555,8 +605,9 @@
 # pan head with no washer under the board (head 4.0 mm) and a 3.8 mm sleeve on
 # the front. Ring from the hole edge: (4.0 + 0.2 driver - 2.2) / 2 = 1.0 mm
 # (arithmetic; board ADR 0018 places these holes at 3.0 mm from the wall).
+# The screw is chosen there (ISO 7045 M2, head 4.0 mm), so the rule is an error
+# at its level, unlike the generic rings above.
 (rule "T1 PCB-H-01 [Q1]: Part under the screw head, sleeve joint"
-	(severity warning)
 	(condition "(A.memberOfFootprint('H1') || A.memberOfFootprint('H2')) && B.Type == 'Footprint' && B.Reference != 'H*'")
 	(constraint physical_hole_clearance (min 1.0mm))
 )
@@ -575,7 +626,6 @@
 # PCB-H-02 at H1 and H2: the sleeve joint's washerless 4.0 mm pan head, as
 # PCB-H-01 there: 1.0 mm from the hole edge.
 (rule "T1 PCB-H-02 [Q1]: Copper under the screw head, sleeve joint"
-	(severity warning)
 	(layer outer)
 	(condition "A.memberOfFootprint('H1') || A.memberOfFootprint('H2')")
 	(constraint hole_clearance (min 1.0mm))
@@ -752,8 +802,9 @@
 )
 
 # PCB-W-01 for impedance classes: a neck is measured against 0.075 mm, the
-# PCB-G-01 exception floor (stackup v3's narrowest impedance width is 89.0 um,
-# 84.6 um at the -5 % band; the floor stays for the fab's 3/3 mil option). Placed before the escape rule, which still decides inside
+# PCB-G-01 exception floor (stackup v4's narrowest impedance width is 77.5 um,
+# the D100 pair on L6, whose -5 % band is held at this floor: the fab's 3/3 mil
+# option). Placed before the escape rule, which still decides inside
 # BGA_ESCAPE.
 (rule "T1 PCB-W-01 [Q1]: Copper neck on impedance classes"
 	(severity error)

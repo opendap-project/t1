@@ -17,12 +17,12 @@ CASE-012: origin at the device centre, +x across, +y towards the top wall, +z to
 | Front face (lens) | +12.5 | body 25.0 mm, ADR 0006 |
 | Faceplate seat (the display's back face) | +6.1 | lens and OCA 0.9, display 5.5 |
 | Board front face | +4.8 | display gap 1.3 |
-| Board back face, on the boss tops | +3.754 | the board's nominal thickness, 1.046 mm (board export) |
+| Board back face, on the boss tops | +3.748 | the board's nominal thickness, 1.052 mm (board export, stack-up v4) |
 | Pocket floor | +2.1 to +1.7 | board layer 1.2 and back components 1.5, floor 0.4 |
 | Back cover | −10.6 to −12.1 | battery layer 12.3, cover 1.5 |
 | HAT features | to −12.5 | 0.4 |
 
-The board seats by its back face, so the 0.154 mm between its nominal thickness and the stack's 1.2 mm adds to the back components' 1.5 mm.
+The board seats by its back face, so the 0.148 mm between its nominal thickness and the stack's 1.2 mm adds to the back components' 1.5 mm.
 
 ## 2. Geometry
 
@@ -37,7 +37,7 @@ The plan is an ordered list of features (add or cut), built in that order by Fre
 
 ## 3. Fastening
 
-- **Board:** its back face on the four boss tops (datum A, z 3.754). In plane it is located by two 1.0 mm dowel pins (ISO 2338 h6), pressed into pillars that stand on the pocket floor beside the bottom bosses, into a round hole and a slot on the board. Screws do not locate it: each floats in two clearances, and the worst case at the speaker pads, 0.58 mm, is over their 0.40 mm budget. The pins give 0.29 mm (checks.md, board datum), in the board's DH1 (round) and DH2 (slot). Dowels are pressed into reamed holes at low scale, and insert-moulded or pressed after moulding at high scale. The board drops onto them before its screws go in. The sites are the board placement's.
+- **Board:** its back face on the four boss tops (datum A, z 3.748). In plane it is located by two 1.0 mm dowel pins (ISO 2338 h6), pressed into pillars that stand on the pocket floor beside the bottom bosses, into a round hole and a slot on the board. Screws do not locate it: each floats in two clearances, and the worst case at the speaker pads, 0.58 mm, is over their 0.40 mm budget. The pins give 0.29 mm (checks.md, board datum), in the board's DH1 (round) and DH2 (slot). Dowels are pressed into reamed holes at low scale, and insert-moulded or pressed after moulding at high scale. The board drops onto them before its screws go in. The sites are the board placement's.
 - **Faceplate:** held through the board's four mounting holes. One M2 screw per hole from the back, through the boss and the board, into a nut the faceplate carries above its seat (CASE-024; touch faceplate ADR 0003). The faceplate's part at each anchor stays within Ø3.8 mm and the display gap's 1.3 mm; the anchors are data in the faceplate interface (`interfaces/faceplate/interface.toml`, `[mechanical] anchors`). PCB-H-01 keeps every courtyard 1.4 mm from the hole edge (Ø5.0 mm free), and every front courtyard clears the Ø4.6 mm envelope. One screw clamps the board between the boss and the faceplate.
 - **Columns:** four corner columns through the board were evaluated first. Each started at its corner and slid along its end wall in 0.25 mm steps over 20 mm, testing the display footprint, the hole keep-outs, every board part and the cavity corner. Every position met a hole keep-out or a board part, so no column is built. The search is kept as a matrix in [checks.md](../../core/cad/checks.md).
 - **Back cover:** snaps on (CASE-025, [case ADR 0005](../adr/0005-the-back-cover-snaps-into-recesses-in-the-core-walls.md); `case/back-cover/`). A plate inset in the back opening, nine snap hooks along the walls into recesses in their inner faces (0.4 mm deep, 0.8 mm of wall left), seated on a ledge beside each hook and lifted with a spudger at a pry scallop in the back rim. The hooks stay clear of the speaker box along the bottom wall. A foam patch on the plate preloads the pack's terminal end onto the battery contacts, and a post with a conductive pill closes the cover-detect contact through a hole in the pocket floor ([case ADR 0006](../adr/0006-the-back-cover-preloads-the-pack-and-closes-the-cover-detect-contact.md)). The recesses and seats are the core's catches for any back piece; a HAT case's retention is its own design.
@@ -69,7 +69,7 @@ Results on the board export (board facts from t1 a269666):
 | Result | Numbers | What it means |
 |---|---|---|
 | Board corners | The square corners reach 0.867 mm past the cavity's 3.8 mm inner radius (STEP: 3.079 mm³) | The case asks the board for a 3.3 mm corner radius, concentric with the cavity; no courtyard is in the area it removes |
-| Back parts at the zone limit | The 1.5 mm parts under the pocket (the shield cans, L4401, L601) sit 0.154 mm from the floor's front face | Tight under the 0.2 mm clearance, by the stack: the board layer's 1.2 mm less the board's 1.046 mm. The board seats by its back face, so the board's thickness does not change it |
+| Back parts at the zone limit | The 1.5 mm parts under the pocket (the shield cans, L4401, L601) sit 0.150 mm from the floor's front face | Tight under the 0.2 mm clearance, by the stack: the board layer's 1.2 mm less the board's 1.052 mm leaves 0.148, and the pocket floor stands 0.002 mm under its layer's front face to keep 0.150 (pocket floor `floor.toml`). The board's front face stays at the board layer's top, so its nominal thickness takes from this gap; its fab tolerance moves the front face, into the display gap (board ADR 0038) |
 | Board thickness range | 0.946 to 1.146 mm (board export, PCB-S-01) | Moves only the board's front face, z 4.70 to 4.90: the faceplate's part at each anchor spans 1.2 to 1.4 mm of display gap |
 | Board outline in the cavity | 0.500 mm per side with the 3.3 mm radius | CB-03 met |
 | Faceplate anchors | All four standoffs clear; all four screw paths free | §3 holds |
@@ -88,7 +88,7 @@ The body thickness stays 25.0 mm (ADR 0006). No check fails at 25.0 mm on the ca
 | Floor relief and opening clearance | 0.3 mm | ISO 2768-m on the case (CB-03) |
 | Speaker port slit | 16.0 × 0.55 mm, 1 mm membrane land | Open area and membrane loss UNVERIFIED until measured; IP65 aimed at, never a blocker |
 | Speaker box | Designed (case ADR 0004): closed by the module board, one screw and two dowels into the core's lugs; every check passes (`case/speaker-box/cad/checks.md`) | Adhesives, stake heads, gasket compression and the critical tolerances UNVERIFIED until the prototype |
-| RADIO lid relief (candidate, not built) | 0.2 mm deep over [−24.1, 26.7, −9.8, 38.8] | Ready for the lid if the EMC scan needs it: 0.2 mm of floor left, 0.154 mm clearance to a 1.70 mm can |
+| RADIO lid relief (candidate, not built) | 0.2 mm deep over [−24.1, 26.7, −9.8, 38.8] | Ready for the lid if the EMC scan needs it: 0.2 mm of floor left, 0.150 mm clearance to a 1.70 mm can |
 | Density for the export's mass | 1.20 g/cm³ (**UNVERIFIED**) | CASE-020, the denser of PC and ABS; no grade chosen |
 | Grip zones | Not set | Industrial design §6, open |
 | Device-side receptacle height | 1.5 mm above the back cover's inner face | The same mated stack as on the board (§15 item 5) |

@@ -16,8 +16,8 @@ margin_c = 4.0
 margin_note = "method choice: the model's nodes are face averages, so a hot spot on a face sits above its node (3 C); 4 C so the hardware backstop's worst-case trip fits between the governed limit and TS1 (board ADR 0037, studies/thermal/backstop)"
 
 [geometry]
-board_thickness_mm = 1.046
-board_thickness_source = "case core spec §7 (the board's 1.046 mm against the 1.2 mm layer)"
+board_thickness_mm = 1.052
+board_thickness_source = "case core spec §7 (the board's 1.052 mm against the 1.2 mm layer; stackup v4, ADR 0038)"
 wall_mm = 1.2
 wall_source = "CB-02"
 board_clearance_mm = 0.5

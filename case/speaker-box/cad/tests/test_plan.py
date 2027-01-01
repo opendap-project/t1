@@ -5,6 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
+import build  # noqa: E402
 import check  # noqa: E402
 import plan  # noqa: E402
 
@@ -14,7 +15,8 @@ class Box(unittest.TestCase):
     def setUpClass(cls):
         cls.box, cls.core, cls.facts = plan.inputs()
         cls.p = plan.plan(cls.box, cls.core, cls.facts)
-        cls.rows = check.all_rows(cls.box, cls.core, cls.facts, cls.p, 3.754)
+        cls.datum = build.board_back(cls.facts)
+        cls.rows = check.all_rows(cls.box, cls.core, cls.facts, cls.p, cls.datum)
 
     def test_every_check_passes(self):
         self.assertEqual([r for r in self.rows if r[3] != "pass"], [])
@@ -25,7 +27,9 @@ class Box(unittest.TestCase):
         self.assertAlmostEqual(lv["board_under"] - self.box["speaker"]["front_z_mm"], 4.175, places=6)
 
     def test_pins_height_is_the_adr_height(self):
-        self.assertAlmostEqual(3.754 - self.p["levels"]["board_top"], 7.454, places=6)
+        """Datum A 3.748 (the board's front face at 4.8 less its 1.052 mm) to the module board's top, -3.7."""
+        self.assertAlmostEqual(self.datum, 3.748, places=6)
+        self.assertAlmostEqual(self.datum - self.p["levels"]["board_top"], 7.448, places=6)
 
     def test_extension_is_the_shortest_that_reaches_the_target(self):
         """One step shorter misses the target volume; the found end reaches it."""

@@ -22,7 +22,7 @@
 - **What the hardware already limits.** The charger's T5 suspend (SLUSDV2C p. 14), its die regulation, and the RK3566 and RK809 thermal shutdowns. They protect the cells and the silicon. None of them limits the headphone stage or the HAT supply.
 - **What happens without the governor.** T1-083's worst case puts the front face at 66.5 °C (device model).
 - **Which sensor.** The device model gives the board node's temperature in two cases:
-  - with the governor holding the face at TS1 less 4 °C: 53.7 °C held, 56.1 °C on a table;
+  - with the governor holding the face at TS1 less 4 °C: 53.6 °C held (53.7 °C on stackup v3's 1.046 mm board), 56.1 °C on a table;
   - with the face at TS1 (48 °C): 59.9 °C held, 62.9 °C on a table.
 
   The window between the governed maximum and the coolest TS1 crossing, 56.1–59.9 °C, opens on the board node in both poses. On the pocket floor, by contrast, the hottest governed reading is above the coolest reading at TS1. So the backstop reads the board.

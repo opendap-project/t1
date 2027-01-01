@@ -1,39 +1,40 @@
 # T1 main board: the route profile odw route reads (opendap.route-profile/v1).
-# Values: stackup v3 (docs/specs/stackup.md §1, §5), PCB design constraints (PCB-G, PCB-I, PCB-S-24) and
-# hardware/rules/netclasses.toml. KiCad layers: L1 F.Cu, L2 In1.Cu, L3 In2.Cu, L4 In3.Cu, L5 In4.Cu, L6 B.Cu.
+# Values: stackup v4 (docs/specs/stackup.md §1, §5; ADR 0038), PCB design constraints (PCB-G, PCB-I, PCB-S-24)
+# and hardware/rules/netclasses.toml. KiCad layers: L1 F.Cu, L2 In1.Cu, L3 In2.Cu, L4 In3.Cu, L5 In4.Cu,
+# L6 In5.Cu, L7 In6.Cu, L8 B.Cu.
 schema = "opendap.route-profile/v1"
-copper_layers = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
-signal_layers = ["F.Cu", "In3.Cu", "B.Cu"]
-# Stackup v3 §5: delay per layer, ps/mm (outer SE50 6.18, inner 7.07).
-delay_ps_per_mm = { "F.Cu" = 6.18, "In3.Cu" = 7.07, "B.Cu" = 6.18 }
+copper_layers = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"]
+signal_layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+# Stackup v4 §5: delay per layer, ps/mm (outer SE50 6.18, L4 7.09, L6 7.08).
+delay_ps_per_mm = { "F.Cu" = 6.18, "In3.Cu" = 7.09, "In5.Cu" = 7.08, "B.Cu" = 6.18 }
 
 [default]
 width_mm = 0.1        # PCB-G-01
 clearance_mm = 0.1    # PCB-G-01
-vias = ["through", "l6-l4"]
+vias = ["through", "l8-l6"]
 
-# Through via 0.20 / 0.46 mm (stackup v3 §1).
+# Through via 0.20 / 0.46 mm (stackup v4 §1).
 [[via]]
 name = "through"
 layers = ["F.Cu", "B.Cu"]
 pad_mm = 0.46
 drill_mm = 0.2
 
-# L6 to L4 through two stacked, copper-filled laser levels (stackup v3 §1, §4.2).
+# L8 to L6 through two stacked, copper-filled laser levels (stackup v4 §1, §4.2).
 [[via]]
-name = "l6-l4"
-layers = ["B.Cu", "In3.Cu"]
+name = "l8-l6"
+layers = ["B.Cu", "In5.Cu"]
 pad_mm = 0.275
 drill_mm = 0.125
 stack = [
-  { layers = ["B.Cu", "In4.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
-  { layers = ["In4.Cu", "In3.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
+  { layers = ["B.Cu", "In6.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
+  { layers = ["In6.Cu", "In5.Cu"], pad_mm = 0.275, drill_mm = 0.125 },
 ]
 
-# L6 to the L5 ground: one laser level (stackup v3 §1); the escape's ground balls (stage S1).
+# L8 to the L7 ground: one laser level (stackup v4 §1); the escape's ground balls (stage S1).
 [[via]]
-name = "l6-l5"
-layers = ["B.Cu", "In4.Cu"]
+name = "l8-l7"
+layers = ["B.Cu", "In6.Cu"]
 pad_mm = 0.275
 drill_mm = 0.125
 
@@ -61,71 +62,71 @@ allowed_nets = ["GND"]
 [[area_rule]]
 area = "BATTERY_CONTACT_EMPTY"
 
-# PCB-R-03: the RF ground cut-out keeps every other net off L4.
+# PCB-R-03: the RF ground cut-out keeps every other net off L6, the ground under an L8 line.
 [[area_rule]]
 area = "RF_CUTOUT"
-layers = ["In3.Cu"]
+layers = ["In5.Cu"]
 allowed_nets = ["GND"]
 
 [[plane]]
 net = "GND"
-layers = ["In4.Cu"]
+layers = ["In4.Cu", "In6.Cu"]
 
 [[class]]
 name = "DDR_50SE"
-layers = ["In3.Cu", "B.Cu"]
-width_mm = { "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
-clearance_mm = 0.31     # PCB-S-24: 3 x W on L4
-vias = ["l6-l4"]
+layers = ["In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "In3.Cu" = 0.0905, "In5.Cu" = 0.0795, "B.Cu" = 0.188 }
+clearance_mm = 0.2715   # PCB-S-24: 3 x W on L4 (0.2385 on L6; one value per class here)
+vias = ["l8-l6"]
 
 [[class]]
 name = "DDR_100D"
-layers = ["In3.Cu", "B.Cu"]
-width_mm = { "In3.Cu" = 0.089, "B.Cu" = 0.1355 }
-clearance_mm = 0.31
-vias = ["l6-l4"]
+layers = ["In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "In3.Cu" = 0.0855, "In5.Cu" = 0.0775, "B.Cu" = 0.1355 }
+clearance_mm = 0.2715
+vias = ["l8-l6"]
 
 [[class]]
 name = "EMMC_SD_50SE"
-layers = ["F.Cu", "In3.Cu", "B.Cu"]
-width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
+layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.0905, "In5.Cu" = 0.0795, "B.Cu" = 0.188 }
 clearance_mm = 0.2
-vias = ["l6-l4", "through"]
+vias = ["l8-l6", "through"]
 
 [[class]]
 name = "I2S_50SE"
-layers = ["F.Cu", "In3.Cu", "B.Cu"]
-width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.1025, "B.Cu" = 0.188 }
+layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.188, "In3.Cu" = 0.0905, "In5.Cu" = 0.0795, "B.Cu" = 0.188 }
 clearance_mm = 0.2
-vias = ["l6-l4", "through"]
+vias = ["l8-l6", "through"]
 
 [[class]]
 name = "MCLK_50SE"
-layers = ["In3.Cu"]
-width_mm = 0.1025
+layers = ["In3.Cu", "In5.Cu"]
+width_mm = { "In3.Cu" = 0.0905, "In5.Cu" = 0.0795 }
 clearance_mm = 0.31     # PCB-I-09
-vias = ["through", "l6-l4"]
+vias = ["through", "l8-l6"]
 
 [[class]]
 name = "USB2_90D"
-layers = ["F.Cu", "In3.Cu", "B.Cu"]
-width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.097, "B.Cu" = 0.126 }
+layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.0955, "In5.Cu" = 0.086, "B.Cu" = 0.126 }
 clearance_mm = 0.2
-vias = ["through", "l6-l4"]
+vias = ["through", "l8-l6"]
 
 [[class]]
 name = "USB3_90D"
-layers = ["F.Cu", "In3.Cu", "B.Cu"]
-width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.097, "B.Cu" = 0.126 }
+layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.126, "In3.Cu" = 0.0955, "In5.Cu" = 0.086, "B.Cu" = 0.126 }
 clearance_mm = 0.4      # PCB-I-02: 4 x W
-vias = ["through", "l6-l4"]
+vias = ["through", "l8-l6"]
 
 [[class]]
 name = "MIPI_100D"
-layers = ["F.Cu", "In3.Cu", "B.Cu"]
-width_mm = { "F.Cu" = 0.1355, "In3.Cu" = 0.089, "B.Cu" = 0.1355 }
+layers = ["F.Cu", "In3.Cu", "In5.Cu", "B.Cu"]
+width_mm = { "F.Cu" = 0.1355, "In3.Cu" = 0.0855, "In5.Cu" = 0.0775, "B.Cu" = 0.1355 }
 clearance_mm = 0.3      # PCB-I-04: 3 x W
-vias = ["through", "l6-l4"]
+vias = ["through", "l8-l6"]
 
 [[class]]
 name = "RF_50SE"
@@ -207,7 +208,7 @@ name = "signals"
 nets = ["*"]
 exclude = ["class:PWR_BAT", "class:PWR_VSYS", "class:PWR_VBUS", "class:PWR_5V1", "class:PWR_HAT5V", "vdd_*", "vcc_ddr", "vcc0v6_ddr", "vcca_1v8", "vdda_0v9", "unconnected-*"]
 
-# Stage S2: the LPDDR4X channels between the RK3566 escape (S1, protected wiring) and U2101, on L6 and L4.
+# Stage S2: the LPDDR4X channels between the RK3566 escape (S1, protected wiring) and U2101, on L8, L6 and L4.
 [[stage]]
 name = "S2-ddr"
 nets = ["class:DDR_50SE", "class:DDR_100D"]

@@ -60,7 +60,7 @@ class SignalRows:
 
     def _pair_width(self, layer, netclass):
         """The class's computed width on LAYER, read from its width rule."""
-        side = "outer" if layer in (pcbnew.F_Cu, pcbnew.B_Cu) else "inner"
+        side = "outer" if layer in (pcbnew.F_Cu, pcbnew.B_Cu) else {pcbnew.In3_Cu: "In3.Cu", pcbnew.In5_Cu: "In5.Cu"}[layer]
         for rule in self.rules.values():
             if (rule.layer == side and "track_width" in rule.constraints
                     and f"'{netclass}'" in (rule.condition or "")):

@@ -27,9 +27,14 @@ def load(path=DATA):
         return tomllib.load(fh)
 
 
-def levels(data, planes):
-    """The liner's face at the layer's front face; the sheet under it."""
+def levels(data, planes, board_back=None):
+    """The liner's face at the layer's front face, or lower where the clearances under the tallest back parts ask
+    it; the sheet under it."""
     top = planes["pocket-floor"][0]
+    if board_back is not None:
+        s, li = data["sheet"], data["liner"]
+        low = board_back - s["back_parts_mm"]
+        top = min(top, low - li["clearance_mm"], low - s["clearance_mm"] + li["thickness_mm"])
     sheet_top = _r(top - data["liner"]["thickness_mm"])
     return {"liner_top": top, "sheet_top": sheet_top, "sheet_bot": _r(sheet_top - data["sheet"]["thickness_mm"]),
             "layer_bot": planes["pocket-floor"][1]}
@@ -58,7 +63,7 @@ def _grow(b, d):
 
 def split(core_feats, planes, hx, board_back, data=None):
     data = data or load()
-    lv = levels(data, planes)
+    lv = levels(data, planes, board_back)
     s, k = data["sheet"], data["core"]
     floor = next(f for f in core_feats if f["id"] == "floor")
     fb = floor["box"]

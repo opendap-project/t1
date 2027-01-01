@@ -64,3 +64,190 @@ edge_gap_mm = 0.5              # the outline (+-29.55) to the side walls' inner 
 # bore; the two radial clearances at their tightest add to what the board may be off at a screw.
 anchor_float_mm = 0.169
 anchor_float_source = "(2.2 - 0.05 - 1.981) / 2 twice: core.toml [bosses] bore_mm and [board_datum] screw_major_mm, board_hole_tol_mm"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The anchors and the corners (anchors.py): can the board, located by its datum, still take its four M2 screws and
+# stay off the side walls? Each point of the board is off its mating case feature by
+#   t + theta * r + board(P) + case(P)
+# t the round hole's radial clearance on its pin, theta the rotation the two datums allow ((t + slot clearance + the
+# datums' own position errors on the board and in the case) / their span), r the point's distance from the round
+# datum, board(P) and case(P) the point's and its mate's position errors. Worst case adds them; RSS takes the root sum
+# of squares of the independent terms. Figures are the makers' published ones where read.
+
+[process.board]
+hole_tol_mm = 0.05
+hole_tol_source = "a board fab's published capabilities: finished NPTH size +/-0.05 mm (read 2027-01-01)"
+hole_position_mm = 0.075
+hole_position_source = "two board fabs' published capabilities: hole position +/-0.075 mm; one offers +/-0.05 mm as a medium-difficulty class (read 2027-01-01)"
+hole_position_tight_mm = 0.05
+slot_tol_mm = 0.2
+slot_tol_source = "a board fab's published capabilities: non-plated slot size +/-0.2 mm (read 2027-01-01)"
+outline_mm = 0.2
+outline_source = "two board fabs' published capabilities: routed outline +/-0.2 mm (read 2027-01-01)"
+outline_tight_mm = 0.1
+outline_tight_source = "a board fab's published capabilities: routed outline +/-0.1 mm at high precision (read 2027-01-01)"
+
+[process.case]
+# The prototype core: machined, printed or moulded; each gives the position of a feature from the datum pins.
+machined_mm = 0.127
+machined_source = "a prototype machining service's published tolerance for parts without a drawing: +/-0.127 mm, ISO 2768-1 m for plastics (read 2027-01-01)"
+sla_mm = [0.05, 0.001]
+sla_source = "a prototype service's published stereolithography tolerance: X/Y +/-0.05 mm for the first 25.4 mm plus 0.1 % of the length (read 2027-01-01)"
+moulded_mm = [0.08, 0.002]
+moulded_source = "a moulding service's published tolerance: +/-0.08 mm plus the resin's 0.002 mm/mm (read 2027-01-01)"
+drawing_mm = 0.05
+drawing_source = "UNVERIFIED: a toleranced drawing for a machined core (core.toml [board_datum] case_position_mm); the machinist confirms"
+
+[anchors]
+screw_major_mm = [1.886, 1.981]
+screw_major_source = "ISO 965-2, M2 6g major diameter (core.toml [board_datum])"
+case_bore_mm = 2.2
+case_bore_source = "core.toml [board_mount] bore_mm (ISO 273 fine)"
+board_holes_mm = [2.2, 2.4, 2.6]
+board_holes_source = "ISO 273 fine, medium and coarse clearance holes for M2"
+# What bears on the board round each anchor: the boss's top on the back (5.0 mm, 4.2 at H1) and the faceplate's
+# sleeve on the front (3.8 mm). The hole must leave this ring of board round it.
+bearing_od_mm = { H1 = 3.8, H2 = 3.8, H3 = 3.8, H4 = 3.8 }
+bearing_source = "core.toml [board_mount] boss_od_mm 5.0 (H1 4.2); touch faceplate ADR 0003 item 3 (sleeve 3.8 mm)"
+min_ring_mm = 0.5
+min_ring_source = "design choice: the board's annulus under the sleeve, about half the board's thickness"
+
+[corners]
+gap_mm = 0.5
+gap_source = "the outline x +-29.55 to the side walls' inner faces x +-30.05"
+
+[pins]
+d_mm = [0.994, 1.0]
+d_source = "ISO 2338 1.0 h6 (core.toml [board_datum] options, pins)"
+round_mm = 1.1
+slot_width_mm = 1.1
+slot_len_mm = 1.8
+
+[diagonal]
+# Where the slot may go on the diagonal: the top band between the pocket and the top wall, searched on this step.
+# The slot's edge keeps off each anchor's bearing ring: the boss's top on the board's back, 5.0 mm across.
+band_mm = [-29.55, 38.6, 29.55, 45.8]
+step_mm = 0.25
+anchor_ring_mm = 2.5
+anchor_ring_source = "core.toml [board_mount] boss_od_mm 5.0 (H1's 4.2 is smaller)"
+ring_margin_mm = 0.2
+
+[[option]]
+key = "today"
+name = "Dowels; board anchor holes 2.2; board hole positions and outline as published; core machined without a drawing"
+board_hole_mm = 2.2
+case = "machined"
+board_position = "hole_position_mm"
+outline = "outline_mm"
+slot = "routed"
+
+[[option]]
+key = "holes-2.6"
+name = "Dowels; board anchor holes 2.6 (ISO 273 coarse); the rest as today"
+board_hole_mm = 2.6
+case = "machined"
+board_position = "hole_position_mm"
+outline = "outline_mm"
+slot = "routed"
+
+[[option]]
+key = "holes-2.6-drawing"
+name = "Dowels; anchor holes 2.6; core machined to a drawing; DH2 drilled as a round hole's tolerance (a slot drilled and routed to +-0.05)"
+board_hole_mm = 2.6
+case = "drawing"
+board_position = "hole_position_mm"
+outline = "outline_mm"
+slot = "drilled"
+
+[[option]]
+key = "holes-2.6-drawing-precise-outline"
+name = "As above, with the outline routed to high precision (+-0.1)"
+board_hole_mm = 2.6
+case = "drawing"
+board_position = "hole_position_mm"
+outline = "outline_tight_mm"
+slot = "drilled"
+
+[[option]]
+key = "anchors-locate"
+name = "No dowels: the bottom bosses' spigots locate the board (H3 round, H4 slot, board holes 3.2 on 3.1 spigots), H1 and H2 2.6; core to a drawing"
+locators = ["H3", "H4"]
+locator_hole_mm = 3.2
+locator_spigot_mm = [3.05, 3.1]
+board_hole_mm = 2.6
+case = "drawing"
+board_position = "hole_position_mm"
+outline = "outline_mm"
+slot = "drilled"
+
+# A diagonal datum: the slot moves from the bottom line to the top band ([diagonal]), to the site farthest from DH1
+# that the pins' site rules and the anchors' rings leave (a pillar with a rib to the top wall, as the core's other
+# pillars outside the floor). The slot's long axis lies along the line from DH1.
+[[option]]
+key = "diagonal-2.6-drawing"
+name = "Dowels, DH1 as today and DH2 on the diagonal at the top site; anchor holes 2.6; core machined to a drawing; slot drilled to +-0.05"
+dh2 = "top"
+board_hole_mm = 2.6
+case = "drawing"
+board_position = "hole_position_mm"
+outline = "outline_mm"
+slot = "drilled"
+
+[[option]]
+key = "diagonal-2.6-drawing-precise-outline"
+name = "As above, with the outline routed to high precision (+-0.1)"
+dh2 = "top"
+board_hole_mm = 2.6
+case = "drawing"
+board_position = "hole_position_mm"
+outline = "outline_tight_mm"
+slot = "drilled"
+
+[[option]]
+key = "diagonal-2.6-moulded"
+name = "The diagonal datum with anchor holes 2.6, core injection moulded (the production process)"
+dh2 = "top"
+board_hole_mm = 2.6
+case = "moulded"
+board_position = "hole_position_mm"
+outline = "outline_tight_mm"
+slot = "drilled"
+
+# The recommendation's candidate: the diagonal datum; every anchor opened on both sides (board 2.6, ISO 273 coarse;
+# the case bore 2.6, which leaves the pan head's seat a 0.7 mm annulus); the board's holes to the fab's medium
+# position class; the outline at high precision; and the side and end walls relieved 0.1 mm in the board's band.
+[[option]]
+key = "diagonal-open-anchors"
+name = "Diagonal datum; anchors 2.6 in the board and the case; hole position +-0.05 (medium class); outline +-0.1; walls relieved 0.1 mm in the board's band (gap 0.6); core machined to a drawing"
+dh2 = "top"
+board_hole_mm = 2.6
+case_bore_mm = 2.6
+case = "drawing"
+board_position = "hole_position_tight_mm"
+outline = "outline_tight_mm"
+slot = "drilled"
+gap_mm = 0.6
+
+[[option]]
+key = "diagonal-open-anchors-routed-slot"
+name = "As above, with the slot at the published +-0.2 routed tolerance"
+dh2 = "top"
+board_hole_mm = 2.6
+case_bore_mm = 2.6
+case = "drawing"
+board_position = "hole_position_tight_mm"
+outline = "outline_tight_mm"
+slot = "routed"
+gap_mm = 0.6
+
+[[option]]
+key = "diagonal-open-anchors-moulded"
+name = "As diagonal-open-anchors, core injection moulded at the published tolerance"
+dh2 = "top"
+board_hole_mm = 2.6
+case_bore_mm = 2.6
+case = "moulded"
+board_position = "hole_position_tight_mm"
+outline = "outline_tight_mm"
+slot = "drilled"
+gap_mm = 0.6

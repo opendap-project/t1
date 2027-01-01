@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CORE_CAD = os.path.join(REPO, "case", "core", "cad")
 RESULTS = os.path.join(HERE, "results.md")
+sys.path.insert(0, HERE)
+import anchors  # noqa: E402
 
 
 def _load(name, path):
@@ -93,7 +95,8 @@ def evaluate(c=None):
             x += step
         y += step
     lim = c["limits"]
-    return {"fit": fit, "dh1": a, "dh2": b0, "now": now, "base": base, "best": best, "pts": pts,
+    res, ver, top = anchors.evaluate(c, facts, (datums, core, p, facts))
+    return {"anchors": res, "verdict": ver, "top_site": top, "fit": fit, "dh1": a, "dh2": b0, "now": now, "base": base, "best": best, "pts": pts,
             "tried": tried, "sites": ok_sites, "limits": lim}
 
 
@@ -118,7 +121,7 @@ def report(r):
     rows += ["", "Worst per kind, today / best site: " + "; ".join(
         "%s %.3f / %.3f" % (k, r["base"][k], m[k]) for k in ("knob", "pads", "connector", "anchor", "corner")) + ".",
         "", "The best site %s every other point within today's error." % ("keeps" if keeps else "does not keep")]
-    return "\n".join(rows) + "\n"
+    return "\n".join(rows) + "\n" + anchors.report(r["anchors"], r["verdict"], r["top_site"])
 
 
 def main(argv):

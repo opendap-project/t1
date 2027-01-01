@@ -25,3 +25,295 @@ Locator errors (pins option): 0.203 mm at the round hole, 0.203 mm across the sl
 Worst per kind, today / best site: knob 0.667 / 0.376; pads 0.287 / 0.362; connector 0.267 / 0.379; anchor 0.706 / 0.498; corner 0.738 / 0.560.
 
 The best site does not keep every other point within today's error.
+
+## The anchors and the corners
+
+The diagonal slot's site from the search: (23.75, 44.25).
+
+Each option's worst case and RSS offset, in mm: an anchor hole from its case bore (limit: the M2's float in both), the board's edge toward a wall where its corner radius ends (the component across that wall; limit: the gap), the speaker pads (limit 0.40) and the faceplate connector J5301 (limit: no worse than today). The ring is the board left under the faceplate's 3.8 mm sleeve.
+
+### today
+
+Dowels; board anchor holes 2.2; board hole positions and outline as published; core machined without a drawing.
+
+Datum at (-25.80, -24.55), span 53.40; clearances 0.078 (round) and 0.153 (across); board position 0.075, case position 0.127 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 1.066 | 0.374 | 0.131 | fail |
+| anchor | H2 | 1.277 | 0.456 | 0.131 | fail |
+| anchor | H3 | 0.309 | 0.167 | 0.131 | fail |
+| anchor | H4 | 0.906 | 0.314 | 0.131 | fail |
+| edge | (-29.55, -42.5) to the side wall | 0.618 | 0.265 | 0.500 | RSS only |
+| edge | (-29.55, 42.5) to the side wall | 1.202 | 0.421 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.618 | 0.265 | 0.500 | RSS only |
+| edge | (29.55, 42.5) to the side wall | 1.202 | 0.421 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.410 | 0.249 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.410 | 0.249 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 1.024 | 0.363 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 1.024 | 0.363 | 0.500 | RSS only |
+| pads | TP5501 | 0.567 | 0.207 | 0.400 | RSS only |
+| pads | TP5502 | 0.594 | 0.214 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.631 | 0.224 | — | — |
+
+Ring under the sleeve: H1 0.80, H2 0.80, H3 0.80, H4 0.80. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.
+
+### holes-2.6
+
+Dowels; board anchor holes 2.6 (ISO 273 coarse); the rest as today.
+
+Datum at (-25.80, -24.55), span 53.40; clearances 0.078 (round) and 0.153 (across); board position 0.075, case position 0.127 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 1.066 | 0.374 | 0.331 | fail |
+| anchor | H2 | 1.277 | 0.456 | 0.331 | fail |
+| anchor | H3 | 0.309 | 0.167 | 0.331 | pass |
+| anchor | H4 | 0.906 | 0.314 | 0.331 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.618 | 0.265 | 0.500 | RSS only |
+| edge | (-29.55, 42.5) to the side wall | 1.202 | 0.421 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.618 | 0.265 | 0.500 | RSS only |
+| edge | (29.55, 42.5) to the side wall | 1.202 | 0.421 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.410 | 0.249 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.410 | 0.249 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 1.024 | 0.363 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 1.024 | 0.363 | 0.500 | RSS only |
+| pads | TP5501 | 0.567 | 0.207 | 0.400 | RSS only |
+| pads | TP5502 | 0.594 | 0.214 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.631 | 0.224 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.
+
+### holes-2.6-drawing
+
+Dowels; anchor holes 2.6; core machined to a drawing; DH2 drilled as a round hole's tolerance (a slot drilled and routed to +-0.05).
+
+Datum at (-25.80, -24.55), span 53.40; clearances 0.078 (round) and 0.078 (across); board position 0.075, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.706 | 0.240 | 0.369 | RSS only |
+| anchor | H2 | 0.840 | 0.290 | 0.369 | RSS only |
+| anchor | H3 | 0.222 | 0.119 | 0.369 | pass |
+| anchor | H4 | 0.603 | 0.205 | 0.369 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.464 | 0.228 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.838 | 0.306 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.464 | 0.228 | 0.500 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.838 | 0.306 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.331 | 0.220 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.331 | 0.220 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.724 | 0.275 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.724 | 0.275 | 0.500 | RSS only |
+| pads | TP5501 | 0.387 | 0.142 | 0.400 | pass |
+| pads | TP5502 | 0.404 | 0.145 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.427 | 0.151 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.
+
+### holes-2.6-drawing-precise-outline
+
+As above, with the outline routed to high precision (+-0.1).
+
+Datum at (-25.80, -24.55), span 53.40; clearances 0.078 (round) and 0.078 (across); board position 0.075, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.706 | 0.240 | 0.369 | RSS only |
+| anchor | H2 | 0.840 | 0.290 | 0.369 | RSS only |
+| anchor | H3 | 0.222 | 0.119 | 0.369 | pass |
+| anchor | H4 | 0.603 | 0.205 | 0.369 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.364 | 0.148 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.738 | 0.252 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.364 | 0.148 | 0.500 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.738 | 0.252 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.231 | 0.136 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.231 | 0.136 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.624 | 0.214 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.624 | 0.214 | 0.500 | RSS only |
+| pads | TP5501 | 0.387 | 0.142 | 0.400 | pass |
+| pads | TP5502 | 0.404 | 0.145 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.427 | 0.151 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.
+
+### anchors-locate
+
+No dowels: the bottom bosses' spigots locate the board (H3 round, H4 slot, board holes 3.2 on 3.1 spigots), H1 and H2 2.6; core to a drawing.
+
+Datum at (-26.05, -27.00), span 52.85; clearances 0.100 (round) and 0.100 (across); board position 0.075, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.809 | 0.281 | 0.369 | RSS only |
+| anchor | H2 | 0.956 | 0.337 | 0.369 | RSS only |
+| anchor | H3 | — | — | — | locator |
+| anchor | H4 | — | — | — | locator |
+| edge | (-29.55, -42.5) to the side wall | 0.482 | 0.236 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.942 | 0.339 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.482 | 0.236 | 0.500 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.942 | 0.339 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.352 | 0.229 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.352 | 0.229 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.795 | 0.297 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.795 | 0.297 | 0.500 | RSS only |
+| pads | TP5501 | 0.424 | 0.159 | 0.400 | RSS only |
+| pads | TP5502 | 0.444 | 0.163 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.473 | 0.171 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.30, H4 0.30. Verdict: anchors fail, corners fail, pads fail, connector pass, ring fail: **fail**.
+
+### diagonal-2.6-drawing
+
+Dowels, DH1 as today and DH2 on the diagonal at the top site; anchor holes 2.6; core machined to a drawing; slot drilled to +-0.05.
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.078 (across); board position 0.075, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.520 | 0.177 | 0.369 | RSS only |
+| anchor | H2 | 0.604 | 0.205 | 0.369 | RSS only |
+| anchor | H3 | 0.215 | 0.119 | 0.369 | pass |
+| anchor | H4 | 0.455 | 0.159 | 0.369 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.414 | 0.223 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.649 | 0.258 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.414 | 0.223 | 0.500 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.649 | 0.258 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.330 | 0.220 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.330 | 0.220 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.577 | 0.244 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.577 | 0.244 | 0.500 | RSS only |
+| pads | TP5501 | 0.319 | 0.129 | 0.400 | pass |
+| pads | TP5502 | 0.330 | 0.130 | 0.400 | pass |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.344 | 0.133 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads pass, connector pass, ring pass: **fail**.
+
+### diagonal-2.6-drawing-precise-outline
+
+As above, with the outline routed to high precision (+-0.1).
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.078 (across); board position 0.075, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.520 | 0.177 | 0.369 | RSS only |
+| anchor | H2 | 0.604 | 0.205 | 0.369 | RSS only |
+| anchor | H3 | 0.215 | 0.119 | 0.369 | pass |
+| anchor | H4 | 0.455 | 0.159 | 0.369 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.314 | 0.141 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.549 | 0.191 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.314 | 0.141 | 0.500 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.549 | 0.191 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.230 | 0.136 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.230 | 0.136 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.477 | 0.171 | 0.500 | pass |
+| edge | (26.25, 45.8) to the end wall | 0.477 | 0.171 | 0.500 | pass |
+| pads | TP5501 | 0.319 | 0.129 | 0.400 | pass |
+| pads | TP5502 | 0.330 | 0.130 | 0.400 | pass |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.344 | 0.133 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads pass, connector pass, ring pass: **fail**.
+
+### diagonal-2.6-moulded
+
+The diagonal datum with anchor holes 2.6, core injection moulded (the production process).
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.078 (across); board position 0.075, case position 0.250 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.993 | 0.383 | 0.288 | fail |
+| anchor | H2 | 1.197 | 0.467 | 0.270 | fail |
+| anchor | H3 | 0.261 | 0.138 | 0.352 | pass |
+| anchor | H4 | 0.838 | 0.321 | 0.301 | fail |
+| edge | (-29.55, -42.5) to the side wall | 0.465 | 0.191 | 0.500 | pass |
+| edge | (-29.55, 42.5) to the side wall | 1.029 | 0.393 | 0.500 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.545 | 0.248 | 0.500 | RSS only |
+| edge | (29.55, 42.5) to the side wall | 1.069 | 0.416 | 0.500 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.305 | 0.176 | 0.500 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.403 | 0.255 | 0.500 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.865 | 0.330 | 0.500 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.927 | 0.370 | 0.500 | RSS only |
+| pads | TP5501 | 0.511 | 0.201 | 0.400 | RSS only |
+| pads | TP5502 | 0.537 | 0.209 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.572 | 0.221 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.
+
+### diagonal-open-anchors
+
+Diagonal datum; anchors 2.6 in the board and the case; hole position +-0.05 (medium class); outline +-0.1; walls relieved 0.1 mm in the board's band (gap 0.6); core machined to a drawing.
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.078 (across); board position 0.050, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.456 | 0.157 | 0.569 | pass |
+| anchor | H2 | 0.530 | 0.181 | 0.569 | pass |
+| anchor | H3 | 0.188 | 0.105 | 0.569 | pass |
+| anchor | H4 | 0.399 | 0.140 | 0.569 | pass |
+| edge | (-29.55, -42.5) to the side wall | 0.303 | 0.140 | 0.600 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.510 | 0.180 | 0.600 | pass |
+| edge | (29.55, -42.5) to the side wall | 0.303 | 0.140 | 0.600 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.510 | 0.180 | 0.600 | pass |
+| edge | (-26.25, -45.8) to the end wall | 0.230 | 0.136 | 0.600 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.230 | 0.136 | 0.600 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.447 | 0.164 | 0.600 | pass |
+| edge | (26.25, 45.8) to the end wall | 0.447 | 0.164 | 0.600 | pass |
+| pads | TP5501 | 0.279 | 0.114 | 0.400 | pass |
+| pads | TP5502 | 0.289 | 0.115 | 0.400 | pass |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.302 | 0.117 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors pass, corners pass, pads pass, connector pass, ring pass: **pass**.
+
+### diagonal-open-anchors-routed-slot
+
+As above, with the slot at the published +-0.2 routed tolerance.
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.153 (across); board position 0.050, case position 0.050 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.514 | 0.187 | 0.569 | pass |
+| anchor | H2 | 0.604 | 0.223 | 0.569 | RSS only |
+| anchor | H3 | 0.191 | 0.105 | 0.569 | pass |
+| anchor | H4 | 0.446 | 0.162 | 0.569 | pass |
+| edge | (-29.55, -42.5) to the side wall | 0.319 | 0.143 | 0.600 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.569 | 0.208 | 0.600 | pass |
+| edge | (29.55, -42.5) to the side wall | 0.319 | 0.143 | 0.600 | pass |
+| edge | (29.55, 42.5) to the side wall | 0.569 | 0.208 | 0.600 | pass |
+| edge | (-26.25, -45.8) to the end wall | 0.230 | 0.136 | 0.600 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.230 | 0.136 | 0.600 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.493 | 0.183 | 0.600 | pass |
+| edge | (26.25, 45.8) to the end wall | 0.493 | 0.183 | 0.600 | pass |
+| pads | TP5501 | 0.301 | 0.120 | 0.400 | pass |
+| pads | TP5502 | 0.312 | 0.122 | 0.400 | pass |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.328 | 0.126 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners pass, pads pass, connector pass, ring pass: **fail**.
+
+### diagonal-open-anchors-moulded
+
+As diagonal-open-anchors, core injection moulded at the published tolerance.
+
+Datum at (-25.80, -24.55), span 84.79; clearances 0.078 (round) and 0.078 (across); board position 0.050, case position 0.250 at the span.
+
+| Kind | Point | Worst | RSS | Limit | Result |
+|---|---|---|---|---|---|
+| anchor | H1 | 0.929 | 0.374 | 0.488 | RSS only |
+| anchor | H2 | 1.122 | 0.457 | 0.470 | RSS only |
+| anchor | H3 | 0.235 | 0.126 | 0.552 | pass |
+| anchor | H4 | 0.782 | 0.312 | 0.501 | RSS only |
+| edge | (-29.55, -42.5) to the side wall | 0.455 | 0.190 | 0.600 | pass |
+| edge | (-29.55, 42.5) to the side wall | 0.989 | 0.388 | 0.600 | RSS only |
+| edge | (29.55, -42.5) to the side wall | 0.534 | 0.247 | 0.600 | pass |
+| edge | (29.55, 42.5) to the side wall | 1.029 | 0.411 | 0.600 | RSS only |
+| edge | (-26.25, -45.8) to the end wall | 0.305 | 0.176 | 0.600 | pass |
+| edge | (-26.25, 45.8) to the end wall | 0.403 | 0.255 | 0.600 | pass |
+| edge | (26.25, -45.8) to the end wall | 0.834 | 0.326 | 0.600 | RSS only |
+| edge | (26.25, 45.8) to the end wall | 0.897 | 0.367 | 0.600 | RSS only |
+| pads | TP5501 | 0.472 | 0.191 | 0.400 | RSS only |
+| pads | TP5502 | 0.496 | 0.200 | 0.400 | RSS only |
+| connector | J5301 (FH35C, the faceplate's connector) | 0.530 | 0.212 | — | — |
+
+Ring under the sleeve: H1 0.60, H2 0.60, H3 0.60, H4 0.60. Verdict: anchors fail, corners fail, pads fail, connector pass, ring pass: **fail**.

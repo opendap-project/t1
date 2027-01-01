@@ -1,20 +1,17 @@
-# The side-key strips' design data (spec: ../../docs/specs/side-key-flex.md). Every value cites its source;
-# PROVISIONAL marks geometry the case core rebuild sets (spec status, §7), OPEN a value another task fixes (router's
-# K1 for the connector), UNVERIFIED a value no primary source confirms yet. By hand: the generators read it.
+# The side-key strips' design data (spec: ../../docs/specs/side-key-flex.md): what the flex alone decides. The strips'
+# geometry (outlines, switch and lock positions, the lands, the lock hole and the nut's envelope) is the case's
+# wall-band data, case/studies/wall-band/inputs.toml [strip], [[strip.side]] and [land], which the core is built from:
+# pcb/layout.py reads it from there, so the strips and the core cannot drift apart. Every value here cites its source;
+# OPEN marks a value another task fixes (router's K1 for the connector), UNVERIFIED a value no primary source confirms.
 # Frame: the T1 device frame (CASE-012), mm, x right, y up; KiCad page = (100 + x, 100 - y), seen from +z (the
-# strip's board-facing side, where the switches stand, is F).
+# strip's board-facing side, where the switches stand, is F). By hand: the generators read it.
 
 status = "PROVISIONAL"
+case = "../../../case/studies/wall-band/inputs.toml"
 
 [common]
 tail_footprint = "fpc-tail:FPC-Tail_Hirose_FH35C-9S_P0.3mm"   # libs: the tail for the FH35C-9S-0.3SHW (spec §2)
 switch_footprint = "panasonic:SW_Panasonic_EVQ-P7"          # libs, land per ANCTB21E 202507 p. 2; knob toward +y
-switch_body = [3.5, 2.9]          # ANCTB21E p. 2: body 3.5 x 2.9 (x along the knob's face, y toward the knob)
-switch_x = 28.10                  # |x| of the switch body centres (spec §7)
-lock_hole = 1.7                   # clearance hole through flex and steel at each lock (spec §6)
-lock_x = 27.5                     # |x| of the lock nuts (spec §6, §7)
-locator_slot = [2.6, 1.7]         # the right strip's locating slot: as the rib's slots, UNVERIFIED (spec §6 gives no size)
-nut_keepout = 3.0                 # OPEN: the nut's land (no part read, spec §6): an F.Cu keep-out of this diameter, design value
 steel_t = 0.3                     # stainless steel stiffener on B under the switches and locks (spec §4)
 pi_t = 0.05                       # PI stiffener at the tail's mating area (spec §2, FFX-25)
 bend_margin = 1.0                 # stiffener edges from the bend (FFX-28, spec §4)
@@ -22,37 +19,31 @@ bend_radius = 1.7                 # design radius (FFX-30, spec §5)
 bend_angle = 50.0                 # each arc of the S-bend (spec §5)
 bend_rise = 1.2                   # z from the strip's plane to the connector's entry (spec §5)
 # The tail: its centre line's y is OPEN (router's K1 puts the connector within the strip's y span); its length is
-# computed (layout.tail_length) from the connector's mouth line (OPEN, K1: |x| 23.0 +/- 0.5, spec §7) and the
-# FH35C's insertion depth, UNVERIFIED (not read from the catalogue): taken as the tail footprint's stiffened length.
-mouth_x = 23.0
+# computed (layout.tail) from the connector's mouth line (K1: |x| 21.0 +/- 0.5, spec §7, which a test reads; the
+# budget takes the worst case, the mouth farthest out) and the FH35C's insertion depth, UNVERIFIED (not read from the
+# catalogue): taken as the tail footprint's stiffened length.
+mouth_x = 21.0
+mouth_tol = 0.5
 insertion = 2.85
 
 [contacts]
 # Net names: the board's, as its buttons sheet names the switches' lines (board/hardware/main-board/buttons; spec §2).
-# Tail contacts (libs footprint numbering) to nets, per strip (spec §2). "" = no conductor.
-left = { "1" = "GND", "2" = "ACTION_BTN_N", "3" = "GND", "4" = "SARADC_VOLUP", "5" = "GND", "6" = "VOLDN_N", "7" = "GND", "8" = "", "9" = "GND" }
-right = { "1" = "GND", "2" = "PWRON_N", "3" = "GND", "4" = "", "5" = "GND", "6" = "", "7" = "GND", "8" = "", "9" = "GND" }
+# Tail contacts (libs footprint numbering) to nets, per strip (spec §2): GND on 1 to 6, joined by one bar past the
+# stubs (pcb/layout.py bars), the switch lines on 7 to 9. "" = no conductor.
+left = { "1" = "GND", "2" = "GND", "3" = "GND", "4" = "GND", "5" = "GND", "6" = "GND", "7" = "VOLDN_N", "8" = "SARADC_VOLUP", "9" = "ACTION_BTN_N" }
+right = { "1" = "GND", "2" = "GND", "3" = "GND", "4" = "GND", "5" = "GND", "6" = "GND", "7" = "", "8" = "", "9" = "PWRON_N" }
 
+# Each strip's switches, from its lower end up: the case data's switch_y_mm, in the same order (spec §1).
 [left]
-sign = -1                          # x < 0
-outline_x = [-29.85, -25.90]       # spec §7
-outline_y = [21.5, 39.5]
-tail_y = 30.3                      # OPEN (K1): within the strip's y span, clear of the nuts' keep-outs
+tail_y = 27.75                     # OPEN (K1): within the strip's y span, clear of the nuts' envelopes
 switches = [
-  { ref = "SW6904", key = "EVQP7A01P", net = "ACTION_BTN_N", y = 36.42, name = "Action" },
-  { ref = "SW6902", key = "EVQP7J01P", net = "SARADC_VOLUP", y = 30.3, name = "Vol+" },
-  { ref = "SW6903", key = "EVQP7J01P", net = "VOLDN_N", y = 24.2, name = "Vol-" },
+  { ref = "SW6903", key = "EVQP7J01P", net = "VOLDN_N", name = "Vol-" },
+  { ref = "SW6902", key = "EVQP7J01P", net = "SARADC_VOLUP", name = "Vol+" },
+  { ref = "SW6904", key = "EVQP7A01P", net = "ACTION_BTN_N", name = "Action" },
 ]
-locks = [27.25, 33.36]             # y of the lock nuts (spec §6)
-locator = []
 
 [right]
-sign = 1
-outline_x = [25.90, 29.85]
-outline_y = [25.8, 33.9]
-tail_y = 29.35                     # OPEN (K1): clear of the nut's keep-out and the locating slot
+tail_y = 33.4                      # OPEN (K1): the tail leaves above y 31.9, clear of the board's back parts (spec §7)
 switches = [
-  { ref = "SW6901", key = "EVQP7J01P", net = "PWRON_N", y = 29.5, name = "Main" },
+  { ref = "SW6901", key = "EVQP7J01P", net = "PWRON_N", name = "Main" },
 ]
-locks = [32.4]
-locator = [26.6]                   # y of the locating slot (spec §6)

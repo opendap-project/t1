@@ -1,6 +1,6 @@
 """A side-key strip's schematic (schematic engine plugin API 1): the tail that mates the board's FH35C-9S and the
 strip's switches, from ../strips.toml; the project's folder (left/ or right/) names the strip. Spec:
-board/docs/specs/side-key-flex.md §2. Run by `odw sch generate side-keys/hardware/side-key-flex/<side>/schematic.toml`.
+side-keys/docs/specs/side-key-flex.md §2. Run by `odw sch generate side-keys/hardware/side-key-flex/<side>/schematic.toml`.
 
 Nothing here is edited by hand afterwards: change the data and run it again."""
 
@@ -51,7 +51,7 @@ def build(proj, api):
     lo.layout_rows(root, [("Tail", [tail]), ("Switches", [keys])])
     lo.check_reading(root)
     proj.assign_paths()
-    lo.draw_root(root, ["1. The %s side-key strip (board/docs/specs/side-key-flex.md): one 2-layer" % side,
+    lo.draw_root(root, ["1. The %s side-key strip (side-keys/docs/specs/side-key-flex.md): one 2-layer" % side,
                         "   polyimide circuit, generated from strips.toml. The board's nets keep their names.",
                         "2. The pull-ups and the debounce are on the board (board schematic, buttons)."])
     api.render(proj)

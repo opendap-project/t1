@@ -1,5 +1,5 @@
 """The side-key strips' geometry, in plain Python: outline, parts, locks, stiffeners, the tail and its S-bend, for the
-left and the right strip, from ../strips.toml (spec: board/docs/specs/side-key-flex.md).
+left and the right strip, from ../strips.toml (spec: side-keys/docs/specs/side-key-flex.md).
 
 Frame: the T1 device frame (mm, x right, y up); page() gives KiCad's page frame, seen from +z: the strip's
 board-facing side (switches, nuts) is F, its rib face (the steel) is B. The tail leaves the strip's inner edge
@@ -19,8 +19,30 @@ SIDES = ("left", "right")
 
 
 def load(path=DATA):
+    """strips.toml with the strips' geometry merged in from the case's wall-band data (strips.toml `case`)."""
     with open(path, "rb") as fh:
-        return tomllib.load(fh)
+        d = tomllib.load(fh)
+    with open(os.path.normpath(os.path.join(os.path.dirname(path), d["case"])), "rb") as fh:
+        case = tomllib.load(fh)
+    st, land = case["strip"], case["land"]
+    c = d["common"]
+    c.update(switch_x=st["switch_x_mm"], lock_x=st["lock_x_mm"], lock_hole=land["lock_hole_mm"],
+             nut_envelope=land["nut_mm"], nut_to_land=land["hole_to_copper_mm"], hole_web=land["edge_web_mm"],
+             nut_to_edge=land["copper_to_edge_mm"], hole_to_copper=land["hole_to_copper_mm"],
+             land_pad=land["pad_mm"], land_at=land["pad_at_mm"], courtyard=land["courtyard_mm"])
+    for cs in st["side"]:
+        side = "left" if cs["side"] < 0 else "right"
+        s = d[side]
+        if len(s["switches"]) != len(cs["switch_y_mm"]):
+            raise SystemExit("strips.toml [%s] lists %d switches, the case data %d" % (
+                side, len(s["switches"]), len(cs["switch_y_mm"])))
+        s["sign"] = cs["side"]
+        s["outline_x"] = sorted(cs["side"] * v for v in cs["x_mm"])
+        s["outline_y"] = list(cs["y_mm"])
+        s["locks"] = list(cs["slot_y_mm"])
+        for w, y in zip(s["switches"], sorted(cs["switch_y_mm"])):
+            w["y"] = y
+    return d
 
 
 def page(x, y):
@@ -46,7 +68,6 @@ def tail(d, side):
             "pi_start": round(length - c["insertion"], 4), "width": 3.0}
 
 
-SWITCH_COURTYARD = (2.75, 1.7)    # the libs EVQ-P7 land's courtyard half sizes (its x, its y toward the knob)
 
 
 def steel_edge(d, side):
@@ -55,14 +76,14 @@ def steel_edge(d, side):
     c, s, t = d["common"], d[side], tail(d, side)
     y0, y1 = s["tail_y"] - t["width"] / 2, s["tail_y"] + t["width"] / 2
     need = []
+    cx, cy = c["courtyard"][0] / 2, c["courtyard"][1] / 2      # the land's courtyard (its x along the strip's y)
     for w in s["switches"]:
-        if w["y"] - SWITCH_COURTYARD[0] < y1 and w["y"] + SWITCH_COURTYARD[0] > y0:
-            need.append(c["switch_x"] - SWITCH_COURTYARD[1])
-    k = c["nut_keepout"] / 2
-    for ys, ry, rx in ((s["locks"], k, k), (s["locator"], c["locator_slot"][1] / 2, c["locator_slot"][0] / 2)):
-        for y in ys:
-            if y - ry < y1 and y + ry > y0:
-                need.append(c["lock_x"] - rx)
+        if w["y"] - cx < y1 and w["y"] + cx > y0:
+            need.append(c["switch_x"] - cy)
+    k = c["nut_envelope"] / 2
+    for y in s["locks"]:
+        if y - k < y1 and y + k > y0:
+            need.append(c["lock_x"] - k)
     return round(min(need), 4) if need else t["edge"]
 
 
@@ -73,50 +94,57 @@ def budget(d, side):
     c, t = d["common"], tail(d, side)
     m = c["bend_margin"]
     se = steel_edge(d, side)
-    have = (se - c["mouth_x"]) + c["insertion"] + (t["arc"] - t["run"]) - c["insertion"]   # PI covers the insertion
+    worst = round(c["mouth_x"] + c.get("mouth_tol", 0.0), 4)      # the mouth farthest out leaves the least tail
+    have = (se - worst) + (t["arc"] - t["run"])                    # developed, the PI covering the insertion
     need = t["arc"] + 2 * m
     mouth = se - (need - (t["arc"] - t["run"]))
     return [("the S-bend's run fits between the strip's edge and the mouth", t["slack"], 0.0, t["slack"] >= 0),
-            ("flat tail between the steel's edge and the PI's start (developed)", round(have, 4), round(need, 4),
-             have >= need - 1e-9),
-            ("largest connector mouth |x| that holds it (K1)", round(mouth, 4), c["mouth_x"], mouth >= c["mouth_x"])]
-
-
-LAND = {"x": 1.8, "y": 0.725, "w": 1.4, "h": 1.05}    # the libs EVQ-P7 lands (local: x along the body, y to the knob)
-HOLE_TO_COPPER = 0.3                                  # pcbway-flex "Hole to copper" (PROVISIONAL), the fab set's
+            ("flat tail between the steel's edge and the PI's start (developed, worst mouth)", round(have, 4),
+             round(need, 4), have >= need - 1e-9),
+            ("largest connector mouth |x| that holds it (K1)", round(mouth, 4), worst, mouth >= worst - 1e-9)]
 
 
 def lands(d, side):
     """The EVQ-P7 lands as device boxes (x0, y0, x1, y1): the land's x runs along device y once turned."""
     c, s = d["common"], d[side]
+    (px, py), (pw, ph) = c["land_at"], c["land_pad"]
     out = []
     for w in s["switches"]:
-        for lx in (-LAND["x"], LAND["x"]):
-            for ly in (-LAND["y"], LAND["y"]):
+        for lx in (-px, px):
+            for ly in (-py, py):
                 ax = c["switch_x"] - ly                     # local +y (the knob) toward the wall
-                x0, x1 = sorted((s["sign"] * (ax - LAND["h"] / 2), s["sign"] * (ax + LAND["h"] / 2)))
-                out.append((w["name"], (x0, w["y"] + lx - LAND["w"] / 2, x1, w["y"] + lx + LAND["w"] / 2)))
+                x0, x1 = sorted((s["sign"] * (ax - ph / 2), s["sign"] * (ax + ph / 2)))
+                out.append((w["name"], (x0, w["y"] + lx - pw / 2, x1, w["y"] + lx + pw / 2)))
     return out
 
 
+def _gap(a, b):
+    """Signed gap between two boxes (x0, y0, x1, y1): the distance apart, or minus the overlap."""
+    dx = max(a[0] - b[2], b[0] - a[2])
+    dy = max(a[1] - b[3], b[1] - a[3])
+    if dx > 0 and dy > 0:
+        return (dx * dx + dy * dy) ** 0.5
+    return max(dx, dy)
+
+
 def lock_clearance(d, side):
-    """Each lock hole and locating slot against the nearest switch land: rows (item, gap, limit, pass); a negative
+    """Each lock against the switch lands and the outline (spec §6): the hole (its box) and the nut's envelope to
+    the nearest land, the hole's web and the envelope's gap to the outline. Rows (item, gap, limit, pass); a negative
     gap is an overlap."""
-    c = d["common"]
-    holes = [("lock hole at y %s" % p[1], p, c["lock_hole"] / 2, c["lock_hole"] / 2) for p in locks(d, side)]
-    holes += [("locating slot at y %s" % p[1], p, c["locator_slot"][0] / 2, c["locator_slot"][1] / 2)
-              for p in locators(d, side)]
+    c, s = d["common"], d[side]
+    x0, x1 = s["outline_x"]
+    y0, y1 = s["outline_y"]
     rows = []
-    for item, (hx, hy), rx, ry in holes:
-        best = None
-        for name, (x0, y0, x1, y1) in lands(d, side):
-            dx = max(x0 - (hx + rx), (hx - rx) - x1)
-            dy = max(y0 - (hy + ry), (hy - ry) - y1)
-            gap = max(dx, dy) if (dx < 0 or dy < 0) and not (dx > 0 and dy > 0) else (dx * dx + dy * dy) ** 0.5
-            if best is None or gap < best[0]:
-                best = (gap, name)
-        rows.append(("%s to the %s switch's land" % (item, best[1]), round(best[0], 4), HOLE_TO_COPPER,
-                     best[0] >= HOLE_TO_COPPER - 1e-9))
+    for hx, hy in locks(d, side):
+        r, k = c["lock_hole"] / 2, c["nut_envelope"] / 2
+        hole, nut = (hx - r, hy - r, hx + r, hy + r), (hx - k, hy - k, hx + k, hy + k)
+        for what, box, limit in (("hole", hole, c["hole_to_copper"]), ("nut envelope", nut, c["nut_to_land"])):
+            gap, name = min((_gap(box, b), n) for n, b in lands(d, side))
+            rows.append(("lock at y %s: %s to the %s switch's land" % (hy, what, name), round(gap, 4), limit,
+                         gap >= limit - 1e-9))
+        for what, box, limit in (("hole web", hole, c["hole_web"]), ("nut envelope", nut, c["nut_to_edge"])):
+            gap = min(box[0] - x0, x1 - box[2], box[1] - y0, y1 - box[3])
+            rows.append(("lock at y %s: %s to the outline" % (hy, what), round(gap, 4), limit, gap >= limit - 1e-9))
     return rows
 
 
@@ -132,11 +160,6 @@ def switches(d, side):
 def locks(d, side):
     c, s = d["common"], d[side]
     return [(s["sign"] * c["lock_x"], y) for y in s["locks"]]
-
-
-def locators(d, side):
-    c, s = d["common"], d[side]
-    return [(s["sign"] * c["lock_x"], y) for y in s["locator"]]
 
 
 def outline(d, side):
@@ -164,10 +187,29 @@ def tail_part(d, side):
 # ---- the plan kicad_write.py draws ------------------------------------------------------------------------------
 TAIL_FP_LEN = 3.5       # the tail footprint's own outline, from its tip (libs fpctail: length)
 PI_LEN = 2.85           # its PI stiffener, from the tip (FFX-25)
-STUB_END = 3.0          # the hand-drawn stubs end here (footprint y), past the back row and the PI stiffener
+STUB_END = 2.75         # the hand-drawn stubs and bars end here (footprint y): past the back row, inside FFX_TAIL
+                        # (the PI stiffener's 2.85, the bar's half width 0.05 inside it), as the faceplate flex's
+EDGE_IN = 0.1           # an outermost line steps in by this at 45 degrees past STUB_END: 0.35 to the outline, the fab's
+                        # copper to outline (0.3) and a margin the router needs, outside FFX_TAIL (FFX-04's 0.15 ends);
+                        # 0.1 from its neighbour's trace (the fab's track to track, 0.0762)
 STUB_W = 0.1            # FFX-05: a front finger's trace between two back fingers
 PADS = {"1": (1.2, 0.475), "3": (0.6, 0.475), "5": (0.0, 0.475), "7": (-0.6, 0.475), "9": (-1.2, 0.475),
         "2": (0.9, 1.475), "4": (0.3, 1.475), "6": (-0.3, 1.475), "8": (-0.9, 1.475)}   # the libs tail's contacts
+
+
+def bars(contacts):
+    """(net, x_from, x_to) in tail-footprint x: each run of two or more stubs of one net that are neighbours in x
+    (contacts with no conductor between them do not break a run), joined at the stubs' ends."""
+    line = [(PADS[p][0], n) for p, n in contacts.items() if n and not n.startswith("unconnected-")]
+    out, run = [], []
+    for x, n in sorted(line, reverse=True) + [(None, None)]:
+        if run and n != run[-1][1]:
+            if len(run) > 1:
+                out.append((run[0][1], run[0][0], run[-1][0]))
+            run = []
+        if n is not None:
+            run.append((x, n))
+    return out
 
 
 def local(fp, x, y):
@@ -196,6 +238,48 @@ def _rect(x0, y0, x1, y1):
     return [page(x0, y0), page(x1, y0), page(x1, y1), page(x0, y1)]
 
 
+LANE_GAP = 0.25         # a switch line's lane centre to the signal lands' inner edge: half the trace and 0.2, the fab's SMD pad
+                        # to track (0.15) and a margin
+LANE_PITCH = 0.25       # lane to lane: a 0.1 trace and the router profile's 0.15 clearance
+TURN_IN = 0.1           # a line turns this far past the strip's inner edge: 0.35 from the tail's corner at 45 degrees
+TURN_STEP = 0.2         # each further line in one direction turns this much later, so the 45-degree runs keep apart
+
+
+def lines(d, side, ends):
+    """The switch lines from the tail's stub ends to the signal lands (device frame), drawn here: the router's edge
+    band leaves no room for them along the 3.0 mm tail. ends: {net: (x, y)} each line's stub end. A line runs along
+    the tail at its y, turns 45 degrees into its lane beside the signal lands past the strip's inner edge, and runs
+    along y to its switch's nearer signal land. Lines going the same way take lanes in order: the one nearest the
+    tail's edge in that direction turns first and takes the lane farthest from the lands. {net: [(x, y), ...]}."""
+    c, s = d["common"], d[side]
+    sign = s["sign"]
+    edge = min(abs(v) for v in s["outline_x"])                    # the strip's inner edge, where the tail joins
+    px = c["switch_x"] - c["land_at"][1]                          # the signal lands' centre |x| (pad "1", inner)
+    inner = px - c["land_pad"][1] / 2                             # their inner edge
+    goal = {}
+    for w in s["switches"]:
+        if w["net"] in ends:
+            ys = ends[w["net"]][1]
+            goal[w["net"]] = min((w["y"] - c["land_at"][0], w["y"] + c["land_at"][0]), key=lambda y: abs(y - ys))
+    out = {}
+    for up in (True, False):
+        group = sorted((n for n in goal if (goal[n] > ends[n][1]) == up), key=lambda n: ends[n][1], reverse=up)
+        for rank, n in enumerate(group):
+            xs, ys = ends[n]
+            yt = goal[n]
+            lane = inner - LANE_GAP - LANE_PITCH * (len(group) - 1 - rank)
+            turn = edge + TURN_IN + TURN_STEP * rank
+            run = min(lane - turn, abs(yt - ys))
+            dy = run if up else -run
+            pts = [(abs(xs), ys), (turn, ys), (turn + run, ys + dy)]
+            if abs(pts[-1][1] - yt) > 1e-9:
+                pts += [(lane, ys + dy), (lane, yt)] if run < lane - turn - 1e-9 else [(lane, yt)]
+            pts.append((px, yt))
+            clean = [pts[0]] + [q for a, q in zip(pts, pts[1:]) if abs(q[0] - a[0]) > 1e-9 or abs(q[1] - a[1]) > 1e-9]
+            out[n] = [(sign * x, y) for x, y in clean]
+    return out
+
+
 def plan(d, side, meta, notes, contacts):
     """The board kicad_write.py writes: outline and lock holes, parts, the tail's stubs, the L2 plane, rule areas,
     bend lines and stiffeners (page frame). `contacts` maps the tail's pads to their nets (the schematic's)."""
@@ -217,22 +301,24 @@ def plan(d, side, meta, notes, contacts):
     r = c["lock_hole"] / 2
     for p in locks(d, side):
         edges.append({"kind": "circle", "centre": page(*p), "radius": r})
-    sl, sw = c["locator_slot"]
-    for p in locators(d, side):                                # a slot along x: two arcs and two lines
-        hx, hw = sl / 2 - sw / 2, sw / 2
-        x0, x1 = p[0] - hx, p[0] + hx
-        edges += [_seg((x0, p[1] - hw), (x1, p[1] - hw)), _seg((x1, p[1] + hw), (x0, p[1] + hw)),
-                  {"kind": "arc", "start": page(x1, p[1] - hw), "mid": page(x1 + hw, p[1]), "end": page(x1, p[1] + hw)},
-                  {"kind": "arc", "start": page(x0, p[1] + hw), "mid": page(x0 - hw, p[1]), "end": page(x0, p[1] - hw)}]
     fps = [{"ref": w["ref"], "at": page(*w["at"]), "angle": w["angle"], "side": "F"} for w in switches(d, side)]
     fps.append({"ref": j["ref"], "at": page(*j["at"]), "angle": j["angle"], "side": "F"})
-    tracks = []
+    tracks, ends = [], {}
     for pad, net in sorted(contacts.items()):
         if not net or net.startswith("unconnected-"):
             continue
         x, y = PADS[pad]
+        pts = [(x, y), (x, STUB_END)]
+        if abs(x) >= max(abs(v[0]) for v in PADS.values()) - 1e-9 and not any(b[0] == net for b in bars(contacts)):
+            xi = x - math.copysign(EDGE_IN, x)
+            pts.append((xi, STUB_END + EDGE_IN))
+        tracks.append({"net": net, "layer": "F.Cu", "width_mm": STUB_W, "points": [page(*local(j, *q)) for q in pts]})
+        ends[net.lstrip("/")] = (net, local(j, *pts[-1]))
+    for n, pts in lines(d, side, {k: v[1] for k, v in ends.items()}).items():
+        tracks.append({"net": ends[n][0], "layer": "F.Cu", "width_mm": STUB_W, "points": [page(*q) for q in pts]})
+    for net, x0_, x1_ in bars(contacts):                          # a net's stubs with no other line between: one bar
         tracks.append({"net": net, "layer": "F.Cu", "width_mm": STUB_W,
-                       "points": [page(*local(j, x, y)), page(*local(j, x, STUB_END))]})
+                       "points": [page(*local(j, x0_, STUB_END)), page(*local(j, x1_, STUB_END))]})
     x0, x1 = s["outline_x"]
     y0, y1 = s["outline_y"]
     full = [page(*q) for q in poly]
@@ -241,24 +327,27 @@ def plan(d, side, meta, notes, contacts):
     bs, be, _ = bend_zone(d, side)
     hw = t["width"] / 2
     ty = s["tail_y"]
-    bend = _rect(sign * bs, ty - hw - 0.5, sign * be, ty + hw + 0.5)
-    areas = [{"name": "FFX_TAIL", "layers": "all", "keepout": [], "poly": ftail},
-             {"name": "BEND_TAIL", "layers": "all", "keepout": [], "poly": bend}]
+    mid = (bs + be) / 2                                        # the S-bend's two arcs, each its own bend (CRAFT-204):
+    arcs = [(bs, mid), (mid, be)]                              # static, installed once (S)
+    areas = [{"name": "FFX_TAIL", "layers": "all", "keepout": [], "poly": ftail}]
+    for i, (a0, a1) in enumerate(arcs, 1):
+        areas.append({"name": "BEND%d_R%g_A%g_S" % (i, c["bend_radius"], c["bend_angle"]), "layers": "all",
+                      "keepout": [], "poly": _rect(sign * a0, ty - hw - 0.5, sign * a1, ty + hw + 0.5)})
     for p in locks(d, side):                                   # OPEN: the nut's land (no part read, spec §6)
-        k = c["nut_keepout"] / 2
-        ring = [page(p[0] + k * math.cos(i * math.pi / 12), p[1] + k * math.sin(i * math.pi / 12)) for i in range(24)]
+        k = c["nut_envelope"] / 2
         areas.append({"name": "OPEN_NUT_LAND", "layers": "F.Cu", "keepout": ["tracks", "vias", "pads", "zonefills"],
-                      "poly": ring})
+                      "poly": _rect(p[0] - k, p[1] - k, p[0] + k, p[1] + k)})
     se = steel_edge(d, side)
     inner = x1 if sign < 0 else x0
     outer = x0 if sign < 0 else x1
     steel = [(outer, y0), (outer, y1), (inner, y1), (inner, ty + hw), (sign * se, ty + hw), (sign * se, ty - hw),
              (inner, ty - hw), (inner, y0)]
     stiff = [{"layer": "B.Stiffener.Steel", "poly": [page(*q) for q in steel]}]
-    bl = [(page(sign * bs, ty - hw), page(sign * bs, ty + hw)), (page(sign * be, ty - hw), page(sign * be, ty + hw))]
+    bl = [(page(sign * (a0 + a1) / 2, ty - hw), page(sign * (a0 + a1) / 2, ty + hw)) for a0, a1 in arcs]   # each arc's axis
     texts = []
     if meta:                          # CRAFT-20, on the back silk: the front is all switch lands (fab notes)
-        texts.append({"text": "${TITLE} ${REVISION}", "at": page(sign * 27.9, (y0 + y1) / 2), "layer": "B.SilkS",
+        ly = sum(s["locks"]) / len(s["locks"])              # between the two lock holes: name and revision on two
+        texts.append({"text": "${TITLE}\n${REVISION}", "at": page(sign * 27.9, ly), "layer": "B.SilkS",  # lines
                       "size": 1.0, "thickness": 0.15, "angle": 90})
     if notes:
         texts.append({"text": notes, "at": page(sign * 45.0, y1), "layer": "User.Comments", "size": 1.0,

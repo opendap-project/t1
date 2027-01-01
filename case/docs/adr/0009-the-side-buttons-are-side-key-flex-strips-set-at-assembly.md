@@ -3,7 +3,7 @@
 - **Status:** Accepted (2027-01-01).
 - **Amends:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) item 1 (the ledges' 1.0 mm margin at each button opening).
 - **Date:** 2027-01-01
-- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the [side-key-link study](../../studies/side-key-link/README.md) (the connection options and reaching the locks with the board in); the board's [side-key flex spec](../../../board/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
+- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the [side-key-link study](../../studies/side-key-link/README.md) (the connection options and reaching the locks with the board in); the board's [side-key flex spec](../../../side-keys/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Side keys
 
-The side-key strips of the OpenDAP T1: two flex strips, one per side edge, that carry the side buttons' switches (Action, Vol+ and Vol− on the left, Main on the right) and mate an FH35C-9S connector on the board's back. Specification: [`side-key-flex.md`](../board/docs/specs/side-key-flex.md).
+The side-key strips of the OpenDAP T1: two flex strips, one per side edge, that carry the side buttons' switches (Action, Vol+ and Vol− on the left, Main on the right) and mate an FH35C-9S connector on the board's back. Specification: [`side-key-flex.md`](docs/specs/side-key-flex.md).
 
 ## Layout
 

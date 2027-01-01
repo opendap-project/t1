@@ -4,7 +4,7 @@
 Run with Python 3.11 or later (KiCad 10 installed), from anywhere:
 
     python3 side-keys/hardware/side-key-flex/pcb/build.py [left|right]            # the boards, route data applied
-    python3 side-keys/hardware/side-key-flex/pcb/build.py [left|right] --route    # route them: route/<side>.json
+    python3 side-keys/hardware/side-key-flex/pcb/build.py [left|right] --route [--load-pause=HIGH:LOW]   # route/<side>.json
     python3 side-keys/hardware/side-key-flex/pcb/build.py [left|right] --check    # 0 when the committed boards are current
     python3 side-keys/hardware/side-key-flex/pcb/build.py [left|right] --drc      # and KiCad's DRC (composed rules)
     python3 side-keys/hardware/side-key-flex/pcb/build.py --budget                # the tail and lock budget, a matrix
@@ -227,7 +227,7 @@ def write(side, out=None, quiet=False):
     return plan
 
 
-def route(side, passes="100"):
+def route(side, passes="100", load_pause=None):
     """route/<side>.json: every line but the tail's stubs, which go in as protected wiring."""
     with tempfile.TemporaryDirectory() as tmp:
         plan = plan_and_netlist(side, tmp)
@@ -244,7 +244,8 @@ def route(side, passes="100"):
         with open(w_p, "w") as fh:
             json.dump(wiring, fh)
         r = subprocess.run(["nice", "-n", "10", sys.executable, route_py(), "run", board, prof_p, "--stage", "all",
-                            "--wiring", w_p, "--out", out, "--passes", passes], env=env.kicad_env())
+                            "--wiring", w_p, "--out", out, "--passes", passes]
+                           + (["--load-pause", load_pause] if load_pause else []), env=env.kicad_env())
         if r.returncode:
             return r.returncode
         r = subprocess.run([sys.executable, route_py(), "merge", route_data(side), out], env=env.kicad_env())
@@ -298,7 +299,8 @@ def main(argv):
             code |= check(side)
             continue
         if "--route" in argv:
-            code |= route(side)
+            lp = [a.split("=", 1)[1] for a in argv if a.startswith("--load-pause=")]
+            code |= route(side, load_pause=lp[0] if lp else None)
             if code:
                 return code
         write(side)

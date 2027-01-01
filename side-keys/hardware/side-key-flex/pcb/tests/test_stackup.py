@@ -1,4 +1,4 @@
-"""The strips' stack-up is the touch faceplate flex's, unchanged (board/docs/specs/side-key-flex.md §3)."""
+"""The strips' stack-up is the touch faceplate flex's, unchanged (side-keys/docs/specs/side-key-flex.md §3)."""
 
 import os
 import tomllib

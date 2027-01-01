@@ -1,0 +1,11 @@
+# Flying-probe access of each bare strip (FFX-34, FFX-35, as the touch faceplate flex's), checked by tools' odw pcb
+# probe. The bare strip's opens and shorts test probes every land (every_pad): the switch lands and the FH35C tail's
+# fingers, each over the stiffener on the opposite face (the steel, the tail's PI), none in the bend zone or its margin.
+schema = "opendap.probe/v1"
+sides = ["F", "B"]
+min_target_mm = 0.03
+min_target_source = "board ADR 0028: SPEA 4080 minimum pad 30 um; the fab's own figure is asked in the fab notes (UNVERIFIED)"
+targets = ["*"]
+every_pad = true
+stiffened = true
+bend_margin_mm = 1.0

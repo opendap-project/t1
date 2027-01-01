@@ -3,7 +3,7 @@
 # pcb/fab.py runs tools' odw pcb fab, which writes each package's <board>-fab-notes.md from this file, the board's
 # facts and ../stackup.toml, with the strip's title (titles); pcb/build.py also writes these notes on each board's
 # User.Comments layer (CRAFT-60, CRAFT-212). Each note cites the spec section or requirement it states
-# (board/docs/specs/side-key-flex.md, which reuses the touch faceplate flex's FFX rows). A note the fab has not
+# (side-keys/docs/specs/side-key-flex.md, which reuses the touch faceplate flex's FFX rows). A note the fab has not
 # confirmed names its question (`confirm`).
 
 version = 1
@@ -25,8 +25,8 @@ sources = "FFX-02, FFX-08, FFX-25"
 
 [[question]]
 id = "Q3"
-text = "The strip carries a 0.3 mm stainless steel stiffener on its back (the B.Stiffener.Steel layer), with 1.7 mm holes through flex and steel at each lock and a 2.6 x 1.7 mm slot on the right strip: can you cut those holes through both after bonding, and what registration do you hold between the steel and the outline? The steel is bonded with a reflow-capable adhesive before the switches are reflowed."
-sources = "spec §4, §6, FFX-28"
+text = "The strip carries a 0.3 mm stainless steel stiffener on its back (the B.Stiffener.Steel layer), with 1.7 mm holes through flex and steel at the two locks of each strip: can you cut those holes through both after bonding, and what registration do you hold between the steel and the outline? The steel is bonded with a reflow-capable adhesive before the switches are reflowed."
+sources = "spec §4, §6, §7, FFX-28"
 
 [[question]]
 id = "Q4"
@@ -40,28 +40,40 @@ sources = "spec §8 (test)"
 
 [[note]]
 section = "Board"
-text = "Flexible printed circuit, 2 layers, polyimide, {thickness_mm} mm nominal on base copper (stack-up D4). Outline per Edge.Cuts, with the lock holes and the locating slot; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
+text = "Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper. Outline per Edge.Cuts, with the two lock holes; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
+sources = "spec §2, §3, §7; stackup.toml"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Coverlay both sides: polyimide 12.5 um with 15 um adhesive (stack-up D4); open over the FH35C mating area and over each switch land, 0.10 mm per side."
+sources = "stackup.toml (the faceplate flex's v1); craft configuration coverlay_expansion_mm"
 confirm = "Q1"
 
 [[note]]
 section = "Finish"
 text = "ENIG on every exposed pad; the tail's fingers as the FH35C needs (gold over nickel)."
+sources = "spec §2; FFX-02, FFX-07"
 confirm = "Q2"
 
 [[note]]
 section = "Stiffeners"
-text = "Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, holes cut through with the flex; PI 50 um on the back of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the bend (FFX-28)."
+text = "Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, holes cut through with the flex, bonded with a reflow-capable adhesive; PI 50 um on the back of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the bend (FFX-28)."
+sources = "spec §2, §4, §6; FFX-25, FFX-28"
 confirm = "Q3"
 
 [[note]]
 section = "Status"
 text = "OPEN: the tail's length and position follow the board's FH35C-9S placement (K1), and the lock nut's land follows a nut part not chosen yet (spec §6): the OPEN_NUT_LAND areas mark where it goes. Not for fabrication until both are fixed."
+sources = "spec §6, §7 (K1)"
 
 [[note]]
 section = "Assembly"
 text = "Switches (EVQ-P7) and lock nuts reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E)."
+sources = "ANCTB21E; spec §8"
 
 [[note]]
 section = "Test"
 text = "Bare-strip flying-probe net test against the netlist in the package (IPC-D-356 and IPC-2581); after assembly, continuity and switch actuation through the FH35C."
+sources = "spec §8 (test); FFX-34, FFX-35"
 confirm = "Q5"

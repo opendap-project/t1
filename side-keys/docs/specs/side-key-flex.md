@@ -48,15 +48,14 @@ Every value is Hirose's unless stated; the rules are the faceplate flex's.
 | Stiffener | PI 50 µm on the back of the mating area, 2.85 ± 0.3 mm from the tip, coverlay overlap ≥ 0.5 mm | FFX-06, FFX-25 |
 | Mating cycles | 10 (a service operation) | FFX-09 |
 
-**Contacts.** Each switch line is on a contact with a ground contact on its row either side. Switch lines carry a logic level at a few mA (the EVQ-P7 is rated 10 µA at 2 V to 50 mA at 12 V DC; ANCTB21E p. 1), far below the contact's 0.2 A.
+**Contacts.** The ground contacts are together, 1 to 6, and the switch lines are together, 7 to 9. The FH35C-9S alternates its rows across the tail's width (contact 1 at one edge, 9 at the other), so a switch line between two ground contacts would leave every ground finger boxed in on L1. FFX-08 keeps vias off the mating area, and the 3.0 mm tail has no room for them beside the lines. Side by side, the six ground stubs join in one L1 bar past the stubs and reach the L2 plane through vias. Switch lines carry a logic level at a few mA (the EVQ-P7 is rated 10 µA at 2 V to 50 mA at 12 V DC; ANCTB21E p. 1), far below the contact's 0.2 A, so they need no guard contacts.
 
 | Contact (libs footprint numbering, as FFX's F1) | Left strip | Right strip |
 |---|---|---|
-| 1, 3, 5, 7, 9 | GND | GND |
-| 2 | Action (SW6904) | Main (SW6901) |
-| 4 | Vol+ (SW6902) | not connected |
-| 6 | Vol− (SW6903) | not connected |
-| 8 | not connected | not connected |
+| 1 to 6 | GND | GND |
+| 7 | Vol− (SW6903) | not connected |
+| 8 | Vol+ (SW6902) | not connected |
+| 9 | Action (SW6904) | Main (SW6901) |
 
 The board's nets keep their schematic names. Both sides use the same FH35C-9S footprint and contact map. The strips are not swappable: they differ in outline and length (§7), and each tail reaches only its own side's connector.
 
@@ -127,7 +126,7 @@ The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left a
 | K1 | Board (router) | Remove SW6901 to SW6904 and their lands. Place two FH35C-9S-0.3SHW on the back, mouth toward the wall, mouth line at \|x\| 21.0 ± 0.5 within each strip's y span (§4: FFX-28 needs \|x\| ≤ 21.8 on the left, ≤ 21.6 on the right); the tail's y clear of the back parts over its rise (on the right, U1201, C1206 and D4101 span y 22.1 to 31.7); the switch nets to contacts per §2; the tail's insertion and actuator access clear of back parts, reached on the bench with the board out of the case. After the DDR commit C |
 | K2 | Case (core rebuild) | The strips' rib faces at z 1.742, the four lock slots with the rib 1.5 mm deep under each, the caps' openings, counterbores and inward stops (side-buttons study), and the ledges cut against the strips instead of the switch reliefs |
 | K3 | Fab DFM review | As the faceplate flex's F6, for this outline |
-| K4 | Board | The KiCad project of the strips, generated with the faceplate flex's toolchain, once K1 fixes the connector's position |
+| K4 | Side keys | The KiCad projects of the strips (`side-keys/hardware/side-key-flex/`), generated with the faceplate flex's toolchain; the tail's position and length follow K1 |
 
 ## 10. Sources
 

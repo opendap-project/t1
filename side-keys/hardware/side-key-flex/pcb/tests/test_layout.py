@@ -1,4 +1,4 @@
-"""layout.py against the side-key flex spec (board/docs/specs/side-key-flex.md §2, §5 to §7)."""
+"""layout.py against the side-key flex spec (side-keys/docs/specs/side-key-flex.md §2, §5 to §7)."""
 
 import math
 import os
@@ -35,7 +35,7 @@ class Strips(unittest.TestCase):
 
     def test_lengths_differ_so_the_strips_cannot_swap(self):
         spans = [D[s]["outline_y"][1] - D[s]["outline_y"][0] for s in L.SIDES]
-        self.assertEqual([round(v, 2) for v in spans], [18.0, 8.1])        # spec §7
+        self.assertEqual([round(v, 2) for v in spans], [24.02, 16.6])       # spec §7 (wall-band inputs)
 
     def test_switches_face_the_wall(self):
         for side in L.SIDES:
@@ -63,10 +63,6 @@ class Strips(unittest.TestCase):
                 D["common"])[1 - 1]), places=3)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Locks(unittest.TestCase):
     def test_lands_sit_at_the_libs_land_positions(self):
         boxes = [b for n, b in L.lands(D, "right")]
@@ -76,14 +72,69 @@ class Locks(unittest.TestCase):
         xs = sorted({(round(b[0], 3), round(b[2], 3)) for b in boxes})
         self.assertEqual(xs, [(26.85, 27.9), (28.3, 29.35)])
 
-    def test_a_hole_in_a_land_row_gap_is_measured_as_an_overlap(self):
-        rows = L.lock_clearance(D, "left")
-        self.assertTrue(all(r[1] < 0 for r in rows))          # spec §6 v0: every lock overlaps a land
+    def test_every_lock_clears_the_lands_and_the_outline(self):
+        for side in L.SIDES:
+            for item, value, limit, good in L.lock_clearance(D, side):
+                self.assertTrue(good, "%s %s: %s < %s" % (side, item, value, limit))
 
-    def test_a_hole_past_the_end_switch_passes(self):
+    def test_a_nut_between_land_rows_is_measured_as_an_overlap(self):
         import copy
         d = copy.deepcopy(D)
-        d["left"]["locks"] = [36.42 + 2.5 + 0.3 + 0.85]
-        (row,) = L.lock_clearance(d, "left")
-        self.assertAlmostEqual(row[1], 0.3, places=6)
-        self.assertTrue(row[3])
+        d["left"]["locks"] = [(27.75 + 33.87) / 2]
+        worst = min(r[1] for r in L.lock_clearance(d, "left"))
+        self.assertLess(worst, 0)
+
+    def test_the_nut_envelope_keeps_its_gap_to_the_end_switch(self):
+        # spec §6: the nut's centre 4.1 past the end switch's axis = 2.5 to the land's end + 0.3 + 1.3
+        rows = [r for r in L.lock_clearance(D, "left") if "nut" in r[0] and "land" in r[0]]
+        self.assertTrue(rows)
+        self.assertAlmostEqual(min(r[1] for r in rows), 0.3, places=2)
+
+
+class Bars(unittest.TestCase):
+    def test_a_run_of_one_net_is_joined_and_a_signal_breaks_it(self):
+        m = {"1": "GND", "2": "GND", "3": "GND", "4": "GND", "5": "GND", "6": "GND", "7": "A", "8": "", "9": "B"}
+        self.assertEqual(L.bars(m), [("GND", 1.2, -0.3)])
+        m = {"1": "GND", "2": "S", "3": "GND", "4": "", "5": "GND", "6": "T", "7": "GND", "8": "", "9": "GND"}
+        self.assertEqual(L.bars(m), [("GND", 0.6, 0.0), ("GND", -0.6, -1.2)])
+
+
+class Lines(unittest.TestCase):
+    def _ends(self, side, nets):
+        j = L.tail_part(D, side)
+        return {n: L.local(j, x - math.copysign(L.EDGE_IN, x) if abs(x) > 1.1 else x,
+                           L.STUB_END + (L.EDGE_IN if abs(x) > 1.1 else 0)) for n, (x, _) in
+                ((n, L.PADS[p]) for p, n in nets.items())}
+
+    def test_each_line_ends_on_its_switch_s_signal_land_and_keeps_off_the_edge(self):
+        for side, nets in (("left", {"7": "VOLDN_N", "8": "SARADC_VOLUP", "9": "ACTION_BTN_N"}),
+                           ("right", {"9": "PWRON_N"})):
+            c, s = D["common"], D[side]
+            got = L.lines(D, side, self._ends(side, nets))
+            self.assertEqual(set(got), set(nets.values()))
+            edge = min(abs(v) for v in s["outline_x"])
+            for w in s["switches"]:
+                x, y = got[w["net"]][-1]
+                self.assertAlmostEqual(abs(x), c["switch_x"] - c["land_at"][1])
+                self.assertAlmostEqual(min(abs(y - w["y"] - c["land_at"][0]), abs(y - w["y"] + c["land_at"][0])), 0)
+                for x, y in got[w["net"]][2:]:
+                    self.assertGreaterEqual(abs(x), edge + L.TURN_IN - 1e-9)
+
+
+class Mouth(unittest.TestCase):
+    def test_the_mouth_is_the_spec_s(self):
+        import re
+        spec = os.path.join(HERE, "..", "..", "..", "..", "docs", "specs", "side-key-flex.md")
+        with open(spec, encoding="utf-8") as fh:
+            row = [ln for ln in fh if ln.startswith("| Connector on the board's back")][0]
+        found = {(float(a), float(b)) for a, b in re.findall(r"x \u2212?(\d+\.\d+) \u00b1 (\d+\.\d+)", row)}
+        self.assertEqual(found, {(D["common"]["mouth_x"], D["common"]["mouth_tol"])})     # spec §7, both strips
+
+    def test_budget_takes_the_worst_mouth(self):
+        rows = {r[0]: r for r in L.budget(D, "left")}
+        mouth = [r for k, r in rows.items() if k.startswith("largest")][0]
+        self.assertEqual(mouth[2], 21.5)                                    # 21.0 + 0.5 (spec §7)
+
+
+if __name__ == "__main__":
+    unittest.main()

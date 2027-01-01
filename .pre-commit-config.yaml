@@ -312,13 +312,19 @@ repos:
         entry: sh -c 'odw sch generate side-keys/hardware/side-key-flex/left/schematic.toml --check && odw sch generate side-keys/hardware/side-key-flex/right/schematic.toml --check'
         language: system
         pass_filenames: false
-        files: ^side-keys/(component\.toml$|hardware/)
+        files: ^(side-keys/(component\.toml$|hardware/)|case/studies/wall-band/inputs\.toml$)
       - id: side-key-flex-tests
         name: Side-key strips' tests (layout, budget, stack-up)
         entry: python3 -m unittest discover -s side-keys/hardware/side-key-flex/pcb/tests
         language: system
         pass_filenames: false
-        files: ^(side-keys/hardware/side-key-flex/|faceplates/touch/hardware/faceplate-flex/stackup\.toml$)
+        files: ^(side-keys/(hardware/side-key-flex/|docs/specs/side-key-flex\.md$)|faceplates/touch/hardware/faceplate-flex/stackup\.toml$|case/studies/wall-band/inputs\.toml$)
+      - id: side-key-flex-board-current
+        name: Side-key strips' boards current (pcb/build.py --check, left and right, KiCad's Python)
+        entry: python3 side-keys/hardware/side-key-flex/pcb/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(side-keys/(component\.toml$|hardware/)|case/studies/wall-band/inputs\.toml$)
       - id: faceplate-flex-schematic-current
         name: Touch faceplate flex schematic current (odw sch generate --check)
         entry: odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml --check
@@ -486,10 +492,10 @@ repos:
         files: ^board/studies/rf/(antenna-placement|antenna-metal)/
       - id: changelog-current
         name: component CHANGELOGs current (odw docs changelog --check)
-        entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette --check
+        entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette side-keys --check
         language: system
         pass_filenames: false
-        files: ^(board|case|product|faceplates/(touch|classic|cassette))/(docs/(adr|specs)/|CHANGELOG\.md$)
+        files: ^(board|case|product|side-keys|faceplates/(touch|classic|cassette))/(docs/(adr|specs)/|CHANGELOG\.md$)
       - id: verification-current
         name: verification, evaluation, compliance and bring-up records rendered (odw verify render --check)
         entry: sh -c 'for m in board/verification/matrix.toml product/verification/matrix.toml faceplates/touch/verification/matrix.toml product/integration/evaluation.toml product/compliance/matrix.toml board/bringup/checklist.toml; do odw verify render "$m" --check || exit 1; done'

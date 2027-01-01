@@ -31,8 +31,8 @@ Pass: the first resonance, and its value with the varied segment ±its vary_mm, 
 
 | Path | Tubes (length, r) | Length (mm) | First resonance (Hz) | Varied ± (Hz) | Rise at 4000 Hz (dB, bound) | Rise at 8000 Hz (dB, bound) | Verdict |
 |---|---|---|---|---|---|---|---|
-| (b) mic at x -3.7, a 3.7 mm side duct to an opening at x 0 | 0.9 / 0.6, 3.17 / 0.6, 3.7 / 0.4, 1.09 / 0.5 | 8.86 | 10534 | 10057 to 11027 (±0.55 mm) | +1.8 | +9.3 | **pass** |
-| (c) mic at x 0, straight under the opening | 0.9 / 0.6, 3.17 / 0.6, 1.09 / 0.5 | 5.16 | 16596 | 15022 to 18524 (±0.55 mm) | +0.7 | +2.9 | **pass** |
+| (b) mic at x -3.7, a 3.7 mm side duct to an opening at x 0 | 0.9 / 0.6, 3.17 / 0.6, 3.7 / 0.4, 1.465 / 0.5 | 9.23 | 9947 | 9535 to 10377 (±0.55 mm) | +2.0 | +11.0 | **pass** |
+| (c) mic at x 0, straight under the opening | 0.9 / 0.6, 3.17 / 0.6, 1.465 / 0.5 | 5.54 | 15725 | 14312 to 17409 (±0.55 mm) | +0.8 | +3.3 | **pass** |
 
 - (b) mic at x -3.7, a 3.7 mm side duct to an opening at x 0: lens hole, frame bore, a side duct in the frame's underside, gasket. The best of the (b) cross-sections: a wider duct or a narrower opening lowers the resonance.
 - (c) mic at x 0, straight under the opening: lens hole at (0, -42.4) (case/frame/frame.toml [lens.port]), frame bore, gasket on the microphone's top port; vary: the frame's bore +-0.55 mm.

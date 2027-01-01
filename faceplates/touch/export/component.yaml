@@ -13,6 +13,8 @@ files:
     domain: electronics
   - path: t1-touch-faceplate.step.json
     domain: electronics
+  - path: t1-touch-faceplate-flex-placed.step
+    domain: mechanics
   - path: t1-touch-faceplate-frame.step
     domain: mechanics
   - path: t1-touch-faceplate-display-envelope.step

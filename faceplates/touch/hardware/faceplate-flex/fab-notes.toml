@@ -85,7 +85,7 @@ confirm = "Q2"
 
 [[note]]
 section = "Stiffeners"
-text = "FR-4 0.2 mm on the L2 face over the whole foot and head (layer B.Stiffener.FR4), flush with the outline and cut with it,  Bonded with a reflow-capable adhesive. The FR-4 under both FH12 carries their mating force."
+text = "Stainless steel 0.1 mm on the L2 face over the whole foot (layer B.Stiffener.Steel), FR-4 0.2 mm on the L2 face over the head (layer B.Stiffener.FR4), notched back from the head's south edge at x 4.3 to 7.6 (0.2 mm) and x -1.8 to 1.1 (0.06 mm); both flush with the outline elsewhere and cut with it. Bonded with a reflow-capable, non-conductive adhesive; the steel is not grounded. The steel under both FH12 carries their mating force."
 sources = "FFX-26, FFX-27, FFX-28"
 confirm = "Q4"
 

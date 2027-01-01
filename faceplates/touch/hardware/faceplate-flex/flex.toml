@@ -85,6 +85,10 @@ neck = { y_widen = -35.85, x1 = 19.0, shoulder_drop = 0.0, y_band = -39.4 }
 foot = [-29.85, -46.1, 19.0, -40.0]      # x0, y0, x1, y1
 arm = [-29.85, -40.0, -28.15, 43.67]     # x1: H3 (-26.05) - 1.9 - 0.2; y1: H1 (41.57) + anchor_radius
 head = [-29.85, 43.3, 16.5, 46.1]
+# The head's FR-4 stiffener steps back from the head's south edge over the board's tall parts just south of it
+# (pcb/zbudget.py, the board outline grown 0.2): [x0, x1, depth]. C1001 (0603, 0.9 max) ends 0.155 south of the edge
+# and R1004 (WSL1206, 0.89 max) 0.045; U401's courtyard (to y 43.45) keeps the stiffener above 43.45 over C1001.
+head_stiffener_notches = [[-1.8, 1.1, 0.06], [4.3, 7.6, 0.2]]
 head_step_x = -22.8                      # the head's bottom edge steps from arm[3] down to head[1], ending here
 head_step_deg = 20                      # the step's slope: its fillets (inner and outer radius) fit its 0.37 mm drop
 bend_centre = [-26.05, 41.57]            # H1 (interface anchors)
@@ -124,62 +128,76 @@ U401 = [0.0, 44.7, 0, "F"]       # VEML6030, centred above the display
 C401 = [-2.3, 44.5, 90, "F"]
 D401 = [12.0, 44.7, 180, "F"]    # RGB status LED, right of centre
 
-# The component area's level (spec §9 item 3; interface §8, amended 2027-01-01). The foot lies at the seat: the flex
-# in the frame's channel, taped to its ceiling, its parts on L1 in the frame's pockets, nothing on L2. Its FR-4
-# stiffener hangs below the seat, into the board-to-seat gap over the board's front parts: pcb/zbudget.py stacks the
-# tolerances from the board's front face to the stiffener's underside and checks every board part under the stiffener
-# (board/export/t1-main-board.facts.json) against the heights below; a part whose MPN is not listed fails.
+# The flex's levels (spec §9 item 3; interface §8, amended 2027-01-01; touch ADR 0005). The display module's back
+# rests on the sleeves' tops, the seat (case/frame/frame.toml [z]), and covers the neck and the foot's top edge, so
+# the foot and the neck lie in the board-to-seat gap under it: L1 0.16 under the seat, taped to a face of the frame,
+# their parts on L1 rising into the frame's pockets, a 0.1 mm stainless stiffener under the foot, nothing on L2. The
+# arm and the head stay at the seat, in the frame's channel; the arm rises between them, outside the display. The
+# tail is the tail (interface §8). pcb/zbudget.py stacks the tolerances from the board's front face to the
+# stiffener's underside for each region and checks every board part under the region (board facts) against the
+# heights below by MPN: it fails on a part taller than the region's cap, on a negative worst case, on an unlisted
+# MPN, and when the flex's L1 reaches the display's back.
 [z]
 board_front = "interfaces/faceplate/interface.toml anchors z_mm[0]"
 seat = "interfaces/faceplate/interface.toml anchors z_mm[1]"
 front_zone_mm = 6.8           # interface §8, PCB-Z-04, UNVERIFIED until the faceplate mechanics
 margin_mm = 0.2               # design choice: each side's clearance, as envelope_clearance
 l1_tallest = { refs = ["J301", "J302"], height_mm = 2.0, cite = "libs FH12-20S-0.5SH and FH12-6S-0.5SH records: height 2 (FH12 cat. p. 4, note 5); the other L1 parts are lower (their models in the export STEP)" }
-# Board bow: no figure exists for the board's bow under the foot, so it is not budgeted; the prototype measures it.
+# Board bow: no figure exists for the board's bow under the flex, so it is not budgeted; the prototype measures it.
 board_bow = "not budgeted: no local figure exists; the prototype measures it"
-# The fallback if the fab's tolerances take the margin: a 0.1 mm stainless stiffener, then a height keep-out on the
-# board under the foot (team decision, 2027-01-01).
-fallback = "a 0.1 mm stainless stiffener; then a board height keep-out under the foot"
 # The board's parts stand on their solder joints
 solder = { mm = 0.025, tol_mm = 0.025, source = "UNVERIFIED: the joint's standoff, 0 to 0.05 mm" }
+# The outline grown by this to find the parts under a region: the outline's tolerance and the flex's placement
+grow_mm = 0.2
 
-# From the board's front face up to the stiffener's underside, in order; nominal and +/- tolerance (mm).
-[[z.stack]]
-name = "sleeve: the seat over the board's front face"
-mm = 1.3
-tol_mm = 0.05
-source = "hardware/anchor-stack.toml [sleeve] z_mm; a turned sleeve's length, ISO 2768-f (studies/anchor-joint inputs.toml)"
-[[z.stack]]
-name = "frame: the channel's ceiling over the seat"
-mm = 0.268
-tol_mm = 0.1
-source = "hardware/anchor-stack.toml layers (0.05 + 0.168 + 0.05); the frame's general class ISO 2768-m (case/frame/drawing.toml)"
-[[z.stack]]
-name = "tape, the flex to the channel's ceiling"
-mm = -0.05
-tol_mm = 0.01
-source = "hardware/anchor-stack.toml; the tolerance UNVERIFIED until the tape's data sheet"
-[[z.stack]]
-name = "flex"
-mm = -0.168
-tol_mm = 0.03
-source = "stackup.toml [thickness] tolerance_mm"
-[[z.stack]]
-name = "stiffener adhesive"
-mm = -0.0375
-tol_mm = 0.0125
-source = "UNVERIFIED: 0.025 to 0.05 mm, the fab's stiffener adhesive not published"
-[[z.stack]]
-name = "FR-4 stiffener"
-mm = -0.2
-tol_mm = 0.02
-source = "flex spec §6 (FFX-26: 0.2 mm); the tolerance UNVERIFIED, taken as 10 %"
+# The regions, each with its stack from the board's front face up to its underside (nominal and +/- tolerance, mm).
+# gap: the foot and the neck, the flex's outline south of the tail's end (the tail's stiffener, 3.5 mm from its tip),
+# with the arm's first stretch up to arm_y_max. cap_mm: every board part under it is at most this tall (the board's keep-out, sent to
+# the main board with the polygon). display_clear: the flex's L1 under the display's back (the seat) at the worst case.
+[z.gap]
+# The arm rises from the gap's level to the seat's (the head stack's) over an S-bend of two arcs at the flex's bend
+# radius, from y_start north (pcb/zbudget.py levels(): 1.56 mm for the 0.378 rise); the gap region keeps the arm to
+# arm_y_max, past the rise's end, and pcb/placed.py lifts the arm north of the rise's end and the head.
+rise = { y_start = -40.0, radius_mm = 1.7, source = "spec §7 FFX-30: bend radius 1.7 mm wanted" }
+arm_y_max = -36.0
+cap_mm = 0.55
+exempt = { J5301 = "the tail's own connector (interface §8): the tail mates it, the region starts at the tail's end" }
+display_clear_min_mm = 0.0
+stack = [
+  { name = "sleeve: the seat over the board's front face", mm = 1.3, tol_mm = 0.05, source = "hardware/anchor-stack.toml [sleeve] z_mm; a turned sleeve's length, ISO 2768-f (studies/anchor-joint inputs.toml)" },
+  { name = "frame: the face the flex is taped to, under the seat", mm = -0.11, tol_mm = 0.1, source = "design choice (touch ADR 0005): L1 0.16 under the seat, less the tape; the frame's general class ISO 2768-m (case/frame/drawing.toml)" },
+  { name = "tape, the flex to that face", mm = -0.05, tol_mm = 0.01, source = "hardware/anchor-stack.toml; the tolerance UNVERIFIED until the tape's data sheet" },
+  { name = "flex", mm = -0.168, tol_mm = 0.03, source = "stackup.toml [thickness] tolerance_mm" },
+  { name = "stiffener adhesive", mm = -0.0375, tol_mm = 0.0125, source = "UNVERIFIED: 0.025 to 0.05 mm, the fab's stiffener adhesive not published" },
+  { name = "stainless stiffener", mm = -0.1, tol_mm = 0.01, source = "the fab's stainless stiffeners 0.1 to 0.5 mm (libs kicad/design-rules/pcbway-flex README, P13); the tolerance UNVERIFIED, taken as 10 %" },
+]
+# The rows from the seat to the flex's L1, for the display check (the display's back is the seat)
+to_l1 = 3
 
-# The board's parts under the stiffener: each package's height by MPN (max, and min when published).
+# head: the head's FR-4 stiffener, at the seat in the frame's channel (as before 2027-01-01)
+[z.head]
+y_min = "pcb.head[1]"
+stack = [
+  { name = "sleeve: the seat over the board's front face", mm = 1.3, tol_mm = 0.05, source = "hardware/anchor-stack.toml [sleeve] z_mm; ISO 2768-f" },
+  { name = "frame: the channel's ceiling over the seat", mm = 0.268, tol_mm = 0.1, source = "hardware/anchor-stack.toml layers (0.05 + 0.168 + 0.05); ISO 2768-m (case/frame/drawing.toml)" },
+  { name = "tape", mm = -0.05, tol_mm = 0.01, source = "hardware/anchor-stack.toml; the tolerance UNVERIFIED" },
+  { name = "flex", mm = -0.168, tol_mm = 0.03, source = "stackup.toml [thickness] tolerance_mm" },
+  { name = "stiffener adhesive", mm = -0.0375, tol_mm = 0.0125, source = "UNVERIFIED: 0.025 to 0.05 mm" },
+  { name = "FR-4 stiffener", mm = -0.2, tol_mm = 0.02, source = "flex spec §6 (FFX-26: 0.2 mm); the tolerance UNVERIFIED, taken as 10 %" },
+]
+
+# The board's parts under the regions: each package's height by MPN (max, and min when published). A part with no
+# MPN (a DNP site) takes the height the board facts give it.
 [z.heights]
 "MAX98357AETE+T" = { min_mm = 0.70, max_mm = 0.80, source = "Maxim package outline 21-0136 (T1633-4): A 0.70 to 0.80" }
 "TVS2200DRVR" = { min_mm = 0.70, max_mm = 0.80, source = "TI DRV0006A (WSON-6): 0.7 to 0.8" }
-"TPD4E05U06DQAR" = { max_mm = 0.55, source = "TI DQA0010A (USON-10): 0.55 max" }
+"TPS61160DRVR" = { max_mm = 0.80, source = "TI TPS61160 data sheet, package DRV0006A: WSON, 0.8 mm max height" }
+"GRM188R6YA475KE15D" = { min_mm = 0.70, max_mm = 0.90, source = "Murata GRM188, thickness code 8: 0.8 +/- 0.1; UNVERIFIED, the data sheet not read here" }
+"TPD4E05U06DQAR" = { max_mm = 0.55, source = "TI TPD4E05U06 data sheet, DQA0010A: USON, 0.55 mm max height" }
+"TPD1E10B06DPYR" = { max_mm = 0.45, source = "TI TPD1E10B06 data sheet, DPY0002A: X1SON, 0.45 mm max height" }
+"GRM155R61A224KE19D" = { min_mm = 0.45, max_mm = 0.55, source = "Murata GRM155, thickness code 5: 0.5 +/- 0.05; UNVERIFIED, the data sheet not read here" }
+"GRM188Z71C475KE21D" = { min_mm = 0.70, max_mm = 0.90, source = "Murata GRM188, thickness code 8: 0.8 +/- 0.1; UNVERIFIED, the data sheet not read here" }
+"GRM155C71A105KE11D" = { min_mm = 0.45, max_mm = 0.55, source = "Murata GRM155, thickness code 5: 0.5 +/- 0.05; UNVERIFIED, the data sheet not read here" }
 "RC0402FR-072R2L" = { min_mm = 0.30, max_mm = 0.40, source = "Yageo RC_L series: 0402 height 0.35 +/- 0.05; UNVERIFIED, not in a libs record" }
 "RC0402FR-0710KL" = { min_mm = 0.30, max_mm = 0.40, source = "Yageo RC_L series: 0402 height 0.35 +/- 0.05; UNVERIFIED, not in a libs record" }
 "RC0402FR-0715KL" = { min_mm = 0.30, max_mm = 0.40, source = "Yageo RC_L series: 0402 height 0.35 +/- 0.05; UNVERIFIED, not in a libs record" }

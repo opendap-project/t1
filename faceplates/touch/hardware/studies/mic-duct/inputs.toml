@@ -50,22 +50,22 @@ chosen = "(c)"               # faceplate ADR: the straight path, the microphone 
 # row moves by +-vary_mm (the frame's depth, not yet fixed).
 # Heights (CASE-012 z, mm): the lens's front 12.5 and back 11.6 (product/records/envelope.toml: lens, OCA and edge
 # adhesive 0.9 over the display's front face 11.6); the frame's bore from 11.6 down to the foot pocket's ceiling 8.43
-# (case/frame/frame.toml pockets, measured on the flex export); the microphone's top 7.34 (the flex's L1 face 6.318:
-# hardware/anchor-stack.toml, seat 6.1 + 0.05 + 0.168; solder 0.025; MP34DT06J 1.00 nominal, DS12698 Table 9); the
-# gasket fills 7.34 to 8.43. Radii: the lens's hole 0.6 (case/frame/frame.toml [lens.port], 1.2 diameter), the
+# (case/frame/frame.toml pockets, measured on the flex export); the microphone's top 6.965 (the foot in the
+# board-to-seat gap, its L1 face 5.94: flex.toml [z.gap], seat 6.1 - 0.11 - 0.05, touch ADR 0005; solder 0.025;
+# MP34DT06J 1.00 nominal, DS12698 Table 9); the gasket fills 6.965 to 8.43, 1.465 mm. Radii: the lens's hole 0.6 (case/frame/frame.toml [lens.port], 1.2 diameter), the
 # frame's bore the same (design choice, UNVERIFIED until the frame's bore is drawn), the gasket's bore 0.5. The
 # acoustic mesh under the lens is not modelled: the model is lossless, and a mesh adds resistance, which damps the
 # resonance and does not move it up.
 [[path]]
 name = "(b) mic at x -3.7, a 3.7 mm side duct to an opening at x 0"
-segments = [[0.9, 0.6], [3.17, 0.6], [3.7, 0.4], [1.09, 0.5]]
+segments = [[0.9, 0.6], [3.17, 0.6], [3.7, 0.4], [1.465, 0.5]]
 vary = 1
 vary_mm = 0.55
 note = "lens hole, frame bore, a side duct in the frame's underside, gasket. The best of the (b) cross-sections: a wider duct or a narrower opening lowers the resonance"
 
 [[path]]
 name = "(c) mic at x 0, straight under the opening"
-segments = [[0.9, 0.6], [3.17, 0.6], [1.09, 0.5]]
+segments = [[0.9, 0.6], [3.17, 0.6], [1.465, 0.5]]
 vary = 1
 vary_mm = 0.55
 note = "lens hole at (0, -42.4) (case/frame/frame.toml [lens.port]), frame bore, gasket on the microphone's top port; vary: the frame's bore +-0.55 mm"

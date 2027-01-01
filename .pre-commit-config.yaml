@@ -396,7 +396,7 @@ repos:
         entry: sh -c 'python3 faceplates/touch/hardware/faceplate-flex/pcb/export.py --check && odw component validate faceplates/touch/export'
         language: system
         pass_filenames: false
-        files: ^(faceplates/touch/(hardware/faceplate-flex/(faceplate-flex\.kicad_pcb$|pcb/export\.py$)|export/|case/frame/cad/props\.json$)|interfaces/faceplate/interface\.toml$)
+        files: ^(faceplates/touch/(hardware/faceplate-flex/(faceplate-flex\.kicad_pcb$|flex\.toml$|pcb/(export|placed|zbudget)\.py$)|export/|case/frame/cad/props\.json$)|interfaces/faceplate/interface\.toml$)
       - id: faceplate-flex-schematic-current
         name: Touch faceplate flex schematic current (odw sch generate --check)
         entry: odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml --check

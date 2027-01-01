@@ -7,7 +7,8 @@ board file it was taken from, and component.yaml.
 The STEP is kicad-cli's assembled board (--subst-models --no-unspecified), in the device frame's x and y (the flex is
 drawn in the main board's page frame, page = (100 + x, 100 - y), so the origin is KiCad's (100, 100) mm). It carries
 every placed part that has a model, in full: the figures lighten the mesh themselves (product/assembly). kicad-cli's STEP is not byte-stable from one run to the next, so --check compares the
-record: the board file's sha256, the parts exported and component.yaml.
+record: the board file's sha256, the parts exported and component.yaml. pcb/placed.py then writes the flex as
+placed in the device (the foot and the neck in the gap, the arm and the head at the seat) from that STEP.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import env  # noqa: E402
+import placed  # noqa: E402  the flex as placed (FreeCAD)
 
 ROOT = os.path.dirname(HERE)
 COMPONENT = os.path.normpath(os.path.join(ROOT, "..", ".."))
@@ -103,7 +105,7 @@ def component_yaml(version):
              "  - name: faceplate", '    version: "%s"' % interface_revision(), "files:"]
     for f in files:
         lines += ["  - path: %s" % f, "    domain: electronics"]
-    for f in MECHANICAL:
+    for f in (placed.NAME,) + MECHANICAL:
         lines += ["  - path: %s" % f, "    domain: mechanics"]
     props = json.load(open(FRAME_PROPS, encoding="utf-8"))
     lines += ["mechanics:", "  mass_g: %s" % props["mass_g"],
@@ -148,7 +150,7 @@ def check(version):
         p = os.path.join(EXPORT, name)
         if not os.path.exists(p) or open(p, encoding="utf-8").read() != text:
             stale.append(name)
-    stale += [step_name(s) for s in SIDES if not os.path.exists(os.path.join(EXPORT, step_name(s)))]
+    stale += [n for n in [step_name(s) for s in SIDES] + [placed.NAME] if not os.path.exists(os.path.join(EXPORT, n))]
     for name in stale:
         print("export: faceplates/touch/export/%s is not what the board gives: python3 %s" % (name, os.path.relpath(
             __file__, os.path.join(COMPONENT, "..", ".."))))
@@ -162,10 +164,11 @@ def main(argv):
     rec = json.loads(record())
     for side in SIDES:
         step(side, os.path.join(EXPORT, step_name(side)), rec["boards"][side]["parts"])
+    placed.write()
     for name, text in outputs(version).items():
         with open(os.path.join(EXPORT, name), "w", encoding="utf-8") as fh:
             fh.write(text)
-    print("export: faceplates/touch/export written (%s)" % ", ".join(step_name(s) for s in SIDES))
+    print("export: faceplates/touch/export written (%s)" % ", ".join([step_name(s) for s in SIDES] + [placed.NAME]))
     return 0
 
 

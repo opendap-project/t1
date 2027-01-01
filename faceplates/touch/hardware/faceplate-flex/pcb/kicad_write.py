@@ -15,7 +15,7 @@ import sys
 import pcbnew
 
 ROLE_NAMES = {"User.11": "F.Stiffener.PI", "User.12": "B.Stiffener.PI", "User.13": "F.Stiffener.FR4",
-              "User.14": "B.Stiffener.FR4", "User.17": "Bend.Lines"}
+              "User.14": "B.Stiffener.FR4", "User.16": "B.Stiffener.Steel", "User.17": "Bend.Lines"}
 ALIASES = {"F.SilkS": "F_SilkS", "B.SilkS": "B_SilkS", "User.Comments": "Cmts_User", "User.Drawings": "Dwgs_User"}
 
 

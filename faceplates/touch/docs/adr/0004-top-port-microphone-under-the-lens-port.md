@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2027-01-01
+- **Amended by:** [ADR 0005](0005-the-flex-foot-and-neck-in-the-board-to-seat-gap.md) (decision items 2 and 3: the foot and the neck in the board-to-seat gap)
 - **Basis:** FPT-024 (the main microphone centred below the display, must); [faceplate flex spec](../specs/faceplate-flex.md) §4.1, §6 (FFX-36), §9 item 3; t1 [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) §8 (the display-to-board gap, amended 2027-01-01); the frame's lens port (`case/frame/frame.toml` `[lens.port]`); study `hardware/studies/mic-duct`; ST DS12698 Rev 3 (MP34DT06J); ST AN4427 Rev 2 (gasket design for MEMS microphones).
 
 ## Context

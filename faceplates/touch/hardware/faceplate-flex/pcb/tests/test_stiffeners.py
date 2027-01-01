@@ -142,7 +142,7 @@ class Stiffeners(unittest.TestCase):
     def test_the_fh12_are_stiffened_on_the_opposite_face(self):
         for ref in ("J301", "J302"):
             p = next(q for q in self.parts if q["ref"] == ref)
-            self.assertTrue(any(s["face"] != p["face"] and s["kind"] == "FR4"
+            self.assertTrue(any(s["face"] != p["face"] and s["kind"] in ("FR4", "Steel")
                                 and all(inside(c, s["poly"]) for c in on_flex(p["box"], self.edge))
                                 for s in self.stiff), ref)
 

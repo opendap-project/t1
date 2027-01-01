@@ -16,11 +16,12 @@ step = "../../../export/t1-touch-faceplate-display-envelope.step"
 name = "core"
 step = "../../../../../case/export/t1-case-core.step"
 
-# The faceplate flex as exported, drawn flat: its back face (L2) at the anchor stack's level over the seat.
+# The faceplate flex as placed (hardware/faceplate-flex/pcb/placed.py, touch ADR 0005): the foot and the neck in the
+# board-to-seat gap (L2 at 5.772), the arm north of its S-bend and the head at the seat (L2 at 6.15), parts included.
 [[body]]
 name = "flex"
-step = "../../../export/t1-touch-faceplate-flex.step"
-translate = [0, 0, 6.15]
+step = "../../../export/t1-touch-faceplate-flex-placed.step"
+translate = [0, 0, 0]
 split = true
 
 # The main board: its back face on the core's bosses (case core checks: lifted 3.833).

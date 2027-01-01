@@ -2,7 +2,7 @@
  "boards": {
   "flex": {
    "board": "hardware/faceplate-flex/faceplate-flex.kicad_pcb",
-   "board_sha256": "c664dbff35928a2f83f47f5ccf18c94ea0a7ebc839f0a5ece3068189ed8fa533",
+   "board_sha256": "b51acd3c003797728fed9691580c99bfb792ea49574ddc58719d66cd3875d1e1",
    "models_in_repo": {},
    "parts": [
     "C402",

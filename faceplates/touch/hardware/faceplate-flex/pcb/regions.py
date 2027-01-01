@@ -57,14 +57,34 @@ def clip(poly, box):
 
 
 def stiffeners(g, parts):
-    """FFX-26, FFX-27: FR-4 0.2 mm on the back of the foot and the head, flush with the outline (clipped to it) so
-    that every front part's courtyard lies inside it; whole under the foot, the microphone (top port, on the front)
-    included. The tail's PI stiffener is the footprint's."""
+    """FFX-26, FFX-27: on the back of the foot, stainless steel 0.1 mm (the foot lies in the board-to-seat gap: touch
+    ADR 0005), and of the head, FR-4 0.2 mm; flush with the outline (clipped to it) so that every front part's
+    courtyard lies inside it; whole under the foot, the microphone (top port, on the front) included. The head's
+    steps back from its south edge over head_stiffener_notches, off the board's parts there (pcb/zbudget.py). The tail's PI stiffener is the footprint's."""
     fx0, fy0, fx1, fy1 = g["foot"]
     _, hy0, hx1, hy1 = g["head"]
     poly = outline_polygon(g)
-    return [{"layer": "B.Stiffener.FR4", "poly": [_page(*q) for q in clip(poly, box)]}
-            for box in ((fx0, fy0, fx1, fy1), (g["head_step_x"], hy0, hx1, hy1))]
+    foot = clip(poly, (fx0, fy0, fx1, fy1))
+    head = clip(poly, (g["head_step_x"], hy0, hx1, hy1))
+    for spec in g["head_stiffener_notches"]:
+        head = notch(head, hy0, spec)
+    return [{"layer": layer, "poly": [_page(*q) for q in pts]}
+            for layer, pts in (("B.Stiffener.Steel", foot), ("B.Stiffener.FR4", head))]
+
+
+def notch(pts, y, spec):
+    """A rectangular notch `depth` deep, from x0 to x1, into the polygon's straight edge along y (device frame)."""
+    x0, x1, depth = spec
+    out = []
+    for i, p in enumerate(pts):
+        q = pts[(i + 1) % len(pts)]
+        out.append(p)
+        if abs(p[1] - y) < 1e-6 and abs(q[1] - y) < 1e-6 and min(p[0], q[0]) < x0 and max(p[0], q[0]) > x1:
+            a, b = (x0, x1) if q[0] > p[0] else (x1, x0)
+            out += [(a, y), (a, y + depth), (b, y + depth), (b, y)]
+    if len(out) != len(pts) + 4:
+        raise ValueError("notch: no straight edge along y %.3f spans x %.2f to %.2f" % (y, x0, x1))
+    return out
 
 
 def edge_keepouts(g, band=EDGE_BAND):

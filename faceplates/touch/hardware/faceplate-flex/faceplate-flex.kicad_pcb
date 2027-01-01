@@ -42,6 +42,7 @@
 		(61 "User.12" user "B.Stiffener.PI")
 		(63 "User.13" user "F.Stiffener.FR4")
 		(65 "User.14" user "B.Stiffener.FR4")
+		(69 "User.16" user "B.Stiffener.Steel")
 		(71 "User.17" user "Bend.Lines")
 	)
 	(setup
@@ -5424,7 +5425,9 @@
 		(pts
 			(xy 77.2 56.7) (xy 77.2 53.9) (xy 116 53.9) (xy 116.191342 53.93806) (xy 116.353553 54.046447) (xy 116.46194 54.208658)
 			(xy 116.5 54.4) (xy 116.5 56.2) (xy 116.46194 56.391342) (xy 116.353553 56.553553) (xy 116.191342 56.66194)
-			(xy 116 56.7) (xy 103.096054 56.7) (xy 77.288163 56.7) (xy 77.201339 56.692404) (xy 77.2 56.692045)
+			(xy 116 56.7) (xy 107.6 56.7) (xy 107.6 56.5) (xy 104.3 56.5) (xy 104.3 56.7) (xy 103.096054 56.7)
+			(xy 101.1 56.7) (xy 101.1 56.64) (xy 98.2 56.64) (xy 98.2 56.7) (xy 77.288163 56.7) (xy 77.201339 56.692404)
+			(xy 77.2 56.692045)
 		)
 		(stroke
 			(width 0.05)
@@ -5451,7 +5454,7 @@
 			(type default)
 		)
 		(fill no)
-		(layer "User.14")
+		(layer "User.16")
 		(uuid "41f25689-4517-4f1d-aceb-72c7184ea860")
 	)
 	(gr_text "OpenDAP T1 touch faceplate flex rev A"
@@ -5478,7 +5481,7 @@
 			(justify left top)
 		)
 	)
-	(gr_text "Fabrication notes\nBoard\n1. Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness 0.156 mm nominal on\n   base copper, +/-0.03 mm.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive; open over the whole FH35C mating\n   area; one opening per FH12 land row, 0.10 mm per side.\n3. Outline laser routed, +/-0.05 mm; the tail outline as drawn is a requirement (Hirose FH35C).\n   Inside corners radiused 1.0 mm. The microphone port is a 0.8 mm non-plated hole.\nFinish\n4. Gold over nickel on the FH35C fingers (nickel 1-5 um, gold 0.2 um); ENIG on the SMT lands.\nStiffeners\n5. PI 0.05 mm on the L2 face of the FH35C mating area, 2.85 mm from the tip (layer B.Stiffener.PI);\n   the tail measures 0.2 +/-0.03 mm there.\n6. FR-4 0.2 mm on the L2 face over the whole foot and head (layer B.Stiffener.FR4), flush with the\n   outline and cut with it, Bonded with a reflow-capable adhesive. The FR-4 under both FH12 carries\n   their mating force.\nVias\n7. Through vias L1-L2: 0.15 mm drill, 0.35 mm pad. No blind or buried vias.\nImpedance\n8. 100 ohm differential pairs on L1, +/-10 %, over the solid L2 ground plane; each pair dips to L2\n   for 0.85 mm once to swap its polarity, inside rule area FFX_DSI_TWIST.\nAssembly\n9. Parts on the L1 face except the microphone (MK401), on the L2 face with its port through the\n   flex. Two Hirose FH12 flip-lock connectors on the FR-4 stiffened area.\nStatus\n10. PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for\n   production.\nAssembly\n11. Solder paste stencil 0.08 mm on the L1 face, apertures as the paste layers give.\n12. One reflow pass: every part sits on the L1 face.\n13. Consigned parts: FH12-20S-0.5SH(55) and FH12-6S-0.5SH(55), as the package's consignment list\n   gives with --boards.\n14. Delivered in the fab's array for assembly; its layout and tabs are the fab's.\nTest\n15. Flying-probe net test of every bare flex, opens and shorts on every net, 100 %, against the\n   netlist in the package (IPC-D-356 and IPC-2581); targets are the FH35C tail contacts and the SMT\n   lands on stiffened areas.\n16. Impedance coupon for the 100 ohm differential class on the array, TDR-measured, readings\n   returned with the order.\nAssembly\n17. Fiducials and tooling holes on the array frame; none on the flex."
+	(gr_text "Fabrication notes\nBoard\n1. Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness 0.156 mm nominal on\n   base copper, +/-0.03 mm.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive; open over the whole FH35C mating\n   area; one opening per FH12 land row, 0.10 mm per side.\n3. Outline laser routed, +/-0.05 mm; the tail outline as drawn is a requirement (Hirose FH35C).\n   Inside corners radiused 1.0 mm. The microphone port is a 0.8 mm non-plated hole.\nFinish\n4. Gold over nickel on the FH35C fingers (nickel 1-5 um, gold 0.2 um); ENIG on the SMT lands.\nStiffeners\n5. PI 0.05 mm on the L2 face of the FH35C mating area, 2.85 mm from the tip (layer B.Stiffener.PI);\n   the tail measures 0.2 +/-0.03 mm there.\n6. Stainless steel 0.1 mm on the L2 face over the whole foot (layer B.Stiffener.Steel), FR-4 0.2 mm\n   on the L2 face over the head (layer B.Stiffener.FR4), notched back from the head's south edge at\n   x 4.3 to 7.6 (0.2 mm) and x -1.8 to 1.1 (0.06 mm); both flush with the outline elsewhere and cut\n   with it. Bonded with a reflow-capable, non-conductive adhesive; the steel is not grounded. The\n   steel under both FH12 carries their mating force.\nVias\n7. Through vias L1-L2: 0.15 mm drill, 0.35 mm pad. No blind or buried vias.\nImpedance\n8. 100 ohm differential pairs on L1, +/-10 %, over the solid L2 ground plane; each pair dips to L2\n   for 0.85 mm once to swap its polarity, inside rule area FFX_DSI_TWIST.\nAssembly\n9. Parts on the L1 face except the microphone (MK401), on the L2 face with its port through the\n   flex. Two Hirose FH12 flip-lock connectors on the FR-4 stiffened area.\nStatus\n10. PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for\n   production.\nAssembly\n11. Solder paste stencil 0.08 mm on the L1 face, apertures as the paste layers give.\n12. One reflow pass: every part sits on the L1 face.\n13. Consigned parts: FH12-20S-0.5SH(55) and FH12-6S-0.5SH(55), as the package's consignment list\n   gives with --boards.\n14. Delivered in the fab's array for assembly; its layout and tabs are the fab's.\nTest\n15. Flying-probe net test of every bare flex, opens and shorts on every net, 100 %, against the\n   netlist in the package (IPC-D-356 and IPC-2581); targets are the FH35C tail contacts and the SMT\n   lands on stiffened areas.\n16. Impedance coupon for the 100 ohm differential class on the array, TDR-measured, readings\n   returned with the order.\nAssembly\n17. Fiducials and tooling holes on the array frame; none on the flex."
 		(at 70.15 151.1 0)
 		(layer "Cmts.User")
 		(uuid "e5667aa3-13cb-4bfa-93f8-8af1f85c125c")
@@ -5491,9 +5494,9 @@
 		)
 	)
 	(gr_text "t=0.2"
-		(at 94.575 143.05 0)
+		(at 96.85 55.3 0)
 		(layer "User.14")
-		(uuid "077326fc-3311-4db6-96c3-d5374910ebaf")
+		(uuid "04170a3e-0d89-4754-9318-1e554768faf6")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -5501,10 +5504,10 @@
 			)
 		)
 	)
-	(gr_text "t=0.2"
-		(at 96.85 55.3 0)
-		(layer "User.14")
-		(uuid "04170a3e-0d89-4754-9318-1e554768faf6")
+	(gr_text "t=0.1"
+		(at 94.575 143.05 0)
+		(layer "User.16")
+		(uuid "077326fc-3311-4db6-96c3-d5374910ebaf")
 		(effects
 			(font
 				(size 0.4 0.4)

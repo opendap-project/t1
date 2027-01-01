@@ -43,7 +43,7 @@ SPREAD = 0.075           # a 45-degree step of at least 0.1 mm (CRAFT-47)
 TAIL_AREA_END = -35.45   # the tail's FFX_CONNECTOR: the stubs and the supply fan-out (escape.py)
 FH12_PINS = {"J301": lambda n: -4.75 + 0.5 * (n - 1), "J302": lambda n: -1.25 + 0.5 * (n - 1)}
 STUB_W = {"FP_3V3": 0.5, "FP_1V8": 0.3, "FP_VCI": 0.3, "BL_LEDK": 0.3, "BL_LEDA": 0.3, "MIC_1V8": 0.2}
-STIFF_T = {"B.Stiffener.FR4": 0.2}
+STIFF_T = {"B.Stiffener.FR4": 0.2, "B.Stiffener.Steel": 0.1}
 
 
 def page(x, y):

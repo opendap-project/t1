@@ -179,10 +179,12 @@ def gap(c, o, proc):
 
 
 def internal(c, proc):
-    """The display's own terms, the same for every option: its active area in the module and the module's float in
-    the frame's pocket (the pocket drawn to clear the largest module at its smallest)."""
+    """The display's own terms, the same for every option: its active area in the module and the module in the
+    frame's pocket (pushed against its datum walls: their position only; floating: the module's outline too)."""
     d = c["display"]
-    pocket = d["outline_tol_mm"] + feature(proc, d["outline_mm"][1])
+    pocket = feature(proc, d["outline_mm"][1])                 # the pocket's walls (datum) or far walls (float)
+    if d.get("in_pocket", "float") == "float":
+        pocket += d["outline_tol_mm"]                          # the module's own outline floats it
     return d["aa_position_tol_mm"], pocket
 
 
@@ -379,7 +381,8 @@ def report(c, res, chosen):
             "front past the locators, the thinnest wall (`[wall]`), the seam at the front rim, and the shock: the "
             "bound "
             "%.0f N (the faceplate zone full of glass at T1-093's 1 000 m/s², `[shock]`) on one locator, against the "
-            "yield over %.1f (typical yields, UNVERIFIED); for a fit, its least clearance, worst and at -3 sigma (RSS), "
+            "yield over %.1f (typical yields, UNVERIFIED); for a fit, its least clearance, worst and at -3 sigma "
+            "(RSS), "
             "and what the compliant land it closes on takes." % (shock_force(c), c["shock"]["safety"]), "",
             "| Option | Insertion | Wall and clearances | Rim | Shock | Fit |", "|---|---|---|---|---|---|"]
     for r in res:
@@ -391,19 +394,25 @@ def report(c, res, chosen):
     aa_pos, _ = internal(c, c["process"]["prototype"])
     out += ["", "## The display's own terms", "",
             "The same for every option: the active area's place in the module (±%.2f, UNVERIFIED that the drawing's "
-            "general tolerance applies) and the module's float in the frame's pocket (%s). The active area's "
+            "general tolerance applies) and the module's place in the frame's pocket (%s; %s). The active area's "
             "nominal centre is (%.2f, %.2f): %.2f above the module's, since the FPC's margin is the wider. Against a "
             "window printed on the faceplate's lens, these terms, not the location, set the black border's "
             "evenness." % (aa_pos, ", ".join("%s ±%.3f" % (k, internal(c, v)[1]) for k, v in c["process"].items()),
+                          ("pushed against the walls its active area is dimensioned from, so only their position "
+                           "counts") if c["display"].get("in_pocket") == "datum" else "floating by its own outline",
                           p[0], p[1], p[1] - c["display"]["centre_mm"][1]), ""]
     if chosen:
         o = next(o for o in c["option"] if o["key"] == chosen["key"])
         x = chosen["scales"]["production"]["needed_mm"]
-        g, a, _ = verdict(c, o, dict(c["process"]["production"], feature_mm=x))
+        pr = dict(c["process"]["production"], feature_mm=x)
+        g, a, _ = verdict(c, o, pr)
+        frame = math.hypot(a["location_rss"], internal(c, pr)[1])
         out.append("**Chosen:** %s. Its critical dimensions at ±%.3f: the visible gap ±%.3f worst, ±%.3f RSS (a "
-                   "nominal gap of %.2f); the location moves the picture ±%.3f RSS." % (
+                   "nominal gap of %.2f); the location moves the picture ±%.3f RSS. With the module's place in the "
+                   "pocket the frame moves it ±%.3f RSS, and with the active area's place in the module the "
+                   "picture's centre spreads ±%.3f RSS." % (
                        chosen["name"], x, g["worst"], g["rss"], g["worst"] + c["criteria"]["min_gap_mm"],
-                       a["location_rss"]))
+                       a["location_rss"], frame, a["rss"]))
         if o["kind"] == "fit":
             pr = dict(c["process"]["production"], feature_mm=x)
             fw = max(fit_clearance(c, o, pr, ax)[0] for ax in (0, 1))

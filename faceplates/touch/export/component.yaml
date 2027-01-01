@@ -18,5 +18,5 @@ files:
   - path: t1-touch-faceplate-frame-drawing.svg
     domain: mechanics
 mechanics:
-  mass_g: 5.1
-  center_of_gravity_mm: [1.12, -4.675, 9.265]
+  mass_g: 5.3
+  center_of_gravity_mm: [-0.752, -2.957, 9.236]

@@ -72,6 +72,47 @@ def lands(i, edge):
     return out
 
 
+def display_pocket(i):
+    """The display's pocket: its datum walls at the nominal module's edges, its far walls clearing the largest one."""
+    d = i["t"]["display"]
+    (dw, dh), (dx, dy) = i["display"]
+    span = [dw + d["outline_tol_mm"] + d["clearance_mm"], dh + d["outline_tol_mm"] + d["clearance_mm"]]
+    x0 = dx - dw / 2 if "left" in d["datum"] else dx + dw / 2 - span[0]
+    y1 = dy + dh / 2 if "top" in d["datum"] else dy - dh / 2 + span[1]
+    return _box(x0, y1 - span[1], x0 + span[0], y1)
+
+
+def fingers(i, pocket):
+    """The fingers on the pocket's far walls: each bump (add) and the cuts that free its beam, as the lands'."""
+    d = i["t"]["display"]
+    fg, (dw, dh) = d["fingers"], i["display"][0]
+    length, thick, slot = fg["beam_mm"]
+    z0, z1 = fg["z_mm"]
+    reach, slit, out = fg["bump_mm"] / 2, 0.2, []
+    for n, (f, side) in enumerate(zip(fg["at"], fg["root_side"]), 1):
+        axis, sgn = NORMAL[f["wall"]]
+        size = (dw, dh)[axis] - d["outline_tol_mm"]
+        pw = pocket[2 + axis] if sgn > 0 else pocket[axis]            # the far wall
+        datum = pocket[axis] if sgn > 0 else pocket[2 + axis]
+        face = datum + sgn * (size - fg["press_min_mm"])              # presses the smallest module
+        p = f["at"]
+        root, free = p + side * length, p - side * reach
+        tip = free - side * slit
+        beam_t = (min(root, tip), max(root, tip))
+        back = (pw - sgn * 0.01, pw + sgn * (thick + slot))
+        out += [
+            {"id": "finger-slot-%d" % n, "kind": "box", "op": "cut", "z": [z0, z1],
+             "box": _nt(axis, pw + sgn * thick, pw + sgn * (thick + slot), *beam_t)},
+            {"id": "finger-end-%d" % n, "kind": "box", "op": "cut", "z": [z0, z1], "box": _nt(axis, *back, free, tip)},
+            {"id": "finger-relief-%d" % n, "kind": "box", "op": "cut", "z": [z0 - slit, z0],
+             "box": _nt(axis, *back, *beam_t)},
+            {"id": "finger-slit-%d" % n, "kind": "box", "op": "cut", "z": [z1, z1 + slit],
+             "box": _nt(axis, *back, *beam_t)},
+            {"id": "finger-%d" % n, "kind": "box", "op": "add", "z": [z0, z1],
+             "box": _nt(axis, face, pw + sgn * 0.01, p - reach, p + reach)}]
+    return out
+
+
 def plan(i):
     t = i["t"]
     cx0, cy0, cx1, cy1 = i["cavity"]
@@ -80,9 +121,7 @@ def plan(i):
     radius = i["cavity_r"] - gap
     seat, front = i["seat"], i["seat"] + i["display_t"]
     top = front + i["lens_t"]
-    (dw, dh), (dx, dy) = i["display"]
-    grow = t["display"]["outline_tol_mm"] + t["display"]["clearance_mm"]
-    pocket = _box(dx - dw / 2 - grow, dy - dh / 2 - grow, dx + dw / 2 + grow, dy + dh / 2 + grow)
+    pocket = display_pocket(i)
     rim, lc = t["lens"]["rim_mm"], t["lens"]["clearance_mm"]
     ring_z0 = i["board_z"] + t["anchors"]["ring_above_board_mm"]
     f = [{"id": "frame-body", "kind": "rrect", "op": "add", "size": [2 * edge[0], 2 * edge[1]], "radius": radius,
@@ -110,6 +149,7 @@ def plan(i):
     f += [{"id": "flex-pocket-%s" % p["name"], "kind": "box", "op": "cut", "box": p["box"],
            "z": [seat, p["top_z"]]} for p in t["flex"]["pockets"]]
     f += lands(i, edge)
+    f += fingers(i, pocket)
     lens = [round(2 * (edge[0] - rim - lc), 3), round(2 * (edge[1] - rim - lc), 3)]
     return {"features": f, "facts": {"edge": [round(v, 4) for v in edge], "radius": round(radius, 4),
                                      "pocket": pocket, "lens": lens, "ledge_z": round(front, 4),

@@ -29,14 +29,31 @@ display_from = "product/records/envelope.toml#layer.1.thickness_mm"
 lens_from = "product/records/envelope.toml#layer.0.thickness_mm"
 
 # The display module (faceplate ADR 0001: Focus LCDs E35GH-I-MW800-CB): its outline from the interface, its general
-# tolerance from its product specification (Rev 1.0, p. 2: +-0.3 mm). The pocket takes the largest module with a
-# clearance each side, so the module's own outline never binds; the picture's place in the pocket is open (README).
+# tolerance from its product specification (Rev 1.0, p. 2: +-0.3 mm). The module is located, not floated: fingers on
+# the pocket's right and bottom walls push it into the top-left corner, against the two edges its active area is
+# dimensioned from (2.75 from the side, 2.20 from the edge opposite the FPC: spec p. 3, the faceplate-location
+# tool's [display]). Its size then moves only its far edges, never its picture. The datum walls stand at the nominal
+# module's edges; the far walls clear the largest module; each finger's bump presses the smallest one.
 [display]
 size_from = "interfaces/faceplate/interface.toml#mechanical.display.size_mm"
 centre_from = "interfaces/faceplate/interface.toml#mechanical.display.centre_mm"
 outline_tol_mm = 0.3
 outline_tol_source = "Focus LCDs E35GH-I-MW800-CB product specification Rev 1.0, p. 2: general tolerance +-0.3 mm"
-clearance_mm = 0.05             # design choice: the pocket is never smaller than the largest module
+datum = ["left", "top"]         # the walls the module is pushed against: the edges its active area is dimensioned from
+clearance_mm = 0.1              # design choice: the far walls clear the largest module by this
+# The fingers: cantilevers in the far walls, each a bump on a beam along the wall with a slot behind it, as the lands
+# (length from the root to the bump's centre, thickness, slot). press_min_mm: how far the smallest module deflects a
+# finger. The slot leaves the thinnest wall (0.6) to the frame's edge; the beams sit above the lands' band and 0.6
+# under the lens's ledge. root_side: toward +1 or -1 along the wall from the finger.
+[display.fingers]
+at = [{ wall = "right", at = -15.0 }, { wall = "right", at = 15.0 }, { wall = "bottom", at = 14.0 }]
+root_side = [-1, 1, 1]
+beam_mm = [12.0, 0.5, 0.85]
+z_mm = [8.0, 10.8]
+bump_mm = 3.0
+press_min_mm = 0.1
+strain_max_from = "case/studies/faceplate-location/inputs.toml"   # the lands' limit (option f, land_strain_max)
+modulus_from = "case/studies/faceplate-location/inputs.toml"      # the lands' modulus (option f, land_modulus_mpa)
 
 # The lens: one glass over the display and the frame's ledge, in the lens-and-OCA layer. The ledge is the frame's top
 # at the display's front face (z 11.6): the lens lies on the display through its OCA and on the ledge through an edge

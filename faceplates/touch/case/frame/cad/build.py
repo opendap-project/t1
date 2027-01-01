@@ -44,6 +44,32 @@ def held(centre, r, pocket, n=3600):
     return out / n
 
 
+def finger_rows(i, p):
+    """The display fingers: the wall their slots leave to the frame's edge, their force over the module's range and
+    their strain at the largest module and bottomed in their slot (the lands' modulus and strain limit)."""
+    d = i["t"]["display"]
+    fg, e = d["fingers"], p["facts"]["edge"]
+    length, thick, slot = fg["beam_mm"]
+    study = planmod.sheet.load_toml(os.path.join(REPO, fg["modulus_from"]))
+    opt = next(o for o in study["option"] if o["key"] == "f-fit-pads")
+    emod, lim = opt["land_modulus_mpa"], opt["land_strain_max"]
+    i_beam = (fg["z_mm"][1] - fg["z_mm"][0]) * thick ** 3 / 12
+    lo, hi = fg["press_min_mm"], fg["press_min_mm"] + 2 * d["outline_tol_mm"]
+    rows = []
+    for n, f in enumerate(fg["at"], 1):
+        s = byid(p, "finger-slot-%d" % n)["box"]
+        ax = 1 if f["wall"] in ("top", "bottom") else 0
+        outer = max(abs(s[ax]), abs(s[ax + 2]))
+        rows.append(("finger %d: wall between its slot and the frame's edge" % n, e[ax] - outer, MIN_WALL,
+                     e[ax] - outer >= MIN_WALL - 1e-9))
+    rows += [("fingers: force on the smallest module (N)", 3 * emod * i_beam * lo / length ** 3, None, None),
+             ("fingers: force on the largest module (N)", 3 * emod * i_beam * hi / length ** 3, None, None),
+             ("fingers: deflection at the largest module, under the slot", hi, slot, hi < slot),
+             ("fingers: strain bottomed in the slot (%)", 150 * slot * thick / length ** 2, 100 * lim,
+              1.5 * slot * thick / length ** 2 <= lim + 1e-9)]
+    return rows
+
+
 def checks(i, p):
     """(name, value, limit, passes) for what the frame must keep."""
     fa, al = p["facts"], i["alignment"]
@@ -65,6 +91,7 @@ def checks(i, p):
     for name, v in (("ledge, sides", lens[0] / 2 - pk[2]), ("ledge, top", lens[1] / 2 - pk[3]),
                     ("ledge, bottom", lens[1] / 2 + pk[1]), ("wall beside the display's pocket", e[0] - pk[2])):
         rows.append((name, v, MIN_WALL, v >= MIN_WALL - 1e-9))
+    rows += finger_rows(i, p)
     for n, (x, y) in enumerate(i["anchors"], 1):
         h = held((x, y), i["sleeve_od"] / 2, pk)
         rows.append(("sleeve %d: share of its circumference in the ring (outside the pocket)" % n, h, None, None))

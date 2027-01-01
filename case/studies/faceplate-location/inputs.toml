@@ -19,6 +19,11 @@ aa_mm = [48.96, 73.44]
 aa_margins_mm = { side = 2.75, top = 2.20, bottom = 7.30 }
 aa_position_tol_mm = 0.3
 aa_position_tol_source = "the drawing's general tolerance +-0.3; UNVERIFIED that it is the active area's position tolerance (the drawing dimensions 2.75 and 2.20 without their own)"
+# How the frame holds the module in its pocket: "float" (the pocket clears the largest module, which moves by its own
+# outline tolerance and the pocket's), or "datum" (fingers push it against the two walls its active area is
+# dimensioned from, so only those walls' position moves it): the touch faceplate frame (frame.toml [display]).
+in_pocket = "datum"
+in_pocket_source = "faceplates/touch/case/frame/frame.toml [display] datum and fingers"
 centre_mm = [0.0, 1.5]
 centre_source = "interfaces/faceplate/interface.toml [mechanical] display (PROVISIONAL)"
 source = "Focus LCDs E35GH-I-MW800-CB spec rev 1.0, pp. 2-3 (read 2027-01-01)"

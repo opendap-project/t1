@@ -6,18 +6,18 @@ The visible gap: the faceplate's edge against the walls, its half-spread each si
 
 | Option | Scale | Gap worst | Gap RSS | Where | Nominal gap | Picture worst | Picture RSS | From the location (RSS) | New parts | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| a-edge | prototype | ±0.100 | ±0.100 | either wall (y) | — | ±0.650 | ±0.397 | ±0.071 | 0 | fail: the edge rests on a wall (no gap there) |
-| a-edge | production | ±0.530 | ±0.530 | either wall (y) | — | ±1.099 | ±0.606 | ±0.279 | 0 | fail: the edge rests on a wall (no gap there); gap spread 0.530 > 0.15; the location moves the picture 0.279 > 0.15 |
-| b-pins | prototype | ±0.308 | ±0.115 | (-24.05, -46.3) | 0.36 | ±0.799 | ±0.404 | ±0.105 | 2 | pass |
-| b-pins | production | ±0.977 | ±0.407 | (-24.05, -46.3) | 1.03 | ±1.380 | ±0.606 | ±0.281 | 2 | fail: gap spread 0.407 > 0.15; the location moves the picture 0.281 > 0.15 |
-| c-sleeves | prototype | ±1.534 | ±0.329 | (-30.05, 40.3) | 1.58 | ±1.484 | ±0.442 | ±0.206 | 0 | fail: gap spread 0.329 > 0.15; the location moves the picture 0.206 > 0.15 |
-| c-sleeves | production | ±2.202 | ±0.528 | (30.05, 40.3) | 2.25 | ±2.049 | ±0.629 | ±0.326 | 0 | fail: gap spread 0.528 > 0.15; the location moves the picture 0.326 > 0.15 |
-| d-core-posts | prototype | ±0.394 | ±0.152 | (-24.05, -46.3) | 0.44 | ±0.862 | ±0.414 | ±0.136 | 0 | fail: gap spread 0.152 > 0.15 |
-| d-core-posts | production | ±1.133 | ±0.443 | (-24.05, -46.3) | 1.18 | ±1.493 | ±0.625 | ±0.319 | 0 | fail: gap spread 0.443 > 0.15; the location moves the picture 0.319 > 0.15 |
-| e-wall-grooves | prototype | ±0.425 | ±0.161 | (-24.05, -46.3) | 0.47 | ±0.897 | ±0.415 | ±0.142 | 0 | fail: gap spread 0.161 > 0.15 |
-| e-wall-grooves | production | ±1.118 | ±0.413 | (-24.05, -46.3) | 1.17 | ±1.515 | ±0.615 | ±0.300 | 0 | fail: gap spread 0.413 > 0.15; the location moves the picture 0.300 > 0.15 |
-| f-fit-pads | prototype | ±0.393 | ±0.144 | (-30.05, -40.3) | 0.44 | ±0.792 | ±0.404 | ±0.104 | 0 | pass |
-| f-fit-pads | production | ±0.956 | ±0.355 | (-30.05, -40.3) | 1.01 | ±1.377 | ±0.612 | ±0.294 | 0 | fail: gap spread 0.355 > 0.15; the location moves the picture 0.294 > 0.15 |
+| a-edge | prototype | ±0.100 | ±0.100 | either wall (y) | — | ±0.450 | ±0.312 | ±0.071 | 0 | fail: the edge rests on a wall (no gap there) |
+| a-edge | production | ±0.530 | ±0.530 | either wall (y) | — | ±0.899 | ±0.478 | ±0.279 | 0 | fail: the edge rests on a wall (no gap there); gap spread 0.530 > 0.15; the location moves the picture 0.279 > 0.15 |
+| b-pins | prototype | ±0.308 | ±0.115 | (-24.05, -46.3) | 0.36 | ±0.599 | ±0.322 | ±0.105 | 2 | pass |
+| b-pins | production | ±0.977 | ±0.407 | (-24.05, -46.3) | 1.03 | ±1.180 | ±0.479 | ±0.281 | 2 | fail: gap spread 0.407 > 0.15; the location moves the picture 0.281 > 0.15 |
+| c-sleeves | prototype | ±1.534 | ±0.329 | (-30.05, 40.3) | 1.58 | ±1.284 | ±0.368 | ±0.206 | 0 | fail: gap spread 0.329 > 0.15; the location moves the picture 0.206 > 0.15 |
+| c-sleeves | production | ±2.202 | ±0.528 | (30.05, 40.3) | 2.25 | ±1.849 | ±0.507 | ±0.326 | 0 | fail: gap spread 0.528 > 0.15; the location moves the picture 0.326 > 0.15 |
+| d-core-posts | prototype | ±0.394 | ±0.152 | (-24.05, -46.3) | 0.44 | ±0.662 | ±0.333 | ±0.136 | 0 | fail: gap spread 0.152 > 0.15 |
+| d-core-posts | production | ±1.133 | ±0.443 | (-24.05, -46.3) | 1.18 | ±1.293 | ±0.502 | ±0.319 | 0 | fail: gap spread 0.443 > 0.15; the location moves the picture 0.319 > 0.15 |
+| e-wall-grooves | prototype | ±0.425 | ±0.161 | (-24.05, -46.3) | 0.47 | ±0.697 | ±0.336 | ±0.142 | 0 | fail: gap spread 0.161 > 0.15 |
+| e-wall-grooves | production | ±1.118 | ±0.413 | (-24.05, -46.3) | 1.17 | ±1.315 | ±0.490 | ±0.300 | 0 | fail: gap spread 0.413 > 0.15; the location moves the picture 0.300 > 0.15 |
+| f-fit-pads | prototype | ±0.393 | ±0.144 | (-30.05, -40.3) | 0.44 | ±0.592 | ±0.321 | ±0.104 | 0 | pass |
+| f-fit-pads | production | ±0.956 | ±0.355 | (-30.05, -40.3) | 1.01 | ±1.177 | ±0.487 | ±0.294 | 0 | fail: gap spread 0.355 > 0.15; the location moves the picture 0.294 > 0.15 |
 
 ## The tolerance each option needs
 
@@ -58,8 +58,8 @@ At production with the tolerance it needs (±0.045 where it needs none): the boa
 
 ## The display's own terms
 
-The same for every option: the active area's place in the module (±0.30, UNVERIFIED that the drawing's general tolerance applies) and the module's float in the frame's pocket (prototype ±0.250, production ±0.446). The active area's nominal centre is (0.00, 4.05): 2.55 above the module's, since the FPC's margin is the wider. Against a window printed on the faceplate's lens, these terms, not the location, set the black border's evenness.
+The same for every option: the active area's place in the module (±0.30, UNVERIFIED that the drawing's general tolerance applies) and the module's place in the frame's pocket (prototype ±0.050, production ±0.246; pushed against the walls its active area is dimensioned from, so only their position counts). The active area's nominal centre is (0.00, 4.05): 2.55 above the module's, since the FPC's margin is the wider. Against a window printed on the faceplate's lens, these terms, not the location, set the black border's evenness.
 
-**Chosen:** (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them. Its critical dimensions at ±0.050: the visible gap ±0.393 worst, ±0.144 RSS (a nominal gap of 0.44); the location moves the picture ±0.104 RSS.
+**Chosen:** (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them. Its critical dimensions at ±0.050: the visible gap ±0.393 worst, ±0.144 RSS (a nominal gap of 0.44); the location moves the picture ±0.104 RSS. With the module's place in the pocket the frame moves it ±0.115 RSS, and with the active area's place in the module the picture's centre spreads ±0.321 RSS.
 
 Its pads at that tolerance: 6 pads 3.0 long and 0.20 off the walls at z 6.6 to 8.0; the frame's lands reach 0.218 past its edge to them (the 0.44 nominal gap less the pad and half the 0.05 fit), and the fit's clearance is 0.250 at the worst. The pads stand 0.3 above the faceplate flex's bare arm at the seat and clear of the corners, where a drop lands.

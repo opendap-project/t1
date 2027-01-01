@@ -11,7 +11,11 @@ The touch faceplate's frame ([ADR 0003](../../docs/adr/0003-the-frame-is-glass-f
 - **Location.** Six compliant lands meet the core's six pads below the lens (faceplate interface, `alignment`).
   - Each land is a bump at the fit's line, on a cantilever 6.0 mm to the pad's centre and 0.5 thick, with a 0.2 slot behind it.
   - Slits above the beam and at its free end, and a relief under it, free it from the rest of the frame.
-- **Display.** The pocket takes the largest E35GH module with 0.05 to spare each side. The module's general tolerance is ±0.3 (product specification Rev 1.0, p. 2).
+- **Display.** The module is located, not left to float. Three fingers, two on the pocket's right wall and one on its bottom wall, push it into the top-left corner (datums D and E). Those are the two edges the data sheet dimensions its active area from: 2.75 from the side, and 2.20 from the edge opposite the FPC (product specification Rev 1.0, p. 3).
+  - The module's ±0.3 size tolerance (p. 2) then moves only its far edges, never its picture.
+  - The datum walls stand at the nominal module's edges. The far walls clear the largest module by 0.1. Each finger presses the smallest module 0.1.
+  - The fingers are built like the lands: a 12.0 × 0.5 cantilever with a 0.85 slot, above the lands' band and 0.6 under the lens's ledge. Over the module's range they push with 0.02 to 0.12 N, at 0.44 % strain when bottomed.
+  - They bias the module into its corner; the lens's OCA and the edge adhesive hold it. At assembly the module is pressed into the corner before it meets the OCA.
 - **Lens.** A pocket with a 0.8 rim, its ledge at the display's front face (z 11.6). The lens lies on the display through its OCA, and on the ledge through an edge adhesive of the same thickness.
 - **Sleeves.** Below the seat, a ring round each sleeve holds it, only outside the display's pocket. The ring stops 0.2 above the board's front face, so only the sleeve bears on the board.
 - **Flex.** The frame's underside has a channel over the faceplate flex's foot, arm, head and their inside corners, as deep as the anchor stack's layers beside the flex (0.268). It also has pockets over the foot's and the head's parts.
@@ -36,7 +40,9 @@ The STEP is checked against its neighbours with `odw mech interfere` (one OCC th
 | Frame and the faceplate flex with its parts, at the seat (z 6.1) | 0 | 0 fail |
 | Frame and the main board with its parts | 0.1 | 0 fail, 0 tight |
 
-Outside the display's pocket, the rings hold 20 to 37 % of each sleeve's circumference (`cad/checks.md`). At H1 and H3, the flex's channel lies over the ring. That ring meets the rest of the frame only beside the channel, in the 0.42 mm between the channel and the display's pocket.
+**Picture.** The faceplate-location tool carries the module's place in the pocket. Pushed against its datum walls, only their ±0.05 counts: with the location, the frame moves the picture ±0.115 RSS. Left to float, the module's own outline would make that ±0.27. Adding the active area's place in the module (±0.3, **UNVERIFIED**) gives ±0.32 RSS.
+
+Outside the display's pocket, the rings hold 29 to 51 % of each sleeve's circumference (`cad/checks.md`). At H1 and H3, the flex's channel lies over the ring. That ring meets the rest of the frame only beside the channel, in the 0.77 mm between the channel and the pocket's left wall.
 
 **Manufacturing.** The prototype is machined from PC-GF stock, and the sleeves are bonded into their bores. In production the frame is moulded with the sleeves insert-moulded, and the lands and their slots are held in the tool.
 
@@ -45,4 +51,4 @@ Outside the display's pocket, the rings hold 20 to 37 % of each sleeve's circumf
 - The PC-GF10 grade is not chosen, and the density behind the mass is a typical value.
 - The lens's thickness, the OCA's and the edge adhesive's are not known; only their sum, 0.9, is given.
 - The sleeves' hold in their rings, above all at H1 and H3, is for the first prototype to measure.
-- The picture's place in the pocket is not set: the display floats up to 0.35 in its pocket. What locates it (the pocket's walls, the lens, a fixture at lamination) is open.
+- Whether the fingers' 0.02 N on the smallest module is enough to seat it in its corner without help is for the first assembly to show; the assembly presses it there.

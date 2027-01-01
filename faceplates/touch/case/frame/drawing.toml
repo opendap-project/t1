@@ -13,7 +13,7 @@ material = "PC-GF10 (faceplate ADR 0003), grade UNVERIFIED"
 scale = "plan view 2:1, land detail 6:1"
 notes = [
   "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
-  "Datum A: the seat, the frame's underside at z 6.1, where the display module's back and the sleeves' tops meet. B: the mid-plane between the side lands. C: the mid-plane between the end lands.",
+  "Datum A: the seat, the frame's underside at z 6.1, where the display module's back and the sleeves' tops meet. B: the mid-plane between the side lands. C: the mid-plane between the end lands. D and E: the display pocket's left and top walls, against which the fingers push the module.",
   "Material PC-GF10: the grade is not chosen (UNVERIFIED until its maker's data sheet is read). Prototype machined from stock; production moulded, the lands and their slots held in the tool.",
   "Inner corners R0.2 max where the STEP draws them sharp (PC is notch-sensitive); every land's bump takes a 0.1 x 45 degree lead-in on its underside edge.",
   "The four 17-4PH sleeves (faceplate ADR 0003 item 3) are bonded or insert-moulded in their bores, their tops flush with A +0/-0.02; the lens and its adhesives are not part of this drawing (their thicknesses UNVERIFIED).",
@@ -36,6 +36,18 @@ name = "C"
 what = "the mid-plane between the end lands"
 features = ["land-5"]
 mark = { xy = [12.0, 49.0] }
+
+[[datum]]
+name = "D"
+what = "the display pocket's left wall"
+features = ["display-pocket"]
+mark = { xy = [-24.0, 0.0] }
+
+[[datum]]
+name = "E"
+what = "the display pocket's top wall"
+features = ["display-pocket"]
+mark = { xy = [-5.0, 40.5] }
 
 [[critical]]
 name = "Land faces (B, C)"
@@ -75,13 +87,24 @@ tol = [
 ]
 
 [[critical]]
-name = "Display pocket"
+name = "Display pocket (D, E)"
 features = ["display-pocket"]
-what = "the display module's pocket: the largest module (E35GH +-0.3, Rev 1.0 p. 2) and 0.05 each side"
+what = "the display module's pocket: its left and top walls the datums the module is pushed against (the edges its active area is dimensioned from, E35GH Rev 1.0 p. 3), its right and bottom walls clearing the largest module (+-0.3, p. 2) by 0.1"
 tol = [
-  { on = "width and height", plus = 0.05, minus = 0.0, source = "design choice: never smaller than the largest module" },
+  { on = "left and top walls to B and C", plus = 0.05, minus = 0.05, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
+  { on = "width and height", plus = 0.05, minus = 0.0, source = "design choice: never smaller than the largest module and its clearance" },
 ]
 tag_at = { xy = [0.0, 20.0] }
+
+[[critical]]
+name = "Display fingers"
+features = ["finger-[0-9]", "finger-slot-*"]
+what = "the three fingers that push the module into its datum corner: each bump's face to the opposite datum wall presses the smallest module 0.1, its slot takes the largest (checks.md)"
+tol = [
+  { on = "bump face to the opposite datum wall", plus = 0.02, minus = 0.02, source = "design choice: the smallest module still pressed (0.1 - 0.05 - 0.02 > 0)" },
+  { on = "slot width", plus = 0.02, minus = 0.02, source = "design choice: at 0.83 the slot still takes the largest module's 0.77 worst deflection" },
+]
+tag_at = { xy = [27.0, -12.0] }
 
 [[critical]]
 name = "Lens ledge (A)"

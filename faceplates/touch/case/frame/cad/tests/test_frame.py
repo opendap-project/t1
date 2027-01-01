@@ -27,12 +27,22 @@ class Frame(unittest.TestCase):
         xs = [b for f in lands for b in (f["box"][0], f["box"][2])]
         self.assertAlmostEqual(max(xs) - min(xs), 60.1 - 2 * 0.2 - 0.05, places=6)
 
-    def test_the_pocket_takes_the_largest_module(self):
+    def test_the_pocket_takes_the_largest_module_from_its_datum_walls(self):
         (w, h), _ = self.i["display"]
         b = self.p["facts"]["pocket"]
         tol = self.i["t"]["display"]["outline_tol_mm"]
-        self.assertGreater(b[2] - b[0], w + 2 * tol)
-        self.assertGreater(b[3] - b[1], h + 2 * tol)
+        self.assertGreater(b[2] - b[0], w + tol)
+        self.assertGreater(b[3] - b[1], h + tol)
+
+    def test_the_fingers_press_the_smallest_module_and_take_the_largest(self):
+        rows = {c[0]: c for c in build.checks(self.i, self.p)}
+        self.assertTrue(rows["fingers: deflection at the largest module, under the slot"][3])
+        d = self.i["t"]["display"]
+        pk = self.p["facts"]["pocket"]
+        f1 = next(f for f in self.p["features"] if f["id"] == "finger-1")
+        smallest = self.i["display"][0][0] - d["outline_tol_mm"]
+        self.assertAlmostEqual(pk[0] + smallest - f1["box"][0], d["fingers"]["press_min_mm"], places=6)
+        self.assertAlmostEqual(pk[0], self.i["display"][1][0] - self.i["display"][0][0] / 2, places=6)
 
     def test_below_the_seat_only_the_rings_outside_the_display(self):
         seat = self.p["facts"]["seat_z"]

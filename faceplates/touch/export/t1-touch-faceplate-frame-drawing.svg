@@ -41,12 +41,21 @@
 <circle cx="33.9" cy="209" r="3.8" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="139.6" cy="209" r="3.8" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="28.968" cy="74.294" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="28.968" y="75.194" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">4</text>
-<rect x="30.84" y="68.36" width="110.32" height="167.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="31.54" y="69.06" width="109.72" height="166.68" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="84.841" cy="120.376" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="84.841" y="121.276" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">5</text>
+<rect x="139.66" y="182" width="1.62" height="6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="139.66" y="122" width="1.62" height="6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="111" y="234.14" width="6" height="1.62" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="142.26" y="181.6" width="1.7" height="27.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="142.26" y="101" width="1.7" height="27.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<rect x="110.6" y="236.74" width="27.4" height="1.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<circle cx="143.491" cy="183.25" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="143.491" y="184.15" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">6</text>
 <rect x="28.38" y="64.88" width="115.24" height="180.24" rx="5.12" fill="none" stroke="#1a1a1a" stroke-width="0.3" stroke-dasharray="2 0.8"/>
-<circle cx="89.491" cy="248.85" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="89.491" y="249.75" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">6</text>
+<circle cx="91.499" cy="244.508" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="91.499" y="245.408" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">7</text>
 <rect x="152" y="155" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="154.5" y="158.1" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">B</text>
 <rect x="110" y="57" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="112.5" y="60.1" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">C</text>
+<rect x="38" y="155" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="40.5" y="158.1" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">D</text>
+<rect x="76" y="74" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="78.5" y="77.1" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">E</text>
 <text x="170" y="36" font-family="Helvetica, Arial, sans-serif" font-size="3" text-anchor="start" font-weight="bold" fill="#1a1a1a">Land 4, from +x (right wall), 6:1</text>
 <rect x="179.6" y="68.8" width="47.4" height="8.4" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <rect x="179.6" y="68.8" width="1.2" height="8.4" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
@@ -88,18 +97,25 @@
 <text x="222" y="143" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">below the seat</text>
 <text x="320" y="140.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">diameter +0.03/−0; position to B and C ±0.1</text>
 <text x="171" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">5</text>
-<text x="179" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Display pocket</text>
-<text x="222" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the display module's pocket: the largest module (E35GH +-0.3, Rev 1.0 p. 2) and 0.05</text>
-<text x="222" y="149.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">each side</text>
-<text x="320" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">width and height +0.05/−0</text>
-<text x="171" y="154" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">6</text>
-<text x="179" y="154" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Lens ledge (A)</text>
-<text x="222" y="154" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the lens's pocket and its ledge at the display's front face: the lens's front flush with</text>
-<text x="222" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the core's rim</text>
-<text x="320" y="154" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">ledge height to A ±0.05; pocket width and height +0.05/−0</text>
+<text x="179" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Display pocket (D, E)</text>
+<text x="222" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the display module's pocket: its left and top walls the datums the module is pushed</text>
+<text x="222" y="149.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">against (the edges its active area is dimensioned from, E35GH Rev 1.0 p. 3), its right</text>
+<text x="222" y="152.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">and bottom walls clearing the largest module (+-0.3, p. 2) by 0.1</text>
+<text x="320" y="147.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">left and top walls to B and C ±0.05; width and height +0.05/−0</text>
+<text x="171" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">6</text>
+<text x="179" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Display fingers</text>
+<text x="222" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the three fingers that push the module into its datum corner: each bump's face to the</text>
+<text x="222" y="159.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">opposite datum wall presses the smallest module 0.1, its slot takes the largest</text>
+<text x="222" y="161.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">(checks.md)</text>
+<text x="320" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">bump face to the opposite datum wall ±0.02; slot width ±0.02</text>
+<text x="171" y="166" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">7</text>
+<text x="179" y="166" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Lens ledge (A)</text>
+<text x="222" y="166" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the lens's pocket and its ledge at the display's front face: the lens's front flush with</text>
+<text x="222" y="168.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the core's rim</text>
+<text x="320" y="166" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">ledge height to A ±0.05; pocket width and height +0.05/−0</text>
 <text x="170" y="232" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">1. The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.</text>
 <text x="170" y="235.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">2. Datum A: the seat, the frame's underside at z 6.1, where the display module's back and the sleeves' tops meet. B: the mid-plane between the side</text>
-<text x="170" y="238.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">   lands. C: the mid-plane between the end lands.</text>
+<text x="170" y="238.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">   lands. C: the mid-plane between the end lands. D and E: the display pocket's left and top walls, against which the fingers push the module.</text>
 <text x="170" y="241.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">3. Material PC-GF10: the grade is not chosen (UNVERIFIED until its maker's data sheet is read). Prototype machined from stock; production moulded, the</text>
 <text x="170" y="244.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">   lands and their slots held in the tool.</text>
 <text x="170" y="248" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">4. Inner corners R0.2 max where the STEP draws them sharp (PC is notch-sensitive); every land's bump takes a 0.1 x 45 degree lead-in on its underside</text>

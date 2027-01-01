@@ -1,5 +1,5 @@
 # Fabrication and assembly notes for coupon C3 of the T1 HAT flat cable (spec §14): the cable's notes, for the
-# same build at 40 mm; ordered on the same panel as the cable.
+# same build at 40 mm; ordered in the same flex array as the cable.
 #
 # ../hat-flat-cable/pcb/fab.py --project . runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md from this file, the
 # board's facts and stackup.toml; ../hat-flat-cable/pcb/build.py --project . also writes these notes on the board's User.Comments layer
@@ -44,10 +44,21 @@ id = "Q7"
 text = "The stiffeners stop 0.2 mm inside the outline: what stiffener-to-outline distance and position tolerance do you hold?"
 sources = "HFC-19, pcbway-flex v2 open questions"
 
+[[question]]
+id = "Q8"
+text = "The cable (22.7 x 100.0 mm, the length the spec's §15 assumption until the case gives it) and coupon C3 (22.7 x 40.0 mm) are small flex circuits: please deliver coupon C3 and the cable together in your own flex array, with the steel stiffeners bonded and the tabs you use for flex. What array, tab width and tab positions do you propose? We would keep the tabs off each stiffened end (the header, its fan-out and the steel's edge) and off the cable's bend zone and its margin."
+sources = "tools odw pcb panel (a flex array is not in the tool yet: the fab publishes no flex array rules); spec §11 (stiffeners), HFC-18, HFC-19; the bend zone BEND1 (cable only)"
+
 [[note]]
 section = "Board"
-text = "Test coupon C3 of the HAT flat cable: the same build as the cable at 40 mm, on the same panel and in the same lot, for the same impedance and loss measurements."
+text = "Test coupon C3 of the HAT flat cable: the same build as the cable at 40 mm, in the same flex array and the same lot, for the same impedance and loss measurements."
 sources = "spec §14 C3"
+
+[[note]]
+section = "Board"
+text = "Delivered in the fab's flex array, with the cable; tabs off the stiffened ends and the cable's bend zone."
+sources = "spec §14"
+confirm = "Q8"
 
 [[note]]
 section = "Board"
@@ -111,7 +122,7 @@ confirm = "Q5"
 
 [[note]]
 section = "Assembly"
-text = "Solder paste stencil 0.08 mm, on the L1 face, apertures as the paste layer gives (the cable's thickness, on the same panel): all 108 apertures pass; every aperture's area ratio is 0.66 or more."
+text = "Solder paste stencil 0.08 mm, on the L1 face, apertures as the paste layer gives (the cable's thickness, in the same array): all 108 apertures pass; every aperture's area ratio is 0.66 or more."
 sources = "tools' stencil check (108 apertures pass at 0.08, 0.10 and 0.12 mm; hardware/hat-flat-cable/pcb/tests/test_readiness.py); area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
 
 [[note]]

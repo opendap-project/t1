@@ -123,5 +123,20 @@ class MixedPanel(unittest.TestCase):
                 self.assertFalse(os.path.exists(os.path.join(HW, p, "panel.toml")))
 
 
+class FlexArray(unittest.TestCase):
+    """The cable and coupon C3 come in the fab's own flex array (the panel tool takes no flex), both together: each
+    asks for it, names the other and the size of both, and keeps tabs off the stiffened ends and the bend."""
+
+    def test_each_asks_for_the_fab_s_array_with_the_other(self):
+        for p, other in (("hat-flat-cable", "coupon C3"), ("hat-flat-cable-c3", "the cable")):
+            with self.subTest(p):
+                asks = [q for q in notes(p)["question"] if "flex array" in q["text"]]
+                self.assertEqual(len(asks), 1)
+                text = asks[0]["text"]
+                for part in (other, "22.7 x 100.0 mm", "22.7 x 40.0 mm", "stiffen", "bend"):
+                    self.assertIn(part, text)
+                self.assertFalse(os.path.exists(os.path.join(HW, p, "panel.toml")))
+
+
 if __name__ == "__main__":
     unittest.main()

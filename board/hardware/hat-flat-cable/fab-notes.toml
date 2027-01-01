@@ -43,11 +43,22 @@ id = "Q7"
 text = "The stiffeners stop 0.2 mm inside the outline: what stiffener-to-outline distance and position tolerance do you hold?"
 sources = "HFC-19, pcbway-flex v2 open questions"
 
+[[question]]
+id = "Q8"
+text = "The cable (22.7 x 100.0 mm, the length the spec's §15 assumption until the case gives it) and coupon C3 (22.7 x 40.0 mm) are small flex circuits: please deliver the cable and coupon C3 together in your own flex array, with the steel stiffeners bonded and the tabs you use for flex. What array, tab width and tab positions do you propose? We would keep the tabs off each stiffened end (the header, its fan-out and the steel's edge) and off the cable's bend zone and its margin."
+sources = "tools odw pcb panel (a flex array is not in the tool yet: the fab publishes no flex array rules); spec §11 (stiffeners), HFC-18, HFC-19; the bend zone BEND1 (cable only)"
+
 [[note]]
 section = "Board"
 text = "Flex circuit, 4 copper layers on polyimide, finished thickness {thickness_mm} mm nominal on base copper, +/-0.03 mm."
 sources = "spec §4"
 confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Delivered in the fab's flex array, with coupon C3; tabs off the stiffened ends and the cable's bend zone."
+sources = "spec §14"
+confirm = "Q8"
 
 [[note]]
 section = "Board"

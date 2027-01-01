@@ -10,7 +10,7 @@ title = "OpenDAP T1 HAT cable 2x-thru"
 
 [[question]]
 id = "Q1"
-text = "Please build this board with the fixture board (OpenDAP T1 HAT cable fixture) on one panel, on your 4-layers Regular 1.6 mm stack-up, with the fixture's 50 ohm impedance control on L1 over L2 (293 um drawn)."
+text = "Please build this board with the fixture board (OpenDAP T1 HAT cable fixture) on one panel, on your 4-layers Regular 1.6 mm stack-up, with the fixture's 50 ohm impedance control on L1 over L2 (293 um drawn). The SMA jacks are edge-mount and stand past the board once fitted, so no rail or tab on the jack edges (this board's two short edges, the fixture's right edge)."
 sources = "spec §14 C2, stackup.toml"
 
 [[question]]

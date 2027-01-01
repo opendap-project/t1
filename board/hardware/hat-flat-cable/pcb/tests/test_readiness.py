@@ -99,5 +99,29 @@ class Readiness(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(HW, "speaker-module", "panel.toml")))
 
 
+def notes(p):
+    with open(os.path.join(HW, p, "fab-notes.toml"), "rb") as fh:
+        return tomllib.load(fh)
+
+
+class MixedPanel(unittest.TestCase):
+    """The fixture board and the 2x-thru share one panel the fab draws (the panel tool takes identical boards only):
+    each asks for it, names the other, and keeps the jacks' edges free of rails and tabs."""
+
+    PAIR = {"hat-flat-cable-fixture": ("OpenDAP T1 HAT cable 2x-thru", "right edge"),
+            "hat-flat-cable-2xthru": ("OpenDAP T1 HAT cable fixture", "two short edges")}
+
+    def test_each_asks_for_the_shared_panel_and_the_jack_edges_free(self):
+        for p, (other, edges) in self.PAIR.items():
+            with self.subTest(p):
+                asks = [q for q in notes(p)["question"] if "one panel" in q["text"]]
+                self.assertEqual(len(asks), 1)
+                text = asks[0]["text"]
+                self.assertIn(other, text)
+                self.assertIn("no rail or tab", text)
+                self.assertIn(edges, text)
+                self.assertFalse(os.path.exists(os.path.join(HW, p, "panel.toml")))
+
+
 if __name__ == "__main__":
     unittest.main()

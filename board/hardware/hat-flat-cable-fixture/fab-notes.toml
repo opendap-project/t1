@@ -17,11 +17,22 @@ id = "Q2"
 text = "The edge-mount SMA jacks' lands stop 0.105 mm inside the routed edge (the Samtec print SMA-J-P-X-ST-EM1-MKT Rev G draws them to the edge): is that within your routing tolerance without exposing the routed copper, or do you need more?"
 sources = "Samtec print Rev G"
 
+[[question]]
+id = "Q3"
+text = "Please build this board and the 2x-thru (OpenDAP T1 HAT cable 2x-thru, 120.8 x 20 mm, its own package) on one panel of your drawing, in the same lot: the de-embedding assumes both carry the same stack-up and etch. The SMA jacks are edge-mount and stand past the board once fitted, so no rail or tab on the jack edges (this board's right edge, the 2x-thru's two short edges): is that a panel you can draw and assemble?"
+sources = "spec §14 C2; the 2x-thru's fab notes Q1"
+
 [[note]]
 section = "Board"
 text = "Rigid FR-4, 4 copper layers, the fab's 4-layers Regular 1.6 mm stack-up: finished thickness {thickness_mm} mm, +/-10 %."
 sources = "stackup.toml"
 confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Same panel as the 2x-thru, the jack edges free of rails and tabs."
+sources = "spec §14 C2"
+confirm = "Q3"
 
 [[note]]
 section = "Board"

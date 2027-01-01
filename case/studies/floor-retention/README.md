@@ -23,8 +23,12 @@
 - **Contacts and foam.** With the pack on the stops, the contacts work at 2.00 to 2.50 mm (power pads) and 2.20 to 2.70 mm (signal pads), within the 1.6 to 2.8 mm range, whatever the board's thickness. The foam compresses to 0.498 mm at the thickest pack and keeps about 0.3 mm to swell.
 - **A pack that bends needs a stated stiffness.** Between the two bottom-corner stubs the pack spans 50.3 mm, and the net preload acts 33.65 mm from the left stub. Along its left edge it runs 63.2 mm beyond the left stub with no stop, which is harmless while nothing pushes there.
   - At ADR 0006's ratio (the patch six times the contacts), the net push is 30 contact forces. To keep 0.05 mm off the sheet, the pack needs 1.25 × 10⁶ N mm² of stiffness across that span per newton of one contact's force. That equals a 50 mm wide steel plate about 1.1 mm thick at 1 N.
-  - At a seating ratio of 1.5, it needs 1.25 × 10⁵ N mm², or 2.5 × 10⁴ if the sheet's own 0.2 mm clearance counts too.
-  - The pack specification states this stiffness over the 50.3 mm span. Once rigid stops take the excess, the ratio can drop to what seating needs.
+  - **Seating instead of a ratio.** A rigid stop bounds the pack's travel toward the board. The foam still has to hold the pack on its stops against its own inertia, because a pack lifting off its contacts cuts the power. The least net push is therefore the pack's mass times the design acceleration, times 1.5:
+    - the design acceleration is ETSI EN 300 019-2-7 class 7M3 (portable), 1 000 m/s², 6 ms half sine, performance criterion A (the equipment functions during the test); no T1 or board requirement sets a shock level;
+    - the contacts' force adds to the patch's total, not to the net that bends the pack;
+    - per newton of net push, the pack needs 4.2 × 10⁴ N mm² (off the sheet) or 8.3 × 10³ (the sheet off the back parts).
+  - **The result is a very stiff pack.** The pack's mass is not stated; for 40 to 100 g, the net push is 60 to 150 N. The pack would need the stiffness of a 50 mm wide aluminium plate 2.05 to 2.78 mm thick to stay off the sheet, or 1.20 to 1.62 mm thick counting the sheet's clearance. The patch's total, at 69 to 159 N, stays within the hooks' 273 N.
+  - **A third stop cannot go at the terminal end in the core.** A stub at the pocket's bottom edge finds no clear x: the contacts (J702, J703), F701, Q701, the HAT connector J4701, J3401, J4001, C4603 and C804 block it (`stops.terminal_stubs`). The left wall is taken by U2502 and U2602 (above).
   - Still UNVERIFIED, all items of the pack specification: the foam's solid height, the stops' and pads' tolerances, the pack's flatness and rigidity, and the pack's least thickness (which sets the foam's least force).
 
 **Run.** `python3 run.py [--check]`; tests: `python3 -m unittest discover -s tests`.

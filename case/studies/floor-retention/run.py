@@ -188,6 +188,7 @@ def evaluate(c=None, p=None, facts=None):
     with open(os.path.join(REPO, "case", "core", "core.toml"), "rb") as fh:
         pocket = tomllib.load(fh)["floor"]["pocket"]
     rigid = stops.evaluate(p, back_parts(p, facts), c, hx, lv, [q["box"] for q in p["pocket_floor"][1:]], pocket)
+    rigid["terminal"] = stops.terminal_stubs(p, back_parts(p, facts), c, pocket)
     rigid["margins"] = (c["stops"]["proud_mm"], c["stops"]["proud_mm"] + c["pack"]["sheet_clearance_mm"])
     return {"rigid": rigid, "pieces": pieces, "lengths": lengths, "stops": stops_, "notches": notches, "z": (z0, z1),
             "overlap": overlap, "area": area, "stress": stress, "limit": limit, "checks": checks,
@@ -258,7 +259,33 @@ def report(r):
             "|---|---|---|---|---|"]
     for name, ratio, net, ei1, ei2 in s["rows"]:
         out.append("| %s | %g | %g | %.0f | %.0f |" % (name, ratio, net, ei1, ei2))
+    q = s["seat_inputs"]
+    e = q["e_gpa"] * 1000
+    w = q["plate_width_mm"]
+
+    def plate(ei):
+        return (12 * ei / (e * w)) ** (1 / 3)
+    out += ["", "Seating (case ADR 0010): the least net push is the pack's mass times %g m/s2 (ETSI EN 300 019-2-7 "
+            "class 7M3 shock) times %g. Per newton of net push the pack needs %.0f N mm2 (off the sheet) or %.0f "
+            "(the sheet off the back parts). The patch's total adds the six contacts' force (%.1f N each here, "
+            "UNVERIFIED) and stays within the hooks' %g N. The equivalent plate is aluminium (%g GPa), %g mm wide:" % (
+                q["acceleration_m_s2"], q["margin"], s["per_net"][0], s["per_net"][1], q["contact_force_n"],
+                q["hooks_n"], q["e_gpa"], w), "",
+            "| Pack mass (g, UNVERIFIED) | Net push (N) | Stiffness: off the sheet | Equivalent plate (mm) | "
+            "Stiffness: the sheet off the back parts | Equivalent plate (mm) | Patch total (N) |",
+            "|---|---|---|---|---|---|---|"]
+    for m, n, ei1, ei2, total in s["seating"]:
+        out.append("| %g | %.1f | %.0f | %.2f | %.0f | %.2f | %.1f |" % (m, n, ei1, plate(ei1), ei2, plate(ei2),
+                                                                           total))
+    tr = g["terminal"]
+    out += ["", "A third stop at the terminal end (a stub from the core at the pocket's bottom edge, rooted %.1f mm below "
+            "it): clear centre runs %s; blocked by %s." % (c_root(s), ", ".join("x %.2f to %.2f" % r for r in tr["runs"])
+                                                        or "none", ", ".join(tr["blockers"]) or "nothing")]
     return "\n".join(out) + "\n"
+
+
+def c_root(s):
+    return s["seat_inputs"]["terminal_root_mm"]
 
 
 def main(argv):

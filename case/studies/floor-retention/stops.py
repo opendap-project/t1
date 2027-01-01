@@ -44,6 +44,29 @@ def stubs(p, parts, c, wall, pocket):
     return out, runs
 
 
+def terminal_stubs(p, parts, c, pocket):
+    """A third stop at the pack's terminal end: a stub from the core at the pocket's bottom edge, standing the full
+    gap, over the pocket by the overlap. The clear runs of its centre x and the parts that block it."""
+    s = c["stops"]
+    top = p["board"]["back"] - s["board_clearance_mm"]
+    w, step, y = s["width_mm"], s["search_step_mm"], pocket[1]
+    runs, cur, blockers = [], None, set()
+    n0, n1 = math.ceil((pocket[0] + w / 2) / step), math.floor((pocket[2] - w / 2) / step)
+    for i in range(n0, n1 + 2):
+        x = i * step
+        b = None if i > n1 else _blocker(parts, (x - w / 2, y - s["terminal_root_mm"], x + w / 2,
+                                                 y + s["overlap_mm"]), top, s["part_clearance_mm"])
+        if i <= n1 and b is None:
+            cur = [x, x] if cur is None else [cur[0], x]
+        else:
+            if b:
+                blockers.add(b)
+            if cur is not None:
+                runs.append((_r(cur[0]), _r(cur[1])))
+                cur = None
+    return {"runs": runs, "blockers": sorted(blockers)}
+
+
 def hull(pts):
     pts = sorted(set(pts))
     if len(pts) < 3:
@@ -127,13 +150,20 @@ def pack_span(st, c, pocket):
     a = g["load_at"][0] - xl
     b = L - a
     coef = a ** 2 * b ** 2 / (3 * L)              # deflection at the load = F coef / EI
-    out = []
-    for name, ratio in (("ADR 0006 ratio", k["patch_ratio"]), ("seating ratio", k["seat_ratio"])):
-        net = (ratio - 1) * k["contacts"]
-        out.append((name, ratio, net, _r(net * coef / g["proud_mm"]),
-                    _r(net * coef / (g["proud_mm"] + k["sheet_clearance_mm"]))))
+    per_net = (coef / g["proud_mm"], coef / (g["proud_mm"] + k["sheet_clearance_mm"]))
+    net = (k["patch_ratio"] - 1) * k["contacts"]
+    out = [("ADR 0006 ratio", k["patch_ratio"], net, _r(net * per_net[0]), _r(net * per_net[1]))]
+    s = c["seating"]
+    seat = []
+    for m in s["pack_mass_g"]:
+        n = s["margin"] * s["acceleration_m_s2"] * m / 1000
+        seat.append((m, _r(n), _r(n * per_net[0]), _r(n * per_net[1]),
+                     _r(n + k["contacts"] * s["contact_force_n"])))
     far = pocket[3] - left["box"][3]
-    return {"span": _r(L), "load_x": _r(a), "rows": out, "left_free": _r(far), "left_at": left["y"]}
+    return {"span": _r(L), "load_x": _r(a), "rows": out, "seating": seat, "per_net": tuple(_r(v) for v in per_net),
+            "seat_inputs": dict(s, e_gpa=c["bending"]["e_gpa"], hooks_n=c["load"]["force_n"],
+                                terminal_root_mm=g["terminal_root_mm"]),
+            "left_free": _r(far), "left_at": left["y"]}
 
 
 def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):

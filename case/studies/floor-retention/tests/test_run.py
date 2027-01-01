@@ -76,8 +76,20 @@ class Study(unittest.TestCase):
         s = self.r["rigid"]["span"]
         self.assertGreater(s["span"], 45)
         self.assertLess(s["load_x"], s["span"])
-        adr, seat = s["rows"]
-        self.assertAlmostEqual(adr[3] / seat[3], (6 - 1) / (1.5 - 1), places=2)
+        adr = s["rows"][0]
+        self.assertEqual(adr[2], 30)
+
+    def test_the_seating_push_is_the_pack_mass_times_the_shock_with_margin(self):
+        s, c = self.r["rigid"]["span"], self.c["seating"]
+        for m, net, ei1, ei2, total in s["seating"]:
+            self.assertAlmostEqual(net, c["margin"] * c["acceleration_m_s2"] * m / 1000, places=3)
+            self.assertAlmostEqual(ei1 / net, s["per_net"][0], delta=1)
+            self.assertLessEqual(total, self.c["load"]["force_n"])
+
+    def test_no_third_stop_fits_at_the_terminal_end_in_the_core(self):
+        tr = self.r["rigid"]["terminal"]
+        self.assertTrue(all(b - a < 1.0 for a, b in tr["runs"]))
+        self.assertIn("J4701", tr["blockers"])
 
     def test_results_current(self):
         with open(run.RESULTS, encoding="utf-8") as fh:

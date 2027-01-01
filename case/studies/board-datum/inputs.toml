@@ -123,6 +123,17 @@ round_mm = 1.1
 slot_width_mm = 1.1
 slot_len_mm = 1.8
 
+[diamond]
+# DH2 as a drilled round hole on a relieved (diamond) pin in the core: the pin bears across the line DH1-DH2 and
+# floats along it (anchors.diamond). The drilled sizes tried stay within the slot's 1.8 mm, so the site search's
+# ring rule holds; the pin is ground to a drawing (h6 tolerance, ISO 286 for 1 to 3 mm: 0 / -0.006).
+hole_mm = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8]
+pin_tol_mm = 0.006
+pin_step_mm = 0.005
+min_radial_mm = 0.0
+land_mm = 0.25
+land_source = "UNVERIFIED: a land 0.25 mm wide along the line on the relieved pin; the machinist confirms it holds"
+
 [diagonal]
 # Where the slot may go on the diagonal: the top band between the pocket and the top wall, searched on this step.
 # The slot's edge keeps off each anchor's bearing ring: the boss's top on the board's back, 5.0 mm across.
@@ -131,6 +142,11 @@ step_mm = 0.25
 anchor_ring_mm = 2.5
 anchor_ring_source = "core.toml [board_mount] boss_od_mm 5.0 (H1's 4.2 is smaller)"
 ring_margin_mm = 0.2
+edge_web_mm = 1.5
+courtyard_back_mm = 0.85
+courtyard_front_mm = 0.5
+courtyard_source = "board PCB-M-08: no back courtyard within 1.4 mm and no front courtyard within 1.05 mm of a 1.10 mm datum hole's centre, i.e. 0.85 and 0.5 mm beyond its edge; kept beyond the edge of the larger hole"
+edge_web_source = "board PCB-H-04: a mounting hole's edge 1.5 mm from the board's edge (the pin takes the board's in-plane load in a drop, as a mounting hole does)"
 
 [[option]]
 key = "today"
@@ -226,6 +242,30 @@ case = "drawing"
 board_position = "hole_position_tight_mm"
 outline = "outline_tight_mm"
 slot = "drilled"
+gap_mm = 0.6
+
+[[option]]
+key = "diagonal-open-anchors-diamond"
+name = "As diagonal-open-anchors, with DH2 a drilled round hole on a relieved (diamond) pin instead of a slot"
+dh2 = "top"
+board_hole_mm = 2.6
+case_bore_mm = 2.6
+case = "drawing"
+board_position = "hole_position_tight_mm"
+outline = "outline_tight_mm"
+slot = "diamond"
+gap_mm = 0.6
+
+[[option]]
+key = "diagonal-anchors-2.7-diamond"
+name = "As diagonal-open-anchors-diamond, with the anchors opened to 2.7 in the board and the case (the board's ring under the 3.8 mm sleeve 0.55)"
+dh2 = "top"
+board_hole_mm = 2.7
+case_bore_mm = 2.7
+case = "drawing"
+board_position = "hole_position_tight_mm"
+outline = "outline_tight_mm"
+slot = "diamond"
 gap_mm = 0.6
 
 [[option]]

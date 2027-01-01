@@ -88,13 +88,16 @@ def nose_lower(cover, fr):
     return fr["cover"][0] + h["length_mm"] - h["nose_height_mm"] + h["interference_mm"]
 
 
-def cover_features(cover, fr):
+def cover_features(cover, fr, assembled=False):
+    """The cover's solids. Free (the fab part, its STEP): each nose's retention face at the hook's length less the nose
+    from the plate's inner face. Assembled (the device, for the checks and the interference): each hook stretched by
+    the interference, its nose's face on the recess's lower face."""
     p, h = cover["plate"], cover["hook"]
     c = p["clearance_mm"]
     z1, z0 = fr["cover"]
     out = [{"id": "plate", "kind": "rrect", "op": "add", "size": [_r(2 * (fr["hx"] - c)), _r(2 * (fr["hy"] - c))],
             "radius": _r(fr["ri"] - c), "z": [z0, z1]}]
-    lower = nose_lower(cover, fr)          # as assembled: the nose's retention face on the recess's lower face
+    lower = nose_lower(cover, fr) - (0.0 if assembled else h["interference_mm"])
     top = lower + h["nose_height_mm"]
     g, t = h["gap_to_wall_mm"], h["thickness_mm"]
     for i, s in enumerate(h["sites"], 1):
@@ -136,7 +139,8 @@ def core_features(cover, fr):
 
 def plan(cover, core, env):
     fr = frame(core, env)
-    return {"frame": fr, "features": cover_features(cover, fr), "core_features": core_features(cover, fr)}
+    return {"frame": fr, "features": cover_features(cover, fr), "assembled": cover_features(cover, fr, True),
+            "core_features": core_features(cover, fr)}
 
 
 def hook_mechanics(cover):

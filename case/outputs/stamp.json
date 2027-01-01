@@ -19,12 +19,12 @@
   },
   {
    "inputs": {
-    "export/t1-back-cover-drawing.svg": "0ee7952d8010111c2ca15370a56eb369c0e48b67d8159f29e70fb86f4083b279"
+    "export/t1-back-cover-drawing.svg": "e78c114a213afe292af100bb788d0143e2e5ea6f5c53527934a8c49fe5e40fc2"
    },
    "name": "t1-back-cover-drawing",
    "options": "d98505dc0fc7c8e91465785e2bfa9849473d588cd3033c7ad735cbe9bd8b05e7",
    "outputs": {
-    "t1-back-cover-drawing/t1-back-cover-drawing.pdf": "ac76fea3abd88fc96426ee9738c1c7cb6e1b091fbbfcd9bee96ea98f8bea28cf"
+    "t1-back-cover-drawing/t1-back-cover-drawing.pdf": "c2fe20c175555424c00cabb5abd2e46c89110b191855ee97ae83cbb1e71d88dc"
    },
    "path": "export/t1-back-cover-drawing.svg",
    "programs": {

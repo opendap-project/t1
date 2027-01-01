@@ -14,7 +14,7 @@ scale = "plan view 2:1, hook section 8:1, post section 4:1"
 notes = [
   "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
   "Datum A: the plate's inner face, which seats on the core's ledges. B: the plate's long edges (x). C: its short edges (y).",
-  "The STEP draws each hook as assembled, stretched by the 0.03 interference: cut the nose's retention face 4.1 from A (free), not 4.13.",
+  "The STEP is the free part: each nose's retention face 4.1 from A, as cut. Assembled, the hook stretches by the 0.03 interference onto the core's recess.",
   "The seal (foam strip or TPE lip), the preload foam patches and the detect pill are bought or die-cut parts (the BOM), not cut here.",
   "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
 ]

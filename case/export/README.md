@@ -10,7 +10,7 @@ Consumers read only this folder, never the sources.
 | `t1-case-core.step` | The case core as one solid, CASE-012 frame (origin at the device centre, +z towards the faceplate) |
 | `t1-pocket-floor.step` | The pocket floor's aluminium sheet as one solid, CASE-012 frame (`python3 case/pocket-floor/cad/build.py`) |
 | `t1-strip-nut.step` | The side-key strips' nut, a tapped plate, as one solid in its own frame: origin on the thread's axis at the soldered face (`python3 case/strip-nut/cad/build.py`) |
-| `t1-back-cover.step` | The basic back cover with its snap hooks as one solid, CASE-012 frame (`python3 case/back-cover/cad/build.py`) |
+| `t1-back-cover.step` | The basic back cover with its snap hooks as one solid, CASE-012 frame, as cut: the free part, each hook unstretched (`python3 case/back-cover/cad/build.py`) |
 | `t1-speaker-box.step` | The speaker box's body as one solid, CASE-012 frame (`python3 case/speaker-box/cad/build.py`) |
 | `t1-case-core-drawing.svg` | The case core's fab drawing, a fab input beside its STEP: datums A (boss tops), B and C (the datum pins' bores), the critical features and their tolerances, ISO 2768-m elsewhere (`python3 case/core/cad/drawing.py`; the table is `case/core/drawing.md`; its PDF is `case/outputs/t1-case-core-drawing/t1-case-core-drawing.pdf`, from `odw render update case`) |
 | `t1-back-cover-drawing.svg` | The back cover's fab drawing: datums A (the plate's inner face), B and C (its edges), the plate outline, the hooks' retention faces (cut free, 4.1 from A), undercuts and beams, and the cover-detect post (`python3 case/back-cover/cad/drawing.py`; the table is `case/back-cover/drawing.md`; its PDF is `case/outputs/t1-back-cover-drawing/t1-back-cover-drawing.pdf`) |

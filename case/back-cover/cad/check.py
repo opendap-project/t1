@@ -107,11 +107,11 @@ def things(cover):
 def clearance(cover, p, min_gap=0.2):
     obs, openings = things(cover)
     obs = list(obs) + [(f["id"], [f["box"][0], f["box"][1], f["z"][0], f["box"][2], f["box"][3], f["z"][1]])
-                       for f in p["features"] if f["id"] == "detect-post"]
+                       for f in p["assembled"] if f["id"] == "detect-post"]
     h = cover["hook"]
     out = []
     worst = None
-    for f in p["features"]:
+    for f in p["assembled"]:
         if not f["id"].startswith("hook-") or f["id"].endswith("nose"):
             continue
         b = list(f["box"])

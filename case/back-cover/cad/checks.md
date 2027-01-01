@@ -45,7 +45,7 @@ A HAT case replaces the plate (CASE-006). The recesses and seats are the core's 
 
 ## STEP interference
 
-The cover's STEP (one valid solid, 8656.8 mm³) against the core's and the speaker box's STEPs (contact allowed: the seats and the recesses' faces).
+The cover's STEP is the free part (one valid solid, 8656.0 mm³): each nose's retention face 4.1 mm from the plate's inner face, as cut. The interference runs on the cover as assembled, each hook stretched by 0.03 mm onto its recess's face, against the core's and the speaker box's STEPs (contact allowed: the seats and the recesses' faces).
 
 | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|

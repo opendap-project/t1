@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # The side-key strips' nut
 
-Each side-key strip is locked by two M1.6 screws driven from the back into a nut on the strip ([ADR 0009](../../docs/adr/0009-the-side-buttons-are-side-key-flex-strips-set-at-assembly.md) item 6). The strips' band has one nut envelope: 2.6 mm square on a 2.6 mm land ([wall-band study](../wall-band/)). No catalogue SMT M1.6 nut is that small. The nearest one is the Würth Elektronik WA-SMSI 9774010633R: M1.6, 1.0 ±0.1 mm high, a 3.3 mm body on a 4.0 mm land with a 2.1 mm hole, reflow to J-STD-020 (260 °C class), MSL 1, tape and reel. `run.py` tries each way of carrying a nut, in order of preference, and keeps the first that passes.
+Each side-key strip is locked by two M1.6 screws driven from the back into a nut on the strip ([ADR 0009](../../docs/adr/0009-the-side-buttons-are-side-key-flex-strips-set-at-assembly.md) item 6). The strips' band has one nut envelope: 2.6 mm square on a 2.6 mm land ([wall-band study](../wall-band/)). No catalogue SMT M1.6 nut is that small. The nearest one is the Würth Elektronik WA-SMSI 9774010633R: M1.6, 1.0 ±0.1 mm high, a 3.3 mm body on a 4.0 mm land with a 2.1 mm hole, reflow to J-STD-020 (260 °C class), MSL 1, tape and reel; a 1.9 × 0.7 mm spigot below its body enters the hole (datasheet rev 001.000). `run.py` tries each way of carrying a nut, in order of preference, and keeps the first that passes.
 
 `run.py` reads [`inputs.toml`](inputs.toml) and places each option's part on the strips by the wall-band study's rules:
 
@@ -24,6 +24,7 @@ It then runs the wall-band study's checks on that placement: every body in the b
 ## Results
 
 - **Widened: fails.** The strips run beside the battery pocket (|x| 25.65 from y −28.55 to 38.55). Every lock lies inside that span, and the stiffener passes 0.044 mm above the pack's face, so no ear can reach inboard. The band from the pocket's clearance to the wall is 4.0 mm wide; the land needs 4.6. The body also meets the H1 boss (upper left), the diode D4101 (lower right) and the pack's stop (upper right).
+- **Both Würth options also need the rib changed:** its 1.9 × 0.7 mm spigot below the body stands 0.244 mm past the strip's steel (0.456 mm of flex and steel), into a rib slot only 1.7 mm wide. Each lock would need the slot widened or a 0.25 mm relief. `run.py` does not model this; each option fails on the band first.
 - **Within the strip: fails.** The land cut to the strip's 3.35 mm of copper carries the body. But the 4.0 mm land pushes each end lock 0.7 mm farther from its switch. The upper left lock then meets the H1 boss, and the upper right strip end meets the pack's stop, its driver's column a back-cover seat. Moving those locks farther out only closes on the same boss and stop. The lower right lock meets D4101.
 - **Kept: the tapped plate.** It fits the present envelope and land, so the strips, the ribs and the core do not change. It is made to a drawing in [`case/strip-nut`](../../strip-nut/): brass, tin over nickel, reflowed with the switches.
 

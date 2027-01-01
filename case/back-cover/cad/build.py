@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build the T1 basic back cover from its data: the plan (plan.py), the checks (check.py), the solid (the case core's
 FreeCAD writer, case/core/cad/freecad_write.py), its STEP in case/export/ and the STEP interference against the
-core's, the speaker box's and the board's exports (odw mech interfere).
+core's, the speaker box's and the board's exports (odw mech interfere). The STEP is the free part, the hooks as cut (a
+fab input agrees with the drawing); the interference runs on the cover as assembled, each hook stretched by the
+interference onto its recess's face, written only to a temporary STEP.
 
     python3 case/back-cover/cad/build.py            plan, checks, STEP, interference; writes checks.md
     python3 case/back-cover/cad/build.py --check    exit 1 when checks.md is not what the data gives (no FreeCAD)
@@ -79,7 +81,28 @@ def report(cover, p):
     return out, rows
 
 
-def interfere(tmp):
+def _f(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def write_step(tmp, features, name):
+    """One FreeCAD writer run: the features' solid as a STEP in tmp, with its properties."""
+    pj, sp, pp = (os.path.join(tmp, name + n) for n in (".json", ".step", ".props.json"))
+    with open(pj, "w") as fh:
+        json.dump({"features": features}, fh, sort_keys=True)
+    env_ = dict(os.environ, CASE_PLAN=pj, CASE_STEP=sp, CASE_PROPS=pp)
+    code = "exec(open(%r).read()); exec(open(%r).read())" % (OCC_CAP, WRITER)
+    r = subprocess.run(low_priority() + [FREECADCMD, "-c", code], capture_output=True, text=True, env=env_)
+    if r.returncode != 0 or not os.path.exists(pp):
+        sys.stderr.write(r.stdout[-2000:] + r.stderr[-2000:])
+        raise SystemExit("build: the FreeCAD writer failed")
+    props = json.load(open(pp))
+    if props["solids"] != 1 or not props["valid"]:
+        raise SystemExit("build: the cover is not one valid solid: %s" % props)
+    return sp, props
+
+
+def interfere(tmp, cover_step):
     odw = shutil.which("odw")
     if not odw:
         return ["odw not found: the STEP interference check did not run."]
@@ -91,7 +114,7 @@ def interfere(tmp):
                  '[[body]]\nname = "box"\nstep = "%s"\n'
                  '[[pair]]\na = "cover"\nb = "core"\nclearance_mm = 0.0\n'
                  '[[pair]]\na = "cover"\nb = "box"\nclearance_mm = 0.0\n' % (
-                     os.path.join(EXPORT, STEP), os.path.join(EXPORT, "t1-case-core.step"),
+                     cover_step, os.path.join(EXPORT, "t1-case-core.step"),
                      os.path.join(EXPORT, "t1-speaker-box.step")))
     rep = os.path.join(tmp, "interfere.json")
     r = subprocess.run([odw, "mech", "interfere", spec, "--report", rep], capture_output=True, text=True)
@@ -122,27 +145,20 @@ def main(argv):
             return 1
         return 0
     with tempfile.TemporaryDirectory() as tmp:
-        pj, sp, pp = (os.path.join(tmp, n) for n in ("plan.json", "cover.step", "props.json"))
-        with open(pj, "w") as fh:
-            json.dump({"features": p["features"]}, fh, sort_keys=True)
-        env_ = dict(os.environ, CASE_PLAN=pj, CASE_STEP=sp, CASE_PROPS=pp)
-        code = "exec(open(%r).read()); exec(open(%r).read())" % (OCC_CAP, WRITER)
-        r = subprocess.run(low_priority() + [FREECADCMD, "-c", code], capture_output=True,
-                           text=True, env=env_)
-        if r.returncode != 0 or not os.path.exists(pp):
-            sys.stderr.write(r.stdout[-2000:] + r.stderr[-2000:])
-            raise SystemExit("build: the FreeCAD writer failed")
-        props = json.load(open(pp))
-        if props["solids"] != 1 or not props["valid"]:
-            raise SystemExit("build: the cover is not one valid solid: %s" % props)
+        sp, props = write_step(tmp, p["features"], "free")           # the fab part: the hooks as cut
         with open(sp) as fh:
             text = stable_step(fh.read(), STEP)
         with open(os.path.join(EXPORT, STEP), "w") as fh:
             fh.write(text)
+        ap, _ = write_step(tmp, p["assembled"], "assembled")         # the device: each hook stretched onto its face
         out += ["", "## STEP interference", "",
-                "The cover's STEP (one valid solid, %.1f mm³) against the core's and the speaker box's STEPs (contact "
-                "allowed: the seats and the recesses' faces)." % props["volume_mm3"], ""]
-        out += interfere(tmp)
+                "The cover's STEP is the free part (one valid solid, %.1f mm³): each nose's retention face %s mm from "
+                "the plate's inner face, as cut. The interference runs on the cover as assembled, each hook stretched "
+                "by %s mm onto its recess's face, against the core's and the speaker box's STEPs (contact allowed: the "
+                "seats and the recesses' faces)." % (props["volume_mm3"], _f(cover["hook"]["length_mm"] -
+                                                                         cover["hook"]["nose_height_mm"]),
+                                                      _f(cover["hook"]["interference_mm"])), ""]
+        out += interfere(tmp, ap)
     with open(CHECKS, "w") as fh:
         fh.write("\n".join(out) + "\n")
     print("build: %d rows, %d fail; checks in %s" % (len(rows), sum(r[3] == "fail" for r in rows), CHECKS))

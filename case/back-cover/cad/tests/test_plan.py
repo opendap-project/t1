@@ -42,7 +42,7 @@ class Cover(unittest.TestCase):
     def test_hook_nose_enters_its_recess(self):
         h = self.cover["hook"]
         for i in range(1, len(h["sites"]) + 1):
-            nose = next(f for f in self.p["features"] if f["id"] == "hook-%d-nose" % i)
+            nose = next(f for f in self.p["assembled"] if f["id"] == "hook-%d-nose" % i)
             rec = next(f for f in self.p["core_features"] if f["id"] == "cover-recess-%d" % i)
             a, b = nose["box"], rec["box"]
             # the nose reaches into the wall by its undercut and stays inside the recess
@@ -55,6 +55,16 @@ class Cover(unittest.TestCase):
             self.assertAlmostEqual(reach, h["nose_depth_mm"], places=6)
             self.assertLessEqual(reach, h["nose_depth_mm"] + self.cover["core"]["recess_clearance_mm"])
             self.assertAlmostEqual(rec["z"][0], nose["z"][0], places=6)
+
+
+    def test_the_step_is_the_free_part(self):
+        """The fab STEP's nose face sits the interference below the recess's face: the hook as cut, not stretched."""
+        h, fr = self.cover["hook"], self.p["frame"]
+        for i in range(1, len(h["sites"]) + 1):
+            free = next(f for f in self.p["features"] if f["id"] == "hook-%d-nose" % i)
+            on = next(f for f in self.p["assembled"] if f["id"] == "hook-%d-nose" % i)
+            self.assertAlmostEqual(free["z"][0] - fr["cover"][0], h["length_mm"] - h["nose_height_mm"], places=6)
+            self.assertAlmostEqual(on["z"][0] - free["z"][0], h["interference_mm"], places=6)
 
 
 class Detect(unittest.TestCase):

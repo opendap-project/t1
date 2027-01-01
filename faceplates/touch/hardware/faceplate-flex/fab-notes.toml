@@ -40,8 +40,8 @@ sources = "odw pcb stencil; area-ratio floor 0.66, IPC-7525 as secondary sources
 
 [[question]]
 id = "Q7"
-text = "We propose reflowing the L2 face (only the microphone, MK401) first and the L1 face second, so MK401 alone hangs in the second pass. Its mass is not published; its envelope bound (3.0 x 4.0 x 1.3 mm at copper's density) gives 92.6 mg per mm2 of pad, above the 30 g/in2 rule of thumb, while L1 first would hang the two FH12 (bounds 174 and 310 mg/mm2). Is that your order, and does MK401 need glue or support in the second pass?"
-sources = "odw pcb readiness --model-heights; spec §8"
+text = "We propose reflowing the L2 face (only the microphone, MK401) first and the L1 face second, so MK401 alone hangs in the second pass. Its mass is not available to us and a solid bound does not describe a cavity package; L1 first would hang the two FH12 (bounds 174 and 310 mg per mm2 of pad, above the 30 g/in2 rule of thumb). Is that your order, and does MK401 need glue or support in the second pass?"
+sources = "odw pcb readiness --model-heights, assembly-facts.toml; spec §8"
 
 [[question]]
 id = "Q8"

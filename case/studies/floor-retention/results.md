@@ -89,3 +89,12 @@ A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone
 | the foam's room to swell, at the thickest pack | 0.298 mm (compressed to 0.498 of 1.0) | > 0 (UNVERIFIED solid height) | pass |
 
 **Rigid stops: pass.**
+
+## The pack between the stops
+
+A rigid pack rests on the stops alone. A pack that bends spans 50.30 mm between the two bottom-corner stubs, the net preload 33.65 mm from the left one; along the left edge it runs 63.17 mm unsupported beyond the left stub. The stiffness it needs, in N mm2 per newton of one contact's force (UNVERIFIED), for its face to stay within each margin:
+
+| Patch force | Ratio to the contacts | Net push (contact forces) | Stiffness: off the sheet (0.05 mm) | Stiffness: the sheet off the back parts (0.25 mm) |
+|---|---|---|---|---|
+| ADR 0006 ratio | 6 | 30 | 1248132 | 249626 |
+| seating ratio | 1.5 | 3 | 124813 | 24963 |

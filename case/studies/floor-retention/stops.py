@@ -115,6 +115,27 @@ def stiffness(st, c, wall, pocket, p, lv):
     return _r(h), _r(length ** 3 / (3 * g["e_pc_mpa"] * inertia))
 
 
+def pack_span(st, c, pocket):
+    """The bending pack: the span between the bottom-corner stubs, the load's position on it, the stiffness (N mm2
+    per newton of one contact's force) that keeps the face within each margin, for each patch ratio, and the
+    unsupported length along the left edge beyond the left stub."""
+    g, k = c["stops"], c["pack"]
+    left = min((s for s in st if s["side"] < 0), key=lambda s: s["y"])
+    right = min((s for s in st if s["side"] > 0), key=lambda s: s["y"])
+    xl, xr = (pocket[0] + left["box"][2]) / 2, (pocket[2] + right["box"][0]) / 2
+    L = xr - xl
+    a = g["load_at"][0] - xl
+    b = L - a
+    coef = a ** 2 * b ** 2 / (3 * L)              # deflection at the load = F coef / EI
+    out = []
+    for name, ratio in (("ADR 0006 ratio", k["patch_ratio"]), ("seating ratio", k["seat_ratio"])):
+        net = (ratio - 1) * k["contacts"]
+        out.append((name, ratio, net, _r(net * coef / g["proud_mm"]),
+                    _r(net * coef / (g["proud_mm"] + k["sheet_clearance_mm"]))))
+    far = pocket[3] - left["box"][3]
+    return {"span": _r(L), "load_x": _r(a), "rows": out, "left_free": _r(far), "left_at": left["y"]}
+
+
 def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):
     st, runs = stubs(p, parts, c, wall, pocket)
     poly = hull(contact_points(st, pocket))
@@ -139,5 +160,6 @@ def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):
         ("the foam's room to swell, at the thickest pack", "%.3f mm (compressed to %.3f of %.1f)" % (
             room, gap, c["foam"]["free_mm"]), "> 0 (UNVERIFIED solid height)", room > 0),
     ]
-    return {"stubs": st, "runs": runs, "poly": poly, "margin": m, "face": face, "heights": heights, "foam": (gap, room),
+    span = pack_span(st, c, pocket)
+    return {"span": span, "stubs": st, "runs": runs, "poly": poly, "margin": m, "face": face, "heights": heights, "foam": (gap, room),
             "height": h, "per_n": per_n, "checks": checks, "ok": all(ok for *_, ok in checks)}

@@ -188,6 +188,7 @@ def evaluate(c=None, p=None, facts=None):
     with open(os.path.join(REPO, "case", "core", "core.toml"), "rb") as fh:
         pocket = tomllib.load(fh)["floor"]["pocket"]
     rigid = stops.evaluate(p, back_parts(p, facts), c, hx, lv, [q["box"] for q in p["pocket_floor"][1:]], pocket)
+    rigid["margins"] = (c["stops"]["proud_mm"], c["stops"]["proud_mm"] + c["pack"]["sheet_clearance_mm"])
     return {"rigid": rigid, "pieces": pieces, "lengths": lengths, "stops": stops_, "notches": notches, "z": (z0, z1),
             "overlap": overlap, "area": area, "stress": stress, "limit": limit, "checks": checks,
             "verdict": all(ok for *_, ok in checks), "bend": bend, "bend_ok": all(ok for *_, ok in bend)}
@@ -246,6 +247,17 @@ def report(r):
     for name, val, lim, ok in g["checks"]:
         out.append("| %s | %s | %s | %s |" % (name, val, lim, "pass" if ok else "fail"))
     out += ["", "**Rigid stops: %s.**" % ("pass" if g["ok"] else "fail")]
+    s = g["span"]
+    out += ["", "## The pack between the stops", "",
+            "A rigid pack rests on the stops alone. A pack that bends spans %.2f mm between the two bottom-corner "
+            "stubs, the net preload %.2f mm from the left one; along the left edge it runs %.2f mm unsupported beyond "
+            "the left stub. The stiffness it needs, in N mm2 per newton of one contact's force (UNVERIFIED), for its "
+            "face to stay within each margin:" % (s["span"], s["load_x"], s["left_free"]), "",
+            "| Patch force | Ratio to the contacts | Net push (contact forces) | Stiffness: off the sheet (%.2f mm) | "
+            "Stiffness: the sheet off the back parts (%.2f mm) |" % g["margins"],
+            "|---|---|---|---|---|"]
+    for name, ratio, net, ei1, ei2 in s["rows"]:
+        out.append("| %s | %g | %g | %.0f | %.0f |" % (name, ratio, net, ei1, ei2))
     return "\n".join(out) + "\n"
 
 

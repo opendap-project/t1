@@ -72,6 +72,13 @@ class Study(unittest.TestCase):
             self.assertGreaterEqual(lo, w[0])
             self.assertLessEqual(hi, w[1])
 
+    def test_the_pack_span_runs_between_the_corner_stubs(self):
+        s = self.r["rigid"]["span"]
+        self.assertGreater(s["span"], 45)
+        self.assertLess(s["load_x"], s["span"])
+        adr, seat = s["rows"]
+        self.assertAlmostEqual(adr[3] / seat[3], (6 - 1) / (1.5 - 1), places=2)
+
     def test_results_current(self):
         with open(run.RESULTS, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), run.report(self.r))

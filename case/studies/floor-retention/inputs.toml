@@ -109,3 +109,16 @@ cover_face_z = -10.6
 cover_face_source = "core.toml planes: battery (1.7, -10.6)"
 solid_fraction = 0.2
 solid_source = "UNVERIFIED: typical PU foam at full compression"
+
+[pack]
+# The pack between the stops, if it bends: a beam across the two bottom-corner stubs (the stops nearest the preload),
+# the net preload at the patch's centre. The stiffness it needs so its face stays within the stops' proud margin (it
+# never touches the sheet) and within that margin plus the sheet's clearance (the sheet, pushed, never reaches the back
+# parts), per newton of one contact's force: ADR 0006 sets the patch above six times the six contacts' force, so the
+# net is five times their total. A lower ratio, enough to seat the pack on rigid stops, is shown beside it.
+contacts = 6
+patch_ratio = 6
+patch_ratio_source = "case ADR 0006 item 1"
+seat_ratio = 1.5
+seat_ratio_source = "design choice for comparison: the patch 1.5 times the contacts, once rigid stops take the excess"
+sheet_clearance_mm = 0.2

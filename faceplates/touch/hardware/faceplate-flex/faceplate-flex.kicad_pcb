@@ -5940,6 +5940,18 @@
 		(layer "User.14")
 		(uuid "16576bf8-2e50-4baf-8e6d-9d49c846a5c3")
 	)
+	(gr_text "OpenDAP T1 touch faceplate flex rev A"
+		(at 72.45 55.4 0)
+		(layer "F.SilkS")
+		(uuid "b0789d25-6fb0-4908-b1ca-33a7a31c4053")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left)
+		)
+	)
 	(gr_text "PROVISIONAL outline: faceplate mechanics open (spec §9)"
 		(at 70.15 148.1 0)
 		(layer "Dwgs.User")
@@ -5967,7 +5979,7 @@
 	(gr_text "t=0.1"
 		(at 88 142.925 0)
 		(layer "User.11")
-		(uuid "7675baee-8c7d-4921-9639-d01553fb34fc")
+		(uuid "e9c4d265-0eaa-4c51-8c86-938050623d41")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -5978,7 +5990,7 @@
 	(gr_text "t=0.2"
 		(at 78.2 143.05 0)
 		(layer "User.14")
-		(uuid "b0789d25-6fb0-4908-b1ca-33a7a31c4053")
+		(uuid "203b31a0-bedb-4100-8f00-07ef67c0d3c8")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -5989,7 +6001,7 @@
 	(gr_text "t=0.2"
 		(at 96.85 55.3 0)
 		(layer "User.14")
-		(uuid "4bea8a6d-a388-4df9-9a4c-25e74590124d")
+		(uuid "7675baee-8c7d-4921-9639-d01553fb34fc")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -6000,7 +6012,7 @@
 	(gr_text "t=0.2"
 		(at 102.375 143.05 0)
 		(layer "User.14")
-		(uuid "203b31a0-bedb-4100-8f00-07ef67c0d3c8")
+		(uuid "4bea8a6d-a388-4df9-9a4c-25e74590124d")
 		(effects
 			(font
 				(size 0.4 0.4)

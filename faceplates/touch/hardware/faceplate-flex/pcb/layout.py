@@ -228,6 +228,8 @@ def rect(x0, y0, x1, y1):
 
 HEAD_VIA_X = -12.4      # the head bus's west-most via, in the neck's west end: L2 east of the row stays free for the
                         # lines from the tail down to the microphone (MIC_1V8, PRIV_IND, the PDM pair)
+MARK_DX = 2.3           # the silk marking east of the head's west edge, 0.5 mm off its rounded corner (CRAFT-08),
+MARK_DY = -0.1          # and 0.1 mm below the head's centre line, 0.15 mm under the head bus's via (CRAFT-07)
 STAIR_DX = 0.45         # the neck bus's east staircase via west of U301's centre: 0.325 mm clear of U301's ground via
 SDA_BRANCH_DX = -1.9    # SDA's branch via west of J302's origin: between its shell's west tab and its stubs' vias
 SCL_RISE_DX = 1.3       # SCL's rise to its lane west of that branch: clear of the lanes' steps around it
@@ -438,6 +440,10 @@ def plan(data, j5301, meta=None, notes="", pins=None):
               "at": page(g["foot"][0], g["foot"][1] - 2.0), "size": 1.0, "justify": "left-top"},
              {"text": notes, "layer": "User.Comments", "at": page(g["foot"][0], g["foot"][1] - 5.0), "size": 0.8,
               "justify": "left-top"}]
+    if meta:                    # CRAFT-20: the board's name and revision on the front silk, in the head west of the
+        hx0, hy0, _, hy1 = g["head"]  # sensor, clear of the rounded corner by MARK_DX; 0.8 x 0.15 mm (CRAFT text set)
+        texts.append({"text": "%s rev %s" % (meta["title"], meta["rev"]), "layer": "F.SilkS",
+                      "at": page(hx0 + MARK_DX, (hy0 + hy1) / 2 + MARK_DY), "size": 0.8, "thickness": 0.15, "justify": "left"})
     st = stiffeners(g, parts)
     for s in st:
         xs = [q[0] for q in s["poly"]]

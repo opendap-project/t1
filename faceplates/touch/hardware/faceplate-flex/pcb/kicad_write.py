@@ -167,7 +167,9 @@ def text(board, t):
     tx.SetPosition(P(*t["at"]))
     tx.SetLayer(lid(board, t["layer"]))
     tx.SetTextSize(pcbnew.VECTOR2I(mm(t["size"]), mm(t["size"])))
-    tx.SetTextThickness(mm(max(0.08, t["size"] * 0.15)))
+    tx.SetTextThickness(mm(t.get("thickness", max(0.08, t["size"] * 0.15))))
+    if t.get("justify") == "left":
+        tx.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
     if t.get("justify") == "left-top":
         tx.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
         tx.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP)

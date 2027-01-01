@@ -7,7 +7,7 @@ version = 1
 
 [clearance]
 default_mm = 0.2
-default_source = "the case studies' part clearance (floor-retention [ledge] part_clearance_mm)"
+default_source = "the part clearance the floor-retention inputs use ([ledge] part_clearance_mm)"
 # Pairs meant to touch or to keep a designed gap: (body, body) = required clearance.
 designed = [
   { a = "sheet", b = "ledges", mm = 0.0, why = "the sheet bears on the ledges in front of it (case ADR 0008)" },

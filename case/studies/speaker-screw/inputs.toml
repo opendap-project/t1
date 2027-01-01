@@ -1,0 +1,60 @@
+# The speaker box's screw (case ADR 0004 item 3): one ISO 7045 M1.6 pan head from the back, through the box's ear,
+# into a blind thread in the core's lug. run.py finds its length and its tightening torque for each thread option by
+# the touch faceplate's anchor-joint method (faceplate ADR 0003): the thread's strip force against the head's bearing,
+# the torque T = K F d, and a margin of 3 between the specified torque and the first failure. Frame CASE-012, mm.
+
+[geometry]
+# The ear: 2.0 mm high, its top (the lug's underside, the box's z seat) at z -3.0 (case/speaker-box/box.toml [mount]
+# ear_mm). The head seats on the ear's back face. The lug's thread: the tap drill 1.7 mm deep, blind, from the lug's
+# underside (box.toml [mount] tap_drill_mm and its note), of which a bottoming tap leaves about two pitches
+# incomplete (UNVERIFIED: the usual allowance, not a cited value).
+ear_top_z_mm = -3.0
+ear_height_mm = 2.0
+hole_depth_mm = 1.7
+incomplete_pitches = 2
+tip_clearance_mm = 0.1       # the tip's highest point to the hole's bottom (design choice)
+source = "case/speaker-box/box.toml [mount]: ear_mm, tap_drill_mm and the blind 1.7 mm depth"
+
+[tolerance]
+# +/- mm, root-sum-square: the ear's height (box.toml general_tol_mm low, machined) and the screw's length (ISO 4759-1
+# grade A: js15, 0.20 up to 3 mm, 0.24 over 3 up to 6 mm).
+ear = 0.05
+length_js15 = [[0.0, 3.0, 0.20], [3.0, 6.0, 0.24]]
+
+[screw]
+# ISO 7045 pan head, cross recess H No. 0 (PH0), A2-70 (ISO 3506-1: Rm 700, Rp0.2 450 MPa); M1.6 x 0.35 (ISO 724),
+# stress area 1.27 mm2 (ISO 898-1); the head 3.2 mm (box.toml screw_head_mm). The lengths: ISO 7045's for M1.6
+# (UNVERIFIED: the standard's length table not read here; 3 mm is the shortest commonly listed).
+name = "ISO 7045 M1.6 pan head, PH0, A2-70"
+d_mm = 1.6
+pitch_mm = 0.35
+dk_mm = 3.2
+clearance_mm = 1.8           # the ear's hole, ISO 273 medium (box.toml screw_clearance_mm)
+rm_mpa = 700
+rp_mpa = 450
+stress_area_mm2 = 1.27
+lengths_mm = [3, 4, 5]
+
+[design]
+nut_factor = 0.2             # T = K F d, as the anchor-joint study (dry; UNVERIFIED for steel into PC)
+margin_target = 3.0          # the specified torque's upper end at most a third of the first failure (faceplate ADR 0003)
+# The load the screw holds: the two spring pins push the box toward the back cover (case ADR 0004 item 3), each 1.1
+# to 1.5 N (case/core/core.toml [floor] pin_load). The clamp at the specified torque's lower end must hold it with
+# the same margin.
+pin_force_n = 1.5
+pins = 2
+# The head bears on the ear's back face, polycarbonate (case ADR 0004 item 5), at PC's yield: 62 MPa, the value the
+# anchor-joint study uses (UNVERIFIED, conservative for a confined seat). Thread shear strength 0.6 x that value.
+ear_bearing_mpa = 62
+
+[[option]]
+key = "tapped-pc"
+name = "Tapped M1.6 in the PC core (low scale, box.toml lug_thread.low)"
+material_mpa = 62
+material_source = "PC yield 62 MPa, the anchor-joint study's value (UNVERIFIED)"
+
+[[option]]
+key = "brass-insert"
+name = "Brass threaded insert in the core (high scale, box.toml lug_thread.high: the part UNVERIFIED)"
+material_mpa = 360
+material_source = "brass CuZn39Pb3, EN 12164 lower bound (the anchor-joint study's value, UNVERIFIED); the insert's pull-out from the PC is not computed"

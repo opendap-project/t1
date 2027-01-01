@@ -94,6 +94,10 @@ dowel_source = "ISO 2338 1 h6; reamed 1.0 H7 hole in the ear, 1.0 x 1.8 slot in 
 fin_mm = { x0 = -29.75, y = [-42.7, -39.7], top_z = -3.7, height = 2.0 }
 lug_height_mm = 2.0
 lug_thread = { low = "tapped M1.6 in the core", high = "a threaded insert moulded or pressed in the core (UNVERIFIED part)" }
+# The screw's length and torque at low scale (tapped PC): case/studies/speaker-screw (the anchor-joint method; the
+# PC thread strips first at 0.042 N m, a margin of 3). A torque-limited PH0 driver sets it; UNVERIFIED that one sets
+# 0.01 N m, and the tapped PC's re-tightenings.
+screw_spec = { name = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70", length_mm = 3, torque_n_m = [0.009, 0.013], source = "case/studies/speaker-screw" }
 
 # The front gasket: die-cut, on the body's -y face around the duct, against the acoustic membrane on the core wall's
 # inner face (board ADR 0035 ingress). The core wall is 0.3 mm from the body.

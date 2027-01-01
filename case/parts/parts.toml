@@ -134,10 +134,11 @@ id = "speaker-screw"
 name = "Speaker box screw"
 qty = 1
 kind = "bought"
-spec = "ISO 7045 M1.6 pan head, cross recess H (PH0); length and torque not specified"
-status = "open"
-source = "case ADR 0004 item 3; box.toml [mount]; the PH0 drive: touch faceplate ADR 0003 item 5"
+spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70"
+status = "provisional"
+source = "case ADR 0004 item 3; the length and torque: case/studies/speaker-screw"
 facts = [{ value = "M1.6", from = "case/speaker-box/box.toml#mount.screw" },
+         { value = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70", from = "case/speaker-box/box.toml#mount.screw_spec.name" },
          { value = "tapped M1.6 in the core", from = "case/speaker-box/box.toml#mount.lug_thread.low" }]
 
 [[part]]
@@ -220,9 +221,11 @@ title = "Fit the speaker box"
 parts = ["speaker-screw"]
 with = ["speaker box (built above)"]
 action = "From the back, the box onto its two dowels, its ear and fin under the lugs, then one screw through the ear into the bottom wall's lug"
-tool = "PH0 driver; the torque is not specified"
+tool = "PH0 torque driver"
+torque = "0.009 to 0.013 N m (UNVERIFIED that a driver sets it)"
 check = "the box seated on both lugs; the spring pins on the board's pads TP5501 and TP5502"
-source = "case ADR 0004 item 3; case/core/core.toml [speaker] pad_refs"
+source = "case ADR 0004 item 3; case/core/core.toml [speaker] pad_refs; the torque: case/studies/speaker-screw"
+facts = [{ value = [0.009, 0.013], from = "case/speaker-box/box.toml#mount.screw_spec.torque_n_m" }]
 
 [[operation]]
 id = "back-cover"

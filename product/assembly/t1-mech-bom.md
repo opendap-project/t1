@@ -21,7 +21,7 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 | Main board, assembled | 1 | component | its own BOM (board/docs/reference/bom-production.md); t1-main-board.step in board/export | provisional | board export | 4 |
 | Touch faceplate, assembled (frame, display, flex and its four threaded sleeves) | 1 | component | faceplates/touch; the sleeves are its standoffs (faceplate interface, anchors) | provisional | touch faceplate ADR 0003; faceplate interface | 5 |
 | Faceplate and board screw | 4 | bought | ISO 7045 M2 x 3, cross recess H (PH0), A2-70 | defined | touch faceplate ADR 0003 item 5; faceplate interface, anchors | 6 |
-| Speaker box screw | 1 | bought | ISO 7045 M1.6 pan head, cross recess H (PH0); length and torque not specified | open | case ADR 0004 item 3; box.toml [mount]; the PH0 drive: touch faceplate ADR 0003 item 5 | 7 |
+| Speaker box screw | 1 | bought | ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70 | provisional | case ADR 0004 item 3; the length and torque: case/studies/speaker-screw | 7 |
 | Battery pack | 1 | bought | made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts | open | board ADR 0014 item 2; board ADR 0020; the thickness: case ADR 0006 item 1 | 8 |
 | Back cover plate, with its snap hooks | 1 | fabricated | polycarbonate plate, 9 snap hooks | defined | case ADR 0005; case/back-cover/cover.toml | 9 |
 | Back cover edge seal | 1 | material | adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker) | UNVERIFIED | case/back-cover/cover.toml [plate] seal and seal_source | 9 |
@@ -30,7 +30,7 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 
 ## Not settled
 
-11 of 21 parts:
+10 of 21 parts:
 
 - **Speaker box front gasket** (UNVERIFIED): die-cut closed-cell foam, 0.5 mm, compressed to 0.3 mm against the acoustic membrane
 - **Speaker box adhesives: the seat ring and the module board's frame** (UNVERIFIED): die-cut pressure-sensitive adhesive, 0.1 mm
@@ -38,7 +38,6 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 - **Speaker port acoustic membrane** (open): IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more
 - **Pocket floor bond to the ledges** (open): bonded to the ledges at low scale; the adhesive is not specified
 - **Pocket floor liner** (UNVERIFIED): polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge
-- **Speaker box screw** (open): ISO 7045 M1.6 pan head, cross recess H (PH0); length and torque not specified
 - **Battery pack** (open): made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts
 - **Back cover edge seal** (UNVERIFIED): adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker)
 - **Cover-detect pill** (UNVERIFIED): conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip

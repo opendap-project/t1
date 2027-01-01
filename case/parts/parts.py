@@ -26,7 +26,7 @@ DATA = os.path.join(HERE, "parts.toml")
 EXPORT = os.path.join(REPO, "case", "export", "t1-case-parts.toml")
 SCHEMA = "opendap.t1-case-parts/v1"
 PART_KEYS = ("id", "name", "qty", "kind", "file", "spec", "status", "source")
-OP_KEYS = ("id", "title", "parts", "with", "action", "tool", "force", "check", "source")
+OP_KEYS = ("id", "title", "parts", "with", "action", "tool", "torque", "force", "check", "source")
 KINDS = {"fabricated", "bought", "material"}
 STATUSES = {"defined", "provisional", "UNVERIFIED", "open"}
 

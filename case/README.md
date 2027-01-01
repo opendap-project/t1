@@ -6,7 +6,7 @@ The physical case of the OpenDAP T1: the core with its basic back cover, the dev
 
 - `core/` — main enclosure, including the basic back cover. A HAT replaces the back cover with a HAT case, following the OpenDAP HAT Standard.
 - `pocket-floor/` — the pocket floor: an aluminium sheet with a polyimide liner, between the board and the battery.
-- `studies/` — the case's studies: `pocket-floor/`, the floor material's matrix.
+- `studies/` — the case's studies: `pocket-floor/`, the floor material's matrix; `speaker-screw/`, the speaker box screw's length and torque.
 - `back-cover/` — the basic back cover: a plate held by snap hooks in recesses of the core's walls.
 - `speaker-box/` — the speaker box: the speaker, its module board as the lid, screwed into the core.
 - `hat-mount/` — the HAT's device-side piece, fixed to the core.

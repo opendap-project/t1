@@ -78,7 +78,7 @@ def device(data, case):
                 raise RefError("step %d: the case exports no operation %r" % (n, s["case"]))
             o = ops[s["case"]]
             # `with` names what another component brings; the items that bring it replace it
-            keys = ("title", "action", "tool", "force", "check", "source") + (() if s.get("items") else ("with",))
+            keys = ("title", "action", "tool", "torque", "force", "check", "source") + (() if s.get("items") else ("with",))
             step = {k: o[k] for k in keys if k in o}
             step["parts"] = list(o["parts"]) + s.get("items", [])
         else:

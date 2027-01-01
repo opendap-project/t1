@@ -1,0 +1,34 @@
+# The side buttons' press stack
+
+**Question.** Each edge's EVQ-P7 switches sit on a side-key flex strip located by the wall and set at assembly. How is the strip's position set so that no button rests preloaded, the Action button travels deeper (T1-022), and a hard press never reaches the switch beyond its 30 N push strength? And what holds the set position for 100,000 presses?
+
+**Method.** [`run.py`](run.py) evaluates each setting strategy for the Action button and for the others. For each, it computes:
+
+- the dead travel at rest;
+- whether the switch closes before the cap reaches its inward stop;
+- where a hard press goes.
+
+It then sizes the lock against the load the strips carry, and the slots against the range the set position falls in. [`inputs.toml`](inputs.toml) gives every value and its source. The switch's closing point within its 0.2 mm travel is not stated, so every strategy is checked from half the travel to all of it.
+
+**Result** ([`results.md`](results.md)).
+
+- **Setting at rest with a shim fails.** The gap is exact (0.02 to 0.08 mm), but the cap's stop cannot be placed both after the switch closes and before it bottoms: the window is narrower than the stop's tolerance. With a rigid strip, a hard press then goes through the switch.
+- **Setting to the switch's closing at the stop fails** while the closing point is unknown. Past it, the switch may already be bottomed, and the set would crush it.
+- **Setting by force at the stop passes.** The cap is held on its inward stop. The strip is pushed until the bottomed switch pushes back with twice its operating force (4.4 N Action, 3.2 N the others), then locked.
+  - At rest, the dead travel is 0.30 to 0.50 mm for Action and 0.05 to 0.25 mm for the others. Only the cap's free-travel tolerance remains in it: the knob's ±0.2, the switch's placement and the core's tolerances are taken out by the set.
+  - Every press ends on the cap's stop with at most the set force on the switch.
+- **Slots.** The set position falls within ±0.45 mm at worst case (RSS ±0.25), so the strip's slots are 2.4 mm long for the screw.
+- **The lock is a thread-forming screw for plastics, two per strip.** Its clamp holds 21.4 N along the press axis against 8.8 N (two caps on their stops at once). The strip's adhesive, a heat stake or a UV tack carry no cited capacity:
+  - the slot runs along the press axis, so a stake holds by friction only;
+  - no adhesive product has been chosen.
+
+  The screw also reworks cleanly: unscrew, re-set, screw again, with the flex untouched.
+- **UNVERIFIED:**
+  - the closing point;
+  - the screw's clamp factors and PC's relaxation;
+  - the cap's and the core's drawing tolerances;
+  - the switch's placement on the strip.
+
+  The prototype measures the set force, the slip under repeated presses at the stop, and the dead travel.
+
+**Run.** `python3 run.py [--check]`; tests: `python3 -m unittest discover -s tests`.

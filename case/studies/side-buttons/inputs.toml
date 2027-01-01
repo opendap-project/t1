@@ -1,0 +1,99 @@
+# The side buttons' press stack (case buttons ADR): the Panasonic EVQ-P7 on a side-key flex strip per edge, located
+# by the wall and set at assembly (the decision: side-key flexes, the gap set at assembly, no compliant pad). run.py
+# evaluates how the strip's position is set (the strategies), what each cap's travel and over-press stop become with
+# every tolerance, and how the set position is held (the locks). Along the press axis, mm and N.
+
+[switch]
+part = { action = "EVQP7A01P", other = "EVQP7J01P" }
+travel_mm = 0.2
+force_n = { action = 2.2, other = 1.6 }
+push_strength_n = 30
+life_cycles = 100000
+knob_tol_mm = 0.2
+source = "Panasonic ANCTB21E 202507 pp. 1-2: push travel 0.2 mm; operating force 2.2 N (A01P) and 1.6 N (J01P); push strength 30 N for 1 minute; 100,000 cycles; the knob's 3.55 mm under the general tolerance +-0.2"
+# Where the contact closes within the travel is not stated: taken anywhere from half the travel to all of it.
+operate_mm = [0.1, 0.2]
+operate_source = "UNVERIFIED: not stated by the maker; a snap dome closes in the second half of its travel"
+
+[cap]
+# The cap slides in the wall opening; its flange, inside, sits in a counterbore (the 0.6 mm skin left outside). Its
+# free travel, from the flange on the counterbore's floor (at rest) to its inward stop on the wall, is a moulded or
+# machined dimension: the flange's thickness and the stop's depth.
+free_travel_mm = { action = 0.6, other = 0.35 }
+free_travel_source = "design choice: T1-022, the Action button's deeper travel; the others a short, firm press"
+free_travel_tol_mm = 0.1
+free_travel_tol_source = "the flange's thickness and the stop's depth at +-0.05 each (a toleranced drawing, UNVERIFIED), added"
+skin_mm = 0.6
+
+[set]
+# How the strip's position along the press axis is set before it is locked.
+shim_mm = 0.05                 # the gap at rest, set with a shim (strategy shim-at-rest)
+set_error_mm = 0.03            # the fixture's or the hand's setting error (UNVERIFIED)
+advance_mm = 0.03              # past the contact's closing, with the cap on its inward stop (strategy close-at-stop)
+
+[[strategy]]
+key = "shim-at-rest"
+name = "The cap at rest on its flange; the strip pushed until the knob meets a 0.05 mm shim against the cap"
+
+[[strategy]]
+key = "close-at-stop"
+name = "The cap held on its inward stop; the strip pushed until the switch closes (continuity through the strip's tail), then 0.03 mm further"
+
+[[strategy]]
+key = "force-at-stop"
+name = "The cap held on its inward stop; the strip pushed until the switch, bottomed, pushes back with the set force (twice its operating force), then locked"
+set_force_factor = 2.0
+
+[lock]
+# The load the lock holds: what the switches on one strip push back with while their caps sit on their stops, two at
+# once (the left strip carries Action and the volume keys). The over-press goes into the stops, never through the
+# strip (checked per strategy).
+margin = 2.0                   # capacity over that load (design choice)
+simultaneous = 2
+screws_per_strip = 2
+
+[[lock_option]]
+key = "psa"
+name = "The strip's pressure-sensitive adhesive alone, in shear along the press axis"
+capacity_n = 0.0
+capacity_source = "not read: no adhesive product chosen, so no cited shear creep figure; counted as none"
+rework = "peel and replace the adhesive; the flex survives if the stiffener takes the peel"
+dfm_low = "by hand"
+dfm_high = "by fixture"
+
+[[lock_option]]
+key = "heat-stake"
+name = "A PC stake of the core through the strip's slot, melted over the stiffener"
+capacity_n = 0.0
+capacity_source = "the slot runs along the press axis, so the stake holds by the head's clamp friction only, and PC relaxes under a standing clamp (UNVERIFIED); counted as none"
+rework = "cut the head off; it cannot be staked again: a screw then replaces it"
+dfm_low = "a hand staking iron"
+dfm_high = "a staking press"
+
+[[lock_option]]
+key = "uv-tack"
+name = "A UV-curing adhesive tack across the stiffener's edge and the rib"
+capacity_n = 0.0
+capacity_source = "not read: no adhesive product chosen; counted as none"
+rework = "scrape the tack off; residue on the rib"
+dfm_low = "a syringe and a UV lamp"
+dfm_high = "a dispenser and a UV station"
+
+[[lock_option]]
+key = "screw"
+name = "A thread-forming screw for plastics, 1.4 mm, through the slot into a core boss, clamping the stainless stiffener"
+torque_n_m = 0.03
+nut_factor = 0.2
+friction = 0.2
+relaxation = 0.5
+capacity_source = "clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical"
+rework = "unscrew, re-set, screw again into the same boss"
+dfm_low = "a hand screwdriver, the strip held by the setting tool"
+dfm_high = "an automatic screwdriver on the setting fixture"
+d_mm = 1.4
+
+[adjust]
+# What the strip's slots must absorb: where the set position falls, unit to unit. Each term along the press axis.
+terms_mm = { knob = 0.2, placement = 0.1, core = 0.05, cap = 0.1 }
+terms_source = "knob: ANCTB21E general +-0.2; placement: the switch on the strip, typical SMT (UNVERIFIED); core: the wall's rib to the opening, a toleranced drawing (UNVERIFIED); cap: free_travel_tol_mm"
+margin_mm = 0.05

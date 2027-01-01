@@ -205,6 +205,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/studies/thermal/(backstop|device)/
+      - id: case-side-buttons-study
+        name: side buttons press stack study tests and results current (unittest, run.py --check)
+        entry: sh -c 'cd case/studies/side-buttons && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'
+        language: system
+        pass_filenames: false
+        files: ^case/studies/side-buttons/
       - id: case-board-datum-study
         name: board slot datum study tests and results current (unittest, run.py --check)
         entry: sh -c 'cd case/studies/board-datum && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'

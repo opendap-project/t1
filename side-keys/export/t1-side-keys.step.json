@@ -1,0 +1,35 @@
+{
+ "frame": "device x, y (origin KiCad (100, 100) mm); z = 0 at the flex's back face as kicad-cli draws it",
+ "light": "left out: references starting with R or C",
+ "schema": "opendap.step-record/v1",
+ "strips": {
+  "left": {
+   "board": "hardware/side-key-flex/left/side-key-left.kicad_pcb",
+   "board_sha256": "d5dcb29368967351835e773c57a671cde65165f432c6503df76352e6d36fd4e9",
+   "models_in_repo": {
+    "case/export/t1-strip-nut.step": "ba9bcc74157a07eb36e59f813b0dcbe7b4257896cec1f458ce70d668aae821b8"
+   },
+   "parts": [
+    "H6901",
+    "SW6904",
+    "SW6902",
+    "H6902",
+    "SW6903"
+   ],
+   "step": "t1-side-key-left.step"
+  },
+  "right": {
+   "board": "hardware/side-key-flex/right/side-key-right.kicad_pcb",
+   "board_sha256": "a89cedae81fefb01f8c71e24dcf584a720841f4116d19588819fa0e345d4f61d",
+   "models_in_repo": {
+    "case/export/t1-strip-nut.step": "ba9bcc74157a07eb36e59f813b0dcbe7b4257896cec1f458ce70d668aae821b8"
+   },
+   "parts": [
+    "H6901",
+    "H6902",
+    "SW6901"
+   ],
+   "step": "t1-side-key-right.step"
+  }
+ }
+}

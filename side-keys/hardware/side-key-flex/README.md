@@ -26,7 +26,7 @@ The strips' geometry (outlines, switch and lock positions, the lands, the lock h
 | `generator/` | The schematic plugin (`strip.py`) and its catalog (`parts.py`) |
 | `lib/footprints/Side_Key_Flex.pretty/` | The strip nut's land (`StripNut_Land`), written by the generator from `pcb/layout.py` |
 | `left/`, `right/` | One KiCad project per strip: `schematic.toml`, the generated project, root sheet, `tail.kicad_sch` and `switches.kicad_sch`, library tables; the rule sources (`side-key-<side>.dru.toml`) and the composed rules; the craft check configuration |
-| `pcb/` | `layout.py` (outline, parts, the strip nut's land, tail, bend, stiffeners, the budget), `kicad_write.py` (KiCad's Python), `build.py`, `fab.py` (the fab package), `env.py`; tests: `python3 -m unittest discover -s pcb/tests` |
+| `pcb/` | `layout.py` (outline, parts, the strip nut's land, tail, bend, stiffeners, the budget), `kicad_write.py` (KiCad's Python), `build.py`, `fab.py` (the fab package), `export.py` (the component's `export/`: each strip's STEP), `env.py`; tests: `python3 -m unittest discover -s pcb/tests` |
 | `probe.toml` | The bare strips' flying-probe access (`odw pcb probe`), as the touch faceplate flex's |
 | `consign.toml` | The consigned lines (the EVQ-P7 switches and the strip nut): `pcb/fab.py <side> --boards N` adds the consignment list with the pieces to supply |
 | `route/profile.toml` | The route profile for both strips (the GND plane on L2) |

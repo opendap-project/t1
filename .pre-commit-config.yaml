@@ -347,6 +347,22 @@ repos:
         language: system
         pass_filenames: false
         files: ^(side-keys/(component\.toml$|hardware/)|case/studies/wall-band/inputs\.toml$)
+      - id: side-keys-export-current
+        # kicad-cli's STEP is not byte-stable: --check compares the record (each board's and the strip nut model's
+        # sha256, the parts exported) and component.yaml; a board change runs export.py again (seconds).
+        name: Side-key strips' export current (export.py --check) and valid (odw component validate)
+        entry: sh -c 'python3 side-keys/hardware/side-key-flex/pcb/export.py --check && odw component validate side-keys/export'
+        language: system
+        pass_filenames: false
+        files: ^(side-keys/(hardware/side-key-flex/(left|right)/side-key-(left|right)\.kicad_pcb$|hardware/side-key-flex/pcb/export\.py$|export/)|case/export/t1-strip-nut\.step$)
+      - id: touch-faceplate-export-current
+        # kicad-cli's STEP is not byte-stable: --check compares the record (the board's sha256, the parts exported)
+        # and component.yaml; a board change runs export.py again (seconds).
+        name: Touch faceplate export current (export.py --check) and valid (odw component validate)
+        entry: sh -c 'python3 faceplates/touch/hardware/faceplate-flex/pcb/export.py --check && odw component validate faceplates/touch/export'
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/(hardware/faceplate-flex/(faceplate-flex\.kicad_pcb$|pcb/export\.py$)|export/)|interfaces/faceplate/interface\.toml$)
       - id: faceplate-flex-schematic-current
         name: Touch faceplate flex schematic current (odw sch generate --check)
         entry: odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml --check

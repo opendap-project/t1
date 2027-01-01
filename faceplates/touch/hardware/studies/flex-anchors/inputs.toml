@@ -1,5 +1,5 @@
-# The anchors the study decided on (faceplate interface.toml [mechanical] anchors as they stood on 2026-12-31, t1
-# a0d56e9 and later, before option C-3.6 was applied), so the matrix stays reproducible after the change.
+# The anchors this tool's matrix starts from (faceplate interface.toml [mechanical] anchors as they stood on
+# 2026-12-31, t1 a0d56e9 and later, before option C-3.8 was applied), so the matrix stays reproducible after the change.
 at_mm = [[-26.05, 42.3], [26.05, 42.3], [-26.8, -27.0], [26.8, -27.0]]
 standoff_od_mm = 4.6
 

@@ -1,0 +1,67 @@
+# Fabrication and assembly notes for the side-key strips: the hand-kept part, for both strips.
+#
+# pcb/fab.py runs tools' odw pcb fab, which writes each package's <board>-fab-notes.md from this file, the board's
+# facts and ../stackup.toml, with the strip's title (titles); pcb/build.py also writes these notes on each board's
+# User.Comments layer (CRAFT-60, CRAFT-212). Each note cites the spec section or requirement it states
+# (board/docs/specs/side-key-flex.md, which reuses the touch faceplate flex's FFX rows). A note the fab has not
+# confirmed names its question (`confirm`).
+
+version = 1
+title = "OpenDAP T1 side-key strips"
+
+[titles]
+left = "T1 side-key L"
+right = "T1 side-key R"
+
+[[question]]
+id = "Q1"
+text = "Please confirm the 2-layer flex stack-up D4 (stack-up drawing), 0.156 mm nominal on base copper: the same stack-up, rules and finish as our touch faceplate flex, so the strips can share its panel."
+sources = "spec §3, §8"
+
+[[question]]
+id = "Q2"
+text = "The FH35C tail needs gold over nickel on its fingers (Hirose: nickel 1-5 um, gold 0.2 um) and a total thickness of 0.2 +/-0.03 mm with its PI stiffener: please confirm the finish and thickness as on the faceplate flex."
+sources = "FFX-02, FFX-08, FFX-25"
+
+[[question]]
+id = "Q3"
+text = "The strip carries a 0.3 mm stainless steel stiffener on its back (the B.Stiffener.Steel layer), with 1.7 mm holes through flex and steel at each lock and a 2.6 x 1.7 mm slot on the right strip: can you cut those holes through both after bonding, and what registration do you hold between the steel and the outline? The steel is bonded with a reflow-capable adhesive before the switches are reflowed."
+sources = "spec §4, §6, FFX-28"
+
+[[question]]
+id = "Q4"
+text = "The board name and revision are on the back silk, under the steel stiffener, because the front is all switch lands: can you mark the steel instead (laser or ink), or should the legend stay where it is?"
+sources = "CRAFT-20"
+
+[[question]]
+id = "Q5"
+text = "Please run your flying-probe net test on the bare strips against the netlist in the package (IPC-D-356 and IPC-2581), not one extracted from the Gerbers."
+sources = "spec §8 (test)"
+
+[[note]]
+section = "Board"
+text = "Flexible printed circuit, 2 layers, polyimide, {thickness_mm} mm nominal on base copper (stack-up D4). Outline per Edge.Cuts, with the lock holes and the locating slot; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
+confirm = "Q1"
+
+[[note]]
+section = "Finish"
+text = "ENIG on every exposed pad; the tail's fingers as the FH35C needs (gold over nickel)."
+confirm = "Q2"
+
+[[note]]
+section = "Stiffeners"
+text = "Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, holes cut through with the flex; PI 50 um on the back of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the bend (FFX-28)."
+confirm = "Q3"
+
+[[note]]
+section = "Status"
+text = "OPEN: the tail's length and position follow the board's FH35C-9S placement (K1), and the lock nut's land follows a nut part not chosen yet (spec §6): the OPEN_NUT_LAND areas mark where it goes. Not for fabrication until both are fixed."
+
+[[note]]
+section = "Assembly"
+text = "Switches (EVQ-P7) and lock nuts reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E)."
+
+[[note]]
+section = "Test"
+text = "Bare-strip flying-probe net test against the netlist in the package (IPC-D-356 and IPC-2581); after assembly, continuity and switch actuation through the FH35C."
+confirm = "Q5"

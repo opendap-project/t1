@@ -1,0 +1,19 @@
+# The left side-key strip's schematic project (opendap.schematic/v1): odw sch generate reads it and runs the plugin,
+# ../generator/strip.py, which draws the strip's tail and switches from ../strips.toml (its folder names the strip).
+#   odw sch generate side-keys/hardware/side-key-flex/left/schematic.toml [--check]
+schema = "opendap.schematic/v1"
+plugin = "../generator/strip.py"
+
+[project]
+name = "side-key-left"
+namespace = "f9a45424-5608-42ac-a295-0bb7da41ecb8"   # every uuid of the project derives from it
+date = "2027-01-01"
+rev = "A"
+holder = "The OpenDAP Project"
+
+[libraries]
+# libs kicad/ is the release side-keys/component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
+stock = ["power", "Connector", "Switch"]
+local = "Side_Key_Flex"
+local_symbols = "../../lib/symbols/Side_Key_Flex.kicad_sym"   # none used: every symbol is stock
+fp_stock = []

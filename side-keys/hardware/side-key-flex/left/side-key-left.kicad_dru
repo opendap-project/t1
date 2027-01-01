@@ -1,0 +1,355 @@
+(version 1)
+# Composed by `odw dru` from hardware/side-key-flex/left/side-key-left.dru.toml. Do not edit by hand:
+# edit the sources and run `odw dru compose hardware/side-key-flex/left/side-key-left.dru.toml`.
+
+# Source: ${ODAP_LIBS_DIR}/kicad/design-rules/pcbway-flex/pcbway-flex.kicad_dru
+# sha256: 17b70e639de167366bba468502775e1ee0706f2e7b424b25bc9f156fc438eb91
+
+# OpenDAP fab rules: PCBWay flexible PCB (FPC)
+#
+# Process: PCBWay FPC, adhesiveless polyimide, 1-12 layers, ENIG, coverlay,
+# stiffeners under connectors. Every rule applies to all copper layers:
+# PCBWay publishes one figure for inner and outer flex layers. See README.md
+# for the stackup, what DRC cannot check (bend radius, stiffeners), the Board
+# Setup values (coverlay opening and bridge) and the provisional values.
+#
+# Published values are PCBWay figures, copied in
+# design-rules/pcbway-capabilities.md (pages fetched 2026-10-22) and cited by
+# their source key:
+#   [P1]  https://www.pcbway.com/capabilities.html
+#   [P5]  https://www.pcbway.com/fpc-rigid-flex-pcb/flex-pcb.html
+#   [P13] https://www.pcbway.com/flexible.aspx
+# PROVISIONAL rules (2026-12-31) hold a value PCBWay does not publish for flex:
+# the strictest of JLCPCB's published flex figure (design-rules/
+# jlcpcb-capabilities.md, [J1]) and PCBWay's rigid one, until PCBWay's DFM
+# review states its own. Their names say PROVISIONAL.
+#
+# Where PCBWay gives a normal value and a tighter limit, the rule uses the
+# normal value. A product that needs the limit overrides the rule in its own
+# product rules, in a named area or net class.
+#
+# Mil figures are written in mil (1 mil = 0.0254 mm), exactly as published.
+# KiCad applies the LAST matching rule for a constraint: general rules come
+# first, specific ones after them.
+#
+# Use: copy next to the KiCad project as <project>.kicad_dru.
+
+
+# --- Copper clearance and track width ---
+
+# Track/space: 3/3 mil as this set's default (2/2 mil on the page and
+# 0.06 mm on the order form are the floor and stay product overrides).
+# [P5, P13]
+(rule "PCBWay flex: Copper clearance"
+	(constraint clearance (min 3mil))
+)
+
+# Track width: 3 mil. [P5, P13]
+(rule "PCBWay flex: Track width"
+	(constraint track_width (min 3mil))
+)
+
+# Exposed pad to track: 0.15 mm, JLCPCB's exposed pad to trace and coverlay
+# opening to trace. PCBWay publishes no coverlay opening to trace. [J1]
+(rule "PCBWay flex: SMD pad to track (PROVISIONAL)"
+	(condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc'))")
+	(constraint clearance (min 0.15mm))
+)
+
+
+# --- Holes, vias and pads ---
+
+# Through vias only: neither PCBWay nor JLCPCB publishes blind, buried or
+# laser vias on flex. [J1, P5]
+(rule "PCBWay flex: Through vias only (PROVISIONAL)"
+	(condition "A.Type == 'Via'")
+	(constraint disallow micro_via blind_via buried_via)
+)
+
+# Hole >= 0.15 mm (order form; the page's 4 mil mechanical hole is the floor
+# and stays a product override). Every drilled hole. [P13]
+(rule "PCBWay flex: Drill"
+	(condition "A.Type == 'Pad' || A.Type == 'Via'")
+	(constraint hole_size (min 0.15mm))
+)
+
+# Via pad >= 0.35 mm (hole/pad 0.15/0.35 mm). [P13]
+(rule "PCBWay flex: Via pad diameter"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.35mm))
+)
+
+# Plated through-hole pad ring >= 0.25 mm: JLCPCB's recommended ring (0.18 mm
+# absolute). It replaces PCBWay's plated-hole pad >= 0.35 mm (hole/pad
+# 0.15/0.35 mm [P13]), which a 0.25 mm ring on a 0.15 mm hole exceeds. Vias
+# keep 0.15/0.35 mm, which both fabs publish. [J1]
+(rule "PCBWay flex: Plated hole annular ring (PROVISIONAL)"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.25mm))
+)
+
+# Hole to copper >= 0.20 mm, every hole: JLCPCB's NPTH to copper; its via
+# ring to trace >= 0.1 mm gives the same figure for a 0.15/0.35 mm via. [J1]
+(rule "PCBWay flex: Hole to copper (PROVISIONAL)"
+	(constraint hole_clearance (min 0.2mm))
+)
+
+# Via hole to hole >= 11 mil: PCBWay's rigid figure for vias <= 0.45 mm;
+# neither fab publishes one for flex. [P1]
+(rule "PCBWay flex: Via hole to hole (PROVISIONAL)"
+	(condition "A.Type == 'Via' && B.Type == 'Via'")
+	(constraint hole_to_hole (min 11mil))
+)
+
+
+# --- Outline ---
+
+# Copper to outline: 0.30 mm, JLCPCB's flex figure (PCBWay publishes only its
+# rigid 0.20 mm). JLCPCB allows 0.20 mm for gold fingers: a connector tail
+# whose maker drawing needs less overrides this in its product rules, in a
+# named tail area. [J1, P1]
+(rule "PCBWay flex: Copper to outline (PROVISIONAL)"
+	(constraint edge_clearance (min 0.3mm))
+)
+
+
+# --- Silkscreen on coverlay ---
+
+# Silkscreen line >= 0.15 mm. [J1; P1 rigid]
+(rule "PCBWay flex: Silkscreen line width (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_thickness (min 0.15mm))
+)
+
+# Silkscreen text height >= 1.0 mm (PCBWay's rigid 0.8 mm). [J1]
+(rule "PCBWay flex: Silkscreen text height (PROVISIONAL)"
+	(layer "?.SilkS")
+	(condition "A.Type == 'Text' || A.Type == 'Text Box'")
+	(constraint text_height (min 1mm))
+)
+
+# Source: ${ODAP_LIBS_DIR}/kicad/design-rules/opendap-craft/opendap-craft.kicad_dru
+# sha256: 05d646f77c84dd626b4e1eb6718cf0543de864611685cf87766b9424d21be3c3
+
+# OpenDAP craft rules: the part of the OpenDAP PCB craft standard that KiCad DRC can check
+#
+# Standard: docs/specs/pcb-craft-standard.md (CRAFT-xx IDs). Every rule name
+# carries its CRAFT ID and its quality level (RFC 0010): Q0-Q1 rules are
+# errors, Q2-Q4 rules are warnings. The rest of the standard is checked by
+# `odw craft check` (toolkit-hardware) or by review.
+#
+# Composition: these rules sit after a fab rule set and before the product
+# rules in a board's <project>.dru.toml (odw dru compose). They only use
+# constraints the fab sets do not use (assertion, silk_clearance, track_angle,
+# track_segment_length), so they never relax a fab limit. KiCad applies every
+# matching assertion, so a product rule cannot relax them either: the
+# exemptions are built in, and are the only ones:
+#   - impedance-controlled net classes, named after their impedance:
+#     <name>_<ohms>D (differential, for example
+#     USB3_90D) or <name>_<ohms>SE (single-ended). Their widths come from the
+#     stackup; they are exempt from CRAFT-40 and CRAFT-43;
+#   - rule areas named CRAFT-EXEMPT* or containing ESCAPE (a BGA escape,
+#     where the fab floors apply): the copper inside them is exempt from
+#     CRAFT-40, CRAFT-41, CRAFT-43 and CRAFT-47.
+#
+# Property names (Height, Thickness, Font, Orientation, Mirrored, Line_Width,
+# Fill, Diameter, Hole, Width, Start_X...) were each tested with kicad-cli
+# 10.0.7, failing and passing: an unknown property makes an assertion fail on
+# every object instead of reporting an error. track_angle takes bare degrees:
+# "135deg" makes KiCad drop the whole rules file without an error.
+#
+# Use: compose it with odw dru, or copy it next to the KiCad project as
+# <project>.kicad_dru.
+
+
+# --- Silkscreen ---
+
+# CRAFT-01: one typeface, KiCad's stroke font, regular and upright (KLC F5.1
+# sizes are given in this font; a stroke font plots as lines of one width).
+(rule "OpenDAP CRAFT-01 [Q2]: Silk text in the stroke font, regular, upright"
+	(severity warning)
+	(condition "A.Type == 'Text' && A.Visible && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS')")
+	(constraint assertion "A.Font == 'KiCad Font' && A.Italic == 0 && A.Bold == 0")
+)
+
+# CRAFT-02: text sizes from the closed set, height x stroke, width = height:
+# 0.8 x 0.15 (dense areas only), 1.0 x 0.15 (reference designators, KLC
+# F5.1), 1.6 x 0.24 (labels), 2.0 x 0.30 (board name). 0.8 mm and 0.15 mm are
+# the prototype fab's minimums.
+(rule "OpenDAP CRAFT-02 [Q2]: Silk text size from the set"
+	(severity warning)
+	(condition "A.Type == 'Text' && A.Visible && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS')")
+	(constraint assertion "A.Width == A.Height && ((A.Height == 0.8mm && A.Thickness == 0.15mm) || (A.Height == 1.0mm && A.Thickness == 0.15mm) || (A.Height == 1.6mm && A.Thickness == 0.24mm) || (A.Height == 2.0mm && A.Thickness == 0.3mm))")
+)
+
+# CRAFT-03: two reading directions, from the bottom edge (0) and from the
+# right edge (90). A flipped footprint keeps its text angle, so the same two
+# values hold on the bottom side.
+(rule "OpenDAP CRAFT-03 [Q2]: Silk text at 0 or 90 degrees"
+	(severity warning)
+	(condition "A.Type == 'Text' && A.Visible && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS')")
+	(constraint assertion "A.Orientation == 0 || A.Orientation == 90")
+)
+
+# CRAFT-04: text reads from its own side: unmirrored on top, mirrored on the
+# bottom.
+(rule "OpenDAP CRAFT-04 [Q1]: Silk text reads from its own side"
+	(condition "A.Type == 'Text' && A.Visible && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS')")
+	(constraint assertion "(A.Layer == 'F.SilkS' && A.Mirrored == 0) || (A.Layer == 'B.SilkS' && A.Mirrored == 1)")
+)
+
+# CRAFT-05: one silk stroke, 0.15 mm, for every outline and mark (KLC F5.1
+# allows 0.10-0.15 mm; the prototype fab's minimum line is 0.15 mm). Filled marks (pin-1
+# triangles, dots, the brand mark) have no stroke and are not checked.
+(rule "OpenDAP CRAFT-05 [Q2]: Silk line width 0.15 mm"
+	(severity warning)
+	(condition "A.Type == 'Graphic' && A.Fill == 'None' && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS')")
+	(constraint assertion "A.Line_Width == 0.15mm")
+)
+
+# CRAFT-07: silk keeps 0.15 mm from pads (JLCPCB's minimum to pads; KLC F5.1
+# recommends 0.2 mm). KiCad measures this to the pad copper and reports it as
+# silk_over_copper. Silk inside a mask opening is CRAFT-06, a Board Setup
+# check.
+(rule "OpenDAP CRAFT-07 [Q2]: Silk clearance to pads"
+	(severity warning)
+	(condition "A.Type == 'Pad' || B.Type == 'Pad'")
+	(constraint silk_clearance (min 0.15mm))
+)
+
+# CRAFT-07, vias: silk keeps 0.15 mm from every via land. KiCad measures silk
+# to the via hole, so the value is 0.15 mm plus the largest ring in the
+# CRAFT-45 set (0.30 / 0.60 mm: 0.15 mm).
+(rule "OpenDAP CRAFT-07 [Q2]: Silk clearance to vias"
+	(severity warning)
+	(condition "A.Type == 'Via' || B.Type == 'Via'")
+	(constraint silk_clearance (min 0.3mm))
+)
+
+# CRAFT-08 (silk 0.5 mm from the board edge) is not here: in kicad-cli
+# 10.0.7, silk_clearance against Edge.Cuts skips silk lines and reports
+# inconsistent distances for text (0.8 to 3.0 mm for the same text-to-cutout
+# geometry). odw craft check measures it instead.
+
+# CRAFT-09: silk text keeps 0.15 mm from any other silk, so every character
+# stands alone. KiCad measures text through a polygon approximation: expect
+# about 0.1 mm of spread near the limit.
+(rule "OpenDAP CRAFT-09 [Q2]: Silk text clear of other silk"
+	(severity warning)
+	(condition "(A.Type == 'Text' || B.Type == 'Text') && (A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS') && (B.Layer == 'F.SilkS' || B.Layer == 'B.SilkS')")
+	(constraint silk_clearance (min 0.15mm))
+)
+
+
+# --- Routing ---
+
+# Impedance classes are named <NAME>_<ohms>D or <NAME>_<ohms>SE with 10-299
+# ohms; the patterns require a digit after the underscore so names such as
+# BAT_SENSE are not taken for impedance classes.
+
+# CRAFT-40: every straight segment at a multiple of 45 degrees (0.001 mm
+# tolerance on the coordinates). Arcs are checked by odw craft check
+# (CRAFT-42): KiCad DRC gives arcs no property of their own.
+(rule "OpenDAP CRAFT-40 [Q2]: Track segments at multiples of 45 degrees"
+	(severity warning)
+	(condition "A.Type == 'Track' && !(A.NetClass == '*_1?D' || A.NetClass == '*_2?D' || A.NetClass == '*_3?D' || A.NetClass == '*_4?D' || A.NetClass == '*_5?D' || A.NetClass == '*_6?D' || A.NetClass == '*_7?D' || A.NetClass == '*_8?D' || A.NetClass == '*_9?D' || A.NetClass == '*_1??D' || A.NetClass == '*_2??D' || A.NetClass == '*_1?SE' || A.NetClass == '*_2?SE' || A.NetClass == '*_3?SE' || A.NetClass == '*_4?SE' || A.NetClass == '*_5?SE' || A.NetClass == '*_6?SE' || A.NetClass == '*_7?SE' || A.NetClass == '*_8?SE' || A.NetClass == '*_9?SE' || A.NetClass == '*_1??SE' || A.NetClass == '*_2??SE') && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
+	(constraint assertion "(A.End_X - A.Start_X < 0.001mm && A.End_X - A.Start_X > -0.001mm) || (A.End_Y - A.Start_Y < 0.001mm && A.End_Y - A.Start_Y > -0.001mm) || ((A.End_X - A.Start_X) - (A.End_Y - A.Start_Y) < 0.001mm && (A.End_X - A.Start_X) - (A.End_Y - A.Start_Y) > -0.001mm) || ((A.End_X - A.Start_X) + (A.End_Y - A.Start_Y) < 0.001mm && (A.End_X - A.Start_X) + (A.End_Y - A.Start_Y) > -0.001mm)")
+)
+
+# CRAFT-41: no right-angle or acute corners between connected segments
+# (the angle between them is at least 135 degrees). Bare degrees: see header.
+(rule "OpenDAP CRAFT-41 [Q3]: Track corners of 135 degrees or more"
+	(severity warning)
+	(condition "A.Type == 'Track' && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
+	(constraint track_angle (min 135))
+)
+
+# CRAFT-43: track widths from the OpenDAP series (mm): 0.08, 0.1, 0.15, 0.2,
+# 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0;
+# copper wider than 5 mm is a pour in all but name and is not checked.
+# Impedance classes take their widths from the stackup instead.
+(rule "OpenDAP CRAFT-43 [Q2]: Track width from the series"
+	(severity warning)
+	(condition "A.Type == 'Track' && !(A.NetClass == '*_1?D' || A.NetClass == '*_2?D' || A.NetClass == '*_3?D' || A.NetClass == '*_4?D' || A.NetClass == '*_5?D' || A.NetClass == '*_6?D' || A.NetClass == '*_7?D' || A.NetClass == '*_8?D' || A.NetClass == '*_9?D' || A.NetClass == '*_1??D' || A.NetClass == '*_2??D' || A.NetClass == '*_1?SE' || A.NetClass == '*_2?SE' || A.NetClass == '*_3?SE' || A.NetClass == '*_4?SE' || A.NetClass == '*_5?SE' || A.NetClass == '*_6?SE' || A.NetClass == '*_7?SE' || A.NetClass == '*_8?SE' || A.NetClass == '*_9?SE' || A.NetClass == '*_1??SE' || A.NetClass == '*_2??SE') && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
+	(constraint assertion "A.Width == 0.08mm || A.Width == 0.1mm || A.Width == 0.15mm || A.Width == 0.2mm || A.Width == 0.25mm || A.Width == 0.3mm || A.Width == 0.4mm || A.Width == 0.5mm || A.Width == 0.6mm || A.Width == 0.8mm || A.Width == 1.0mm || A.Width == 1.5mm || A.Width == 2.0mm || A.Width == 2.5mm || A.Width == 3.0mm || A.Width == 3.5mm || A.Width == 4.0mm || A.Width == 5.0mm || A.Width > 5.0mm")
+)
+
+# CRAFT-45: vias from the OpenDAP set, drill / land (mm): 0.10 / 0.25 and
+# 0.125 / 0.275 (laser microvia), 0.15 / 0.35 (flex only), 0.20 / 0.46,
+# 0.30 / 0.60. Each meets the prototype fab's minimums for its process: HDI and
+# multilayer drill and ring (0.075 mm microvia ring, 5 mil mechanical ring; the
+# 0.125 mm laser keeps 1:1 in a dielectric of up to 0.125 mm); flex, with no microvias,
+# 0.15 / 0.35 mm, the via that fans out a 0.4 mm pitch land. The rigid fab
+# sets refuse 0.15 / 0.35 mm as an error (drill >= 0.2 mm).
+(rule "OpenDAP CRAFT-45 [Q2]: Via from the set"
+	(severity warning)
+	(condition "A.Type == 'Via'")
+	(constraint assertion "(A.Hole == 0.1mm && A.Diameter == 0.25mm) || (A.Hole == 0.125mm && A.Diameter == 0.275mm) || (A.Hole == 0.15mm && A.Diameter == 0.35mm) || (A.Hole == 0.2mm && A.Diameter == 0.46mm) || (A.Hole == 0.3mm && A.Diameter == 0.6mm)")
+)
+
+# CRAFT-47: no jogs: no straight segment shorter than 0.1 mm.
+(rule "OpenDAP CRAFT-47 [Q4]: No track segment shorter than 0.1 mm"
+	(severity warning)
+	(condition "A.Type == 'Track' && !A.intersectsArea('CRAFT-EXEMPT*') && !A.intersectsArea('*ESCAPE*')")
+	(constraint track_segment_length (min 0.1mm))
+)
+
+# CRAFT-205 (flex, §14): nothing that stiffens a bend. Bend zones are rule areas
+# named BEND<n>_R<mm>_A<deg>_<S|D>; on a rigid board there are none, so these
+# rules raise nothing. DRC sees what lies inside the zone; the 1.0 mm margin
+# around it, a net's width change and stiffener shapes (user layers, which
+# KiCad 10.0.7's custom rules do not evaluate) are checked by odw craft check.
+(rule "OpenDAP CRAFT-205 [Q1]: No via in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow through_via micro_via blind_via buried_via)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No pad in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow pad)
+)
+
+(rule "OpenDAP CRAFT-205 [Q1]: No footprint in a bend zone"
+	(condition "A.intersectsArea('BEND*')")
+	(constraint disallow footprint)
+)
+
+# Source: hardware/rules/side-key-flex.kicad_dru
+# sha256: 33ab482768091b31969e3c8ff69f565c4dd0a11d8d207bdd61ccf266c6387b91
+
+# OpenDAP T1 side-key strips: product rules
+#
+# The strips' own limits (docs/specs/side-key-flex.md, which reuses the touch
+# faceplate flex's FFX rows unchanged: faceplates/touch/docs/specs/
+# faceplate-flex.md), composed on top of the prototype fab's flex rule set (libs
+# kicad/ design-rules/pcbway-flex) and the OpenDAP craft rule set (libs kicad/
+# design-rules/opendap-craft, with the bend-zone rules of CRAFT-205) into
+# ../side-key-flex/<side>/side-key-<side>.kicad_dru by each strip's
+# side-key-<side>.dru.toml. libs is the release the component pins
+# (../../component.toml). Net classes: side-key-flex-netclasses.toml.
+#
+# Layers (2-layer flex, the faceplate flex's stack-up v1): L1 = F.Cu the
+# switch lines and pads; L2 = B.Cu the GND plane. Rule area FFX_TAIL covers
+# the FH35C tail's mating area (its fingers and outline); BEND_TAIL the S-bend.
+# Names and severities as the faceplate flex's: "T1-FFX FFX-04 [Q0]: ...".
+
+# FFX-04: the FH35C fixes the tail's finger to outline distance: finger
+# centres 0.3 +/- 0.07 from each side, fingers 0.3 wide (catalog p. 5). Inside
+# FFX_TAIL only, copper to outline is 0.15 mm instead of the fab set's
+# (pcbway-flex "Copper to outline", 0.30 mm provisional): a later rule takes
+# precedence in the composed file.
+(rule "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
+	(condition "A.intersectsArea('FFX_TAIL')")
+	(constraint edge_clearance (min 0.15mm))
+)
+
+# FFX-05: the FH35C's staggered rows put each front finger's trace between two
+# back fingers (catalog p. 5): with 0.3 mm fingers at 0.6 mm pitch in a row
+# and a 0.1 mm trace, the trace runs 0.1 mm from the fingers beside it. Inside
+# FFX_TAIL only, SMD pad to track is 0.1 mm instead of the fab set's
+# provisional 0.15 mm (pcbway-flex).
+(rule "T1-FFX FFX-05 [Q0]: FH35C tail trace to finger"
+	(condition "A.intersectsArea('FFX_TAIL') && B.intersectsArea('FFX_TAIL') && ((A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc')))")
+	(constraint clearance (min 0.1mm))
+)

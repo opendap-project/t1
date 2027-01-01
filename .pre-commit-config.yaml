@@ -34,13 +34,13 @@ repos:
       - id: requirement-ids
       - id: adr-front-matter
       - id: kicad-erc
-        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch|side-keys)/)
       - id: kicad-drc  # each rule test board fails by design (its FAIL column)
-        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)|^(?:board|faceplates/[^/]+)/hardware/rules/test/
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch|side-keys)/)|^(?:board|faceplates/[^/]+|side-keys)/hardware/rules/test/
       - id: no-fab-outputs
-        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch|side-keys)/)
       - id: kicad-dru-composed
-        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch)/)
+        exclude: ^(?!(?:board|faceplates/cassette|faceplates/classic|faceplates/touch|side-keys)/)
       - id: kicad-python-compat  # code that imports pcbnew runs under KiCad's Python (3.9)
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.24.0
@@ -291,6 +291,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^(board/hardware/(hat-flat-cable(-c3)?/|rules/hat-flat-cable)|interfaces/hat-mount/|interfaces/hat_mount\.py)
+      - id: side-key-flex-schematic-current
+        name: Side-key strips' schematics current (odw sch generate --check, left and right)
+        entry: sh -c 'odw sch generate side-keys/hardware/side-key-flex/left/schematic.toml --check && odw sch generate side-keys/hardware/side-key-flex/right/schematic.toml --check'
+        language: system
+        pass_filenames: false
+        files: ^side-keys/(component\.toml$|hardware/)
+      - id: side-key-flex-tests
+        name: Side-key strips' tests (layout, budget, stack-up)
+        entry: python3 -m unittest discover -s side-keys/hardware/side-key-flex/pcb/tests
+        language: system
+        pass_filenames: false
+        files: ^(side-keys/hardware/side-key-flex/|faceplates/touch/hardware/faceplate-flex/stackup\.toml$)
       - id: faceplate-flex-schematic-current
         name: Touch faceplate flex schematic current (odw sch generate --check)
         entry: odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml --check

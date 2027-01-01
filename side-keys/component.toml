@@ -1,0 +1,10 @@
+# The side-key strips as a component: the releases they consume, each pinned to a tag (D-LIBS-PIN).
+# Their KiCad projects reach libs through the path variable ${ODAP_LIBS_DIR} (library tables, 3D models) and their
+# rule manifests through "${ODAP_LIBS_DIR}/..." sources; tools' electronics wrappers (odw sch, odw dru, the kicad-erc
+# and kicad-drc hooks, the fab package) set it to the workspace's libs checkout, which must be at this tag. libs
+# v0.3.45 carries the EVQ-P7 land and the FH35C-9S tail; tools v0.5.85 the silk pass (odw pcb silk) and the fab
+# package's IPC-D-356 netlist.
+
+[consumes]
+libs = "v0.3.45"
+tools = "v0.5.85"

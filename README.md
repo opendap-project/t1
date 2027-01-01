@@ -7,6 +7,7 @@
 | [`faceplates/cassette/`](faceplates/cassette/README.md) | Cassette faceplate, inspired by cassette Walkmans |
 | [`faceplates/classic/`](faceplates/classic/README.md) | Classic faceplate, inspired by classic portable music players |
 | [`faceplates/touch/`](faceplates/touch/README.md) | Touch faceplate, the default faceplate: touch display, status LED, microphone |
+| [`side-keys/`](side-keys/README.md) | The side-key strips: the two flex strips that carry the side buttons' switches and mate the board's back |
 | [`interfaces/`](interfaces/README.md) | The interfaces the T1 owns, as data: the faceplate interface's contact map and the HAT mount (contact map, power on the HAT port), rendered into the specifications that use them and read by the main board generator |
 | [`product/`](product/README.md) | Product integration of the OpenDAP T1: product requirements, the complete assembly and system simulations, built from the exports of every component |
 

@@ -1,0 +1,13 @@
+# OpenDAP T1 side-key strips: net classes
+#
+# The contract between the strips' schematics and their product rules (side-key-left.kicad_dru,
+# side-key-right.kicad_dru). IDs refer to faceplates/touch/docs/specs/faceplate-flex.md (FFX-nn), which the
+# side-key flex spec (board/docs/specs/side-key-flex.md §3) reuses unchanged. KiCad layers of the 2-layer flex:
+# L1 = F.Cu (the switch lines), L2 = B.Cu (the GND plane).
+
+version = 1
+
+[[class]]
+name = "LS"
+signals = "The switch lines (ACTION_BTN_N, SARADC_VOLUP, VOLDN_N, PWRON_N): logic levels at a few mA"
+constraints = ["FFX-13"]

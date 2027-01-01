@@ -374,3 +374,30 @@ path = "faceplates/touch/**/README.md"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# ---- side-keys/ ----
+
+[[annotations]]
+path = "side-keys/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2027 The OpenDAP Project"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "side-keys/hardware/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2027 The OpenDAP Project"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"
+
+[[annotations]]
+path = "side-keys/export/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2027 The OpenDAP Project"
+SPDX-License-Identifier = "CERN-OHL-W-2.0"
+
+[[annotations]]
+path = "side-keys/**/README.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2027 The OpenDAP Project"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+

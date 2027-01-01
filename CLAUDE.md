@@ -1,6 +1,6 @@
 # t1
 
-One folder per component: `board/`, `case/`, `faceplates/cassette/`, `faceplates/classic/`, `faceplates/touch/` and `product/`; `interfaces/` holds the interfaces between them as data (the faceplate interface, the HAT mount), checked and rendered into the specs by `interfaces/interfaces.py`.
+One folder per component: `board/`, `case/`, `faceplates/cassette/`, `faceplates/classic/`, `faceplates/touch/`, `product/` and `side-keys/`; `interfaces/` holds the interfaces between them as data (the faceplate interface, the HAT mount), checked and rendered into the specs by `interfaces/interfaces.py`.
 
 <!-- >>> odw sync: managed block from the workspace templates; edit them, not this block -->
 Part of [OpenDAP](https://github.com/opendap-project). This repository is Open Source.

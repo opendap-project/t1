@@ -1,0 +1,36 @@
+(version 1)
+# OpenDAP T1 side-key strips: product rules
+#
+# The strips' own limits (docs/specs/side-key-flex.md, which reuses the touch
+# faceplate flex's FFX rows unchanged: faceplates/touch/docs/specs/
+# faceplate-flex.md), composed on top of the prototype fab's flex rule set (libs
+# kicad/ design-rules/pcbway-flex) and the OpenDAP craft rule set (libs kicad/
+# design-rules/opendap-craft, with the bend-zone rules of CRAFT-205) into
+# ../side-key-flex/<side>/side-key-<side>.kicad_dru by each strip's
+# side-key-<side>.dru.toml. libs is the release the component pins
+# (../../component.toml). Net classes: side-key-flex-netclasses.toml.
+#
+# Layers (2-layer flex, the faceplate flex's stack-up v1): L1 = F.Cu the
+# switch lines and pads; L2 = B.Cu the GND plane. Rule area FFX_TAIL covers
+# the FH35C tail's mating area (its fingers and outline); BEND_TAIL the S-bend.
+# Names and severities as the faceplate flex's: "T1-FFX FFX-04 [Q0]: ...".
+
+# FFX-04: the FH35C fixes the tail's finger to outline distance: finger
+# centres 0.3 +/- 0.07 from each side, fingers 0.3 wide (catalog p. 5). Inside
+# FFX_TAIL only, copper to outline is 0.15 mm instead of the fab set's
+# (pcbway-flex "Copper to outline", 0.30 mm provisional): a later rule takes
+# precedence in the composed file.
+(rule "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
+	(condition "A.intersectsArea('FFX_TAIL')")
+	(constraint edge_clearance (min 0.15mm))
+)
+
+# FFX-05: the FH35C's staggered rows put each front finger's trace between two
+# back fingers (catalog p. 5): with 0.3 mm fingers at 0.6 mm pitch in a row
+# and a 0.1 mm trace, the trace runs 0.1 mm from the fingers beside it. Inside
+# FFX_TAIL only, SMD pad to track is 0.1 mm instead of the fab set's
+# provisional 0.15 mm (pcbway-flex).
+(rule "T1-FFX FFX-05 [Q0]: FH35C tail trace to finger"
+	(condition "A.intersectsArea('FFX_TAIL') && B.intersectsArea('FFX_TAIL') && ((A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc')))")
+	(constraint clearance (min 0.1mm))
+)

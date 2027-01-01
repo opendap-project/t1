@@ -1,0 +1,30 @@
+# Side-key strips: the route profile odw route reads (opendap.route-profile/v1), for both strips.
+# Values: the touch faceplate flex's stack-up v1, reused unchanged (spec §3), the product rules
+# (../../rules/side-key-flex.kicad_dru, net classes ../../rules/side-key-flex-netclasses.toml) and the fab's flex
+# rules (pcbway-flex v2). KiCad layers: L1 F.Cu the switch lines, L2 B.Cu the GND plane. The tail's stubs are
+# hand-drawn (pcb/layout.py) and reach the router as protected wiring; pcb/build.py adds the plan's keep-out rule
+# areas (the bend, the nuts' open lands) as [[keepout]].
+schema = "opendap.route-profile/v1"
+copper_layers = ["F.Cu", "B.Cu"]
+signal_layers = ["F.Cu", "B.Cu"]
+
+[default]
+width_mm = 0.1        # LS: 3 mil fab floor with margin
+clearance_mm = 0.15   # pcbway-flex: SMD pad to track 0.15 mm, the tightest that applies everywhere
+vias = ["flex"]
+
+# Through via 0.15 / 0.35 mm (pcbway-flex v2).
+[[via]]
+name = "flex"
+layers = ["F.Cu", "B.Cu"]
+pad_mm = 0.35
+drill_mm = 0.15
+
+# Spec §3: L2 is the GND plane.
+[[plane]]
+net = "GND"
+layers = ["B.Cu"]
+
+[[stage]]
+name = "all"
+nets = ["*"]

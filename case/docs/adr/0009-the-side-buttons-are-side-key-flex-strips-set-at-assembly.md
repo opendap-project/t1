@@ -33,7 +33,7 @@
    - right: Main at y 29.5.
 
    Each strip's stainless steel stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
-   - **Assembly order.** The tails are mated on the bench, with the board out of the case. Board and strips then go into the core together, each strip onto its rib. Each strip is set and locked from the back (items 4 and 6), before the pack and the pocket floor.
+   - **Assembly order.** The tails are mated on the bench, with the board out of the case. Board and strips then go into the core together, each strip onto its rib. Each strip is set and locked from the back (items 4 and 6), through the pocket floor's notches, once the board is screwed and before the speaker box and the pack.
    - **Rejected alternatives** (side-key-link study): the FH35C on the board's front with the tail through a board slot (the tail's turn needs x 30.64 outside the display footprint, and the board ends at 29.55), and AVX 9258 spring contacts on the board's back (a 7.0 mm land fits two contacts where the left strip needs four, and none on the right).
 3. **Caps.** Each cap slides in its wall opening. Its flange sits in a counterbore of the wall's inner face, leaving a 0.6 mm skin outside. Its free travel runs from the flange on the counterbore's floor, at rest, to an inward stop of the core:
    - **0.6 mm** for Action (T1-022, deeper);

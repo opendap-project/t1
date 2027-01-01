@@ -11,33 +11,34 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 | Speaker box front gasket | 1 | material | die-cut closed-cell foam, 0.5 mm, compressed to 0.3 mm against the acoustic membrane | UNVERIFIED | case ADR 0004 item 4; box.toml [gasket] source | 1 |
 | Speaker module board, assembled | 1 | component | the speaker box's lid, its spring pins on the main board's pads (board/hardware/speaker-module) | provisional | board ADR 0035; case ADR 0004 item 1 | 1 |
 | Speaker box adhesives: the seat ring and the module board's frame | 2 | material | die-cut pressure-sensitive adhesive, 0.1 mm | UNVERIFIED | case ADR 0004 item 1; box.toml [body] psa_source | 1 |
-| Side button cap | 4 | fabricated | a cap in each side-button opening over SW6901 to SW6904; not designed | open | case/core/core.toml [openings] dfm, side button | 2 |
+| Side button cap | 4 | fabricated | PC cap sliding in each side-button opening, its flange in the wall's counterbore (0.6 mm skin outside); free travel to the core's inward stop 0.6 +-0.1 mm for Action, 0.35 +-0.1 mm for the others; the drawing is not made | provisional | case ADR 0009 item 3; case/core/core.toml [openings] dfm, side button | 2 |
 | Case core | 1 | fabricated | PC or ABS (CASE-020), machined or printed at low scale | provisional | case core spec; case/core/core.toml | 2 |
 | Speaker box dowel pin | 2 | bought | ISO 2338 1 h6 x 2.5 mm, pressed 1.4 mm into the core's lugs | defined | case ADR 0004 item 3; box.toml [mount] dowel | 2 |
 | Speaker port acoustic membrane | 1 | bought | IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more | open | case/core/core.toml [openings] dfm, speaker port; board ADR 0035 ingress | 2 |
 | Pocket floor bond to the ledges | 1 | material | bonded to the ledges at low scale; the adhesive is not specified | open | case ADR 0007 item 3 | 3 |
 | Pocket floor liner | 1 | material | polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge | UNVERIFIED | case ADR 0007 item 1; the part not chosen (floor.toml [liner] status) | 3 |
 | Pocket floor sheet | 1 | fabricated | aluminium 5052-H32, 0.3 mm, laser-cut or etched at low scale | defined | case ADR 0007 items 1 and 3; its material values UNVERIFIED until the sheet's certified values | 3 |
-| Main board, assembled | 1 | component | its own BOM (board/docs/reference/bom-production.md); t1-main-board.step in board/export | provisional | board export | 4 |
-| Touch faceplate, assembled (frame, display, flex and its four threaded sleeves) | 1 | component | faceplates/touch; the sleeves are its standoffs (faceplate interface, anchors) | provisional | touch faceplate ADR 0003; faceplate interface | 5 |
-| Faceplate and board screw | 4 | bought | ISO 7045 M2 x 3, cross recess H (PH0), A2-70 | defined | touch faceplate ADR 0003 item 5; faceplate interface, anchors | 6 |
-| Speaker box screw | 1 | bought | ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70 | provisional | case ADR 0004 item 3; the length and torque: case/studies/speaker-screw | 7 |
-| Battery pack | 1 | bought | made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts | provisional | board ADR 0014 item 2 (the 2S1P pack from two catalog pouch cells, its protection and balancing: decided; the orderable product is not chosen yet); board ADR 0020; the thickness: case ADR 0006 item 1 | 8 |
-| Back cover plate, with its snap hooks | 1 | fabricated | polycarbonate plate, 9 snap hooks | defined | case ADR 0005; case/back-cover/cover.toml | 9 |
-| Back cover edge seal | 1 | material | adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker) | UNVERIFIED | case/back-cover/cover.toml [plate] seal and seal_source | 9 |
-| Cover-detect pill | 1 | bought | conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip | UNVERIFIED | case ADR 0006 item 2; cover.toml [detect] pill_status | 9 |
-| Pack preload patch | 1 | material | die-cut foam with adhesive backing, 27.0 x 9.0 mm, 1.0 mm free, 0.5 mm compressed | UNVERIFIED | case ADR 0006 item 1; its force waits for the contacts' force (cover.toml [preload]) | 9 |
+| Side-key flex strips, assembled (left: Action, Vol+, Vol-; right: Main) | 2 | component | each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and its M1.6 lock nuts (UNVERIFIED part); the tail mates an FH35C-9S on the board's back (board side-key flex spec) | provisional | case ADR 0009 items 2 and 6; board side-key flex spec | 4 |
+| Main board, assembled | 1 | component | its own BOM (board/docs/reference/bom-production.md); t1-main-board.step in board/export | provisional | board export | 5 |
+| Touch faceplate, assembled (frame, display, flex and its four threaded sleeves) | 1 | component | faceplates/touch; the sleeves are its standoffs (faceplate interface, anchors) | provisional | touch faceplate ADR 0003; faceplate interface | 6 |
+| Faceplate and board screw | 4 | bought | ISO 7045 M2 x 3, cross recess H (PH0), A2-70 | defined | touch faceplate ADR 0003 item 5; faceplate interface, anchors | 7 |
+| Side-key strip lock screw | 3 | bought | ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on the left strip, one on the right | provisional | case ADR 0009 item 6; case/studies/side-buttons, side-key-link | 8 |
+| Speaker box screw | 1 | bought | ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70 | provisional | case ADR 0004 item 3; the length and torque: case/studies/speaker-screw | 9 |
+| Battery pack | 1 | bought | made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts | provisional | board ADR 0014 item 2 (the 2S1P pack from two catalog pouch cells, its protection and balancing: decided; the orderable product is not chosen yet); board ADR 0020; the thickness: case ADR 0006 item 1 | 10 |
+| Back cover plate, with its snap hooks | 1 | fabricated | polycarbonate plate, 9 snap hooks | defined | case ADR 0005; case/back-cover/cover.toml | 11 |
+| Back cover edge seal | 1 | material | adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker) | UNVERIFIED | case/back-cover/cover.toml [plate] seal and seal_source | 11 |
+| Cover-detect pill | 1 | bought | conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip | UNVERIFIED | case ADR 0006 item 2; cover.toml [detect] pill_status | 11 |
+| Pack preload patch | 4 | material | die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild) | UNVERIFIED | case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read | 11 |
 
 ## Not settled
 
-9 of 21 parts:
+8 of 23 parts:
 
 - **Speaker box front gasket** (UNVERIFIED): die-cut closed-cell foam, 0.5 mm, compressed to 0.3 mm against the acoustic membrane
 - **Speaker box adhesives: the seat ring and the module board's frame** (UNVERIFIED): die-cut pressure-sensitive adhesive, 0.1 mm
-- **Side button cap** (open): a cap in each side-button opening over SW6901 to SW6904; not designed
 - **Speaker port acoustic membrane** (open): IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more
 - **Pocket floor bond to the ledges** (open): bonded to the ledges at low scale; the adhesive is not specified
 - **Pocket floor liner** (UNVERIFIED): polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge
 - **Back cover edge seal** (UNVERIFIED): adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker)
 - **Cover-detect pill** (UNVERIFIED): conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip
-- **Pack preload patch** (UNVERIFIED): die-cut foam with adhesive backing, 27.0 x 9.0 mm, 1.0 mm free, 0.5 mm compressed
+- **Pack preload patch** (UNVERIFIED): die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild)

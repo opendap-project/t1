@@ -119,11 +119,11 @@ source = "case ADR 0004 item 3; the length and torque: case/studies/speaker-scre
 [[part]]
 id = "preload-foam"
 name = "Pack preload patch"
-qty = 1
+qty = 4
 kind = "material"
-spec = "die-cut foam with adhesive backing, 27.0 x 9.0 mm, 1.0 mm free, 0.5 mm compressed"
+spec = "die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild)"
 status = "UNVERIFIED"
-source = "case ADR 0006 item 1; its force waits for the contacts' force (cover.toml [preload])"
+source = "case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read"
 
 [[part]]
 id = "detect-pill"
@@ -148,9 +148,18 @@ id = "button-cap"
 name = "Side button cap"
 qty = 4
 kind = "fabricated"
-spec = "a cap in each side-button opening over SW6901 to SW6904; not designed"
-status = "open"
-source = "case/core/core.toml [openings] dfm, side button"
+spec = "PC cap sliding in each side-button opening, its flange in the wall's counterbore (0.6 mm skin outside); free travel to the core's inward stop 0.6 +-0.1 mm for Action, 0.35 +-0.1 mm for the others; the drawing is not made"
+status = "provisional"
+source = "case ADR 0009 item 3; case/core/core.toml [openings] dfm, side button"
+
+[[part]]
+id = "side-key-lock-screw"
+name = "Side-key strip lock screw"
+qty = 3
+kind = "bought"
+spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on the left strip, one on the right"
+status = "provisional"
+source = "case ADR 0009 item 6; case/studies/side-buttons, side-key-link"
 
 [[operation]]
 id = "speaker-box"
@@ -181,6 +190,17 @@ check = "the sheet flat on its ledges; its flatness with the pack fitted is chec
 source = "case ADR 0007 items 1 to 3"
 
 [[operation]]
+id = "side-key-lock"
+title = "Set and lock the side-key strips"
+parts = ["side-key-lock-screw"]
+with = ["the main board's side-key strips, on their ribs"]
+action = "From the back, through the sheet's notches: each screw started loosely through the rib's slot into its strip's nut; each cap held on its inward stop; the strip pushed along the press axis until the bottomed switch pushes back with the set force, then the screws tightened"
+tool = "setting tool: a force gauge or a calibrated spring plunger on a hand pusher (low scale), a force-controlled pusher on a fixture (high scale); PH0 driver"
+force = "the set force: 4.4 N (Action), 3.2 N (the others)"
+check = "each button's dead travel and switch actuation through the FH35C (product ADR 0008 option C)"
+source = "case ADR 0009 items 4 and 6; case/studies/side-buttons"
+
+[[operation]]
 id = "speaker-box-in"
 title = "Fit the speaker box"
 parts = ["speaker-screw"]
@@ -195,7 +215,7 @@ source = "case ADR 0004 item 3; case/core/core.toml [speaker] pad_refs; the torq
 id = "back-cover"
 title = "Close the back cover"
 parts = ["back-cover", "preload-foam", "detect-pill", "cover-seal"]
-action = "The preload patch, the pill and the edge seal on the plate; the plate's bottom edge in first, then pressed until every hook snaps"
+action = "The four preload patches, the pill and the edge seal on the plate; the plate's bottom edge in first, then pressed until every hook snaps"
 tool = "by hand; a spudger in the pry scallop opens it"
 force = "about 50 N spread over the plate"
 check = "every hook snapped; the cover detect closed (TP5801 to TP5802) and the pack's contact resistance measured with the cover on; the pocket floor flat with the pack fitted"

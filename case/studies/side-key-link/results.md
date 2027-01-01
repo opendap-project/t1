@@ -17,7 +17,7 @@ The tail's two turns at the least radius take 2.71 mm of x outside the display f
 
 ## Locking from the back
 
-| Strip | Lock at y | Driver column from the back cover's plane to the rib | Result |
+| Strip | Lock at y | Driver column from the back cover's plane to the rib, through the sheet's notch | Result |
 |---|---|---|---|
 | strip-left | 27.25 | clear | pass |
 | strip-left | 33.36 | clear | pass |

@@ -83,7 +83,7 @@ From the side-buttons study:
 
 - **Locks:** an M1.6 nut fixed on the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the steel: two on the left strip, at y 27.25 and 33.36, between the switches; one on the right strip, at y 32.4, and a slot at y 26.6 for a locating pin of the core, where the diode D4101 leaves no room for a screw (case wall-band study). The nut and how it is fixed to the steel are **UNVERIFIED**: no part has been read.
 - **Slots in the rib:** each 2.6 mm long along the press axis (x) and 1.7 mm wide, for an ISO 7045 M1.6 × 3 PH0 screw driven from the back into the nut; the rib is 1.5 mm deep under each lock (case side-key-link study).
-- **Assembly order:** the tails are mated to the board on the bench; board and strips go into the core together, each strip onto its rib; each strip is set and locked from the back, before the pack and the pocket floor.
+- **Assembly order:** the tails are mated to the board on the bench; board and strips go into the core together, each strip onto its rib; each strip is set and locked from the back, through the pocket floor's notches, once the board is screwed and before the speaker box and the pack.
 - **Set by force at the stop:**
   - at assembly, each cap is held on its inward stop;
   - the strip is pushed along x until the bottomed switches push back with twice their operating force (4.4 N Action, 3.2 N the others);

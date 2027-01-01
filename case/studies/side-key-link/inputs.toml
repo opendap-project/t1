@@ -37,7 +37,7 @@ edge_web_mm = 0.5              # the slot's edge to the board's outline (design 
 [back]
 # The FH35C on the board's back (board side-key flex spec, K1): the tails mated on the bench with the board out of the
 # case; board and strips go in together, each strip landing on its rib; each strip is set and locked from the back,
-# through its rib, before the pocket floor: an ISO 7045 M1.6 PH0 screw (the speaker box's) from under the rib through an
+# through its rib and the sheet's notch, once the board is screwed and before the speaker box and the pack: an ISO 7045 M1.6 PH0 screw (the speaker box's) from under the rib through an
 # x-slot in the rib into an M1.6 nut on the strip, and the loosely started screw is the setting tool's handle.
 screw = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70"
 screw_length_mm = 3.0

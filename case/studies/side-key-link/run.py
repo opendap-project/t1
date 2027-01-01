@@ -95,8 +95,9 @@ def front_room(c, display, outline):
     return {"need_x": need, "edge": outline[2], "ok": need <= outline[2] + 1e-9, "turn": _r(turn)}
 
 
-def back_columns(c, p, obs):
-    """Each lock's driver column from the back cover's plane to the rib: clear of the core's features below the rib."""
+def back_columns(c, p, obs, notches):
+    """Each lock's driver column from the back cover's plane to the rib: clear of the core's features below the rib,
+    and inside its strip's notch in the pocket floor's sheet (the sheet is in before the board)."""
     b, rows = c["back"], []
     wbc = _study("wall-band").load()
     rib_bottom = wbc["strip"]["rib_z_mm"] - wbc["strip"]["rib_depth_mm"]
@@ -109,6 +110,9 @@ def back_columns(c, p, obs):
             hit = [f["id"] for f in below if _blocks(
                 {"kind": f["kind"], "box": f.get("box"), "at": f.get("at"), "r": f.get("r"), "z": f["z"]},
                 box, (b["back_z_mm"], rib_bottom))]
+            n = dict(notches).get(q["name"])
+            if n is None or not (n[0] <= box[0] and box[2] <= n[2] and n[1] <= box[1] and box[3] <= n[3]):
+                hit.append("the pocket floor's sheet")
             rows.append({"strip": q["name"], "y": y, "blocked": hit, "ok": not hit})
     return rows
 
@@ -136,7 +140,7 @@ def evaluate(c=None):
     obs = obstacles(p, facts, fr, wb, c)
     spring = spring_runs(c, obs, p["board"]["back"])
     front = front_room(c, facts["display"], p["board"]["outline"])
-    cols = back_columns(c, p, obs)
+    cols = back_columns(c, p, obs, wb.evaluate()["res"]["notches"])
     fit = back_fit(c, p["board"]["back"])
     gap = _r(p["board"]["back"] - c["strip"]["pad_z_mm"])
     w = c["spring"]["working_mm"]
@@ -177,7 +181,7 @@ def report(r, c=None):
             "outside the display footprint (the faceplate's frame) is not exported: UNVERIFIED." % (
                 f["turn"], f["edge"], f["need_x"], "pass" if f["ok"] else "fail"), "",
             "## Locking from the back", "",
-            "| Strip | Lock at y | Driver column from the back cover's plane to the rib | Result |", "|---|---|---|---|"]
+            "| Strip | Lock at y | Driver column from the back cover's plane to the rib, through the sheet's notch | Result |", "|---|---|---|---|"]
     for q in r["cols"]:
         out.append("| %s | %.2f | %s | %s |" % (q["strip"], q["y"], "blocked by " + ", ".join(q["blocked"]) if
                                               q["blocked"] else "clear", "pass" if q["ok"] else "fail"))

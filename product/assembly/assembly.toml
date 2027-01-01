@@ -17,6 +17,15 @@ source = "board export"
 file = "board/export/t1-main-board.step"
 
 [[item]]
+id = "side-key-strips"
+name = "Side-key flex strips, assembled (left: Action, Vol+, Vol-; right: Main)"
+qty = 2
+kind = "component"
+spec = "each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and its M1.6 lock nuts (UNVERIFIED part); the tail mates an FH35C-9S on the board's back (board side-key flex spec)"
+status = "provisional"
+source = "case ADR 0009 items 2 and 6; board side-key flex spec"
+
+[[item]]
 id = "speaker-module"
 name = "Speaker module board, assembled"
 qty = 1
@@ -74,11 +83,20 @@ case = "pocket-floor"
 basis = "the floor lies behind the board (z 1.75 to 2.1, case ADR 0007), so it goes in before it"
 
 [[step]]
+title = "Mate the side-key strips"
+items = ["side-key-strips"]
+action = "On the bench, the board out of the case: each strip's tail into its FH35C-9S on the board's back, the actuator closed"
+tool = "by hand"
+check = "each tail fully in and latched"
+source = "case ADR 0009 item 2; board side-key flex spec §6"
+basis = "the connectors sit under the board, out of reach once it is in the core"
+
+[[step]]
 title = "Fit the board"
 items = ["main-board"]
-action = "The board into the core from the front, onto the four bosses that locate it"
+action = "The board, its strips hanging on their tails, into the core from the front, onto the four bosses that locate it; each strip onto its rib"
 tool = "by hand"
-check = "the board on all four bosses"
+check = "the board on all four bosses; each strip on its rib"
 source = "case core spec §3 (each screw from the back through the boss and the board into the faceplate); CASE-024"
 basis = "the board lies between the bosses and the faceplate"
 
@@ -104,6 +122,10 @@ facts = [{ value = [0.04, 0.08], from = "interfaces/faceplate/interface.toml#mec
 basis = "the screws enter from the back, which the speaker box, the pack and the cover close after"
 
 [[step]]
+case = "side-key-lock"
+basis = "the caps and the board are in; the locks are reached from the back through the sheet's notches, before the speaker box and the pack"
+
+[[step]]
 case = "speaker-box-in"
 basis = "from the back onto the board's pads; repair is the reverse (case ADR 0004: back cover off, one screw)"
 
@@ -113,8 +135,8 @@ items = ["battery-pack"]
 action = "The pack into the pocket, its terminal end onto the six contacts through the pocket floor's window"
 tool = "by hand"
 check = "the pack flat in the pocket; it is held only once the cover is on (the case, never the contacts, retains it)"
-source = "board ADR 0020 item 2; case ADR 0006 item 1"
-basis = "the back cover's preload patch holds the pack"
+source = "board ADR 0020 item 2; case ADR 0010 item 2"
+basis = "the back cover's preload patches, over the stops, hold the pack"
 
 [[step]]
 case = "back-cover"

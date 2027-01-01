@@ -1,5 +1,5 @@
 """The side-key strips' catalog: the switches (spec summary; the EVQ-P7 in libs), placed from KiCad's generic
-switch symbol. Each carries its source in `src`."""
+switch symbol, and the lock nut (case/strip-nut), placed from KiCad's mounting-hole symbol. Each carries its source in `src`."""
 
 from __future__ import annotations
 
@@ -15,6 +15,12 @@ def _sw(mpn, force):
 PARTS = {
     "EVQP7A01P": _sw("EVQP7A01P", "2.2"),     # the Action key (spec summary: 2.2 N)
     "EVQP7J01P": _sw("EVQP7J01P", "1.6"),     # Vol+, Vol-, Main (1.6 N)
+    # The lock's nut: made to its drawing by the case (part id strip-nut), consigned with the order
+    "strip-nut": dict(kind="H", value="strip-nut", Footprint="Side_Key_Flex:StripNut_Land",
+                      Datasheet="https://github.com/opendap-project/t1/blob/main/case/strip-nut/drawing.md",
+                      Description="Strip nut: tapped brass plate 2.6 x 2.6 x 1.0 mm, M1.6 x 0.35 6H through, tin over "
+                                  "nickel, reflowed on its land (case/strip-nut)",
+                      Manufacturer="The OpenDAP Project", MPN="strip-nut", spec="", src="case/strip-nut/nut.toml"),
 }
 
 

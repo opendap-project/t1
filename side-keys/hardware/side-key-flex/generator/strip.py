@@ -15,6 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import parts as strip_parts  # noqa: E402
 
+sys.path.insert(0, os.path.join(HERE, "..", "pcb"))
+import layout  # noqa: E402  the nut's land and the locks, from the case's data
+
 API = 1
 RAILS = ["GND"]
 BASE = 6900          # the switches keep the board's references (SW6901 to SW6904, spec §1)
@@ -61,6 +64,8 @@ def build(proj, api):
         classes, pats, "${ODAP_LIBS_DIR}/kicad/drawing-sheets/opendap.kicad_wks", {}, tv, {}))
     api.write("sym-lib-table", api.files.sym_table())
     api.write("fp-lib-table", api.files.fp_table())
+    api.write("../lib/footprints/%s.pretty/%s.kicad_mod" % (layout.NUT_LIB, layout.NUT_FP),
+              layout.nut_footprint(layout.load()))
 
 
 def draw_tail(s, api, data, side):
@@ -98,6 +103,14 @@ def draw_switches(s, api, data, side):
         dp.part(s, "Switch", "SW_Push", 101.6, 101.6, {"1": w["net"], "2": "GND"}, key=w["key"], prefix="SW",
                 extra={"Constraints": "FFX-36 (steel 0.3 under the courtyard)"})
         g.add((101.6 - 7.62 - len(w["net"]) * 1.27, 101.6 - 7.62, 101.6 + 15.24, 101.6 + 7.62))
+        fl.place(m, g.close())
+    full = layout.load()
+    for i, _ in enumerate(layout.locks(full, side), 1):
+        m = s.mark()
+        g = lo.Group(s, "Lock nut %d (spec §6)" % i)
+        dp.part(s, "Mechanical", "MountingHole", 101.6, 101.6, {}, key="strip-nut", prefix="H",
+                extra={"Constraints": "Consigned from the case (part id strip-nut); reflowed with the switches"})
+        g.add((101.6 - 7.62, 101.6 - 7.62, 101.6 + 15.24, 101.6 + 7.62))
         fl.place(m, g.close())
     s.iface_rows = [[w["net"], "Output", "%s key to ground when pressed" % w["name"]] for w in data[side]["switches"]]
     s.rail_rows = [["GND", "Tail (1, 3, 5, 7, 9)", "One terminal of every switch"]]

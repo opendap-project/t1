@@ -64,12 +64,12 @@
   },
   {
    "inputs": {
-    "export/t1-strip-nut-drawing.svg": "a5e38fea8d646e937942298ea3b9508995508def838c3fa313e467cc8190f6b6"
+    "export/t1-strip-nut-drawing.svg": "3ee22fda0c34c2317589bbdfd7eaeeacceb577a93c8fa477b12b2d3514d77259"
    },
    "name": "t1-strip-nut-drawing",
    "options": "d3330279e1fba2b46ad8c9cff07a4f7fa299134a88187234a264836c21015c51",
    "outputs": {
-    "t1-strip-nut-drawing/t1-strip-nut-drawing.pdf": "b4a1aa2b6e4f628a42955c9f77f63d5c834e6c6da22a1e50193296e0241c38c4"
+    "t1-strip-nut-drawing/t1-strip-nut-drawing.pdf": "525d51022e4d69d0f5410232acafb90cae689a039d260a7557bede1a2d9b294b"
    },
    "path": "export/t1-strip-nut-drawing.svg",
    "programs": {

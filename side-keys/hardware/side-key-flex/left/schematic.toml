@@ -13,7 +13,7 @@ holder = "The OpenDAP Project"
 
 [libraries]
 # libs kicad/ is the release side-keys/component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
-stock = ["power", "Connector", "Switch"]
+stock = ["power", "Connector", "Switch", "Mechanical"]
 local = "Side_Key_Flex"
 local_symbols = "../../lib/symbols/Side_Key_Flex.kicad_sym"   # none used: every symbol is stock
 fp_stock = []

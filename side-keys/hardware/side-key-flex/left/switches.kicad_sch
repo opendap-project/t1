@@ -2,7 +2,106 @@
 (uuid "f6572b8a-5ef2-5679-b358-8b41bf61e8be")
 (paper "A4")
 (title_block (title "Switches") (date "2027-01-01") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.skf-switches") (comment 2 "The strip's EVQ-P7 switches, each line to ground when pressed"))
-(lib_symbols (symbol "Switch:SW_Push"
+(lib_symbols (symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Switch:SW_Push"
 		(pin_numbers
 			(hide yes)
 		)
@@ -359,6 +458,34 @@
 )
 (rectangle (start 172.72 35.56) (end 246.38 55.88) (stroke (width 0) (type dash)) (fill (type none)) (uuid "dbef8751-ed2e-5704-9b73-e74480585646"))
 (text "Action key, EVQP7A01P (spec §1)" (exclude_from_sim no) (at 173.99 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "fc5da770-4db3-58ae-8703-5d0c1e525eeb"))
+(symbol (lib_id "Mechanical:MountingHole") (at 33.02 76.2 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "57d89284-68e0-5e07-9f6b-e63d9678de20")
+  (property "Reference" "H6901" (at 33.02 73.66 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "strip-nut" (at 33.02 71.12 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Side_Key_Flex:StripNut_Land" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://github.com/opendap-project/t1/blob/main/case/strip-nut/drawing.md" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Strip nut: tapped brass plate 2.6 x 2.6 x 1.0 mm, M1.6 x 0.35 6H through, tin over nickel, reflowed on its land (case/strip-nut)" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "The OpenDAP Project" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "strip-nut" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.skf-switches" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Constraints" "Consigned from the case (part id strip-nut); reflowed with the switches" (at 33.02 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "side-key-left" (path "/5a3b6705-d52d-5dbd-923f-990d042125de/85396c2f-6272-5852-95fb-1b95f964a2c2" (reference "H6901") (unit 1))))
+)
+(rectangle (start 22.86 66.04) (end 71.12 86.36) (stroke (width 0) (type dash)) (fill (type none)) (uuid "392acf65-5149-525f-b5bd-4ccbb49e994c"))
+(text "Lock nut 1 (spec §6)" (exclude_from_sim no) (at 24.13 64.77 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "d1b74226-0c2d-5d7c-b1b7-05e7188fb466"))
+(symbol (lib_id "Mechanical:MountingHole") (at 86.36 76.2 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7819ccac-9f03-5538-ab92-7b7aafa8d354")
+  (property "Reference" "H6902" (at 86.36 73.66 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "strip-nut" (at 86.36 71.12 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Side_Key_Flex:StripNut_Land" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://github.com/opendap-project/t1/blob/main/case/strip-nut/drawing.md" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Strip nut: tapped brass plate 2.6 x 2.6 x 1.0 mm, M1.6 x 0.35 6H through, tin over nickel, reflowed on its land (case/strip-nut)" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "The OpenDAP Project" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "strip-nut" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.skf-switches" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Constraints" "Consigned from the case (part id strip-nut); reflowed with the switches" (at 86.36 76.2 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (instances (project "side-key-left" (path "/5a3b6705-d52d-5dbd-923f-990d042125de/85396c2f-6272-5852-95fb-1b95f964a2c2" (reference "H6902") (unit 1))))
+)
+(rectangle (start 76.2 66.04) (end 124.46 86.36) (stroke (width 0) (type dash)) (fill (type none)) (uuid "3601b3c3-d60f-5446-9cd9-bcb2f10fd19f"))
+(text "Lock nut 2 (spec §6)" (exclude_from_sim no) (at 77.47 64.77 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "18c1ba33-c896-5b49-bd81-a5d8c7c07eb4"))
 (text_box "Notes\n1. The EVQ-P7 is rated 10 µA at 2 V to 50 mA at 12 V DC (ANCTB21E p. 1)." (exclude_from_sim no) (at 152.4 152.4 0) (size 129.54 8.89) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "cf767d09-3c3c-5ce6-ab67-0faf9a40549d"))
 (text "Rails" (exclude_from_sim no) (at 22.86 181.61 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "938ef13a-6515-5fa0-a4b9-e93e0c6fc80a"))
 (table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 39.37 54.61) (row_heights 5.08 5.08) (cells (table_cell "Rail" (exclude_from_sim no) (at 22.86 182.88 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "9249eb35-798d-5c8f-bab1-58a5319fe5a6")) (table_cell "Capacitors" (exclude_from_sim no) (at 50.8 182.88 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "2d7c1d20-7982-565a-84d8-c2f811f15237")) (table_cell "Requirement and source" (exclude_from_sim no) (at 90.17 182.88 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "8a6b116a-a8f5-5a15-be10-cb86d6f2c850")) (table_cell "GND" (exclude_from_sim no) (at 22.86 187.96 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "2d41527e-f96a-5f64-a2ad-097a8a277cc4")) (table_cell "Tail (1, 3, 5, 7, 9)" (exclude_from_sim no) (at 50.8 187.96 0) (size 39.37 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "86b3e715-5d30-5811-b3ff-8be6bfec202c")) (table_cell "One terminal of every switch" (exclude_from_sim no) (at 90.17 187.96 0) (size 54.61 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "79c15c5a-869f-50c5-8cbd-60f9d97af53f"))))

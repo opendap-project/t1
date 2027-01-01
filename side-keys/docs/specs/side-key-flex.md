@@ -80,7 +80,7 @@ The tail rises from the strip's plane to the connector's entry: **1.2 mm** in z,
 
 From the side-buttons study:
 
-- **Locks:** an SMT M1.6 threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the flex and the steel: two on each strip, one past each end switch, so the pair holds the strip against turning. Each nut's land keeps 0.3 mm from the EVQ-P7's lands and stays outside its courtyard, 4.1 mm from the end switch's axis (libs v0.3.43 footprint; case wall-band study). On the right, the lower lock sits below the diode D4101, whose underside clears the strip's flex but not a nut. A catalogue part is **UNVERIFIED**: none has been read. Alternates: a tapped plate bonded on, or an SMT stud with a nut from the back (case side-buttons study).
+- **Locks:** the strip nut ([case/strip-nut](../../../case/strip-nut/README.md); case ADR 0009 item 6): a brass plate 2.6 mm square and 1.0 mm thick, tapped M1.6 × 0.35 6H through, tin over nickel, reflowed with the switches on a 2.6 mm square land over the stiffener at each lock, at x ±27.5, centred on a 1.8 mm hole (ISO 273 medium clearance) through the flex and the steel: two on each strip, one past each end switch, so the pair holds the strip against turning. The land is an unplated hole with front copper up to its edge; the paste keeps 0.2 mm back from the hole so no solder reaches the thread (an M1.6 screw runs in by hand after the reflow). Each land keeps 0.3 mm from the EVQ-P7's lands and stays outside its courtyard, 4.1 mm from the end switch's axis (libs v0.3.43 footprint; case wall-band study). On the right, the lower lock sits below the diode D4101, whose underside clears the strip's flex but not a nut. No catalogue SMT nut fits the 2.6 mm envelope (case side-key-nut study).
 - **Slots in the rib:** each 2.6 mm long along the press axis (x) and 1.7 mm wide, for an ISO 7045 M1.6 × 3 PH0 screw driven from the back into the nut; the rib is 1.5 mm deep under each lock (case side-key-link study).
 - **Assembly order:** the tails are mated to the board on the bench; board and strips go into the core together, each strip onto its rib; each strip is set and locked from the back, through the pocket floor's notches, once the board is screwed and before the speaker box and the pack.
 - **Set by force at the stop:**
@@ -108,7 +108,7 @@ The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left a
 ## 8. Fab notes
 
 - **Rules, finish and outline:** as the faceplate flex's §8. The FH35C tail's outline, 3.0 ± 0.05 mm, is a stated requirement on the fab drawing.
-- **Assembly:** the switches and the lock nuts, in one reflow pass. EVQ-P7 reflow per its catalogue's recommended reflow conditions (ANCTB21E).
+- **Assembly:** the switches and the strip nuts (consigned: the case has them made to their drawing), in one reflow pass; after it, an M1.6 screw runs into each nut by hand. EVQ-P7 reflow per its catalogue's recommended reflow conditions (ANCTB21E).
 - **Manufacturability, at prototype and production scale:**
 
   | Item | Prototype | Production |

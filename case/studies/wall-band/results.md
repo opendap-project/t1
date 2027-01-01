@@ -49,12 +49,12 @@ Each lock's hole and its nut's envelope against the EVQ-P7's lands (hole to copp
 
 | Strip | Hole | To copper | To a courtyard | To the outline | Result |
 |---|---|---|---|---|---|
-| strip-left | lock y 17.55: hole | 0.750 | 0.500 | 0.750 | pass |
-| strip-left | lock y 37.97: hole | 0.750 | 0.500 | 0.750 | pass |
+| strip-left | lock y 17.55: hole | 0.700 | 0.450 | 0.700 | pass |
+| strip-left | lock y 37.97: hole | 0.700 | 0.450 | 0.700 | pass |
 | strip-left | lock y 17.55: nut | 0.300 | 0.050 | 0.300 | pass |
 | strip-left | lock y 37.97: nut | 0.300 | 0.050 | 0.300 | pass |
-| strip-right | lock y 20.6: hole | 5.550 | 5.300 | 0.750 | pass |
-| strip-right | lock y 33.6: hole | 0.750 | 0.500 | 0.750 | pass |
+| strip-right | lock y 20.6: hole | 5.500 | 5.250 | 0.700 | pass |
+| strip-right | lock y 33.6: hole | 0.700 | 0.450 | 0.700 | pass |
 | strip-right | lock y 20.6: nut | 5.100 | 4.850 | 0.300 | pass |
 | strip-right | lock y 33.6: nut | 0.300 | 0.050 | 0.300 | pass |
 

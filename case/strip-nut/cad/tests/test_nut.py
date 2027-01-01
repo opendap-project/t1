@@ -33,7 +33,7 @@ class Nut(unittest.TestCase):
         self.assertEqual(r["problems"], [])
         spec = copy.deepcopy(r["spec"])
         row = next(c for c in spec["critical"] if c["name"] == "Thread")
-        row["tol"][0]["plus"] = row["tol"][0]["minus"] = 0.05
+        row["tol"][0]["plus"] = row["tol"][0]["minus"] = row["tol"][0]["plus"] / 2   # no longer the hole's half
         self.assertTrue(any("thread position" in x for x in self.drawing.evaluate(spec)["problems"]))
 
     def test_outputs_current(self):

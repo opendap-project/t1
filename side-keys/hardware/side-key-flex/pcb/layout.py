@@ -280,6 +280,79 @@ def lines(d, side, ends):
     return out
 
 
+# The strip nut (case/strip-nut: a tapped plate, t1 case ADR 0009 item 6) on its land at every lock. The land is
+# an unplated hole at the lock hole with front copper over the nut's envelope up to the hole's edge (drilled through
+# the flex and the steel after bonding), the mask as the copper. The paste keeps NUT_PASTE_BACK back from the hole so
+# no solder wicks into the thread (the assembly check: an M1.6 screw runs in by hand), NUT_PASTE_IN inside the land,
+# in four apertures split by NUT_VENT gaps on the axes so the flux vents. All three are design choices.
+NUT_LIB = "Side_Key_Flex"
+NUT_FP = "StripNut_Land"
+NUT_MODEL = "${KIPRJMOD}/../../../../case/export/t1-strip-nut.step"   # its frame: thread axis, soldered face
+NUT_PASTE_BACK = 0.2
+NUT_PASTE_IN = 0.05
+NUT_VENT = 0.3
+NUT_COURT = 0.04        # the courtyard past the land: the end switch's courtyard is 0.05 beyond it (spec §6)
+ARC_STEPS = 8
+
+
+def nut_paste(d):
+    """The four paste apertures, footprint frame (mm): each a land's quadrant from the vent gaps, outside the circle
+    NUT_PASTE_BACK past the hole, NUT_PASTE_IN inside the land's edge."""
+    c = d["common"]
+    k = c["nut_envelope"] / 2 - NUT_PASTE_IN
+    r = c["lock_hole"] / 2 + NUT_PASTE_BACK
+    g = NUT_VENT / 2
+    a0, a1 = math.asin(g / r), math.pi / 2 - math.asin(g / r)
+    ro = r + 1e-4                                         # the 0.1 um grid never rounds a point inside the circle
+    arc = [(ro * math.cos(a0 + (a1 - a0) * i / ARC_STEPS), ro * math.sin(a0 + (a1 - a0) * i / ARC_STEPS))
+           for i in range(ARC_STEPS + 1)]
+    quad = arc[::-1] + [(g, k), (k, k), (k, g)]          # from the arc's top end round the outer corner
+    out = []
+    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        out.append([(r4(sx * x), r4(sy * y)) for x, y in quad])
+    return out
+
+
+def nut_refs(d, side):
+    """The nuts' references, numbered in the switches' sheet block (SW69xx -> H6901, H6902), as the schematic's."""
+    block = d[side]["switches"][0]["ref"][2:4]
+    return ["H%s%02d" % (block, i) for i in range(1, len(locks(d, side)) + 1)]
+
+
+def r4(v):
+    return round(v + 0.0, 4)
+
+
+def nut_footprint(d):
+    """The nut's land as a footprint (KiCad 10 text): the unplated hole with its front copper, the paste apertures,
+    a courtyard NUT_COURT past the land, the fab outline of the plate and its model."""
+    c = d["common"]
+    e, h = c["nut_envelope"], c["lock_hole"]
+    k, kc = e / 2, r4(e / 2 + NUT_COURT)
+    lines = ['(footprint "%s"' % NUT_FP, '\t(version 20241229)', '\t(generator "opendap_t1_side_key_flex")',
+             '\t(layer "F.Cu")',
+             '\t(descr "Strip nut land: case/strip-nut tapped plate %g mm square, M1.6, on an unplated %g mm hole '
+             'with front copper to its edge")' % (e, h), '\t(attr smd)',
+             '\t(property "Reference" "REF**" (at 0 -2.2 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) '
+             '(thickness 0.15))))',
+             '\t(property "Value" "%s" (at 0 2.2 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.15))))'
+             % NUT_FP,
+             '\t(fp_rect (start %s %s) (end %s %s) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))'
+             % (-kc, -kc, kc, kc),
+             '\t(fp_rect (start %s %s) (end %s %s) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))'
+             % (-k, -k, k, k),
+             '\t(pad "" np_thru_hole rect (at 0 0) (size %s %s) (drill %s) (layers "F.Cu" "F.Mask"))' % (e, e, h)]
+    for poly in nut_paste(d):
+        ax = r4(sum(p[0] for p in poly[-3:]) / 3)
+        ay = r4(sum(p[1] for p in poly[-3:]) / 3)
+        pts = " ".join("(xy %s %s)" % (r4(x - ax), r4(y - ay)) for x, y in poly)
+        lines.append('\t(pad "" smd custom (at %s %s) (size 0.05 0.05) (layers "F.Paste") (options (clearance '
+                     'outline) (anchor rect)) (primitives (gr_poly (pts %s) (width 0) (fill yes))))' % (ax, ay, pts))
+    lines.append('\t(model "%s" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))' % NUT_MODEL)
+    lines.append(")")
+    return "\n".join(lines) + "\n"
+
+
 def plan(d, side, meta, notes, contacts):
     """The board kicad_write.py writes: outline and lock holes, parts, the tail's stubs, the L2 plane, rule areas,
     bend lines and stiffeners (page frame). `contacts` maps the tail's pads to their nets (the schematic's)."""
@@ -298,11 +371,10 @@ def plan(d, side, meta, notes, contacts):
             a, b = [(cut, p[1]) if abs(p[0] - tip_x) < 1e-9 else p for p in (a, b)]
         edges.append(_seg(a, b))
     assert root >= 0
-    r = c["lock_hole"] / 2
-    for p in locks(d, side):
-        edges.append({"kind": "circle", "centre": page(*p), "radius": r})
     fps = [{"ref": w["ref"], "at": page(*w["at"]), "angle": w["angle"], "side": "F"} for w in switches(d, side)]
     fps.append({"ref": j["ref"], "at": page(*j["at"]), "angle": j["angle"], "side": "F"})
+    for ref, p in zip(nut_refs(d, side), locks(d, side)):     # the strip nuts: the lock hole is their land's NPTH
+        fps.append({"ref": ref, "at": page(*p), "angle": 0, "side": "F"})
     tracks, ends = [], {}
     for pad, net in sorted(contacts.items()):
         if not net or net.startswith("unconnected-"):
@@ -333,10 +405,6 @@ def plan(d, side, meta, notes, contacts):
     for i, (a0, a1) in enumerate(arcs, 1):
         areas.append({"name": "BEND%d_R%g_A%g_S" % (i, c["bend_radius"], c["bend_angle"]), "layers": "all",
                       "keepout": [], "poly": _rect(sign * a0, ty - hw - 0.5, sign * a1, ty + hw + 0.5)})
-    for p in locks(d, side):                                   # OPEN: the nut's land (no part read, spec §6)
-        k = c["nut_envelope"] / 2
-        areas.append({"name": "OPEN_NUT_LAND", "layers": "F.Cu", "keepout": ["tracks", "vias", "pads", "zonefills"],
-                      "poly": _rect(p[0] - k, p[1] - k, p[0] + k, p[1] + k)})
     se = steel_edge(d, side)
     inner = x1 if sign < 0 else x0
     outer = x0 if sign < 0 else x1

@@ -25,7 +25,7 @@ sources = "FFX-02, FFX-08, FFX-25"
 
 [[question]]
 id = "Q3"
-text = "The strip carries a 0.3 mm stainless steel stiffener on its back (the B.Stiffener.Steel layer), with 1.7 mm holes through flex and steel at the two locks of each strip: can you cut those holes through both after bonding, and what registration do you hold between the steel and the outline? The steel is bonded with a reflow-capable adhesive before the switches are reflowed."
+text = "The strip carries a 0.3 mm stainless steel stiffener on its back (the B.Stiffener.Steel layer), with 1.8 mm unplated holes through flex and steel at the two locks of each strip, each inside a front copper land that reaches its edge: can you drill those holes through both after bonding, and what registration do you hold between the steel and the outline? The steel is bonded with a reflow-capable adhesive before the switches are reflowed."
 sources = "spec §4, §6, §7, FFX-28"
 
 [[question]]
@@ -45,7 +45,7 @@ sources = "tools odw pcb panel (a flex array is not in the tool yet: the fab pub
 
 [[note]]
 section = "Board"
-text = "Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper. Outline per Edge.Cuts, with the two lock holes; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
+text = "Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper. Outline per Edge.Cuts; the lock holes are unplated drilled holes (NPTH), 1.8 mm, through flex and steel; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
 sources = "spec §2, §3, §7; stackup.toml"
 confirm = "Q1"
 
@@ -63,19 +63,19 @@ confirm = "Q2"
 
 [[note]]
 section = "Stiffeners"
-text = "Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, holes cut through with the flex, bonded with a reflow-capable adhesive; PI 50 um on the back of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the bend (FFX-28)."
+text = "Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, the lock holes drilled through with the flex, bonded with a reflow-capable adhesive; PI 50 um on the back of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the bend (FFX-28)."
 sources = "spec §2, §4, §6; FFX-25, FFX-28"
 confirm = "Q3"
 
 [[note]]
 section = "Status"
-text = "OPEN: the tail's length and position follow the board's FH35C-9S placement (K1), and the lock nut's land follows a nut part not chosen yet (spec §6): the OPEN_NUT_LAND areas mark where it goes. Not for fabrication until both are fixed."
-sources = "spec §6, §7 (K1)"
+text = "OPEN: the tail's length and position follow the board's FH35C-9S placement (K1). Not for fabrication until it is fixed."
+sources = "spec §7 (K1)"
 
 [[note]]
 section = "Assembly"
-text = "Switches (EVQ-P7) and lock nuts reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E)."
-sources = "ANCTB21E; spec §8"
+text = "Switches (EVQ-P7) and strip nuts (H6901, H6902: tapped plates made to their drawing, consigned) reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E). Each nut sits centred on its lock hole; its paste keeps 0.2 mm back from the hole so no solder reaches the thread: after the reflow an M1.6 screw runs into each nut by hand."
+sources = "ANCTB21E; spec §6, §8; case/strip-nut"
 
 [[note]]
 section = "Assembly"
@@ -84,7 +84,7 @@ sources = "odw pcb stencil (left 12 and right 4 apertures pass at 0.08, 0.10 and
 
 [[note]]
 section = "Assembly"
-text = "The EVQ-P7 switches are consigned with the order (the package's consignment list, with the quantities for the strips ordered)."
+text = "The EVQ-P7 switches and the strip nuts are consigned with the order (the package's consignment list, with the quantities for the strips ordered)."
 sources = "consign.toml"
 
 [[note]]

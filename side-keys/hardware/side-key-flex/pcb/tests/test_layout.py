@@ -2,6 +2,7 @@
 
 import math
 import os
+import re
 import sys
 import unittest
 
@@ -89,6 +90,47 @@ class Locks(unittest.TestCase):
         rows = [r for r in L.lock_clearance(D, "left") if "nut" in r[0] and "land" in r[0]]
         self.assertTrue(rows)
         self.assertAlmostEqual(min(r[1] for r in rows), 0.3, places=2)
+
+
+class Nut(unittest.TestCase):
+    """The strip nut (case/strip-nut, tapped plate, ADR 0009 item 6) on its land at every lock."""
+
+    def test_a_nut_sits_on_every_lock_hole(self):
+        for side in L.SIDES:
+            plan = L.plan(D, side, None, None, D["contacts"][side])
+            nuts = [f for f in plan["footprints"] if f["ref"].startswith("H")]
+            self.assertEqual([f["ref"] for f in nuts], ["H6901", "H6902"])
+            self.assertEqual(sorted(f["at"] for f in nuts), sorted(L.page(*p) for p in L.locks(D, side)))
+            self.assertFalse([e for e in plan["outline"] if e.get("kind") == "circle"], "the hole is the land's NPTH")
+            self.assertFalse([a for a in plan["areas"] if a["name"].startswith("OPEN_")])
+
+    def test_the_land_is_the_envelope_around_the_lock_hole(self):
+        text = L.nut_footprint(D)
+        c = D["common"]
+        npth = re.search(r'\(pad "" np_thru_hole rect \(at 0 0\) \(size ([0-9.]+) ([0-9.]+)\) \(drill ([0-9.]+)\)',
+                         text)
+        self.assertIsNotNone(npth, text)
+        self.assertEqual([float(v) for v in npth.groups()], [c["nut_envelope"]] * 2 + [c["lock_hole"]])
+        self.assertIn('(layers "F.Cu" "F.Mask")', text)
+
+    def test_the_paste_keeps_back_from_the_thread_and_inside_the_land(self):
+        c = D["common"]
+        pts = L.nut_paste(D)
+        self.assertEqual(len(pts), 4)
+        k = c["nut_envelope"] / 2
+        for poly in pts:
+            for x, y in poly:
+                self.assertGreaterEqual(math.hypot(x, y), c["lock_hole"] / 2 + L.NUT_PASTE_BACK - 1e-6)
+                self.assertLessEqual(max(abs(x), abs(y)), k - L.NUT_PASTE_IN + 1e-6)
+                self.assertGreaterEqual(min(abs(x), abs(y)), L.NUT_VENT / 2 - 1e-6)
+
+    def test_the_courtyard_stays_outside_the_end_switch_s(self):
+        # the nut's courtyard and the EVQ-P7's must not overlap (the lock is 4.1 from the end switch's axis)
+        k = D["common"]["nut_envelope"] / 2 + L.NUT_COURT
+        for side in L.SIDES:
+            for hx, hy in L.locks(D, side):
+                for w in D[side]["switches"]:
+                    self.assertGreater(abs(hy - w["y"]) - k, D["common"]["courtyard"][0] / 2, (side, hy, w["ref"]))
 
 
 class Bars(unittest.TestCase):

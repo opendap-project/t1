@@ -148,9 +148,421 @@
 	)
 	(property "OPENDAP_BASE_VARIANT" "full")
 	(property "OPENDAP_PROJECT" "T1 Left side-key strip")
+	(footprint "Side_Key_Flex:StripNut_Land"
+		(layer "F.Cu")
+		(uuid "030a9595-fb33-4ce0-99a1-22c340d6ddfc")
+		(at 72.5 82.45)
+		(descr "Strip nut land: case/strip-nut tapped plate 2.6 mm square, M1.6, on an unplated 1.8 mm hole with front copper to its edge")
+		(property "Reference" "H6901"
+			(at 0 -2.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fbb7649b-0a21-43ff-8cb6-7034470db891")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "strip-nut"
+			(at 0 2.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bb62a2ef-c0fb-4dfa-abbc-f1f36692b52b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/opendap-project/t1/blob/main/case/strip-nut/drawing.md"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5bbc56d7-c112-421f-9539-4310dfb4b4e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Strip nut: tapped brass plate 2.6 x 2.6 x 1.0 mm, M1.6 x 0.35 6H through, tin over nickel, reflowed on its land (case/strip-nut)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "804ebc18-dbb3-4575-8c05-a353cda8f514")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Block" "blk.skf-switches"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1f123482-d1b1-4499-b630-c93240b7113a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Constraints" "Consigned from the case (part id strip-nut); reflowed with the switches"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8cb9ee87-b6bb-492e-89ab-5d6eea7abd50")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "strip-nut"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "93a6f337-ee25-4d34-8ef0-98c6a815a10e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "The OpenDAP Project"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27b55157-ca7e-47ff-a3b7-711239eefa1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/57d89284-68e0-5e07-9f6b-e63d9678de20")
+		(sheetname "Switches")
+		(sheetfile "switches.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.34 -1.34)
+			(end 1.34 1.34)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a6d8865b-0ae2-4663-a4ec-571269daea95")
+		)
+		(fp_rect
+			(start -1.3 -1.3)
+			(end 1.3 1.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1c4acfe9-7646-4e3a-8f47-2d7805443faf")
+		)
+		(pad "" smd custom
+			(at -0.8833 -0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 0.7333 -0.2065) (xy 0.5593 -0.168) (xy 0.3938 -0.1019) (xy 0.2412 -0.01) (xy 0.1054 0.1054)
+						(xy -0.01 0.2412) (xy -0.1019 0.3938) (xy -0.168 0.5593) (xy -0.2065 0.7333) (xy 0.7333 -0.3667)
+						(xy -0.3667 -0.3667) (xy -0.3667 0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "3149ead9-ea33-48fd-911c-4ac96f472844")
+		)
+		(pad "" smd custom
+			(at -0.8833 0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 0.7333 0.2065) (xy 0.5593 0.168) (xy 0.3938 0.1019) (xy 0.2412 0.01) (xy 0.1054 -0.1054) (xy -0.01 -0.2412)
+						(xy -0.1019 -0.3938) (xy -0.168 -0.5593) (xy -0.2065 -0.7333) (xy 0.7333 0.3667) (xy -0.3667 0.3667)
+						(xy -0.3667 -0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "863251ef-1db8-4699-8b63-7b6e941e6c49")
+		)
+		(pad "" np_thru_hole rect
+			(at 0 0)
+			(size 2.6 2.6)
+			(drill 1.8)
+			(layers "F.Cu" "F.Mask")
+			(uuid "d1fce966-fb82-40c1-a3fc-52e20e76f168")
+		)
+		(pad "" smd custom
+			(at 0.8833 -0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -0.7333 -0.2065) (xy -0.5593 -0.168) (xy -0.3938 -0.1019) (xy -0.2412 -0.01) (xy -0.1054 0.1054)
+						(xy 0.01 0.2412) (xy 0.1019 0.3938) (xy 0.168 0.5593) (xy 0.2065 0.7333) (xy -0.7333 -0.3667)
+						(xy 0.3667 -0.3667) (xy 0.3667 0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "fb58f211-72b9-4438-a12e-aba078229404")
+		)
+		(pad "" smd custom
+			(at 0.8833 0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -0.7333 0.2065) (xy -0.5593 0.168) (xy -0.3938 0.1019) (xy -0.2412 0.01) (xy -0.1054 -0.1054)
+						(xy 0.01 -0.2412) (xy 0.1019 -0.3938) (xy 0.168 -0.5593) (xy 0.2065 -0.7333) (xy -0.7333 0.3667)
+						(xy 0.3667 0.3667) (xy 0.3667 -0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "79b71616-22a5-4325-a79d-303731b5e563")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../../../case/export/t1-strip-nut.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "panasonic:SW_Panasonic_EVQ-P7"
+		(layer "F.Cu")
+		(uuid "1e8d1c59-4f62-4503-91e1-7ec8a4a65a0a")
+		(at 71.9 66.13 -90)
+		(descr "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2")
+		(tags "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J")
+		(property "Reference" "SW6904"
+			(at 0 -2.4 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4aafa8a6-c31d-4b61-a09d-7edfff5bcaee")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "EVQP7A01P"
+			(at 0 2.4 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e86b2069-5f9e-473f-ad10-252f08186ac1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab88da17-215f-4072-9016-af8eb1b8aeaa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Tactile switch, side-operational SMD, 3.5 x 2.9 mm, 2.2 N, Panasonic EVQ-P7"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "23a411fa-6be2-4067-9f72-b44b2b98f7bc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Block" "blk.skf-switches"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5f7bf66d-b6de-45b3-bcc2-c90041a777cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fb91769e-a902-4c95-aa23-6fa3c2f58212")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "EVQP7A01P"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1a71259a-2b30-42bc-b4da-bb15e774fa7f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79845430-c120-438f-b2f1-e8c5d7418b17")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/8b335844-4d25-5d5d-ab2d-9ee488dad5c9")
+		(sheetname "Switches")
+		(sheetfile "switches.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.75 -1.7)
+			(end 2.75 1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "6b538779-5c1e-45f5-aacb-6f4d0588f27d")
+		)
+		(fp_poly
+			(pts
+				(xy -1.025 -1.45) (xy 1.75 -1.45) (xy 1.75 1.45) (xy -1.75 1.45) (xy -1.75 -0.725)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3867c9c5-8dd6-44e8-824c-fccf8d09231c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(uuid "c1c2f952-4b3f-4a18-a346-efe2020aafb2")
+			(effects
+				(font
+					(size 0.72 0.72)
+					(thickness 0.108)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.8 -0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/ACTION_BTN_N")
+			(uuid "1f13a664-39e7-4836-99cd-9cd11c14fe36")
+		)
+		(pad "1" smd rect
+			(at 1.8 -0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/ACTION_BTN_N")
+			(uuid "a0f1dd64-1b53-43a4-b11d-0de43393638d")
+		)
+		(pad "2" smd rect
+			(at -1.8 0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "6152b607-bcf6-4146-8c10-5ae637750a17")
+		)
+		(pad "2" smd rect
+			(at 1.8 0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "d2e5854a-c49b-4685-b4ee-0ffb1f74dcef")
+		)
+		(embedded_fonts no)
+		(model "${OPENDAP_KICAD_3DMODELS}/panasonic.3dshapes/SW_Panasonic_EVQ-P7.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "fpc-tail:FPC-Tail_Hirose_FH35C-9S_P0.3mm"
 		(layer "F.Cu")
-		(uuid "d87efe6f-e668-485b-9124-2f44425458f4")
+		(uuid "64319302-d522-425b-a144-4357fa3285fd")
 		(at 82.2125 72.25 -90)
 		(descr "Flex tail for the Hirose FH35C-9S-0.3SHW: 9 fingers, two staggered rows, 0.3 mm contact pitch, PI stiffener on the back (FH35C catalog p. 5)")
 		(tags "FPC tail fingers Hirose FH35C 0.3mm 9 flex")
@@ -158,7 +570,7 @@
 			(at 0 4.5 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d6f114df-5299-466d-bcfc-95971fd6f6b0")
+			(uuid "06341955-a1ce-4bf1-925f-7e1c2ae00fce")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -170,7 +582,7 @@
 			(at 0 5.7 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fd232158-ba43-44d5-9175-7740f32c050e")
+			(uuid "d87efe6f-e668-485b-9124-2f44425458f4")
 			(effects
 				(font
 					(size 1 1)
@@ -182,7 +594,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f8113e26-5353-4450-a09d-4d309bc59256")
+			(uuid "d6f114df-5299-466d-bcfc-95971fd6f6b0")
 			(effects
 				(font
 					(size 1 1)
@@ -194,7 +606,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "feefcb8d-4565-4174-96fe-6a4653f24914")
+			(uuid "fd232158-ba43-44d5-9175-7740f32c050e")
 			(effects
 				(font
 					(size 1 1)
@@ -206,7 +618,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "aaa98030-d90b-4f6e-8ce3-1931cdcfabef")
+			(uuid "f8113e26-5353-4450-a09d-4d309bc59256")
 			(effects
 				(font
 					(size 1 1)
@@ -218,7 +630,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b69e635b-8880-4c5c-ab42-931cf422d5ae")
+			(uuid "feefcb8d-4565-4174-96fe-6a4653f24914")
 			(effects
 				(font
 					(size 1 1)
@@ -230,7 +642,7 @@
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "ded7f54e-9e36-413b-8109-74f77fae56a0")
+			(uuid "a594da17-36cf-4351-916a-25d3582b4428")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -242,7 +654,7 @@
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "564224f7-3a0c-4e74-bf1d-d931ba0e60a8")
+			(uuid "8e161137-5663-4e60-81b4-f5f106bc91e3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -264,7 +676,7 @@
 			)
 			(fill yes)
 			(layer "F.Mask")
-			(uuid "0d464329-8895-4aa0-bbae-c67e4d98ab07")
+			(uuid "a10c64bd-183d-4cb0-8137-82141621e34a")
 		)
 		(fp_line
 			(start -1.5 3.5)
@@ -274,7 +686,7 @@
 				(type solid)
 			)
 			(layer "Edge.Cuts")
-			(uuid "b83438f9-be68-4e62-b3d2-a2ce0e983b18")
+			(uuid "84425887-c6f7-47bd-a7a3-428fc6d84c11")
 		)
 		(fp_line
 			(start 1.5 0.15)
@@ -284,7 +696,7 @@
 				(type solid)
 			)
 			(layer "Edge.Cuts")
-			(uuid "0124d46a-dc8a-4419-a360-9c95dd540470")
+			(uuid "3fd74a2b-319f-4f78-8d64-968e3f1faaab")
 		)
 		(fp_line
 			(start -1.35 0)
@@ -294,7 +706,7 @@
 				(type solid)
 			)
 			(layer "Edge.Cuts")
-			(uuid "3fd74a2b-319f-4f78-8d64-968e3f1faaab")
+			(uuid "b83438f9-be68-4e62-b3d2-a2ce0e983b18")
 		)
 		(fp_arc
 			(start -1.5 0.15)
@@ -305,7 +717,7 @@
 				(type solid)
 			)
 			(layer "Edge.Cuts")
-			(uuid "bdebb062-62e0-4f23-898b-613acf2508a9")
+			(uuid "0eb91cfe-0eea-4011-981c-abffd485f3ec")
 		)
 		(fp_arc
 			(start 1.35 0)
@@ -316,7 +728,7 @@
 				(type solid)
 			)
 			(layer "Edge.Cuts")
-			(uuid "a10c64bd-183d-4cb0-8137-82141621e34a")
+			(uuid "bdebb062-62e0-4f23-898b-613acf2508a9")
 		)
 		(fp_rect
 			(start -1.75 -0.25)
@@ -327,7 +739,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "a594da17-36cf-4351-916a-25d3582b4428")
+			(uuid "a57ee613-72e4-405c-81a1-ff151d70b764")
 		)
 		(fp_rect
 			(start -1.5 0)
@@ -338,7 +750,7 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "a57ee613-72e4-405c-81a1-ff151d70b764")
+			(uuid "81f6a786-355c-414e-9606-b962592ea05a")
 		)
 		(fp_rect
 			(start -1.5 0)
@@ -349,12 +761,12 @@
 			)
 			(fill no)
 			(layer "User.12")
-			(uuid "81f6a786-355c-414e-9606-b962592ea05a")
+			(uuid "0124d46a-dc8a-4419-a360-9c95dd540470")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 2.35 270)
 			(layer "F.Fab")
-			(uuid "8aa1e28a-0ceb-4ce0-9d56-75f29a625fb6")
+			(uuid "17912d76-f955-4400-8a5d-6154f2bb3fba")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -365,7 +777,7 @@
 		(fp_text user "PI t=${Stiffener_t}"
 			(at 0 1.425 270)
 			(layer "User.12")
-			(uuid "17912d76-f955-4400-8a5d-6154f2bb3fba")
+			(uuid "0d464329-8895-4aa0-bbae-c67e4d98ab07")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -378,67 +790,67 @@
 			(size 0.3 0.55)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "f6dbe057-f22a-4612-9dc1-981a2265f8d4")
+			(uuid "aaa98030-d90b-4f6e-8ce3-1931cdcfabef")
 		)
 		(pad "2" smd rect
 			(at 0.9 1.475 270)
 			(size 0.3 1.25)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "b4fab6f1-279e-4732-a54f-02300c5c5023")
+			(uuid "5cf0f06a-94e7-4c93-b5db-566fc792b656")
 		)
 		(pad "3" smd rect
 			(at 0.6 0.475 270)
 			(size 0.3 0.55)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "069f2d6e-90af-480b-8a0a-1cdd75ba1c0a")
+			(uuid "b69e635b-8880-4c5c-ab42-931cf422d5ae")
 		)
 		(pad "4" smd rect
 			(at 0.3 1.475 270)
 			(size 0.3 1.25)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "289dbb1f-fcf8-42e7-9046-21573f5fe041")
+			(uuid "208f4623-b1b4-4427-b207-38aaff9f4b46")
 		)
 		(pad "5" smd rect
 			(at 0 0.475 270)
 			(size 0.3 0.55)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "f54cd152-3be6-4839-acbc-d9f44eef9ce0")
+			(uuid "f6dbe057-f22a-4612-9dc1-981a2265f8d4")
 		)
 		(pad "6" smd rect
 			(at -0.3 1.475 270)
 			(size 0.3 1.25)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "7dc741a3-0e85-4102-acf5-db56bbbb150c")
+			(uuid "b4fab6f1-279e-4732-a54f-02300c5c5023")
 		)
 		(pad "7" smd rect
 			(at -0.6 0.475 270)
 			(size 0.3 0.55)
 			(layers "F.Cu" "F.Mask")
 			(net "/VOLDN_N")
-			(uuid "5cf0f06a-94e7-4c93-b5db-566fc792b656")
+			(uuid "069f2d6e-90af-480b-8a0a-1cdd75ba1c0a")
 		)
 		(pad "8" smd rect
 			(at -0.9 1.475 270)
 			(size 0.3 1.25)
 			(layers "F.Cu" "F.Mask")
 			(net "/SARADC_VOLUP")
-			(uuid "84425887-c6f7-47bd-a7a3-428fc6d84c11")
+			(uuid "289dbb1f-fcf8-42e7-9046-21573f5fe041")
 		)
 		(pad "9" smd rect
 			(at -1.2 0.475 270)
 			(size 0.3 0.55)
 			(layers "F.Cu" "F.Mask")
 			(net "/ACTION_BTN_N")
-			(uuid "208f4623-b1b4-4427-b207-38aaff9f4b46")
+			(uuid "f54cd152-3be6-4839-acbc-d9f44eef9ce0")
 		)
 		(zone
 			(layer "B.Cu")
-			(uuid "0eb91cfe-0eea-4011-981c-abffd485f3ec")
+			(uuid "7dc741a3-0e85-4102-acf5-db56bbbb150c")
 			(name "TAIL-NO-BACK-COPPER")
 			(hatch edge 0.5)
 			(connect_pads
@@ -471,15 +883,15 @@
 	)
 	(footprint "panasonic:SW_Panasonic_EVQ-P7"
 		(layer "F.Cu")
-		(uuid "d88552d8-b639-423f-b187-0c74d9c534fd")
-		(at 71.9 78.35 -90)
+		(uuid "95cd682f-b48a-45a0-88f7-e5c7fad7a0c4")
+		(at 71.9 72.25 -90)
 		(descr "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2")
 		(tags "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J")
-		(property "Reference" "SW6903"
+		(property "Reference" "SW6902"
 			(at 0 -2.4 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "ce62f319-29e7-46c8-a5f6-729fc6b33a7f")
+			(uuid "5d27bc27-155f-4c9d-a0ee-e2993cb429c5")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -491,7 +903,7 @@
 			(at 0 2.4 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d5ad5e15-f9a0-4696-85e9-a20d07d0c26b")
+			(uuid "ed30f0bc-43b2-4c3c-aaf5-f9906392f8b2")
 			(effects
 				(font
 					(size 1 1)
@@ -503,7 +915,7 @@
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "04477158-90d7-4363-a639-cde70901307d")
+			(uuid "3c715ccb-7ce5-4dab-89e9-60ed8d0655c4")
 			(effects
 				(font
 					(size 1 1)
@@ -513,346 +925,6 @@
 		)
 		(property "Description" "Tactile switch, side-operational SMD, 3.5 x 2.9 mm, 1.6 N, Panasonic EVQ-P7"
 			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "381071cc-3069-4369-afb2-5c62abc8c54a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Block" "blk.skf-switches"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "82efef0b-bbb2-4354-adb3-326b17a5ca8b")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e607d6e0-17d0-49aa-983f-da6e557ccbfa")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "EVQP7J01P"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "eaceb9a4-f73c-4677-a35e-7f919ff64a93")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "bc8f7c3d-6a0b-4d21-b670-b34b03995a44")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/a972322b-a512-5296-8ea2-852a6f76a13c")
-		(sheetname "Switches")
-		(sheetfile "switches.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -2.75 -1.7)
-			(end 2.75 1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "35c20f13-50d0-4b4e-bfa4-3c9ae6d0687f")
-		)
-		(fp_poly
-			(pts
-				(xy -1.025 -1.45) (xy 1.75 -1.45) (xy 1.75 1.45) (xy -1.75 1.45) (xy -1.75 -0.725)
-			)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "682cfdc1-591a-4a8d-81e2-98754e1ceebc")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(uuid "546d836f-578a-46d9-bf48-a50146e81dc2")
-			(effects
-				(font
-					(size 0.72 0.72)
-					(thickness 0.108)
-				)
-			)
-		)
-		(pad "1" smd rect
-			(at -1.8 -0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/VOLDN_N")
-			(uuid "3ee4bc17-f168-41a5-860c-71201fe838df")
-		)
-		(pad "1" smd rect
-			(at 1.8 -0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/VOLDN_N")
-			(uuid "8242ce88-00b5-4aef-8fb0-de8120b97dbc")
-		)
-		(pad "2" smd rect
-			(at -1.8 0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(uuid "b0a7e780-0f6e-424a-bd4d-6920820924c8")
-		)
-		(pad "2" smd rect
-			(at 1.8 0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(uuid "220592ca-1695-4151-aad0-969842679719")
-		)
-		(embedded_fonts no)
-		(model "${OPENDAP_KICAD_3DMODELS}/panasonic.3dshapes/SW_Panasonic_EVQ-P7.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "panasonic:SW_Panasonic_EVQ-P7"
-		(layer "F.Cu")
-		(uuid "e86b2069-5f9e-473f-ad10-252f08186ac1")
-		(at 71.9 66.13 -90)
-		(descr "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2")
-		(tags "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J")
-		(property "Reference" "SW6904"
-			(at 0 -2.4 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ab88da17-215f-4072-9016-af8eb1b8aeaa")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "EVQP7A01P"
-			(at 0 2.4 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "23a411fa-6be2-4067-9f72-b44b2b98f7bc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1f13a664-39e7-4836-99cd-9cd11c14fe36")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Tactile switch, side-operational SMD, 3.5 x 2.9 mm, 2.2 N, Panasonic EVQ-P7"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a0f1dd64-1b53-43a4-b11d-0de43393638d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Block" "blk.skf-switches"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1a71259a-2b30-42bc-b4da-bb15e774fa7f")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "79845430-c120-438f-b2f1-e8c5d7418b17")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "EVQP7A01P"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "9d291e97-4cd3-4ffd-8511-a0af893ad5df")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6d19b612-4d5d-4b45-8956-bc8ff0d0ced7")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/8b335844-4d25-5d5d-ab2d-9ee488dad5c9")
-		(sheetname "Switches")
-		(sheetfile "switches.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -2.75 -1.7)
-			(end 2.75 1.7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "5f7bf66d-b6de-45b3-bcc2-c90041a777cb")
-		)
-		(fp_poly
-			(pts
-				(xy -1.025 -1.45) (xy 1.75 -1.45) (xy 1.75 1.45) (xy -1.75 1.45) (xy -1.75 -0.725)
-			)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "c1c2f952-4b3f-4a18-a346-efe2020aafb2")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(uuid "fb91769e-a902-4c95-aa23-6fa3c2f58212")
-			(effects
-				(font
-					(size 0.72 0.72)
-					(thickness 0.108)
-				)
-			)
-		)
-		(pad "1" smd rect
-			(at -1.8 -0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/ACTION_BTN_N")
-			(uuid "6152b607-bcf6-4146-8c10-5ae637750a17")
-		)
-		(pad "1" smd rect
-			(at 1.8 -0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/ACTION_BTN_N")
-			(uuid "d2e5854a-c49b-4685-b4ee-0ffb1f74dcef")
-		)
-		(pad "2" smd rect
-			(at -1.8 0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(uuid "3867c9c5-8dd6-44e8-824c-fccf8d09231c")
-		)
-		(pad "2" smd rect
-			(at 1.8 0.725 270)
-			(size 1.4 1.05)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(uuid "6b538779-5c1e-45f5-aacb-6f4d0588f27d")
-		)
-		(embedded_fonts no)
-		(model "${OPENDAP_KICAD_3DMODELS}/panasonic.3dshapes/SW_Panasonic_EVQ-P7.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "panasonic:SW_Panasonic_EVQ-P7"
-		(layer "F.Cu")
-		(uuid "ed30f0bc-43b2-4c3c-aaf5-f9906392f8b2")
-		(at 71.9 72.25 -90)
-		(descr "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2")
-		(tags "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J")
-		(property "Reference" "SW6902"
-			(at 0 -2.4 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "3c715ccb-7ce5-4dab-89e9-60ed8d0655c4")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Value" "EVQP7J01P"
-			(at 0 2.4 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f862b314-d14f-4d7e-a31c-d41d0671124c")
@@ -863,31 +935,31 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e713221d-be8b-495e-87f9-b549294eb783")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Tactile switch, side-operational SMD, 3.5 x 2.9 mm, 1.6 N, Panasonic EVQ-P7"
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2fb5288d-2929-41e8-be29-d47178da2bc9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "Block" "blk.skf-switches"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d099d40c-8feb-4d4a-884c-784389f811f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dfd25b61-4386-4b2f-85fd-2f8990581255")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "EVQP7J01P"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -899,35 +971,11 @@
 				)
 			)
 		)
-		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "c789039e-2f97-4ceb-aac8-66c77f8957fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "EVQP7J01P"
-			(at 0 0 270)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d7deba31-5c46-4d37-b1d2-f83e2725269e")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "Manufacturer" "Panasonic"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "6df8fba3-0533-4333-886f-6d663453ebcf")
+			(uuid "c789039e-2f97-4ceb-aac8-66c77f8957fd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -949,7 +997,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "d099d40c-8feb-4d4a-884c-784389f811f1")
+			(uuid "69d61c5f-b579-4f71-b05d-809c9ada4384")
 		)
 		(fp_poly
 			(pts
@@ -961,12 +1009,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "ff2524e9-30ed-4878-9452-dc2e3397661a")
+			(uuid "d7dd0124-5104-4468-b0d9-38d879cd42b1")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 270)
 			(layer "F.Fab")
-			(uuid "dfd25b61-4386-4b2f-85fd-2f8990581255")
+			(uuid "ff2524e9-30ed-4878-9452-dc2e3397661a")
 			(effects
 				(font
 					(size 0.72 0.72)
@@ -979,28 +1027,440 @@
 			(size 1.4 1.05)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/SARADC_VOLUP")
-			(uuid "f03b1273-d848-4cc3-bcb0-4bb0349b38d2")
+			(uuid "e713221d-be8b-495e-87f9-b549294eb783")
 		)
 		(pad "1" smd rect
 			(at 1.8 -0.725 270)
 			(size 1.4 1.05)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/SARADC_VOLUP")
-			(uuid "6ae71a26-6115-48b7-b78c-a11ebaa415b6")
+			(uuid "2fb5288d-2929-41e8-be29-d47178da2bc9")
 		)
 		(pad "2" smd rect
 			(at -1.8 0.725 270)
 			(size 1.4 1.05)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(uuid "d7dd0124-5104-4468-b0d9-38d879cd42b1")
+			(uuid "f03b1273-d848-4cc3-bcb0-4bb0349b38d2")
 		)
 		(pad "2" smd rect
 			(at 1.8 0.725 270)
 			(size 1.4 1.05)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
-			(uuid "69d61c5f-b579-4f71-b05d-809c9ada4384")
+			(uuid "6ae71a26-6115-48b7-b78c-a11ebaa415b6")
+		)
+		(embedded_fonts no)
+		(model "${OPENDAP_KICAD_3DMODELS}/panasonic.3dshapes/SW_Panasonic_EVQ-P7.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Side_Key_Flex:StripNut_Land"
+		(layer "F.Cu")
+		(uuid "a0055b95-fac8-468c-8601-81216b1c52d9")
+		(at 72.5 62.03)
+		(descr "Strip nut land: case/strip-nut tapped plate 2.6 mm square, M1.6, on an unplated 1.8 mm hole with front copper to its edge")
+		(property "Reference" "H6902"
+			(at 0 -2.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "460c73f8-179e-4127-88b2-fe486c9f2108")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "strip-nut"
+			(at 0 2.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1cb94fe-7655-4a66-b896-df6d03f0ed93")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/opendap-project/t1/blob/main/case/strip-nut/drawing.md"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c1696dc-3130-43b0-a3f2-9709f8788030")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Strip nut: tapped brass plate 2.6 x 2.6 x 1.0 mm, M1.6 x 0.35 6H through, tin over nickel, reflowed on its land (case/strip-nut)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef3da385-8f66-4387-b1d8-490eef3dfd75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Block" "blk.skf-switches"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c6af3a96-6e7e-40da-8de9-879aff385deb")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Constraints" "Consigned from the case (part id strip-nut); reflowed with the switches"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f6d1b26-16cc-4ee1-a4c9-21cc4877bc39")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "strip-nut"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8b850448-e02f-467c-b99f-9fd6e2203cd8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "The OpenDAP Project"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b623e166-4551-49d0-9097-e9a77dd9fea2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/7819ccac-9f03-5538-ab92-7b7aafa8d354")
+		(sheetname "Switches")
+		(sheetfile "switches.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.34 -1.34)
+			(end 1.34 1.34)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ce1d1ecd-0df9-4a88-a7e4-e36c903cdf89")
+		)
+		(fp_rect
+			(start -1.3 -1.3)
+			(end 1.3 1.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3b0a7015-0724-4a86-884d-7c4535253046")
+		)
+		(pad "" smd custom
+			(at -0.8833 -0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 0.7333 -0.2065) (xy 0.5593 -0.168) (xy 0.3938 -0.1019) (xy 0.2412 -0.01) (xy 0.1054 0.1054)
+						(xy -0.01 0.2412) (xy -0.1019 0.3938) (xy -0.168 0.5593) (xy -0.2065 0.7333) (xy 0.7333 -0.3667)
+						(xy -0.3667 -0.3667) (xy -0.3667 0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "ae2d27eb-719e-439a-9fa8-6a534e6edc67")
+		)
+		(pad "" smd custom
+			(at -0.8833 0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 0.7333 0.2065) (xy 0.5593 0.168) (xy 0.3938 0.1019) (xy 0.2412 0.01) (xy 0.1054 -0.1054) (xy -0.01 -0.2412)
+						(xy -0.1019 -0.3938) (xy -0.168 -0.5593) (xy -0.2065 -0.7333) (xy 0.7333 0.3667) (xy -0.3667 0.3667)
+						(xy -0.3667 -0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "c9c7cdc4-e613-462a-832e-307be6b49855")
+		)
+		(pad "" np_thru_hole rect
+			(at 0 0)
+			(size 2.6 2.6)
+			(drill 1.8)
+			(layers "F.Cu" "F.Mask")
+			(uuid "2d35f2ec-97ff-4b97-9ea4-9480ce5f1192")
+		)
+		(pad "" smd custom
+			(at 0.8833 -0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -0.7333 -0.2065) (xy -0.5593 -0.168) (xy -0.3938 -0.1019) (xy -0.2412 -0.01) (xy -0.1054 0.1054)
+						(xy 0.01 0.2412) (xy 0.1019 0.3938) (xy 0.168 0.5593) (xy 0.2065 0.7333) (xy -0.7333 -0.3667)
+						(xy 0.3667 -0.3667) (xy 0.3667 0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "116d7a64-e6f2-4295-9e55-49a2f90f17ae")
+		)
+		(pad "" smd custom
+			(at 0.8833 0.8833)
+			(size 0.05 0.05)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor rect)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -0.7333 0.2065) (xy -0.5593 0.168) (xy -0.3938 0.1019) (xy -0.2412 0.01) (xy -0.1054 -0.1054)
+						(xy 0.01 -0.2412) (xy 0.1019 -0.3938) (xy 0.168 -0.5593) (xy 0.2065 -0.7333) (xy -0.7333 0.3667)
+						(xy 0.3667 0.3667) (xy 0.3667 -0.7333)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "9c1c6f08-6b37-4487-a329-d0ce269635d8")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../../../case/export/t1-strip-nut.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "panasonic:SW_Panasonic_EVQ-P7"
+		(layer "F.Cu")
+		(uuid "dbecf6f8-8bb1-4eed-a46a-473df38db885")
+		(at 71.9 78.35 -90)
+		(descr "Panasonic EVQ-P7 side-operational SMD tactile switch, 3.5 x 2.9 x 1.35 mm, knob toward +y; land per ANCTB21E 202507 p. 2")
+		(tags "switch tactile push side Panasonic EVQ-P7 EVQP7A EVQP7J")
+		(property "Reference" "SW6903"
+			(at 0 -2.4 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3ec7dc32-f46b-430b-a040-1db0765338b2")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.1)
+				)
+			)
+		)
+		(property "Value" "EVQP7J01P"
+			(at 0 2.4 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d88552d8-b639-423f-b187-0c74d9c534fd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://industry.panasonic.com/ac/cdn/e/control/switch/light-touch/catalog/sw_lt_eng_3529s_side.pdf"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce62f319-29e7-46c8-a5f6-729fc6b33a7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Tactile switch, side-operational SMD, 3.5 x 2.9 mm, 1.6 N, Panasonic EVQ-P7"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5ad5e15-f9a0-4696-85e9-a20d07d0c26b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Block" "blk.skf-switches"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "35c20f13-50d0-4b4e-bfa4-3c9ae6d0687f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Constraints" "FFX-36 (steel 0.3 under the courtyard)"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "546d836f-578a-46d9-bf48-a50146e81dc2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "EVQP7J01P"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "82efef0b-bbb2-4354-adb3-326b17a5ca8b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 0 0 270)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e607d6e0-17d0-49aa-983f-da6e557ccbfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/85396c2f-6272-5852-95fb-1b95f964a2c2/a972322b-a512-5296-8ea2-852a6f76a13c")
+		(sheetname "Switches")
+		(sheetfile "switches.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -2.75 -1.7)
+			(end 2.75 1.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "220592ca-1695-4151-aad0-969842679719")
+		)
+		(fp_poly
+			(pts
+				(xy -1.025 -1.45) (xy 1.75 -1.45) (xy 1.75 1.45) (xy -1.75 1.45) (xy -1.75 -0.725)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b0a7e780-0f6e-424a-bd4d-6920820924c8")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(uuid "682cfdc1-591a-4a8d-81e2-98754e1ceebc")
+			(effects
+				(font
+					(size 0.72 0.72)
+					(thickness 0.108)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.8 -0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/VOLDN_N")
+			(uuid "04477158-90d7-4363-a639-cde70901307d")
+		)
+		(pad "1" smd rect
+			(at 1.8 -0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/VOLDN_N")
+			(uuid "381071cc-3069-4369-afb2-5c62abc8c54a")
+		)
+		(pad "2" smd rect
+			(at -1.8 0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "3ee4bc17-f168-41a5-860c-71201fe838df")
+		)
+		(pad "2" smd rect
+			(at 1.8 0.725 270)
+			(size 1.4 1.05)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(uuid "8242ce88-00b5-4aef-8fb0-de8120b97dbc")
 		)
 		(embedded_fonts no)
 		(model "${OPENDAP_KICAD_3DMODELS}/panasonic.3dshapes/SW_Panasonic_EVQ-P7.step"
@@ -1034,28 +1494,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "0cec8be2-1572-4500-b0a6-e74c292dd8f9")
-	)
-	(gr_circle
-		(center 72.5 62.03)
-		(end 73.35 62.03)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(fill no)
-		(layer "Edge.Cuts")
-		(uuid "383caade-0da5-46e0-bcd9-b86d16a67978")
-	)
-	(gr_circle
-		(center 72.5 82.45)
-		(end 73.35 82.45)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(fill no)
-		(layer "Edge.Cuts")
-		(uuid "ecbfed6b-7d4a-4ddf-a388-b358e05dc76e")
 	)
 	(gr_line
 		(start 74.1 60.23)
@@ -1118,7 +1556,7 @@
 		)
 		(fill no)
 		(layer "User.16")
-		(uuid "d1fce966-fb82-40c1-a3fc-52e20e76f168")
+		(uuid "fda203ca-38ac-47d0-af42-e0e2032eac81")
 	)
 	(gr_line
 		(start 75.3418 73.75)
@@ -1128,7 +1566,7 @@
 			(type default)
 		)
 		(layer "User.17")
-		(uuid "79b71616-22a5-4325-a79d-303731b5e563")
+		(uuid "ce975a0a-59d0-4f3f-8caa-133eb6a2c45f")
 	)
 	(gr_line
 		(start 76.8253 73.75)
@@ -1138,12 +1576,12 @@
 			(type default)
 		)
 		(layer "User.17")
-		(uuid "863251ef-1db8-4699-8b63-7b6e941e6c49")
+		(uuid "6a30105e-e914-4496-b9c0-87eed7d0774c")
 	)
 	(gr_text "${TITLE}\n${REVISION}"
 		(at 72.1 72.24 90)
 		(layer "B.SilkS")
-		(uuid "3149ead9-ea33-48fd-911c-4ac96f472844")
+		(uuid "9766afba-455b-4810-afc2-c7fda27a6358")
 		(effects
 			(font
 				(size 1 1)
@@ -1152,10 +1590,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "Fabrication notes\nBoard\n1. Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness 0.156 mm nominal\n   on base copper. Outline per Edge.Cuts, with the two lock holes; the FH35C tail's width 3.0\n   +/-0.05 mm is a stated requirement.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive (stack-up D4); open over the FH35C\n   mating area and over each switch land, 0.10 mm per side.\nFinish\n3. ENIG on every exposed pad; the tail's fingers as the FH35C needs (gold over nickel).\nStiffeners\n4. Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, holes\n   cut through with the flex, bonded with a reflow-capable adhesive; PI 50 um on the back of the\n   tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm from the\n   bend (FFX-28).\nStatus\n5. OPEN: the tail's length and position follow the board's FH35C-9S placement (K1), and the lock\n   nut's land follows a nut part not chosen yet (spec §6): the OPEN_NUT_LAND areas mark where it\n   goes. Not for fabrication until both are fixed.\nAssembly\n6. Switches (EVQ-P7) and lock nuts reflowed on the front in one pass, per the EVQ-P7's recommended\n   reflow conditions (ANCTB21E).\n7. Solder paste stencil 0.08 mm on the front, apertures as the paste layer gives (the touch\n   faceplate flex's stencil thickness): every aperture's area ratio is well over 0.66 (the EVQ-P7's\n   1.4 x 1.05 mm lands); the back has no paste.\n8. The EVQ-P7 switches are consigned with the order (the package's consignment list, with the\n   quantities for the strips ordered).\nTest\n9. Bare-strip flying-probe net test against the netlist in the package (IPC-D-356 and IPC-2581);\n   after assembly, continuity and switch actuation through the FH35C."
+	(gr_text "Fabrication notes\nBoard\n1. Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness 0.156 mm nominal\n   on base copper. Outline per Edge.Cuts; the lock holes are unplated drilled holes (NPTH), 1.8 mm,\n   through flex and steel; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive (stack-up D4); open over the FH35C\n   mating area and over each switch land, 0.10 mm per side.\nFinish\n3. ENIG on every exposed pad; the tail's fingers as the FH35C needs (gold over nickel).\nStiffeners\n4. Stainless steel 0.3 mm on the back (B.Stiffener.Steel) under the switches and the locks, the lock\n   holes drilled through with the flex, bonded with a reflow-capable adhesive; PI 50 um on the back\n   of the tail's mating area (B.Stiffener.PI), 2.85 mm from the tip. Stiffener edges keep 1.0 mm\n   from the bend (FFX-28).\nStatus\n5. OPEN: the tail's length and position follow the board's FH35C-9S placement (K1). Not for\n   fabrication until it is fixed.\nAssembly\n6. Switches (EVQ-P7) and strip nuts (H6901, H6902: tapped plates made to their drawing, consigned)\n   reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E).\n   Each nut sits centred on its lock hole; its paste keeps 0.2 mm back from the hole so no solder\n   reaches the thread: after the reflow an M1.6 screw runs into each nut by hand.\n7. Solder paste stencil 0.08 mm on the front, apertures as the paste layer gives (the touch\n   faceplate flex's stencil thickness): every aperture's area ratio is well over 0.66 (the EVQ-P7's\n   1.4 x 1.05 mm lands); the back has no paste.\n8. The EVQ-P7 switches and the strip nuts are consigned with the order (the package's consignment\n   list, with the quantities for the strips ordered).\nTest\n9. Bare-strip flying-probe net test against the netlist in the package (IPC-D-356 and IPC-2581);\n   after assembly, continuity and switch actuation through the FH35C."
 		(at 55 60.23 0)
 		(layer "Cmts.User")
-		(uuid "fb58f211-72b9-4438-a12e-aba078229404")
+		(uuid "df88ec68-70fb-441f-885d-9862cb0f41be")
 		(effects
 			(font
 				(size 1 1)
@@ -1163,6 +1601,70 @@
 			)
 			(justify left top)
 		)
+	)
+	(segment
+		(start 73.65 70.8)
+		(end 73.65 67.93)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "2fda5e53-c941-491e-8d5f-885d934d1390")
+	)
+	(segment
+		(start 81.7375 71.05)
+		(end 79.4625 71.05)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "537282d6-9b7f-4d3f-9e0e-ea43c83fe6a4")
+	)
+	(segment
+		(start 79.4625 71.05)
+		(end 79.3625 71.15)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "6d271ac8-23ed-411b-a1cb-95ac34b4aa07")
+	)
+	(segment
+		(start 72.625 67.93)
+		(end 72.625 64.33)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "b4366987-6007-54b3-b8d3-a498b824b67e")
+	)
+	(segment
+		(start 74 71.15)
+		(end 73.65 70.8)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "b9304ada-edd7-4a3a-a933-02455abaedfb")
+	)
+	(segment
+		(start 73.65 67.93)
+		(end 72.625 67.93)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "b9c60f64-3374-4db3-9deb-f5e495de3f0c")
+	)
+	(segment
+		(start 79.3625 71.15)
+		(end 74 71.15)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/ACTION_BTN_N")
+		(uuid "f9f0fee8-76f7-4261-b44d-4da0e9a96777")
+	)
+	(segment
+		(start 81.7375 72.25)
+		(end 79.4625 72.25)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "144676de-9339-4434-9aff-0f77ef43eebe")
 	)
 	(segment
 		(start 71.175 76.55)
@@ -1181,12 +1683,28 @@
 		(uuid "23f64cb3-e480-5d89-95f5-bb3fff576c9e")
 	)
 	(segment
-		(start 81.7375 72.25)
-		(end 79.4625 72.25)
+		(start 81.7375 72.85)
+		(end 79.4625 72.85)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "GND")
-		(uuid "297679ce-2148-4d40-ab5b-f84f1c2a6793")
+		(uuid "3324d7d8-9b44-49ac-bb68-987239189816")
+	)
+	(segment
+		(start 80.7375 72.55)
+		(end 79.4625 72.55)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "3ad610f1-2e57-45a3-b671-dd33707ebadb")
+	)
+	(segment
+		(start 80.7375 73.15)
+		(end 79.4625 73.15)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "3c534455-2a44-4c99-b40a-876182ccc40b")
 	)
 	(segment
 		(start 70.9482 68.9303)
@@ -1197,20 +1715,20 @@
 		(uuid "3d37113d-2b49-5101-909c-dad120916f58")
 	)
 	(segment
-		(start 80.7375 72.55)
-		(end 79.4625 72.55)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "4945d844-43ee-44c2-b91e-a55732c61551")
-	)
-	(segment
 		(start 71.175 67.93)
 		(end 71.175 68.9303)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "596132f4-b0d0-5a9f-9655-619e23cb1110")
+	)
+	(segment
+		(start 79.4625 73.45)
+		(end 79.4625 71.95)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "6aca931f-d910-41d3-8c3c-75c31a569a14")
 	)
 	(segment
 		(start 71.175 67.93)
@@ -1226,15 +1744,7 @@
 		(width 0.1)
 		(layer "F.Cu")
 		(net "GND")
-		(uuid "82c4c18a-4f21-4dcc-8f2a-040c132a9af9")
-	)
-	(segment
-		(start 79.4625 73.45)
-		(end 79.4625 71.95)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "9df905ef-469b-43f3-8ca4-928f9ba7462e")
+		(uuid "8ebd41d1-4371-4129-8016-1bd785def6fb")
 	)
 	(segment
 		(start 71.175 76.55)
@@ -1250,7 +1760,7 @@
 		(width 0.1)
 		(layer "F.Cu")
 		(net "GND")
-		(uuid "a6c934da-ab74-4b0e-a4b1-0c5a74158221")
+		(uuid "acf529e9-529a-4cf9-bfca-25e9000d33c3")
 	)
 	(segment
 		(start 71.175 68.9303)
@@ -1267,22 +1777,6 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "e2a13fad-c8f8-5b57-9156-d9b35a67c265")
-	)
-	(segment
-		(start 81.7375 72.85)
-		(end 79.4625 72.85)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "e4ec1c82-017c-470a-9561-a9d822d5961d")
-	)
-	(segment
-		(start 80.7375 73.15)
-		(end 79.4625 73.15)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "f2157f2d-52e8-49bd-aaa1-f64334f64d34")
 	)
 	(via
 		(at 79.0173 72.421)
@@ -1325,20 +1819,12 @@
 		(uuid "158f86d7-ff31-5638-b694-47ab1c747c91")
 	)
 	(segment
-		(start 73.4 76.55)
-		(end 72.625 76.55)
+		(start 81.7375 71.65)
+		(end 79.4625 71.65)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/VOLDN_N")
-		(uuid "981b3936-9aa0-4cfd-82af-85289177fcf6")
-	)
-	(segment
-		(start 73.4 72.25)
-		(end 73.4 76.55)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/VOLDN_N")
-		(uuid "9dfc3eab-cb04-473d-856e-ce5aa7ad55d9")
+		(uuid "2a91768b-718b-4d88-a499-43facf5c7258")
 	)
 	(segment
 		(start 74 71.65)
@@ -1346,7 +1832,23 @@
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/VOLDN_N")
-		(uuid "a56fad11-6d4a-4432-8e96-b960ca4885fd")
+		(uuid "bb277126-a142-4246-b7fd-a0e83430174f")
+	)
+	(segment
+		(start 73.4 76.55)
+		(end 72.625 76.55)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/VOLDN_N")
+		(uuid "c373fe18-fd59-4b19-a897-fb0ef712e432")
+	)
+	(segment
+		(start 73.4 72.25)
+		(end 73.4 76.55)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/VOLDN_N")
+		(uuid "d74d417c-8273-444d-8b72-290d1f10641d")
 	)
 	(segment
 		(start 79.4625 71.65)
@@ -1354,23 +1856,15 @@
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/VOLDN_N")
-		(uuid "c3b69ea2-468a-4236-a5a2-bfc598b2aae1")
+		(uuid "ef3b7c87-9d2c-4b93-bcc6-fc0e4e2bd363")
 	)
 	(segment
-		(start 81.7375 71.65)
-		(end 79.4625 71.65)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/VOLDN_N")
-		(uuid "e52410a4-1e07-4cba-9c24-7aa44858abd2")
-	)
-	(segment
-		(start 73.8 71.35)
-		(end 73.4 70.95)
+		(start 79.4625 71.35)
+		(end 73.8 71.35)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/SARADC_VOLUP")
-		(uuid "1dd12873-cde7-48fc-a658-70134e1fad4c")
+		(uuid "07820d95-e7a8-4b05-9426-18fc448f5a24")
 	)
 	(segment
 		(start 73.4 71.2749)
@@ -1381,6 +1875,14 @@
 		(uuid "250f399b-a743-55a6-9226-b37e73f9be5a")
 	)
 	(segment
+		(start 73.4 70.95)
+		(end 73.4 70.45)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/SARADC_VOLUP")
+		(uuid "2653898b-f2d2-40a0-ad30-6606b78b7fe9")
+	)
+	(segment
 		(start 72.625 74.05)
 		(end 72.625 72.0499)
 		(width 0.1)
@@ -1389,28 +1891,12 @@
 		(uuid "47eb9c55-3798-5bcd-b337-87c274d87d9f")
 	)
 	(segment
-		(start 79.4625 71.35)
-		(end 73.8 71.35)
+		(start 73.8 71.35)
+		(end 73.4 70.95)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/SARADC_VOLUP")
-		(uuid "4f385f86-7c14-4b84-a6a3-5722d8b371b4")
-	)
-	(segment
-		(start 73.4 70.95)
-		(end 73.4 70.45)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/SARADC_VOLUP")
-		(uuid "7a335776-8421-4138-92f0-780a360867fd")
-	)
-	(segment
-		(start 73.4 70.45)
-		(end 72.625 70.45)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/SARADC_VOLUP")
-		(uuid "aed59be5-d69a-4915-ab12-f2a14756f6a7")
+		(uuid "af698c57-2727-4d5c-9f41-84838c8cebc1")
 	)
 	(segment
 		(start 72.625 72.0499)
@@ -1426,160 +1912,19 @@
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/SARADC_VOLUP")
-		(uuid "f10884a2-53fa-4578-867b-1455eeda3447")
+		(uuid "d02e14ff-462c-405f-9e86-f6d2276d0afa")
 	)
 	(segment
-		(start 73.65 70.8)
-		(end 73.65 67.93)
+		(start 73.4 70.45)
+		(end 72.625 70.45)
 		(width 0.1)
 		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "018f280b-0c60-410d-ae44-c268c1763e86")
-	)
-	(segment
-		(start 79.3625 71.15)
-		(end 74 71.15)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "417ce313-d4a3-4c0c-9ec5-823ae4617cea")
-	)
-	(segment
-		(start 81.7375 71.05)
-		(end 79.4625 71.05)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "9c0f6e84-9310-413a-b288-f1692929a25d")
-	)
-	(segment
-		(start 72.625 67.93)
-		(end 72.625 64.33)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "b4366987-6007-54b3-b8d3-a498b824b67e")
-	)
-	(segment
-		(start 73.65 67.93)
-		(end 72.625 67.93)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "bc787374-8ffa-4e3f-9041-1eba10f06e9a")
-	)
-	(segment
-		(start 74 71.15)
-		(end 73.65 70.8)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "bfb78132-948d-4ff5-8eb7-733f4909d1e6")
-	)
-	(segment
-		(start 79.4625 71.05)
-		(end 79.3625 71.15)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "/ACTION_BTN_N")
-		(uuid "dcd33060-58c1-442c-9e26-0c464eb4d244")
-	)
-	(zone
-		(layer "F.Cu")
-		(uuid "5bbc56d7-c112-421f-9539-4310dfb4b4e1")
-		(name "OPEN_NUT_LAND")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 71.2 83.75) (xy 73.8 83.75) (xy 73.8 81.15) (xy 71.2 81.15)
-			)
-		)
-	)
-	(zone
-		(layer "F.Cu")
-		(uuid "804ebc18-dbb3-4575-8c05-a353cda8f514")
-		(name "OPEN_NUT_LAND")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 71.2 63.33) (xy 73.8 63.33) (xy 73.8 60.73) (xy 71.2 60.73)
-			)
-		)
+		(net "/SARADC_VOLUP")
+		(uuid "e2e84511-52de-4c26-b6c6-3638adb95a3d")
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")
-		(uuid "030a9595-fb33-4ce0-99a1-22c340d6ddfc")
-		(name "FFX_TAIL")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks allowed)
-			(vias allowed)
-			(pads allowed)
-			(copperpour allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 82.2125 70.75) (xy 82.2125 73.75) (xy 79.3625 73.75) (xy 79.3625 70.75)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu")
-		(uuid "bb62a2ef-c0fb-4dfa-abbc-f1f36692b52b")
+		(uuid "0d3e75f9-09e0-48d6-942b-f221dafbb559")
 		(name "BEND2_R1.7_A50_S")
 		(hatch edge 0.5)
 		(connect_pads
@@ -1610,7 +1955,7 @@
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")
-		(uuid "fbb7649b-0a21-43ff-8cb6-7034470db891")
+		(uuid "5c7c2623-c5f1-4f49-a243-f573fb19267b")
 		(name "BEND1_R1.7_A50_S")
 		(hatch edge 0.5)
 		(connect_pads
@@ -1640,9 +1985,40 @@
 		)
 	)
 	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "7fee6726-6a41-4a37-8836-69d50e348641")
+		(name "FFX_TAIL")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 82.2125 70.75) (xy 82.2125 73.75) (xy 79.3625 73.75) (xy 79.3625 70.75)
+			)
+		)
+	)
+	(zone
 		(net "GND")
 		(layer "B.Cu")
-		(uuid "ba892809-ee06-4a7e-9012-cdd010f4707c")
+		(uuid "4ce6088b-e51d-4035-8357-ca4d89952249")
 		(name "L2_GND")
 		(hatch edge 0.5)
 		(connect_pads yes
@@ -1669,30 +2045,43 @@
 				(xy 79.343593 73.558691) (xy 79.294093 73.594655) (xy 79.2635 73.5995) (xy 78.742436 73.5995) (xy 74.129936 73.5995)
 				(xy 74.070064 73.5995) (xy 74.014749 73.622413) (xy 73.972413 73.664749) (xy 73.9495 73.720065)
 				(xy 73.9495 84.0005) (xy 73.930593 84.058691) (xy 73.881093 84.094655) (xy 73.8505 84.0995) (xy 70.3995 84.0995)
-				(xy 70.341309 84.080593) (xy 70.305345 84.031093) (xy 70.3005 84.0005) (xy 70.3005 82.351456) (xy 71.4995 82.351456)
-				(xy 71.4995 82.548543) (xy 71.537949 82.741834) (xy 71.537949 82.741836) (xy 71.613367 82.923913)
-				(xy 71.613368 82.923914) (xy 71.722861 83.087782) (xy 71.862218 83.227139) (xy 72.026086 83.336632)
-				(xy 72.208165 83.412051) (xy 72.401459 83.4505) (xy 72.40146 83.4505) (xy 72.59854 83.4505) (xy 72.598541 83.4505)
-				(xy 72.791835 83.412051) (xy 72.973914 83.336632) (xy 73.137782 83.227139) (xy 73.277139 83.087782)
-				(xy 73.386632 82.923914) (xy 73.462051 82.741835) (xy 73.5005 82.548541) (xy 73.5005 82.351459)
-				(xy 73.462051 82.158165) (xy 73.386632 81.976086) (xy 73.277139 81.812218) (xy 73.137782 81.672861)
-				(xy 72.973914 81.563368) (xy 72.973915 81.563368) (xy 72.973913 81.563367) (xy 72.791835 81.487949)
-				(xy 72.598543 81.4495) (xy 72.598541 81.4495) (xy 72.401459 81.4495) (xy 72.401456 81.4495) (xy 72.208165 81.487949)
-				(xy 72.208163 81.487949) (xy 72.026086 81.563367) (xy 71.862218 81.672861) (xy 71.862214 81.672864)
-				(xy 71.722864 81.812214) (xy 71.722861 81.812218) (xy 71.613367 81.976086) (xy 71.537949 82.158163)
-				(xy 71.537949 82.158165) (xy 71.4995 82.351456) (xy 70.3005 82.351456) (xy 70.3005 61.931456) (xy 71.4995 61.931456)
-				(xy 71.4995 62.128543) (xy 71.537949 62.321834) (xy 71.537949 62.321836) (xy 71.613367 62.503913)
-				(xy 71.613368 62.503914) (xy 71.722861 62.667782) (xy 71.862218 62.807139) (xy 72.026086 62.916632)
-				(xy 72.208165 62.992051) (xy 72.401459 63.0305) (xy 72.40146 63.0305) (xy 72.59854 63.0305) (xy 72.598541 63.0305)
-				(xy 72.791835 62.992051) (xy 72.973914 62.916632) (xy 73.137782 62.807139) (xy 73.277139 62.667782)
-				(xy 73.386632 62.503914) (xy 73.462051 62.321835) (xy 73.5005 62.128541) (xy 73.5005 61.931459)
-				(xy 73.462051 61.738165) (xy 73.386632 61.556086) (xy 73.277139 61.392218) (xy 73.137782 61.252861)
-				(xy 72.973914 61.143368) (xy 72.973915 61.143368) (xy 72.973913 61.143367) (xy 72.791835 61.067949)
-				(xy 72.598543 61.0295) (xy 72.598541 61.0295) (xy 72.401459 61.0295) (xy 72.401456 61.0295) (xy 72.208165 61.067949)
-				(xy 72.208163 61.067949) (xy 72.026086 61.143367) (xy 71.862218 61.252861) (xy 71.862214 61.252864)
-				(xy 71.722864 61.392214) (xy 71.722861 61.392218) (xy 71.613367 61.556086) (xy 71.537949 61.738163)
-				(xy 71.537949 61.738165) (xy 71.4995 61.931456) (xy 70.3005 61.931456) (xy 70.3005 60.4795) (xy 70.319407 60.421309)
-				(xy 70.368907 60.385345) (xy 70.3995 60.3805) (xy 73.8505 60.3805)
+				(xy 70.341309 84.080593) (xy 70.305345 84.031093) (xy 70.3005 84.0005) (xy 70.3005 82.363385) (xy 71.3995 82.363385)
+				(xy 71.3995 82.536614) (xy 71.426597 82.707702) (xy 71.426598 82.707706) (xy 71.480123 82.872438)
+				(xy 71.480125 82.872441) (xy 71.480126 82.872444) (xy 71.480127 82.872445) (xy 71.558768 83.026788)
+				(xy 71.660586 83.166928) (xy 71.783072 83.289414) (xy 71.923212 83.391232) (xy 72.077555 83.469873)
+				(xy 72.077557 83.469873) (xy 72.077558 83.469874) (xy 72.077561 83.469876) (xy 72.242293 83.523401)
+				(xy 72.242297 83.523402) (xy 72.413386 83.5505) (xy 72.413389 83.5505) (xy 72.586614 83.5505) (xy 72.757702 83.523402)
+				(xy 72.757706 83.523401) (xy 72.922438 83.469876) (xy 72.92244 83.469874) (xy 72.922445 83.469873)
+				(xy 73.076788 83.391232) (xy 73.216928 83.289414) (xy 73.339414 83.166928) (xy 73.441232 83.026788)
+				(xy 73.519873 82.872445) (xy 73.519874 82.87244) (xy 73.519876 82.872438) (xy 73.573401 82.707706)
+				(xy 73.573402 82.707702) (xy 73.6005 82.536614) (xy 73.6005 82.363385) (xy 73.573402 82.192297)
+				(xy 73.573401 82.192293) (xy 73.519876 82.027561) (xy 73.519874 82.027558) (xy 73.519873 82.027557)
+				(xy 73.519873 82.027555) (xy 73.441232 81.873212) (xy 73.339414 81.733072) (xy 73.216928 81.610586)
+				(xy 73.076788 81.508768) (xy 73.076787 81.508767) (xy 73.076785 81.508766) (xy 72.922441 81.430125)
+				(xy 72.922438 81.430123) (xy 72.757706 81.376598) (xy 72.757702 81.376597) (xy 72.586614 81.3495)
+				(xy 72.586611 81.3495) (xy 72.413389 81.3495) (xy 72.413386 81.3495) (xy 72.242297 81.376597) (xy 72.242293 81.376598)
+				(xy 72.077561 81.430123) (xy 72.077558 81.430125) (xy 71.923214 81.508766) (xy 71.783073 81.610585)
+				(xy 71.660585 81.733073) (xy 71.558766 81.873214) (xy 71.480125 82.027558) (xy 71.480123 82.027561)
+				(xy 71.426598 82.192293) (xy 71.426597 82.192297) (xy 71.3995 82.363385) (xy 70.3005 82.363385)
+				(xy 70.3005 61.943385) (xy 71.3995 61.943385) (xy 71.3995 62.116614) (xy 71.426597 62.287702) (xy 71.426598 62.287706)
+				(xy 71.480123 62.452438) (xy 71.480125 62.452441) (xy 71.480126 62.452444) (xy 71.480127 62.452445)
+				(xy 71.558768 62.606788) (xy 71.660586 62.746928) (xy 71.783072 62.869414) (xy 71.923212 62.971232)
+				(xy 72.077555 63.049873) (xy 72.077557 63.049873) (xy 72.077558 63.049874) (xy 72.077561 63.049876)
+				(xy 72.242293 63.103401) (xy 72.242297 63.103402) (xy 72.413386 63.1305) (xy 72.413389 63.1305)
+				(xy 72.586614 63.1305) (xy 72.757702 63.103402) (xy 72.757706 63.103401) (xy 72.922438 63.049876)
+				(xy 72.92244 63.049874) (xy 72.922445 63.049873) (xy 73.076788 62.971232) (xy 73.216928 62.869414)
+				(xy 73.339414 62.746928) (xy 73.441232 62.606788) (xy 73.519873 62.452445) (xy 73.519874 62.45244)
+				(xy 73.519876 62.452438) (xy 73.573401 62.287706) (xy 73.573402 62.287702) (xy 73.6005 62.116614)
+				(xy 73.6005 61.943385) (xy 73.573402 61.772297) (xy 73.573401 61.772293) (xy 73.519876 61.607561)
+				(xy 73.519874 61.607558) (xy 73.519873 61.607557) (xy 73.519873 61.607555) (xy 73.441232 61.453212)
+				(xy 73.339414 61.313072) (xy 73.216928 61.190586) (xy 73.076788 61.088768) (xy 73.076787 61.088767)
+				(xy 73.076785 61.088766) (xy 72.922441 61.010125) (xy 72.922438 61.010123) (xy 72.757706 60.956598)
+				(xy 72.757702 60.956597) (xy 72.586614 60.9295) (xy 72.586611 60.9295) (xy 72.413389 60.9295) (xy 72.413386 60.9295)
+				(xy 72.242297 60.956597) (xy 72.242293 60.956598) (xy 72.077561 61.010123) (xy 72.077558 61.010125)
+				(xy 71.923214 61.088766) (xy 71.783073 61.190585) (xy 71.660585 61.313073) (xy 71.558766 61.453214)
+				(xy 71.480125 61.607558) (xy 71.480123 61.607561) (xy 71.426598 61.772293) (xy 71.426597 61.772297)
+				(xy 71.3995 61.943385) (xy 70.3005 61.943385) (xy 70.3005 60.4795) (xy 70.319407 60.421309) (xy 70.368907 60.385345)
+				(xy 70.3995 60.3805) (xy 73.8505 60.3805)
 			)
 		)
 	)

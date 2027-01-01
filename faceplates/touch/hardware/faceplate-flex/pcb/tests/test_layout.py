@@ -159,7 +159,7 @@ class Plan(unittest.TestCase):
         self.assertGreater(max(dev(q)[1] for q in lane[0]["points"]), 40.0)       # up the arm to the head
 
     def test_foot_bus(self):
-        # spec §4.1: under the FH12-20S's pin row, north to south, SDA, FP_1V8, the LCD reset, the touch lines, the LCD
+        # spec §4.1: under the FH12-20S's pin row, north to south, SDA, the LCD reset, the touch lines, the LCD
         # reset's 1.8 V side and SCL on L2; along the foot's bottom edge the touch lines and SCL, SCL outermost
         def order(x):
             at = {}
@@ -171,8 +171,10 @@ class Plan(unittest.TestCase):
                     if ay < -40.0 and abs(ay - by) < 1e-6 and min(ax, bx) < x < max(ax, bx):
                         at[t["net"]] = ay
             return [n for n, _ in sorted(at.items(), key=lambda kv: -kv[1])]
-        under = [n for n in order(-2.0) if n not in ("GND",)]
-        self.assertEqual(under, ["I2C_SDA", "FP_1V8", "LCD_RST_N", "TP_INT", "TP_RST_N", "LCD_RST_1V8", "I2C_SCL"])
+        # (FP_1V8 from pin 7 to the level shifter is the router's since J301 moved east of the tail)
+        jx = self.data["pcb"]["parts"]["J301"][0]
+        under = [n for n in order(jx - 6.0) if n not in ("GND",) + supplies.NETS]   # west of pin 1, past SDA's via
+        self.assertEqual(under, ["I2C_SDA", "LCD_RST_N", "TP_INT", "TP_RST_N", "LCD_RST_1V8", "I2C_SCL"])
         bottom = [n for n in order(-16.0) if n in footbus.STRIP]
         self.assertEqual(bottom, list(reversed(footbus.STRIP)))
 

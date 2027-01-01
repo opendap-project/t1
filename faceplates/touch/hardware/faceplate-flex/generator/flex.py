@@ -208,9 +208,9 @@ def draw_front(s, api, tail):
     decoupling(s, api, g, u.bbox, [("MIC_1V8", [C1U])], flag="MIC_1V8")
     fl.place(m, g.close())
     m = s.mark()
-    g = lo.Group(s, "Microphone (IM73D122, BOM line 34)")
-    u = dp.ic(s, "infineon", "IM73D122V01XTMA1", 101.6, 101.6,
-              {"VDD": "MIC_VDD", "CLOCK": "PDM_CLK", "DATA": "PDM_DATA", "LR": "GND", "GND": "GND"}, prefix="MK")
+    g = lo.Group(s, "Microphone (MP34DT06J, top port)")
+    u = dp.ic(s, "stmicroelectronics", "MP34DT06JTR", 101.6, 101.6,
+              {"Vdd": "MIC_VDD", "CLK": "PDM_CLK", "DOUT": "PDM_DATA", "LR": "GND", "GND": "GND"}, prefix="MK")
     g.add(u.bbox)
     decoupling(s, api, g, u.bbox, [("MIC_VDD", [C100N, C1U])])
     fl.place(m, g.close())
@@ -235,15 +235,15 @@ def draw_front(s, api, tail):
     s.iface_rows = [
         ["I2C_SCL, I2C_SDA, ALS_INT_N", "Mixed", "VEML6030 at 0x10 (ADDR low, DS 84366 p. 9)"],
         ["LED_R, LED_G, LED_B", "Input", "19-337 anodes; cathodes to GND"],
-        ["PDM_CLK, PDM_DATA", "Mixed", "IM73D122, LR low: data on the falling edge"],
+        ["PDM_CLK, PDM_DATA", "Mixed", "MP34DT06J, LR low: data valid while the clock is low"],
         ["PRIV_IND", "Output", "Tied to the indicator's supply (FP_3V3) through 1 kΩ: an indicator is fitted"],
     ]
     s.rail_rows = [["FP_3V3", "100 nF at the VEML6030", "DS 84366 p. 9 (one 100 nF at VDD)"],
                    ["MIC_1V8", "1 µF at the TPS22916C VIN", "SLVSDO5F §10 (CIN 1 µF); interface §2.2: ≤ 4.7 µF in all"],
-                   ["MIC_VDD", "1 µF + 100 nF at the microphone", "IM73D122 DS v1.00 Table 5 note 4, §3.5"]]
+                   ["MIC_VDD", "1 µF + 100 nF at the microphone", "DS12698 Rev 3 p. 6 (100 nF and 1 µF near pin 1)"]]
     dt.corner_notes(s, [
         "1. VEML6030 ADDR to GND: 0x10 (DS 84366 p. 9), clear of 0x2C, 0x5D and 0x14 (interface §4).",
-        "2. IM73D122 LR to GND: data on the falling clock edge, as the board's ambient microphone (DS v1.00 Table 8).",
+        "2. MP34DT06J LR to GND: data valid while the clock is low, high impedance while high (DS12698 Table 6).",
         "3. Privacy LED: the anode from FP_3V3 through 680 Ω (VF 1.70-2.20 V at 5 mA, DSE-0014128 p. 3:",
         "   about 2 mA), switched by a DMG1012T whose gate is MIC_VDD (VGS(th) ≤ 1.0 V). A red LED does not",
         "   light reliably from 1.8 V, so it needs FP_3V3, a separate switch on the board (FP_IO_EN).",

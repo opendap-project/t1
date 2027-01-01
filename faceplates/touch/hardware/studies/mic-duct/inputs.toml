@@ -1,0 +1,71 @@
+# The touch faceplate's microphone path: the acoustic duct from the front face to the MP34DT06J's sound inlet, and
+# its first resonance against the voice band. study.py models the path as a chain of rigid tubes (plane waves,
+# lossless) ending in the microphone's front chamber, the model fitted to ST AN4427 and checked against its tables
+# (tests/test_study.py). Lossless: the gains are upper bounds; the resonance frequencies are what the fit checks.
+
+[source]
+note = "ST AN4427 Rev 2 (DocID025705, December 2016), Gasket design for optimal acoustic performance in MEMS microphones: COMSOL simulations on the MP34DT05 top-port microphone (the MP34DT06J's HCLGA 3 x 4 x 1 package), sound-hard walls, 1 Pa at the tube's mouth"
+
+# The microphone as the model sees it: its front chamber's volume and its sound inlet as a short tube, fitted to
+# AN4427 Tables 1 and 2 (study.py --fit searches the grid below and prints the best; these are its result).
+[microphone]
+front_chamber_mm3 = 0.3
+inlet_length_mm = 0.2
+inlet_radius_mm = 0.2
+fit_grid = { chamber_mm3 = [0.05, 0.1, 0.2, 0.3, 0.5, 0.8], inlet_length_mm = [0.05, 0.1, 0.2, 0.3], inlet_radius_mm = [0.125, 0.2, 0.3, 0.5] }
+
+[air]
+density_kg_m3 = 1.2
+sound_speed_m_s = 343.0
+
+# AN4427's tables: a tube over the inlet, outside end first. Table 3's stepped tubes give their radii but not every
+# section's length; where the note says where the wider part is, the split here is the reading of its text (p. 11)
+# and the tolerance is wider.
+[[calibration]]
+table = "Table 1 (p. 9): tube r 0.2, length"
+cases = [[[[0.5, 0.2]], 39900], [[[1.0, 0.2]], 29600], [[[2.0, 0.2]], 20600], [[[3.0, 0.2]], 16200], [[[4.0, 0.2]], 13400]]
+tolerance = 0.03
+
+[[calibration]]
+table = "Table 2 (p. 10): tube length 2, radius"
+cases = [[[[2.0, 0.2]], 20600], [[[2.0, 0.3]], 26900], [[[2.0, 0.4]], 31000], [[[2.0, 0.5]], 33700]]
+tolerance = 0.03
+
+[[calibration]]
+table = "Table 3 (p. 12): (a) L 4 r 0.3; (d) a doubled radius mid-tube, 1 mm assumed; (e) r 0.6 except the 1 mm at the inlet"
+cases = [[[[4.0, 0.3]], 16600], [[[1.5, 0.3], [1.0, 0.6], [1.5, 0.3]], 14600], [[[3.0, 0.6], [1.0, 0.3]], 22700]]
+tolerance = 0.06
+
+[[calibration]]
+table = "Table 3 (p. 12): (b) r 0.6 and (c) r 1.0 next to the inlet, 2 mm of the 4 assumed"
+cases = [[[[2.0, 0.3], [2.0, 0.6]], 11600], [[[2.0, 0.3], [2.0, 1.0]], 7500]]
+tolerance = 0.06
+
+[band]
+voice_top_hz = 8000         # the 16 kHz-sampled voice band's top (the criterion the path is judged by)
+report_hz = [4000, 8000]
+chosen = "(c)"               # faceplate ADR: the straight path, the microphone under the opening
+
+# The paths, outside end first: [length_mm, radius_mm]. "vary" names the segment whose length the sensitivity
+# row moves by +-vary_mm (the frame's depth, not yet fixed).
+# Heights (CASE-012 z, mm): the lens's front 12.5 and back 11.6 (product/records/envelope.toml: lens, OCA and edge
+# adhesive 0.9 over the display's front face 11.6); the frame's bore from 11.6 down to the foot pocket's ceiling 8.43
+# (case/frame/frame.toml pockets, measured on the flex export); the microphone's top 7.34 (the flex's L1 face 6.318:
+# hardware/anchor-stack.toml, seat 6.1 + 0.05 + 0.168; solder 0.025; MP34DT06J 1.00 nominal, DS12698 Table 9); the
+# gasket fills 7.34 to 8.43. Radii: the lens's hole 0.6 (case/frame/frame.toml [lens.port], 1.2 diameter), the
+# frame's bore the same (design choice, UNVERIFIED until the frame's bore is drawn), the gasket's bore 0.5. The
+# acoustic mesh under the lens is not modelled: the model is lossless, and a mesh adds resistance, which damps the
+# resonance and does not move it up.
+[[path]]
+name = "(b) mic at x -3.7, a 3.7 mm side duct to an opening at x 0"
+segments = [[0.9, 0.6], [3.17, 0.6], [3.7, 0.4], [1.09, 0.5]]
+vary = 1
+vary_mm = 0.55
+note = "lens hole, frame bore, a side duct in the frame's underside, gasket. The best of the (b) cross-sections: a wider duct or a narrower opening lowers the resonance"
+
+[[path]]
+name = "(c) mic at x 0, straight under the opening"
+segments = [[0.9, 0.6], [3.17, 0.6], [1.09, 0.5]]
+vary = 1
+vary_mm = 0.55
+note = "lens hole at (0, -42.4) (case/frame/frame.toml [lens.port]), frame bore, gasket on the microphone's top port; vary: the frame's bore +-0.55 mm"

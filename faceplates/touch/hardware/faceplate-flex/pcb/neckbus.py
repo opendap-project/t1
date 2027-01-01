@@ -9,8 +9,8 @@ westernmost line northernmost. The microphone's four lines, on top, step south i
 cross under the head's lines and FP_3V3's run on L2: MIC_1V8, past a via up into its input capacitor
 (C402, east of FP_3V3's trunk), to a via west of the trunk and on L1 into the interlock's VIN (U402 A2); PRIV_IND west
 over the interlock and the privacy LED, south west of them to a via beside its resistor (R402) and on L1 into the
-resistor's pad 2; the PDM pair straight into the microphone's lands, PDM_DATA north of the window. The head's lines run on under the staircase to a second staircase west of FP_3V3's
-trunk, where they start the head bus (headbus.py) on L2; the bus's order (LED_B, LED_R, LED_G, ALS_INT_N, the status
+resistor's pad 2; the PDM pair to its vias, from where the router takes it to the microphone (MK401, on L1 under
+the lens's port). The head's lines run on under the staircase to a second staircase west of FP_3V3's trunk, where they start the head bus (headbus.py) on L2; the bus's order (LED_B, LED_R, LED_G, ALS_INT_N, the status
 LED's pads') swaps LED_R and LED_G, so LED_R's via is east of LED_G's and its line on L2 passes north of LED_G's via
 to start west of it. Device frame (mm, x right, y up). Python 3.9 or later, standard library
 only.
@@ -34,9 +34,8 @@ CORNER = 0.3            # the westernmost line's 45-degree corner leg
 VIA_DROP = 0.15         # each microphone line steps south to its via: 0.175 + 0.1 + 0.05 from the line north of it
 VIA_DX = 0.5            # the staircase's pitch, east to west
 HEAD_TOP = 0.1          # the head's first line under the staircase's lowest via: the gap
-# the L2 runs under FP_3V3's run (its y minus these): MIC_1V8's via 0.325 mm clear of it, PDM_DATA 0.125 mm north of
-# the microphone's window
-LANES = {"MIC_1V8": 0.9, "PRIV_IND": 1.225, "PDM_DATA": 1.425}
+# the L2 runs under FP_3V3's run (its y minus these): MIC_1V8's via 0.325 mm clear of it, PRIV_IND a lane below
+LANES = {"MIC_1V8": 0.9, "PRIV_IND": 1.225}
 MIC_VIA_DX = 0.6        # MIC_1V8's L1 via west of FP_3V3's trunk: 0.25 + 0.175 + 0.175 clear
 PRIV_VIA = (1.1, 0.46)  # PRIV_IND's via west and north of R402's centre (rotation 180: PRIV_IND west), west of the
                         # privacy LED and its switch: 0.175 mm clear of the pad, 0.125 mm of FP_3V3's drop
@@ -72,12 +71,12 @@ def rows(stubs, ledk_via):
     return xs, ys
 
 
-def plan(stubs, ledk_via, band_y, trunk_x, xv0, pdm_lands, u402, r402, c402):
+def plan(stubs, ledk_via, band_y, trunk_x, xv0, u402, r402, c402):
     """Lines and vias (device frame): {"l1": [(net, w, points)], "l2": [(net, w, points)], "vias": [(net, (x, y))]}.
     stubs: {net: (x, y)} where each line's tail stub ends (MIC_1V8: its fan-out's end); ledk_via: (x, y) of the
     supplies' westernmost drop via, which the top line passes under; band_y: FP_3V3's run west along the neck;
     trunk_x: FP_3V3's trunk down to the interlock; xv0: the staircase's east via; pdm_lands: {net: (x, y)} the
-    microphone's PDM lands; u402, r402, c402: the parts' (x, y) (R402 and C402 at rotation 180 and 270). Also "starts": {net: (x, y)} where each head line's L2 lane
+    u402, r402, c402: the parts' (x, y) (R402 and C402 at rotation 180 and 270). Also "starts": {net: (x, y)} where each head line's L2 lane
     begins (headbus.plan)."""
     l1, l2, vias = [], [], []
     xs, ys = rows(stubs, ledk_via)
@@ -123,11 +122,6 @@ def plan(stubs, ledk_via, band_y, trunk_x, xv0, pdm_lands, u402, r402, c402):
     vp = (r402[0] - PRIV_VIA[0], r402[1] + PRIV_VIA[1])
     l2.append(("PRIV_IND", W, down("PRIV_IND", yp) + [(vp[0] + CORNER, yp), (vp[0], yp - CORNER), vp]))
     l1.append(("PRIV_IND", W, [vp, (vp[0] + vp[1] - p2[1], p2[1]), p2]))
-    yd = band_y - LANES["PDM_DATA"]
-    q = pdm_lands["PDM_DATA"]
-    l2.append(("PDM_DATA", W, down("PDM_DATA", yd) + [(q[0] + CORNER, yd), (q[0], yd - CORNER), q]))
-    q = pdm_lands["PDM_CLK"]
-    l2.append(("PDM_CLK", W, down("PDM_CLK", q[1]) + [q]))
     vias += [("MIC_1V8", vm), ("MIC_1V8", vn), ("GND", vz), ("PRIV_IND", vp)]
     # LED_R north over LED_G's via, to start west of it
     v, s = (hx["LED_R"], yh), (hx["LED_R start"], yh)

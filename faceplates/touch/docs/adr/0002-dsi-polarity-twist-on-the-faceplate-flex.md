@@ -26,5 +26,5 @@ Rejected:
 ## Consequences
 
 - Two vias per pair on the flex, and a short L2 segment under P within the plane's opening; the coupon K3 (spec §11) and the TDR check FFX-16 cover the pairs with the hop in them.
-- The twist keeps the pairs' own L2 to one hop each, and so the other line that meets the pairs, I2C_SCL (contact 2, east of them while every I2C device is west), does not cross under them either: it goes round the FH12-20S's east end and crosses under that connector's pin row; rule area `FFX_L2_EAST` keeps L2 tracks out from the tail to that row (spec §4.1).
+- The twist keeps the pairs' own L2 to one hop each, and so the other line that meets the pairs, I2C_SCL (contact 2, east of them while every I2C device is west), does not cross under them either: it goes round the FH12-20S's east end and crosses under that connector's pin row; rule areas `FFX_DSI_PLANE` keep L2 tracks out from under the pairs along their whole path (spec §4.1).
 - A later faceplate with more lanes reuses the same twist, one per pair, if its connector keeps the same contact order.

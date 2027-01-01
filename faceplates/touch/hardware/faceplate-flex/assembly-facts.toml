@@ -1,14 +1,14 @@
 # The flex's assembly facts (opendap.assembly-facts/v1, tools electronics/docs/specs/assembly-readiness.md §6): what
 # the parts' own documents state for the prototype assembly checks of odw pcb readiness --house --facts. Each field a
 # document was read for and does not give, or whose document was not read, is listed in `unverified`.
-# The L2 face (MK401 alone) is reflowed first and hangs in the L1 face's pass (--hanging-side B, fab-notes.toml Q7).
+# Every part sits on the L1 face and the flex takes one reflow pass (fab-notes.toml Q7): no part hangs.
 # The flex has no export facts: the other parts' bounds come from their 3D models (--model-heights).
 
 schema = "opendap.assembly-facts/v1"
 
 [[part]]
-mpns = ["IM73D122V01XTMA1"]
-source = "maker's datasheet not read here (no automated access to the maker's site); no mass in the part's library record"
+mpns = ["MP34DT06JTR"]
+source = "ST DS12698 Rev 3 gives no mass; no mass in the part's library record"
 unverified = ["mass_g"]
 no_mass_bound = "MEMS microphone: a lid over an air cavity, so its envelope at copper's density says nothing of its mass"
-note = "MK401, PG-LLGA-5-3 on the L2 face, the only part that hangs; the assembler's answer to Q7 settles its support"
+note = "MK401, HCLGA-4 on the L1 face, top port: its port faces up in the reflow and the paste keeps clear of it (its footprint's paste layer)"

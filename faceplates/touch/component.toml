@@ -7,5 +7,5 @@
 # (pcb/fab.py --boards) needs tools' odw pcb fab --consign and libs' pcbway-assembly.toml [consignment].
 
 [consumes]
-libs = "v0.3.44"
+libs = "v0.3.48"
 tools = "v0.5.85"

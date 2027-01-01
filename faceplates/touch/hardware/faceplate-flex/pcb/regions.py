@@ -10,7 +10,6 @@ import math
 
 from outline import fillet as outline_fillet, outline_vertices, polygon as outline_polygon
 
-PI_MARGIN = 0.05        # the PI behind the microphone past its courtyard: the courtyard's drawn line is 0.05 wide
 EDGE_BAND = 0.2         # router keep-out strip along the outline (edge_keepouts)
 
 
@@ -58,29 +57,14 @@ def clip(poly, box):
 
 
 def stiffeners(g, parts):
-    """FFX-26, FFX-27, FFX-36: FR-4 0.2 mm on the back of the foot and the head, flush with the outline (clipped to
-    it) so that every front part's courtyard lies inside it, open over the microphone's courtyard (the microphone is
-    on the back); PI on the front behind the microphone, over its courtyard, open over its port by a keyhole (one
-    shape, so the part's courtyard lies inside it; its slit passes between the lands). The tail's PI stiffener is the footprint's."""
-    from mic import COURTYARD, PORT
+    """FFX-26, FFX-27: FR-4 0.2 mm on the back of the foot and the head, flush with the outline (clipped to it) so
+    that every front part's courtyard lies inside it; whole under the foot, the microphone (top port, on the front)
+    included. The tail's PI stiffener is the footprint's."""
     fx0, fy0, fx1, fy1 = g["foot"]
     _, hy0, hx1, hy1 = g["head"]
     poly = outline_polygon(g)
-    mx, my = parts["MK401"][0], parts["MK401"][1]
-    cx0, cy0, cx1, cy1 = mx + COURTYARD[0], my + COURTYARD[1], mx + COURTYARD[2], my + COURTYARD[3]
-    out = []
-    for box in ((fx0, fy0, cx0, fy1), (cx1, fy0, fx1, fy1), (g["head_step_x"], hy0, hx1, hy1)):
-        out.append({"layer": "B.Stiffener.FR4", "poly": [_page(*q) for q in clip(poly, box)]})
-    g_ = PI_MARGIN
-    cx0, cy0, cx1, cy1 = cx0 - g_, cy0 - g_, cx1 + g_, cy1 + g_
-    px, py = mx + PORT[0], my + PORT[1]
-    h, s = 0.6, 0.1                                     # the port's opening (half) and the keyhole's slit (half)
-    # the slit runs west from the opening at the port's height, between the lands (pads 1-4 above it, pad 5 below),
-    # so every land keeps the PI under it (the bare flex is probed on them, FFX-35)
-    key = [(cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1), (cx0, py + s), (px - h, py + s), (px - h, py + h),
-           (px + h, py + h), (px + h, py - h), (px - h, py - h), (px - h, py - s), (cx0, py - s)]
-    out.append({"layer": "F.Stiffener.PI", "poly": [_page(*q) for q in key]})
-    return out
+    return [{"layer": "B.Stiffener.FR4", "poly": [_page(*q) for q in clip(poly, box)]}
+            for box in ((fx0, fy0, fx1, fy1), (g["head_step_x"], hy0, hx1, hy1))]
 
 
 def edge_keepouts(g, band=EDGE_BAND):

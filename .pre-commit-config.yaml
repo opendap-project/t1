@@ -261,6 +261,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/strip-nut/|case/cad/sheet\.py$|case/studies/(wall-band|side-key-link|side-buttons)/inputs\.toml$|case/export/t1-strip-nut)
+      - id: faceplate-mic-duct-study
+        # The microphone's acoustic path (FPT-024): the model against ST AN4427, results.md current with its inputs.
+        name: faceplates/touch mic-duct study (tests, results current)
+        entry: python3 -m unittest discover -s faceplates/touch/hardware/studies/mic-duct/tests
+        language: system
+        pass_filenames: false
+        files: ^faceplates/touch/hardware/studies/mic-duct/
       - id: faceplate-sleeve-hold-study
         # What holds each anchor's sleeve in the frame (ADR 0003 item 3): results.md current with its inputs.
         name: faceplates/touch sleeve-hold study (tests, results current)

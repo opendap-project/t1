@@ -1,12 +1,13 @@
 """The foot bus: the low-speed lines that reach the foot's parts from the FH12-20S's side, drawn on L2 (spec §4.1).
 The touch controller's reset and interrupt and the LCD reset leave L1 just past the tail's stubs, north-east of the
-supplies' bundle and its decoupling, and go down a column between the FH12-20S's pins 7 and 9; I2C_SCL comes down
-east of the pairs on L1 and drops past the pin row's east end (FFX-15); I2C_SDA comes down west of the pairs on L1
+supplies' bundle and its decoupling, run east under the pairs' run south of it (run_top) and go down a column
+between the FH12-20S's pins 7 and 9; I2C_SCL runs east on L1 north of the pairs' run, comes down past the pin row's
+east end and drops there (FFX-15); I2C_SDA comes down west of the pairs on L1
 and drops west of the pin row, above the bus. Under the pin row they run west as one bus with
 the LCD reset's 1.8 V side (pin 9 to the level shifter, U301): the LCD reset rises to U301's pad 3, its 1.8 V side to
-pad 4, and SDA, the touch lines and SCL go on along the foot's bottom edge, south of the microphone's coverlay window,
-to the FH12-6S. SCL rises west of the touch lines' vias to the head bus's SCL lane, which taps the FH12-6S's pin 4.
-(The microphone's PDM pair comes down the neck on L2 straight into its lands: neckbus.py.) Device frame (mm, x right,
+pad 4, and SDA, the touch lines and SCL go on along the foot's bottom edge to the
+FH12-6S. SCL rises west of the touch lines' vias to the head bus's SCL lane, which taps the FH12-6S's pin 4.
+(The microphone's PDM pair comes down the neck: neckbus.py.) Device frame (mm, x right,
 y up); layout.py turns it into route data. Python 3.9 or later, standard library only.
 
 Same floor as the head bus: 0.1 mm lines, 0.1 mm gaps, 0.35 mm from the outline (0.3 mm), 45-degree corners
@@ -39,6 +40,8 @@ STRIP = ("I2C_SCL", "TP_RST_N", "TP_INT", "I2C_SDA")
 JOG_X = {"I2C_SCL": 1.35, "TP_RST_N": 1.65, "TP_INT": 1.95, "I2C_SDA": 2.25}  # west of U301's centre: each one's
                                                                              # step to the edge
 SDA_VIA_X = 0.6         # SDA's via west of the FH12-20S's pin 1 (no net): 1.1 mm from pin 2's stub via
+SDA_JOG_Y = 2.45        # SDA's step east onto its via's x this far above the stub vias: north of the FH12-20S's
+                        # west shell tab (its top 1.9 above them), 0.35 mm clear of the tab's corner
 LCD_VIA = 0.7           # the LCD reset's via west of U301's pad 3: 0.175 + 0.15 (pad to via) + its pad's half, rounded
 
 
@@ -57,7 +60,14 @@ def tail_drops(stubs):
     }
 
 
-def plan(g, parts, stubs, j301, j302, scl_start, sda_start, bus_top, x_rise):
+# J301 east of the tail (spec §4.1): the column's lines run east south of the DSI pairs' L2 plane (FFX-15) and north of
+# the supplies' bundle before they turn down the column. Each leaves its via at 45 degrees to its own x (this far east
+# of the LCD reset's finger, west of the plane), goes down, and runs east this far below the run's top.
+RUN_X = {"LCD_RST_N": 1.1, "TP_INT": 1.3, "TP_RST_N": 1.5}
+RUN_DY = {"LCD_RST_N": 0.4, "TP_INT": 0.2, "TP_RST_N": 0.0}
+
+
+def plan(g, parts, stubs, j301, j302, scl_start, sda_start, bus_top, x_rise, run_top=None):
     """Lines and vias (device frame): {"l1": [(net, points)], "l2": [(net, points)], "vias": [(net, (x, y))]}.
     stubs: {net: (x, y)} the tail stubs' ends; j301: {"x": {pin: x}, "pad_y": its pads' centre y, "via_y": the
     supplies' stub vias' y}; j302: {"x": {net: x}, "stub_y": where its stubs end}; scl_start, sda_start: (x, y)
@@ -83,7 +93,14 @@ def plan(g, parts, stubs, j301, j302, scl_start, sda_start, bus_top, x_rise):
         vx, vy = a[-1]
         vias.append((net, (vx, vy)))
         x = j301["x"][7] + COLUMN + PITCH * k
-        pts = [(vx, vy), (x, vy - (x - vx)), (x, lane[net] + c), (x - c, lane[net])]
+        if run_top is None:
+            pts = [(vx, vy), (x, vy - (x - vx)), (x, lane[net] + c), (x - c, lane[net])]
+        else:
+            xv, ry = stubs["LCD_RST_N"][0] + RUN_X[net], run_top - RUN_DY[net]
+            if vy - (xv - vx) < ry + c:
+                raise ValueError("%s: its via is too far south for the run east" % net)
+            pts = [(vx, vy), (xv, vy - (xv - vx)), (xv, ry + c), (xv + c, ry), (x - c, ry), (x, ry - c),
+                   (x, lane[net] + c), (x - c, lane[net])]
         if net == "LCD_RST_N":                              # to a via west of U301's pad 3, on L1 up into the pad
             v = (pad3[0] - LCD_VIA, lane[net] + c)
             pts += [(v[0] + c, lane[net]), v]
@@ -114,7 +131,11 @@ def plan(g, parts, stubs, j301, j302, scl_start, sda_start, bus_top, x_rise):
     # pin 3, whose stub via also takes the head bus's SDA branch (headbus.py)
     sx, sy = sda_start
     v = (j301["x"][1] - SDA_VIA_X, lane["I2C_SDA"])
-    l1.append(("I2C_SDA", [(sx, sy), (sx, v[1] + (sx - v[0])), v]))
+    if sx > v[0]:                                       # J301 west of the tail: south-west to the via
+        l1.append(("I2C_SDA", [(sx, sy), (sx, v[1] + (sx - v[0])), v]))
+    else:                                               # east of it: over to the via's x above J301's west shell tab
+        yj = j301["via_y"] + SDA_JOG_Y
+        l1.append(("I2C_SDA", [(sx, sy), (sx, yj + (v[0] - sx)), (v[0], yj), v]))
     k = lane["TP_INT"] - jog["TP_INT"] + PITCH * 2 ** 0.5
     x3 = j302["x"]["I2C_SDA"]
     l2.append(("I2C_SDA", [v, (jog["I2C_SDA"], v[1]), (jog["I2C_SDA"], jog["I2C_SDA"] + k),

@@ -1105,199 +1105,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "infineon:IM73D122V01XTMA1"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "MK"
-			(at -7.62 16.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "IM73D122V01XTMA1"
-			(at -7.62 -17.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "infineon:Infineon_PG-LLGA-5-3_3x4mm_P0.7mm_BottomPort"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-im73d122-datasheet-en.pdf"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Digital PDM MEMS microphone, bottom port, 73 dB(A) SNR, -26 dBFS, 122 dBSPL AOP, 1.62-3.6 V, PG-LLGA-5-3 (4 x 3 x 1.2 mm)"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Infineon"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "IM73D122V01XTMA1"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "microphone MEMS PDM digital bottom port XENSIV IM73D122 LGA"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Infineon_PG-LLGA-5-3_3x4mm_P0.7mm_BottomPort*"
-			(at 0 0 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "IM73D122V01XTMA1_1_1"
-			(rectangle
-				(start -7.62 12.7)
-				(end 7.62 -12.7)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(pin input line
-				(at -10.16 0 0)
-				(length 2.54)
-				(name "CLOCK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "LR"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 0 180)
-				(length 2.54)
-				(name "DATA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 15.24 270)
-				(length 2.54)
-				(name "VDD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 -15.24 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "power:GND"
 		(power global)
 		(pin_numbers
@@ -1657,6 +1464,199 @@
 					)
 				)
 				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "stmicroelectronics:MP34DT06JTR"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "MK"
+			(at -7.62 16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MP34DT06JTR"
+			(at -7.62 -17.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "stmicroelectronics:ST_HCLGA-4_3x4mm_TopPort"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Digital PDM MEMS microphone, top port, 64 dB(A) SNR, -26 dBFS, 122.5 dBSPL AOP, 1.6-3.6 V, HCLGA-4 (3 x 4 x 1 mm)"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MP34DT06JTR"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "microphone MEMS PDM digital top port MP34DT06J HCLGA"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "ST_HCLGA-4_3x4mm_TopPort*"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MP34DT06JTR_1_1"
+			(rectangle
+				(start -7.62 12.7)
+				(end 7.62 -12.7)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "CLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "LR"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "DOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 15.24 270)
+				(length 2.54)
+				(name "Vdd"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2281,19 +2281,19 @@
 )
 (rectangle (start 214.63 35.56) (end 381 90.17) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ca0071b7-a1c3-5290-be48-73637a1de9b9"))
 (text "Microphone interlock: MIC_VDD only with FP_3V3 (TPS22916C, BOM line 50)" (exclude_from_sim no) (at 215.9 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "b99b6c50-2228-5332-9381-a108fc3e3272"))
-(symbol (lib_id "infineon:IM73D122V01XTMA1") (at 46.99 133.35 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "44563730-94cf-5c38-89b5-ea7bed5fbb8d")
+(symbol (lib_id "stmicroelectronics:MP34DT06JTR") (at 46.99 133.35 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "44563730-94cf-5c38-89b5-ea7bed5fbb8d")
   (property "Reference" "MK401" (at 48.26 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Value" "IM73D122V01XTMA1" (at 48.26 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "infineon:Infineon_PG-LLGA-5-3_3x4mm_P0.7mm_BottomPort" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-im73d122-datasheet-en.pdf" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Description" "Digital PDM MEMS microphone, bottom port, 73 dB(A) SNR, -26 dBFS, 122 dBSPL AOP, 1.62-3.6 V, PG-LLGA-5-3 (4 x 3 x 1.2 mm)" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "Manufacturer" "Infineon" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
-  (property "MPN" "IM73D122V01XTMA1" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "MP34DT06JTR" (at 48.26 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "stmicroelectronics:ST_HCLGA-4_3x4mm_TopPort" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.st.com/resource/en/datasheet/mp34dt06j.pdf" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Digital PDM MEMS microphone, top port, 64 dB(A) SNR, -26 dBFS, 122.5 dBSPL AOP, 1.6-3.6 V, HCLGA-4 (3 x 4 x 1 mm)" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "STMicroelectronics" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "MP34DT06JTR" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.ffx-front" (at 46.99 133.35 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "3" (uuid "b220e9a7-7148-5a92-8d96-c7c676621604"))
+  (pin "2" (uuid "dfbf6146-6243-51da-a400-3e088a2c4caf"))
   (pin "4" (uuid "e823ce36-9af6-51cf-9f44-f18eef649261"))
   (pin "1" (uuid "2495866f-41ae-5d6d-a35c-cfb8ac60067c"))
-  (pin "2" (uuid "dfbf6146-6243-51da-a400-3e088a2c4caf"))
   (pin "5" (uuid "bb9fcd18-4069-5c98-aef1-c19fbb9c2935"))
   (instances (project "faceplate-flex" (path "/e06b09b7-cd3c-5d16-888e-41085e401d19/0315358c-a643-5758-8170-94c2b5a8971f" (reference "MK401") (unit 1))))
 )
@@ -2384,8 +2384,8 @@
   (pin "1" (uuid "53aa8589-5651-5472-9077-ed37b8f28b49"))
   (instances (project "faceplate-flex" (path "/e06b09b7-cd3c-5d16-888e-41085e401d19/0315358c-a643-5758-8170-94c2b5a8971f" (reference "#PWR0047") (unit 1))))
 )
-(rectangle (start 22.86 105.41) (end 110.49 160.02) (stroke (width 0) (type dash)) (fill (type none)) (uuid "d99617c6-0fb8-5451-b48f-cdb59f93eca0"))
-(text "Microphone (IM73D122, BOM line 34)" (exclude_from_sim no) (at 24.13 104.14 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "185a353e-b006-5b89-aec6-e21c267058d9"))
+(rectangle (start 22.86 105.41) (end 110.49 160.02) (stroke (width 0) (type dash)) (fill (type none)) (uuid "53a38b0b-d9d3-5171-a35f-4b35be8da6dc"))
+(text "Microphone (MP34DT06J, top port)" (exclude_from_sim no) (at 24.13 104.14 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "2105da78-2dc0-536b-8350-6231a655bc24"))
 (symbol (lib_id "Device:R") (at 138.43 118.11 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "57034851-419c-5475-9661-5ee4752a057c")
   (property "Reference" "R401" (at 139.7 116.84 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "680" (at 139.7 119.38 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -2481,11 +2481,11 @@
 (wire (pts (xy 151.13 121.92) (xy 151.13 124.46)) (stroke (width 0) (type default)) (uuid "f9ad0d38-d20b-5fe4-8fc8-2a4638009eeb"))
 (rectangle (start 115.57 105.41) (end 270.51 160.02) (stroke (width 0) (type dash)) (fill (type none)) (uuid "00fce80e-660c-556a-9b2f-08e1b579a32d"))
 (text "Privacy LED: lit only with microphone power (BRD-027, BOM line 80)" (exclude_from_sim no) (at 116.84 104.14 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "de6c2c4d-e101-5567-9d5b-28acef70e0d9"))
-(text_box "Notes\n1. VEML6030 ADDR to GND: 0x10 (DS 84366 p. 9), clear of 0x2C, 0x5D and 0x14 (interface §4).\n2. IM73D122 LR to GND: data on the falling clock edge, as the board's ambient microphone (DS v1.00 Table 8).\n3. Privacy LED: the anode from FP_3V3 through 680 Ω (VF 1.70-2.20 V at 5 mA, DSE-0014128 p. 3:\n   about 2 mA), switched by a DMG1012T whose gate is MIC_VDD (VGS(th) ≤ 1.0 V). A red LED does not\n   light reliably from 1.8 V, so it needs FP_3V3, a separate switch on the board (FP_IO_EN).\n4. Interlock (BRD-027): the microphone's VDD, MIC_VDD, comes through a TPS22916C whose ON is FP_3V3\n   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1). The microphone has power only while\n   MIC_1V8 and FP_3V3 are both on, never with the LED's supply off (an open LED is not covered).\n   Its QOD empties MIC_VDD at switch-off." (exclude_from_sim no) (at 275.59 224.79 0) (size 129.54 24.13) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8dec73bc-0316-59d0-8fe1-db05e6952f1e"))
-(text "Interface" (exclude_from_sim no) (at 22.86 251.46 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "a1360124-8713-5e35-8beb-995995db1079"))
-(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 38.1 22.86 57.15) (row_heights 5.08 5.08 5.08 5.08 7.62) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 252.73 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "678d2f98-f0ef-54ef-a825-0697a9722602")) (table_cell "Direction" (exclude_from_sim no) (at 60.96 252.73 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "5f2149d0-c8a3-5df4-b829-54229f9efb97")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 83.82 252.73 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "530264fa-e2de-56bb-b71b-e84bd2c534e6")) (table_cell "I2C_SCL, I2C_SDA, ALS_INT_N" (exclude_from_sim no) (at 22.86 257.81 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "1a29351c-9c28-52d2-9a1d-e806e96f61e9")) (table_cell "Mixed" (exclude_from_sim no) (at 60.96 257.81 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "6cdb86ef-423e-54f3-ad42-02b175c1aff7")) (table_cell "VEML6030 at 0x10 (ADDR low, DS 84366 p. 9)" (exclude_from_sim no) (at 83.82 257.81 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "394b1319-2324-550b-8474-a2ad2e7a6747")) (table_cell "LED_R, LED_G, LED_B" (exclude_from_sim no) (at 22.86 262.89 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c9f2f004-d687-5fa4-bdf3-85a9a3478e62")) (table_cell "Input" (exclude_from_sim no) (at 60.96 262.89 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "572574ea-02d1-51d1-be30-931e4bda1efd")) (table_cell "19-337 anodes; cathodes to GND" (exclude_from_sim no) (at 83.82 262.89 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0e207cc4-2fa4-5143-a7c1-baa7b7a043ea")) (table_cell "PDM_CLK, PDM_DATA" (exclude_from_sim no) (at 22.86 267.97 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "25cff3ee-6052-5e5d-a7a9-d7fabffce74c")) (table_cell "Mixed" (exclude_from_sim no) (at 60.96 267.97 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "1cabf22b-a039-5dab-9bfc-e5f7fcc45150")) (table_cell "IM73D122, LR low: data on the falling edge" (exclude_from_sim no) (at 83.82 267.97 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c4609358-2c06-5b26-96d6-a31ede1a6f9d")) (table_cell "PRIV_IND" (exclude_from_sim no) (at 22.86 273.05 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "769492f6-879e-54cf-a9ab-8638e682c7ec")) (table_cell "Output" (exclude_from_sim no) (at 60.96 273.05 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "568a7547-f621-5425-90f4-5fba22220d43")) (table_cell "Tied to the indicator's supply (FP_3V3) through 1 kΩ: an indicator is fitted" (exclude_from_sim no) (at 83.82 273.05 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0916dc69-6741-53af-8568-fa014d966918"))))
-(text "Rails" (exclude_from_sim no) (at 148.59 251.46 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "6c1efc37-b486-5028-aae5-3670d5021774"))
-(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 35.56 55.88) (row_heights 5.08 5.08 7.62 7.62) (cells (table_cell "Rail" (exclude_from_sim no) (at 148.59 252.73 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "ac2eec34-38ef-5838-b671-37dfa59bbcb8")) (table_cell "Capacitors" (exclude_from_sim no) (at 176.53 252.73 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "18361d16-34ba-5c21-a890-70def037694b")) (table_cell "Requirement and source" (exclude_from_sim no) (at 212.09 252.73 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1f806f34-8e3c-5809-a62f-ee1a013fdbf8")) (table_cell "FP_3V3" (exclude_from_sim no) (at 148.59 257.81 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8dfe7e45-aead-512f-980b-8938a5073f97")) (table_cell "100 nF at the VEML6030" (exclude_from_sim no) (at 176.53 257.81 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ddb20f22-6072-5928-a5ea-c7e7fb85b7d9")) (table_cell "DS 84366 p. 9 (one 100 nF at VDD)" (exclude_from_sim no) (at 212.09 257.81 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ebd612ba-e341-5350-bc72-081f70730cd6")) (table_cell "MIC_1V8" (exclude_from_sim no) (at 148.59 262.89 0) (size 27.94 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "827cac6c-a764-5777-aa83-9600f9b55f92")) (table_cell "1 µF at the TPS22916C VIN" (exclude_from_sim no) (at 176.53 262.89 0) (size 35.56 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ae349ee9-e17e-5603-9e3d-6884d5150865")) (table_cell "SLVSDO5F §10 (CIN 1 µF); interface §2.2: ≤ 4.7 µF in all" (exclude_from_sim no) (at 212.09 262.89 0) (size 55.88 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c4ca6261-e662-549e-ba30-fa1c97f3dc0e")) (table_cell "MIC_VDD" (exclude_from_sim no) (at 148.59 270.51 0) (size 27.94 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "aab7742e-94c6-57d8-b3e2-076b33587c66")) (table_cell "1 µF + 100 nF at the microphone" (exclude_from_sim no) (at 176.53 270.51 0) (size 35.56 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "84726821-68b1-504e-8cea-119107b69fc9")) (table_cell "IM73D122 DS v1.00 Table 5 note 4, §3.5" (exclude_from_sim no) (at 212.09 270.51 0) (size 55.88 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a0f2007f-e16f-574c-9d97-62b3ac9cd53b"))))
+(text_box "Notes\n1. VEML6030 ADDR to GND: 0x10 (DS 84366 p. 9), clear of 0x2C, 0x5D and 0x14 (interface §4).\n2. MP34DT06J LR to GND: data valid while the clock is low, high impedance while high (DS12698 Table 6).\n3. Privacy LED: the anode from FP_3V3 through 680 Ω (VF 1.70-2.20 V at 5 mA, DSE-0014128 p. 3:\n   about 2 mA), switched by a DMG1012T whose gate is MIC_VDD (VGS(th) ≤ 1.0 V). A red LED does not\n   light reliably from 1.8 V, so it needs FP_3V3, a separate switch on the board (FP_IO_EN).\n4. Interlock (BRD-027): the microphone's VDD, MIC_VDD, comes through a TPS22916C whose ON is FP_3V3\n   (VIH 1 to 5.5 V whatever VIN is, SLVSDO5F §6.3, §8.3.1). The microphone has power only while\n   MIC_1V8 and FP_3V3 are both on, never with the LED's supply off (an open LED is not covered).\n   Its QOD empties MIC_VDD at switch-off." (exclude_from_sim no) (at 275.59 224.79 0) (size 129.54 24.13) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8dec73bc-0316-59d0-8fe1-db05e6952f1e"))
+(text "Interface" (exclude_from_sim no) (at 22.86 248.92 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "ce0eb227-a2c3-5c43-8e78-eb964b52633d"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 38.1 22.86 57.15) (row_heights 5.08 5.08 5.08 7.62 7.62) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 250.19 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "678d2f98-f0ef-54ef-a825-0697a9722602")) (table_cell "Direction" (exclude_from_sim no) (at 60.96 250.19 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "5f2149d0-c8a3-5df4-b829-54229f9efb97")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 83.82 250.19 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "530264fa-e2de-56bb-b71b-e84bd2c534e6")) (table_cell "I2C_SCL, I2C_SDA, ALS_INT_N" (exclude_from_sim no) (at 22.86 255.27 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "1a29351c-9c28-52d2-9a1d-e806e96f61e9")) (table_cell "Mixed" (exclude_from_sim no) (at 60.96 255.27 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "6cdb86ef-423e-54f3-ad42-02b175c1aff7")) (table_cell "VEML6030 at 0x10 (ADDR low, DS 84366 p. 9)" (exclude_from_sim no) (at 83.82 255.27 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "394b1319-2324-550b-8474-a2ad2e7a6747")) (table_cell "LED_R, LED_G, LED_B" (exclude_from_sim no) (at 22.86 260.35 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c9f2f004-d687-5fa4-bdf3-85a9a3478e62")) (table_cell "Input" (exclude_from_sim no) (at 60.96 260.35 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "572574ea-02d1-51d1-be30-931e4bda1efd")) (table_cell "19-337 anodes; cathodes to GND" (exclude_from_sim no) (at 83.82 260.35 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0e207cc4-2fa4-5143-a7c1-baa7b7a043ea")) (table_cell "PDM_CLK, PDM_DATA" (exclude_from_sim no) (at 22.86 265.43 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "25cff3ee-6052-5e5d-a7a9-d7fabffce74c")) (table_cell "Mixed" (exclude_from_sim no) (at 60.96 265.43 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "1cabf22b-a039-5dab-9bfc-e5f7fcc45150")) (table_cell "MP34DT06J, LR low: data valid while the clock is low" (exclude_from_sim no) (at 83.82 265.43 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c4609358-2c06-5b26-96d6-a31ede1a6f9d")) (table_cell "PRIV_IND" (exclude_from_sim no) (at 22.86 273.05 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "769492f6-879e-54cf-a9ab-8638e682c7ec")) (table_cell "Output" (exclude_from_sim no) (at 60.96 273.05 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "568a7547-f621-5425-90f4-5fba22220d43")) (table_cell "Tied to the indicator's supply (FP_3V3) through 1 kΩ: an indicator is fitted" (exclude_from_sim no) (at 83.82 273.05 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0916dc69-6741-53af-8568-fa014d966918"))))
+(text "Rails" (exclude_from_sim no) (at 148.59 248.92 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "84c03efa-bd41-5ed8-9b71-06fc72990f0b"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 35.56 55.88) (row_heights 5.08 5.08 7.62 7.62) (cells (table_cell "Rail" (exclude_from_sim no) (at 148.59 250.19 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "ac2eec34-38ef-5838-b671-37dfa59bbcb8")) (table_cell "Capacitors" (exclude_from_sim no) (at 176.53 250.19 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "18361d16-34ba-5c21-a890-70def037694b")) (table_cell "Requirement and source" (exclude_from_sim no) (at 212.09 250.19 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "1f806f34-8e3c-5809-a62f-ee1a013fdbf8")) (table_cell "FP_3V3" (exclude_from_sim no) (at 148.59 255.27 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8dfe7e45-aead-512f-980b-8938a5073f97")) (table_cell "100 nF at the VEML6030" (exclude_from_sim no) (at 176.53 255.27 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ddb20f22-6072-5928-a5ea-c7e7fb85b7d9")) (table_cell "DS 84366 p. 9 (one 100 nF at VDD)" (exclude_from_sim no) (at 212.09 255.27 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ebd612ba-e341-5350-bc72-081f70730cd6")) (table_cell "MIC_1V8" (exclude_from_sim no) (at 148.59 260.35 0) (size 27.94 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "827cac6c-a764-5777-aa83-9600f9b55f92")) (table_cell "1 µF at the TPS22916C VIN" (exclude_from_sim no) (at 176.53 260.35 0) (size 35.56 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ae349ee9-e17e-5603-9e3d-6884d5150865")) (table_cell "SLVSDO5F §10 (CIN 1 µF); interface §2.2: ≤ 4.7 µF in all" (exclude_from_sim no) (at 212.09 260.35 0) (size 55.88 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c4ca6261-e662-549e-ba30-fa1c97f3dc0e")) (table_cell "MIC_VDD" (exclude_from_sim no) (at 148.59 267.97 0) (size 27.94 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "aab7742e-94c6-57d8-b3e2-076b33587c66")) (table_cell "1 µF + 100 nF at the microphone" (exclude_from_sim no) (at 176.53 267.97 0) (size 35.56 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "84726821-68b1-504e-8cea-119107b69fc9")) (table_cell "DS12698 Rev 3 p. 6 (100 nF and 1 µF near pin 1)" (exclude_from_sim no) (at 212.09 267.97 0) (size 55.88 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a0f2007f-e16f-574c-9d97-62b3ac9cd53b"))))
 (hierarchical_label "I2C_SCL" (shape input) (at 34.29 63.5 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "68a178fd-0ff3-53f3-94e2-15b0d7da20c1"))
 (hierarchical_label "I2C_SDA" (shape bidirectional) (at 34.29 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2b3f7654-5155-5d1b-8586-6d250188d145"))
 (hierarchical_label "ALS_INT_N" (shape bidirectional) (at 59.69 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "71837720-7946-54f0-bd28-e7aac204db31"))

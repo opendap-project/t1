@@ -31,6 +31,7 @@
   (lib (name "stmicroelectronics")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/stmicroelectronics.pretty")(options "")(descr "libs kicad/"))
   (lib (name "texas-instruments")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/texas-instruments.pretty")(options "")(descr "libs kicad/"))
   (lib (name "vishay")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/vishay.pretty")(options "")(descr "libs kicad/"))
+  (lib (name "wurth-elektronik")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/wurth-elektronik.pretty")(options "")(descr "libs kicad/"))
   (lib (name "Faceplate_Touch")(type "KiCad")(uri "${KIPRJMOD}/../lib/footprints/Faceplate_Touch.pretty")(options "")(descr "Project-only footprints, written by generator/"))
   (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/Capacitor_SMD.pretty")(options "")(descr "KiCad stock library"))
   (lib (name "Resistor_SMD")(type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/Resistor_SMD.pretty")(options "")(descr "KiCad stock library"))

@@ -20,10 +20,15 @@ PINS = {"BL_LEDK": 2, "BL_LEDA": 4, "FP_VCI": 6, "FP_1V8": 7}
 GAP = {("BL_LEDK", "BL_LEDA"): 0.2, ("BL_LEDA", "FP_VCI"): 0.2, ("FP_VCI", "FP_1V8"): 0.15}
 
 
-def plan(fan, stub_x, stub_y):
+RUN_CORNER = 0.3        # the east run's 45-degree leg into each stub's vertical
+
+
+def plan(fan, stub_x, stub_y, run_top=None):
     """fan: {net: (x, y)} the fan-out's ends on L1 (escape.tail); stub_x: {net: x} the FH12-20S stubs' x, ending at
     stub_y ({net: y}, or one y for all). Returns {"l1": [(net, points)], "l2": [(net, points)],
-    "vias": [(net, (x, y))]}."""
+    "vias": [(net, (x, y))]}. run_top: when the FH12-20S sits east of the tail (spec §4.1), the bundle turns east
+    from its 45-degree run, FP_1V8's lane at run_top and each lane one pitch further south, and drops into each stub
+    at 45 degrees."""
     k_x, k_y = fan["BL_LEDK"]
     a_x, a_y = fan["BL_LEDA"]
     # the drops, staggered so each via keeps its gap to its neighbours' lines (BL_LEDA 0.2 mm, FFX-24)
@@ -45,21 +50,40 @@ def plan(fan, stub_x, stub_y):
     if not isinstance(stub_y, dict):
         stub_y = {n: stub_y for n in NETS}
     lanes, u = {}, None
+    run_y = {}
+    if run_top is not None:
+        y = run_top
+        for i in range(len(NETS) - 1, -1, -1):
+            run_y[NETS[i]] = round(y, 6)
+            if i:
+                y -= W + GAP[(NETS[i - 1], NETS[i])]
     for i, net in enumerate(NETS):
         sx, sy = drop[net]
         ex = stub_x[net]
         hi, lo = sx + sy, ex + stub_y[net]       # the 45-degree run must start below the drop, end above the stub
+        if run_top is not None:
+            lo = -1e9                            # the run east takes it the rest of the way
         if u is None:
             u = max(lo, hi - 0.1)
         else:
             prev, gap = NETS[i - 1], GAP[(NETS[i - 1], net)]
-            u = max(lo, u + (W + gap) * math.sqrt(2) + 0.01,                 # clear of the previous lane
-                    stub_x[prev] + stub_y[prev] + (W / 2 + gap + VIA_PAD / 2) * math.sqrt(2) + 0.01)  # and its via
+            u = max(lo, u + (W + gap) * math.sqrt(2) + 0.01)                 # clear of the previous lane
+            if run_top is None:                                              # and of its via
+                u = max(u, stub_x[prev] + stub_y[prev] + (W / 2 + gap + VIA_PAD / 2) * math.sqrt(2) + 0.01)
+            elif sx - drop[prev][0] < W / 2 + gap + VIA_PAD / 2:              # and of its drop's via beside it
+                u = max(u, drop[prev][0] + drop[prev][1] + (W / 2 + gap + VIA_PAD / 2) * math.sqrt(2) + 0.01)
         if not lo - 1e-9 <= u <= hi + 1e-9:
             raise ValueError("%s: no 45-degree lane between its drop and its stub (u %.3f, %.3f..%.3f)"
                              % (net, u, lo, hi))
         u = round(u, 4)
-        lanes[net] = [(sx, sy), (sx, round(u - sx, 6)), (ex, round(u - ex, 6)), (ex, stub_y[net])]
+        if run_top is None:
+            lanes[net] = [(sx, sy), (sx, round(u - sx, 6)), (ex, round(u - ex, 6)), (ex, stub_y[net])]
+        else:
+            ry, c = run_y[net], RUN_CORNER
+            if u - ry > ex - c + 1e-9 or u - sx < ry:
+                raise ValueError("%s: its 45-degree run does not reach y %.3f west of its stub" % (net, ry))
+            lanes[net] = [(sx, sy), (sx, round(u - sx, 6)), (round(u - ry, 6), ry), (round(ex - c, 6), ry),
+                          (ex, round(ry - c, 6)), (ex, stub_y[net])]
     l2 = [(net, dedupe(lanes[net])) for net in NETS]
     vias = [(net, drop[net]) for net in NETS] + [(net, (stub_x[net], stub_y[net])) for net in NETS]
     return {"l1": l1, "l2": l2, "vias": vias}

@@ -103,6 +103,13 @@ class ExpanderTest(unittest.TestCase):
     def setUp(self):
         self.exp = pinout.expander()
 
+    def test_no_port_can_drive_the_thermal_backstop(self):
+        """Board ADR 0037 item 4: the expander reads the backstop's readback (THERM_TRIP_N, behind its own FET) as
+        an input; no port is on THERM_TRIP, so software configuring a port as an output cannot hold it low."""
+        nets = {p.get("net"): p for p in self.exp["port"]}
+        self.assertNotIn("THERM_TRIP", nets)
+        self.assertEqual(nets["THERM_TRIP_N"]["direction"], "in")
+
     def test_matches_the_pinout_table(self):
         sec = section_3()
         heading = re.search(r"### Expander lines \((\S+), (\S+) (0x[0-9a-f]+)\)", sec)

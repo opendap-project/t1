@@ -25,9 +25,9 @@ class Records(unittest.TestCase):
             self.assertRegex(r["id"], r"^blk\.[a-z0-9][a-z0-9-]*$")
 
     def test_counts(self):
-        """52 numbers, 49 in use and 3 removed, plus blk.shields (feature blocks §0, §2)."""
+        """53 numbers, 50 in use and 3 removed, plus blk.shields (feature blocks §0, §2)."""
         numbered = [r for r in self.recs if r["note"]["number"]]
-        self.assertEqual(sorted(r["note"]["number"] for r in numbered), list(range(1, 53)))
+        self.assertEqual(sorted(r["note"]["number"] for r in numbered), list(range(1, 54)))
         self.assertEqual(sum(r.get("status") == "removed" for r in numbered), 3)
         self.assertEqual([r["id"] for r in self.recs if not r["note"]["number"]], ["blk.shields"])
 

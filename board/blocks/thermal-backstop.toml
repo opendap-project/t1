@@ -1,0 +1,27 @@
+# A feature block record (opendap.block/v1). docs/reference/blocks.md is rendered from the records in this folder.
+schema = "opendap.block/v1"
+id = "blk.thermal-backstop"
+function = "Hardware thermal backstop: TLV7041 on a board NTC; above the trip it sheds charging, the HAT supply and the headphone rails"
+requirements = [{ id = "T1-086" }, { id = "T1-083" }]
+interface = "`THERM_TRIP` (high when tripped) to the BQ25798 CE through 1 kΩ (charging off); DMG1012T pull `HAT5V_EN` and `HPA_LDO_EN` low; a third gives the readback `THERM_TRIP_N` to expander P05; the software drivers reach the last two through 1 kΩ (`HAT5V_DRV_EN`, `HPA_LDO_DRV_EN`)"
+power_domain = "vcc3v3_sys, always on: 30 µA at 25 °C"
+measure = "None (30 µA)"
+absent_state = "None: always fitted (a safeguard, T1-086); the comparator without supply leaves `THERM_TRIP` pulled high, tripped"
+software = "Expander P05 as an input reading `THERM_TRIP_N` (`EXP_INT_N`); the governor reports the trip as the active limit (product ADR 0010, BRD-049)"
+sheet = "buttons/thermal-backstop.kicad_sch"
+level = "— / Q2 (T1-086)"
+
+# What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)
+[note]
+number = 53
+summary_bound_by = "T1-086, T1-083 (must); board ADR 0037"
+switch = "— (always on)"
+summary_measure = "none (30 µA)"
+variants = { "full" = "fit", "production" = "fit" }
+record = "53"
+record_order = 49
+group = "Controls and debug"
+title = "hardware thermal backstop"
+bound_by = "T1-086 and T1-083 (must); board ADR 0037; values from studies/thermal/backstop"
+holds = "Holds: any open-drain comparator on the SOT-23-5 land with the same pinout (MCP6566, UNVERIFIED). Revision: the trip from the prototype's measurements (evaluation v5-15)"
+alternates = "Microchip MCP6566T-E/OT (UNVERIFIED)"

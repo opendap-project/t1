@@ -252,6 +252,7 @@
         "MCLK48_EN",
         "MCLK_DIV_RUN",
         "HPA_RAIL_EN",
+        "HPA_LDO_DRV_EN",
         "HPA_LDO_EN",
         "HPA_SE_EN",
         "HPA_BAL_EN"
@@ -351,8 +352,11 @@
       "EXP_IO": [
         "FP_IO_EN",
         "HAT_VBUS_DISCH",
+        "HAT5V_DRV_EN",
         "HAT5V_EN",
         "USB_SRC_ON",
+        "THERM_TRIP",
+        "THERM_TRIP_N",
         "HAPTIC_EN",
         "WL_PWR_EN",
         "WL_PD_HOLD_N",
@@ -1611,6 +1615,10 @@
       },
       {
         "netclass": "ZONE_CORE",
+        "pattern": "*/HAT5V_DRV_EN"
+      },
+      {
+        "netclass": "ZONE_CORE",
         "pattern": "*/HAT5V_EN"
       },
       {
@@ -1648,6 +1656,10 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "*/HPA_BAL_EN"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "*/HPA_LDO_DRV_EN"
       },
       {
         "netclass": "ZONE_CORE",
@@ -2196,6 +2208,10 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "*/SPK_SD_MODE"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "*/THERM_TRIP_N"
       },
       {
         "netclass": "ZONE_CORE",
@@ -5876,6 +5892,10 @@
       {
         "netclass": "ZONE_POWER",
         "pattern": "*/SPK_VDD"
+      },
+      {
+        "netclass": "ZONE_POWER",
+        "pattern": "*/THERM_TRIP"
       },
       {
         "netclass": "ZONE_POWER",

@@ -112,7 +112,7 @@ def draw_core(s, variants):
             "STAT": "CHG_STAT", "INT": "CHG_INT_N", "GND": "GND"}
     grp(f, lambda: ic_group(
         s, "Charger: BQ25798, 1.5 MHz, 2S (BOM v1 lines 39, 115)", "texas-instruments", "BQ25798RQMR", pins,
-        rows=[[("R_6k04", "CHG_PROG", "GND"), ("R_10k", "CHG_CE", "GND"), ("C_4u7_0603_10V", "CHG_REGN", "GND"),
+        rows=[[("R_6k04", "CHG_PROG", "GND"), ("R_1k", "CHG_CE", "THERM_TRIP"), ("C_4u7_0603_10V", "CHG_REGN", "GND"),
                ("R_5k23", "CHG_REGN", "BAT_NTC"), ("R_30k1", "BAT_NTC", "GND"), ("R_10k", "CHG_REGN", "CHG_STAT")],
               [("C_47n_0402", "CHG_BTST1", "CHG1_SW"), ("C_47n_0402", "CHG_BTST2", "CHG2_SW"),
                ("C_47n_0402", "CHG_BATP", "GND")]],
@@ -165,7 +165,7 @@ def draw_core(s, variants):
         "3. PROG 6.04 kΩ (1.5 MHz, 2S, Table 7-1); ILIM_HIZ to REGN (input limit by IINDPM, BOM v1.11);",
         "   TS: 5.23 kΩ / 30.1 kΩ for a 103AT at 0-60 °C (§7.3.9.5.1), pack NTC type UNVERIFIED.",
         "4. VAC1, VAC2 on VBUS, ACDRV to GND (the TPS2121 selects the input); D+/D- open (BC1.2 not",
-        "   used, line 39); CE pulled low (charging by EN_CHG); QON and STAT on test pads; STAT 10 kΩ",
+        "   used, line 39); CE from THERM_TRIP through 1 kΩ: low, charging by EN_CHG, until the thermal backstop trips (ADR 0037); QON and STAT on test pads; STAT 10 kΩ",
         "   to REGN.",
     ])
 

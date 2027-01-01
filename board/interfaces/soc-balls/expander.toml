@@ -26,7 +26,7 @@ block = "blk.hat-5v"
 
 [[port]]
 port = "P02"
-net = "HAT5V_EN"
+net = "HAT5V_DRV_EN"
 alias = "HAT_SRC_ON"
 direction = "out"
 default = "low (off)"
@@ -48,9 +48,10 @@ block = "blk.haptics"
 
 [[port]]
 port = "P05"
-spare = true
-direction = "out"
-default = "low (driver)"
+net = "THERM_TRIP_N"
+direction = "in"
+default = "input"
+block = "blk.thermal-backstop"
 
 [[port]]
 port = "P06"

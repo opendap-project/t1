@@ -8,7 +8,7 @@ power_domain = "Passive (pull-ups on vcca1v8_pmu and the SARADC reference)"
 measure = "—"
 absent_state = "Released state through the pulls"
 software = "`adc_keys` node (the volume keys); `rk805-pwrkey`, `adc-keys`, `gpio-keys`; description `controls` with roles"
-sheet = "buttons.kicad_sch"
+sheet = "buttons/buttons.kicad_sch"
 level = "— / Q1"
 
 # What the catalog renders: the summary row (docs/reference/blocks.md §1) and the record (§2)

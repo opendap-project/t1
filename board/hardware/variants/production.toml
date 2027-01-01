@@ -75,4 +75,5 @@ test_points = "fit"
 "blk.maskrom" = { state = "fit" }
 "blk.debug" = { state = "fit" }
 "blk.cover-detect" = { state = "fit", note = "ADR 0020 item 7 (should): fitted" }
+"blk.thermal-backstop" = { state = "fit", note = "board ADR 0037 (T1-086, must): always fitted" }
 "blk.shields" = { state = "dnp", note = "BOM line 90: fitted only if EMC or audio measurements require" }

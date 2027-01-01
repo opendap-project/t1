@@ -1,0 +1,1664 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+(uuid "1c28b703-ab74-5e77-b0c8-cc543c32b218")
+(paper "A3")
+(title_block (title "Thermal backstop") (date "2026-10-25") (rev "A") (company "The OpenDAP Project") (comment 1 "blk.thermal-backstop") (comment 2 "TLV7041 on a board NTC: above the trip it stops charging and sheds the HAT supply and the headphone rails"))
+(lib_symbols (symbol "Comparator:TLV7041DBV"
+		(pin_names
+			(offset 0.127)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TLV7041DBV"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv7041.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single, 1.6V-6.5V, 315nA Quiescent, Open-Drain Output, Comparator, North-west pinout, SOT-23-5"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cmp collector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TLV7041DBV_0_1"
+			(polyline
+				(pts
+					(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+					(xy 2.286 -0.508)
+				)
+				(stroke
+					(width 0.127)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -7.62 90)
+				(length 3.81)
+				(name "V-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 7.62 270)
+				(length 3.81)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "TLV7041DBV_1_1"
+			(pin open_collector line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Transistor_FET:DMG1012T"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DMG1012T"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-523"
+			(at 5.08 -1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf"
+			(at 5.08 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "20V Vds, 0.63 Id, N-Channel MOSFET with ESD protection, SOT-523"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "N-Channel MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?523*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "DMG1012T_0_1"
+			(polyline
+				(pts
+					(xy 2.54 -3.81) (xy -2.286 -3.81) (xy -2.286 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "DMG1012T_1_1"
+			(circle
+				(center -2.286 0)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 -4.318) (xy -0.889 -4.191) (xy -0.889 -3.429) (xy -0.762 -3.302)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.889 -3.81) (xy -0.254 -4.191) (xy -0.254 -3.429) (xy -0.889 -3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.143 -3.81) (xy 0.508 -3.429) (xy 0.508 -4.191) (xy 1.143 -3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -3.302) (xy 1.143 -3.429) (xy 1.143 -4.191) (xy 1.016 -4.318)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 -3.81)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "opendap-generic:Thermistor_NTC"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "RT"
+			(at 3.048 1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Thermistor_NTC"
+			(at 3.048 -1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NTC thermistor; reference prefix RT (KLC S6.1), pins on the grid, none hidden"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "thermistor NTC resistor temperature sensor"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Thermistor_NTC_0_1"
+			(rectangle
+				(start -1.016 2.54)
+				(end 1.016 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -2.286)
+					(xy -1.778 -2.286)
+					(xy 1.778 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "-t°"
+				(at -3.302 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "Thermistor_NTC_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:VCC"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "VCC_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VCC_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Comparator:TLV7041DBV") (at 40.64 55.88 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a4d19ae9-9465-5b20-8d16-6264a8b92c40")
+  (property "Reference" "U7001" (at 48.26 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "TLV7041" (at 48.26 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:SOT-23-5" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv7041.pdf" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Comparator, open-drain, 335 nA, fault-tolerant inputs, SOT-23-5" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Texas Instruments" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "TLV7041DBVR" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Second_Source" "Microchip MCP6566T-E/OT (same KiCad pinout; datasheet UNVERIFIED)" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer_2" "Microchip" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN_2" "MCP6566T-E/OT" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 40.64 55.88 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "2" (uuid "8feb352e-595a-5cbb-a45b-e4bfa58c89db"))
+  (pin "5" (uuid "1b6bb4b1-c9f1-52e8-a2e1-db2fb106a7c4"))
+  (pin "1" (uuid "df56ba5e-ae76-540a-83c9-010f520e7f8c"))
+  (pin "3" (uuid "514d9e45-8bcc-5481-b45b-74dfa20fee76"))
+  (pin "4" (uuid "78533f24-a31a-5e76-a5c5-dd807b261b87"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "U7001") (unit 1))))
+)
+(wire (pts (xy 38.1 48.26) (xy 38.1 45.72)) (stroke (width 0) (type default)) (uuid "bfefd9ff-a3d3-5d12-ab8f-0a9dfae8fcfe"))
+(symbol (lib_id "power:VCC") (at 38.1 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fe3113d9-1950-5aeb-b843-5ebb20da3f44")
+  (property "Reference" "#PWR0918" (at 38.1 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc3v3_sys" (at 38.1 41.91 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.1 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 38.1 45.72 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "37078dc9-6081-58ee-aba2-bb6a24ba32a5"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0918") (unit 1))))
+)
+(wire (pts (xy 38.1 63.5) (xy 38.1 66.04)) (stroke (width 0) (type default)) (uuid "a0513453-9421-5413-a580-17498d1ad52d"))
+(symbol (lib_id "power:GND") (at 38.1 66.04 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "521b7d88-4b91-5d42-adec-68486cf2a3f3")
+  (property "Reference" "#PWR0919" (at 38.1 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 38.1 69.85 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 38.1 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 38.1 66.04 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "1e091929-5ae4-539f-ace6-ffa440e7fcf2"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0919") (unit 1))))
+)
+(wire (pts (xy 33.02 53.34) (xy 30.48 53.34)) (stroke (width 0) (type default)) (uuid "fc9c9d78-e083-5a89-a5b8-9d593a8c2867"))
+(wire (pts (xy 33.02 58.42) (xy 30.48 58.42)) (stroke (width 0) (type default)) (uuid "9bb152f9-727a-5dcc-ab10-c5bf84e9f88d"))
+(wire (pts (xy 48.26 55.88) (xy 50.8 55.88)) (stroke (width 0) (type default)) (uuid "3c57bca8-9b55-552c-9f60-f49b63703f0c"))
+(symbol (lib_id "Device:C") (at 71.12 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3f828e29-7317-51cd-96c5-eaf05454f71e")
+  (property "Reference" "C7001" (at 73.66 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100 nF" (at 73.66 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:C_0402_1005Metric" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71C104KA88D" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Capacitor, 100 nF, 16 V, X7R, 0402" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Murata" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "GRM155R71C104KA88D" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 71.12 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "46fccddb-c84d-588f-b2e7-48191db2786a"))
+  (pin "2" (uuid "bfa5f753-f9c8-5178-8595-7e995767db4d"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "C7001") (unit 1))))
+)
+(wire (pts (xy 71.12 44.45) (xy 71.12 41.91)) (stroke (width 0) (type default)) (uuid "37b4ad0b-bc88-5a3b-9a5d-7d2568a9319c"))
+(wire (pts (xy 71.12 52.07) (xy 71.12 54.61)) (stroke (width 0) (type default)) (uuid "e2845880-61d3-56dc-bbc8-939fa2273594"))
+(symbol (lib_id "power:GND") (at 71.12 54.61 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a692938f-9776-524d-8665-dd385e11d48e")
+  (property "Reference" "#PWR0920" (at 71.12 54.61 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 71.12 58.42 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 71.12 54.61 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 71.12 54.61 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "bcfb3a95-ca01-575d-98d2-29418e160383"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0920") (unit 1))))
+)
+(symbol (lib_id "Device:R") (at 85.09 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "048d9cc3-80c3-5af4-be22-23e0bf502112")
+  (property "Reference" "R7001" (at 86.36 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100 kΩ" (at 86.36 49.53 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_SMD:R_0201_0603Metric" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RC0201FR-07100KL" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 100 kΩ, 1 %, 1/20 W, 0201" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RC0201FR-07100KL" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 85.09 48.26 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "09a0c442-86e7-5db3-8c4b-01003c8501ea"))
+  (pin "2" (uuid "b62307d8-2143-5c48-ba87-c664681ece80"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7001") (unit 1))))
+)
+(wire (pts (xy 85.09 44.45) (xy 85.09 41.91)) (stroke (width 0) (type default)) (uuid "4c7b70df-dbfb-598b-8502-53de16010567"))
+(wire (pts (xy 71.12 41.91) (xy 85.09 41.91)) (stroke (width 0) (type default)) (uuid "7693793e-330b-57fe-9070-8f16b067f6cf"))
+(junction (at 71.12 41.91) (diameter 0) (color 0 0 0 0) (uuid "4d3da0c4-6b20-55ea-9bf7-d7faec2011be"))
+(symbol (lib_id "power:VCC") (at 71.12 41.91 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "824a254a-5bfd-5ec9-81de-d6fd2231fa58")
+  (property "Reference" "#PWR0921" (at 71.12 41.91 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc3v3_sys" (at 71.12 38.1 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 71.12 41.91 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 71.12 41.91 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "602cdf3a-b5ef-5fb8-8d2a-49911f654d19"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0921") (unit 1))))
+)
+(rectangle (start 22.86 35.56) (end 127 73.66) (stroke (width 0) (type dash)) (fill (type none)) (uuid "c1f0b2c3-d336-506f-af80-eaa2625a8063"))
+(text "Comparator: TLV7041 on vcc3v3_sys (SLVSE13J)" (exclude_from_sim no) (at 24.13 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "0a386e2a-85b4-5417-9d54-bda482de7b0f"))
+(symbol (lib_id "Device:R") (at 143.51 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9c851dc-65b7-5c17-bf95-507b65da279d")
+  (property "Reference" "R7002" (at 144.78 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "31.6 kΩ" (at 144.78 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Spec" "0.1 %" (at 144.78 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:R_0402_1005Metric" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RT0402BRD0731K6L" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 31.6 kOhm, 0.1 %, 25 ppm/K, 0402 thin film" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RT0402BRD0731K6L" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 143.51 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "4c77d28c-a7c5-55e8-8248-a1aa5562a239"))
+  (pin "2" (uuid "96e0e259-396c-503d-9990-6ffa543bca23"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7002") (unit 1))))
+)
+(wire (pts (xy 143.51 49.53) (xy 143.51 46.99)) (stroke (width 0) (type default)) (uuid "710929a5-3bf9-59d2-a070-f26563064411"))
+(symbol (lib_id "power:VCC") (at 143.51 46.99 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d45923c6-b82a-5a33-98ae-995ae50f1996")
+  (property "Reference" "#PWR0922" (at 143.51 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc3v3_sys" (at 143.51 43.18 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 143.51 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 143.51 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "2f9c7291-88b8-5ff5-8c1f-5a9cac510e5e"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0922") (unit 1))))
+)
+(symbol (lib_id "opendap-generic:Thermistor_NTC") (at 161.29 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86770ce5-65bf-5d7e-9dbf-b6210ca6d604")
+  (property "Reference" "RT7001" (at 163.83 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100 kΩ" (at 163.83 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:R_0402_1005Metric" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=NCP15WF104F03RC" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "NTC thermistor, 100 kOhm 1 %, B 4250 K (UNVERIFIED), 0402" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Murata" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "NCP15WF104F03RC" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 161.29 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "446bd7f9-e8c2-5292-ba0e-df351b092500"))
+  (pin "2" (uuid "129e5d03-9cd5-530b-9be0-aa82d99c3dfc"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "RT7001") (unit 1))))
+)
+(wire (pts (xy 161.29 48.26) (xy 161.29 46.99)) (stroke (width 0) (type default)) (uuid "fec59c4a-eaab-599c-83fc-3a83f8b884c6"))
+(wire (pts (xy 161.29 58.42) (xy 161.29 60.96)) (stroke (width 0) (type default)) (uuid "24e8561a-ef43-5fec-b865-701b8a2b5e83"))
+(symbol (lib_id "power:GND") (at 161.29 60.96 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0131437d-26e7-59f4-82bb-92318119acfa")
+  (property "Reference" "#PWR0923" (at 161.29 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 161.29 64.77 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 161.29 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 161.29 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "fabfb3ec-e4a2-5c16-b2bb-8c8f10f265e3"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0923") (unit 1))))
+)
+(symbol (lib_id "Device:R") (at 180.34 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "069ea693-2bdc-508b-b04d-7e5602f927cf")
+  (property "Reference" "R7003" (at 181.61 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "365 kΩ" (at 181.61 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Spec" "0.1 %" (at 181.61 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:R_0402_1005Metric" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RT0402BRD07365KL" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 365 kOhm, 0.1 %, 25 ppm/K, 0402 thin film" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RT0402BRD07365KL" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 180.34 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "a935f599-5f7e-5172-8a1d-84ecede9efc1"))
+  (pin "2" (uuid "4c3e0a0a-248a-5fa7-827d-4bc4d5b1ecf8"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7003") (unit 1))))
+)
+(wire (pts (xy 180.34 49.53) (xy 180.34 46.99)) (stroke (width 0) (type default)) (uuid "b5eb38d7-6643-58a0-ba42-ecfc7f66d18b"))
+(symbol (lib_id "power:VCC") (at 180.34 46.99 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "860cba3f-f66e-5b4e-a031-9960f02cf902")
+  (property "Reference" "#PWR0924" (at 180.34 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc3v3_sys" (at 180.34 43.18 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 180.34 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 180.34 46.99 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "500ba64b-7d5e-55cd-9467-6b8b381a5ae1"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0924") (unit 1))))
+)
+(symbol (lib_id "Device:R") (at 194.31 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "44655776-55ea-5030-8039-afa8c9080010")
+  (property "Reference" "R7004" (at 195.58 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "301 kΩ" (at 195.58 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Spec" "0.1 %" (at 195.58 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:R_0402_1005Metric" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RT0402BRD07301KL" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 301 kOhm, 0.1 %, 25 ppm/K, 0402 thin film" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RT0402BRD07301KL" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 194.31 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "cc983faf-513c-54c8-a3f4-17d1bbc18632"))
+  (pin "2" (uuid "0b5fea4b-30e5-595a-aa29-43e0ab83df4f"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7004") (unit 1))))
+)
+(wire (pts (xy 194.31 49.53) (xy 194.31 46.99)) (stroke (width 0) (type default)) (uuid "9ac3d25c-1418-5f36-b17f-07259c3aade8"))
+(wire (pts (xy 194.31 57.15) (xy 194.31 59.69)) (stroke (width 0) (type default)) (uuid "131b262e-92bf-5e9f-b5d0-332301042c02"))
+(symbol (lib_id "power:GND") (at 194.31 59.69 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cca27346-ccc0-500d-974b-39261797f676")
+  (property "Reference" "#PWR0925" (at 194.31 59.69 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 194.31 63.5 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 194.31 59.69 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 194.31 59.69 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "13fcd496-e983-5c68-81b6-728c25da3717"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0925") (unit 1))))
+)
+(symbol (lib_id "Device:R") (at 208.28 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "264f6704-376d-5ef9-b593-234eddb4380b")
+  (property "Reference" "R7005" (at 209.55 52.07 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "4.22 MΩ" (at 209.55 54.61 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_SMD:R_0201_0603Metric" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RC0201FR-074M22L" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 4.22 MΩ, 1 %, 1/20 W, 0201" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RC0201FR-074M22L" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 208.28 53.34 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "a352b37f-e88b-5579-84e9-2d1d8eba4d2f"))
+  (pin "2" (uuid "305cb75e-435a-5ca3-94f8-61fca14c881b"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7005") (unit 1))))
+)
+(wire (pts (xy 208.28 49.53) (xy 208.28 46.99)) (stroke (width 0) (type default)) (uuid "882a4a4d-3bbc-5c78-ba95-38de4ff88118"))
+(wire (pts (xy 194.31 46.99) (xy 208.28 46.99)) (stroke (width 0) (type default)) (uuid "0b1a4a4e-d636-50c5-88fe-ce512c8baaf9"))
+(junction (at 194.31 46.99) (diameter 0) (color 0 0 0 0) (uuid "a3b8229c-e41f-51c7-ab82-73bc51336ac1"))
+(rectangle (start 132.08 35.56) (end 295.91 74.93) (stroke (width 0) (type dash)) (fill (type none)) (uuid "2901e6c9-6c18-5390-9768-2f0b4d3196b8"))
+(text "Board NTC divider, reference and hysteresis (studies/thermal/backstop)" (exclude_from_sim no) (at 133.35 34.29 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "b2e31e13-a1ab-5c2a-af93-3fd1ed25b01a"))
+(symbol (lib_id "Transistor_FET:DMG1012T") (at 40.64 110.49 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6287fac6-b844-51a7-89aa-f46af905ffad")
+  (property "Reference" "Q7001" (at 44.45 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "DMG1012T" (at 44.45 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:SOT-523" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "N-channel MOSFET, 20 V, 0.63 A, VGS(th) <= 1.0 V, SOT-523" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Diodes Incorporated" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "DMG1012T-7" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 40.64 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "86f3d41f-90e0-5d93-ac45-b8a11ae07327"))
+  (pin "2" (uuid "d3225c57-324b-513d-ba72-53201143cd4a"))
+  (pin "3" (uuid "754962e0-5072-5784-9ea2-222d3b1cf0f2"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "Q7001") (unit 1))))
+)
+(wire (pts (xy 35.56 110.49) (xy 33.02 110.49)) (stroke (width 0) (type default)) (uuid "dab2452c-e088-5a2d-b564-91c0d6d957a8"))
+(wire (pts (xy 43.18 105.41) (xy 43.18 102.87)) (stroke (width 0) (type default)) (uuid "1f7bff5c-cb6d-5f1a-b1d5-aae3cb5173ae"))
+(wire (pts (xy 43.18 115.57) (xy 43.18 118.11)) (stroke (width 0) (type default)) (uuid "2854a36b-2450-5841-928d-970741c175f3"))
+(symbol (lib_id "power:GND") (at 43.18 118.11 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e6770570-0576-52da-a9cb-32e86dc1a5ae")
+  (property "Reference" "#PWR0926" (at 43.18 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 43.18 121.92 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 43.18 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 43.18 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "5ff560c3-ad8b-54da-a1d9-a91504b42221"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0926") (unit 1))))
+)
+(symbol (lib_id "Transistor_FET:DMG1012T") (at 71.12 110.49 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b331ff5d-6157-5430-8a24-8636e975c72e")
+  (property "Reference" "Q7002" (at 74.93 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "DMG1012T" (at 74.93 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:SOT-523" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "N-channel MOSFET, 20 V, 0.63 A, VGS(th) <= 1.0 V, SOT-523" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Diodes Incorporated" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "DMG1012T-7" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 71.12 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "69b860be-8f64-577c-928e-bbc64f7766bb"))
+  (pin "2" (uuid "24cae125-fb17-5c43-ab7c-b434d62df3c6"))
+  (pin "3" (uuid "83f2fa62-6d30-52be-8b16-8aec67135b86"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "Q7002") (unit 1))))
+)
+(wire (pts (xy 66.04 110.49) (xy 63.5 110.49)) (stroke (width 0) (type default)) (uuid "a5d26ac0-1077-505a-89cd-5786b7164db2"))
+(wire (pts (xy 73.66 105.41) (xy 73.66 102.87)) (stroke (width 0) (type default)) (uuid "b829c757-a35f-5618-bb57-2fae85f1f1d3"))
+(wire (pts (xy 73.66 115.57) (xy 73.66 118.11)) (stroke (width 0) (type default)) (uuid "37c6ff68-5ab7-5b74-9fa6-c49262f97b14"))
+(symbol (lib_id "power:GND") (at 73.66 118.11 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dc13e3d6-d6a0-5660-9496-5ff9e9c53f29")
+  (property "Reference" "#PWR0927" (at 73.66 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 73.66 121.92 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 73.66 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 73.66 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "35121e0d-0aa0-5bf9-bc81-4d994ea54e52"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0927") (unit 1))))
+)
+(symbol (lib_id "Transistor_FET:DMG1012T") (at 101.6 110.49 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1d69890f-6732-50f8-b6a2-28f986282091")
+  (property "Reference" "Q7003" (at 105.41 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "DMG1012T" (at 105.41 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "T1_Main_Board:SOT-523" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "N-channel MOSFET, 20 V, 0.63 A, VGS(th) <= 1.0 V, SOT-523" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "Diodes Incorporated" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "DMG1012T-7" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 101.6 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "f8342df5-57c5-5672-95b5-c1bd8d16dd54"))
+  (pin "2" (uuid "b582731e-76b0-58bb-aa56-9a183505059f"))
+  (pin "3" (uuid "0f56fe93-06e2-5a25-9896-d260e0e9b5e3"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "Q7003") (unit 1))))
+)
+(wire (pts (xy 96.52 110.49) (xy 93.98 110.49)) (stroke (width 0) (type default)) (uuid "a57e453e-1034-57a7-97db-072483892922"))
+(wire (pts (xy 104.14 105.41) (xy 104.14 102.87)) (stroke (width 0) (type default)) (uuid "b5083b25-7b82-569f-9b89-a46ed91b4f32"))
+(wire (pts (xy 104.14 115.57) (xy 104.14 118.11)) (stroke (width 0) (type default)) (uuid "2055a5b3-29db-5886-8d8c-2ef2eee7e2d2"))
+(symbol (lib_id "power:GND") (at 104.14 118.11 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1386d1e8-cac4-53dc-bc72-1ae7f67b2f8d")
+  (property "Reference" "#PWR0928" (at 104.14 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "GND" (at 104.14 121.92 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 104.14 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 104.14 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "8cc13aa0-f657-57b2-a013-595232a3edcc"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0928") (unit 1))))
+)
+(symbol (lib_id "Device:R") (at 132.08 97.79 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b88bc535-3850-5fb4-a27a-d539895c5591")
+  (property "Reference" "R7006" (at 133.35 96.52 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "100 kΩ" (at 133.35 99.06 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_SMD:R_0201_0603Metric" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RC0201FR-07100KL" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 100 kΩ, 1 %, 1/20 W, 0201" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RC0201FR-07100KL" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 132.08 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "df08bfc6-a1dd-521e-a7e0-fb70f523de55"))
+  (pin "2" (uuid "66cde68e-7084-5c00-a663-16968b15588f"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7006") (unit 1))))
+)
+(wire (pts (xy 132.08 93.98) (xy 132.08 91.44)) (stroke (width 0) (type default)) (uuid "a588d526-8868-5d05-a195-144fa3090f88"))
+(symbol (lib_id "power:VCC") (at 132.08 91.44 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9c5f185a-ffc0-5425-9964-353b7f7610ec")
+  (property "Reference" "#PWR0929" (at 132.08 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Value" "vcc3v3_sys" (at 132.08 87.63 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 132.08 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "" (at 132.08 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "0361920e-ab5c-56ea-a4ab-a54f50ffef0e"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "#PWR0929") (unit 1))))
+)
+(rectangle (start 22.86 85.09) (end 170.18 128.27) (stroke (width 0) (type dash)) (fill (type none)) (uuid "834c4408-b942-5d4e-b2bb-6a82ba248380"))
+(text "Load shedding and the readback: three DMG1012T (BOM v1 line 35)" (exclude_from_sim no) (at 24.13 83.82 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "87ecfc04-be28-5db2-beda-78466682a935"))
+(symbol (lib_id "Device:R") (at 180.34 111.76 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2b9efd8a-bcc9-59a4-b2bb-c6e8ca1513fe")
+  (property "Reference" "R7007" (at 181.61 110.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "1 kΩ" (at 181.61 113.03 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_SMD:R_0201_0603Metric" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RC0201FR-071KL" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 1 kΩ, 1 %, 1/20 W, 0201" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RC0201FR-071KL" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 180.34 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "e642828d-9590-5b35-9c26-50f1b7b214be"))
+  (pin "2" (uuid "6c8de55a-067d-5b47-85db-dab0dd1ef874"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7007") (unit 1))))
+)
+(wire (pts (xy 180.34 107.95) (xy 180.34 105.41)) (stroke (width 0) (type default)) (uuid "710929a5-3bf9-59d2-a070-f26563064411"))
+(symbol (lib_id "Device:R") (at 193.04 111.76 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "986db0e1-59e1-5fc5-92ed-d6b23bf80892")
+  (property "Reference" "R7008" (at 194.31 110.49 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "1 kΩ" (at 194.31 113.03 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "Resistor_SMD:R_0201_0603Metric" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Datasheet" "https://yageogroup.com/en/ProductSearch/PartNumberSearch?part=RC0201FR-071KL" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Description" "Resistor, 1 kΩ, 1 %, 1/20 W, 0201" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Manufacturer" "YAGEO" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "MPN" "RC0201FR-071KL" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Block" "blk.thermal-backstop" (at 193.04 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (pin "1" (uuid "8ed6f1f5-c897-572f-b328-0e0dff39854e"))
+  (pin "2" (uuid "82f1d445-0956-58b1-90ce-f73e74043c48"))
+  (instances (project "t1-main-board" (path "/7746052e-d7f9-59ad-ba73-bd2b74439529/afc5e553-cbff-5b60-bd19-e1f58e5228b5/d83f2c67-cb08-5b76-badc-943be9696187" (reference "R7008") (unit 1))))
+)
+(wire (pts (xy 193.04 107.95) (xy 193.04 105.41)) (stroke (width 0) (type default)) (uuid "86e7f047-1f4e-5dd8-91b3-02d05510ee74"))
+(rectangle (start 175.26 85.09) (end 327.66 133.35) (stroke (width 0) (type dash)) (fill (type none)) (uuid "2a71d956-6c44-5412-9448-484add3fca49"))
+(text "Series resistors at the software drivers: wired-AND with the FETs" (exclude_from_sim no) (at 176.53 83.82 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "213e5c98-d10a-5844-a7a7-1f4f46493bc5"))
+(text_box "Notes\n1. Function: a safeguard against thermal burns that does not rest on software (T1-086, T1-083;\n   board ADR 0037). The governor (product ADR 0010) holds the faces 4 °C under TS1; this trips above\n   it and below the faces' TS1 crossing, and sheds charging (CE), the HAT 5 V and the headphone rails.\n2. Trip: board 57.8 °C nominal, 56.9-59.1 °C over every tolerance; release 54.0 °C nominal.\n   Values from studies/thermal/backstop; the prototype sets them again (evaluation v5-15).\n3. Fails safe: no supply, or the comparator in power-on reset, leaves OUT high-Z, so the pull-up\n   trips; the inputs are fault tolerant (SLVSE13J p. 17). Absent state: none (always fitted).\n4. Software cannot override it: the drivers reach HAT5V_EN and HPA_LDO_EN through 1 kΩ (wired-AND),\n   CE has no software driver, and P05 reads THERM_TRIP_N behind its own FET.\n5. Placement: the NTC reads the board's mean temperature, >= 5 mm from the SoC, the RK809, the\n   OPA1622s and the converters' inductors; each FET beside its target." (exclude_from_sim no) (at 275.59 219.71 0) (size 129.54 29.21) (margins 1.905 1.905 1.905 1.905) (stroke (width 0) (type default)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "54c2a336-8eec-55db-938d-d51b941314ba"))
+(text "Interface" (exclude_from_sim no) (at 22.86 236.22 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "9379381d-65d8-533b-b98c-b1a9881aaced"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 38.1 22.86 57.15) (row_heights 5.08 7.62 7.62 7.62 7.62 7.62) (cells (table_cell "Net" (exclude_from_sim no) (at 22.86 237.49 0) (size 38.1 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "c29ad586-a1c5-57cc-952a-2a28359d8cb7")) (table_cell "Direction" (exclude_from_sim no) (at 60.96 237.49 0) (size 22.86 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "e849593d-274a-52d5-be8f-d19a885ea26b")) (table_cell "Absent state (block not fitted)" (exclude_from_sim no) (at 83.82 237.49 0) (size 57.15 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "b2d2b2b8-e688-5de7-9ad0-80f8da23308e")) (table_cell "HAT5V_DRV_EN, HPA_LDO_DRV_EN" (exclude_from_sim no) (at 22.86 242.57 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "4f06c064-93d3-5b3a-92a1-9d4b22dc62e4")) (table_cell "Input" (exclude_from_sim no) (at 60.96 242.57 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "bcae4336-175f-5ca6-bc9b-7c0bc340d2d8")) (table_cell "None: always fitted (T1-086); 1 kΩ to HAT5V_EN, HPA_LDO_EN (expander P02, ball 1T6)" (exclude_from_sim no) (at 83.82 242.57 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "56002ca0-66b4-5ded-b3a5-81a3a92334ad")) (table_cell "THERM_TRIP" (exclude_from_sim no) (at 22.86 250.19 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "52ea1742-d38a-589e-a912-496a19082bbd")) (table_cell "Output" (exclude_from_sim no) (at 60.96 250.19 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "7f808842-5050-5c39-b42f-c6ddf5208397")) (table_cell "None: always fitted (T1-086); high when tripped: the BQ25798 CE through 1 kΩ (charging off)" (exclude_from_sim no) (at 83.82 250.19 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "63a20f1a-0fab-5bd5-abc9-91a282f622ba")) (table_cell "THERM_TRIP_N" (exclude_from_sim no) (at 22.86 257.81 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "c4c47333-9c92-5f4a-9b5b-b93213ae5f86")) (table_cell "Output" (exclude_from_sim no) (at 60.96 257.81 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d8eff276-6836-5440-a6d1-5a99e46e6fcb")) (table_cell "None: always fitted (T1-086); low when tripped, to expander P05 (the readback, its own FET)" (exclude_from_sim no) (at 83.82 257.81 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ab3d271d-346a-5d05-a5f7-9de89803f950")) (table_cell "HAT5V_EN" (exclude_from_sim no) (at 22.86 265.43 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0ef9975d-47aa-556c-acd7-7fff28f76dd0")) (table_cell "Output" (exclude_from_sim no) (at 60.96 265.43 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "64e36603-6e54-519c-9153-29f9a41559a1")) (table_cell "None: always fitted (T1-086); low while tripped: eFuse #A and the 5.1 V buck off: no HAT 5 V" (exclude_from_sim no) (at 83.82 265.43 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "4be95898-90db-5cf9-802c-4d4745610cca")) (table_cell "HPA_LDO_EN" (exclude_from_sim no) (at 22.86 273.05 0) (size 38.1 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "138f40f3-b3e0-5469-8e2f-aef5c98f6210")) (table_cell "Output" (exclude_from_sim no) (at 60.96 273.05 0) (size 22.86 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "08a01249-a6d5-5e5a-9883-9a99e5c11019")) (table_cell "None: always fitted (T1-086); low while tripped: LT3045 x2, LT3094 x2 off: the headphone rails off" (exclude_from_sim no) (at 83.82 273.05 0) (size 57.15 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "7e3880e4-ce7d-5b8f-8197-c9ac71282bfb"))))
+(text "Rails" (exclude_from_sim no) (at 148.59 236.22 0) (effects (font (size 2.54 2.54)) (justify left bottom)) (uuid "1565d3bd-5cbc-55f3-828e-ea365644b1ec"))
+(table (column_count 3) (border (external yes) (header yes) (stroke (width 0) (type solid))) (separators (rows yes) (cols yes) (stroke (width 0) (type solid))) (column_widths 27.94 35.56 55.88) (row_heights 5.08 7.62) (cells (table_cell "Rail" (exclude_from_sim no) (at 148.59 237.49 0) (size 27.94 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "e1cf50d1-98e9-567d-a472-02ae7a452ac8")) (table_cell "Capacitors" (exclude_from_sim no) (at 176.53 237.49 0) (size 35.56 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "dc99cf51-3330-5397-9f36-dffb001330a9")) (table_cell "Requirement and source" (exclude_from_sim no) (at 212.09 237.49 0) (size 55.88 5.08) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "39c51434-5462-5321-b802-b17d66fc37ad")) (table_cell "vcc3v3_sys" (exclude_from_sim no) (at 148.59 242.57 0) (size 27.94 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "6323a344-453e-5dbc-bd6c-631499d61df9")) (table_cell "100 nF at V+ (C7001)" (exclude_from_sim no) (at 176.53 242.57 0) (size 35.56 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "12a29027-c39b-57ca-bb6f-e46277111698")) (table_cell "SLVSE13J; always on (EN from VSYS_LV, from VSYS): 30 µA at 25 °C" (exclude_from_sim no) (at 212.09 242.57 0) (size 55.88 7.62) (margins 0.9525 0.9525 0.9525 0.9525) (span 1 1) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ff96f61f-5466-5402-ad3d-eaf53a40574a"))))
+(label "TBS_REF" (at 30.48 53.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d466f1cc-8cfd-5339-a623-56654a457445"))
+(label "TBS_NTC" (at 30.48 58.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "526f2361-30da-5056-b0c5-5ee1f7df2fb8"))
+(label "THERM_TRIP" (at 50.8 55.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bddb014c-f71e-53f2-8305-ce39f9701bcb"))
+(label "THERM_TRIP" (at 85.09 52.07 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "05d1ca94-9443-552e-b8f4-d069544562da"))
+(label "TBS_NTC" (at 143.51 57.15 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e4c20b7b-5da2-5d5f-998a-f7b969cef8e8"))
+(label "TBS_NTC" (at 161.29 46.99 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b4f2aed4-af00-527e-a781-30c2e6d79cbb"))
+(label "TBS_REF" (at 180.34 57.15 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aa1720d8-60d2-5c29-a919-0a44b8461c50"))
+(label "THERM_TRIP" (at 208.28 57.15 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a5955a76-2825-5f6f-b59a-42718bdb4e4a"))
+(label "TBS_REF" (at 194.31 46.99 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "762cec3a-db29-5dc1-865a-3005f8ff2c01"))
+(label "THERM_TRIP" (at 33.02 110.49 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2b60def5-5a7a-59bf-bcb2-32f2a2f082b1"))
+(label "HAT5V_EN" (at 43.18 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ab15ac15-b8f4-517f-a908-bd40cb041fe1"))
+(label "THERM_TRIP" (at 63.5 110.49 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f677f7f4-be24-56d2-be5d-c4338d6176eb"))
+(label "HPA_LDO_EN" (at 73.66 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1fe0fec3-ac4b-5123-8868-f9c791502d53"))
+(label "THERM_TRIP" (at 93.98 110.49 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "066bc1a1-6017-530b-b951-122267ca52c3"))
+(label "THERM_TRIP_N" (at 104.14 102.87 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "231c9d11-b827-5d39-90f3-fc285b03c48d"))
+(label "THERM_TRIP_N" (at 132.08 101.6 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ab3aa4c1-af12-51e8-b09a-de1de905c0d2"))
+(label "HAT5V_EN" (at 180.34 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51aaf21b-f69e-5275-8618-fa27b7e2d53f"))
+(label "HAT5V_DRV_EN" (at 180.34 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "af0e5873-7464-5128-b06c-b6ed0b4f1882"))
+(label "HPA_LDO_EN" (at 193.04 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4ed2f610-5bd0-560e-ad3a-d5f59b3086e3"))
+(label "HPA_LDO_DRV_EN" (at 193.04 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a9f030f3-18da-5735-bfad-b1dea399fe30"))
+(bus (pts (xy 45.72 227.33) (xy 50.8 227.33)) (stroke (width 0) (type default)) (uuid "f01d1113-bc20-5532-a5ee-4fd173267def"))
+(hierarchical_label "{AUDIO_CTL}" (shape bidirectional) (at 45.72 227.33 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6ac12498-1799-5bba-9c0b-da46c83d3022"))
+(bus (pts (xy 45.72 222.25) (xy 50.8 222.25)) (stroke (width 0) (type default)) (uuid "d2fa22ad-a547-5c40-ab57-9dd304572623"))
+(hierarchical_label "{EXP_IO}" (shape bidirectional) (at 45.72 222.25 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1443c4be-c1b5-5bd2-9e98-0bc00d367c58"))
+(embedded_fonts no))

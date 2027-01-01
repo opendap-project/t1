@@ -159,7 +159,7 @@ Columns: ball; pad (the GPIO name with its reset suffix; the full mux list is in
 | 1U7 | GPIO4_C2_d | GPIO out | VCCIO7, 3.3 V, vcc3v3_sys | pull-down: oscillator tri-stated | `MCLK441_EN` | `blk.mclk` | core | NSC5083D ST, VIH ≥ 0.7 × 3.1 V = 2.17 V needs a 3.3 V ball (BOM 4.3). Series resistor footprint; ST pin rating against 3.3 V with MCLK_3V1 at 3.1 V or off is UNVERIFIED (G3) |
 | AP12 | GPIO4_C3_d | GPIO out | VCCIO7, 3.3 V, vcc3v3_sys | pull-down: oscillator tri-stated | `MCLK48_EN` | `blk.mclk` | ring, inner (microvia) | As MCLK441_EN; never both high |
 | 1U6 | GPIO4_C5_d | GPIO out | VCCIO7, 3.3 V, vcc3v3_sys | pull-down: off | `HPA_RAIL_EN` | `blk.hpa-rails` | core | TPS65131 ENP and the LMR33630C EN level shifter (3.3 V logic, power tree 5) |
-| 1T6 | GPIO4_C6_d | GPIO out | VCCIO7, 3.3 V, vcc3v3_sys | pull-down: off | `HPA_LDO_EN` | `blk.hpa-rails` | core | LT3045 x2, LT3094 x2 EN/UV, ≥ 10 ms after HPA_RAIL_EN |
+| 1T6 | GPIO4_C6_d | GPIO out | VCCIO7, 3.3 V, vcc3v3_sys | pull-down: off | `HPA_LDO_DRV_EN` | `blk.hpa-rails` | core | LT3045 x2, LT3094 x2 EN/UV (`HPA_LDO_EN`) through 1 kΩ, so the thermal backstop can hold them off (board ADR 0037), ≥ 10 ms after HPA_RAIL_EN |
 
 ### Radio, NFC, sensors, key holder
 
@@ -331,10 +331,10 @@ VCCI on vcca1v8_pmu, VCCP on vcc3v3_sys (BOM line 93); every port is an input af
 |---|---|---|---|---|---|
 | P00 | `FP_IO_EN` | out | low (off) | `blk.fp-connector` | Power tree §5: ON of the FP_3V3 TPS22950 and of the FP_1V8 and FP_VCI TPS22945; off in suspend by default, held on for a faceplate that must wake the T1 |
 | P01 | `HAT_VBUS_DISCH` | out | low (off) | `blk.hat-5v` | Gate of the HAT `VBUS` discharge FET, driven after the source turns off (power tree §5) |
-| P02 | `HAT5V_EN` (= `HAT_SRC_ON`) | out | low (off) | `blk.hat-5v` | Power tree §5; the HAT `VBUS` source enable, driven as the TCPM `vbus-supply` of the HAT port; also forces TPS2121 OV2 |
+| P02 | `HAT5V_DRV_EN` (= `HAT_SRC_ON`) | out | low (off) | `blk.hat-5v` | Power tree §5; through 1 kΩ to `HAT5V_EN`, which the thermal backstop can hold low (board ADR 0037); the HAT `VBUS` source enable, driven as the TCPM `vbus-supply` of the HAT port; also forces TPS2121 OV2 |
 | P03 | `USB_SRC_ON` | out | low (off) | `blk.usb-vbus-out` | Power tree §5; also forces TPS2121 OV1 |
 | P04 | `HAPTIC_EN` | out | low (off) | `blk.haptics` | G20, BOM line 93 |
-| P05 | — (spare) | out | low (driver) | — | No-connect, set as an output low by the driver |
+| P05 | `THERM_TRIP_N` | in | input | `blk.thermal-backstop` | Low while the hardware thermal backstop has tripped (board ADR 0037), from its own DMG1012T so the port never reaches `THERM_TRIP`; a change raises `EXP_INT_N` |
 | P06 | `WL_PWR_EN` | out | low (radio off) | `blk.radio` | Radio 3.3 V load switch and, through it, AVDD18; holds through suspend when item tracking is on |
 | P07 | `WL_PD_HOLD_N` | out | low (power-down) | `blk.radio` | Radio PDn through an SN74AXC1T45 (A = expander 3.3 V, B = `vcc1v8_wl`, DIR high), so PDn holds through suspend; with the radio rail off the B port is unpowered and Ioff protects it (SCES882E) |
 | P10 | `HP_DET_SE` | in | jack switch pull-up | `blk.jack-se` | BRD-052; interrupt latency in milliseconds is enough |

@@ -60,6 +60,7 @@ One record per feature block of the T1 main board, rendered from the block recor
 | 50 | `blk.cover-detect` | Back-cover detect input: board-edge pad, pull-up, TPD1E10B06 | ADR 0020 item 7 (should; no requirement ID; T1-086 met without it) | — (passive input) | none (µA) | fit | fit |
 | 51 | `blk.hp-out-se` | 3.5 mm output module: parent of `blk.hpa-se` and `blk.jack-se`, fitted or left off whole | BRD-011, BRD-052 (must) | `HPA_SE_EN` | as children (links #7, #8) | fit | fit |
 | 52 | `blk.hp-out-bal` | 4.4 mm output module: parent of `blk.hpa-bal` and `blk.jack-bal`, fitted or left off whole | BRD-011, BRD-024, BRD-052 (must) | `HPA_BAL_EN` | as children (links #9, #10) | fit | fit |
+| 53 | `blk.thermal-backstop` | Hardware thermal backstop: TLV7041 on a board NTC; above the trip it sheds charging, the HAT supply and the headphone rails | T1-086, T1-083 (must); board ADR 0037 | — (always on) | none (30 µA) | fit | fit |
 | — | `blk.shields` | Shield-can frames (DNP footprints): two etched two-piece cans (SoC and LPDDR4X, radio module) | BOM line 90, PCB-T-06, PCB-EMC-03 | — | — | dnp | dnp |
 
 ## 2. Records
@@ -142,7 +143,7 @@ One record per feature block of the T1 main board, rendered from the block recor
 | Field | Content |
 |---|---|
 | Bound by | BRD-008, BRD-019 (must): every enable it holds defaults off with the SoC unconfigured |
-| Interface | I2C2 at 0x21, INT (`EXP_INT_N`, PMUIO0), VCCI (1.8 V), VCCP (vcc3v3_sys); 16 port lines. Port map (pinout v1 §3): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH`, P02 `HAT5V_EN`, P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 spare (no-connect, driven low), P06 `WL_PWR_EN`, P07 `WL_PD_HOLD_N`; P10–P11 jack detects, P12 `FP_DET_N`, P13–P14 faceplate GPIO, P15–P17 eFuse faults (#A, #D, #C) |
+| Interface | I2C2 at 0x21, INT (`EXP_INT_N`, PMUIO0), VCCI (1.8 V), VCCP (vcc3v3_sys); 16 port lines. Port map (pinout v1 §3): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH`, P02 `HAT5V_DRV_EN` (1 kΩ to `HAT5V_EN`), P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 `THERM_TRIP_N` (the thermal backstop's readback, an input; board ADR 0037), P06 `WL_PWR_EN`, P07 `WL_PD_HOLD_N`; P10–P11 jack detects, P12 `FP_DET_N`, P13–P14 faceplate GPIO, P15–P17 eFuse faults (#A, #D, #C) |
 | Power domain | Always on: VCCI on vcca1v8_pmu (line 93), VCCP on vcc3v3_sys. Outputs hold through suspend |
 | Measure | None needed |
 | Absent state | Not applicable (never omitted). Every output it drives has a board pull-down to its off state, since the TCA6416A ports power up as inputs |
@@ -730,3 +731,17 @@ Not in use: the T1 has no NFC reader in any model (maintainer decision, reason: 
 | Alternates | None |
 | Software | `cover_detect` node (the `gpio-keys` switch); `gpio-keys` (a switch event); Blackbird OS powers down in order (ADR 0017 item 3 sequence with no adapter) when the cover lifts |
 | Level | — / Q2 (PCB-L-10) |
+
+#### 53. `blk.thermal-backstop`: hardware thermal backstop
+
+| Field | Content |
+|---|---|
+| Bound by | T1-086 and T1-083 (must); board ADR 0037; values from studies/thermal/backstop |
+| Interface | `THERM_TRIP` (high when tripped) to the BQ25798 CE through 1 kΩ (charging off); DMG1012T pull `HAT5V_EN` and `HPA_LDO_EN` low; a third gives the readback `THERM_TRIP_N` to expander P05; the software drivers reach the last two through 1 kΩ (`HAT5V_DRV_EN`, `HPA_LDO_DRV_EN`) |
+| Power domain | vcc3v3_sys, always on: 30 µA at 25 °C |
+| Measure | None (30 µA) |
+| Absent state | None: always fitted (a safeguard, T1-086); the comparator without supply leaves `THERM_TRIP` pulled high, tripped |
+| Holds / revision | Holds: any open-drain comparator on the SOT-23-5 land with the same pinout (MCP6566, UNVERIFIED). Revision: the trip from the prototype's measurements (evaluation v5-15) |
+| Alternates | Microchip MCP6566T-E/OT (UNVERIFIED) |
+| Software | Expander P05 as an input reading `THERM_TRIP_N` (`EXP_INT_N`); the governor reports the trip as the active limit (product ADR 0010, BRD-049) |
+| Level | — / Q2 (T1-086) |

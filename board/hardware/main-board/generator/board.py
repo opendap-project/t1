@@ -67,7 +67,7 @@ def bus_aliases():
             "I2C2": ["I2C2_SCL", "I2C2_SDA"],
             "AUDIO_I2S": ["I2S_BCLK", "I2S_LRCK", "I2S_SDO0", "DSD_L", "DSD_R"],
             "AUDIO_CTL": ["DAC_I2C_SCL", "DAC_I2C_SDA", "DAC_RST_N", "DAC_INT_N", "DAC_VP_EN", "DAC_DIG_EN",
-                          "AUDIO_LN_EN", "MCLK441_EN", "MCLK48_EN", "MCLK_DIV_RUN", "HPA_RAIL_EN", "HPA_LDO_EN",
+                          "AUDIO_LN_EN", "MCLK441_EN", "MCLK48_EN", "MCLK_DIV_RUN", "HPA_RAIL_EN", "HPA_LDO_DRV_EN", "HPA_LDO_EN",
                           "HPA_SE_EN", "HPA_BAL_EN"],
             "HP_SE": ["HPSE_L", "HPSE_R", "HPSE_REF_L", "HPSE_REF_R"],
             "DAC_L_OUT": ["DACL_AOUT_P", "DACL_AOUT_N"],
@@ -84,7 +84,7 @@ def bus_aliases():
             + ["FP_I2C_SCL", "FP_I2C_SDA", "FP_SPI_SCLK", "FP_SPI_MOSI", "FP_SPI_MISO", "FP_SPI_CS_N", "FP_DBI_DC",
                "FP_TP_INT", "FP_TP_RST_N", "FP_LCD_RST_N", "FP_LCD_TE", "FP_HID_INT_N", "FP_ALS_INT_N", "BL_PWM",
                "MIC_EN", "PDM_CLK0", "PDM_DATA0"],
-            "EXP_IO": ["FP_IO_EN", "HAT_VBUS_DISCH", "HAT5V_EN", "USB_SRC_ON", "HAPTIC_EN", "WL_PWR_EN",
+            "EXP_IO": ["FP_IO_EN", "HAT_VBUS_DISCH", "HAT5V_DRV_EN", "HAT5V_EN", "USB_SRC_ON", "THERM_TRIP", "THERM_TRIP_N", "HAPTIC_EN", "WL_PWR_EN",
                        "WL_PD_HOLD_N", "HP_DET_SE", "HP_DET_BAL", "FP_DET_N", "FP_GPIO0", "FP_PRIV_IND_RB", "FP_PRIV_IND",
                        "EFUSE_HAT5V_FLT_N", "EFUSE_5V_FLT_N", "EFUSE_VBUS_FLT_N"],
             "SDMMC0": ["SD_CLK", "SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DET_N"],
@@ -192,6 +192,7 @@ def build(proj, api):
     import blocks_charger
     import blocks_faceplate
     import blocks_instr
+    import blocks_thermal
     import blocks_io
     import blocks_mem
     import blocks_power
@@ -231,6 +232,7 @@ def build(proj, api):
     hap, tpm, tag, rp = blocks_should.sheets(proj)
     btn = blocks_io.sheets_buttons(proj)
     cmon, led, dbg, cov, amb, rom = blocks_instr.sheets(proj)
+    tbs = blocks_thermal.sheets(proj)
     shd = blocks_shields.sheet(proj)
 
     # the root in reading rows (CRAFT-111): overviews in the top row; then power blocks as power
@@ -245,7 +247,9 @@ def build(proj, api):
 
     kids = {charger: [ckids[k] for k in blocks_charger.KIDS], soc: [subs[n] for n, *_ in blocks_soc.SUBS],
             audio: [akids[k] for k in blocks_audio.reading_order()],
-            rp: [rp.kids["rp2354-core"], rp.kids["rp2354-power"]], radio: [rkids[k] for k in blocks_radio.KIDS]}
+            rp: [rp.kids["rp2354-core"], rp.kids["rp2354-power"]],
+            btn: [tbs],    # blk.thermal-backstop under the last root sheet: its references come last (ADR 0037)
+            radio: [rkids[k] for k in blocks_radio.KIDS]}
     # page numbers follow the root's reading order, each parent's sub-sheets right after it
     reading = [root] + [x for b in overview.reading_order(rows) for x in [b] + kids.get(b, [])]
     proj.number(reading)
@@ -309,6 +313,7 @@ def build(proj, api):
     blocks_instr.draw_current_monitors(cmon, variants)
     blocks_instr.draw_status_led(led, variants)
     blocks_instr.draw_cover_detect(cov, variants)
+    blocks_thermal.draw_thermal_backstop(tbs, variants)
     blocks_instr.draw_mic_ambient(amb, variants)
     blocks_instr.draw_maskrom(rom, variants)
     blocks_shields.draw(shd, variants)
@@ -329,6 +334,7 @@ def build(proj, api):
         radio.child(rkids[k], 0, 0, w=50.8)
     for k in blocks_charger.KIDS:
         charger.child(ckids[k], 0, 0, w=50.8)
+    btn.child(tbs, 0, 0, w=50.8)
     for k in ("rp2354-core", "rp2354-power"):
         rp.child(rp.kids[k], 0, 0, w=50.8)
     for k in blocks_audio.KIDS:
@@ -351,6 +357,7 @@ def build(proj, api):
     overview.layout_column(audio, start=27.94, x=25.4, y_max=160.0)
     overview.layout_column(akids["hpa-rails"], start=27.94, x=25.4, y_max=160.0)
     overview.layout_column(akids["hpa-bal"], start=27.94, x=25.4, y_max=160.0)
+    overview.layout_column(btn, start=86.36, x=170.18, y_max=130.0)    # below the Vol- pull-up, above the notes
     proj.assign_paths()
     overview.draw_root(root)
 

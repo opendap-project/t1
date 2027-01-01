@@ -513,7 +513,7 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1T3,VSS_127,ground,supply,0 V,GND,blk.soc,-,
 1T4,VOP_BT1120_D11/GMAC1_TXD0_M0/I2C3_SCL_M1/PWM10_M0/GPIO3_B5_d,I2C3_SCL_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_I2C_SCL,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; pull-up on FP_3V3","Faceplate contact 2; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11); core 0.65 mm"
 1T5,VSS_128,ground,supply,0 V,GND,blk.soc,-,
-1T6,PWM13_M1/SPI3_CS0_M1/SATA0_ACT_LED/UART9_RX_M1/I2S3_SDI_M1/GPIO4_C6_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_LDO_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","LT3045 x2, LT3094 x2 EN/UV, ≥ 10 ms after HPA_RAIL_EN; core 0.65 mm"
+1T6,PWM13_M1/SPI3_CS0_M1/SATA0_ACT_LED/UART9_RX_M1/I2S3_SDI_M1/GPIO4_C6_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_LDO_DRV_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","LT3045 x2, LT3094 x2 EN/UV, ≥ 10 ms after HPA_RAIL_EN; core 0.65 mm"
 1T7,AVSS_21,ground,supply,0 V,GND,blk.soc,-,
 1T8,AVSS_22,ground,supply,0 V,GND,blk.soc,-,
 1T9,AVSS_23,ground,supply,0 V,GND,blk.soc,-,

@@ -63,7 +63,7 @@ interface = ["{EXP_IO}"]
 
 [[schematic.block]]
 id = "blk.charger-core"
-interface = ["BAT_NTC", "CHG_BATP", "{IO_IRQ}", "CHG_SDRV", "{I2C1}"]
+interface = ["BAT_NTC", "CHG_BATP", "{IO_IRQ}", "CHG_SDRV", "{I2C1}", "{EXP_IO}"]
 
 [[schematic.block]]
 id = "blk.charger-battery"
@@ -287,7 +287,7 @@ interface = ["{RP}"]
 
 [[schematic.block]]
 id = "blk.buttons"
-interface = ["{KEYS}"]
+interface = ["{KEYS}", "{EXP_IO}", "{AUDIO_CTL}"]
 
 [[schematic.block]]
 id = "blk.current-monitors"
@@ -312,6 +312,10 @@ interface = ["{EXP_IO}", "PDM_CLK1", "PDM_DATA1"]
 [[schematic.block]]
 id = "blk.maskrom"
 interface = ["{EMMC}", "{KEYS}"]
+
+[[schematic.block]]
+id = "blk.thermal-backstop"
+interface = ["{EXP_IO}", "{AUDIO_CTL}"]
 
 [[schematic.block]]
 id = "blk.shields"

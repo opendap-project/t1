@@ -4,7 +4,7 @@ id = "blk.gpio-expander"
 function = "TCA6416A"
 requirements = [{ id = "BRD-008" }, { id = "BRD-019" }]
 alternates = [{ name = "pcal6416a" }]
-interface = "I2C2 at 0x21, INT (`EXP_INT_N`, PMUIO0), VCCI (1.8 V), VCCP (vcc3v3_sys); 16 port lines. Port map (pinout v1 §3): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH`, P02 `HAT5V_EN`, P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 spare (no-connect, driven low), P06 `WL_PWR_EN`, P07 `WL_PD_HOLD_N`; P10–P11 jack detects, P12 `FP_DET_N`, P13–P14 faceplate GPIO, P15–P17 eFuse faults (#A, #D, #C)"
+interface = "I2C2 at 0x21, INT (`EXP_INT_N`, PMUIO0), VCCI (1.8 V), VCCP (vcc3v3_sys); 16 port lines. Port map (pinout v1 §3): P00 `FP_IO_EN`, P01 `HAT_VBUS_DISCH`, P02 `HAT5V_DRV_EN` (1 kΩ to `HAT5V_EN`), P03 `USB_SRC_ON`, P04 `HAPTIC_EN`, P05 `THERM_TRIP_N` (the thermal backstop's readback, an input; board ADR 0037), P06 `WL_PWR_EN`, P07 `WL_PD_HOLD_N`; P10–P11 jack detects, P12 `FP_DET_N`, P13–P14 faceplate GPIO, P15–P17 eFuse faults (#A, #D, #C)"
 power_domain = "Always on: VCCI on vcca1v8_pmu (line 93), VCCP on vcc3v3_sys. Outputs hold through suspend"
 measure = "None needed"
 absent_state = "Not applicable (never omitted). Every output it drives has a board pull-down to its off state, since the TCA6416A ports power up as inputs"

@@ -41,7 +41,7 @@
    - The governing input is the board NTC. It reads the pocket floor, which the aluminium sheet spreads, and of the three sensors it follows the accessible faces most closely.
    - The pack NTC and the RK3566's TSADC also feed it.
    - The RK809's hot-die warning is an input. Its thermal shutdown remains a last stop.
-   - `THERM_TRIP`, the hardware backstop's output on expander P05 (board ADR 0037): when it trips, the governor reports it as the active limit and its reason.
+   - `THERM_TRIP_N`, the hardware backstop's readback on expander P05 (board ADR 0037): when it trips, the governor reports it as the active limit and its reason.
 4. **Thresholds, from the model.**
    - Margin: the face held 4 °C under TS1 (44 °C), so the hardware backstop's worst-case trip fits between the governed limit and TS1 (board ADR 0037).
    - Hold point: 2.99 W sustained.

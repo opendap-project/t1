@@ -74,8 +74,8 @@ def draw_expander(s, variants):
         "3. ADDR to VCCP: address 0x21 (SCPS194F). RESET 10 kΩ to VCCI (not driven by the SoC).",
         "4. Input pull-ups to VCCP: jack detects (HP_DET_*, the jack switch pulls low) and the eFuse",
         "   faults (open drain), 10 kΩ: capture choices.",
-        "5. P05 spare, no-connect (was NFC_PWR_EN: the NFC reader removed, maintainer decision 2026-10-27);",
-        "   the driver sets it as an output, low.",
+        "5. P05 reads THERM_TRIP_N, the thermal backstop's readback (board ADR 0037), as an input; P02 drives",
+        "   HAT5V_EN through 1 kΩ (HAT5V_DRV_EN), so the backstop's FET can hold it low.",
     ])
 
 
@@ -256,4 +256,6 @@ def draw_buttons(s, variants):
         "4. Action: PTS815 G force code (400 gf, UNVERIFIED) on the side buttons' land (BOM v1 line 76);",
         "   its deeper travel (T1-022) is the case cap's free travel. PTS815 land per p. B-44: terminals",
         "   1-2 are pad 1, 3-4 pad 2 (the circuit diagram on the same page).",
+        "5. The sub-sheet is blk.thermal-backstop (board ADR 0037), not part of the buttons: it hangs from the",
+        "   root's last sheet so its references come last and no placed part's reference moves.",
     ])

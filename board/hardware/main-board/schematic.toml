@@ -13,7 +13,7 @@ holder = "The OpenDAP Project"
 
 [libraries]
 # libs kicad/ is the release ../../component.toml pins (ODAP_LIBS_DIR); stock symbols are KiCad 10's
-stock = ["Device", "power", "Connector", "Mechanical", "Transistor_FET", "Diode", "Switch"]
+stock = ["Device", "power", "Connector", "Mechanical", "Transistor_FET", "Diode", "Switch", "Comparator"]
 local = "T1_Main_Board"
 local_symbols = "../lib/symbols/T1_Main_Board.kicad_sym"
 fp_stock = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "TestPoint", "NetTie", "Package_SON",

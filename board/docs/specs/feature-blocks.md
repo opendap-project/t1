@@ -8,7 +8,7 @@
 
 ## 0. Summary
 
-1. **52 block numbers, 49 in use** (§2, the [block catalog](../reference/blocks.md)): #17 `blk.hat-3v3` and #20 `blk.hat-audio` are not in use (RFC 0014), nor #42 `blk.nfc-reader` (maintainer decision, board area); their numbers are not reused. Blocks nest where a swap needs a wider boundary than a fit: the audio converter boundary (`blk.audio`) holds the DACs, clocks, supplies and amplifiers, so another DAC family or output stage in another variant replaces what sits behind I2S/TDM/DSD, clocks, the control bus, supplies and the jack nets, never the rest of the board. The two headphone output modules (#51 `blk.hp-out-se`, #52 `blk.hp-out-bal`) are parents of one amplifier stage and its jack.
+1. **53 block numbers, 50 in use** (§2, the [block catalog](../reference/blocks.md)): #17 `blk.hat-3v3` and #20 `blk.hat-audio` are not in use (RFC 0014), nor #42 `blk.nfc-reader` (maintainer decision, board area); their numbers are not reused. Blocks nest where a swap needs a wider boundary than a fit: the audio converter boundary (`blk.audio`) holds the DACs, clocks, supplies and amplifiers, so another DAC family or output stage in another variant replaces what sits behind I2S/TDM/DSD, clocks, the control bus, supplies and the jack nets, never the rest of the board. The two headphone output modules (#51 `blk.hp-out-se`, #52 `blk.hp-out-bal`) are parents of one amplifier stage and its jack.
 2. **Bound by, not fixed.** Following RFC 0011 rule 5, no block is structurally fixed. Each record names the requirements and promise any replacement must meet (for example T1-040 at 100 %, BRD-049 margins). Must requirements of a variant's declared promise keep their block fitted (or replaced by an alternate that meets them) in every product variant.
 3. **Power and measurement.** Every block supply has a measurement link or shares its parent's (35 links, line 137, power tree §4.12; the DAC VP pair and the always-on logic have none), and five INA236 channels measure VSYS, the audio block on its VSYS_LV and VSYS sides, the display and the HAT 5.1 V source (lines 54, 136). Three should blocks have no switch: the IMU, the TPM and the NFC tag sit on the always-on vcca1v8_pmu, so none is unpowered on the live I2C2 and the IMU can wake the T1 from suspend.
 4. **Absent states held by hardware:** I2C2 reaches the two CS43198 only through a switch closed by their own digital supply (line 133); the master clock path runs only while DAC_DIG_1V8 is up (line 135, ADR 0019); the RP2354A I2S taps land on its fail-safe (FT) pins only. Open: whether the CS43198 control pins are fail-safe (G2), injection into an unpowered RP2350 FT pad (G4), and the I2S parking sequence at bring-up (G21).
@@ -71,7 +71,7 @@ Rules:
 
 ### 4.2 The T1 variants
 
-The files list every block in use plus `blk.shields`, so the shield footprints' DNP state is data too (49 blocks in use and `blk.shields`: 50 entries).
+The files list every block in use plus `blk.shields`, so the shield footprints' DNP state is data too (50 blocks in use and `blk.shields`: 51 entries).
 
 - [`full.toml`](../../hardware/variants/full.toml): prototype 1 (RFC 0011 rule 1, BRD-053). Every block, every *should* part and every instrumentation link with its shunt value; shields DNP (fitted only if measurement requires, line 90).
 - [`production.toml`](../../hardware/variants/production.toml): Commercial and DIY editions (T1-004, ADR 0013). Same blocks as `full`, measurement links as 0 Ω, the INA236 kept (ADR 0013). Open: eMMC 16 or 32 GB (BRD-037).

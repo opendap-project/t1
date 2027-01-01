@@ -4,12 +4,12 @@
  "sources": [
   {
    "inputs": {
-    "export/t1-touch-faceplate-frame-drawing.svg": "a19bf6e8ff1de31f254f7e2f86df31d09dd0e398a0a103724f3150bb3b56de95"
+    "export/t1-touch-faceplate-frame-drawing.svg": "ae2f9c2b868d90da4b163b1c375876ba86f73618529d9e66ba9e5ad365a705d7"
    },
    "name": "t1-touch-faceplate-frame-drawing",
    "options": "3422075c1930f7985c9c39b0fd7e12df945eeb15a1dfb6e0be12271316d3ef2b",
    "outputs": {
-    "t1-touch-faceplate-frame-drawing/t1-touch-faceplate-frame-drawing.pdf": "e305c6e87fa7e9560fa6eabbba5500d2557877008a546bc6aa14c4ea1b6eee06"
+    "t1-touch-faceplate-frame-drawing/t1-touch-faceplate-frame-drawing.pdf": "883e08e9a9415ed510dae9be4fad934097d6ace767d233436482f80847962527"
    },
    "path": "export/t1-touch-faceplate-frame-drawing.svg",
    "programs": {

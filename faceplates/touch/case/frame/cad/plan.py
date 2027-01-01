@@ -144,10 +144,11 @@ def plan(i):
     foot, arm, head = i["flex"]
     pcb, ch = i["pcb"], round(seat + i["flex_stack"], 4)
     (bx, by), ir = pcb["bend_centre"], pcb["inner_radius"]
+    corner_y = pcb.get("neck", {}).get("y_band", foot[3])    # the arm's inside corner: the neck's band where it has one
     f += [{"id": "flex-channel-h1-arc", "kind": "box", "op": "cut", "z": [seat, ch],
            "box": _box(arm[2], by, bx, head[1] + g)},
           {"id": "flex-channel-foot-corner", "kind": "box", "op": "cut", "z": [seat, ch],
-           "box": _box(arm[2], foot[3], arm[2] + ir + g, foot[3] + ir + g)}]
+           "box": _box(arm[2], foot[3], arm[2] + ir + g, corner_y + ir + g)}]
     f += [{"id": "flex-pocket-%s" % p["name"], "kind": "box", "op": "cut", "box": p["box"],
            "z": [seat, p["top_z"]]} for p in t["flex"]["pockets"]]
     lp = t["lens"].get("port")

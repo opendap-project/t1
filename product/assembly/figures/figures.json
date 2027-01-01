@@ -199,13 +199,13 @@
      6.1
     ],
     "sha256": [
-     "e49f062e2c3b0fff82531f4dcda9c50b5c51c33be5e382d96f31226987094736"
+     "a5e8897570160bc4dbbb5027534282a7a2654bdb71073c02ab9d82fcc6db9d99"
     ]
    },
    "faceplate-frame": {
     "file": "faceplates/touch/export/t1-touch-faceplate-frame.step",
     "sha256": [
-     "27f3109f2f4047e4323e5af2ec8618770996c51f0262448c6bd6156746b22168"
+     "3470a9a34f1ce37795f526bc5b96eb3811490eab4299d28cac4d43c52f24ab74"
     ]
    },
    "main-board": {

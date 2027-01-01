@@ -47,7 +47,7 @@ The STEP is checked against its neighbours with `odw mech interfere` (one OCC th
 | Pair | Clearance asked | Result |
 |---|---|---|
 | Frame and the case core (its pads, walls and bosses) | 0.02 | 0 fail, 0 tight |
-| Frame and the faceplate flex with its parts, at the seat (z 6.1) | 0 | 0 fail |
+| Frame and the faceplate flex with its parts, its back face (L2) at z 6.15 | 0.1 | 0 fail; 1 tight, 0.05 where the flex passes over H1's and H3's rings: the anchor stack's channel clearance below the flex (`hardware/anchor-stack.toml`). The arm's inside corner into the neck clears its relief by the channel's 0.15 grow |
 | Frame and the main board with its parts (the board's STEP lifted 3.833, its back on the core's bosses) | 0.1 | 1 fail: C2912's model stands 1.25 over the board (z 6.11), above the seat, under the frame's left band and the flex's arm; the board's facts give it 1.0 |
 
 **Picture.** The faceplate-location tool carries the module's place in the pocket. Pushed against its datum walls, only their ±0.05 counts: with the location, the frame moves the picture ±0.115 RSS. Left to float, the module's own outline would make that ±0.27. Adding the active area's place in the module (±0.3, **UNVERIFIED**) gives ±0.32 RSS.

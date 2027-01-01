@@ -11,6 +11,26 @@ import drawing  # noqa: E402
 import plan  # noqa: E402
 
 
+def plan_solid(p, x, y, z):
+    """Whether the plan has material at (x, y, z): the last feature covering the point decides."""
+    on = False
+    for f in p["features"]:
+        if not f["z"][0] <= z <= f["z"][1]:
+            continue
+        if f["kind"] == "box":
+            b = f["box"]
+            hit = b[0] <= x <= b[2] and b[1] <= y <= b[3]
+        elif f["kind"] == "cyl":
+            hit = (x - f["at"][0]) ** 2 + (y - f["at"][1]) ** 2 <= f["r"] ** 2
+        else:
+            w, h, r = f["size"][0] / 2, f["size"][1] / 2, f["radius"]
+            dx, dy = max(abs(x) - (w - r), 0), max(abs(y) - (h - r), 0)
+            hit = abs(x) <= w and abs(y) <= h and dx * dx + dy * dy <= r * r
+        if hit:
+            on = f["op"] == "add"
+    return on
+
+
 class Frame(unittest.TestCase):
     def setUp(self):
         self.i = plan.inputs()
@@ -43,6 +63,40 @@ class Frame(unittest.TestCase):
         x, y = bore["at"]
         b = foot["box"]
         self.assertTrue(b[0] < x - bore["r"] and x + bore["r"] < b[2] and b[1] < y - bore["r"] and y + bore["r"] < b[3])
+
+    def test_the_flex_pockets_leave_every_lands_beam_bump_and_slot_whole(self):
+        """No flex pocket takes material a land keeps: its beam and bump (from the slot to the frame's edge) and the
+        slot's inner wall (build.MIN_WALL), along the land from its end gap to its root, sampled against the plan
+        without the pockets. The end gap itself may open into a pocket."""
+        bare = dict(self.p, features=[f for f in self.p["features"] if not f["id"].startswith("flex-pocket-")])
+        edge = self.p["facts"]["edge"]
+        for n, pad in enumerate(self.i["alignment"]["pads"], 1):
+            slot = next(f for f in self.p["features"] if f["id"] == "land-slot-%d" % n)["box"]
+            end = next(f for f in self.p["features"] if f["id"] == "land-end-%d" % n)["box"]
+            a = 0 if pad["wall"] in ("top", "bottom") else 1          # the land's length axis
+            c = 1 - a
+            lo, hi = (end[a + 2], slot[a + 2]) if abs(end[a] - slot[a]) < 1e-6 else (slot[a], end[a])
+            out = 1 if slot[c] > 0 else -1                             # toward the frame's edge
+            inner = slot[c + 2] if out < 0 else slot[c]
+            across = sorted([inner - out * build.MIN_WALL, out * edge[c]])
+            for k in range(1, 40):
+                for j in range(1, 20):
+                    u = lo + (hi - lo) * k / 40
+                    v = across[0] + (across[1] - across[0]) * j / 20
+                    x, y = (u, v) if a == 0 else (v, u)
+                    for z in (6.7, 7.3, 7.9):
+                        self.assertEqual(plan_solid(bare, x, y, z), plan_solid(self.p, x, y, z),
+                                         "land %d at (%.2f, %.2f, %.1f)" % (n, x, y, z))
+
+    def test_the_arms_inside_corner_relief_clears_its_fillet_by_the_channels_grow(self):
+        """The flex's inside corner between the arm and the foot (the neck's band where it has one) is a fillet of the
+        inner radius; the relief keeps the channel's grow beyond its tangent points."""
+        pcb, g = self.i["pcb"], self.i["t"]["flex"]["grow_mm"]
+        foot, arm = self.i["flex"][0], self.i["flex"][1]
+        y = pcb.get("neck", {}).get("y_band", foot[3])
+        b = next(f for f in self.p["features"] if f["id"] == "flex-channel-foot-corner")["box"]
+        self.assertGreaterEqual(b[2] + 1e-9, arm[2] + pcb["inner_radius"] + g)
+        self.assertGreaterEqual(b[3] + 1e-9, y + pcb["inner_radius"] + g)
 
     def test_the_lens_port_meets_the_glass_rules_and_fails_at_the_band_edge(self):
         port = self.p["facts"]["port"]

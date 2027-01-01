@@ -61,7 +61,7 @@ def stiffeners(g, parts):
     """FFX-26, FFX-27, FFX-36: FR-4 0.2 mm on the back of the foot and the head, flush with the outline (clipped to
     it) so that every front part's courtyard lies inside it, open over the microphone's courtyard (the microphone is
     on the back); PI on the front behind the microphone, over its courtyard, open over its port by a keyhole (one
-    shape, so the part's courtyard lies inside it). The tail's PI stiffener is the footprint's."""
+    shape, so the part's courtyard lies inside it; its slit passes between the lands). The tail's PI stiffener is the footprint's."""
     from mic import COURTYARD, PORT
     fx0, fy0, fx1, fy1 = g["foot"]
     _, hy0, hx1, hy1 = g["head"]
@@ -75,8 +75,10 @@ def stiffeners(g, parts):
     cx0, cy0, cx1, cy1 = cx0 - g_, cy0 - g_, cx1 + g_, cy1 + g_
     px, py = mx + PORT[0], my + PORT[1]
     h, s = 0.6, 0.1                                     # the port's opening (half) and the keyhole's slit (half)
-    key = [(cx0, cy0), (px - s, cy0), (px - s, py - h), (px - h, py - h), (px - h, py + h), (px + h, py + h),
-           (px + h, py - h), (px + s, py - h), (px + s, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1)]
+    # the slit runs west from the opening at the port's height, between the lands (pads 1-4 above it, pad 5 below),
+    # so every land keeps the PI under it (the bare flex is probed on them, FFX-35)
+    key = [(cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1), (cx0, py + s), (px - h, py + s), (px - h, py + h),
+           (px + h, py + h), (px + h, py - h), (px - h, py - h), (px - h, py - s), (cx0, py - s)]
     out.append({"layer": "F.Stiffener.PI", "poly": [_page(*q) for q in key]})
     return out
 

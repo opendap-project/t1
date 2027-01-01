@@ -23,4 +23,5 @@ tools, libs and KiCad are the releases [`../../component.toml`](../../component.
 | `faceplate-flex.craft.toml` | The craft check configuration: `process = "flex"`, thickness and the fab's coverlay figures |
 | `assembly-facts.toml` | The parts' assembly facts for odw pcb readiness (the microphone, which hangs in the second reflow pass). By hand |
 | `consign.toml` | The lines the flex consigns to the assembler (the two FH12), read by `pcb/fab.py --boards N` with the pinned libs' assembly house file. By hand |
+| `probe.toml` | The bare flex's flying-probe access (FFX-34, FFX-35): every land over the opposite face's stiffener, none in a bend's margin; checked by tools' `odw pcb probe` |
 | `fab-notes.toml` | The fab notes and the questions for the fab; `pcb/build.py` also writes them on the board's `User.Comments` layer |

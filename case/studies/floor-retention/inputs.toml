@@ -1,0 +1,60 @@
+# How the pocket floor is held (case ADR 0007 as amended): the sheet is fitted from the back onto ledges in front of
+# it, so the pack's preload presses it onto them. run.py lays the ledges out along the side walls from the case
+# core's plan and the board export (the real back parts), and checks them. Frame CASE-012, mm.
+
+[load]
+# The nine back-cover hooks hold 273 N (case ADR 0006, consequences): the most the preload patch can push through
+# the pack onto the sheet, taken whole onto the ledges (the contacts take part of it in fact).
+force_n = 273
+source = "case ADR 0006: the nine hooks hold 273 N"
+
+[material]
+# The core's resin. No grade is chosen (core.toml [material]); the frame-material matrix's PC value, a tensile yield
+# used here as the bearing limit (PC's compressive yield is not lower: UNVERIFIED, typical).
+pc_yield_mpa = 62
+source = "faceplates/touch/hardware/studies/frame-material/inputs.toml, pc (UNVERIFIED: typical PC)"
+margin = 3.0                  # the bearing stress at the hooks' bound at most a third of it (as faceplate ADR 0003)
+
+[ledge]
+width_mm = 0.8                # from the wall's inner face, as the ledges behind the sheet were (floor.toml [core])
+thickness_mm = 0.6            # in z, from the liner's face toward the board
+part_clearance_mm = 0.2       # to any back part, in plan and in z: the sheet's STEP clearance (floor.toml [sheet])
+board_clearance_mm = 0.2      # the ledge's top to the board's back face
+min_length_mm = 2.0           # a shorter piece between two obstacles is left out (design choice)
+button_margin_mm = 1.0        # each side button's wall opening grown by this in y: room for its cap's flange behind
+                              # the wall (UNVERIFIED until the case buttons ADR sets the flange)
+sheet_position_mm = 0.1       # the sheet's edge position, laser-cut and placed by hand (UNVERIFIED)
+min_overlap_mm = 0.5          # the sheet's least bearing width on a ledge (design choice: above its 0.3 thickness)
+
+[dots]
+# Until the pack goes in, the sheet is held by pressure-sensitive adhesive dots, one per ledge piece, each in a
+# pocket of its ledge's face as deep as the dot, so the ledge bears on the liner directly and the dot only holds.
+# Repair: the sheet lifts off the dots with a plastic pry tool at a notch (low-tack dots; UNVERIFIED product).
+thickness_mm = 0.05           # a thin transfer tape (UNVERIFIED: typical)
+size_mm = 0.6                 # square, within the ledge's width less the wall's edge
+
+[seat]
+# Anything on the walls behind the sheet, which it passes on its way in from the back, gets a notch in the sheet's
+# edge, this much clear of it.
+clearance_mm = 0.2
+
+[screws]
+# The anchors' M2 heads seat on the bosses' back faces (the anchor-joint study's head seat, z 1.7) and the speaker
+# box's M1.6 comes in from the back at (17.7, -44.0): reached from the back with the sheet in place when the head
+# lies behind the sheet and inside its hole, or off the sheet.
+m2_head_radius_mm = 2.0
+m2_head_seat_z_mm = 1.7
+speaker_screw_at = [17.7, -44.0]
+
+[bending]
+# The sheet between its ledges under the preload's excess: ADR 0006 sets the patch's force above six times the
+# contacts', so at least five times their force pushes the pack onto the sheet. A strip as wide as the patch in y
+# (ADR 0006: y -28.0 to -19.0), simply supported on the two ledges' bearing lines, centre point load (upper bound)
+# and load spread over the span (lower bound). The net load that closes the sheet's 0.2 mm to the board's back parts
+# (floor.toml [sheet] clearance_mm) is compared with that excess.
+e_gpa = 70
+e_source = "case/studies/pocket-floor/options.toml, al5052-0.3 (UNVERIFIED typical)"
+thickness_mm = 0.3
+strip_mm = 9.0
+clearance_mm = 0.2
+excess_contacts = 5

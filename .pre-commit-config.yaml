@@ -205,6 +205,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/studies/thermal/(backstop|device)/
+      - id: case-floor-retention-study
+        name: pocket floor retention study tests and results current (unittest, run.py --check)
+        entry: sh -c 'cd case/studies/floor-retention && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/studies/floor-retention/|case/core/|case/pocket-floor/|case/back-cover/|board/export/)
       - id: case-speaker-screw-study
         name: speaker box screw study tests and results current (unittest, run.py --check)
         entry: sh -c 'cd case/studies/speaker-screw && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'

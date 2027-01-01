@@ -121,7 +121,7 @@ id = "preload-foam"
 name = "Pack preload patch"
 qty = 4
 kind = "material"
-spec = "die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild)"
+spec = "die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed at the thickest pack; 0.18 to 0.41 MPa at its least compression (30 %) for a 40 to 100 g pack, or a formed stainless leaf spring per stop as the alternate (cover.toml's single patch is replaced at the back cover's rebuild)"
 status = "UNVERIFIED"
 source = "case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read"
 

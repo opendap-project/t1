@@ -72,17 +72,17 @@ Stubs of the core, the full height of the board-side gap (1.850 mm), from the si
 
 | Side | Clear run of y | Stub at y | Box | In a cut of the sheet already |
 |---|---|---|---|---|
-| left | -27.50 to -23.75 | -25.625 | x -30.050 to -24.650, y -26.625 to -24.625 | yes |
-| right | -27.50 to -26.25 | -26.875 | x 24.650 to 30.050, y -27.875 to -25.875 | yes |
-| right | -10.50 to -9.50 | -10.000 | x 24.650 to 30.050, y -11.000 to -9.000 | no: a new notch |
-| right | 33.75 to 37.50 | 35.625 | x 24.650 to 30.050, y 34.625 to 36.625 | no: a new notch |
+| left | -27.50 to -23.75 | -25.625 | x -30.050 to -23.900, y -28.500 to -22.750 | no: a new notch |
+| right | -27.50 to -26.25 | -26.875 | x 24.650 to 30.050, y -28.500 to -25.250 | yes |
+| right | -10.50 to -9.50 | -10.000 | x 23.400 to 30.050, y -11.500 to -8.500 | no: a new notch |
+| right | 33.75 to 37.50 | 35.625 | x 21.650 to 30.050, y 34.100 to 38.500 | no: a new notch |
 
-The stops' polygon under the pack: (-25.65, -26.62), (24.65, -27.88), (25.65, -27.88), (25.65, 36.62), (24.65, 36.62), (-25.65, -24.62).
+The stops' polygon under the pack: (-25.65, -28.50), (25.65, -28.50), (25.65, 38.50), (21.65, 38.50), (-25.65, -22.75).
 A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone (the corner stubs also join their boss ribs).
 
 | Check | Value | Limit | Result |
 |---|---|---|---|
-| the net preload inside the stops' polygon | 3.97 mm inside | >= 3.0 | pass |
+| the net preload inside the stops' polygon | 5.00 mm inside | >= 3.0 | pass |
 | contact working height, power pads | 2.000 to 2.500 mm | within 1.6 to 2.8 | pass |
 | contact working height, signal pads | 2.200 to 2.700 mm | within 1.6 to 2.8 | pass |
 | the pack's face on the stops, in its own layer | z 1.698 | <= z 1.700 (the battery layer's front face) | pass |
@@ -92,30 +92,38 @@ A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone
 
 ## The pack between the stops
 
-A rigid pack rests on the stops alone. A pack that bends spans 50.30 mm between the two bottom-corner stubs, the net preload 33.65 mm from the left one; along the left edge it runs 63.17 mm unsupported beyond the left stub. The stiffness it needs, in N mm2 per newton of one contact's force (UNVERIFIED), for its face to stay within each margin:
+A rigid pack rests on the stops alone. A pack that bends spans 49.92 mm between the two bottom-corner stubs, the net preload 33.27 mm from the left one; along the left edge it runs 61.30 mm unsupported beyond the left stub. The stiffness it needs, in N mm2 per newton of one contact's force (UNVERIFIED), for its face to stay within each margin:
 
 | Patch force | Ratio to the contacts | Net push (contact forces) | Stiffness: off the sheet (0.05 mm) | Stiffness: the sheet off the back parts (0.25 mm) |
 |---|---|---|---|---|
-| ADR 0006 ratio | 6 | 30 | 1248132 | 249626 |
+| ADR 0006 ratio | 6 | 30 | 1229636 | 245927 |
 
-Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (ETSI EN 300 019-2-7 class 7M3 shock, T1-093) times 1.5. Per newton of net push the pack needs 41604 N mm2 (off the sheet) or 8321 (the sheet off the back parts). The patch's total adds the six contacts' force (1.5 N each here, UNVERIFIED) and stays within the hooks' 273 N. The equivalent plate is aluminium (70 GPa), 50 mm wide:
+Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (ETSI EN 300 019-2-7 class 7M3 shock, T1-093) times 1.5. Per newton of net push the pack needs 40988 N mm2 (off the sheet) or 8198 (the sheet off the back parts). The patch's total adds the six contacts' force (1.5 N each here, UNVERIFIED) and stays within the hooks' 273 N. The equivalent plate is aluminium (70 GPa), 50 mm wide:
 
 | Pack mass (g, UNVERIFIED) | Net push (N) | Stiffness: off the sheet | Equivalent plate (mm) | Stiffness: the sheet off the back parts | Equivalent plate (mm) | Patch total (N) |
 |---|---|---|---|---|---|---|
-| 40 | 60.0 | 2496265 | 2.05 | 499253 | 1.20 | 69.0 |
-| 60 | 90.0 | 3744397 | 2.34 | 748879 | 1.37 | 99.0 |
-| 80 | 120.0 | 4992529 | 2.58 | 998506 | 1.51 | 129.0 |
-| 100 | 150.0 | 6240662 | 2.78 | 1248132 | 1.62 | 159.0 |
+| 40 | 60.0 | 2459272 | 2.04 | 491854 | 1.19 | 69.0 |
+| 60 | 90.0 | 3688908 | 2.33 | 737782 | 1.36 | 99.0 |
+| 80 | 120.0 | 4918544 | 2.56 | 983709 | 1.50 | 129.0 |
+| 100 | 150.0 | 6148179 | 2.76 | 1229636 | 1.62 | 159.0 |
 
-**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 187220 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 8.0 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
+**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 184445 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 37.7 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
 
 | Pack mass (g, UNVERIFIED) | Net push (N) | Patches' total (N) | Bearing on the stubs (MPa) | Foam, 2 mm (MPa) | Foam, 4 mm (MPa) | Foam, 6 mm (MPa) |
 |---|---|---|---|---|---|---|
-| 40 | 60.0 | 69.0 | 8.62 | 1.021 | 0.424 | 0.232 |
-| 60 | 90.0 | 99.0 | 12.38 | 1.465 | 0.609 | 0.333 |
-| 80 | 120.0 | 129.0 | 16.12 | 1.909 | 0.793 | 0.433 |
-| 100 | 150.0 | 159.0 | 19.88 | 2.353 | 0.978 | 0.534 |
+| 40 | 60.0 | 69.0 | 1.83 | 0.607 | 0.301 | 0.179 |
+| 60 | 90.0 | 99.0 | 2.63 | 0.871 | 0.432 | 0.257 |
+| 80 | 120.0 | 129.0 | 3.42 | 1.136 | 0.563 | 0.335 |
+| 100 | 150.0 | 159.0 | 4.22 | 1.400 | 0.694 | 0.413 |
 
-Every total stays within the hooks' 273 N: pass. Not checked here, UNVERIFIED: a foam that gives that pressure at 0.5 mm of compression, the pack face's bearing at the stubs, and the pack's bending under its own mass during a shock (the dynamic case).
+Every total stays within the hooks' 273 N: pass. Not checked here, UNVERIFIED: a foam that gives that pressure at its least compression (the thinnest pack, below), the pack face's bearing at the stubs, and the pack's bending under its own mass during a shock (the dynamic case).
+
+What pushes at each stop, over the pack's thickness tolerance (the gap from the cover to the pack 0.50 to 0.70 mm):
+
+| Element | At the thickest and the thinnest pack | Limit | Result |
+|---|---|---|---|
+| Foam, 1 layer of 1.0 mm free | 30 % to 50 % compression | at most 50 % (UNVERIFIED, typical PU foam) | pass |
+| Foam, 2 layers of 1.0 mm free | 65 % to 75 % compression | at most 50 % (UNVERIFIED, typical PU foam) | fail |
+| A formed stainless leaf spring per stop | 17.2 to 39.8 N per stop at the thinnest pack, for 40 to 100 g | the hooks' share 68.2 N at the thickest: rate at most 142 N/mm | pass |
 
 A third stop at the terminal end (a stub from the core at the pocket's bottom edge, rooted 2.0 mm below it): clear centre runs none; blocked by C4603, C804, F701, J3401, J4001, J4701, J702, J703, Q701.

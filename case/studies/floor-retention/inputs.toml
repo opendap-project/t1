@@ -68,6 +68,13 @@ excess_contacts = 5
 # between the stops (UNVERIFIED: a pack specification item).
 width_mm = 2.0                # in y
 overlap_mm = 1.0              # past the pocket's edge (CB-04 x +-25.65) over the pack
+# Each stub then grows to spread its bearing on the pack's face (case ADR 0010): along y over its clear run, up to
+# width_max_mm, and inward over the pack while no back part comes within the clearance, up to overlap_max_mm.
+width_max_mm = 6.0
+overlap_max_mm = 4.0
+# No stub grows into a side-key strip's band (case ADR 0009): each strip's y span with the 0.2 mm clearance, as the
+# wall-band study notches the sheet for it.
+keep_out_y_mm = { left = [[21.3, 39.7]], right = [[25.6, 34.1]] }
 pocket_source = "core.toml [floor] pocket (CB-04)"
 part_clearance_mm = 0.2       # to any back part in plan and in z, as the ledges
 board_clearance_mm = 0.2      # the stub's top to the board's back face
@@ -105,6 +112,7 @@ flatness_mm = 0.05
 # the battery layer's back face. The foam's fully compressed height is not stated (UNVERIFIED): a fraction of its
 # free height, taken as typical of a PU foam.
 free_mm = 1.0
+gap_mm = 0.5                  # compressed height at the thickest pack
 pack_max_mm = 11.8
 cover_face_z = -10.6
 cover_face_source = "core.toml planes: battery (1.7, -10.6)"
@@ -127,6 +135,15 @@ sheet_clearance_mm = 0.2
 # patch is the stub's part over the pocket grown by each of these each way, inside the pocket: the foam's pressure per
 # size (design choice; a patch reaching further from its stub bends the pack over that overhang).
 grow_mm = [2.0, 4.0, 6.0]
+
+[preload_element]
+# What makes each stop's push (case ADR 0010): the force must hold at the thinnest pack and stay within the hooks at
+# the thickest. The pack's thickness tolerance is not stated (UNVERIFIED: a typical pouch pack's); the foam's working
+# compression limit is typical of a PU foam (UNVERIFIED). The spring: one formed stainless leaf per stop on the cover,
+# its rate bounded so the force at the thickest pack stays within the hooks' share.
+pack_tol_mm = 0.2
+foam_max_compression = 0.5
+foam_layers = [1, 2]
 
 [seating]
 # The least net push that keeps the pack on its stops, and so on its contacts, under shock in use: the pack's mass

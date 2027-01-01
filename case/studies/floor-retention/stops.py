@@ -37,9 +37,23 @@ def stubs(p, parts, c, wall, pocket):
             elif cur is not None:
                 runs.append((side, cur[0], cur[1]))
                 y_mid = _r((cur[0] + cur[1]) / 2)
+                half = min(cur[1] - cur[0] + w, s.get("width_max_mm", w)) / 2
+                ya, yb = y_mid - half, y_mid + half
+                for k0, k1 in s.get("keep_out_y_mm", {}).get("left" if side < 0 else "right", []):
+                    if ya < k0 < yb:
+                        yb = k0
+                    if ya < k1 < yb:
+                        ya = k1
+                inner = reach
+                while pocket[2] - inner + step <= s.get("overlap_max_mm", s["overlap_mm"]) + 1e-9:
+                    nxt = inner - step
+                    box = (-wall, ya, -nxt, yb) if side < 0 else (nxt, ya, wall, yb)
+                    if _blocker(parts, box, top, s["part_clearance_mm"]) is not None:
+                        break
+                    inner = nxt
                 out.append({"side": side, "y": y_mid, "run": (cur[0], cur[1]),
-                            "box": tuple(_r(v) for v in ((-wall, y_mid - w / 2, -reach, y_mid + w / 2) if side < 0
-                                                         else (reach, y_mid - w / 2, wall, y_mid + w / 2)))})
+                            "box": tuple(_r(v) for v in ((-wall, ya, -inner, yb) if side < 0
+                                                         else (inner, ya, wall, yb)))})
                 cur = None
     return out, runs
 
@@ -162,7 +176,19 @@ def over_stops(st, c, pocket, heights, coef):
         n = s["margin"] * s["acceleration_m_s2"] * m / 1000
         total = n + load
         rows.append((m, _r(n), _r(total), _r(total / bearing), tuple(_r(total / area(g)) for g in o["grow_mm"])))
+    e, f = c["preload_element"], c["foam"]
+    gap = (f["gap_mm"], _r(f["gap_mm"] + e["pack_tol_mm"]))    # ADR 0006: 0.5 mm at the thickest pack
+    foams = []
+    for n in e["foam_layers"]:
+        free = n * f["free_mm"]
+        comp = (_r((free - gap[1]) / free), _r((free - gap[0]) / free))
+        foams.append({"layers": n, "compression": comp, "ok": comp[1] <= e["foam_max_compression"] + 1e-9})
+    share = c["load"]["force_n"] / len(st)
+    need = (_r(rows[0][2] / len(st)), _r(rows[-1][2] / len(st)))
+    spring = {"need": need, "share": _r(share), "rate_max": _r((share - need[1]) / e["pack_tol_mm"]),
+              "ok": share > need[1]}
     return {"load": _r(load), "room": room, "ei": ei, "bearing": _r(bearing), "grow": o["grow_mm"],
+            "foams": foams, "spring": spring, "gap": gap,
             "patches": len(st), "rows": rows,
             "hooks_ok": all(r[2] <= c["load"]["force_n"] + 1e-9 for r in rows)}
 
@@ -191,6 +217,7 @@ def pack_span(st, c, pocket, heights=None):
     far = pocket[3] - left["box"][3]
     return {"span": _r(L), "load_x": _r(a), "rows": out, "seating": seat, "per_net": tuple(_r(v) for v in per_net),
             "seat_inputs": dict(s, e_gpa=c["bending"]["e_gpa"], hooks_n=c["load"]["force_n"],
+                                foam_max_compression=c["preload_element"]["foam_max_compression"],
                                 terminal_root_mm=g["terminal_root_mm"]),
             "left_free": _r(far), "left_at": left["y"],
             "over": None if heights is None else over_stops(st, c, pocket, heights, coef)}

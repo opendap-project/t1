@@ -28,7 +28,7 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 | Back cover plate, with its snap hooks | 1 | fabricated | polycarbonate plate, 9 snap hooks | defined | case ADR 0005; case/back-cover/cover.toml | 11 |
 | Back cover edge seal | 1 | material | adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker) | UNVERIFIED | case/back-cover/cover.toml [plate] seal and seal_source | 11 |
 | Cover-detect pill | 1 | bought | conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip | UNVERIFIED | case ADR 0006 item 2; cover.toml [detect] pill_status | 11 |
-| Pack preload patch | 4 | material | die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild) | UNVERIFIED | case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read | 11 |
+| Pack preload patch | 4 | material | die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed at the thickest pack; 0.18 to 0.41 MPa at its least compression (30 %) for a 40 to 100 g pack, or a formed stainless leaf spring per stop as the alternate (cover.toml's single patch is replaced at the back cover's rebuild) | UNVERIFIED | case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read | 11 |
 
 ## Not settled
 
@@ -41,4 +41,4 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 - **Pocket floor liner** (UNVERIFIED): polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge
 - **Back cover edge seal** (UNVERIFIED): adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker)
 - **Cover-detect pill** (UNVERIFIED): conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip
-- **Pack preload patch** (UNVERIFIED): die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed; 0.23 to 0.53 MPa at 0.5 mm for a 40 to 100 g pack (cover.toml's single patch is replaced at the back cover's rebuild)
+- **Pack preload patch** (UNVERIFIED): die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed at the thickest pack; 0.18 to 0.41 MPa at its least compression (30 %) for a 40 to 100 g pack, or a formed stainless leaf spring per stop as the alternate (cover.toml's single patch is replaced at the back cover's rebuild)

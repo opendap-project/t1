@@ -291,14 +291,30 @@ def report(r):
     for m, n, total, brg, foams in ov["rows"]:
         out.append("| %g | %.1f | %.1f | %.2f | %s |" % (m, n, total, brg, " | ".join("%.3f" % f_ for f_ in foams)))
     out += ["", "Every total stays within the hooks' %g N: %s. Not checked here, UNVERIFIED: a foam that gives that "
-            "pressure at 0.5 mm of compression, the pack face's bearing at the stubs, and the pack's bending under its "
+            "pressure at its least compression (the thinnest pack, below), the pack face's bearing at the stubs, and the pack's bending under its "
             "own mass during a shock (the dynamic case)." % (
                 q["hooks_n"], "pass" if ov["hooks_ok"] else "fail")]
+    out += ["", "What pushes at each stop, over the pack's thickness tolerance (the gap from the cover to the pack %.2f to "
+            "%.2f mm):" % ov["gap"], "", "| Element | At the thickest and the thinnest pack | Limit | Result |",
+            "|---|---|---|---|"]
+    lim = c_lim(s)
+    for fo in ov["foams"]:
+        out.append("| Foam, %d layer%s of 1.0 mm free | %.0f %% to %.0f %% compression | at most %.0f %% (UNVERIFIED, "
+                   "typical PU foam) | %s |" % (fo["layers"], "" if fo["layers"] == 1 else "s", 100 * fo["compression"][0],
+                                              100 * fo["compression"][1], 100 * lim, "pass" if fo["ok"] else "fail"))
+    sp = ov["spring"]
+    out.append("| A formed stainless leaf spring per stop | %.1f to %.1f N per stop at the thinnest pack, for 40 to 100 g | "
+               "the hooks' share %.1f N at the thickest: rate at most %.0f N/mm | %s |" % (
+                   sp["need"][0], sp["need"][1], sp["share"], sp["rate_max"], "pass" if sp["ok"] else "fail"))
     tr = g["terminal"]
     out += ["", "A third stop at the terminal end (a stub from the core at the pocket's bottom edge, rooted %.1f mm below "
             "it): clear centre runs %s; blocked by %s." % (c_root(s), ", ".join("x %.2f to %.2f" % r for r in tr["runs"])
                                                         or "none", ", ".join(tr["blockers"]) or "nothing")]
     return "\n".join(out) + "\n"
+
+
+def c_lim(s):
+    return s["seat_inputs"]["foam_max_compression"]
 
 
 def c_root(s):

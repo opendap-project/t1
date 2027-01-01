@@ -94,6 +94,18 @@ class Study(unittest.TestCase):
         for m, net, total, brg, foams in ov["rows"]:
             self.assertEqual(list(foams), sorted(foams, reverse=True))
 
+    def test_one_foam_layer_or_a_spring_pushes_each_stop(self):
+        ov = self.r["rigid"]["span"]["over"]
+        self.assertEqual([f["ok"] for f in ov["foams"]], [True, False])
+        self.assertTrue(ov["spring"]["ok"])
+        self.assertGreater(ov["spring"]["rate_max"], 0)
+
+    def test_grown_stubs_stay_out_of_the_strip_bands(self):
+        for s in self.r["rigid"]["stubs"]:
+            name = "left" if s["side"] < 0 else "right"
+            for k0, k1 in self.c["stops"]["keep_out_y_mm"][name]:
+                self.assertTrue(s["box"][3] <= k0 + 1e-9 or s["box"][1] >= k1 - 1e-9, s)
+
     def test_no_third_stop_fits_at_the_terminal_end_in_the_core(self):
         tr = self.r["rigid"]["terminal"]
         self.assertTrue(all(b - a < 1.0 for a, b in tr["runs"]))

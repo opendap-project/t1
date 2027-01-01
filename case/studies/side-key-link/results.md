@@ -9,7 +9,7 @@ Gap from the strip's pad face to the board's back: 1.550 mm (the contact works a
 | Side | Contacts needed | Clear runs next to the strip (y) | Longest | Contacts it holds | Result |
 |---|---|---|---|---|---|
 | left | 4 | 4.25 to 22.25, 38.50 to 39.25 | 18.00 mm | 2 | fail |
-| right | 2 | 25.75 to 27.50, 34.00 to 34.50 | 1.75 mm | 0 | fail |
+| right | 2 | 25.75 to 27.50 | 1.75 mm | 0 | fail |
 
 ## Front connector through a slot
 

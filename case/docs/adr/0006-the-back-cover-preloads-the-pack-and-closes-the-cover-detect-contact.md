@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2026-12-31).
 - **Amends:** [case ADR 0005](0005-the-back-cover-snaps-into-recesses-in-the-core-walls.md) (the back cover: the right-wall hook moves from y −20.0 to −24.0).
+- **Amended by:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) (2027-01-01): the patch pushes the pack onto four rigid stops of the core, not onto the pocket floor.
 - **Date:** 2026-12-31
 - **Basis:** [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) item 2: the back cover's foam preloads the pack onto the six contacts, and the case, never the contacts, retains the pack. ADR 0020 item 7 and BOM line 143: the cover detect, an input that changes state when the back cover is lifted, whose actuator and travel are case inputs. The board export: TP5801 (COVER) at (27.65, −14.0) and TP5802 (COVER_GND) at (27.65, −17.5), 2.0 mm square pads on the board's back. CB-04 (the pocket, x ±25.65, y −28.55 to 38.55). The board floorplan: the contact row at y −23.5, x −2.0 to 19.0.
 

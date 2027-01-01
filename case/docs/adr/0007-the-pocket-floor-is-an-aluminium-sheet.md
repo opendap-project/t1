@@ -1,6 +1,7 @@
 # ADR 0007: The pocket floor is an aluminium sheet
 
 - **Status:** Accepted (2026-12-31).
+- **Amended by:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) (2027-01-01): the sheet is held by ledges in front of it, seat notches and adhesive dots instead of a bond, and is no longer overmoulded; the pack bottoms on rigid stops.
 - **Date:** 2026-12-31
 - **Basis:** [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) items 2 and 9 (a metal pocket floor, a contact window with an insulating liner and an insulated edge); CB-04 (the pocket); PCB-R-07 (the radiator at least 5 mm from metal); the envelope's pocket-floor layer (0.4 mm, front face z 2.1); the case core spec §7 (the tallest back parts 0.150 mm from the floor's front face); the [pocket floor study](../../studies/pocket-floor/README.md) (matrix and decision); the [device thermal model](../../../board/studies/thermal/device/README.md).
 

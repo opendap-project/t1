@@ -3,8 +3,8 @@
 # rule manifests through "${ODAP_LIBS_DIR}/..." sources; tools' electronics wrappers (odw sch, odw dru, the kicad-erc
 # and kicad-drc hooks, the fab package) set it to the workspace's libs checkout, which must be at this tag. libs
 # v0.3.45 carries the EVQ-P7 land and the FH35C-9S tail; tools v0.5.85 the silk pass (odw pcb silk) and the fab
-# package's IPC-D-356 netlist.
+# package's IPC-D-356 netlist, v0.5.87 the stencil check through its wrapper (odw pcb stencil).
 
 [consumes]
 libs = "v0.3.45"
-tools = "v0.5.85"
+tools = "v0.5.87"

@@ -30,10 +30,9 @@ def notes_thickness():
 class Stencil(unittest.TestCase):
     def test_every_aperture_releases_at_the_notes_thickness(self):
         t = notes_thickness()
-        # the script itself: tools v0.5.85's odw-pcb wrapper runs it with -P, which hides its own folder's step.py
-        script = os.path.join(env.tools_dir(), "electronics", "pcb", "stencil", "stencil.py")
+        odw_pcb = os.path.join(env.tools_dir(), "electronics", "bin", "odw-pcb")
         for side in ("left", "right"):
-            r = subprocess.run([sys.executable, script, "--thickness", str(t), "--json",
+            r = subprocess.run([odw_pcb, "stencil", "--thickness", str(t), "--json",
                                 os.path.join(ROOT, side, "side-key-%s.kicad_pcb" % side)],
                                capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
             self.assertEqual(r.returncode, 0, side + ": " + r.stdout[-2000:] + r.stderr[-2000:])

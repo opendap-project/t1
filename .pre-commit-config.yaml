@@ -396,6 +396,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(hardware/main-board/(panel\.toml|t1-main-board-panel\.)|export/t1-main-board\.facts\.json$|hardware/stackup/|component\.toml$)
+      - id: board-probe-current
+        name: main board test coverage current (odw pcb probe, pinned tools; t1-main-board-probe.csv)
+        entry: python3 board/hardware/main-board/pcb/probe.py --check
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/main-board/(probe\.toml|t1-main-board\.kicad_pcb|t1-main-board-probe\.csv|pcb/probe\.py)|component\.toml$)
       - id: board-generator-golden
         name: main board schematic current (odw sch generate --check, pinned libs and tools)
         entry: odw sch generate board/hardware/main-board/schematic.toml --check

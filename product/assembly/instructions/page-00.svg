@@ -65,6 +65,6 @@
 <text x="150.25" y="176.42" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
 <text x="15.00" y="180.32" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">12. by hand; a spudger in the pry scallop opens it</text>
 <text x="15.00" y="186.32" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">PARTS</text>
-<text x="15.00" y="191.24" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">25 lines in the mechanical BOM: 6 made, 9 bought, 6 consumables, 4 assemblies from other components; 8 lines not</text>
-<text x="15.00" y="195.56" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">yet verified.</text>
+<text x="15.00" y="191.24" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">27 lines in the mechanical BOM: 6 made, 11 bought, 6 consumables, 4 assemblies from other components; 9 lines</text>
+<text x="15.00" y="195.56" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">not yet verified.</text>
 </svg>

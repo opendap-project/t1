@@ -118,6 +118,24 @@ status = "defined"
 source = "case ADR 0004 item 3; box.toml [mount] dowel"
 
 [[part]]
+id = "datum-dowel"
+name = "Board datum dowel pin (DH1)"
+qty = 1
+kind = "bought"
+spec = "ISO 2338 1 h6 x 2.5 mm, stainless, pressed to the bottom of the 1.8 mm reamed hole in DH1's pillar; locates the board's round DH1"
+status = "defined"
+source = "board ADR 0036; case core spec (Board); core.toml [board_datum] dowel"
+
+[[part]]
+id = "datum-diamond-pin"
+name = "Board datum diamond pin (DH2)"
+qty = 1
+kind = "bought"
+spec = "diamond pin, 1.425 mm across its lands, 2.5 mm long, pressed like the dowel into DH2's pillar at (23.25, 43.50); sets the board's orientation in the round 1.60 mm DH2. The pin's drawing is not chosen: shank and length tolerance UNVERIFIED"
+status = "UNVERIFIED"
+source = "board ADR 0036; case board-datum study (diagonal-anchors-2.7-diamond); core.toml [board_datum] pin_tips"
+
+[[part]]
 id = "speaker-screw"
 name = "Speaker box screw"
 qty = 1
@@ -193,11 +211,11 @@ source = "case ADR 0004 (Consequences, Design for manufacturing: Assembly and Yi
 [[operation]]
 id = "core-prep"
 title = "Prepare the core"
-parts = ["core", "membrane", "dowel", "speaker-insert", "button-cap"]
-action = "Membrane in its pocket round the speaker slit; the two dowels pressed into the lugs; the speaker screw's insert heat-set into its boss; the button caps pushed out into their openings from inside, each flange snapping past its two stops into the counterbore"
+parts = ["core", "membrane", "dowel", "datum-dowel", "datum-diamond-pin", "speaker-insert", "button-cap"]
+action = "Membrane in its pocket round the speaker slit; the two dowels pressed into the lugs; the board's datum pins pressed to the bottom of their pillars' holes, the dowel in DH1's, the diamond pin in DH2's with its lands across the line to DH1; the speaker screw's insert heat-set into its boss; the button caps pushed out into their openings from inside, each flange snapping past its two stops into the counterbore"
 tool = "a press for the dowels (not specified); a soldering-iron tip for the insert"
-check = "the dowels' height; the insert square and flush; each cap free between its counterbore's floor and its stops"
-source = "case/core/core.toml [openings] dfm and [side_keys]; case ADR 0004 item 3; case ADR 0009 item 3; case/studies/speaker-screw"
+check = "the dowels' height; each datum pin bottomed, its tip at z 4.254 to 4.654 (below the board's front face); the insert square and flush; each cap free between its counterbore's floor and its stops"
+source = "case/core/core.toml [openings] dfm, [side_keys] and [board_datum]; case ADR 0004 item 3; case ADR 0009 item 3; board ADR 0036; case/studies/speaker-screw"
 
 [[operation]]
 id = "pocket-floor"

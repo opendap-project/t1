@@ -13,6 +13,8 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 | Speaker box adhesives: the seat ring and the module board's frame | 2 | material | die-cut pressure-sensitive adhesive, 0.1 mm | UNVERIFIED | case ADR 0004 item 1; box.toml [body] psa_source | 1 |
 | Side button cap | 4 | fabricated | PC caps, one per button: Action a round disc, Volume + and Volume - two half-capsules (two buttons, the core's wall between them), Main a ribbed capsule (case industrial design spec section 3, T1-059; sizes the industrial design's to confirm); each slides in its own opening, its flange in the wall's counterbore (0.6 mm skin outside); free travel to the core's inward stops 0.6 +-0.1 mm for Action, 0.35 +-0.1 mm for the others; the drawing is not made | provisional | case ADR 0009 item 3; case/core/core.toml [side_keys] caps and [openings] dfm, side button | 2 |
 | Case core | 1 | fabricated | PC or ABS (CASE-020), machined or printed at low scale | provisional | case core spec; case/core/core.toml | 2 |
+| Board datum diamond pin (DH2) | 1 | bought | diamond pin, 1.425 mm across its lands, 2.5 mm long, pressed like the dowel into DH2's pillar at (23.25, 43.50); sets the board's orientation in the round 1.60 mm DH2. The pin's drawing is not chosen: shank and length tolerance UNVERIFIED | UNVERIFIED | board ADR 0036; case board-datum study (diagonal-anchors-2.7-diamond); core.toml [board_datum] pin_tips | 2 |
+| Board datum dowel pin (DH1) | 1 | bought | ISO 2338 1 h6 x 2.5 mm, stainless, pressed to the bottom of the 1.8 mm reamed hole in DH1's pillar; locates the board's round DH1 | defined | board ADR 0036; case core spec (Board); core.toml [board_datum] dowel | 2 |
 | Speaker box dowel pin | 2 | bought | ISO 2338 1 h6 x 2.5 mm, pressed 1.4 mm into the core's lugs | defined | case ADR 0004 item 3; box.toml [mount] dowel | 2 |
 | Speaker port acoustic membrane | 1 | bought | IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more | open | case/core/core.toml [openings] dfm, speaker port; board ADR 0035 ingress | 2 |
 | Speaker box screw's threaded insert | 1 | bought | RAF M16X115H: M1.6 x 0.35 tapered brass heat-set insert, 3.28 mm long, in a 3.0 mm hole 3.78 mm deep in the core's 6.25 mm boss; its pull-out and torque-out in PC are not stated (UNVERIFIED) | provisional | case/studies/speaker-screw (heat-set-boss); case/speaker-box/box.toml [mount] insert | 2 |
@@ -34,10 +36,11 @@ Status: **defined** decided and specified; **provisional** decided, values may m
 
 ## Not settled
 
-8 of 25 parts:
+9 of 27 parts:
 
 - **Speaker box front gasket** (UNVERIFIED): die-cut closed-cell foam, 0.5 mm, compressed to 0.3 mm against the acoustic membrane
 - **Speaker box adhesives: the seat ring and the module board's frame** (UNVERIFIED): die-cut pressure-sensitive adhesive, 0.1 mm
+- **Board datum diamond pin (DH2)** (UNVERIFIED): diamond pin, 1.425 mm across its lands, 2.5 mm long, pressed like the dowel into DH2's pillar at (23.25, 43.50); sets the board's orientation in the round 1.60 mm DH2. The pin's drawing is not chosen: shank and length tolerance UNVERIFIED
 - **Speaker port acoustic membrane** (open): IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more
 - **Pocket floor adhesive dots** (UNVERIFIED): one low-tack pressure-sensitive adhesive dot per ledge piece, 0.6 mm square and 0.05 mm thick, in its pocket in the ledge's face; it holds the sheet until the pack goes in, and the sheet lifts off it for repair; the product is not chosen
 - **Pocket floor liner** (UNVERIFIED): polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge

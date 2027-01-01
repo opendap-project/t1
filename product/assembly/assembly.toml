@@ -98,11 +98,11 @@ basis = "the connectors sit under the board, out of reach once it is in the core
 [[step]]
 title = "Fit the board"
 items = ["main-board"]
-action = "The board, its strips hanging on their tails, into the core from the front, onto the four bosses that locate it; each strip onto its rib"
+action = "The board, its strips hanging on their tails, into the core from the front: its DH1 and DH2 holes onto their datum pins (DH1's dowel, DH2's diamond pin), then down onto the four bosses, which carry it; each strip onto its rib"
 tool = "by hand"
-check = "the board on all four bosses; each strip on its rib"
-source = "case core spec §3 (each screw from the back through the boss and the board into the faceplate); CASE-024"
-basis = "the board lies between the bosses and the faceplate"
+check = "both datum pins in their holes; the board seats flat on all four bosses with no force on the pins; each strip on its rib"
+source = "board ADR 0036 (the datum holes locate the board; the screws clamp it); case core spec (Board: datum A the boss tops, B and C the pins' bores); CASE-024"
+basis = "the pins locate the board and the bosses carry it; it lies between the bosses and the faceplate"
 
 [[step]]
 title = "Fit the faceplate"

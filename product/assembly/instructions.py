@@ -157,7 +157,9 @@ def figure(pg, doc, page, step, parts):
                             os.path.relpath(png, assembly.REPO))
         with open(png, "rb") as fh:
             data = base64.b64encode(fh.read()).decode("ascii")
-        ih = h - 2.0 - (8.0 if missing else 0.0)    # the caption below the image, never over it
+        note = "Not drawn, no STEP export yet: " + "; ".join(missing)
+        below = (len(wrap(note, W - 2 * M - 6, 2.6)) * 2.6 * 1.35 + 3.0) if missing else 0.0
+        ih = h - 2.0 - below                        # the caption below the image, never over it
         iw = ih * FIG_SIZE[0] / FIG_SIZE[1]
         pg.parts.append('<image x="%.2f" y="%.2f" width="%.2f" height="%.2f" href="data:image/png;base64,%s"/>' %
                         ((W - iw) / 2, top + 1.0, iw, ih, data))
@@ -166,9 +168,8 @@ def figure(pg, doc, page, step, parts):
         pg.box(M + 3, top + 7.7, 3.0, 3.0, stroke=RULE, fill=GREY)
         pg.text(M + 7.5, top + 10.1, "already in place", size=2.6, fill=MUTED)
         if missing:
-            pg.y = top + h - 7.0
-            pg.para(M + 3, "Not drawn, no STEP export yet: " + "; ".join(missing), W - 2 * M - 6, size=2.6,
-                    fill=MUTED)
+            pg.y = top + h - below
+            pg.para(M + 3, note, W - 2 * M - 6, size=2.6, fill=MUTED)
     else:
         pg.y = top + h / 2 - 4.0
         pg.para(M + 20, "No figure: no STEP export yet for " + "; ".join(missing or ["these parts"]),

@@ -17,7 +17,7 @@
 <text x="151.00" y="141.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Kind</text>
 <text x="173.00" y="141.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Status</text>
 <path d="M15.00 142.50 H195.00" stroke="#B8BEC4" stroke-width="0.25"/>
-<text x="15.00" y="146.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">16</text>
+<text x="15.00" y="146.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">18</text>
 <text x="137.00" y="146.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">× 1</text>
 <text x="151.00" y="146.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">assembly</text>
 <text x="173.00" y="146.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">provisional</text>
@@ -27,13 +27,16 @@
 <text x="15.00" y="163.89" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">FIXTURE</text>
 <text x="15.00" y="169.08" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">none</text>
 <text x="15.00" y="175.08" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">DO</text>
-<text x="15.00" y="180.27" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">The board, its strips hanging on their tails, into the core from the front, onto the four bosses that</text>
-<text x="15.00" y="184.86" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">locate it; each strip onto its rib</text>
-<text x="15.00" y="190.86" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">CHECK BEFORE THE NEXT STEP</text>
-<rect x="15.00" y="193.36" width="3.40" height="3.40" rx="0.00" fill="none" stroke="#1E2226" stroke-width="0.30"/>
-<text x="21.00" y="197.05" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">the board on all four bosses; each strip on its rib</text>
-<text x="15.00" y="203.06" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">WHY HERE</text>
-<text x="15.00" y="207.71" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="start">the board lies between the bosses and the faceplate</text>
-<text x="15.00" y="213.71" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">SOURCE</text>
-<text x="15.00" y="218.09" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">case core spec §3 (each screw from the back through the boss and the board into the faceplate); CASE-024</text>
+<text x="15.00" y="180.27" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">The board, its strips hanging on their tails, into the core from the front: its DH1 and DH2 holes onto</text>
+<text x="15.00" y="184.86" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">their datum pins (DH1's dowel, DH2's diamond pin), then down onto the four bosses, which carry it; each</text>
+<text x="15.00" y="189.45" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">strip onto its rib</text>
+<text x="15.00" y="195.45" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">CHECK BEFORE THE NEXT STEP</text>
+<rect x="15.00" y="197.95" width="3.40" height="3.40" rx="0.00" fill="none" stroke="#1E2226" stroke-width="0.30"/>
+<text x="21.00" y="201.64" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">both datum pins in their holes; the board seats flat on all four bosses with no force on the pins;</text>
+<text x="21.00" y="206.23" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">each strip on its rib</text>
+<text x="15.00" y="212.23" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">WHY HERE</text>
+<text x="15.00" y="216.88" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="start">the pins locate the board and the bosses carry it; it lies between the bosses and the faceplate</text>
+<text x="15.00" y="222.88" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">SOURCE</text>
+<text x="15.00" y="227.26" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">board ADR 0036 (the datum holes locate the board; the screws clamp it); case core spec (Board: datum A the boss tops, B and C</text>
+<text x="15.00" y="231.04" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">the pins' bores); CASE-024</text>
 </svg>

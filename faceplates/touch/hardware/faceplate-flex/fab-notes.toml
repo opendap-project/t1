@@ -50,7 +50,7 @@ sources = "spec §8, §9"
 
 [[question]]
 id = "Q9"
-text = "Please run a flying-probe net test (opens and shorts, every net, 100 %) on every bare flex before shipping. The probe targets are the FH35C tail contacts and the SMT lands, on stiffened areas. How do you hold the flex for the probe, and what probe force and minimum target do you use on polyimide?"
+text = "Please run a flying-probe net test (opens and shorts, every net, 100 %) on every bare flex before shipping. The probe targets are the FH35C tail contacts and the SMT lands, on stiffened areas. How do you hold the flex for the probe, and what probe force and minimum target do you use on polyimide? The package carries our netlist as IPC-D-356 (.d356) and in the IPC-2581 file (.xml): which do you test against? Please test against the netlist we send, not one extracted from the Gerbers."
 sources = "FFX-34, FFX-35, product ADR 0008"
 
 [[note]]
@@ -138,7 +138,7 @@ confirm = "Q8"
 
 [[note]]
 section = "Test"
-text = "Flying-probe net test of every bare flex, opens and shorts on every net, 100 %; targets are the FH35C tail contacts and the SMT lands on stiffened areas."
+text = "Flying-probe net test of every bare flex, opens and shorts on every net, 100 %, against the netlist in the package (IPC-D-356 and IPC-2581); targets are the FH35C tail contacts and the SMT lands on stiffened areas."
 sources = "FFX-34, FFX-35"
 confirm = "Q9"
 

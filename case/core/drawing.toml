@@ -17,7 +17,7 @@ material = "PC or ABS (CASE-020), grade not chosen"
 scale = "plan view 2:1, wall views 4:1"
 notes = [
   "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
-  "Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation). D: the cavity's inner walls at the faceplate's band (the faceplate's grooves and its visible gap).",
+  "Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation). D: the cavity's inner walls at the faceplate's band (the faceplate's pads and its visible gap).",
   "Inner corners of PC are notch-sensitive: every counterbore's floor meets its wall in R0.1 (the CAD draws it sharp).",
   "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
 ]
@@ -171,20 +171,19 @@ tol = [
 ]
 
 [[critical]]
-name = "Faceplate grooves"
-features = ["faceplate-groove-*"]
-what = "three grooves in the walls, open to the front rim, each taking a tab on the faceplate's edge: top and bottom set x and the rotation, right sets y (faceplate interface, alignment)"
+name = "Faceplate pads"
+features = ["faceplate-pad-*"]
+what = "six pads below the lens, the faceplate's edge a sliding fit between opposite pads (faceplate interface, alignment); lead-in chamfer 0.2 x 45 degrees on each pad's front edge"
 tol = [
-  { on = "width", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
-  { on = "position along its wall, to D", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
-  { on = "depth", plus = 0.05, minus = 0.05, source = "ISO 2768-f: the tab's 0.1 room to the groove's floor covers it (faceplate-location results); design choice" },
+  { on = "height off the wall, to D", plus = 0.05, minus = 0.05, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
+  { on = "position along its wall", plus = 0.2, minus = 0.2, source = "the frame's land is longer than the pad by more than this; design choice" },
 ]
-note = "0.48 of the wall stays behind each groove; the moulder confirms it fills (UNVERIFIED)"
+note = "each pad's face sets the faceplate's fit; the board passes the pads with 0.05 at the worst (faceplate-location results)"
 
 [[critical]]
 name = "Cavity at the faceplate's band (D)"
 features = ["cavity"]
 what = "the inner walls' width and height from the seat to the front rim, the faceplate's visible gap"
 tol = [
-  { on = "width and height", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
+  { on = "width and height", plus = 0.05, minus = 0.05, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
 ]

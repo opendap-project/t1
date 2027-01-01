@@ -16,6 +16,8 @@ The visible gap: the faceplate's edge against the walls, its half-spread each si
 | d-core-posts | production | ±1.133 | ±0.443 | (-24.05, -46.3) | 1.18 | ±1.493 | ±0.625 | ±0.319 | 0 | fail: gap spread 0.443 > 0.15; the location moves the picture 0.319 > 0.15 |
 | e-wall-grooves | prototype | ±0.425 | ±0.161 | (-24.05, -46.3) | 0.47 | ±0.897 | ±0.415 | ±0.142 | 0 | fail: gap spread 0.161 > 0.15 |
 | e-wall-grooves | production | ±1.118 | ±0.413 | (-24.05, -46.3) | 1.17 | ±1.515 | ±0.615 | ±0.300 | 0 | fail: gap spread 0.413 > 0.15; the location moves the picture 0.300 > 0.15 |
+| f-fit-pads | prototype | ±0.393 | ±0.144 | (-30.05, -40.3) | 0.44 | ±0.792 | ±0.404 | ±0.104 | 0 | pass |
+| f-fit-pads | production | ±0.956 | ±0.355 | (-30.05, -40.3) | 1.01 | ±1.377 | ±0.612 | ±0.294 | 0 | fail: gap spread 0.355 > 0.15; the location moves the picture 0.294 > 0.15 |
 
 ## The tolerance each option needs
 
@@ -28,6 +30,20 @@ The largest feature tolerance, the same ± on every feature of its chain whateve
 | c-sleeves | — | — |
 | d-core-posts | ±0.045 | ±0.045 |
 | e-wall-grooves | ±0.045 | ±0.045 |
+| f-fit-pads | ±0.050 | ±0.050 |
+
+## What each option takes to build
+
+At production with the tolerance it needs (±0.045 where it needs none): the board's insertion from the front past the locators, the thinnest wall (`[wall]`), the seam at the front rim, and the shock: the bound 89 N (the faceplate zone full of glass at T1-093's 1 000 m/s², `[shock]`) on one locator, against the yield over 1.5 (typical yields, UNVERIFIED).
+
+| Option | Insertion | Wall and clearances | Rim | Shock |
+|---|---|---|---|---|
+| a-edge | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the edge on the walls: no locator to load |
+| b-pins | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | steel pins: not the weak link, not computed |
+| c-sleeves | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the steel sleeves: not computed |
+| d-core-posts | fail: over the board's outline: a notch in the board at each | pass: full wall | pass: nothing reaches the rim | fail: a post bending under 89 N: 787 MPa (limit 41) |
+| e-wall-grooves | pass: nothing over the board's outline | fail: 0.35 behind each groove (min 0.6) | fail: the seam opens to 1.28 over each groove at the front rim | fail: a tab bending under 89 N: 130 MPa (limit 50) |
+| f-fit-pads | pass: the board passes the pads with 0.050 at the worst | pass: full wall; the pads 0.80 clear of the flex's head and foot | pass: nothing reaches the rim | pass: a pad bearing 89 N: 21 MPa (limit 41) |
 
 ## What each option changes
 
@@ -38,13 +54,12 @@ The largest feature tolerance, the same ± on every feature of its chain whateve
 | (c) Located sleeves: a spigot on the H3 and H4 sleeves into the board's anchor holes | H3 and H4 become locating holes (their 2.7 size and position on the fab notes) | none | each H3 and H4 sleeve turned with a 2.6 spigot, 0.8 long; H4's relieved across the line |
 | (d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring | its locators stand over the board's outline ((18, 44.6), (18, -43.2)), which enters from the front past them: a notch in the board's edge at each | two shelves 2.4 mm wide on the top and bottom walls' inner faces at x 18.0, each with a 1.2 mm post from the seat up; critical dimensions on the core's drawing | a 1.25 mm hole in the frame's top band and a 1.25 x 2.0 mm slot along y in its bottom band |
 | (e) Three grooves in the core's walls (top, bottom, right), open to the front, taking three tabs on the frame's edge | none (the grooves are recesses in the walls: the board passes them) | three grooves in the walls' inner faces, from the front rim down to z 6.3, their depth from the worst shift (results); critical dimensions on the core's drawing | three tabs on the frame's edge at z 6.4 to 7.6, their reach from the nominal gap and the worst shift (results) |
+| (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them | none (the pads stand 0.2 off the walls; the board passes them with its 0.5 edge gap) | six pads on the walls' inner faces at z 6.6 to 8.0, 3.0 long, 0.2 high, with lead-in chamfers: two on each side wall at y +-30, one on the top and bottom walls at x 19.0, east of the faceplate flex's head and foot; critical dimensions on the core's drawing | the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): local lands on it that reach the pads |
 
 ## The display's own terms
 
 The same for every option: the active area's place in the module (±0.30, UNVERIFIED that the drawing's general tolerance applies) and the module's float in the frame's pocket (prototype ±0.250, production ±0.446). The active area's nominal centre is (0.00, 4.05): 2.55 above the module's, since the FPC's margin is the wider. Against a window printed on the faceplate's lens, these terms, not the location, set the black border's evenness.
 
-**Chosen:** (e) Three grooves in the core's walls (top, bottom, right), open to the front, taking three tabs on the frame's edge. Its critical dimensions at ±0.045: the visible gap ±0.383 worst, ±0.145 RSS (a nominal gap of 0.43); the location moves the picture ±0.128 RSS.
+**Chosen:** (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them. Its critical dimensions at ±0.050: the visible gap ±0.393 worst, ±0.144 RSS (a nominal gap of 0.44); the location moves the picture ±0.104 RSS.
 
-Its grooves and tabs at that tolerance: the worst shift of a tab normal to its wall ±0.260; each tab reaches 0.79 past the frame's edge (the 0.43 gap and 0.36 into its groove, 1.60 groove wide, 1.50 tab); each groove is 0.72 deep, leaving 0.48 of the 1.20 wall.
-
-The tabs clear the faceplate flex's outline by 0.55 beyond its 0.2 clearance, and stand above the board's front parts (z 6.4 to 7.6 over 5.8).
+Its pads at that tolerance: 6 pads 3.0 long and 0.20 off the walls at z 6.6 to 8.0; the frame's lands reach 0.218 past its edge to them (the 0.44 nominal gap less the pad and half the 0.05 fit), and the fit's clearance is 0.250 at the worst. The pads stand 0.3 above the faceplate flex's bare arm at the seat and clear of the corners, where a drop lands.

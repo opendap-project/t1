@@ -35,11 +35,33 @@ class Study(unittest.TestCase):
             tight = run.gap(self.c, o, dict(self.proto, feature_mm=0.05))["worst"]
             self.assertLessEqual(tight, loose, o["key"])
 
-    def test_the_wall_grooves_are_chosen(self):
+    def test_the_fit_pads_are_chosen(self):
         res, chosen = run.evaluate(self.c)
-        self.assertEqual(chosen["key"], "e-wall-grooves")
+        self.assertEqual(chosen["key"], "f-fit-pads")
         self.assertEqual(chosen["parts"], 0)
         self.assertFalse(chosen["board_change"])
+        self.assertTrue(all(v is not False for v, _ in chosen["build"].values()))
+
+    def test_the_grooves_thin_the_wall_open_the_rim_and_break_in_a_drop(self):
+        res, _ = run.evaluate(self.c)
+        e = next(r for r in res if r["key"] == "e-wall-grooves")["build"]
+        self.assertFalse(e["wall"][0])
+        self.assertFalse(e["rim"][0])
+        self.assertFalse(e["shock"][0])
+
+    def test_the_board_passes_the_pads_and_a_taller_pad_blocks_it(self):
+        o = dict(self.opt["f-fit-pads"])
+        prod = dict(self.c["process"]["production"], feature_mm=0.05)
+        self.assertTrue(run.buildable(self.c, o, prod)["insertion"][0])
+        o["pad_mm"] = [3.0, 0.3]
+        self.assertFalse(run.buildable(self.c, o, prod)["insertion"][0])
+
+    def test_a_fit_floats_half_its_clearance_at_the_centre(self):
+        o = self.opt["f-fit-pads"]
+        w, _ = run.fit_offset(self.c, o, self.proto, (0.0, 0.0), 0, wall=False)
+        fw, _ = run.fit_clearance(self.c, o, self.proto, 0)
+        near = min((m for m, ax in run.pad_sites(self.c, o) if ax == 0), key=lambda m: math.hypot(*m))
+        self.assertAlmostEqual(w, fw / 2 + run.feature(self.proto, math.hypot(*near)), places=9)
 
     def test_posts_over_the_board_need_notches_in_it(self):
         self.assertTrue(run.blocks_board(self.c, self.opt["d-core-posts"]))
@@ -57,14 +79,6 @@ class Study(unittest.TestCase):
         res, _ = run.evaluate(self.c)
         sleeves = next(r for r in res if r["key"] == "c-sleeves")
         self.assertIsNone(sleeves["scales"]["production"]["needed_mm"])
-
-    def test_the_tabs_clear_the_flex_and_the_board(self):
-        o = self.opt["e-wall-grooves"]
-        gv = run.grooves(self.c, o, dict(self.c["process"]["production"], feature_mm=0.045))
-        cl = run.tab_clearances(self.c, o, gv)
-        self.assertGreater(cl["flex_mm"], 0.0)
-        self.assertTrue(cl["over_parts"])
-        self.assertGreater(gv["wall_left"], 0.0)
 
     def test_results_current(self):
         self.assertEqual(run.main(["--check"]), 0)

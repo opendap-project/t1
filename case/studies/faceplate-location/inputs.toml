@@ -61,17 +61,18 @@ anchor_hole_mm = 2.7
 anchors = { H3 = [-26.05, -27.0], H4 = [26.8, -27.0] }
 outline_mm = [-29.55, -45.8, 29.55, 45.8]
 outline_source = "board/export/t1-main-board.facts.json board.outline"
+outline_tol_mm = 0.2            # the routed outline, a board fab's published capability (board-datum inputs outline_mm)
+edge_gap_mm = 0.5               # the outline to the walls' inner faces (board-datum inputs edge_gap_mm)
 
-# ---- What the tabs must clear (the frame's tabs stand in the display layer at z 6.4 to 7.6) ----
-# The faceplate flex's outline, PROVISIONAL and flat: faceplates/touch/hardware/faceplate-flex/flex.toml [pcb] foot,
-# arm and head, plus its envelope_clearance 0.2. The board's front parts stay under z 5.8 (PCB-Z-03: parts <= 1.0 mm
-# over the board's front face at 4.8).
+# ---- What the locators must clear ----
+# The faceplate flex lies at the seat, bare along its arm by the left wall and about 0.1 thick (flex.toml [pcb] arm;
+# stackup.toml), PROVISIONAL and flat.
 [clear]
-flex_mm = [[-29.85, -46.1, 15.0, -40.0], [-29.85, -40.0, -28.15, 43.67], [-29.85, 43.3, 16.5, 46.1]]
+flex_top_z = 6.3
+# The flex's head and foot, which carry parts: the pads keep off them in plan (foot, head; envelope_clearance 0.2)
+flex_parts_mm = [[-29.85, -46.1, 15.0, -40.0], [-29.85, 43.3, 16.5, 46.1]]
 flex_clearance_mm = 0.2
-flex_source = "faceplates/touch/hardware/faceplate-flex/flex.toml [pcb] foot, arm, head, envelope_clearance"
-board_parts_top_z = 5.8
-tab_z = [6.4, 7.6]
+flex_source = "faceplates/touch/hardware/faceplate-flex/flex.toml [pcb] arm; stackup.toml"
 
 # ---- The criteria (design choices; no requirement sets a faceplate gap: the industrial design spec confirms) ----
 [criteria]
@@ -85,6 +86,29 @@ aa_source = "design choice: the display's own terms (its active area +-0.3, its 
 # confirm it.
 holdable_mm = 0.03
 holdable_source = "design assumption, UNVERIFIED: confirmed with the machinist's and the moulder's quotes"
+
+# ---- What a locator must survive and be built with ----
+# The shock: T1-093, ETSI EN 300 019-2-7 class 7M3, 1 000 m/s2 (case ADR 0010). No faceplate mass is recorded, so the
+# load takes a bound: the whole faceplate zone (the cavity from the seat, z 6.1, to the front, z 12.5) filled with
+# glass. The stress a locator may carry: the yield over 1.5 (a design choice). Yields: typical values for the family
+# (faceplates/touch/hardware/studies/frame-material inputs), UNVERIFIED until the grade's data sheet is read.
+[shock]
+accel_m_s2 = 1000
+accel_source = "T1-093 (ETSI EN 300 019-2-7 class 7M3); case ADR 0010"
+zone_z = [6.1, 12.5]
+density_g_cm3 = 2.5
+density_source = "soda-lime glass, typical, UNVERIFIED: a bound above any faceplate of frame, display and lens"
+safety = 1.5
+yield_mpa = { core = 62, frame = 75 }
+yield_source = "frame-material inputs: PC 62, PC-GF10 75 MPa (typical, UNVERIFIED)"
+
+# The thinnest wall the core is built with: the side keys' cap skin and the membrane pocket's skin, 0.6 mm (case
+# core.toml [side_keys] cap_skin_mm, [membrane] skin_min_mm); the counterbores' 0.5 to 0.6 (core.toml [board_mount],
+# UNVERIFIED: the moulder confirms). Nothing here goes thinner than 0.6.
+[wall]
+min_mm = 0.6
+min_source = "case/core/core.toml [side_keys] cap_skin_mm, [membrane] skin_min_mm"
+thickness_mm = 1.2
 
 # ---- The options ----
 # Each locates the faceplate by a round locator (a) and a second one that takes only the rotation (b, across the line
@@ -100,6 +124,7 @@ key = "a-edge"
 name = "(a) The faceplate's edge located by the core's front opening (a sliding fit all round)"
 kind = "edge"
 board_change = false
+shock_note = "the edge on the walls: no locator to load"
 parts = 0
 board = "none"
 case = "the front opening's width and height become fit dimensions (drawing rows)"
@@ -114,6 +139,7 @@ through_board = true
 a_mm = [18.0, 44.6]
 b_mm = [18.0, -43.2]
 board_change = true
+shock_note = "steel pins: not the weak link, not computed"
 parts = 2
 board = "two new NPTH through the board's top and bottom bands, clear of parts (router's placement)"
 case = "two pillars from the floor to the board, the pins pressed in"
@@ -127,6 +153,7 @@ a_hole = "H3"
 b_hole = "H4"
 spigot_mm = 2.6
 board_change = true
+shock_note = "the steel sleeves: not computed"
 parts = 0
 board = "H3 and H4 become locating holes (their 2.7 size and position on the fab notes)"
 case = "none"
@@ -140,6 +167,8 @@ locator = "moulded"
 a_mm = [18.0, 44.6]
 b_mm = [18.0, -43.2]
 footprint_r_mm = 1.2
+post_d_mm = 1.2
+post_lever_mm = 1.5             # from the shelf's top (the seat) to the middle of the post's engagement in the frame
 board_change = false
 parts = 0
 board = "none"
@@ -157,9 +186,26 @@ c_mm = [30.05, 0.0]
 board_change = false
 parts = 0
 board = "none (the grooves are recesses in the walls: the board passes them)"
-margin_mm = 0.1                 # the tab's least engagement past the worst shift, and its least room to the groove's floor
+engage_min_mm = 0.1             # the tab's least engagement in its groove, at the worst
+room_min_mm = 0.05              # the tab's least room to the groove's floor, at the worst
+tab_height_mm = 1.2             # z 6.4 to 7.6
+open_front = true               # the tab enters from the front, so each groove runs up to the front rim
 groove_width_mm = 1.6
 tab_width_mm = 1.5
 wall_mm = 1.2
 case = "three grooves in the walls' inner faces, from the front rim down to z 6.3, their depth from the worst shift (results); critical dimensions on the core's drawing"
 faceplate = "three tabs on the frame's edge at z 6.4 to 7.6, their reach from the nominal gap and the worst shift (results)"
+
+[[option]]
+key = "f-fit-pads"
+name = "(f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them"
+kind = "fit"
+pads = [{ wall = "left", at = -30.0 }, { wall = "left", at = 30.0 }, { wall = "right", at = -30.0 }, { wall = "right", at = 30.0 }, { wall = "top", at = 19.0 }, { wall = "bottom", at = 19.0 }]
+pad_mm = [3.0, 0.2]             # length along the wall, height off it: the board passes with its 0.5 edge gap
+pad_z = [6.6, 8.0]              # above the faceplate flex's arm at the seat (bare, about 0.1 thick), under the lens
+fit_mm = 0.05                   # the fit's nominal clearance, across each pair of opposite pads
+board_change = false
+parts = 0
+board = "none (the pads stand 0.2 off the walls; the board passes them with its 0.5 edge gap)"
+case = "six pads on the walls' inner faces at z 6.6 to 8.0, 3.0 long, 0.2 high, with lead-in chamfers: two on each side wall at y +-30, one on the top and bottom walls at x 19.0, east of the faceplate flex's head and foot; critical dimensions on the core's drawing"
+faceplate = "the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): local lands on it that reach the pads"

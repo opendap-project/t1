@@ -46,17 +46,17 @@ def inputs(core_path=os.path.join(HERE, "..", "core.toml"), repo=REPO):
     return core, env, facts
 
 
-def alignment_grooves(al, hx, hy, top):
-    """The faceplate's locating grooves (faceplate interface [mechanical] alignment): a cut per groove in its wall's
-    inner face, its width along the wall and its depth into it, from its z range's bottom to the wall's front rim."""
-    (w, d), z, out = al["groove_mm"], [_r(al["groove_z_mm"][0]), _r(top + 0.01)], []
-    for g in al["grooves"]:
-        (x, y), s = g["at_mm"], {"top": 1, "bottom": -1, "right": 1, "left": -1}[g["wall"]]
-        box = (_box(x - w / 2, min(s * hy - 0.01 * s, s * (hy + d)), x + w / 2, max(s * hy - 0.01 * s, s * (hy + d)))
-               if g["wall"] in ("top", "bottom") else
-               _box(min(s * hx - 0.01 * s, s * (hx + d)), y - w / 2, max(s * hx - 0.01 * s, s * (hx + d)), y + w / 2))
-        out.append({"id": "faceplate-groove-" + g["wall"], "kind": "box", "op": "cut", "box": box, "z": z,
-                    "sets": g["sets"]})
+def alignment_pads(al, hx, hy):
+    """The faceplate's locating pads (faceplate interface [mechanical] alignment): a block per pad on its wall's inner
+    face, its length along the wall and its height off it, over its z range; each fused 0.01 into the wall."""
+    (w, d), out = al["pad_mm"], []
+    for n, g in enumerate(al["pads"], 1):
+        (x, y), wall = g["at_mm"], g["wall"]
+        box = {"top": _box(x - w / 2, hy - d, x + w / 2, hy + 0.01),
+               "bottom": _box(x - w / 2, -hy - 0.01, x + w / 2, -hy + d),
+               "right": _box(hx - d, y - w / 2, hx + 0.01, y + w / 2),
+               "left": _box(-hx - 0.01, y - w / 2, -hx + d, y + w / 2)}[wall]
+        out.append({"id": "faceplate-pad-%d" % n, "kind": "box", "op": "add", "box": box, "z": list(al["pad_z_mm"])})
     return out
 
 
@@ -319,9 +319,9 @@ def plan(core, env, facts, interior=True):
             feats.append({"id": "column-%s-bore" % name, "kind": "cyl", "op": "cut", "at": at,
                           "r": _r(screw_clearance(fm["screw"]) / 2), "z": [floor_bot, seat]})
 
-    # the faceplate's in-plane locators: grooves in the walls, open to the front, each taking a tab on its edge
-    if facts.get("faceplate_alignment", {}).get("kind") == "wall-grooves":
-        feats += alignment_grooves(facts["faceplate_alignment"], hx, hy, walls_z[1])
+    # the faceplate's in-plane locators: pads on the walls below the lens, its edge a fit between opposite pads
+    if facts.get("faceplate_alignment", {}).get("kind") == "fit-pads":
+        feats += alignment_pads(facts["faceplate_alignment"], hx, hy)
 
     # the faceplate's anchors: its standoff envelope on the board's front at each hole (an interface volume the
     # faceplate keeps within; not case material)

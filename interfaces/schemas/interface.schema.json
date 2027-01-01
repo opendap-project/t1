@@ -417,32 +417,30 @@
           "additionalProperties": false,
           "required": [
             "kind",
-            "grooves",
-            "groove_mm",
-            "groove_z_mm",
-            "tab_mm",
-            "tab_z_mm",
+            "pads",
+            "pad_mm",
+            "pad_z_mm",
+            "fit_mm",
             "tolerance_mm",
             "status",
             "source"
           ],
-          "description": "What locates the faceplate in plane: grooves in the case's walls, open to the front, each taking a tab on the faceplate's edge; each groove's centre on its wall's inner face in the T1 coordinate system (mm), its wall, and the axis it sets; the grooves' width and depth, their z range (CASE-012 frame), the tabs' width and reach past the faceplate's edge, their z range, and the tolerance every feature of the chain holds",
+          "description": "What locates the faceplate in plane: pads on the case's walls, below the lens, with the faceplate's edge a sliding fit between opposite pads; each pad's centre on its wall's inner face in the T1 coordinate system (mm) and its wall; the pads' length along the wall and height off it, their z range (CASE-012 frame), the fit's nominal clearance across each pair of opposite pads, and the tolerance every feature of the chain holds",
           "properties": {
             "kind": {
               "enum": [
-                "wall-grooves"
+                "fit-pads"
               ]
             },
-            "grooves": {
+            "pads": {
               "type": "array",
-              "minItems": 3,
+              "minItems": 4,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
                   "wall",
-                  "at_mm",
-                  "sets"
+                  "at_mm"
                 ],
                 "properties": {
                   "wall": {
@@ -460,17 +458,11 @@
                     },
                     "minItems": 2,
                     "maxItems": 2
-                  },
-                  "sets": {
-                    "enum": [
-                      "x",
-                      "y"
-                    ]
                   }
                 }
               }
             },
-            "groove_mm": {
+            "pad_mm": {
               "type": "array",
               "items": {
                 "type": "number"
@@ -478,7 +470,7 @@
               "minItems": 2,
               "maxItems": 2
             },
-            "groove_z_mm": {
+            "pad_z_mm": {
               "type": "array",
               "items": {
                 "type": "number"
@@ -486,21 +478,9 @@
               "minItems": 2,
               "maxItems": 2
             },
-            "tab_mm": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              },
-              "minItems": 2,
-              "maxItems": 2
-            },
-            "tab_z_mm": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              },
-              "minItems": 2,
-              "maxItems": 2
+            "fit_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
             },
             "tolerance_mm": {
               "type": "number",

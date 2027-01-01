@@ -12,7 +12,7 @@ The sheet: x -29.95 to 29.95, y -28.55 to 38.55, z 1.75 to 2.05 (aluminium 5052-
 
 ## STEP interference
 
-Inputs: sheet plan sha256 62b523b4924dd86e; sheet STEP sha256 39f41bc5589ec4d9; board STEP sha256 cefb726e2e2fe416; core STEP sha256 90da9c431205b868.
+Inputs: sheet plan sha256 62b523b4924dd86e; sheet STEP sha256 39f41bc5589ec4d9; board STEP sha256 cefb726e2e2fe416; core STEP sha256 6af0cf98e164695d.
 
 The sheet's STEP (one valid solid, 963.5 mm³) against the board's (0.2 mm, the board on its boss tops) and the core's (contact allowed).
 

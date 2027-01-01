@@ -278,6 +278,8 @@ def committed_version():
 
 
 def main(argv):
+    if set(argv) - {"--check"}:
+        raise SystemExit(__doc__)     # an unknown argument never starts a FreeCAD build
     core, env, facts = planner.inputs()
     p = planner.plan(core, env, facts)
     out, rows = matrices(core, p, facts)

@@ -135,6 +135,8 @@ def report(box, core, facts, p, measured=None):
 
 
 def main(argv):
+    if set(argv) - {"--check"}:
+        raise SystemExit(__doc__)     # an unknown argument never starts a FreeCAD build
     box, core, facts = planner.inputs()
     p = planner.plan(box, core, facts)
     if "--check" in argv:

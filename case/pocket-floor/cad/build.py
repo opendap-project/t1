@@ -131,6 +131,8 @@ def interference_inputs(p):
 
 
 def main(argv):
+    if set(argv) - {"--check"}:
+        raise SystemExit(__doc__)     # an unknown argument never starts a FreeCAD build
     core, p, facts = core_plan()
     out, r = report(p, facts)
     if "--check" in argv:

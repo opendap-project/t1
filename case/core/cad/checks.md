@@ -339,7 +339,7 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 4db76c06acf919bc; core STEP sha256 590635b73f37d10f; board STEP sha256 4750693b1e9ee09e.
+Inputs: plan sha256 4db76c06acf919bc; core STEP sha256 590635b73f37d10f; board STEP sha256 de87182ec6a17628.
 
 The core's STEP (one valid solid, 8850.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 

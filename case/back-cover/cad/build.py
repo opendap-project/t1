@@ -108,6 +108,8 @@ def interfere(tmp):
 
 
 def main(argv):
+    if set(argv) - {"--check"}:
+        raise SystemExit(__doc__)     # an unknown argument never starts a FreeCAD build
     cover, core, env = planner.inputs()
     p = planner.plan(cover, core, env)
     out, rows = report(cover, p)

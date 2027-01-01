@@ -21,9 +21,9 @@ id = "side-key-strips"
 name = "Side-key flex strips, assembled (left: Action, Vol+, Vol-; right: Main)"
 qty = 2
 kind = "component"
-spec = "each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and its SMT M1.6 lock nuts reflowed with them (UNVERIFIED part); the tail mates an FH35C-9S on the board's back (board side-key flex spec)"
+spec = "each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and two SMT M1.6 lock nuts (four in all), one past each end switch, reflowed with them (UNVERIFIED part); the tail mates an FH35C-9S on the board's back (board side-key flex spec)"
 status = "provisional"
-source = "case ADR 0009 items 2 and 6; board side-key flex spec"
+source = "case ADR 0009 items 2 and 6; board side-key flex spec §6 and §7; side-keys component"
 
 [[item]]
 id = "speaker-module"

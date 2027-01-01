@@ -192,10 +192,10 @@ id = "button-cap"
 name = "Side button cap"
 qty = 4
 kind = "fabricated"
-spec = "PC cap sliding in each side-button opening, its flange in the wall's counterbore (0.6 mm skin outside); free travel to the core's inward stop 0.6 +-0.1 mm for Action, 0.35 +-0.1 mm for the others; the drawing is not made"
+spec = "PC caps, one per button: Action a round disc, Volume + and Volume - two half-capsules (two buttons, the core's wall between them), Main a ribbed capsule (case industrial design spec section 3, T1-059; sizes the industrial design's to confirm); each slides in its own opening, its flange in the wall's counterbore (0.6 mm skin outside); free travel to the core's inward stops 0.6 +-0.1 mm for Action, 0.35 +-0.1 mm for the others; the drawing is not made"
 status = "provisional"
-source = "case ADR 0009 item 3; case/core/core.toml [openings] dfm, side button"
-facts = [{ value = 4, from = "len:case/core/core.toml#openings.dfm.3.refs" },
+source = "case ADR 0009 item 3; case/core/core.toml [side_keys] caps and [openings] dfm, side button"
+facts = [{ value = 4, from = "len:case/core/core.toml#side_keys.caps" },
          { value = "button caps placed in the openings by hand (low) or fixture (high)", from = "case/core/core.toml#openings.dfm.3.assembly" }]
 
 [[part]]

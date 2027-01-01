@@ -1018,7 +1018,7 @@ open = [8]
 id = "PCB-R-07"
 level = "Q2"
 section = "8"
-title = "Input to the case: the antenna on the inside of the top wall (≈ 60.1 × 14.2 mm area with 1.2 mm walls), its radiating element ≥ 5 mm from planes and large metal parts (battery, metal pocket floor, microSD shell, display frame, HAT metal) and ≥ 2.0 mm from a small floating metal part no larger than an M2 screw with its nut (ADR 0018 note of 2026-12-31), the zone uncoated; both distances are UNVERIFIED until the prototype's measurement"
+title = "Input to the case: the antenna on the inside of the top wall (≈ 60.1 × 14.2 mm area with 1.2 mm walls), its radiating element ≥ 5 mm from planes and large metal parts (battery, metal pocket floor, microSD shell, display frame, HAT metal) and, for a small floating metal part, ≥ 2.0 mm within an M2 screw with its nut and ≥ 3.0 mm within a Ø4.0 × 5.0 mm cylinder (ADR 0018 note of 2026-12-31), the zone uncoated; both distances are UNVERIFIED until the prototype's measurement"
 enforced_by = ["case", "verification"]
 
 [[constraint]]

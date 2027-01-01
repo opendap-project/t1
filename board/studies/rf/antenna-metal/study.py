@@ -27,21 +27,31 @@ def load():
         return tomllib.load(f)
 
 
-def metal_wires(inp, gap_mm, x_mm):
-    """The screw (a wire along z) and the nut (a square loop round it, flats on x/y) as NEC wires:
-    [(x1, y1, z1, x2, y2, z2, radius, segments)] in metres. The antenna lies on y = 0; the metal sits on y < 0."""
-    m = inp["metal"]
-    rs = m["screw_diameter_mm"] / 2
-    yc = -(gap_mm + rs)                                   # screw axis
-    h = m["screw_length_mm"]
-    wires = [(x_mm, yc, -h / 2, x_mm, yc, h / 2, rs, 3)]
-    half = m["nut_across_flats_mm"] / 2                   # outer flat, 1 mm beyond the screw's surface for M2
-    rn = m["nut_height_mm"] / 2
-    c = half - rn                                          # loop centre line, so its outer face is the flat
-    z = h / 2 - rn
-    corners = [(x_mm - c, yc - c), (x_mm + c, yc - c), (x_mm + c, yc + c), (x_mm - c, yc + c)]
-    for (xa, ya), (xb, yb) in zip(corners, corners[1:] + corners[:1]):
-        wires.append((xa, ya, z, xb, yb, z, rn, 2))
+def metal_wires(part, gap_mm, x_mm):
+    """A metal part of inputs.toml, a body of revolution, as NEC wires [(x1, y1, z1, x2, y2, z2, radius, segments)]
+    in metres: its axis along z (parallel to the wall, across the antenna strip) at x_mm, centred on the strip, its
+    widest section's face gap_mm from the antenna's plane. The antenna lies on y = 0; the metal sits on y < 0."""
+    secs = part["sections"]
+    n, rw = part["wires"], part["wire_radius_mm"]
+    rmax = max(d for d, _ in secs) / 2
+    yc = -(gap_mm + rmax)
+    total = sum(h for _, h in secs)
+
+    def ring(r):
+        return [(x_mm + (r - rw) * math.sin(2 * math.pi * k / n), yc + (r - rw) * math.cos(2 * math.pi * k / n))
+                for k in range(n)]
+
+    wires, z = [], -total / 2
+    prev = None
+    for d, h in secs:
+        pts = ring(d / 2)
+        wires += [(x, y, z, x, y, z + h, rw, max(1, round(h / part["segment_mm"]))) for x, y in pts]
+        for zz in (z, z + h):                              # a ring at each end of the section
+            wires += [(xa, ya, zz, xb, yb, zz, rw, 1) for (xa, ya), (xb, yb) in zip(pts, pts[1:] + pts[:1])]
+        if prev is not None and abs(prev[0] - d / 2) > 1e-9:  # spokes join the step to the previous section
+            wires += [(xa, ya, z, xb, yb, z, rw, 1) for (xa, ya), (xb, yb) in zip(prev[1], pts)]
+        prev = (d / 2, pts)
+        z += h
     return [tuple(v * MM if i < 7 else v for i, v in enumerate(w)) for w in wires]
 
 
@@ -97,7 +107,7 @@ def solve(freq_mhz, kind, p, inp, metal=(), pattern=False):
         tag += 1
     c.geometry_complete(0)
     for k in range(first_metal, tag):
-        c.ld_card(5, k, 0, 0, inp["metal"]["conductivity_s_per_m"], 0, 0)
+        c.ld_card(5, k, 0, 0, inp["material"]["conductivity_s_per_m"], 0, 0)
     c.ex_card(0, 1, 1, 0, 1.0, 0, 0, 0, 0, 0)
     c.fr_card(0, 1, freq_mhz, 0)
     c.xq_card(0)
@@ -109,7 +119,7 @@ def solve(freq_mhz, kind, p, inp, metal=(), pattern=False):
     # the metal's
     sc = c.get_structure_currents(0)
     radius = {k: w[6] for k, w in enumerate(metal, start=first_metal)}
-    rs = math.sqrt(math.pi * freq_mhz * 1e6 * 4e-7 * math.pi / inp["metal"]["conductivity_s_per_m"])
+    rs = math.sqrt(math.pi * freq_mhz * 1e6 * 4e-7 * math.pi / inp["material"]["conductivity_s_per_m"])
     loss = sum(0.5 * abs(i) ** 2 * rs / (2 * math.pi * radius[t]) * d
                for i, t, d in zip(sc.get_current(), sc.get_current_segment_tag(), sc.get_current_segment_length())
                if t in radius)
@@ -175,9 +185,34 @@ def scaled(shift_mhz, q, f0, q_assumed):
     return s, 10 * math.log10(1 + x * x / 4)
 
 
-def verdict(shift_mhz, half_width_mhz, drop_db, crit):
-    ok = abs(shift_mhz) <= crit["max_shift_of_half_width"] * half_width_mhz and drop_db <= crit["max_efficiency_drop_db"]
+def verdict(drop_db, untuned_db, crit):
+    """Negligible when the efficiency drop at the stand-in's own Q and the mismatch the shift would cost an antenna of
+    the band's highest Q, untuned, both stay within the efficiency budget."""
+    ok = drop_db <= crit["max_efficiency_drop_db"] and untuned_db <= crit["max_efficiency_drop_db"]
     return "negligible" if ok else "significant"
+
+
+def worst_case(inp, band, kind, p, part, gap, base):
+    """The worst position along the antenna for one part at one gap: the row of the matrix."""
+    f0 = band["centre_mhz"]
+    z0, e0, ext, q, qm = base
+    worst = None
+    for t in inp["sweep"]["along"]:
+        metal = metal_wires(part, gap, t * ext)
+        fr = resonance(kind, p, inp, metal, f0)
+        z, e = solve(f0, kind, p, inp, metal, pattern=True)
+        shift = (fr - f0) if fr else float("inf")
+        mis = mismatch_db(z, z0)
+        drop = 10 * math.log10(e0 / e) + mis
+        s_q, loss_q = scaled(shift, q, f0, qm)
+        row = {"band": band["name"], "kind": kind, "p": p, "q": q, "qm": qm, "part": part["name"], "gap": gap,
+               "along": t, "shift": shift, "eff_db": 10 * math.log10(e / e0), "mismatch": mis, "drop": drop,
+               "s_q": s_q, "loss_q": loss_q,
+               "verdict": verdict(drop, loss_q, inp["criteria"])}
+        score = max(drop, loss_q)
+        if worst is None or score > worst[0]:
+            worst = (score, row)
+    return worst[1]
 
 
 def run(inp):
@@ -187,32 +222,17 @@ def run(inp):
         for kind in band["standins"]:
             p = tune(kind, inp, f0)
             z0, e0 = solve(f0, kind, p, inp, pattern=True)
-            ext = half_extent(kind, p, inp)
-            q = q_factor(kind, p, inp, f0)
-            qm = q_max(band, inp["criteria"]["vswr"])
-            for gap in inp["sweep"]["gap_mm"]:
-                worst = None
-                for t in inp["sweep"]["along"]:
-                    metal = metal_wires(inp, gap, t * ext)
-                    fr = resonance(kind, p, inp, metal, f0)
-                    z, e = solve(f0, kind, p, inp, metal, pattern=True)
-                    shift = (fr - f0) if fr else float("inf")
-                    mis = mismatch_db(z, z0)
-                    drop = 10 * math.log10(e0 / e) + mis
-                    s_q, loss_q = scaled(shift, q, f0, qm)
-                    cand = {"s_q": s_q, "loss_q": loss_q, "qm": qm, "band": band["name"], "kind": kind, "p": p, "q": q, "gap": gap, "along": t, "shift": shift,
-                            "eff_db": 10 * math.log10(e / e0), "mismatch": mis, "drop": drop,
-                            "verdict": verdict(shift, band["half_width_mhz"], drop, inp["criteria"])}
-                    score = abs(cand["shift"]) / band["half_width_mhz"] + cand["drop"]
-                    if worst is None or score > worst[0]:
-                        worst = (score, cand)
-                rows.append(worst[1])
+            base = (z0, e0, half_extent(kind, p, inp), q_factor(kind, p, inp, f0),
+                    q_max(band, inp["criteria"]["vswr"]))
+            for part in inp["part"]:
+                for gap in inp["sweep"]["gap_mm"]:
+                    rows.append(worst_case(inp, band, kind, p, part, gap, base))
     return rows
 
 
-def limit(rows, band):
-    """The smallest gap from which every larger gap in the sweep is negligible for band, or None."""
-    gaps = sorted((r["gap"], r["verdict"]) for r in rows if r["band"] == band and r["verdict"] != "skip")
+def limit(rows, band, part):
+    """The smallest gap from which every larger gap in the sweep is negligible for band and part, or None."""
+    gaps = sorted((r["gap"], r["verdict"]) for r in rows if r["band"] == band and r.get("part") == part)
     gaps = [(g, "negligible" if all(v == "negligible" for gg, v in gaps if gg == g) else "significant")
             for g in sorted({g for g, _ in gaps})]
     ok = None
@@ -226,25 +246,27 @@ def limit(rows, band):
 def render(inp, rows):
     crit = inp["criteria"]
     out = ["<!-- @generated by study.py; do not edit -->", "", "# Metal near the antenna: results", "",
-           "Worst position along the antenna for each gap (screw surface to the antenna's plane; the nut is 1 mm "
-           "closer). Criteria: resonance shift within %.0f %% of the band's half width and total efficiency drop "
-           "within %.1f dB (inputs.toml, UNVERIFIED design choices). Stand-in antenna: a resonant half-wave strip "
-           "dipole per band, a lower bound on the real antenna's detuning." % (crit["max_shift_of_half_width"] * 100,
-                                                                              crit["max_efficiency_drop_db"]), "",
-           "| Band | Stand-in | Screw gap (mm) | Nut gap (mm) | Worst position | Resonance shift (MHz) | "
-           "Radiation efficiency (dB) | Mismatch (dB) | Total drop (dB) | Verdict | At the band's highest Q: Q, shift (MHz), loss untuned (dB) |",
+           "Worst position along the antenna for each part and gap (the part's nearest face to the antenna's plane). "
+           "Criterion: the total efficiency drop at the stand-in's Q and the mismatch the shift would cost an antenna "
+           "of the band's highest Q without retuning both within %.1f dB (inputs.toml, an UNVERIFIED design choice). "
+           "Stand-in antennas: resonant strip dipoles; the shift scales with the antenna's Q, bounded by the highest Q "
+           "that covers the band." % crit["max_efficiency_drop_db"], "",
+           "| Band | Stand-in | Part | Gap (mm) | Worst position | Resonance shift (MHz) | Radiation efficiency (dB) | "
+           "Mismatch (dB) | Total drop (dB) | Verdict | At the band's highest Q: Q, shift (MHz), loss untuned (dB) |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         standin = ("dipole, %.1f mm long" % r["p"]) if r["kind"] == "dipole" else ("meander, teeth %.2f mm" % r["p"])
         standin += ", Q %.1f" % r["q"]
-        out.append("| %s | %s | %.1f | %.1f | %.0f %% of the half length | %+.1f | %+.2f | %.2f | %.2f | %s | %.1f, %+.0f, %.2f |" % (
-            r["band"], standin, r["gap"], r["gap"] - 1.0, r["along"] * 100, r["shift"], r["eff_db"],
-            r["mismatch"], r["drop"], r["verdict"], r["qm"], r["s_q"], r["loss_q"]))
+        out.append("| %s | %s | %s | %.1f | %.0f %% of the half length | %+.1f | %+.2f | %.2f | %.2f | %s | "
+                   "%.1f, %+.0f, %.2f |" % (r["band"], standin, r["part"], r["gap"], r["along"] * 100, r["shift"],
+                                          r["eff_db"], r["mismatch"], r["drop"], r["verdict"], r["qm"], r["s_q"],
+                                          r["loss_q"]))
     out.append("")
     for band in inp["band"]:
-        g = limit(rows, band["name"])
-        out.append("- **%s:** negligible from a screw gap of %s." % (
-            band["name"], "%.1f mm (nut %.1f mm)" % (g, g - 1.0) if g is not None else "none in the sweep"))
+        for part in inp["part"]:
+            g = limit(rows, band["name"], part["name"])
+            out.append("- **%s, %s:** negligible from a gap of %s." % (
+                band["name"], part["name"], "%.1f mm" % g if g is not None else "none in the sweep"))
     return "\n".join(out) + "\n"
 
 

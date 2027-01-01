@@ -32,28 +32,56 @@ footprint_height_mm = 9.0
 meander_start_mm = 5.0
 meander_teeth = 3
 
-# The metal: the stainless M2 anchor screw and the captive DIN 562 nut on it (faceplate-touch ADR 0003).
-[metal]
-screw_diameter_mm = 2.0
-screw_length_mm = 6.0
-nut_across_flats_mm = 4.0     # DIN 562 M2: s 4.0, m 1.2
-nut_height_mm = 1.2
-conductivity_s_per_m = 1.39e6 # AISI 304 stainless, resistivity 72 uOhm cm (UNVERIFIED: handbook value, grade not set)
+# The metal. Every part is floating (not connected to ground) with its axis parallel to the wall (z), across the
+# antenna strip; the antenna lies flat on the wall with its long axis along x.
+[material]
+conductivity_s_per_m = 1.39e6 # AISI 304 stainless, resistivity 72 uOhm cm (UNVERIFIED: handbook value). A zinc-plated
+                              # steel part conducts in its plating (zinc 1.7e7 S/m, thicker than its skin depth at
+                              # 2.4 GHz), so 304 is the lossier, conservative case
 
-# Where the metal is: the screw axis parallel to the wall (z), the antenna flat on the wall with its long axis
-# along x. gap_mm is the screw's surface to the antenna's plane; the nut, 1 mm wider than the screw each side with
-# its flats on x/y, sits 1 mm closer. The anchors put the screw surface 3.0 mm from the top wall (H1/H2 at y 42.3,
-# wall at y 46.3, screw r 1.0). The metal is taken at the antenna's height (worst case: the wall area's height
-# against the anchors' z is not fixed) and swept along the antenna, feed to past its end.
+# Each part is a body of revolution: its sections (diameter, length in mm) along its axis, modelled as a cage of
+# `wires` wires on each section's surface, joined by rings and by spokes at every step, so the part is one conductor.
+[[part]]
+name = "M2 x 6 screw with a DIN 562 nut"
+sections = [[2.0, 4.8], [4.0, 1.2]]      # the nut (s 4.0, m 1.2) at the screw's end, the screw inside it
+wires = 8
+wire_radius_mm = 0.15
+segment_mm = 1.0
+
+# The touch faceplate's joint at H1/H2 (docs-rfc, 2026-12-31): an ISO 7045 M2 x 3 pan-head screw from under the
+# board (head 4.0 x 1.6), its shank through the board (1.05 mm), a threaded steel sleeve 3.8 x 1.3 as the standoff on
+# the board's front, and the screw's tip beyond it (0.65 mm). About 4.6 mm of metal, the head and the sleeve
+# widest.
+[[part]]
+name = "M2 x 3 pan-head screw with a 3.8 mm threaded sleeve"
+sections = [[4.0, 1.6], [2.0, 1.05], [3.8, 1.3], [2.0, 0.65]]
+wires = 8
+wire_radius_mm = 0.15
+segment_mm = 1.0
+
+# The envelope a small part must fit, as a closed cylinder (the most metal it may hold).
+[[part]]
+name = "part within a 4.0 x 5.0 mm cylinder"
+sections = [[4.0, 5.0]]
+wires = 8
+wire_radius_mm = 0.15
+segment_mm = 1.0
+
+# Where the metal is: gap_mm is the part's nearest face to the antenna's plane (the top wall's inner face). The top
+# anchors put it at 2.0 mm (the nut: H1/H2 at y 42.3, wall at y 46.3, nut 2.0 mm across flats from its axis) and at
+# 2.1 mm (the 3.8 mm sleeve). The metal is taken at the antenna's height (worst case: the wall area's height against
+# the anchors' z is not fixed) and swept along the antenna, feed to past its end.
 [sweep]
-gap_mm = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
-along = [0.0, 0.25, 0.5, 0.75, 1.0, 1.1]   # screw position along the half-dipole, fraction of the half length
+gap_mm = [1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0]
+along = [0.0, 0.25, 0.5, 0.75, 1.0, 1.1]   # part position along the half-dipole, fraction of the half length
 
-# Criteria (design choices, UNVERIFIED until the prototype measurement of ADR 0018): the metal is negligible when
-# the resonance moves less than a fifth of the band's half width and the total efficiency (radiation and mismatch
-# against the unperturbed match) drops less than 0.5 dB.
+# Criterion (a design choice, UNVERIFIED until the prototype measurement of ADR 0018): the metal is negligible when
+# the total efficiency drop (radiation and mismatch against the unperturbed match) at the stand-in's own Q, and the
+# mismatch its resonance shift would cost an antenna of the band's highest Q left untuned, both stay within 0.5 dB.
+# A shift costs nothing by itself; what it costs is the mismatch, which the in-case tuning removes, so the untuned
+# loss at the highest Q is the bound. (The first version of this study judged the shift against 20 % of the band's
+# half width instead; that did not measure a loss.)
 [criteria]
-max_shift_of_half_width = 0.2
 max_efficiency_drop_db = 0.5
 # The real antenna's Q in the case is not known (UNVERIFIED until the prototype measures it), but it cannot exceed
 # the Q that still covers each band within this VSWR (the module's antenna port; a design choice). The matrix also

@@ -12,8 +12,9 @@
 # route data (hardware/main-board/route/) in the board's build: v0.5.43 or later; the device thermal model
 # (studies/thermal/device) needs tools' sim/thermal.py: v0.5.64 or later; the stock lands' 3D models (pcb/plan.py
 # model_for) need tools' electronics/library/stockmodels.py and libs' envelopes.toml `stock` keys: tools v0.5.70, libs
-# v0.3.41 or later.
+# v0.3.41 or later; the fab package's consignment list (pcb/fab.py --boards) needs tools' odw pcb fab --consign and
+# libs' pcbway-assembly.toml [consignment]: tools v0.5.73, libs v0.3.42 or later.
 
 [consumes]
-libs = "v0.3.41"
-tools = "v0.5.70"
+libs = "v0.3.42"
+tools = "v0.5.73"

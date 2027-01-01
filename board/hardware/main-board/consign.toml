@@ -1,0 +1,37 @@
+# The main board's consigned lines: parts the prototype assembler may not stock, supplied with the order
+# (opendap.consignment/v1, read by tools' odw pcb fab --consign; pcb/fab.py passes it with --boards N). Quantities come
+# from the package's BOM and the assembly house file's published attrition; this file names the lines only.
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "RK3566"
+reason = "SoC"
+
+[[line]]
+mpn = "RK809-5"
+reason = "PMIC"
+
+[[line]]
+mpn = "MT53E1G32D2FW-046 IT:C"
+reason = "LPDDR4X"
+
+[[line]]
+mpn = "KLMBG2JETD-B041"
+reason = "eMMC"
+
+[[line]]
+mpn = "LBES5PL2EL-923"
+reason = "Wi-Fi and Bluetooth module"
+
+[[line]]
+mpn = "70-9258-001-120-006"
+reason = "battery spring-finger contacts"
+
+[[line]]
+mpn = "FH35C-51S-0.3SHW(50)"
+reason = "faceplate flex connector"
+
+[[line]]
+mpn = "DF40C-50DS-0.4V(51)"
+reason = "HAT board-to-board receptacle"

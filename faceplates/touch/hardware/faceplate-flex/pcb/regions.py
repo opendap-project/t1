@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import math
 
-from outline import fillet as outline_fillet, outline_vertices
+from outline import fillet as outline_fillet, outline_vertices, polygon as outline_polygon
 
+PI_MARGIN = 0.05        # the PI behind the microphone past its courtyard: the courtyard's drawn line is 0.05 wide
 EDGE_BAND = 0.2         # router keep-out strip along the outline (edge_keepouts)
 
 
@@ -23,22 +24,60 @@ def _rect(x0, y0, x1, y1):
     return rect(x0, y0, x1, y1)
 
 
+def clip(poly, box):
+    """The polygon clipped to an axis-aligned box (x0, y0, x1, y1): Sutherland-Hodgman, the box convex."""
+    def cut(pts, inside, cross):
+        out = []
+        for i, q in enumerate(pts):
+            p = pts[i - 1]
+            if inside(q):
+                if not inside(p):
+                    out.append(cross(p, q))
+                out.append(q)
+            elif inside(p):
+                out.append(cross(p, q))
+        return out
+
+    def at_x(x):
+        return lambda p, q: (x, p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]))
+
+    def at_y(y):
+        return lambda p, q: (p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]), y)
+
+    x0, y0, x1, y1 = box
+    pts = list(poly)
+    for inside, cross in ((lambda p: p[0] >= x0, at_x(x0)), (lambda p: p[0] <= x1, at_x(x1)),
+                          (lambda p: p[1] >= y0, at_y(y0)), (lambda p: p[1] <= y1, at_y(y1))):
+        pts = cut(pts, inside, cross) if pts else pts
+    clean = []
+    for q in pts:
+        q = (round(q[0], 6), round(q[1], 6))
+        if not clean or q != clean[-1]:
+            clean.append(q)
+    return clean[:-1] if len(clean) > 1 and clean[0] == clean[-1] else clean
+
+
 def stiffeners(g, parts):
-    """FFX-26, FFX-27: FR-4 behind the foot's and the head's parts; a PI window stiffener in front of the
-    microphone, which is on the back, open over its port (FFX-27). The tail's PI stiffener is the footprint's."""
+    """FFX-26, FFX-27, FFX-36: FR-4 0.2 mm on the back of the foot and the head, flush with the outline (clipped to
+    it) so that every front part's courtyard lies inside it, open over the microphone's courtyard (the microphone is
+    on the back); PI on the front behind the microphone, over its courtyard, open over its port by a keyhole (one
+    shape, so the part's courtyard lies inside it). The tail's PI stiffener is the footprint's."""
+    from mic import COURTYARD, PORT
     fx0, fy0, fx1, fy1 = g["foot"]
-    _, hy0, hx1, hy1 = g["head"]                        # behind the head's parts, east of its step over H1
+    _, hy0, hx1, hy1 = g["head"]
+    poly = outline_polygon(g)
     mx, my = parts["MK401"][0], parts["MK401"][1]
-    win = (mx - 2.1, mx + 2.1)                           # no FR-4 behind the microphone (on the back) ...
-    m = 0.3
+    cx0, cy0, cx1, cy1 = mx + COURTYARD[0], my + COURTYARD[1], mx + COURTYARD[2], my + COURTYARD[3]
     out = []
-    for x0, x1 in ((fx0 + m, win[0]), (win[1], fx1 - m)):
-        out.append({"layer": "B.Stiffener.FR4", "poly": _rect(x0, fy0 + m, x1, fy1 - m)})
-    out.append({"layer": "B.Stiffener.FR4", "poly": _rect(g["head_step_x"] + m, hy0 + m, hx1 - m, hy1 - m)})
-    port = (mx, my - 0.68)          # ... PI in front of it, open over the bottom port: the footprint's 0.8 mm NPTH
-    pi = (mx - 1.9, my - 2.0, mx + 1.9, my + 1.4)       # at local y -0.68, mirrored on the back
-    for x0, x1 in ((pi[0], port[0] - 0.6), (port[0] + 0.6, pi[2])):
-        out.append({"layer": "F.Stiffener.PI", "poly": _rect(x0, pi[1], x1, pi[3])})
+    for box in ((fx0, fy0, cx0, fy1), (cx1, fy0, fx1, fy1), (g["head_step_x"], hy0, hx1, hy1)):
+        out.append({"layer": "B.Stiffener.FR4", "poly": [_page(*q) for q in clip(poly, box)]})
+    g_ = PI_MARGIN
+    cx0, cy0, cx1, cy1 = cx0 - g_, cy0 - g_, cx1 + g_, cy1 + g_
+    px, py = mx + PORT[0], my + PORT[1]
+    h, s = 0.6, 0.1                                     # the port's opening (half) and the keyhole's slit (half)
+    key = [(cx0, cy0), (px - s, cy0), (px - s, py - h), (px - h, py - h), (px - h, py + h), (px + h, py + h),
+           (px + h, py - h), (px + s, py - h), (px + s, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1)]
+    out.append({"layer": "F.Stiffener.PI", "poly": [_page(*q) for q in key]})
     return out
 
 

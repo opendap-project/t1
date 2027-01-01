@@ -1012,7 +1012,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "5256a0a6-a163-4d79-8bd4-a12cf779f1b2")
-		(at 91.8 140.9 -90)
+		(at 91.8 140.92 -90)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C304"
@@ -2089,7 +2089,7 @@
 	(footprint "texas-instruments:Texas_DCK0006A_SC-70-6_1.25x2mm_P0.65mm"
 		(layer "F.Cu")
 		(uuid "aa011015-9a50-4a1c-8804-2724f27d2375")
-		(at 94.05 142.1 -90)
+		(at 94.05 142.25 -90)
 		(descr "Texas Instruments DCK0006A SOT/SC-70-6, 1.25 x 2.0 mm body, 0.65 mm pitch, TI example land pattern (drawing 4214835)")
 		(tags "SC-70-6 SOT-363 DCK0006A DCK Texas")
 		(property "Reference" "U301"
@@ -5882,7 +5882,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 86.1 145.175) (xy 87.4 145.175) (xy 87.4 141.775) (xy 86.1 141.775)
+			(xy 86.2 145.475) (xy 87.9 145.475) (xy 87.9 144.455) (xy 87.4 144.455) (xy 87.4 143.255) (xy 88.6 143.255)
+			(xy 88.6 144.455) (xy 88.1 144.455) (xy 88.1 145.475) (xy 89.8 145.475) (xy 89.8 140.375) (xy 86.2 140.375)
 		)
 		(stroke
 			(width 0.05)
@@ -5894,19 +5895,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 88.6 145.175) (xy 89.9 145.175) (xy 89.9 141.775) (xy 88.6 141.775)
-		)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(fill no)
-		(layer "User.11")
-		(uuid "c20c2c8b-0e95-465d-b5a2-da1cf9fad58f")
-	)
-	(gr_poly
-		(pts
-			(xy 70.45 145.8) (xy 85.9 145.8) (xy 85.9 140.3) (xy 70.45 140.3)
+			(xy 113.8 140) (xy 114.853553 141.053553) (xy 114.96194 141.215765) (xy 115 141.407107) (xy 115 143.503553)
+			(xy 115 145.6) (xy 114.96194 145.791342) (xy 114.853553 145.953553) (xy 114.691342 146.06194) (xy 114.5 146.1)
+			(xy 89.75 146.1) (xy 89.75 140)
 		)
 		(stroke
 			(width 0.05)
@@ -5914,11 +5905,13 @@
 		)
 		(fill no)
 		(layer "User.14")
-		(uuid "16576bf8-2e50-4baf-8e6d-9d49c846a5c3")
+		(uuid "8894e028-238c-424d-b342-b027c4b2d258")
 	)
 	(gr_poly
 		(pts
-			(xy 77.5 56.4) (xy 116.2 56.4) (xy 116.2 54.2) (xy 77.5 54.2)
+			(xy 77.2 56.7) (xy 77.2 53.9) (xy 116 53.9) (xy 116.191342 53.93806) (xy 116.353553 54.046447) (xy 116.46194 54.208658)
+			(xy 116.5 54.4) (xy 116.5 56.2) (xy 116.46194 56.391342) (xy 116.353553 56.553553) (xy 116.191342 56.66194)
+			(xy 116 56.7) (xy 103.096054 56.7) (xy 77.288163 56.7) (xy 77.201339 56.692404) (xy 77.2 56.692045)
 		)
 		(stroke
 			(width 0.05)
@@ -5930,7 +5923,14 @@
 	)
 	(gr_poly
 		(pts
-			(xy 90.1 145.8) (xy 114.7 145.8) (xy 114.7 140.3) (xy 90.1 140.3)
+			(xy 86.25 140) (xy 86.25 146.1) (xy 73.75 146.1) (xy 73.5551 146.09472) (xy 73.360772 146.078897)
+			(xy 73.167585 146.052575) (xy 72.976106 146.015834) (xy 72.786898 145.96878) (xy 72.600514 145.911551)
+			(xy 72.417503 145.844316) (xy 72.238399 145.767272) (xy 72.06373 145.680643) (xy 71.894006 145.584686)
+			(xy 71.729727 145.47968) (xy 71.571373 145.365935) (xy 71.419409 145.243783) (xy 71.274282 145.113584)
+			(xy 71.136416 144.975718) (xy 71.006217 144.830591) (xy 70.884065 144.678627) (xy 70.77032 144.520273)
+			(xy 70.665314 144.355994) (xy 70.569357 144.18627) (xy 70.482728 144.011601) (xy 70.405684 143.832497)
+			(xy 70.338449 143.649486) (xy 70.28122 143.463102) (xy 70.234166 143.273894) (xy 70.197425 143.082415)
+			(xy 70.171103 142.889228) (xy 70.15528 142.6949) (xy 70.15 142.5) (xy 70.15 140)
 		)
 		(stroke
 			(width 0.05)
@@ -5938,12 +5938,12 @@
 		)
 		(fill no)
 		(layer "User.14")
-		(uuid "8894e028-238c-424d-b342-b027c4b2d258")
+		(uuid "16576bf8-2e50-4baf-8e6d-9d49c846a5c3")
 	)
 	(gr_text "PROVISIONAL outline: faceplate mechanics open (spec §9)"
 		(at 70.15 148.1 0)
 		(layer "Dwgs.User")
-		(uuid "e18fff25-5a44-4875-b6db-e15486c680ca")
+		(uuid "c20c2c8b-0e95-465d-b5a2-da1cf9fad58f")
 		(effects
 			(font
 				(size 1 1)
@@ -5952,10 +5952,10 @@
 			(justify left top)
 		)
 	)
-	(gr_text "Fabrication notes\nBoard\n1. Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness 0.156 mm nominal on\n   base copper, +/-0.03 mm.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive; open over the whole FH35C mating\n   area; one opening per FH12 land row, 0.10 mm per side.\n3. Outline laser routed, +/-0.05 mm; the tail outline as drawn is a requirement (Hirose FH35C).\n   Inside corners radiused 1.0 mm. The microphone port is a 0.8 mm non-plated hole.\nFinish\n4. Gold over nickel on the FH35C fingers (nickel 1-5 um, gold 0.2 um); ENIG on the SMT lands.\nStiffeners\n5. PI 0.05 mm on the L2 face of the FH35C mating area, 2.85 mm from the tip (layer B.Stiffener.PI);\n   the tail measures 0.2 +/-0.03 mm there.\n6. FR-4 0.2 mm on the L2 face under the component areas (layer B.Stiffener.FR4), open around the\n   microphone; PI 0.1 mm on the L1 face behind the microphone, open over its port (layer\n   F.Stiffener.PI). Bonded with a reflow-capable adhesive.\nVias\n7. Through vias L1-L2: 0.15 mm drill, 0.35 mm pad. No blind or buried vias.\nImpedance\n8. 100 ohm differential pairs on L1, +/-10 %, over the solid L2 ground plane; each pair dips to L2\n   for 0.85 mm once to swap its polarity, inside rule area FFX_DSI_TWIST.\nAssembly\n9. Parts on the L1 face except the microphone (MK401), on the L2 face with its port through the\n   flex. Two Hirose FH12 flip-lock connectors on the FR-4 stiffened area.\nStatus\n10. PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for\n   production.\nAssembly\n11. Solder paste stencil 0.08 mm on both faces, apertures as the paste layers give.\n12. Reflow the L2 face (MK401) first and the L1 face second.\n13. Consigned parts: FH12-20S-0.5SH(55) and FH12-6S-0.5SH(55), as the package's consignment list\n   gives with --boards.\n14. Delivered in the fab's array for assembly; its layout and tabs are the fab's.\nTest\n15. Flying-probe net test of every bare flex, opens and shorts on every net, 100 %; targets are the\n   FH35C tail contacts and the SMT lands on stiffened areas.\n16. Impedance coupon for the 100 ohm differential class on the array, TDR-measured, readings\n   returned with the order.\nAssembly\n17. Fiducials and tooling holes on the array frame; none on the flex."
+	(gr_text "Fabrication notes\nBoard\n1. Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness 0.156 mm nominal on\n   base copper, +/-0.03 mm.\n2. Coverlay both sides: polyimide 12.5 um with 15 um adhesive; open over the whole FH35C mating\n   area; one opening per FH12 land row, 0.10 mm per side.\n3. Outline laser routed, +/-0.05 mm; the tail outline as drawn is a requirement (Hirose FH35C).\n   Inside corners radiused 1.0 mm. The microphone port is a 0.8 mm non-plated hole.\nFinish\n4. Gold over nickel on the FH35C fingers (nickel 1-5 um, gold 0.2 um); ENIG on the SMT lands.\nStiffeners\n5. PI 0.05 mm on the L2 face of the FH35C mating area, 2.85 mm from the tip (layer B.Stiffener.PI);\n   the tail measures 0.2 +/-0.03 mm there.\n6. FR-4 0.2 mm on the L2 face over the whole foot and head (layer B.Stiffener.FR4), flush with the\n   outline and cut with it, open over the microphone; PI 0.1 mm on the L1 face behind the\n   microphone, open over its port (layer F.Stiffener.PI). Bonded with a reflow-capable adhesive. The\n   FR-4 under both FH12 carries their mating force.\nVias\n7. Through vias L1-L2: 0.15 mm drill, 0.35 mm pad. No blind or buried vias.\nImpedance\n8. 100 ohm differential pairs on L1, +/-10 %, over the solid L2 ground plane; each pair dips to L2\n   for 0.85 mm once to swap its polarity, inside rule area FFX_DSI_TWIST.\nAssembly\n9. Parts on the L1 face except the microphone (MK401), on the L2 face with its port through the\n   flex. Two Hirose FH12 flip-lock connectors on the FR-4 stiffened area.\nStatus\n10. PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for\n   production.\nAssembly\n11. Solder paste stencil 0.08 mm on both faces, apertures as the paste layers give.\n12. Reflow the L2 face (MK401) first and the L1 face second.\n13. Consigned parts: FH12-20S-0.5SH(55) and FH12-6S-0.5SH(55), as the package's consignment list\n   gives with --boards.\n14. Delivered in the fab's array for assembly; its layout and tabs are the fab's.\nTest\n15. Flying-probe net test of every bare flex, opens and shorts on every net, 100 %; targets are the\n   FH35C tail contacts and the SMT lands on stiffened areas.\n16. Impedance coupon for the 100 ohm differential class on the array, TDR-measured, readings\n   returned with the order.\nAssembly\n17. Fiducials and tooling holes on the array frame; none on the flex."
 		(at 70.15 151.1 0)
 		(layer "Cmts.User")
-		(uuid "b0789d25-6fb0-4908-b1ca-33a7a31c4053")
+		(uuid "e18fff25-5a44-4875-b6db-e15486c680ca")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -5965,20 +5965,9 @@
 		)
 	)
 	(gr_text "t=0.1"
-		(at 86.75 143.475 0)
+		(at 88 142.925 0)
 		(layer "User.11")
-		(uuid "e9c4d265-0eaa-4c51-8c86-938050623d41")
-		(effects
-			(font
-				(size 0.4 0.4)
-				(thickness 0.08)
-			)
-		)
-	)
-	(gr_text "t=0.1"
-		(at 89.25 143.475 0)
-		(layer "User.11")
-		(uuid "14b0c1e2-f979-4ca9-9357-93a684ee4291")
+		(uuid "7675baee-8c7d-4921-9639-d01553fb34fc")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -5987,9 +5976,9 @@
 		)
 	)
 	(gr_text "t=0.2"
-		(at 78.175 143.05 0)
+		(at 78.2 143.05 0)
 		(layer "User.14")
-		(uuid "203b31a0-bedb-4100-8f00-07ef67c0d3c8")
+		(uuid "b0789d25-6fb0-4908-b1ca-33a7a31c4053")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -6000,7 +5989,7 @@
 	(gr_text "t=0.2"
 		(at 96.85 55.3 0)
 		(layer "User.14")
-		(uuid "7675baee-8c7d-4921-9639-d01553fb34fc")
+		(uuid "4bea8a6d-a388-4df9-9a4c-25e74590124d")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -6009,9 +5998,9 @@
 		)
 	)
 	(gr_text "t=0.2"
-		(at 102.4 143.05 0)
+		(at 102.375 143.05 0)
 		(layer "User.14")
-		(uuid "4bea8a6d-a388-4df9-9a4c-25e74590124d")
+		(uuid "203b31a0-bedb-4100-8f00-07ef67c0d3c8")
 		(effects
 			(font
 				(size 0.4 0.4)
@@ -6212,14 +6201,6 @@
 		(uuid "18551471-2af2-4c5c-9972-859666c52c6c")
 	)
 	(segment
-		(start 91.8 144.5412)
-		(end 91.8 142.08)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "196367c7-539d-52a2-91a3-2c6cb3da0f80")
-	)
-	(segment
 		(start 96.38 144.7)
 		(end 96.75 144.7)
 		(width 0.2)
@@ -6242,6 +6223,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "2125e320-ffbd-5dc6-b9e6-1c6ae4db48fa")
+	)
+	(segment
+		(start 91.8 144.5412)
+		(end 91.8 142.1)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "2391895c-8a98-59c2-8823-59376e907781")
 	)
 	(segment
 		(start 71.545837 56.025837)
@@ -6300,14 +6289,6 @@
 		(uuid "374762c0-c9db-4e66-8b22-d5de9bc77d64")
 	)
 	(segment
-		(start 104.45 143.95)
-		(end 104.45 140.6891)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "42286d3d-d979-5096-8e7d-30a86cf6956f")
-	)
-	(segment
 		(start 82.6382 145.0382)
 		(end 82.6382 143.9587)
 		(width 0.1)
@@ -6354,6 +6335,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "510ed93a-eaf3-5326-8a6f-d9db137c6936")
+	)
+	(segment
+		(start 104.45 143.95)
+		(end 104.45 140.6833)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "51a08e8a-ad53-55f4-b1d8-79c552f36573")
 	)
 	(segment
 		(start 99.002 54.527)
@@ -6452,14 +6441,6 @@
 		(uuid "665ae870-ff8a-5786-98da-5ac84eb592b6")
 	)
 	(segment
-		(start 104.45 140.6891)
-		(end 103.058 139.2971)
-		(width 0.1)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "673dbb6f-9923-51e3-a412-9b6aae057acd")
-	)
-	(segment
 		(start 110.6814 144.7927)
 		(end 110.6814 143.9045)
 		(width 0.1)
@@ -6476,8 +6457,8 @@
 		(uuid "6f7dd3ff-28c5-4292-ae90-6d8a596a9da1")
 	)
 	(segment
-		(start 94.05 141)
-		(end 94.05 140.3)
+		(start 94.05 141.15)
+		(end 94.05 140.45)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GND")
@@ -6740,6 +6721,14 @@
 		(uuid "ce4e0649-702f-4058-b8f4-adc4ec3b74c0")
 	)
 	(segment
+		(start 104.45 140.6833)
+		(end 103.0595 139.2928)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "d422e64d-0261-5d5e-bbd0-c1e1e2fb0635")
+	)
+	(segment
 		(start 93.92 144.9)
 		(end 93.42 145.4)
 		(width 0.2)
@@ -6788,8 +6777,8 @@
 		(uuid "e845df35-acf2-5034-a0a1-256f2d6c60af")
 	)
 	(segment
-		(start 91.8 141.38)
-		(end 91.8 142.08)
+		(start 91.8 141.4)
+		(end 91.8 142.1)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GND")
@@ -6876,14 +6865,6 @@
 		(uuid "03e0e722-062e-413f-a482-64e5f6bb88e9")
 	)
 	(via
-		(at 103.058 139.2971)
-		(size 0.35)
-		(drill 0.15)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "08b1d6f8-635d-5a15-9370-a1c5883c1af1")
-	)
-	(via
 		(at 108.2 134.6)
 		(size 0.35)
 		(drill 0.15)
@@ -6932,6 +6913,14 @@
 		(uuid "35136f02-701d-48ae-b80e-a04980be3dba")
 	)
 	(via
+		(at 103.0595 139.2928)
+		(size 0.35)
+		(drill 0.15)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "37809bea-fb58-5f6e-98c5-9df96d859354")
+	)
+	(via
 		(at 83.25 141.8)
 		(size 0.35)
 		(drill 0.15)
@@ -6964,7 +6953,7 @@
 		(uuid "3ecf07c0-7c0d-5082-b995-ce030c8a9b43")
 	)
 	(via
-		(at 94.05 140.3)
+		(at 94.05 140.45)
 		(size 0.35)
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
@@ -7068,7 +7057,7 @@
 		(uuid "cf743a6b-e950-4ca0-a665-af2c36be7033")
 	)
 	(via
-		(at 91.8 142.08)
+		(at 91.8 142.1)
 		(size 0.35)
 		(drill 0.15)
 		(layers "F.Cu" "B.Cu")
@@ -7108,14 +7097,6 @@
 		(uuid "f2ca09e1-a852-42b1-8fa2-c3584e8632bb")
 	)
 	(segment
-		(start 103.058 138.1607)
-		(end 103.058 139.2971)
-		(width 0.1)
-		(layer "B.Cu")
-		(net "GND")
-		(uuid "3269f54f-256b-5041-be2a-cebecc953188")
-	)
-	(segment
 		(start 88.85 142.375)
 		(end 89.75 142.375)
 		(width 0.3)
@@ -7125,11 +7106,19 @@
 	)
 	(segment
 		(start 103.0689 138.1498)
-		(end 103.058 138.1607)
+		(end 103.0595 138.1592)
 		(width 0.1)
 		(layer "B.Cu")
 		(net "GND")
-		(uuid "a0a3e368-2f00-53c9-a66a-af856ef957f1")
+		(uuid "5fb1d37a-2b73-54c6-b621-e8a4dda22fa8")
+	)
+	(segment
+		(start 103.0595 138.1592)
+		(end 103.0595 139.2928)
+		(width 0.1)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "b137247a-f48f-5611-a09c-c23d17b38871")
 	)
 	(segment
 		(start 88 144.665)
@@ -7148,8 +7137,8 @@
 		(uuid "01221a2c-2c52-471f-b12f-083dccd6b9ad")
 	)
 	(segment
-		(start 94.975 143.2)
-		(end 94.7 143.2)
+		(start 94.825 143.35)
+		(end 94.7 143.35)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "FP_1V8")
@@ -7205,7 +7194,7 @@
 	)
 	(segment
 		(start 95.3 142.875)
-		(end 94.975 143.2)
+		(end 94.825 143.35)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "FP_1V8")
@@ -7341,7 +7330,7 @@
 	)
 	(segment
 		(start 91.8 139.7)
-		(end 91.8 140.42)
+		(end 91.8 140.44)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "FP_3V3")
@@ -7349,7 +7338,7 @@
 	)
 	(segment
 		(start 94.7 140.2)
-		(end 94.7 141)
+		(end 94.7 141.15)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "FP_3V3")
@@ -7388,8 +7377,8 @@
 		(uuid "31f036d6-de26-4f85-9aa7-e917d1515ed7")
 	)
 	(segment
-		(start 94.7 141)
-		(end 94.7 142.1)
+		(start 94.7 141.15)
+		(end 94.7 142.25)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "FP_3V3")
@@ -7460,8 +7449,8 @@
 		(uuid "6d82559e-0f21-405f-addf-ed40e5777a63")
 	)
 	(segment
-		(start 94.7 142.1)
-		(end 94.05 142.1)
+		(start 94.7 142.25)
+		(end 94.05 142.25)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "FP_3V3")
@@ -7620,8 +7609,8 @@
 		(uuid "c66795e0-4036-4871-97f6-8050022bbe80")
 	)
 	(segment
-		(start 94.05 142.1)
-		(end 94.05 143.2)
+		(start 94.05 142.25)
+		(end 94.05 143.35)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "FP_3V3")
@@ -9053,15 +9042,15 @@
 	)
 	(segment
 		(start 92.7 142.9)
-		(end 92.7 141)
+		(end 92.7 141.15)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/LCD_RST_N")
 		(uuid "b1dc9fc1-f4a9-4b43-853a-aa23122b1347")
 	)
 	(segment
-		(start 92.7 141)
-		(end 93.4 141)
+		(start 92.7 141.15)
+		(end 93.4 141.15)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/LCD_RST_N")
@@ -9141,7 +9130,7 @@
 	)
 	(segment
 		(start 93.4 143.95)
-		(end 93.4 143.2)
+		(end 93.4 143.35)
 		(width 0.1)
 		(layer "F.Cu")
 		(net "/Display connectors/LCD_RST_1V8")

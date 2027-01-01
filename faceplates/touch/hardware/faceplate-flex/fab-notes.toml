@@ -25,7 +25,7 @@ sources = "spec §8, pcbway-flex v2"
 
 [[question]]
 id = "Q4"
-text = "Can you assemble parts on both faces of this flex (the microphone is on L2's face, every other part on L1's), with the FR-4 and PI stiffeners bonded before reflow?"
+text = "Can you assemble parts on both faces of this flex (the microphone is on L2's face, every other part on L1's), with the FR-4 and PI stiffeners bonded before reflow? The FR-4 stiffeners are drawn flush with the outline at the foot's and the head's edges: do you cut them with the outline, and what registration do you hold between a stiffener and the outline?"
 sources = "spec §8, FFX-26, FFX-27"
 
 [[question]]
@@ -85,7 +85,7 @@ confirm = "Q2"
 
 [[note]]
 section = "Stiffeners"
-text = "FR-4 0.2 mm on the L2 face under the component areas (layer B.Stiffener.FR4), open around the microphone; PI 0.1 mm on the L1 face behind the microphone, open over its port (layer F.Stiffener.PI). Bonded with a reflow-capable adhesive."
+text = "FR-4 0.2 mm on the L2 face over the whole foot and head (layer B.Stiffener.FR4), flush with the outline and cut with it, open over the microphone; PI 0.1 mm on the L1 face behind the microphone, open over its port (layer F.Stiffener.PI). Bonded with a reflow-capable adhesive. The FR-4 under both FH12 carries their mating force."
 sources = "FFX-26, FFX-27, FFX-28"
 confirm = "Q4"
 

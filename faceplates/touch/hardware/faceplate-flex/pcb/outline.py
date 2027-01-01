@@ -68,3 +68,26 @@ def outline(g):
         cur = b
     items.append({"kind": "segment", "start": page(*cur), "end": page(*vs[-1])})
     return items
+
+
+def polygon(g, step=0.2):
+    """The outline as a closed polygon (device frame, clockwise), its fillets sampled every `step` mm of arc and the
+    tail's two ends joined by a straight line (the tail footprint draws its tip): for clipping shapes to the flex."""
+    raw = outline_vertices(g)
+    vs = [v[:2] for v in raw]
+    out = [vs[0]]
+    for i in range(1, len(vs) - 1):
+        p, v, q = vs[i - 1], vs[i], vs[i + 1]
+        turn = (v[0] - p[0]) * (q[1] - v[1]) - (v[1] - p[1]) * (q[0] - v[0])
+        r = raw[i][2] if len(raw[i]) > 2 else g["outer_radius"] if turn < 0 else g["inner_radius"]
+        a, m, b = fillet(p, v, q, r)
+        # the fillet's centre: r from both tangent points, on the side of the mid point away from the corner
+        ux, uy = m[0] - v[0], m[1] - v[1]
+        lu = math.hypot(ux, uy)
+        c = (m[0] + ux / lu * r, m[1] + uy / lu * r)
+        a0, a1 = math.atan2(a[1] - c[1], a[0] - c[0]), math.atan2(b[1] - c[1], b[0] - c[0])
+        sweep = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        n = max(2, int(math.ceil(abs(sweep) * r / step)))
+        out += [(c[0] + r * math.cos(a0 + sweep * k / n), c[1] + r * math.sin(a0 + sweep * k / n)) for k in range(n + 1)]
+    out.append(vs[-1])
+    return out

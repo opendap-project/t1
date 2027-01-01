@@ -200,6 +200,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 | FFX-26 [Q1] | Component area with both FH12 | FR-4, 0.2–0.4 mm (fab 0.2–1.5 mm [P13]); thickness from the height the mechanics give | The FH12 is a flip-lock connector worked by hand at assembly; it needs a rigid base. Hirose's FH12 catalog gives no stiffener figure for the board side (**UNVERIFIED**) |
 | FFX-27 [Q1] | Other parts on arms (LED, sensor, microphone) | FR-4 or PI under each part, as the mechanics fix them | Solder joints on a bending area |
 | FFX-28 [Q1] | All | Stiffener edges ≥ 1.0 mm from any bend; bonded with a reflow-capable adhesive where parts are soldered after bonding | — |
+| FFX-36 [Q1] | Every part (the tail excepted) | Its courtyard inside one stiffener shape, on either face (CRAFT-203): FR-4 0.2 mm (the fab's thinnest, [P13]) on the back over the whole foot and head, flush with the outline, open over the microphone's courtyard; PI 0.1 mm on the front over the microphone's courtyard, open over its port by a keyhole. The FR-4 under both FH12 covers their whole courtyard (body and fitting nails) and carries the mating force; Hirose's FH12 catalog gives no retention area for the board side (**UNVERIFIED**). No stiffener in the neck, the band or the arm (they pass under the display's edge and by the anchors), nor within an anchor's keep-out. The generator draws them from the placement (`pcb/regions.py`), `pcb/tests/test_stiffeners.py` checks them on the board | FFX-26, FFX-27, CRAFT-203; solder joints on bare polyimide crack |
 
 ## 7. Bend
 
@@ -288,7 +289,7 @@ The FFX rows by constraint category (the board's letters plus the flex letters F
 | S / I: stack-up and DSI impedance | FFX-11 to FFX-15, FFX-17 | NC; DRC (product rules; DSI on L2 only inside `FFX_DSI_TWIST`, and no other net on L2 there); tests (`pcb/tests/test_layout.py`: length match, the ground vias; `pcb/tests/test_twist.py`: the crossing in every connector orientation, one twist per pair); REV (plane under the pairs) |
 | I: impedance check | FFX-16 | SIM |
 | P: supply conductors | FFX-18 to FFX-24 | NC; DRC (BL_LEDA 0.1 mm inside `FFX_TAIL`, the connector's pitch; FP_3V3 under 0.5 mm only inside `FFX_CONNECTOR` and `FFX_BRANCH`); tests (the tail's fan-out widths and gaps); REV |
-| K: stiffeners and supported areas | FFX-25 to FFX-28 | CHK (CRAFT-201 to CRAFT-203); Fab notes (stiffener table) |
+| K: stiffeners and supported areas | FFX-25 to FFX-28, FFX-36 | CHK (CRAFT-201 to CRAFT-203); tests (`pcb/tests/test_stiffeners.py`); Fab notes (stiffener table) |
 | F: bend radius and type | FFX-29 to FFX-31 | CHK (CRAFT-204, CRAFT-206) |
 | F: bend zones | FFX-32 | DRC (CRAFT-205 inside the zone); CHK (CRAFT-205 margin and width changes, CRAFT-207, CRAFT-211); REV (plane edges) |
 | F / K: never bent | FFX-33 | CHK (CRAFT-205: no stiffener edge in a bend zone or its margin) |

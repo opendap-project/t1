@@ -99,8 +99,8 @@ dsi = { y_twist = -37.8, twist_half = 0.3 }
 # toward the front; it moves off centre (x -12) because J301 must sit under the tail (FPT-024 Context: it may move).
 [pcb.parts]
 J301 = [4.7, -43.05, 0, "F"]     # FH12-20S, TFT tail; its courtyard stops at the display footprint (y -40.0)
-U301 = [-5.95, -42.1, 270, "F"]  # SN74AXC1T45, LCD reset: pad 1 (VCCA) north-east, under FP_3V3's run
-C304 = [-8.2, -40.9, 270, "F"]   # FP_3V3, U301 VCCA: on FP_3V3's run west of U301
+U301 = [-5.95, -42.25, 270, "F"]  # SN74AXC1T45, LCD reset: pad 1 (VCCA) north-east, under FP_3V3's run
+C304 = [-8.2, -40.92, 270, "F"]   # FP_3V3, U301 VCCA: on FP_3V3's run west of U301
 C301 = [-5.6, -44.9, 180, "F"]   # FP_1V8, U301 VCCB: south of U301, on FP_1V8's way to C306
 C302 = [-3.9, -41.0, 90, "F"]    # FP_VCI, J301: west of it, beside its supply pins
 C303 = [-3.9, -42.95, 270, "F"]  # FP_VCI, J301

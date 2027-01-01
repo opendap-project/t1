@@ -9,6 +9,10 @@ from __future__ import annotations
 WINDOW = (1.375, 1.875)  # the coverlay window from its origin: the lands + 0.10 mm opening + 0.05 mm (half x, half y)
 # the lands from its origin, on the back (the libs footprint, flipped): PDM_DATA, MIC_VDD, PDM_CLK, GND, and the GND
 # land south of the port
+# The footprint's courtyard as placed on the back, from the origin (device frame: x0, y0, x1, y1); the stiffeners
+# (regions.py) clear it on the back and cover it on the front, test_stiffeners.py checks it against the board.
+COURTYARD = (-1.75, -2.25, 1.75, 2.75)
+PORT = (0.0, -0.68)      # the bottom port's 0.8 mm NPTH from the origin (device frame)
 LANDS = {1: (-0.85, 1.5), 2: (-0.85, 0.8), 3: (0.85, 1.5), 4: (0.85, 0.8), 5: (0.0, -1.49)}
 
 

@@ -50,7 +50,8 @@ class Geometry(unittest.TestCase):
 
     def test_the_distance_to_the_board(self):
         d = placement.board_distance((0.0, -1.0), 0.0, "meander", 6.0, self.inp, self.ainp)
-        self.assertAlmostEqual(d, math.hypot(46.2 - 45.8, 4.28 - (-1.0 + 3.0 + 1.0)))
+        board_z = next(p["z_mm"] for p in self.inp["plate"] if p.get("pullback"))
+        self.assertAlmostEqual(d, math.hypot(46.2 - 45.8, board_z - (-1.0 + 3.0 + 1.0)))
         self.assertGreater(placement.board_distance((0.0, -1.0), 4.0, "meander", 6.0, self.inp, self.ainp), d)
 
 

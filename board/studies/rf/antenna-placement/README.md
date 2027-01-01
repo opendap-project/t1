@@ -34,7 +34,9 @@ uv run --project board/studies/rf/antenna-placement python -m unittest discover 
 
 It runs single-threaded for about 12 minutes and writes `results/matrix.md`, which git ignores.
 
-## Result (2026-12-31)
+## Result (2026-12-31; rerun 2027-01-01 at stack-up v4)
+
+The board at stack-up v4 (1.052 mm thick, its front still at 4.8) moves the board-ground plate from z 4.28 to 4.274. Rerun on 2027-01-01 with it, every verdict is unchanged, and the Q values of the table below move by 0.3 % at most (dipole worst 75.9 → 76.1, meander worst 205 → 206, meander best 76.2 → 76.3; the rest equal).
 
 **No swept position covers either band at VSWR 2.** Retuned in place, the metal raises the stand-ins' Q by 3 to 24 times:
 

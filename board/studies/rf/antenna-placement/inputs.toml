@@ -17,12 +17,12 @@ wall_z_mm = [-10.6, 3.6]
 # The large metal, each a wire-grid plate (wire radius = spacing / 2 pi, the equal-area rule).
 [[plate]]
 name = "board ground"
-# The board's copper planes (board export: outline x +-29.55, y +-45.8; z 3.754 to 4.8 in CASE-012, its front on the
-# bosses at 4.8), as one plate at mid-thickness. pullback_mm moves its top edge down from y 45.8 (a copper
+# The board's copper planes (board export, t1-main-board.facts.json at stack-up v4: outline x +-29.55, y +-45.8,
+# thickness 1.052; z 3.748 to 4.8 in CASE-012, its front on the bosses at 4.8), as one plate at mid-thickness. pullback_mm moves its top edge down from y 45.8 (a copper
 # keep-out along the top edge); swept.
 x_mm = [-29.55, 29.55]
 y_mm = [-45.8, 45.8]
-z_mm = 4.28
+z_mm = 4.274
 conductivity_s_per_m = 5.8e7  # copper
 spacing_mm = 4.0
 pullback = true

@@ -3,6 +3,8 @@
 # The T1's own components, board/, case/ and faceplates/<name>/, are folders of this repository: the integration
 # reads their export/ at the same commit, so they take no pin here. Another repository the assembly or the system
 # simulations read goes under [consumes], one key per repository named as in the workspace's repos.tsv.
-# None is consumed yet.
+# tools is pinned for odw render's svg adapter with `pages` (v0.5.89 or later), which prints the prototype's assembly
+# instructions to outputs/ as one PDF (outputs.toml).
 
 [consumes]
+tools = "v0.5.89"

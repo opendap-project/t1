@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="#FFFFFF"/>
+<text x="15.00" y="15.00" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">OpenDAP T1 prototype assembly instructions</text>
+<text x="195.00" y="15.00" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="end">Step 3 of 12</text>
+<path d="M15.00 17.50 H195.00" stroke="#1E2226" stroke-width="0.35"/>
+<text x="15.00" y="26.50" font-family="sans-serif" font-size="6.00" font-weight="bold" fill="#1E2226" text-anchor="start">3. Fit the pocket floor</text>
+<rect x="15.00" y="30.50" width="180.00" height="78.00" rx="0.00" fill="none" stroke="#B8BEC4" stroke-width="0.25"/>
+<text x="105.00" y="70.50" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="middle">Figure pending: rendered from the STEP exports</text>
+<text x="15.00" y="114.50" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">PARTS THIS STEP ADDS</text>
+<text x="15.00" y="119.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">BOM</text>
+<text x="27.00" y="119.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Part</text>
+<text x="137.00" y="119.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Qty</text>
+<text x="151.00" y="119.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Kind</text>
+<text x="173.00" y="119.30" font-family="sans-serif" font-size="2.60" font-weight="normal" fill="#5C646C" text-anchor="start">Status</text>
+<path d="M15.00 120.50 H195.00" stroke="#B8BEC4" stroke-width="0.25"/>
+<text x="15.00" y="124.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">13</text>
+<text x="137.00" y="124.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">× 1</text>
+<text x="151.00" y="124.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">made</text>
+<text x="173.00" y="124.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">defined</text>
+<text x="27.00" y="124.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Pocket floor sheet</text>
+<text x="15.00" y="128.90" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">12</text>
+<text x="137.00" y="128.90" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">× 1</text>
+<text x="151.00" y="128.90" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">consumable</text>
+<rect x="173.00" y="126.30" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="181.75" y="128.90" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="27.00" y="128.90" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Pocket floor liner</text>
+<text x="15.00" y="133.10" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">11</text>
+<text x="137.00" y="133.10" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">× 4</text>
+<text x="151.00" y="133.10" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">consumable</text>
+<rect x="173.00" y="130.50" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="181.75" y="133.10" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="27.00" y="133.10" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Pocket floor adhesive dots</text>
+<text x="15.00" y="139.10" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">TOOLS AND CONSUMABLES</text>
+<text x="15.00" y="144.29" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">Tool: by hand (a fixture at high scale)</text>
+<text x="15.00" y="148.88" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">Consumable: Pocket floor liner (BOM 12): polyimide film 0.05 mm, adhesive-backed, laminated on</text>
+<text x="15.00" y="153.47" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">the sheet's board face and wrapped over the contact window's edge</text>
+<rect x="127.50" y="150.87" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="136.25" y="153.47" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="15.00" y="158.06" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">Consumable: Pocket floor adhesive dots (BOM 11): one low-tack pressure-sensitive adhesive dot</text>
+<text x="15.00" y="162.65" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">per ledge piece, 0.6 mm square and 0.05 mm thick, in its pocket in the ledge's face; it holds</text>
+<text x="15.00" y="167.24" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">the sheet until the pack goes in, and the sheet lifts off it for repair; the product is not</text>
+<text x="15.00" y="171.83" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">chosen</text>
+<rect x="27.20" y="169.23" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="35.95" y="171.83" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="15.00" y="177.83" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">FIXTURE</text>
+<text x="15.00" y="183.02" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">none at prototype scale (a fixture at high scale, case ADR 0007)</text>
+<text x="15.00" y="189.02" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">DO</text>
+<text x="15.00" y="194.21" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">A dot in each ledge's pocket; the sheet, with its liner laminated on the board face, pressed in from the</text>
+<text x="15.00" y="198.80" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">back against the ledges in front of it</text>
+<text x="15.00" y="204.80" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">CHECK BEFORE THE NEXT STEP</text>
+<rect x="15.00" y="207.30" width="3.40" height="3.40" rx="0.00" fill="none" stroke="#1E2226" stroke-width="0.30"/>
+<text x="21.00" y="210.99" font-family="sans-serif" font-size="3.40" font-weight="normal" fill="#1E2226" text-anchor="start">the sheet on every ledge; the strips' and the stops' notches clear</text>
+<text x="15.00" y="217.00" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">WHY HERE</text>
+<text x="15.00" y="221.65" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="start">the floor lies behind the board (z 1.75 to 2.1, case ADR 0007), so it goes in before it</text>
+<text x="15.00" y="227.65" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">SOURCE</text>
+<text x="15.00" y="232.03" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">case ADR 0007 items 1 and 2; case ADR 0008 items 1 to 3</text>
+</svg>

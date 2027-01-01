@@ -1,0 +1,58 @@
+# The T1 prototype's assembly instructions: what instructions.py adds to the assembly sequence for each step's page.
+# The parts, quantities, tools, torques, forces and checks come from the sequence and the mechanical BOM
+# (assembly.py, from assembly.toml and the case's export); this file says only what a page needs beyond them, one
+# entry per step, keyed by the step's case operation or its title. instructions.py fails when a step has no entry or
+# an entry names no step.
+
+schema = "opendap.t1-assembly-instructions/v1"
+title = "OpenDAP T1 prototype assembly instructions"
+scope = "One device, low scale (the first prototypes), plain back cover (CASE-025). The HAT case configuration is not covered."
+
+# fixture: what holds the parts while the step is done, at prototype scale ("none": on the bench, by hand).
+[[page]]
+step = "speaker-box"
+fixture = "none"
+
+[[page]]
+step = "core-prep"
+fixture = "none (the dowels' press is the step's tool, not specified)"
+
+[[page]]
+step = "pocket-floor"
+fixture = "none at prototype scale (a fixture at high scale, case ADR 0007)"
+
+[[page]]
+step = "strip-nut"
+fixture = "the strips' own assembly (at the assembler, with the switches' reflow)"
+
+[[page]]
+step = "Mate the side-key strips"
+fixture = "none"
+
+[[page]]
+step = "Fit the board"
+fixture = "none"
+
+[[page]]
+step = "Fit the faceplate"
+fixture = "none"
+
+[[page]]
+step = "Screw the faceplate and the board"
+fixture = "none stated"
+
+[[page]]
+step = "side-key-lock"
+fixture = "the setting tool: a force gauge or a calibrated spring plunger on a hand pusher (case ADR 0009 item 7)"
+
+[[page]]
+step = "speaker-box-in"
+fixture = "none"
+
+[[page]]
+step = "Fit the pack"
+fixture = "none"
+
+[[page]]
+step = "back-cover"
+fixture = "none"

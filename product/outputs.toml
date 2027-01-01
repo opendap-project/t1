@@ -1,0 +1,9 @@
+# The product's committed visual outputs (RFC 0021): odw render update writes them to outputs/.
+schema = "opendap.outputs/v1"
+
+# The prototype's assembly instructions (product/assembly/instructions.py): the cover and a page per step, one PDF.
+[[source]]
+type = "svg"
+path = "assembly/instructions/page-00.svg"
+pages = ["assembly/instructions/page-01.svg", "assembly/instructions/page-02.svg", "assembly/instructions/page-03.svg", "assembly/instructions/page-04.svg", "assembly/instructions/page-05.svg", "assembly/instructions/page-06.svg", "assembly/instructions/page-07.svg", "assembly/instructions/page-08.svg", "assembly/instructions/page-09.svg", "assembly/instructions/page-10.svg", "assembly/instructions/page-11.svg", "assembly/instructions/page-12.svg"]
+name = "t1-assembly-instructions"

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="#FFFFFF"/>
+<text x="15.00" y="15.00" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="start">OpenDAP T1 prototype assembly instructions</text>
+<text x="195.00" y="15.00" font-family="sans-serif" font-size="2.80" font-weight="normal" fill="#5C646C" text-anchor="end">12 steps</text>
+<path d="M15.00 17.50 H195.00" stroke="#1E2226" stroke-width="0.35"/>
+<text x="15.00" y="31.50" font-family="sans-serif" font-size="9.00" font-weight="bold" fill="#1E2226" text-anchor="start">OpenDAP T1</text>
+<text x="15.00" y="40.50" font-family="sans-serif" font-size="6.00" font-weight="normal" fill="#1E2226" text-anchor="start">Prototype assembly instructions</text>
+<text x="15.00" y="46.82" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">One device, low scale (the first prototypes), plain back cover (CASE-025). The HAT case configuration is not</text>
+<text x="15.00" y="51.14" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">covered.</text>
+<text x="15.00" y="55.46" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">Generated from the assembly sequence and the mechanical BOM (product/assembly), which read the components'</text>
+<text x="15.00" y="59.78" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">exports; every page names its source. Do the steps in order: each ends with a check to pass before the next.</text>
+<text x="15.00" y="65.78" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">HOW TO READ A PAGE</text>
+<text x="15.00" y="70.70" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Kinds, as the BOM gives them: made (fabricated to its drawing and STEP), bought, consumable (material), assembly</text>
+<text x="15.00" y="75.02" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">(another component, assembled); brought in (a sub-assembly from an earlier step or another component).</text>
+<rect x="15.00" y="76.62" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="23.75" y="79.22" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="35.00" y="79.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">a value or part not yet verified (typical values, or not chosen): confirm it before use.</text>
+<text x="15.00" y="85.22" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">STEPS</text>
+<text x="15.00" y="90.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">1</text>
+<text x="23.00" y="90.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Build the speaker box</text>
+<text x="195.00" y="90.22" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 2</text>
+<text x="15.00" y="94.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">2</text>
+<text x="23.00" y="94.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Prepare the core</text>
+<text x="195.00" y="94.62" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 3</text>
+<text x="15.00" y="99.02" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">3</text>
+<text x="23.00" y="99.02" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Fit the pocket floor</text>
+<text x="195.00" y="99.02" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 4</text>
+<text x="15.00" y="103.42" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">4</text>
+<text x="23.00" y="103.42" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Reflow the strip nuts on the side-key strips</text>
+<text x="195.00" y="103.42" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 5</text>
+<text x="15.00" y="107.82" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">5</text>
+<text x="23.00" y="107.82" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Mate the side-key strips</text>
+<text x="195.00" y="107.82" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 6</text>
+<text x="15.00" y="112.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">6</text>
+<text x="23.00" y="112.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Fit the board</text>
+<text x="195.00" y="112.22" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 7</text>
+<text x="15.00" y="116.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">7</text>
+<text x="23.00" y="116.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Fit the faceplate</text>
+<text x="195.00" y="116.62" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 8</text>
+<text x="15.00" y="121.02" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">8</text>
+<text x="23.00" y="121.02" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Screw the faceplate and the board</text>
+<text x="195.00" y="121.02" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 9</text>
+<text x="15.00" y="125.42" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">9</text>
+<text x="23.00" y="125.42" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Set and lock the side-key strips</text>
+<text x="195.00" y="125.42" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 10</text>
+<text x="15.00" y="129.82" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">10</text>
+<text x="23.00" y="129.82" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Fit the speaker box</text>
+<text x="195.00" y="129.82" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 11</text>
+<text x="15.00" y="134.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">11</text>
+<text x="23.00" y="134.22" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Fit the pack</text>
+<text x="195.00" y="134.22" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 12</text>
+<text x="15.00" y="138.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#5C646C" text-anchor="start">12</text>
+<text x="23.00" y="138.62" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">Close the back cover</text>
+<text x="195.00" y="138.62" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#5C646C" text-anchor="end">page 13</text>
+<text x="15.00" y="144.62" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">TOOLS FOR THE WHOLE BUILD, BY STEP</text>
+<text x="15.00" y="149.12" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">1. soldering-iron tip for the heat stakes</text>
+<text x="15.00" y="153.02" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">2. a press for the dowels (not specified); a soldering-iron tip for the insert</text>
+<text x="15.00" y="156.92" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">3. by hand (a fixture at high scale)</text>
+<text x="15.00" y="160.82" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">4. by hand (tweezers) at low scale; pick-and-place from tape or tray at high scale</text>
+<text x="15.00" y="164.72" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">8. PH0 torque driver; torque 0.04 to 0.08 N m</text>
+<text x="15.00" y="168.62" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">9. setting tool: a force gauge or a calibrated spring plunger on a hand pusher (low scale), a force-controlled pusher on</text>
+<text x="15.00" y="172.52" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">a fixture (high scale); PH0 driver</text>
+<text x="15.00" y="176.42" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">10. PH0 torque driver; torque 0.026 to 0.036 N m (UNVERIFIED that a driver sets it)</text>
+<rect x="141.50" y="173.82" width="17.50" height="3.40" rx="0.80" fill="#F3C66B" stroke="none" stroke-width="0.25"/>
+<text x="150.25" y="176.42" font-family="sans-serif" font-size="2.20" font-weight="bold" fill="#1E2226" text-anchor="middle">UNVERIFIED</text>
+<text x="15.00" y="180.32" font-family="sans-serif" font-size="3.00" font-weight="normal" fill="#1E2226" text-anchor="start">12. by hand; a spudger in the pry scallop opens it</text>
+<text x="15.00" y="186.32" font-family="sans-serif" font-size="2.60" font-weight="bold" fill="#5C646C" text-anchor="start">PARTS</text>
+<text x="15.00" y="191.24" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">25 lines in the mechanical BOM: 6 made, 9 bought, 6 consumables, 4 assemblies from other components; 8 lines not</text>
+<text x="15.00" y="195.56" font-family="sans-serif" font-size="3.20" font-weight="normal" fill="#1E2226" text-anchor="start">yet verified.</text>
+</svg>

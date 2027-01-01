@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "schema": "opendap.outputs-stamp/v1",
+ "sources": [
+  {
+   "inputs": {
+    "assembly/instructions/page-00.svg": "173d85788eadce4317e3cf703201c9ab51d64b9729ae51b907303ee5a2c0a1e1",
+    "assembly/instructions/page-01.svg": "8f0866c784e5c50af280a30564f74f1af1b4f0238703f74af35a4628c454bfc7",
+    "assembly/instructions/page-02.svg": "956dcf87f42568d5a072dd977deaaca4f191d30db06d9bd9c761d20f0642ee1b",
+    "assembly/instructions/page-03.svg": "56002c00fee634022a1298503cabf47702006fd5a12dba8661f588ee7abd0f39",
+    "assembly/instructions/page-04.svg": "f2e1738ebe6ba5a54f559d9050bdc6818e9548b40175ffdc0d0b76eb621d3a5a",
+    "assembly/instructions/page-05.svg": "a7438f95ef682ef33d9068cb1effc22d1f2fdd92d4eccd5575a0142d540fd1da",
+    "assembly/instructions/page-06.svg": "e129f0c1411c55296ab18fd9ad64620212150aabe53d3c098fd55027ad08c2fa",
+    "assembly/instructions/page-07.svg": "84cce53b7ea23982f14277dd8199315c3bfb768a578e42906abe491f1427d2e6",
+    "assembly/instructions/page-08.svg": "1ec15743d494e144c4060897400f62a17eb00fe2e412ef7fd4f5c31b574f05c4",
+    "assembly/instructions/page-09.svg": "411a9c705d971b2195f10c5638291924bdbd044cf1835032222adde3c06bd0fe",
+    "assembly/instructions/page-10.svg": "c4b995f3736d612e8cf495dc89668a338dd3fd2cf4ccd58d554cf9f0db8aa8c3",
+    "assembly/instructions/page-11.svg": "193d4fe9706464c634e38b8e1935ffa52d4ffd385ecc30ee600835f4a9d2083e",
+    "assembly/instructions/page-12.svg": "793c41dfface4cc5c3c0fed14db4ed8f96293b615204c4dc1ce2f450aff859f0"
+   },
+   "name": "t1-assembly-instructions",
+   "options": "069370dfe8601bd10bc92e50ce61c55d372df64830cc262add0aa39e4f6b9944",
+   "outputs": {
+    "t1-assembly-instructions/t1-assembly-instructions.pdf": "173c4ec894109b7b17c72b011cc3883d35893b79bf66e6382b189e5132aac053"
+   },
+   "path": "assembly/instructions/page-00.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
+  }
+ ]
+}

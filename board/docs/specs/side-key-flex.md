@@ -68,7 +68,7 @@ The faceplate flex's stack-up: the prototype fab's standard two-layer FPC, 0.156
 
 | Where | Stiffener | Reason |
 |---|---|---|
-| Strip: under every switch and the locks | Stainless steel 0.3 mm (the fab offers 0.1 to 0.5 mm, libs `pcbway-flex` [P13]), on the strip's back (rib) face; the flex cut back around each lock so the nut sits on the steel alone | The strip is clamped to its rib by screws from the back and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
+| Strip: under every switch and the locks | Stainless steel 0.3 mm (the fab offers 0.1 to 0.5 mm, libs `pcbway-flex` [P13]), on the strip's back (rib) face; the lock nuts sit on flex pads over it | The strip is clamped to its rib by screws from the back and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
 | Tail: mating area | PI 50 µm | FFX-25 |
 
 Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28).
@@ -81,7 +81,7 @@ The tail rises from the strip's plane to the connector's entry: **1.2 mm** in z,
 
 From the side-buttons study:
 
-- **Locks:** an M1.6 nut fixed on the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the steel: two on the left strip, at y 27.25 and 33.36, between the switches; one on the right strip, at y 32.4, and a slot at y 26.6 for a locating pin of the core, where the diode D4101 leaves no room for a screw (case wall-band study). The nut and how it is fixed to the steel are **UNVERIFIED**: no part has been read.
+- **Locks:** an SMT M1.6 threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the flex and the steel: two on the left strip, at y 27.25 and 33.36, between the switches; one on the right strip, at y 32.4, and a slot at y 26.6 for a locating pin of the core, where the diode D4101 leaves no room for a screw (case wall-band study). A catalogue part is **UNVERIFIED**: none has been read. Alternates: a tapped plate bonded on, or an SMT stud with a nut from the back (case side-buttons study).
 - **Slots in the rib:** each 2.6 mm long along the press axis (x) and 1.7 mm wide, for an ISO 7045 M1.6 × 3 PH0 screw driven from the back into the nut; the rib is 1.5 mm deep under each lock (case side-key-link study).
 - **Assembly order:** the tails are mated to the board on the bench; board and strips go into the core together, each strip onto its rib; each strip is set and locked from the back, through the pocket floor's notches, once the board is screwed and before the speaker box and the pack.
 - **Set by force at the stop:**
@@ -109,7 +109,7 @@ The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left a
 ## 8. Fab notes
 
 - **Rules, finish and outline:** as the faceplate flex's §8. The FH35C tail's outline, 3.0 ± 0.05 mm, is a stated requirement on the fab drawing.
-- **Assembly:** the switches and nothing else. EVQ-P7 reflow per its catalogue's recommended reflow conditions (ANCTB21E).
+- **Assembly:** the switches and the lock nuts, in one reflow pass. EVQ-P7 reflow per its catalogue's recommended reflow conditions (ANCTB21E).
 - **Manufacturability, at prototype and production scale:**
 
   | Item | Prototype | Production |

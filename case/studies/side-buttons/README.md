@@ -23,10 +23,13 @@ It then sizes the lock against the load the strips carry, and the slots against 
   - The strip's adhesive, a heat stake or a UV tack carry no cited capacity: the slot runs along the press axis, so a stake holds by friction only, and no adhesive product has been chosen.
 
   The screw also reworks cleanly: loosen from the back, re-set, tighten, with the flex untouched.
+- **The screw threads into an SMT nut reflowed on the strip.** A 0.3 mm stiffener cannot hold M1.6 threads, and the 0.5 mm the fab allows holds 1.4 threads, under the 0.8 mm least engagement. An SMT threaded nut, at most 1.0 mm high, is reflowed on a flex pad over the stiffener with the switches; the screw's tension presses it onto the flex and the steel, so the solder only holds it in place.
+  - Alternates: a tapped 1.0 mm plate made to a drawing and bonded on, then an SMT stud with a nut from the back (a second tool).
+  - Rejected: an extruded collar (the fab makes flat stiffeners only), a clinch or weld nut (too thin a sheet; heat into the laminated flex), a brass insert in the rib (its head sits under the board).
 - **UNVERIFIED:**
   - the closing point;
   - the screw's clamp factors and PC's relaxation;
-  - the M1.6 nut on the strip (no part read);
+  - a catalogue M1.6 SMT nut for the strip (no part read);
   - the cap's and the core's drawing tolerances;
   - the switch's placement on the strip.
 

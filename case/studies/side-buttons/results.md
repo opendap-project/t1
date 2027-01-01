@@ -46,3 +46,19 @@ Load: 3.2 N (1 of its 1 switches at once); 1 screw.
 | uv-tack | 0.0 N | not read: no adhesive product chosen; counted as none | yes: applied before the board | scrape the tack off; residue on the rib | a syringe and a UV lamp | a dispenser and a UV station | fail |
 | screw | 10.7 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical | no: its head sits on the strip's face, under the board: it cannot be reached once the board is in (case side-key-link study) | unscrew, re-set, screw again into the same boss | a hand screwdriver, the strip held by the setting tool | an automatic screwdriver on the setting fixture | fail |
 | back-screw | 15.6 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to the PC rib's relaxation under the head: every factor UNVERIFIED typical | yes: driven from the back, through the driver's column the case side-key-link study checks, with the board in | loosen from the back, re-set, tighten; the nut stays on the strip | a hand PH0 screwdriver from the back, the loosely started screw as the setting handle | an automatic screwdriver from the back on the setting fixture | pass |
+
+## Where the screw threads
+
+The least engagement is 0.8 mm (2.3 threads of M1.6). Passing options in order of preference, by DFM at both scales: the first is chosen, the next are its alternates.
+
+| Option | Engagement | Reached with the board in | Buildable | Why | Low scale | High scale | Open | Result |
+|---|---|---|---|---|---|---|---|---|
+| smt-nut | 1.0 mm | yes | yes | the screw's tension presses the nut onto the flex and the steel, so the solder only holds it in place; reflowed in the switches' pass | reflowed with the switches, no extra step | the same, on the strip panel | a catalogue M1.6 SMT nut within 2.6 mm square and 1.0 mm high: no part read (UNVERIFIED) | pass |
+| bonded-plate | 1.0 mm | yes | yes | the same load path as the SMT nut; the bond only holds it in place | machined or laser-cut and tapped plates, placed by hand with an adhesive | stamped and tapped plates, placed by machine | a made part with its own drawing and a bonding step | pass |
+| stud-nut | 1.0 mm | yes | yes | a nut driver from the back: a second tool beside the PH0 bit | a hand nut driver | an automatic nut runner | a catalogue M1.6 SMT stud of the strip's height: no part read; the second tool | pass |
+| tapped-stiffener | 0.5 mm | yes | yes | 0.5 mm holds 1.4 threads, under the least engagement | tapped after the flex fab | the same | — | fail |
+| extruded-stiffener | 1.0 mm | yes | no | the flex fab offers flat stiffeners only (P13); forming a collar is a separate metal part and tool | not offered | a progressive die | — | fail |
+| clinch-or-weld-nut | 1.0 mm | yes | no | clinch nuts need a thicker sheet than 0.3 mm, and welding after the flex's lamination heats the polyimide (both UNVERIFIED: no catalogue read) | not offered on a laminated flex | the same | — | fail |
+| rib-insert | 1.5 mm | no | yes | the head sits on the strip under the board: not reached once the board is in (case side-key-link study) | heat-set insert | moulded-in insert | — | fail |
+
+**Chosen: smt-nut**; alternates: bonded-plate, stud-nut.

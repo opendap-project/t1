@@ -66,6 +66,13 @@ def locks(c, strip, load_n):
     return out
 
 
+def threads(c):
+    """Each thread option: engagement, access with the board in, buildable at the flex fab: (option, ok)."""
+    th = c["thread"]
+    return [(o, o["access"] and o["buildable"] and o["engagement_mm"] >= th["engagement_min_mm"] - 1e-9)
+            for o in c["thread_option"]]
+
+
 def evaluate(c=None):
     c = c or load()
     rows = []
@@ -85,7 +92,7 @@ def evaluate(c=None):
     rss = _r(sum(v * v for v in terms) ** 0.5)
     screw = next(o for o in c["lock_option"] if o["key"] == "back-screw")
     slot = _r(screw["d_mm"] + 2 * (worst + c["adjust"]["margin_mm"]))
-    return {"rows": rows, "best": best, "strips": strips, "adjust": (worst, rss, slot)}
+    return {"rows": rows, "best": best, "strips": strips, "adjust": (worst, rss, slot), "threads": threads(c)}
 
 
 def report(r, c=None):
@@ -123,7 +130,18 @@ def report(r, c=None):
                 o.get("access_note", "applied before the board"), o["rework"], o["dfm_low"], o["dfm_high"],
                 "pass" if ok else "fail"))
         out.append("")
-    out.pop()
+    th = [o for o, ok in r["threads"] if ok]
+    out += ["## Where the screw threads", "",
+            "The least engagement is %.1f mm (%.1f threads of M1.6). Passing options in order of preference, by DFM at "
+            "both scales: the first is chosen, the next are its alternates." % (
+                c["thread"]["engagement_min_mm"], c["thread"]["engagement_min_mm"] / c["thread"]["pitch_mm"]), "",
+            "| Option | Engagement | Reached with the board in | Buildable | Why | Low scale | High scale | Open | Result |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for o, ok in r["threads"]:
+        out.append("| %s | %.1f mm | %s | %s | %s | %s | %s | %s | %s |" % (
+            o["key"], o["engagement_mm"], "yes" if o["access"] else "no", "yes" if o["buildable"] else "no", o["why"],
+            o["dfm_low"], o["dfm_high"], o["open"] or "—", "pass" if ok else "fail"))
+    out += ["", "**Chosen: %s**; alternates: %s." % (th[0]["key"], ", ".join(o["key"] for o in th[1:]))]
     return "\n".join(out) + "\n"
 
 

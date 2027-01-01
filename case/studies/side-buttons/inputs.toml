@@ -126,3 +126,88 @@ access_note = "driven from the back, through the driver's column the case side-k
 terms_mm = { knob = 0.2, placement = 0.1, core = 0.05, cap = 0.1 }
 terms_source = "knob: ANCTB21E general +-0.2; placement: the switch on the strip, typical SMT (UNVERIFIED); core: the wall's rib to the opening, a toleranced drawing (UNVERIFIED); cap: free_travel_tol_mm"
 margin_mm = 0.05
+
+[thread]
+# Where the back-driven M1.6 screw threads on the strip. The strip is a 0.156 mm flex on a stainless stiffener the
+# flex fab makes 0.1 to 0.5 mm thick, flat (libs pcbway-flex P13); the nut's envelope is 2.6 mm square and 1.3 mm
+# high above the flex (case wall-band study). The least thread engagement is half the diameter (design choice).
+engagement_min_mm = 0.8
+pitch_mm = 0.35                # ISO 261 M1.6 coarse
+
+[[thread_option]]
+key = "smt-nut"
+name = "A surface-mount threaded nut (an SMT standoff with an M1.6 internal thread, at most 1.0 mm high) reflowed on a flex pad over the stiffener, with the switches"
+engagement_mm = 1.0
+access = true
+buildable = true
+why = "the screw's tension presses the nut onto the flex and the steel, so the solder only holds it in place; reflowed in the switches' pass"
+dfm_low = "reflowed with the switches, no extra step"
+dfm_high = "the same, on the strip panel"
+open = "a catalogue M1.6 SMT nut within 2.6 mm square and 1.0 mm high: no part read (UNVERIFIED)"
+
+[[thread_option]]
+key = "bonded-plate"
+name = "A tapped stainless plate, 1.0 mm thick, made to a drawing and bonded on the flex over the stiffener before the switches"
+engagement_mm = 1.0
+access = true
+buildable = true
+why = "the same load path as the SMT nut; the bond only holds it in place"
+dfm_low = "machined or laser-cut and tapped plates, placed by hand with an adhesive"
+dfm_high = "stamped and tapped plates, placed by machine"
+open = "a made part with its own drawing and a bonding step"
+
+[[thread_option]]
+key = "stud-nut"
+name = "An SMT threaded stud on the strip, an M1.6 nut from the back"
+engagement_mm = 1.0
+access = true
+buildable = true
+why = "a nut driver from the back: a second tool beside the PH0 bit"
+dfm_low = "a hand nut driver"
+dfm_high = "an automatic nut runner"
+open = "a catalogue M1.6 SMT stud of the strip's height: no part read; the second tool"
+
+[[thread_option]]
+key = "tapped-stiffener"
+name = "The stiffener made 0.5 mm thick (the fab's most) and tapped M1.6"
+engagement_mm = 0.5
+access = true
+buildable = true
+why = "0.5 mm holds 1.4 threads, under the least engagement"
+dfm_low = "tapped after the flex fab"
+dfm_high = "the same"
+open = ""
+
+[[thread_option]]
+key = "extruded-stiffener"
+name = "An extruded (flow-formed) thread collar in the stiffener"
+engagement_mm = 1.0
+access = true
+buildable = false
+why = "the flex fab offers flat stiffeners only (P13); forming a collar is a separate metal part and tool"
+dfm_low = "not offered"
+dfm_high = "a progressive die"
+open = ""
+
+[[thread_option]]
+key = "clinch-or-weld-nut"
+name = "A self-clinching or projection-weld nut in the 0.3 mm stiffener"
+engagement_mm = 1.0
+access = true
+buildable = false
+why = "clinch nuts need a thicker sheet than 0.3 mm, and welding after the flex's lamination heats the polyimide (both UNVERIFIED: no catalogue read)"
+dfm_low = "not offered on a laminated flex"
+dfm_high = "the same"
+open = ""
+
+[[thread_option]]
+key = "rib-insert"
+name = "A brass insert in the rib, the screw from the strip's side clamping it under the head"
+engagement_mm = 1.5
+access = false
+buildable = true
+why = "the head sits on the strip under the board: not reached once the board is in (case side-key-link study)"
+dfm_low = "heat-set insert"
+dfm_high = "moulded-in insert"
+open = ""
+

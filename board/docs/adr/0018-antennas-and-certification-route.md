@@ -53,3 +53,13 @@ The maintainers want radios that beat commercial devices at distance and through
 - **The dedicated Bluetooth antenna becomes the target configuration**; the shared configuration stays as the fallback. Prototype 1 fits both paths and measures both (V2-R01, V3-05); the measured result decides the production configuration.
 - **The second antenna zone is not reserved by changing the body now.** The 5 mm keep-out that excludes it is UNVERIFIED; prototype 1 measures the real clearance in the main body frame (never the faceplate, ideally not the back cover). The body grows, or the battery narrows, only if those measurements show the second antenna cannot fit and the dedicated configuration is worth it.
 - A certified variant may be tested and certified at a higher power than Murata's figures where its grant allows it; each variant is verified and certified on its own (RFC 0011).
+
+## Note (2026-12-31): small metal near the antenna
+
+The top faceplate anchors (H1, H2 at y 42.3) put a stainless M2 screw's surface 3.0 mm and its captive nut's face 2.0 mm from the top wall's inner face, where the antenna is mounted: inside item 5's 5 mm. The 5 mm is a provisional design target set without a simulation or a clearance from Molex (its application specification was not obtained), written for the battery, the pocket floor and other large metal. A NEC-2 study ([`studies/rf/antenna-metal/`](../../studies/rf/antenna-metal/README.md)) puts the floating Ø2 × 6 mm screw and the DIN 562 M2 nut next to resonant stand-ins of the antenna (a dipole per band and a meander dipole in the 146153-0050's outline) and finds:
+
+- no measurable radiation-efficiency loss (< 0.01 dB) at any gap from 1.0 mm (nut) up;
+- at the anchors' gap (nut 2.0 mm), a resonance shift of −7.7 MHz at 2.4 GHz (meander) and +21.9 MHz at 5 GHz: at most 0.13 dB of mismatch even for the highest Q that still covers each band at VSWR 2 without retuning, and absorbed by the in-case tuning of the verification rows;
+- at a nut gap of 1.0 mm the 2.4 GHz shift (−13.4 MHz) exceeds the study's criterion (20 % of the band's half width).
+
+**Item 5 is amended:** the radiating element stays ≥ 5 mm (provisional, **UNVERIFIED**) from planes and large metal parts (battery, metal pocket floor, microSD shell, display frame, HAT metal); a small floating metal part no larger than an M2 screw with its nut (≤ 6 mm long, not connected to ground) keeps its nearest face ≥ 2.0 mm from the antenna's plane (**UNVERIFIED** until the prototype's antenna measurement, which is made with the anchor screws fitted). The top anchors, with stainless screws, meet it; they stay where they are.

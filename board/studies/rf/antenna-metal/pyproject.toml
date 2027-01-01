@@ -1,0 +1,6 @@
+[project]
+name = "opendap-board-study-antenna-metal"
+version = "0.1.0"
+description = "NEC-2 study of a small metal part (the anchor screw and its nut) near the T1's antenna"
+requires-python = ">=3.11"
+dependencies = ["PyNEC==2.4.1"]

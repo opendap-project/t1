@@ -17,5 +17,6 @@ Each study answers one question about the board and stays runnable for the next 
 | [`selection/compaction/`](selection/compaction/README.md) | Smaller parts where the design's stresses allow them | Python |
 | [`selection/speaker/`](selection/speaker/README.md) | Which speaker and connection fit each home the case offers (BOM line 33) | Python |
 | [`si/stackup/`](si/stackup/) | Layer-count inputs: stackup v1 and v2, the zoned exploration and the dual-stripline case; the board's stack-up is `hardware/stackup/stackup-v3.toml` ([stackup](../docs/specs/stackup.md)) | `odw stackup` |
+| [`rf/antenna-metal/`](rf/antenna-metal/README.md) | How much a small metal part (an anchor screw and its nut) near the antenna detunes it, and from which distance that is negligible ([ADR 0018](../docs/adr/0018-antennas-and-certification-route.md)) | Python, NEC-2 (PyNEC, `uv run`) |
 
-Tools: Python 3 and ngspice; vendor models are fetched (`odw sim fetch`), never committed.
+Tools: Python 3, ngspice and PyNEC (pinned in the study's `uv.lock`); vendor models are fetched (`odw sim fetch`), never committed.

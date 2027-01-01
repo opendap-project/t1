@@ -34,6 +34,7 @@ faceplates/*/renders/**/out/
 faceplates/*/sim/**/results/
 faceplates/*/**/target/
 board/**/target/
+board/studies/**/results/
 
 # Rule test boards: the product rules copied next to each test board by its make_*_test_board.py
 board/hardware/rules/test/*-rules-test.kicad_dru

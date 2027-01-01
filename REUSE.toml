@@ -82,7 +82,7 @@ SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = "board/studies/spice/**"
+path = ["board/studies/spice/**", "board/studies/rf/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The OpenDAP Project"
 SPDX-License-Identifier = "GPL-3.0-or-later"

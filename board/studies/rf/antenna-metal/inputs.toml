@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 The OpenDAP Project
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Inputs of the antenna-metal study: how much a small metal part near the T1's antenna detunes it and costs it
+# efficiency. Lengths in mm, frequencies in MHz. study.py reads this file.
+
+# The stand-in antennas (standins per band). The Molex 146153-0050's internal geometry is not public (its drawing and application
+# specification were not obtained: board ADR 0018), so each band gets a resonant half-wave strip dipole in free
+# space, tuned by the study to resonance at its centre frequency. A compact antenna has a higher Q than a dipole
+# and detunes more for the same disturbance, so the study's figures are a lower bound on detuning (UNVERIFIED on the
+# real antenna; board ADR 0018 item 5 measures it on the prototype).
+[[band]]
+name = "2.4 GHz (Wi-Fi, Bluetooth)"
+centre_mhz = 2441.75          # 2400-2483.5 MHz ISM band centre
+half_width_mhz = 41.75
+standins = ["dipole", "meander"]
+[[band]]
+name = "5 GHz (Wi-Fi)"
+centre_mhz = 5500.0           # 5150-5850 MHz
+half_width_mhz = 350.0
+standins = ["dipole"]         # a 5 GHz half-wave dipole (about 26 mm) already fits the Molex footprint
+
+[antenna]
+strip_width_mm = 2.0          # equivalent wire radius = width / 4 (thin-strip equivalence)
+segment_mm = 1.0
+feed_gap_mm = 1.0
+# The meander stand-in: a dipole folded into the Molex 146153-0050's outline (34.9 x 9.0 mm, board ADR 0018),
+# straight from the feed to meander_start_mm, then meander_teeth teeth across the strip to the end; the study tunes
+# the tooth height. Folding raises the Q against a straight dipole, closer to a compact commercial antenna.
+footprint_length_mm = 34.9
+footprint_height_mm = 9.0
+meander_start_mm = 5.0
+meander_teeth = 3
+
+# The metal: the stainless M2 anchor screw and the captive DIN 562 nut on it (faceplate-touch ADR 0003).
+[metal]
+screw_diameter_mm = 2.0
+screw_length_mm = 6.0
+nut_across_flats_mm = 4.0     # DIN 562 M2: s 4.0, m 1.2
+nut_height_mm = 1.2
+conductivity_s_per_m = 1.39e6 # AISI 304 stainless, resistivity 72 uOhm cm (UNVERIFIED: handbook value, grade not set)
+
+# Where the metal is: the screw axis parallel to the wall (z), the antenna flat on the wall with its long axis
+# along x. gap_mm is the screw's surface to the antenna's plane; the nut, 1 mm wider than the screw each side with
+# its flats on x/y, sits 1 mm closer. The anchors put the screw surface 3.0 mm from the top wall (H1/H2 at y 42.3,
+# wall at y 46.3, screw r 1.0). The metal is taken at the antenna's height (worst case: the wall area's height
+# against the anchors' z is not fixed) and swept along the antenna, feed to past its end.
+[sweep]
+gap_mm = [2.0, 3.0, 4.0, 5.0, 6.0, 8.0]
+along = [0.0, 0.25, 0.5, 0.75, 1.0, 1.1]   # screw position along the half-dipole, fraction of the half length
+
+# Criteria (design choices, UNVERIFIED until the prototype measurement of ADR 0018): the metal is negligible when
+# the resonance moves less than a fifth of the band's half width and the total efficiency (radiation and mismatch
+# against the unperturbed match) drops less than 0.5 dB.
+[criteria]
+max_shift_of_half_width = 0.2
+max_efficiency_drop_db = 0.5
+# The real antenna's Q in the case is not known (UNVERIFIED until the prototype measures it), but it cannot exceed
+# the Q that still covers each band within this VSWR (the module's antenna port; a design choice). The matrix also
+# shows each shift scaled to that highest Q and the mismatch it would cost if the match were not retuned in the case.
+vswr = 2.0

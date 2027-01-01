@@ -370,6 +370,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(studies/layout/ddr-ballmap/|hardware/main-board/t1-main-board\.kicad_pcb$|component\.toml$)
+      - id: board-antenna-metal
+        name: board antenna-metal study (geometry; the NEC-2 solver tests run under uv run --project)
+        entry: python3 -m unittest discover -s board/studies/rf/antenna-metal/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^board/studies/rf/antenna-metal/
       - id: changelog-current
         name: component CHANGELOGs current (odw docs changelog --check)
         entry: odw docs changelog board case product faceplates/touch faceplates/classic faceplates/cassette --check

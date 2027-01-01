@@ -64,14 +64,22 @@ rim_mm = 0.8                    # design choice: the frame's visible rim round t
 clearance_mm = 0.1              # design choice: the lens in its pocket, each side
 split = "UNVERIFIED: the lens's, the OCA's and the edge adhesive's thicknesses (their sum 0.9, envelope.toml)"
 
-# The four anchors: a ring of the frame holds each threaded sleeve, below the seat and outside the display's pocket
-# (ADR 0003 items 3 and 6), its outer radius the anchor keep-out (hardware/anchor-stack.toml), clipped to the frame's
-# edge. It stops above the board's front face, where only the sleeve bears.
+# The four anchors: a ring of the frame holds each threaded sleeve below the seat (ADR 0003 items 3 and 6), its outer
+# radius the anchor stack's ring (hardware/anchor-stack.toml: a 0.6 wall, inside the board's courtyards near the
+# anchors), clipped to the frame's edge. It stops above the board's front face, where only the sleeve bears.
 [anchors]
 at_from = "interfaces/faceplate/interface.toml#mechanical.anchors.at_mm"
 sleeve_od_from = "interfaces/faceplate/interface.toml#mechanical.anchors.standoff_od_mm"
-ring_r_from = "faceplates/touch/hardware/anchor-stack.toml#keep_out_radius_mm"
+ring_r_from = "faceplates/touch/hardware/anchor-stack.toml#ring_radius_mm"
 ring_above_board_mm = 0.2       # design choice: the ring's bottom over the board's front face (the sleeve bears, not the frame)
+ring_bottom_from = "faceplates/touch/hardware/anchor-stack.toml#ring_bottom_z_mm"   # the same z, checked by the tests
+# The ring goes all round the sleeve, under the display's corner too: below the seat nothing stops it (the display
+# goes in from the front, onto the seat), and the sleeve's whole circumference holds (hardware/studies/sleeve-hold).
+ring_full = true
+# The sleeve's outside is diamond-knurled and the frame's PC-GF10 flows into the teeth: heat-set into the machined
+# prototype frame, insert-moulded in production (hardware/studies/sleeve-hold). Its crest keeps the 3.8 outside; the
+# prototype's bore is the knurl's root, this much under it a side.
+knurl_depth_mm = 0.15           # design choice, UNVERIFIED: the knurl's depth, confirmed with the heat-set trial
 
 # The location: a compliant land at each of the interface's six pads (fit-pads). Each land is a cantilever along the
 # frame's edge (length to the pad's centre, thickness) with a slot behind it (land_mm), its bump reaching the fit's

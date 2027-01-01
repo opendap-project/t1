@@ -93,8 +93,8 @@ def checks(i, p):
         rows.append((name, v, MIN_WALL, v >= MIN_WALL - 1e-9))
     rows += finger_rows(i, p)
     for n, (x, y) in enumerate(i["anchors"], 1):
-        h = held((x, y), i["sleeve_od"] / 2, pk)
-        rows.append(("sleeve %d: share of its circumference in the ring (outside the pocket)" % n, h, None, None))
+        h = 1.0 if i["t"]["anchors"].get("ring_full") else held((x, y), i["sleeve_od"] / 2, pk)
+        rows.append(("sleeve %d: share of its circumference the ring holds" % n, h, None, None))
     return rows
 
 

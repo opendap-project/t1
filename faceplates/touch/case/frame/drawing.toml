@@ -16,7 +16,7 @@ notes = [
   "Datum A: the seat, the frame's underside at z 6.1, where the display module's back and the sleeves' tops meet. B: the mid-plane between the side lands. C: the mid-plane between the end lands. D and E: the display pocket's left and top walls, against which the fingers push the module.",
   "Material PC-GF10: the grade is not chosen (UNVERIFIED until its maker's data sheet is read). Prototype machined from stock; production moulded, the lands and their slots held in the tool.",
   "Inner corners R0.2 max where the STEP draws them sharp (PC is notch-sensitive); every land's bump takes a 0.1 x 45 degree lead-in on its underside edge.",
-  "The four 17-4PH sleeves (faceplate ADR 0003 item 3) are bonded or insert-moulded in their bores, their tops flush with A +0/-0.02; the lens and its adhesives are not part of this drawing (their thicknesses UNVERIFIED).",
+  "The four 17-4PH sleeves (faceplate ADR 0003 item 3), their outside diamond-knurled, are heat-set into their rings (prototype) or moulded in (production), their tops flush with A +0/-0.02; the lens and its adhesives are not part of this drawing (their thicknesses UNVERIFIED).",
 ]
 
 [[datum]]
@@ -80,9 +80,9 @@ tag_at = { xy = [-20.0, -45.86] }
 [[critical]]
 name = "Sleeve bores"
 features = ["sleeve-bore-*"]
-what = "the four sleeves' bores at the anchors (faceplate interface, anchors), in the rings below the seat"
+what = "the four rings' bores at the anchors (faceplate interface, anchors), below the seat: the knurled 17-4PH sleeves heat-set into them (prototype) or moulded in (production); the bore is the knurl's root (hardware/studies/sleeve-hold)"
 tol = [
-  { on = "diameter", plus = 0.03, minus = 0.0, source = "design choice: the sleeve bonded or moulded in; its own outside diameter on its drawing" },
+  { on = "diameter (heat-set)", plus = 0.03, minus = 0.0, source = "design choice: the knurl's root, the usual heat-set bore; confirmed with the first trial" },
   { on = "position to B and C", plus = 0.1, minus = 0.1, source = "design choice: the screws float in the board's and the core's 2.7 bores (board ADR 0036), so the sleeves locate nothing; 0.1 keeps the flex's 0.2 clearance round them" },
 ]
 

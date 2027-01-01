@@ -17,7 +17,7 @@ The touch faceplate's frame ([ADR 0003](../../docs/adr/0003-the-frame-is-glass-f
   - The fingers are built like the lands: a 12.0 × 0.5 cantilever with a 0.85 slot, above the lands' band and 0.6 under the lens's ledge. Over the module's range they push with 0.02 to 0.12 N, at 0.44 % strain when bottomed.
   - They bias the module into its corner; the lens's OCA and the edge adhesive hold it. At assembly the module is pressed into the corner before it meets the OCA.
 - **Lens.** A pocket with a 0.8 rim, its ledge at the display's front face (z 11.6). The lens lies on the display through its OCA, and on the ledge through an edge adhesive of the same thickness.
-- **Sleeves.** Below the seat, a ring round each sleeve holds it, only outside the display's pocket. The ring stops 0.2 above the board's front face, so only the sleeve bears on the board.
+- **Sleeves.** Below the seat, a ring holds each sleeve all round, under the display's corner too: the display goes in from the front onto the seat, so nothing stops the ring there. The ring has a 0.6 wall (r 2.5) and stops 0.2 above the board's front face, so only the sleeve bears on the board. The sleeve is knurled; it is heat-set into the prototype's bore (the knurl's root) and moulded in at production. The `sleeve-hold` study ([results](../../hardware/studies/sleeve-hold/results.md)) checks the joint against 7M3's pull-out and the screw's strip torque.
 - **Flex.** The frame's underside has a channel over the faceplate flex's foot, arm, head and their inside corners, as deep as the anchor stack's layers beside the flex (0.268). It also has pockets over the foot's and the head's parts.
 
 ## Files
@@ -32,23 +32,23 @@ The touch faceplate's frame ([ADR 0003](../../docs/adr/0003-the-frame-is-glass-f
 
 ## Checks
 
-The STEP is checked against its neighbours with `odw mech interfere` (one OCC thread). The results are in the table below, and none of the pairs fails.
+The STEP is checked against its neighbours with `odw mech interfere` (one OCC thread). The results are in the table below.
 
 | Pair | Clearance asked | Result |
 |---|---|---|
 | Frame and the case core (its pads, walls and bosses) | 0.02 | 0 fail, 0 tight |
 | Frame and the faceplate flex with its parts, at the seat (z 6.1) | 0 | 0 fail |
-| Frame and the main board with its parts | 0.1 | 0 fail, 0 tight |
+| Frame and the main board with its parts (the board's STEP lifted 3.833, its back on the core's bosses) | 0.1 | 1 fail: C2912's model stands 1.25 over the board (z 6.11), above the seat, under the frame's left band and the flex's arm; the board's facts give it 1.0 |
 
 **Picture.** The faceplate-location tool carries the module's place in the pocket. Pushed against its datum walls, only their ±0.05 counts: with the location, the frame moves the picture ±0.115 RSS. Left to float, the module's own outline would make that ±0.27. Adding the active area's place in the module (±0.3, **UNVERIFIED**) gives ±0.32 RSS.
 
-Outside the display's pocket, the rings hold 29 to 51 % of each sleeve's circumference (`cad/checks.md`). At H1 and H3, the flex's channel lies over the ring. That ring meets the rest of the frame only beside the channel, in the 0.77 mm between the channel and the pocket's left wall.
+At H1 and H3 the flex's channel lies over the ring, which meets the rest of the frame only beside it. That section is 0.86 mm² at H1 and carries the pull-out at the yield over 1.5 (`sleeve-hold`).
 
-**Manufacturing.** The prototype is machined from PC-GF stock, and the sleeves are bonded into their bores. In production the frame is moulded with the sleeves insert-moulded, and the lands and their slots are held in the tool.
+**Manufacturing.** The prototype is machined from PC-GF stock, and the knurled sleeves are heat-set into their rings. In production the frame is moulded with the sleeves insert-moulded, and the lands and their slots are held in the tool.
 
 **UNVERIFIED.**
 
 - The PC-GF10 grade is not chosen, and the density behind the mass is a typical value.
 - The lens's thickness, the OCA's and the edge adhesive's are not known; only their sum, 0.9, is given.
-- The sleeves' hold in their rings, above all at H1 and H3, is for the first prototype to measure.
+- The knurl's depth and the heat-set into a 0.6 mm ring's wall are for a first trial to confirm; the joint's strengths are typical values.
 - Whether the fingers' 0.02 N on the smallest module is enough to seat it in its corner without help is for the first assembly to show; the assembly presses it there.

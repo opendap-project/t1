@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """The stack at the faceplate anchors (faceplate ADR 0003 items 3 and 6): the threaded sleeve fills the gap, the
 screw's tip stays under the display, nothing lies between the seat and the display (T1-031), the flex carries no part
-inside an anchor's keep-out, and the board's parts under the keep-out stay under the seat."""
+inside an anchor's keep-out, and the board's parts under the keep-out stay under the frame's ring round the sleeve."""
 
 import json
 import math
@@ -77,9 +77,16 @@ class AnchorStackTest(unittest.TestCase):
         self.assertLessEqual(round(top, 3), back["display"])
 
     def test_board_parts_under_the_keep_out_stay_under_the_seat(self):
+        self.parts_under(self.stack["keep_out_radius_mm"], self.stack["seat_z_mm"])
+
+    def test_board_parts_under_the_frames_ring_stay_under_it(self):
+        self.parts_under(self.stack["ring_radius_mm"], self.stack["ring_bottom_z_mm"])
+
+    def parts_under(self, r, ceiling):
+        """Every front part of the board whose courtyard comes within r of an anchor stays board_clearance_mm under
+        the ceiling (the seat, or the bottom of the frame's ring round the sleeve)."""
         facts = json.loads((ROOT / "board" / "export" / "t1-main-board.facts.json").read_text())
-        room = self.stack["seat_z_mm"] - self.stack["board_front_z_mm"] - self.stack["board_clearance_mm"]
-        r = self.stack["keep_out_radius_mm"]
+        room = ceiling - self.stack["board_front_z_mm"] - self.stack["board_clearance_mm"]
         for p in facts["parts"]:
             if p["side"] != "front" or p["ref"].startswith(("H", "DH", "FID")):
                 continue

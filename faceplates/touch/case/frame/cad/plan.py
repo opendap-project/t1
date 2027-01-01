@@ -130,10 +130,12 @@ def plan(i):
         r = min(i["ring_r"], edge[0] - abs(x), edge[1] - abs(y))
         f.append({"id": "ring-%d" % n, "kind": "cyl", "op": "add", "at": [x, y], "r": round(r, 4),
                   "z": [ring_z0, seat]})
-    f += [{"id": "display-pocket", "kind": "box", "op": "cut", "box": pocket, "z": [ring_z0 - 0.01, front]},
+    below = seat if t["anchors"].get("ring_full") else ring_z0 - 0.01    # a full ring stays under the display
+    f += [{"id": "display-pocket", "kind": "box", "op": "cut", "box": pocket, "z": [below, front]},
           {"id": "lens-pocket", "kind": "rrect", "op": "cut", "size": [2 * (edge[0] - rim), 2 * (edge[1] - rim)],
            "radius": round(radius - rim, 4), "z": [front, top + 0.01]}]
-    f += [{"id": "sleeve-bore-%d" % n, "kind": "cyl", "op": "cut", "at": [x, y], "r": i["sleeve_od"] / 2,
+    bore = i["sleeve_od"] / 2 - t["anchors"].get("knurl_depth_mm", 0.0)    # the knurl's root
+    f += [{"id": "sleeve-bore-%d" % n, "kind": "cyl", "op": "cut", "at": [x, y], "r": round(bore, 4),
            "z": [ring_z0 - 0.01, seat + 0.01]} for n, (x, y) in enumerate(i["anchors"], 1)]
     g = t["flex"]["grow_mm"]
     f += [{"id": "flex-channel-%s" % name, "kind": "box", "op": "cut", "z": [seat, round(seat + i["flex_stack"], 4)],

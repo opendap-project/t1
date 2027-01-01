@@ -1,0 +1,94 @@
+# What holds each anchor's threaded sleeve in the frame (touch faceplate ADR 0003 item 3), and whether it carries its
+# loads: T1-093's 7M3 shock pulling the faceplate off the body, and the screw's torque up to the thread that strips
+# first. study.py reads the frame's plan (case/frame/cad/plan.py) for where the ring holds each sleeve and how the ring
+# meets the rest of the frame, and writes results.md.
+
+# ---- Loads ----
+# The shock: the faceplate-location tool's bound (the faceplate zone full of glass at 1000 m/s2, 89 N), pulling the
+# faceplate off the body along z: only the sleeves' joints hold it (the screws clamp the sleeves to the board). Split
+# between the anchors by the lever rule along y about the load's centre, equally across x.
+[shock]
+from = "case/studies/faceplate-location/inputs.toml"    # [shock], [body]: its shock_force(), and its safety factor
+centre_from = "interfaces/faceplate/interface.toml#mechanical.display.centre_mm"
+centre_note = "design choice: the load's centre at the display's centre, the heaviest part of the faceplate"
+
+# The torque: tightened until the screw's thread strips (anchor-joint results: 1124 N, the A2-70 screw's external
+# thread at the shortest engagement), the sleeve takes the thread's torque and its face on the board's solder mask
+# takes some of it back by friction; the joint carries the rest. The friction split is the worst of the typical
+# ranges: a high thread friction and a low bearing one.
+[torque]
+strip_n = 1124
+strip_source = "hardware/studies/anchor-joint/results.md, option (a): the screw's thread strips at 1124 N"
+pitch_mm = 0.4                  # ISO 261: M2 coarse
+d2_mm = 1.740                   # ISO 724: M2 pitch diameter
+mu_thread = 0.2
+mu_bearing = 0.1
+mu_source = "typical dry steel thread 0.1 to 0.2, steel on solder mask 0.1 to 0.3: the worst split, UNVERIFIED"
+hole_mm_from = "case/core/core.toml#board_mount.bore_mm"   # the board's hole under the sleeve's face (2.7, board ADR 0036)
+
+# ---- The joint's strength ----
+# bonded: a structural adhesive in the ring's bore (the prototype's frame is machined); knurl: the sleeve's
+# diamond-knurled outside, insert-moulded (production) or heat-set (prototype), the PC-GF10 sheared across the knurl's
+# teeth over a share of the bore's area. section: the ring where it meets the rest of the frame, in tension.
+[strength]
+bond_mpa = 5.0
+bond_source = "design value, UNVERIFIED: a structural adhesive on PC, derated for a cylindrical joint; the chosen adhesive's data sheet and a pull test replace it"
+frame_yield_mpa = 75
+frame_yield_source = "frame-material inputs: PC-GF10 typical, UNVERIFIED"
+shear_over_yield = 0.577        # von Mises
+knurl_share = 0.5               # the share of the bore's area the knurl's teeth engage, UNVERIFIED
+safety = 1.5                    # as the faceplate-location tool's shock check
+
+# ---- The options ----
+# ring: "outside" (the ring only outside the display's pocket) or "full" (all round the sleeve, under the display's
+# corner too, below the seat); pocket: the display's pocket as it was ("float", the module's nominal +-0.35) or now
+# ("datum"); joint per scale. A fixed verdict (fail_why) is for an option that fails before its strength.
+[[option]]
+key = "outside-float"
+name = "The ring outside a floating display's pocket, bonded (3bdbe0b)"
+ring = "outside"
+pocket = "float"
+joint = { prototype = "bonded", production = "bonded" }
+changes = "none"
+
+[[option]]
+key = "outside-datum"
+name = "The ring outside the datum pocket (5fa2964), bonded"
+ring = "outside"
+pocket = "datum"
+joint = { prototype = "bonded", production = "bonded" }
+changes = "none"
+
+[[option]]
+key = "full-bonded"
+name = "The ring all round the sleeve, under the display's corner below the seat, bonded"
+ring = "full"
+pocket = "datum"
+joint = { prototype = "bonded", production = "bonded" }
+changes = "the frame's ring (0.6 wall, r 2.5); the anchor stack's ring rule on the board's parts"
+
+[[option]]
+key = "full-knurl"
+name = "The ring all round, a knurled sleeve: heat-set (prototype), insert-moulded (production)"
+ring = "full"
+pocket = "datum"
+joint = { prototype = "knurl", production = "knurl" }
+changes = "the frame's ring (0.6 wall, r 2.5); the sleeve's outside knurled; the anchor stack's ring rule on the board's parts"
+
+[[option]]
+key = "heat-set-brass"
+name = "A flanged, knurled brass heat-set insert in a full ring, in place of the sleeve"
+ring = "full"
+pocket = "datum"
+joint = { prototype = "knurl", production = "knurl" }
+changes = "the sleeve replaced"
+fail_why = "the brass insert's internal thread strips before the screw's (anchor-joint: a brass sleeve 0.77 x the screw), so an over-torque scraps the frame (ADR 0003 item 4)"
+
+[[option]]
+key = "eccentric-sleeve"
+name = "The sleeve turned or made eccentric, its body toward the frame's side"
+ring = "outside"
+pocket = "datum"
+joint = { prototype = "bonded", production = "bonded" }
+changes = "the sleeve"
+fail_why = "a round sleeve turned holds the same; one made eccentric toward the frame's side closes the flex's 0.2 clearance at H1 and H3 (flex-anchors option C-3.8), which pass on that side"

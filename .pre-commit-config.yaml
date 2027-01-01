@@ -261,6 +261,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/strip-nut/|case/cad/sheet\.py$|case/studies/(wall-band|side-key-link|side-buttons)/inputs\.toml$|case/export/t1-strip-nut)
+      - id: faceplate-sleeve-hold-study
+        # What holds each anchor's sleeve in the frame (ADR 0003 item 3): results.md current with its inputs.
+        name: faceplates/touch sleeve-hold study (tests, results current)
+        entry: python3 -m unittest discover -s faceplates/touch/hardware/studies/sleeve-hold/tests
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/(hardware/(studies/sleeve-hold/|anchor-stack\.toml$)|case/frame/)|case/cad/sheet\.py$|case/studies/faceplate-location/(inputs\.toml|run\.py)$|case/core/core\.toml$|interfaces/faceplate/interface\.toml$)
       - id: faceplate-touch-frame
         # The touch faceplate frame's plan, checks, STEP record and fab drawing (FreeCAD only on a plain build.py run).
         name: faceplates/touch frame (tests, build.py --check, drawing.py --check)

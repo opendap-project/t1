@@ -44,12 +44,16 @@ class Frame(unittest.TestCase):
         self.assertAlmostEqual(pk[0] + smallest - f1["box"][0], d["fingers"]["press_min_mm"], places=6)
         self.assertAlmostEqual(pk[0], self.i["display"][1][0] - self.i["display"][0][0] / 2, places=6)
 
-    def test_below_the_seat_only_the_rings_outside_the_display(self):
+    def test_below_the_seat_only_the_rings(self):
         seat = self.p["facts"]["seat_z"]
         low = [f["id"] for f in self.p["features"] if f["op"] == "add" and f["z"][0] < seat]
         self.assertTrue(low and all(n.startswith("ring-") for n in low))
         cut = next(f for f in self.p["features"] if f["id"] == "display-pocket")
-        self.assertLessEqual(cut["z"][0], self.p["facts"]["ring_z0"])
+        full = self.i["t"]["anchors"].get("ring_full")
+        self.assertEqual(cut["z"][0] >= seat, bool(full))     # a full ring stays under the display's corner
+
+    def test_the_rings_bottom_is_the_anchor_stacks(self):
+        self.assertAlmostEqual(self.p["facts"]["ring_z0"], plan.R(self.i["t"]["anchors"]["ring_bottom_from"]), 6)
 
     def test_the_rings_never_pass_the_frame_edge(self):
         e = self.p["facts"]["edge"]

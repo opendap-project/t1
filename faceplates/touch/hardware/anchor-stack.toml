@@ -7,7 +7,12 @@
 seat_z_mm = 6.1
 board_front_z_mm = 4.8
 keep_out_radius_mm = 3.0     # the sleeve's Ø3.8 and the frame's ring that holds it, outside the display footprint
-board_clearance_mm = 0.1     # board parts under the keep-out stay this far under the seat
+board_clearance_mm = 0.1     # board parts under the keep-out stay this far under the seat, and under the ring
+# The frame's ring holds the sleeve all round, under the display's corner too, from here to the seat (ADR 0003 item 3;
+# case/frame/frame.toml [anchors]: the board's front face plus ring_above_board_mm); board parts under the keep-out
+# stay board_clearance_mm under it.
+ring_bottom_z_mm = 5.0
+ring_radius_mm = 2.5         # the ring's 0.6 wall round the 3.8 sleeve, inside the board's courtyards near the anchors
 
 [sleeve]
 z_mm = [4.8, 6.1]

@@ -1,0 +1,340 @@
+version = 1
+name = "t1-main-board 8-layer candidate P (core plane kept; striplines L4, L6)"
+build = "HDI 2+4+2, 8 layers, stacked copper-filled microvias L1-L2-L3 and L8-L7-L6, through vias L1-L8"
+material = "FR-4 Tg 170 (the fab offers Shengyi S1000-2M); Dk as stackup v3 (the fab's published table, frequency not stated)"
+design_window_pct = 2.0
+
+[etch]
+# As stackup v3 (ASSUMED, typical values).
+outer_reduction_um = 10.0
+inner_reduction_um = 6.0
+
+[tolerance]
+# As stackup v3: the fab corners the check reports (ASSUMED).
+dielectric_pct = 10
+er_pct = 5
+width_um = 10
+copper_pct = 15
+
+[thickness]
+min_mm = 1.0
+max_mm = 1.2
+tolerance_mm = 0.1
+source = "PCB-S-01 (T1 thickness stack, T1-031); fab thickness tolerance [P1]"
+
+[[distance]]
+from = "L1"
+to = "L3"
+min_um = 230
+max_um = 240
+source = "PCB-R-03 (RF microstrip on L1 over an L3 ground, L2 cut out)"
+
+[[distance]]
+from = "L8"
+to = "L6"
+min_um = 230
+max_um = 240
+source = "PCB-R-03 (RF microstrip on L8 over an L6 ground in the radio zone, L7 cut out)"
+
+[[distance]]
+from = "L2"
+to = "L3"
+min_um = 0
+max_um = 90
+source = "PCB-S-12"
+
+[[layer]]
+name = "Mask top"
+type = "mask"
+thickness_um = 20
+er = 3.8
+material = "LPI solder mask, ASSUMED"
+
+[[layer]]
+name = "L1"
+type = "copper"
+thickness_um = 35
+role = "signal: front parts, decoupling, low-speed nets in the core zone, microstrip over L2, RF option over L3"
+material = "18 um base plated"
+
+[[layer]]
+name = "PP L1-L2"
+type = "dielectric"
+thickness_um = 120
+er = 4.45
+material = "prepreg 2116 RC58% (Dk 4.45), laser-drillable"
+
+[[layer]]
+name = "L2"
+type = "copper"
+thickness_um = 25
+role = "core and system rails' plane in the core zone (paired with L3, PCB-S-12), ground elsewhere; L1's reference"
+fills = "above"
+material = "12 um base plated (ASSUMED 25 um, as v3)"
+
+[[layer]]
+name = "PP L2-L3"
+type = "dielectric"
+thickness_um = 90
+er = 4.45
+material = "prepreg 3313 RC58% (Dk 4.45), laser-drillable"
+
+[[layer]]
+name = "L3"
+type = "copper"
+thickness_um = 18
+role = "ground; L4's upper reference; the RF ground under an L1 line"
+fills = "above"
+material = "18 um core copper"
+
+[[layer]]
+name = "Core L3-L4"
+type = "dielectric"
+thickness_um = 130
+er = 4.6
+material = "core 0.13 mm (Dk 4.6), read as dielectric thickness (UNVERIFIED, as v3)"
+
+[[layer]]
+name = "L4"
+type = "copper"
+thickness_um = 18
+role = "stripline (L3/L5): LPDDR4X, SoC escape"
+fills = "below"
+material = "18 um core copper"
+
+[[layer]]
+name = "PP L4-L5"
+type = "dielectric"
+thickness_um = 120
+er = 4.45
+material = "prepreg 2116 RC58% (Dk 4.45)"
+
+[[layer]]
+name = "L5"
+type = "copper"
+thickness_um = 18
+role = "ground, full layer (L4's and L6's reference)"
+fills = "above"
+material = "18 um core copper"
+
+[[layer]]
+name = "Core L5-L6"
+type = "dielectric"
+thickness_um = 150
+er = 4.6
+material = "core 0.15 mm (Dk 4.6), read as dielectric thickness (UNVERIFIED, as v3)"
+
+[[layer]]
+name = "L6"
+type = "copper"
+thickness_um = 18
+role = "stripline (L5/L7): LPDDR4X, SoC escape; RF ground under an L8 line in the radio zone"
+fills = "below"
+material = "18 um core copper"
+
+[[layer]]
+name = "PP L6-L7"
+type = "dielectric"
+thickness_um = 90
+er = 4.45
+material = "prepreg 3313 RC58% (Dk 4.45), laser-drillable"
+
+[[layer]]
+name = "L7"
+type = "copper"
+thickness_um = 25
+role = "ground, full layer (L8's and L6's reference)"
+fills = "below"
+material = "12 um base plated (ASSUMED 25 um)"
+
+[[layer]]
+name = "PP L7-L8"
+type = "dielectric"
+thickness_um = 120
+er = 4.45
+material = "prepreg 2116 RC58% (Dk 4.45), laser-drillable"
+
+[[layer]]
+name = "L8"
+type = "copper"
+thickness_um = 35
+role = "signal: RK3566, LPDDR4X, eMMC, microstrip over L7, RF option over L6"
+material = "18 um base plated"
+
+[[layer]]
+name = "Mask bottom"
+type = "mask"
+thickness_um = 20
+er = 3.8
+material = "LPI solder mask, ASSUMED"
+
+[[class]]
+name = "SE50-L1"
+netclasses = ["DDR_50SE", "EMMC_SD_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L1"
+reference = ["L2"]
+solve = "width"
+constraints = "PCB-I-05"
+width_um = 188.0
+z_ohm = 50.00
+
+[[class]]
+name = "D100-L1"
+netclasses = ["DDR_100D", "MIPI_100D"]
+type = "diff"
+target_ohm = 100
+tolerance_pct = 10
+layer = "L1"
+reference = ["L2"]
+solve = "width"
+gap_um = 175
+constraints = "PCB-I-04, I-05"
+width_um = 135.5
+z_ohm = 100.02
+
+[[class]]
+name = "SE50-L4"
+netclasses = ["DDR_50SE", "EMMC_SD_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L4"
+reference = ["L3", "L5"]
+solve = "width"
+constraints = "PCB-I-05"
+width_um = 90.5
+z_ohm = 50.01
+
+[[class]]
+name = "D100-L4"
+netclasses = ["DDR_100D", "MIPI_100D"]
+type = "diff"
+target_ohm = 100
+tolerance_pct = 10
+layer = "L4"
+reference = ["L3", "L5"]
+solve = "width"
+gap_um = 250
+constraints = "PCB-I-04, I-05"
+width_um = 85.5
+z_ohm = 99.92
+
+[[class]]
+name = "SE50-L6"
+netclasses = ["DDR_50SE", "EMMC_SD_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L6"
+reference = ["L5", "L7"]
+solve = "width"
+constraints = "PCB-I-05"
+width_um = 79.5
+z_ohm = 49.97
+
+[[class]]
+name = "D100-L6"
+netclasses = ["DDR_100D", "MIPI_100D"]
+type = "diff"
+target_ohm = 100
+tolerance_pct = 10
+layer = "L6"
+reference = ["L5", "L7"]
+solve = "width"
+gap_um = 300
+constraints = "PCB-I-04, I-05"
+width_um = 77.5
+z_ohm = 99.89
+
+[[class]]
+name = "SE50-L8"
+netclasses = ["DDR_50SE", "EMMC_SD_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L8"
+reference = ["L7"]
+solve = "width"
+constraints = "PCB-I-05"
+width_um = 188.0
+z_ohm = 50.00
+
+[[class]]
+name = "D100-L8"
+netclasses = ["DDR_100D", "MIPI_100D"]
+type = "diff"
+target_ohm = 100
+tolerance_pct = 10
+layer = "L8"
+reference = ["L7"]
+solve = "width"
+gap_um = 175
+constraints = "PCB-I-04, I-05"
+width_um = 135.5
+z_ohm = 100.02
+
+[[class]]
+name = "RF50-L1"
+netclasses = ["RF_50SE"]
+type = "se"
+target_ohm = 50
+tolerance_pct = 10
+layer = "L1"
+reference = ["L3"]
+solve = "width"
+cutout_um = 1600
+coplanar_gap_um = 600
+constraints = "PCB-I-07, PCB-R-03"
+width_um = 391.0
+z_ohm = 50.01
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L4 at 1W spacing (centre to centre W + 1W).
+name = "L4 SE50 at 1W spacing"
+layers = ["L4", "L4"]
+reference = ["L3", "L5"]
+width_um = 90.5
+offset_um = 181.0
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L4 at 2W spacing (centre to centre W + 2W).
+name = "L4 SE50 at 2W spacing"
+layers = ["L4", "L4"]
+reference = ["L3", "L5"]
+width_um = 90.5
+offset_um = 271.5
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L4 at 3W spacing (centre to centre W + 3W).
+name = "L4 SE50 at 3W spacing"
+layers = ["L4", "L4"]
+reference = ["L3", "L5"]
+width_um = 90.5
+offset_um = 362.0
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L6 at 1W spacing (centre to centre W + 1W).
+name = "L6 SE50 at 1W spacing"
+layers = ["L6", "L6"]
+reference = ["L5", "L7"]
+width_um = 79.5
+offset_um = 159.0
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L6 at 2W spacing (centre to centre W + 2W).
+name = "L6 SE50 at 2W spacing"
+layers = ["L6", "L6"]
+reference = ["L5", "L7"]
+width_um = 79.5
+offset_um = 238.5
+
+[[coupling]]
+# Edge coupling of two SE50 traces on L6 at 3W spacing (centre to centre W + 3W).
+name = "L6 SE50 at 3W spacing"
+layers = ["L6", "L6"]
+reference = ["L5", "L7"]
+width_um = 79.5
+offset_um = 318.0

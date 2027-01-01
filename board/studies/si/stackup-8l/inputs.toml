@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 The OpenDAP Project
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+#
+# The 8-layer candidate study's inputs: the Z budget, the fab floor and what each stack gives the DDR channel.
+# The stacks themselves are candidate-p.toml, candidate-d.toml and hardware/stackup/stackup-v3.toml.
+
+[budget]
+min_mm = 1.0                      # PCB-S-01
+max_mm = 1.2                      # PCB-S-01: the T1 thickness stack (T1-031) gives the board 1.2 mm
+fab_tolerance_mm = 0.10           # PCBWay, +/-0.10 mm at 1.0 mm (fab gate F-03, P1)
+provisional_tolerance_pct = 10    # fab gate F-03 provisional: +/-10 % (JLCPCB J1), the looser figure
+track_floor_um = 76.2             # 3 mil, the HDI track the fab gate takes (F-14, F-15: P3, J1, J3)
+
+[v3]
+ddr_layers = "L4, L6 (+ L1 low-speed)"
+striplines = 1
+plane_pair = "L2/L3, 90 um (kept)"
+presses = 2
+lambda = "the reference: the routed 6-layer channel"
+cost_class = "base"
+
+[[candidate]]
+key = "8-P"
+file = "candidate-p.toml"
+ddr_layers = "L4, L6, L8 (+ L1 low-speed)"
+striplines = 2
+plane_pair = "L2/L3, 90 um (kept)"
+presses = 3
+lambda = "PENDING (router's flow LP with a third routing layer)"
+cost_class = "one class above v3"
+
+[[candidate]]
+key = "8-D"
+file = "candidate-d.toml"
+ddr_layers = "L3, L4, L6, L8 (+ L1 low-speed)"
+striplines = 3
+plane_pair = "none: core rails pour on L1 and L8 (PCB-S-12 and S-20 not met)"
+presses = 3
+lambda = "PENDING (router's flow LP with a third and fourth routing layer)"
+cost_class = "one class above v3"

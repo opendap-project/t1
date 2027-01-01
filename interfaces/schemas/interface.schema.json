@@ -417,25 +417,60 @@
           "additionalProperties": false,
           "required": [
             "kind",
-            "round_at_mm",
-            "slot_at_mm",
-            "slot_along",
-            "post_d_mm",
-            "hole_mm",
-            "slot_mm",
-            "z_mm",
+            "grooves",
+            "groove_mm",
+            "groove_z_mm",
+            "tab_mm",
+            "tab_z_mm",
             "tolerance_mm",
             "status",
             "source"
           ],
-          "description": "What locates the faceplate in plane: the case's two posts, centres in the T1 coordinate system (mm), the round one and the one the faceplate's slot takes (the slot's long axis), the posts' diameter, the faceplate's hole and slot (width, length), the posts' z range in the CASE-012 frame and the feature tolerance the location needs",
+          "description": "What locates the faceplate in plane: grooves in the case's walls, open to the front, each taking a tab on the faceplate's edge; each groove's centre on its wall's inner face in the T1 coordinate system (mm), its wall, and the axis it sets; the grooves' width and depth, their z range (CASE-012 frame), the tabs' width and reach past the faceplate's edge, their z range, and the tolerance every feature of the chain holds",
           "properties": {
             "kind": {
               "enum": [
-                "posts"
+                "wall-grooves"
               ]
             },
-            "round_at_mm": {
+            "grooves": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "wall",
+                  "at_mm",
+                  "sets"
+                ],
+                "properties": {
+                  "wall": {
+                    "enum": [
+                      "top",
+                      "bottom",
+                      "left",
+                      "right"
+                    ]
+                  },
+                  "at_mm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "sets": {
+                    "enum": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                }
+              }
+            },
+            "groove_mm": {
               "type": "array",
               "items": {
                 "type": "number"
@@ -443,7 +478,7 @@
               "minItems": 2,
               "maxItems": 2
             },
-            "slot_at_mm": {
+            "groove_z_mm": {
               "type": "array",
               "items": {
                 "type": "number"
@@ -451,30 +486,15 @@
               "minItems": 2,
               "maxItems": 2
             },
-            "slot_along": {
-              "enum": [
-                "x",
-                "y"
-              ]
-            },
-            "post_d_mm": {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            "hole_mm": {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            "slot_mm": {
+            "tab_mm": {
               "type": "array",
               "items": {
-                "type": "number",
-                "exclusiveMinimum": 0
+                "type": "number"
               },
               "minItems": 2,
               "maxItems": 2
             },
-            "z_mm": {
+            "tab_z_mm": {
               "type": "array",
               "items": {
                 "type": "number"

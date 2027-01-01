@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2027 The OpenDAP Project
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The faceplate location study: the rigid-body stack, the edge option's contact, the choice and results current."""
+"""The faceplate location tool: the rigid-body stack, the edge option's contact, the board's insertion, the choice and
+the results current."""
+import math
 import os
 import sys
 import unittest
@@ -33,15 +35,36 @@ class Study(unittest.TestCase):
             tight = run.gap(self.c, o, dict(self.proto, feature_mm=0.05))["worst"]
             self.assertLessEqual(tight, loose, o["key"])
 
-    def test_the_posts_are_chosen(self):
+    def test_the_wall_grooves_are_chosen(self):
         res, chosen = run.evaluate(self.c)
-        self.assertEqual(chosen["key"], "d-core-posts")
+        self.assertEqual(chosen["key"], "e-wall-grooves")
         self.assertEqual(chosen["parts"], 0)
+        self.assertFalse(chosen["board_change"])
+
+    def test_posts_over_the_board_need_notches_in_it(self):
+        self.assertTrue(run.blocks_board(self.c, self.opt["d-core-posts"]))
+        self.assertFalse(run.blocks_board(self.c, self.opt["e-wall-grooves"]))
+        self.assertFalse(run.blocks_board(self.c, self.opt["b-pins"]))
+
+    def test_the_along_line_locator_sets_y_at_its_own_height(self):
+        o = self.opt["e-wall-grooves"]
+        a, span, (t, _), ea, eb = run.chain(self.c, o, self.proto)
+        w, _ = run.offset(self.c, o, self.proto, tuple(o["c_mm"]), 1, wall=False)
+        ec = run.feature(self.proto, math.hypot(*o["c_mm"]))
+        self.assertAlmostEqual(w, t + ec + run.feature(self.proto, 0.0), places=9)
 
     def test_the_sleeves_never_pass(self):
         res, _ = run.evaluate(self.c)
         sleeves = next(r for r in res if r["key"] == "c-sleeves")
         self.assertIsNone(sleeves["scales"]["production"]["needed_mm"])
+
+    def test_the_tabs_clear_the_flex_and_the_board(self):
+        o = self.opt["e-wall-grooves"]
+        gv = run.grooves(self.c, o, dict(self.c["process"]["production"], feature_mm=0.045))
+        cl = run.tab_clearances(self.c, o, gv)
+        self.assertGreater(cl["flex_mm"], 0.0)
+        self.assertTrue(cl["over_parts"])
+        self.assertGreater(gv["wall_left"], 0.0)
 
     def test_results_current(self):
         self.assertEqual(run.main(["--check"]), 0)

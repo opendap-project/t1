@@ -37,5 +37,5 @@ files:
   - path: t1-strip-nut-drawing.svg
     domain: mechanics
 mechanics:
-  mass_g: 11.0
-  center_of_gravity_mm: [0.687, 0.582, 0.238]
+  mass_g: 10.9
+  center_of_gravity_mm: [0.636, 0.583, 0.217]

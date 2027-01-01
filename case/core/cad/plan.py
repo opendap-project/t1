@@ -40,7 +40,24 @@ def inputs(core_path=os.path.join(HERE, "..", "core.toml"), repo=REPO):
     d = load_toml(os.path.join(repo, core["sources"]["faceplate_interface"]))["mechanical"]["display"]
     (w, h), (cx, cy) = d["size_mm"], d["centre_mm"]
     facts = dict(facts, display=[_r(cx - w / 2), _r(cy - h / 2), _r(cx + w / 2), _r(cy + h / 2)])
+    al = load_toml(os.path.join(repo, core["sources"]["faceplate_interface"]))["mechanical"].get("alignment")
+    if al:
+        facts = dict(facts, faceplate_alignment=al)
     return core, env, facts
+
+
+def alignment_grooves(al, hx, hy, top):
+    """The faceplate's locating grooves (faceplate interface [mechanical] alignment): a cut per groove in its wall's
+    inner face, its width along the wall and its depth into it, from its z range's bottom to the wall's front rim."""
+    (w, d), z, out = al["groove_mm"], [_r(al["groove_z_mm"][0]), _r(top + 0.01)], []
+    for g in al["grooves"]:
+        (x, y), s = g["at_mm"], {"top": 1, "bottom": -1, "right": 1, "left": -1}[g["wall"]]
+        box = (_box(x - w / 2, min(s * hy - 0.01 * s, s * (hy + d)), x + w / 2, max(s * hy - 0.01 * s, s * (hy + d)))
+               if g["wall"] in ("top", "bottom") else
+               _box(min(s * hx - 0.01 * s, s * (hx + d)), y - w / 2, max(s * hx - 0.01 * s, s * (hx + d)), y + w / 2))
+        out.append({"id": "faceplate-groove-" + g["wall"], "kind": "box", "op": "cut", "box": box, "z": z,
+                    "sets": g["sets"]})
+    return out
 
 
 def planes(env):
@@ -301,6 +318,10 @@ def plan(core, env, facts, interior=True):
                           "z": [floor_bot, seat]})
             feats.append({"id": "column-%s-bore" % name, "kind": "cyl", "op": "cut", "at": at,
                           "r": _r(screw_clearance(fm["screw"]) / 2), "z": [floor_bot, seat]})
+
+    # the faceplate's in-plane locators: grooves in the walls, open to the front, each taking a tab on its edge
+    if facts.get("faceplate_alignment", {}).get("kind") == "wall-grooves":
+        feats += alignment_grooves(facts["faceplate_alignment"], hx, hy, walls_z[1])
 
     # the faceplate's anchors: its standoff envelope on the board's front at each hole (an interface volume the
     # faceplate keeps within; not case material)

@@ -17,7 +17,7 @@ material = "PC or ABS (CASE-020), grade not chosen"
 scale = "plan view 2:1, wall views 4:1"
 notes = [
   "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
-  "Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation).",
+  "Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation). D: the cavity's inner walls at the faceplate's band (the faceplate's grooves and its visible gap).",
   "Inner corners of PC are notch-sensitive: every counterbore's floor meets its wall in R0.1 (the CAD draws it sharp).",
   "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
 ]
@@ -36,6 +36,11 @@ features = ["datum-pillar-1-hole"]
 name = "C"
 what = "DH2's pin bore (orientation)"
 features = ["datum-pillar-2-hole"]
+
+[[datum]]
+name = "D"
+what = "the cavity's inner walls, from the seat (z 6.1) to the front rim: what the faceplate's edge shows its gap to"
+features = ["cavity"]
 
 [[critical]]
 name = "DH1 pin bore (B)"
@@ -163,4 +168,23 @@ features = ["relief-*"]
 what = "the reliefs under the board's tall back parts, grown by the openings' clearance"
 tol = [
   { on = "outline", plus = 0.0, minus = 0.0, source = "general class: the 0.3 mm clearance (core.toml [openings]) covers it" },
+]
+
+[[critical]]
+name = "Faceplate grooves"
+features = ["faceplate-groove-*"]
+what = "three grooves in the walls, open to the front rim, each taking a tab on the faceplate's edge: top and bottom set x and the rotation, right sets y (faceplate interface, alignment)"
+tol = [
+  { on = "width", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
+  { on = "position along its wall, to D", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
+  { on = "depth", plus = 0.05, minus = 0.05, source = "ISO 2768-f: the tab's 0.1 room to the groove's floor covers it (faceplate-location results); design choice" },
+]
+note = "0.48 of the wall stays behind each groove; the moulder confirms it fills (UNVERIFIED)"
+
+[[critical]]
+name = "Cavity at the faceplate's band (D)"
+features = ["cavity"]
+what = "the inner walls' width and height from the seat to the front rim, the faceplate's visible gap"
+tol = [
+  { on = "width and height", plus = 0.045, minus = 0.045, from = "interfaces/faceplate/interface.toml#mechanical.alignment.tolerance_mm" },
 ]

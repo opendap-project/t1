@@ -14,6 +14,8 @@ The visible gap: the faceplate's edge against the walls, its half-spread each si
 | c-sleeves | production | ±2.202 | ±0.528 | (30.05, 40.3) | 2.25 | ±2.049 | ±0.629 | ±0.326 | 0 | fail: gap spread 0.528 > 0.15; the location moves the picture 0.326 > 0.15 |
 | d-core-posts | prototype | ±0.394 | ±0.152 | (-24.05, -46.3) | 0.44 | ±0.862 | ±0.414 | ±0.136 | 0 | fail: gap spread 0.152 > 0.15 |
 | d-core-posts | production | ±1.133 | ±0.443 | (-24.05, -46.3) | 1.18 | ±1.493 | ±0.625 | ±0.319 | 0 | fail: gap spread 0.443 > 0.15; the location moves the picture 0.319 > 0.15 |
+| e-wall-grooves | prototype | ±0.425 | ±0.161 | (-24.05, -46.3) | 0.47 | ±0.897 | ±0.415 | ±0.142 | 0 | fail: gap spread 0.161 > 0.15 |
+| e-wall-grooves | production | ±1.118 | ±0.413 | (-24.05, -46.3) | 1.17 | ±1.515 | ±0.615 | ±0.300 | 0 | fail: gap spread 0.413 > 0.15; the location moves the picture 0.300 > 0.15 |
 
 ## The tolerance each option needs
 
@@ -25,6 +27,7 @@ The largest feature tolerance, the same ± on every feature of its chain whateve
 | b-pins | ±0.065 | ±0.065 |
 | c-sleeves | — | — |
 | d-core-posts | ±0.045 | ±0.045 |
+| e-wall-grooves | ±0.045 | ±0.045 |
 
 ## What each option changes
 
@@ -33,10 +36,15 @@ The largest feature tolerance, the same ± on every feature of its chain whateve
 | (a) The faceplate's edge located by the core's front opening (a sliding fit all round) | none | the front opening's width and height become fit dimensions (drawing rows) | the frame's outline becomes a fit dimension |
 | (b) Two steel pins from the core through the board into the frame's ring (top and bottom bands) | two new NPTH through the board's top and bottom bands, clear of parts (router's placement) | two pillars from the floor to the board, the pins pressed in | a hole and a slot in the frame's ring |
 | (c) Located sleeves: a spigot on the H3 and H4 sleeves into the board's anchor holes | H3 and H4 become locating holes (their 2.7 size and position on the fab notes) | none | each H3 and H4 sleeve turned with a 2.6 spigot, 0.8 long; H4's relieved across the line |
-| (d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring | none (the shelves and posts stand above the board's front face, from the walls) | two shelves 2.4 mm wide on the top and bottom walls' inner faces at x 18.0, each with a 1.2 mm post from the seat up; critical dimensions on the core's drawing | a 1.25 mm hole in the frame's top band and a 1.25 x 2.0 mm slot along y in its bottom band |
+| (d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring | its locators stand over the board's outline ((18, 44.6), (18, -43.2)), which enters from the front past them: a notch in the board's edge at each | two shelves 2.4 mm wide on the top and bottom walls' inner faces at x 18.0, each with a 1.2 mm post from the seat up; critical dimensions on the core's drawing | a 1.25 mm hole in the frame's top band and a 1.25 x 2.0 mm slot along y in its bottom band |
+| (e) Three grooves in the core's walls (top, bottom, right), open to the front, taking three tabs on the frame's edge | none (the grooves are recesses in the walls: the board passes them) | three grooves in the walls' inner faces, from the front rim down to z 6.3, their depth from the worst shift (results); critical dimensions on the core's drawing | three tabs on the frame's edge at z 6.4 to 7.6, their reach from the nominal gap and the worst shift (results) |
 
 ## The display's own terms
 
 The same for every option: the active area's place in the module (±0.30, UNVERIFIED that the drawing's general tolerance applies) and the module's float in the frame's pocket (prototype ±0.250, production ±0.446). The active area's nominal centre is (0.00, 4.05): 2.55 above the module's, since the FPC's margin is the wider. Against a window printed on the faceplate's lens, these terms, not the location, set the black border's evenness.
 
-**Chosen:** (d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring. Its critical dimensions at ±0.045: the visible gap ±0.354 worst, ±0.137 RSS (a nominal gap of 0.40); the location moves the picture ±0.123 RSS.
+**Chosen:** (e) Three grooves in the core's walls (top, bottom, right), open to the front, taking three tabs on the frame's edge. Its critical dimensions at ±0.045: the visible gap ±0.383 worst, ±0.145 RSS (a nominal gap of 0.43); the location moves the picture ±0.128 RSS.
+
+Its grooves and tabs at that tolerance: the worst shift of a tab normal to its wall ±0.260; each tab reaches 0.79 past the frame's edge (the 0.43 gap and 0.36 into its groove, 1.60 groove wide, 1.50 tab); each groove is 0.72 deep, leaving 0.48 of the 1.20 wall.
+
+The tabs clear the faceplate flex's outline by 0.55 beyond its 0.2 clearance, and stand above the board's front parts (z 6.4 to 7.6 over 5.8).

@@ -19,6 +19,10 @@ Courtyard boxes and heights from the board facts against the plan's material (ch
 | H3 | screw access from the back | 0.000 | pass | no back part in the path |
 | H4 | faceplate standoff | 0.000 | pass | clear of every front courtyard |
 | H4 | screw access from the back | 0.000 | pass | no back part in the path |
+| H1 | head seat | 0.000 | pass | no wall round the counterbore: the boss starts at its floor (SW6904 leaves 0.01 mm) |
+| H2 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
+| H3 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
+| H4 | head seat | 0.600 | pass | a 0.60 mm wall round the counterbore (collar) |
 | J4001 | battery layer | 4.446 | pass | a pack relief (CB-06): the pack keeps out of 4.446 mm of the battery layer here |
 | parts | battery layer | 0.000 | pass | no back part over the pocket reaches the battery layer, the battery contacts aside |
 | J3401 | opening-J3401-bottom | 0.000 | pass | the part's box within the opening |
@@ -339,9 +343,9 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 6ae211c4de30f331; core STEP sha256 68fc635a862c634a; board STEP sha256 de6e3fab0db7b55e.
+Inputs: plan sha256 2b576b3224c9fa67; core STEP sha256 bcaabae43eeb52a0; board STEP sha256 de6e3fab0db7b55e.
 
-The core's STEP (one valid solid, 8794.7 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 8803.1 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

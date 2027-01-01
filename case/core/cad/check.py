@@ -253,6 +253,13 @@ def check(plan, facts, access_r=2.2, pocket=None, contacts=(), reliefs=()):
                  "the outline the case gives keeps %.3f mm from the cavity (CB-03 asks 0.5)" % g))
     rows += outline_rows(plan, facts)
     rows += anchor_rows(plan, facts, access_r)
+    for s in plan.get("head_seats", []):
+        if s["form"] == "open":
+            rows.append((s["hole"], "head seat", 0.0, "pass", "no wall round the counterbore: the boss starts at its "
+                         "floor%s" % (" (%s leaves %.2f mm)" % (s["by"], s["room"]) if s["by"] else "")))
+        elif s["form"] != "none":
+            rows.append((s["hole"], "head seat", s["wall"], "pass", "a %.2f mm wall round the counterbore (%s)%s" % (
+                s["wall"], s["form"], ", bounded by " + s["by"] if s["by"] else "")))
     if pocket:
         rows += battery_rows(plan, facts, pocket, contacts, reliefs)
 

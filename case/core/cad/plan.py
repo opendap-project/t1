@@ -184,13 +184,18 @@ def plan(core, env, facts):
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]
     cb_floor = _r(floor_bot + bm.get("counterbore_depth_mm", 0.0))
+    seats = []
     for h in mounting_holes(core, facts):
         x, y = h["at"]
         od = bm.get("boss_od_by_hole_mm", {}).get(h["ref"], bm["boss_od_mm"])
-        # a boss no wider than the head's counterbore starts at the counterbore's floor: the head's seat is its end
-        bot = cb_floor if od <= bm.get("counterbore_od_mm", 0.0) else floor_bot
+        hs = head_seat(bm, h, od, facts, zb, cb_floor)
+        seats.append(hs)
+        bot = cb_floor if hs["form"] == "open" else floor_bot
         feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(od / 2),
                       "z": [bot, board_back], "hole": h["ref"]})
+        if hs["form"] == "collar":                    # the counterbore's band thickened to a mouldable wall
+            feats.append({"id": "boss-%s-collar" % h["ref"], "kind": "cyl", "op": "add", "at": [x, y],
+                          "r": _r(hs["od"] / 2), "z": [floor_bot, cb_floor], "hole": h["ref"]})
         t = bm["rib_mm"] / 2
         sx = hx if x > 0 else -hx
         sy = hy if y > 0 else -hy
@@ -280,8 +285,30 @@ def plan(core, env, facts):
         "board_outline": board_outline(facts, R - wall, feats, env["case"]["board_clearance_mm"]),
         "column_search": search,
         "faceplate_anchors": anchors,
+        "head_seats": seats,
         "datum_refs": list(core.get("board_datum", {}).get("datum_refs", [])),
     }
+
+
+def head_seat(bm, h, od, facts, zb, cb_floor):
+    """The wall round the screw head's counterbore. It reaches the target where the back parts that come down into
+    the counterbore's band leave room (a collar over that band only); a wall that cannot reach the mouldable minimum
+    is not made: the boss starts at the counterbore's floor and the head's seat is its end ("open")."""
+    cbo = bm.get("counterbore_od_mm", 0.0)
+    if not bm.get("counterbore_depth_mm"):
+        return {"hole": h["ref"], "form": "none", "wall": None, "od": od, "by": ""}
+    room, by = bm["counterbore_wall_mm"], ""
+    for p in facts["parts"]:
+        if p["side"] != "back" or p["z"] is None or p["ref"].startswith("H") or zb(p["z"][0]) >= cb_floor:
+            continue
+        g = circle_box_gap(h["at"], cbo / 2, p["box"])
+        if g < room:
+            room, by = g, p["ref"]
+    wall = max((od - cbo) / 2, min(room, bm["counterbore_wall_mm"]))
+    if od <= cbo or wall < bm["counterbore_wall_min_mm"] - 1e-9:
+        return {"hole": h["ref"], "form": "open", "wall": 0.0, "od": od, "by": by, "room": _r(max(room, 0.0))}
+    form = "collar" if cbo + 2 * wall > od + 1e-9 else "boss"
+    return {"hole": h["ref"], "form": form, "wall": _r(wall), "od": _r(max(od, cbo + 2 * wall)), "by": by}
 
 
 def circle_box_gap(c, r, b):

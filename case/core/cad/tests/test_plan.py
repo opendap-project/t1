@@ -18,7 +18,8 @@ ENV = {"body": {"width_mm": 62.5, "height_mm": 95.0, "thickness_mm": 25.0}, "cas
 
 CORE = {
     "shell": {"edge_radius_mm": 0.8},
-    "board_mount": {"screw": "M2", "boss_od_mm": 5.0, "bore_mm": 2.4, "rib_mm": 1.2},
+    "board_mount": {"screw": "M2", "boss_od_mm": 5.0, "bore_mm": 2.4, "rib_mm": 1.2, "counterbore_wall_mm": 0.6,
+                    "counterbore_wall_min_mm": 0.5},
     "floor": {"pocket": [-25.65, -28.55, 25.65, 38.55], "relief_clearance_mm": 0.3},
     "shelf": {"footprint": [6.0, -45.0, 21.0, -34.0], "pads": [[10.5, -39.5]], "pad_window_mm": 2.5},
     "faceplate_mount": {"anchors": "board_holes", "screw": "M2", "standoff_od_mm": 4.6, "access_radius_mm": 2.2,
@@ -90,6 +91,22 @@ class Plan(unittest.TestCase):
         f = {x["id"]: x for x in plan.plan(core, ENV, FACTS)["features"]}
         self.assertEqual((f["boss-H3"]["r"], f["boss-H3"]["z"][0]), (2.1, 2.76))
         self.assertIn("boss-H3-counterbore", f)            # still clears the ribs round the head
+
+    def test_head_seat_wall(self):
+        """A 4.2 counterbore in a 5.0 boss: 0.4 mm of wall, grown to 0.6 (a 5.4 collar) when no back part comes down
+        into the counterbore's band within it; a part 0.3 mm off the counterbore leaves the seat open."""
+        bm = {"counterbore_od_mm": 4.2, "counterbore_depth_mm": 1.06, "counterbore_wall_mm": 0.6,
+              "counterbore_wall_min_mm": 0.5}
+        h = {"ref": "H9", "at": [0.0, 0.0]}
+        zb = lambda z: round(4.8 + z, 4)
+        part = lambda x0, z0: {"ref": "U1", "side": "back", "z": [z0, -1.046], "box": [x0, -1.0, x0 + 2.0, 1.0]}
+        s = plan.head_seat(bm, h, 5.0, {"parts": []}, zb, 2.76)
+        self.assertEqual((s["form"], s["wall"], s["od"]), ("collar", 0.6, 5.4))
+        s = plan.head_seat(bm, h, 5.0, {"parts": [part(2.4, -3.0)]}, zb, 2.76)      # reaches z 1.8, 0.3 off
+        self.assertEqual((s["form"], s["by"]), ("open", "U1"))
+        s = plan.head_seat(bm, h, 5.0, {"parts": [part(2.4, -1.5)]}, zb, 2.76)      # bottom z 3.3: above the band
+        self.assertEqual(s["form"], "collar")
+        self.assertEqual(plan.head_seat(bm, h, 4.2, {"parts": []}, zb, 2.76)["form"], "open")
 
     def test_counterbore(self):
         core = dict(CORE, board_mount=dict(CORE["board_mount"], counterbore_od_mm=4.2, counterbore_depth_mm=1.06))

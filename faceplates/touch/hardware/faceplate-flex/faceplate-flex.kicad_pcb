@@ -1286,7 +1286,7 @@
 				)
 			)
 		)
-		(property "MPN" "FH12-6S-0.5SH"
+		(property "MPN" "FH12-6S-0.5SH(55)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3432,7 +3432,7 @@
 				)
 			)
 		)
-		(property "MPN" "FH12-20S-0.5SH"
+		(property "MPN" "FH12-20S-0.5SH(55)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

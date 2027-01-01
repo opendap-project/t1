@@ -152,7 +152,8 @@ def draw_display(s, api, tail):
              [("FP_3V3", [C100N])])):
         m = s.mark()
         g = lo.Group(s, title)
-        u = dp.ic(s, "hirose", name, 101.6, 101.6, pins, prefix="J", extra={"Constraints": cons})
+        # the orderable code (libs part record: "(55)", embossed tape); the symbol keeps the series name
+        u = dp.ic(s, "hirose", name, 101.6, 101.6, pins, prefix="J", extra={"Constraints": cons, "MPN": name + "(55)"})
         g.add(u.bbox)
         decoupling(s, api, g, u.bbox, rows, flag="FP_VCI")
         fl.place(m, g.close())

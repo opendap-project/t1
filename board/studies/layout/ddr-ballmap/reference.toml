@@ -1,0 +1,307 @@
+# SPDX-FileCopyrightText: 2026 The OpenDAP Project
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+#
+# The LPDDR4X connection the RK3566 must have: each SoC LPDDR4 function and the memory pin it connects to. The RK3566
+# Hardware Design Guide V1.1, p. 22, §2.1.9.2 allows no DQ or CA swap on LPDDR4/LPDDR4X and points to Rockchip's
+# reference schematic for the assignment. That schematic was not available to read (UNVERIFIED); the rows below are
+# taken as a secondary source from two public RK3566 open-hardware schematics with a 200-ball LPDDR4X part
+# (Radxa ZERO 3W v1.12, sheet 14 "LPDDR4X_1X32bit" and sheet 8 "RK3566_F (DDR PHY)"; Radxa ROCK 3C v1.400, the same
+# pages), which agree row for row. Sheet 8 of the ZERO 3W carries the note "Sequences can not be swap".
+#
+# soc = the SoC pin's LPDDR4 function (RK3566 datasheet ball names); memory = the JEDEC LPDDR4 200-ball pin name
+# (channel suffix upper case). check.py reads this file.
+
+# Rows the reference connects to a dual-rank part's second rank. A single-rank part has no such balls (they are NC
+# on MT53E1G32D2FW), and board ADR 0024 decision 4 leaves these SoC outputs unconnected; check.py reports them as
+# unused, not as missing.
+second_rank = ["CKE1_A", "CKE1_B", "CS1n_A", "CS1n_B"]
+
+[source]
+rule = "RK3566 Hardware Design Guide V1.1, p. 22, section 2.1.9.2: LPDDR4/LPDDR4X DQ and CA order cannot be swapped"
+primary = "UNVERIFIED: Rockchip RK3566 reference schematic, LPDDR4X page (not read)"
+secondary = ["Radxa ZERO 3W schematic v1.12, sheets 8 and 14", "Radxa ROCK 3C schematic v1.400, the DDR PHY and LPDDR4X sheets"]
+
+[[row]]
+soc = "A0_A"
+memory = "CA0_A"
+
+[[row]]
+soc = "A1_A"
+memory = "CA1_A"
+
+[[row]]
+soc = "A2_A"
+memory = "CA2_A"
+
+[[row]]
+soc = "A3_A"
+memory = "CA3_A"
+
+[[row]]
+soc = "A4_A"
+memory = "CA4_A"
+
+[[row]]
+soc = "A5_A"
+memory = "CA5_A"
+
+[[row]]
+soc = "CKE0_A"
+memory = "CKE0_A"
+
+[[row]]
+soc = "CKE1_A"
+memory = "CKE1_A"
+
+[[row]]
+soc = "CLKN_A"
+memory = "CK_c_A"
+
+[[row]]
+soc = "CLKP_A"
+memory = "CK_t_A"
+
+[[row]]
+soc = "CS0n_A"
+memory = "CS0_A"
+
+[[row]]
+soc = "CS1n_A"
+memory = "CS1_A"
+
+[[row]]
+soc = "DM0_A"
+memory = "DMI0_A"
+
+[[row]]
+soc = "DM1_A"
+memory = "DMI1_A"
+
+[[row]]
+soc = "DQ0_A"
+memory = "DQ0_A"
+
+[[row]]
+soc = "DQ1_A"
+memory = "DQ1_A"
+
+[[row]]
+soc = "DQ2_A"
+memory = "DQ2_A"
+
+[[row]]
+soc = "DQ3_A"
+memory = "DQ3_A"
+
+[[row]]
+soc = "DQ4_A"
+memory = "DQ4_A"
+
+[[row]]
+soc = "DQ5_A"
+memory = "DQ5_A"
+
+[[row]]
+soc = "DQ6_A"
+memory = "DQ6_A"
+
+[[row]]
+soc = "DQ7_A"
+memory = "DQ7_A"
+
+[[row]]
+soc = "DQ8_A"
+memory = "DQ8_A"
+
+[[row]]
+soc = "DQ9_A"
+memory = "DQ9_A"
+
+[[row]]
+soc = "DQ10_A"
+memory = "DQ10_A"
+
+[[row]]
+soc = "DQ11_A"
+memory = "DQ11_A"
+
+[[row]]
+soc = "DQ12_A"
+memory = "DQ12_A"
+
+[[row]]
+soc = "DQ13_A"
+memory = "DQ13_A"
+
+[[row]]
+soc = "DQ14_A"
+memory = "DQ14_A"
+
+[[row]]
+soc = "DQ15_A"
+memory = "DQ15_A"
+
+[[row]]
+soc = "DQS0N_A"
+memory = "DQS0_c_A"
+
+[[row]]
+soc = "DQS0P_A"
+memory = "DQS0_t_A"
+
+[[row]]
+soc = "DQS1N_A"
+memory = "DQS1_c_A"
+
+[[row]]
+soc = "DQS1P_A"
+memory = "DQS1_t_A"
+
+[[row]]
+soc = "ODT0_CA_A"
+memory = "ODT_CA_A"
+
+[[row]]
+soc = "A0_B"
+memory = "CA0_B"
+
+[[row]]
+soc = "A1_B"
+memory = "CA1_B"
+
+[[row]]
+soc = "A2_B"
+memory = "CA2_B"
+
+[[row]]
+soc = "A3_B"
+memory = "CA3_B"
+
+[[row]]
+soc = "A4_B"
+memory = "CA4_B"
+
+[[row]]
+soc = "A5_B"
+memory = "CA5_B"
+
+[[row]]
+soc = "CKE0_B"
+memory = "CKE0_B"
+
+[[row]]
+soc = "CKE1_B"
+memory = "CKE1_B"
+
+[[row]]
+soc = "CLKN_B"
+memory = "CK_c_B"
+
+[[row]]
+soc = "CLKP_B"
+memory = "CK_t_B"
+
+[[row]]
+soc = "CS0n_B"
+memory = "CS0_B"
+
+[[row]]
+soc = "CS1n_B"
+memory = "CS1_B"
+
+[[row]]
+soc = "DM0_B"
+memory = "DMI0_B"
+
+[[row]]
+soc = "DM1_B"
+memory = "DMI1_B"
+
+[[row]]
+soc = "DQ0_B"
+memory = "DQ0_B"
+
+[[row]]
+soc = "DQ1_B"
+memory = "DQ1_B"
+
+[[row]]
+soc = "DQ2_B"
+memory = "DQ2_B"
+
+[[row]]
+soc = "DQ3_B"
+memory = "DQ3_B"
+
+[[row]]
+soc = "DQ4_B"
+memory = "DQ4_B"
+
+[[row]]
+soc = "DQ5_B"
+memory = "DQ5_B"
+
+[[row]]
+soc = "DQ6_B"
+memory = "DQ6_B"
+
+[[row]]
+soc = "DQ7_B"
+memory = "DQ7_B"
+
+[[row]]
+soc = "DQ8_B"
+memory = "DQ8_B"
+
+[[row]]
+soc = "DQ9_B"
+memory = "DQ9_B"
+
+[[row]]
+soc = "DQ10_B"
+memory = "DQ10_B"
+
+[[row]]
+soc = "DQ11_B"
+memory = "DQ11_B"
+
+[[row]]
+soc = "DQ12_B"
+memory = "DQ12_B"
+
+[[row]]
+soc = "DQ13_B"
+memory = "DQ13_B"
+
+[[row]]
+soc = "DQ14_B"
+memory = "DQ14_B"
+
+[[row]]
+soc = "DQ15_B"
+memory = "DQ15_B"
+
+[[row]]
+soc = "DQS0N_B"
+memory = "DQS0_c_B"
+
+[[row]]
+soc = "DQS0P_B"
+memory = "DQS0_t_B"
+
+[[row]]
+soc = "DQS1N_B"
+memory = "DQS1_c_B"
+
+[[row]]
+soc = "DQS1P_B"
+memory = "DQS1_t_B"
+
+[[row]]
+soc = "ODT0_CA_B"
+memory = "ODT_CA_B"
+
+[[row]]
+soc = "RESETn"
+memory = "RESET_n"
+

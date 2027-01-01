@@ -1,0 +1,10 @@
+# The main board's flying-probe coverage (ADR 0027, ADR 0028): tools' odw pcb probe on t1-main-board.kicad_pcb,
+# from the tools board/component.toml pins (pcb/probe.py). A net is covered by the probe when one of its pads is
+# a test pad or the pad of a resistor, capacitor, inductor, fuse or net tie (ADR 0028 decision 1), on either side
+# (ADR 0027: both sides); every other net is covered by the functional bring-up test. The list is
+# t1-main-board-probe.csv, checked on every commit, so a net that loses its target shows in its diff.
+schema = "opendap.probe/v1"
+sides = ["F", "B"]
+min_target_mm = 0.03
+min_target_source = "ADR 0028: SPEA 4080 minimum pad 30 um; the fab's own figure is asked in fab notes Q8"
+targets = ["R_*", "C_*", "L_*", "Fuse*", "NetTie*", "TestPoint*"]

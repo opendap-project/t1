@@ -31,6 +31,7 @@ Signals other than the rails often reach only a ball or a fine-pitch pin, and so
 - The narrower option, dropping only the rail pads that duplicate another pad on their net, is contained in this decision: no power net keeps a pad of its own. At placement v1.13 every one of the 85 rails reaches a passive with a land of 0402 or larger, none of them only inside a shield frame, so no rail keeps a test pad for the hand probe.
 - Bring-up by hand probes a capacitor's or a link's pad instead of a 1.0 mm pad: harder with a scope probe. The scope ground points (PCB-T-10) do not change.
 - A later bed-of-nails fixture for a volume run (ADR 0027) would need rail pads again: a new decision.
+- Two tests share the nets. The bare board's net test, the fab's opens-and-shorts test against the netlist before assembly, probes the bare lands, the BGA lands among them, so it reaches every net whether or not the net has a target here; whether the fab runs it and against which netlist (the package's IPC-2581 file, or an IPC-D-356 netlist) is asked in the fab notes (Q17, **UNVERIFIED** until answered). The assembled board's flying probe reaches the nets with a target; the others, the BGA-to-BGA and connector signals (eMMC, DSI, UART, antenna feeds and the like), are covered by the functional bring-up test. `t1-main-board-probe.csv` lists each net's coverage (tools' `odw pcb probe` on `probe.toml`, checked on every commit), so a net that loses its target shows in its diff: at tools v0.5.82, 473 nets by the probe and 135 by the functional test.
 
 ## Rail targets
 

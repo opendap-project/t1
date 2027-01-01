@@ -84,6 +84,11 @@ id = "Q16"
 text = "Do you drill buried vias L3-L6 (0.20 mm drill, 0.46 mm pad) in the L3-L6 inner sub-laminate, resin-filled and capped, in an HDI 2+4+2 build with three presses? May a copper-filled microvia (L6-L7) land on a capped buried via, or must it be staggered from it?"
 sources = "PCB-S-02, ADR 0038"
 
+[[question]]
+id = "Q17"
+text = "Do you electrically test the bare boards (opens and shorts on every net, the BGA lands included) against the netlist in our package's IPC-2581 file, or do you need an IPC-D-356 netlist? Please confirm you test against the netlist we send, not one extracted from the Gerbers."
+sources = "ADR 0027, ADR 0028"
+
 [[note]]
 section = "Board"
 text = "IPC-6012 Class 2."
@@ -179,6 +184,12 @@ section = "Test"
 text = "Flying-probe test of the assembled board, both sides; each rail's target is a passive's pad or a test pad on its net."
 sources = "ADR 0027, ADR 0028, PCB-T-02"
 confirm = "Q8"
+
+[[note]]
+section = "Test"
+text = "Electrical test of every bare board, opens and shorts on every net, against the netlist in the package."
+sources = "ADR 0028"
+confirm = "Q17"
 
 [[note]]
 section = "Assembly"

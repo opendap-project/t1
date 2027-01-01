@@ -1,0 +1,613 @@
+net,coverage,targets,why
+/3.3 V system rail/VCC3V3_SYS_PG,probe,TP1001.1 R1003.2,
+/3.3 V system rail/VCC3V3_SYS_SW,probe,L1001.1,
+/3.8 V pre-regulator/VSYS_LV_PG,probe,TP901.1 R903.2,
+/3.8 V pre-regulator/VSYS_LV_SW,probe,L901.1,
+/5.1 V source/P5V1_EN,probe,R4403.1,
+/5.1 V source/P5V1_MODE,probe,R4402.1,
+/5.1 V source/P5V1_PG,probe,TP4401.1,
+/5.1 V source/P5V1_SS,probe,C4401.1,
+/5.1 V source/P5V1_SW,probe,L4401.1,
+/5.1 V source/P5V1_VSET,probe,R4401.1,
+/ACTION_BTN_N,probe,R1313.2,
+/AUDIO_LN_EN,probe,R1330.1,
+/Ambient microphone/MIC_AMB_CLK,probe,R3902.2,
+/Ambient microphone/MIC_AMB_SW,probe,R3901.1,
+/Ambient microphone/MIC_AMB_VDD,probe,R3901.2 C3901.1 C3902.1,
+/Antenna feeds/WL_ANT0_J,probe,R5201.2,
+/Antenna feeds/WL_ANT1_J,functional,,J5202.1: footprint not a target
+/Audio/Audio: DAC left/DACL_DSDA,probe,R2504.2,
+/Audio/Audio: DAC left/DACL_DSDCLK,probe,R2505.2,
+/Audio/Audio: DAC left/DACL_FILTN,probe,C2511.2,
+/Audio/Audio: DAC left/DACL_FILTP,probe,C2509.2,
+/Audio/Audio: DAC left/DACL_FLYC_VCP,probe,C2515.2 C2516.1,
+/Audio/Audio: DAC left/DACL_FLYN_VA,probe,C2512.2,
+/Audio/Audio: DAC left/DACL_FLYN_VCP,probe,C2516.2,
+/Audio/Audio: DAC left/DACL_FLYP_VA,probe,C2512.1,
+/Audio/Audio: DAC left/DACL_FLYP_VCP,probe,C2515.1,
+/Audio/Audio: DAC left/DACL_LRCK,probe,R2503.2,
+/Audio/Audio: DAC left/DACL_NVA,probe,C2510.1 C2511.1,
+/Audio/Audio: DAC left/DACL_SCLK,probe,R2502.2,
+/Audio/Audio: DAC left/DACL_SDIN,probe,R2501.2,
+/Audio/Audio: DAC left/DACL_VA_IN,probe,C2501.1 R2506.2,
+/Audio/Audio: DAC left/DACL_VCPF_N,probe,C2514.1,
+/Audio/Audio: DAC left/DACL_VCPF_P,probe,C2513.1,
+/Audio/Audio: DAC right/DACR_ADR,probe,R2606.1,
+/Audio/Audio: DAC right/DACR_DSDA,probe,R2604.2,
+/Audio/Audio: DAC right/DACR_DSDCLK,probe,R2605.2,
+/Audio/Audio: DAC right/DACR_FILTN,probe,C2611.2,
+/Audio/Audio: DAC right/DACR_FILTP,probe,C2609.2,
+/Audio/Audio: DAC right/DACR_FLYC_VCP,probe,C2615.2 C2616.1,
+/Audio/Audio: DAC right/DACR_FLYN_VA,probe,C2612.2,
+/Audio/Audio: DAC right/DACR_FLYN_VCP,probe,C2616.2,
+/Audio/Audio: DAC right/DACR_FLYP_VA,probe,C2612.1,
+/Audio/Audio: DAC right/DACR_FLYP_VCP,probe,C2615.1,
+/Audio/Audio: DAC right/DACR_LRCK,probe,R2603.2,
+/Audio/Audio: DAC right/DACR_NVA,probe,C2610.1 C2611.1,
+/Audio/Audio: DAC right/DACR_SCLK,probe,R2602.2,
+/Audio/Audio: DAC right/DACR_SDIN,probe,R2601.2,
+/Audio/Audio: DAC right/DACR_VA_IN,probe,C2601.1 R2607.2,
+/Audio/Audio: DAC right/DACR_VCPF_N,probe,C2614.1,
+/Audio/Audio: DAC right/DACR_VCPF_P,probe,C2613.1,
+/Audio/Audio: DAC supplies/AUDIO_2V2_SRC,probe,R2303.1 L2301.2 C2304.1,
+/Audio/Audio: DAC supplies/AUDIO_SW,probe,L2301.1,
+/Audio/Audio: DAC supplies/AUDIO_VSET,probe,R2302.1,
+/Audio/Audio: DAC supplies/DAC_DIG_1V8_SRC,probe,R2301.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_N6_A,probe,C2915.1 C2916.1 C2914.1 NT2903.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_N6_A_ILIM,probe,R2905.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_N6_B,probe,C2920.1 C2922.1 C2921.1 NT2904.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_N6_B_ILIM,probe,R2906.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_N6_SET,probe,R2908.1 C2924.1 R2907.1 C2923.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_P6_A,probe,C2903.1 NT2901.1 C2904.1 C2902.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_P6_A_ILIM,probe,R2901.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_P6_B,probe,C2907.1 NT2902.1 C2908.1 C2906.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_P6_B_ILIM,probe,R2902.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-6 V LDOs/HPA_P6_SET,probe,R2903.1 C2910.1 R2904.1 C2909.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_BOOST_CP,probe,C2802.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_BOOST_FB,probe,R2802.2 C2801.2 R2803.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_BOOST_SW,probe,L2801.2,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_BOOST_VIN,probe,R2801.2 C2804.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_BOOST_VREF,probe,C2803.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_BOOT,probe,C2812.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_EN,probe,R2808.1 R2807.2,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_FB,probe,R2804.2 R2805.1 C2811.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_LS_D,probe,R2807.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_LS_G,probe,R2806.2,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_SW,probe,C2812.2 L2802.1,
+/Audio/Audio: amplifier rails/Amplifier rails: +-7 V pre-rails/HPA_N7_VCC,probe,C2813.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_NA,probe,R3213.2 R3214.1 C3208.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_NB,probe,R3217.2 R3218.1 C3210.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_OA,probe,R3214.2 C3208.2 R3219.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_OB,probe,R3218.2 C3210.2 R3220.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_PA,probe,C3207.1 R3212.1 R3211.2,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LN_PB,probe,C3209.1 R3215.2 R3216.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_NA,probe,R3203.2 C3202.1 R3204.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_NB,probe,R3208.1 R3207.2 C3204.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_OA,probe,C3202.2 R3209.1 R3204.2,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_OB,probe,R3208.2 R3210.1 C3204.2,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_PA,probe,R3202.1 R3201.2 C3201.1,
+/Audio/Audio: balanced output stage/Balanced output stage: left channel/HPB_LP_PB,probe,R3205.2 C3203.1 R3206.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_NA,probe,R3313.2 C3308.1 R3314.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_NB,probe,R3317.2 C3310.1 R3318.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_OA,probe,C3308.2 R3314.2 R3319.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_OB,probe,C3310.2 R3318.2 R3320.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_PA,probe,R3312.1 R3311.2 C3307.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RN_PB,probe,R3316.1 C3309.1 R3315.2,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_NA,probe,R3304.1 C3302.1 R3303.2,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_NB,probe,R3307.2 C3304.1 R3308.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_OA,probe,R3304.2 C3302.2 R3309.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_OB,probe,C3304.2 R3308.2 R3310.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_PA,probe,C3301.1 R3301.2 R3302.1,
+/Audio/Audio: balanced output stage/Balanced output stage: right channel/HPB_RP_PB,probe,C3303.1 R3305.2 R3306.1,
+/Audio/Audio: balanced output stage/HPA_N6V0_BAL,probe,C3306.1 C3206.1 R3102.2 C3312.1 C3212.1,
+/Audio/Audio: balanced output stage/HPA_P6V0_BAL,probe,C3311.1 C3205.1 R3101.2 C3305.1 C3211.1,
+/Audio/Audio: master clocks/DIVL_QN,functional,,U2404.2: footprint not a target; U2404.3: footprint not a target
+/Audio/Audio: master clocks/DIVR_QN,functional,,U2405.2: footprint not a target; U2405.3: footprint not a target
+/Audio/Audio: master clocks/MCLK1V8_IN,probe,C2404.1 R2402.2,
+/Audio/Audio: master clocks/MCLK3V1_IN,probe,C2402.1 R2401.2,
+/Audio/Audio: master clocks/MCLK441_ST,probe,R2407.1,
+/Audio/Audio: master clocks/MCLK48_ST,probe,R2408.1,
+/Audio/Audio: master clocks/MCLK_3V1_EN,functional,,U2402.3: footprint not a target; U2401.4: footprint not a target
+/Audio/Audio: master clocks/MCLK_OSC,probe,R2404.2 R2406.2 R2409.1,
+/Audio/Audio: single-ended output stage/HPA_N6V0_SE,probe,R3022.2 C3006.1 C3012.1,
+/Audio/Audio: single-ended output stage/HPA_P6V0_SE,probe,C3005.1 R3021.2 C3011.1,
+/Audio/Audio: single-ended output stage/HPS_L_NA,probe,R3003.2 R3004.1 C3002.1,
+/Audio/Audio: single-ended output stage/HPS_L_NB,probe,C3004.1 R3008.1 R3007.2,
+/Audio/Audio: single-ended output stage/HPS_L_OA,probe,R3004.2 R3009.1 C3002.2,
+/Audio/Audio: single-ended output stage/HPS_L_OB,probe,C3004.2 R3008.2 R3010.1,
+/Audio/Audio: single-ended output stage/HPS_L_PA,probe,R3001.2 R3002.1 C3001.1,
+/Audio/Audio: single-ended output stage/HPS_L_PB,probe,C3003.1 R3005.2 R3006.1,
+/Audio/Audio: single-ended output stage/HPS_R_NA,probe,R3013.2 R3014.1 C3008.1,
+/Audio/Audio: single-ended output stage/HPS_R_NB,probe,R3018.1 R3017.2 C3010.1,
+/Audio/Audio: single-ended output stage/HPS_R_OA,probe,R3019.1 R3014.2 C3008.2,
+/Audio/Audio: single-ended output stage/HPS_R_OB,probe,R3020.1 R3018.2 C3010.2,
+/Audio/Audio: single-ended output stage/HPS_R_PA,probe,C3007.1 R3011.2 R3012.1,
+/Audio/Audio: single-ended output stage/HPS_R_PB,probe,C3009.1 R3015.2 R3016.1,
+/Audio/DACL_AOUT_N,probe,R3203.1 R3007.1 R3003.1 R3215.1 R3211.1 R3207.1,
+/Audio/DACL_AOUT_P,probe,R3213.1 R3001.1 R3205.1 R3217.1 R3005.1 R3201.1,
+/Audio/DACR_AOUT_N,probe,R3307.1 R3315.1 R3311.1 R3017.1 R3013.1 R3303.1,
+/Audio/DACR_AOUT_P,probe,R3313.1 R3317.1 R3305.1 R3015.1 R3301.1 R3011.1,
+/Audio/MCLK_L,probe,R2411.2,
+/Audio/MCLK_R,probe,R2412.2,
+/BAT_F,probe,R802.1 R701.1 F701.1,
+/BAT_MID,probe,R801.1,
+/BL_LEDA,probe,C5403.1,
+/BL_LEDK,probe,R5401.1,
+/BL_PWM,functional,,U5401.5: footprint not a target; U1301.AP7: footprint not a target
+/BT_UART_CTS,functional,,U1301.F37: footprint not a target; U5001.50: footprint not a target
+/BT_UART_RTS,functional,,U1301.G37: footprint not a target; U5001.52: footprint not a target
+/BT_UART_RXD,functional,,U1301.F38: footprint not a target; U5001.51: footprint not a target
+/BT_UART_TXD,functional,,U1301.1C20: footprint not a target; U5001.49: footprint not a target
+/BT_WAKE_IN,functional,,U1301.D37: footprint not a target; U5001.75: footprint not a target
+/BT_WAKE_OUT,functional,,U1301.1T18: footprint not a target; U5001.76: footprint not a target
+/CHG_INT_N,probe,R1314.2,
+/CLK32K_PMIC,probe,R1311.2,
+/COVER_DET_N,probe,R5801.2 TP5801.1,
+/CPU core supply/VDD_CPU_CC,probe,C1206.1 R1202.2,
+/CPU core supply/VDD_CPU_COMP,probe,C1207.1 R1202.1,
+/CPU core supply/VDD_CPU_EN,probe,C1205.1 R1201.2,
+/CPU core supply/VDD_CPU_GOS,probe,C1207.2 NT1202.1 C1206.2,
+/CPU core supply/VDD_CPU_PG,probe,TP1201.1 R1204.2,
+/CPU core supply/VDD_CPU_SRC,probe,C1208.1 R1203.1 L1201.2,
+/CPU core supply/VDD_CPU_SW,probe,L1201.1,
+/CPU core supply/VDD_CPU_VOS,probe,TP1202.1 NT1201.1,
+/Charger and battery path/BAT_NTC,probe,R603.2 R604.1,
+/Charger and battery path/CHG_BATP,probe,C604.1 R701.2,
+/Charger and battery path/CHG_SDRV,functional,,U601.24: footprint not a target; U601.24: footprint not a target; Q701.4: footprint not a target
+/Charger and battery path/Charger: BQ25798/CHG1_SW,probe,C602.2 L601.1,
+/Charger and battery path/Charger: BQ25798/CHG2_SW,probe,C603.2 L601.2,
+/Charger and battery path/Charger: BQ25798/CHG_BTST1,probe,C602.1,
+/Charger and battery path/Charger: BQ25798/CHG_BTST2,probe,C603.1,
+/Charger and battery path/Charger: BQ25798/CHG_CE,probe,R602.1,
+/Charger and battery path/Charger: BQ25798/CHG_PMID,probe,C611.1 C609.1 C610.1 C608.1,
+/Charger and battery path/Charger: BQ25798/CHG_PROG,probe,R601.1,
+/Charger and battery path/Charger: BQ25798/CHG_QON,probe,TP602.1,
+/Charger and battery path/Charger: BQ25798/CHG_REGN,probe,R603.1 R605.1 C601.1,
+/Charger and battery path/Charger: BQ25798/CHG_STAT,probe,R605.2 TP601.1,
+/Charger and battery path/Charger: battery path/BAT_P,probe,F701.2,
+/Charger and battery path/Charger: input mux/MUX_ILM,probe,R507.1,
+/Charger and battery path/Charger: input mux/MUX_OV1,probe,R502.1 R501.2,
+/Charger and battery path/Charger: input mux/MUX_OV2,probe,R503.2 R504.1,
+/Charger and battery path/Charger: input mux/MUX_PR1,probe,R505.2 R506.1,
+/Charger and battery path/Charger: input mux/MUX_SS,probe,C501.1,
+/Charger and battery path/Charger: input mux/MUX_ST,probe,TP501.1,
+/Coprocessor/Coprocessor: RP2354A/RP_BOOTSEL_D,probe,R3509.2,
+/Coprocessor/Coprocessor: RP2354A/RP_QSPI_SS,probe,TP3504.1 R3509.1,
+/Coprocessor/Coprocessor: RP2354A/RP_SPARE,probe,TP3505.1,
+/Coprocessor/Coprocessor: RP2354A/RP_TAP_BCLK,probe,R3504.2,
+/Coprocessor/Coprocessor: RP2354A/RP_TAP_DSD_L,probe,R3507.2,
+/Coprocessor/Coprocessor: RP2354A/RP_TAP_DSD_R,probe,R3508.2,
+/Coprocessor/Coprocessor: RP2354A/RP_TAP_LRCK,probe,R3505.2,
+/Coprocessor/Coprocessor: RP2354A/RP_TAP_SDO0,probe,R3506.2,
+/Coprocessor/Coprocessor: RP2354A/RP_USB_DM_R,probe,R3503.2,
+/Coprocessor/Coprocessor: RP2354A/RP_USB_DP_R,probe,R3502.2,
+/Coprocessor/Coprocessor: RP2354A/RP_XIN,functional,,U3501.21: footprint not a target; Y3501.3: footprint not a target
+/Coprocessor/Coprocessor: supplies/RP_3V3_SRC,probe,R3511.1,
+/Coprocessor/Coprocessor: supplies/RP_DVDD,probe,C3512.1 L3501.2 C3513.1 C3514.1,
+/Coprocessor/Coprocessor: supplies/RP_IOVDD_1V8_SRC,probe,R3512.1,
+/Coprocessor/Coprocessor: supplies/RP_VREG_AVDD,probe,C3515.1 R3510.2,
+/Coprocessor/Coprocessor: supplies/RP_VREG_SW,probe,L3501.1,
+/DAC_DIG_EN,probe,R1329.1,
+/DAC_I2C_SCL,probe,R1322.2,
+/DAC_I2C_SDA,probe,R1324.2,
+/DAC_INT_N,probe,R1326.2,
+/DAC_RST_N,probe,R1327.1,
+/DAC_VP_EN,probe,R1328.1,
+/DBG_UART_RX,probe,TP4302.1,
+/DBG_UART_TX,probe,TP4301.1,
+/DSD_L,probe,TP4307.1 R3507.1 R2504.1,
+/DSD_R,probe,R3508.1 R2604.1 TP4308.1,
+/EFUSE_5V_FLT_N,probe,R6708.2,
+/EFUSE_HAT5V_FLT_N,probe,R6707.2,
+/EFUSE_HAT5V_IMON,probe,C4803.1 C1306.1 R4802.2,
+/EFUSE_VBUS_FLT_N,probe,R6709.2,
+/EFUSE_VBUS_IMON,probe,R4503.2 C4505.1 C1307.1,
+/EMMC_CLK,probe,R3801.1,
+/EMMC_CMD,probe,R3802.2,
+/EMMC_D0,probe,R4106.2 R3803.2,
+/EMMC_D1,functional,,U1301.B27: footprint not a target; U3801.A4: footprint not a target
+/EMMC_D2,functional,,U1301.B32: footprint not a target; U3801.A5: footprint not a target
+/EMMC_D3,functional,,U1301.B29: footprint not a target; U3801.B2: footprint not a target
+/EMMC_D4,functional,,U1301.B33: footprint not a target; U3801.B3: footprint not a target
+/EMMC_D5,functional,,U1301.A30: footprint not a target; U3801.B4: footprint not a target
+/EMMC_D6,functional,,U1301.B30: footprint not a target; U3801.B5: footprint not a target
+/EMMC_D7,functional,,U1301.A33: footprint not a target; U3801.B6: footprint not a target
+/EMMC_DS,probe,R3804.1,
+/EMMC_RST_N,functional,,U1301.1B16: footprint not a target; U3801.K5: footprint not a target
+/EXP_INT_N,probe,R1316.2,
+/FP_ALS_INT_N,probe,R6104.2,
+/FP_DBI_DC,functional,,U5302.4: footprint not a target; J5301.24: footprint not a target; U1301.AR10: footprint not a target
+/FP_DET_N,probe,R5306.2,
+/FP_DSI_CLK_N,functional,,U5308.2: footprint not a target; J5301.17: footprint not a target; U1301.1V15: footprint not a target
+/FP_DSI_CLK_P,functional,,U5308.1: footprint not a target; J5301.15: footprint not a target; U1301.1V16: footprint not a target
+/FP_DSI_D0_N,functional,,U5306.2: footprint not a target; J5301.14: footprint not a target; U1301.AR30: footprint not a target
+/FP_DSI_D0_P,functional,,U5306.1: footprint not a target; J5301.12: footprint not a target; U1301.AP30: footprint not a target
+/FP_DSI_D1_N,functional,,U5306.5: footprint not a target; J5301.11: footprint not a target; U1301.AP29: footprint not a target
+/FP_DSI_D1_P,functional,,U5306.4: footprint not a target; J5301.9: footprint not a target; U1301.AR29: footprint not a target
+/FP_DSI_D2_N,functional,,U5307.2: footprint not a target; J5301.8: footprint not a target; U1301.AR27: footprint not a target
+/FP_DSI_D2_P,functional,,U5307.1: footprint not a target; J5301.6: footprint not a target; U1301.AP27: footprint not a target
+/FP_DSI_D3_N,functional,,U5307.5: footprint not a target; J5301.5: footprint not a target; U1301.AP26: footprint not a target
+/FP_DSI_D3_P,functional,,U5307.4: footprint not a target; J5301.3: footprint not a target; U1301.AR26: footprint not a target
+/FP_GPIO0,probe,R5307.1,
+/FP_HID_INT_N,probe,R6103.2,
+/FP_I2C_SCL,probe,R6101.2,
+/FP_I2C_SDA,probe,R6102.2,
+/FP_IO_EN,probe,R5302.1,
+/FP_LCD_RST_N,functional,,U5303.2: footprint not a target; J5301.27: footprint not a target; U1301.1V3: footprint not a target
+/FP_LCD_TE,functional,,U5303.4: footprint not a target; J5301.28: footprint not a target; U1301.AR7: footprint not a target
+/FP_PRIV_IND,probe,R3904.1 R3903.1,
+/FP_PRIV_IND_RB,probe,R3904.2,
+/FP_SPI_CS_N,probe,R6105.2,
+/FP_SPI_MISO,functional,,U5302.1: footprint not a target; J5301.22: footprint not a target; U1301.AP3: footprint not a target
+/FP_SPI_MOSI,functional,,U5301.5: footprint not a target; J5301.21: footprint not a target; U1301.AP4: footprint not a target
+/FP_SPI_SCLK,functional,,U5301.4: footprint not a target; J5301.20: footprint not a target; U1301.AR2: footprint not a target
+/FP_TP_INT,functional,,U5302.5: footprint not a target; J5301.25: footprint not a target; U1301.AP6: footprint not a target
+/FP_TP_RST_N,functional,,U5303.1: footprint not a target; J5301.26: footprint not a target; U1301.1U3: footprint not a target
+/Faceplate backlight/BL_COMP,probe,C5402.1,
+/Faceplate backlight/BL_SW,probe,L5401.1,
+/Faceplate connector/FP3V3_ILIM,probe,R5301.1,
+/Faceplate connector/FP_1V8_SRC,probe,R5304.1 C5304.1 R5305.1,
+/Faceplate connector/FP_3V3_SRC,probe,R5303.1 C5302.1,
+/Faceplate display supply/FP_VCI_OUT,probe,R6002.1 R6001.1 C6002.1,
+/Fuel gauge/GAUGE_PACK,probe,R803.2,
+/Fuel gauge/GAUGE_PBI,probe,C803.1,
+/Fuel gauge/GAUGE_SCL,probe,R806.2,
+/Fuel gauge/GAUGE_SDA,probe,R807.2,
+/Fuel gauge/GAUGE_SRN,probe,C806.2 C805.1 R805.2,
+/Fuel gauge/GAUGE_SRP,probe,C806.1 C804.1 R804.2,
+/Fuel gauge/GAUGE_TS1,probe,RT801.1,
+/Fuel gauge/GAUGE_VC1,probe,R801.2 C801.1 C802.2,
+/Fuel gauge/GAUGE_VC2,probe,R802.2 C802.1,
+/GPIO expander/EXP_RESET_N,probe,R6701.2,
+/HAPTIC_EN,probe,R6704.1,
+/HAT USB port/HAT_DM_C,probe,R4702.2,
+/HAT USB port/HAT_DP_C,probe,R4701.2,
+/HAT USB port/HAT_SSTX_C_N,probe,C4702.2,
+/HAT USB port/HAT_SSTX_C_P,probe,C4701.2,
+/HAT port VBUS and USB PD/EFUSE_HAT5V_IMON_ILM,probe,R4801.1 R4802.1,
+/HAT port VBUS and USB PD/HAT_DISCH_D,probe,R4803.2,
+/HAT5V_DRV_EN,probe,R7007.1,
+/HAT5V_EN,probe,R7007.2 R6702.1,
+/HAT_CC,functional,,U4802.10: footprint not a target; U4802.11: footprint not a target; J4701.34: footprint not a target
+/HAT_PD_INT_N,probe,R1318.2,
+/HAT_USB3_DM,probe,R4702.1,
+/HAT_USB3_DP,probe,R4701.1,
+/HAT_USB3_SSRX_N,functional,,J4701.43: footprint not a target; U1301.V37: footprint not a target
+/HAT_USB3_SSRX_P,functional,,J4701.41: footprint not a target; U1301.V38: footprint not a target
+/HAT_USB3_SSTX_N,probe,C4702.1,
+/HAT_USB3_SSTX_P,probe,C4701.1,
+/HAT_VBUS_DISCH,probe,R4804.1,
+/HPA_BAL_DRV_EN,probe,R7010.1,
+/HPA_BAL_EN,probe,R1332.1 R7010.2,
+/HPA_LDO_DRV_EN,probe,R7008.1,
+/HPA_LDO_EN,probe,R7008.2 R1333.1,
+/HPA_RAIL_EN,probe,R1334.1,
+/HPA_SE_DRV_EN,probe,R7009.1,
+/HPA_SE_EN,probe,R1331.1 R7009.2,
+/HPBAL_L_N,probe,R3219.2 R3220.2,
+/HPBAL_L_P,probe,R3210.2 R3209.2,
+/HPBAL_R_N,probe,R3320.2 R3319.2,
+/HPBAL_R_P,probe,R3310.2 R3309.2,
+/HPSE_L,probe,R3010.2 R3009.2,
+/HPSE_R,probe,R3019.2 R3020.2,
+/HPSE_REF_L,probe,C3003.2 R3002.2 R3006.2 NT3401.1 C3001.2,
+/HPSE_REF_R,probe,C3009.2 C3007.2 R3012.2 NT3402.1 R3016.2,
+/HP_DET_BAL,probe,R6706.2,
+/HP_DET_SE,probe,R6705.2,
+/Haptic driver/HAPTIC_REG,probe,C6802.1,
+/Haptic driver/HAPTIC_VDD,probe,C6801.1 R6801.2,
+/Haptic driver/LRA_N,probe,TP6802.1,
+/Haptic driver/LRA_P,probe,TP6801.1,
+/Hardware key holder/TPM_VDD,probe,C5701.1 R5701.1 C5703.1 C5704.1 R5702.2 C5702.1,
+/I2C0_SCL,probe,R1305.2,
+/I2C0_SDA,probe,R1306.2,
+/I2C1_SCL,probe,R806.1 R1307.2,
+/I2C1_SDA,probe,R807.1 R1308.2,
+/I2C2_SCL,probe,R1309.2,
+/I2C2_SDA,probe,R1310.2,
+/I2S_BCLK,probe,TP4304.1 R3504.1 R2602.1 R2502.1 R2505.1 R2605.1,
+/I2S_LRCK,probe,R2603.1 TP4305.1 R3505.1 R2503.1,
+/I2S_SDO0,probe,TP4306.1 R3506.1 R2601.1 R2501.1,
+/IMU_INT1,functional,,U6301.4: footprint not a target; U1301.1U19: footprint not a target
+/LED_B,functional,,U5304.5: footprint not a target; U6601.19: footprint not a target; J5301.33: footprint not a target
+/LED_G,functional,,U5304.4: footprint not a target; U6601.18: footprint not a target; J5301.32: footprint not a target
+/LED_R,functional,,U5304.2: footprint not a target; U6601.17: footprint not a target; J5301.31: footprint not a target
+/LPDDR4X memory/DDR_A0_A,functional,,U2101.H2: footprint not a target; U1301.C2: footprint not a target
+/LPDDR4X memory/DDR_A0_B,functional,,U2101.R2: footprint not a target; U1301.A9: footprint not a target
+/LPDDR4X memory/DDR_A1_A,functional,,U2101.J2: footprint not a target; U1301.C1: footprint not a target
+/LPDDR4X memory/DDR_A1_B,functional,,U2101.P2: footprint not a target; U1301.B9: footprint not a target
+/LPDDR4X memory/DDR_A2_A,functional,,U2101.H9: footprint not a target; U1301.1C1: footprint not a target
+/LPDDR4X memory/DDR_A2_B,functional,,U2101.R9: footprint not a target; U1301.1B7: footprint not a target
+/LPDDR4X memory/DDR_A3_A,functional,,U2101.H10: footprint not a target; U1301.1B3: footprint not a target
+/LPDDR4X memory/DDR_A3_B,functional,,U2101.R10: footprint not a target; U1301.1B6: footprint not a target
+/LPDDR4X memory/DDR_A4_A,functional,,U2101.H11: footprint not a target; U1301.1B1: footprint not a target
+/LPDDR4X memory/DDR_A4_B,functional,,U2101.R11: footprint not a target; U1301.1A6: footprint not a target
+/LPDDR4X memory/DDR_A5_A,functional,,U2101.J11: footprint not a target; U1301.1A1: footprint not a target
+/LPDDR4X memory/DDR_A5_B,functional,,U2101.P11: footprint not a target; U1301.B8: footprint not a target
+/LPDDR4X memory/DDR_CKE0_A,functional,,U2101.J4: footprint not a target; U1301.B4: footprint not a target
+/LPDDR4X memory/DDR_CKE0_B,functional,,U2101.P4: footprint not a target; U1301.1A3: footprint not a target
+/LPDDR4X memory/DDR_CLKN_A,functional,,U2101.J9: footprint not a target; U1301.B5: footprint not a target
+/LPDDR4X memory/DDR_CLKN_B,functional,,U2101.P9: footprint not a target; U1301.B7: footprint not a target
+/LPDDR4X memory/DDR_CLKP_A,functional,,U2101.J8: footprint not a target; U1301.A5: footprint not a target
+/LPDDR4X memory/DDR_CLKP_B,functional,,U2101.P8: footprint not a target; U1301.A7: footprint not a target
+/LPDDR4X memory/DDR_CS0_A_N,functional,,U2101.H4: footprint not a target; U1301.B3: footprint not a target
+/LPDDR4X memory/DDR_CS0_B_N,functional,,U2101.R4: footprint not a target; U1301.1B5: footprint not a target
+/LPDDR4X memory/DDR_DM0_A,functional,,U2101.C3: footprint not a target; U1301.1E2: footprint not a target
+/LPDDR4X memory/DDR_DM0_B,functional,,U2101.Y3: footprint not a target; U1301.1B8: footprint not a target
+/LPDDR4X memory/DDR_DM1_A,functional,,U2101.C10: footprint not a target; U1301.1G1: footprint not a target
+/LPDDR4X memory/DDR_DM1_B,functional,,U2101.Y10: footprint not a target; U1301.1A11: footprint not a target
+/LPDDR4X memory/DDR_DQ0_A,functional,,U2101.B2: footprint not a target; U1301.G2: footprint not a target
+/LPDDR4X memory/DDR_DQ0_B,functional,,U2101.AA2: footprint not a target; U1301.B12: footprint not a target
+/LPDDR4X memory/DDR_DQ10_A,functional,,U2101.E11: footprint not a target; U1301.R2: footprint not a target
+/LPDDR4X memory/DDR_DQ10_B,functional,,U2101.V11: footprint not a target; U1301.A20: footprint not a target
+/LPDDR4X memory/DDR_DQ11_A,functional,,U2101.F11: footprint not a target; U1301.T2: footprint not a target
+/LPDDR4X memory/DDR_DQ11_B,functional,,U2101.U11: footprint not a target; U1301.B20: footprint not a target
+/LPDDR4X memory/DDR_DQ12_A,functional,,U2101.F9: footprint not a target; U1301.M1: footprint not a target
+/LPDDR4X memory/DDR_DQ12_B,functional,,U2101.U9: footprint not a target; U1301.A15: footprint not a target
+/LPDDR4X memory/DDR_DQ13_A,functional,,U2101.E9: footprint not a target; U1301.1F2: footprint not a target
+/LPDDR4X memory/DDR_DQ13_B,functional,,U2101.V9: footprint not a target; U1301.B15: footprint not a target
+/LPDDR4X memory/DDR_DQ14_A,functional,,U2101.C9: footprint not a target; U1301.1F1: footprint not a target
+/LPDDR4X memory/DDR_DQ14_B,functional,,U2101.Y9: footprint not a target; U1301.1C10: footprint not a target
+/LPDDR4X memory/DDR_DQ15_A,functional,,U2101.B9: footprint not a target; U1301.1G2: footprint not a target
+/LPDDR4X memory/DDR_DQ15_B,functional,,U2101.AA9: footprint not a target; U1301.B16: footprint not a target
+/LPDDR4X memory/DDR_DQ1_A,functional,,U2101.C2: footprint not a target; U1301.F2: footprint not a target
+/LPDDR4X memory/DDR_DQ1_B,functional,,U2101.Y2: footprint not a target; U1301.B10: footprint not a target
+/LPDDR4X memory/DDR_DQ2_A,functional,,U2101.E2: footprint not a target; U1301.F1: footprint not a target
+/LPDDR4X memory/DDR_DQ2_B,functional,,U2101.V2: footprint not a target; U1301.1A8: footprint not a target
+/LPDDR4X memory/DDR_DQ3_A,functional,,U2101.F2: footprint not a target; U1301.E1: footprint not a target
+/LPDDR4X memory/DDR_DQ3_B,functional,,U2101.U2: footprint not a target; U1301.1A7: footprint not a target
+/LPDDR4X memory/DDR_DQ4_A,functional,,U2101.F4: footprint not a target; U1301.M2: footprint not a target
+/LPDDR4X memory/DDR_DQ4_B,functional,,U2101.U4: footprint not a target; U1301.B13: footprint not a target
+/LPDDR4X memory/DDR_DQ5_A,functional,,U2101.E4: footprint not a target; U1301.K1: footprint not a target
+/LPDDR4X memory/DDR_DQ5_B,functional,,U2101.V4: footprint not a target; U1301.1A10: footprint not a target
+/LPDDR4X memory/DDR_DQ6_A,functional,,U2101.C4: footprint not a target; U1301.K2: footprint not a target
+/LPDDR4X memory/DDR_DQ6_B,functional,,U2101.Y4: footprint not a target; U1301.1B9: footprint not a target
+/LPDDR4X memory/DDR_DQ7_A,functional,,U2101.B4: footprint not a target; U1301.1E1: footprint not a target
+/LPDDR4X memory/DDR_DQ7_B,functional,,U2101.AA4: footprint not a target; U1301.1A9: footprint not a target
+/LPDDR4X memory/DDR_DQ8_A,functional,,U2101.B11: footprint not a target; U1301.P2: footprint not a target
+/LPDDR4X memory/DDR_DQ8_B,functional,,U2101.AA11: footprint not a target; U1301.B19: footprint not a target
+/LPDDR4X memory/DDR_DQ9_A,functional,,U2101.C11: footprint not a target; U1301.R1: footprint not a target
+/LPDDR4X memory/DDR_DQ9_B,functional,,U2101.Y11: footprint not a target; U1301.A19: footprint not a target
+/LPDDR4X memory/DDR_DQS0N_A,functional,,U2101.E3: footprint not a target; U1301.H1: footprint not a target
+/LPDDR4X memory/DDR_DQS0N_B,functional,,U2101.V3: footprint not a target; U1301.A12: footprint not a target
+/LPDDR4X memory/DDR_DQS0P_A,functional,,U2101.D3: footprint not a target; U1301.H2: footprint not a target
+/LPDDR4X memory/DDR_DQS0P_B,functional,,U2101.W3: footprint not a target; U1301.A13: footprint not a target
+/LPDDR4X memory/DDR_DQS1N_A,functional,,U2101.E10: footprint not a target; U1301.N2: footprint not a target
+/LPDDR4X memory/DDR_DQS1N_B,functional,,U2101.V10: footprint not a target; U1301.B17: footprint not a target
+/LPDDR4X memory/DDR_DQS1P_A,functional,,U2101.D10: footprint not a target; U1301.N1: footprint not a target
+/LPDDR4X memory/DDR_DQS1P_B,functional,,U2101.W10: footprint not a target; U1301.A17: footprint not a target
+/LPDDR4X memory/DDR_ODT0_CA_A,functional,,U2101.G2: footprint not a target; U1301.E2: footprint not a target
+/LPDDR4X memory/DDR_ODT0_CA_B,functional,,U2101.T2: footprint not a target; U1301.A10: footprint not a target
+/LPDDR4X memory/DDR_RESET_N,functional,,U2101.T11: footprint not a target; U1301.1C7: footprint not a target
+/LPDDR4X memory/DDR_ZQ0,probe,R2101.2,
+/LPDDR4X memory/VCC0V6_DDR_SRC,probe,R2103.1 C2116.1,
+/MCLK441_EN,probe,R2403.1,
+/MCLK48_EN,probe,R2405.1,
+/MCLK_DIV_RUN,probe,R2410.1,
+/MIC_EN,functional,,U6501.4: footprint not a target; U1301.AB2: footprint not a target
+/Main USB-C port/USBC_CC1,functional,,U4604.10: footprint not a target; U4604.11: footprint not a target; U4602.12: footprint not a target
+/Main USB-C port/USBC_CC2,functional,,U4604.1: footprint not a target; U4604.14: footprint not a target; U4602.11: footprint not a target
+/Main USB-C port/USBC_C_CC1,functional,,U4602.4: footprint not a target; U4602.7: footprint not a target; J4601.A5: footprint not a target
+/Main USB-C port/USBC_C_CC2,functional,,U4602.5: footprint not a target; U4602.6: footprint not a target; J4601.B5: footprint not a target
+/Main USB-C port/USBC_C_SBU1,functional,,U4602.1: footprint not a target; J4601.A8: footprint not a target
+/Main USB-C port/USBC_C_SBU2,functional,,U4602.2: footprint not a target; J4601.B8: footprint not a target
+/Main USB-C port/USBC_DM_C,probe,R4603.1,
+/Main USB-C port/USBC_DP_C,probe,R4602.1,
+/Main USB-C port/USBC_PROT_FLT_N,probe,R4601.2 TP4603.1,
+/Main USB-C port/USBC_SBU1,probe,TP4601.1,
+/Main USB-C port/USBC_SBU2,probe,TP4602.1,
+/Main USB-C port/USBC_VBIAS,probe,C4601.1,
+/MaskROM entry/MASKROM_BOTH,functional,,U4102.4: footprint not a target; U4103.3: footprint not a target
+/MaskROM entry/MASKROM_CT,probe,C4102.1,
+/MaskROM entry/MASKROM_D0,probe,R4106.1,
+/MaskROM entry/MASKROM_GATE,probe,R4105.1,
+/MaskROM entry/MASKROM_KEY,probe,R4104.2,
+/MaskROM entry/MASKROM_SENSE,probe,R4102.2 R4103.1,
+/MaskROM entry/WINDOW_N,probe,R4101.2 TP4101.1,
+/Motion sensor/IMU_VDD,probe,C6301.1 R6301.2 C6302.1,
+/NFC tag/NFC_TAG_LA,probe,TP6401.1,
+/NFC tag/NFC_TAG_LB,probe,TP6402.1,
+/NFC tag/NFC_TAG_VCC,probe,R6401.2 C6401.1,
+/NFC_FD_N,probe,R1317.2,
+/P5V1_LIM,probe,C4801.1 C4503.1 C4502.1,
+/P5V1_SRC,probe,C4404.1 C4403.1 L4401.2 C4501.1,
+/PDM_CLK0,probe,R6502.1,
+/PDM_CLK0_FP,probe,R6502.2,
+/PDM_CLK1,probe,R3902.1,
+/PDM_DATA0,functional,,U5305.2: footprint not a target; J5301.35: footprint not a target; U1301.AL1: footprint not a target
+/PDM_DATA1,functional,,MK3901.1: footprint not a target; U1301.1P2: footprint not a target
+/PMIC/PMIC_BATDIV,probe,TP1101.1,
+/PMIC/PMIC_BUCK1_SW,probe,L1101.1,
+/PMIC/PMIC_BUCK2_SW,probe,L1102.1,
+/PMIC/PMIC_BUCK3_SW,probe,L1103.1,
+/PMIC/PMIC_BUCK4_SW,probe,L1104.1,
+/PMIC/PMIC_BUCK5_SW,probe,L1105.1,
+/PMIC/PMIC_SNS,probe,TP1102.1,
+/PMIC/PMIC_VCC_1P8A,probe,C1110.1,
+/PMIC/PMIC_VCC_1P8D,probe,C1111.1,
+/PMIC/PMIC_VCC_RTC,probe,C1113.1,
+/PMIC/PMIC_VDC,probe,R1104.1 R1103.2 C1115.1,
+/PMIC/PMIC_VREF,probe,C1112.1,
+/PMIC/PMIC_XIN,functional,,Y1101.1: footprint not a target; U1101.50: footprint not a target
+/PMIC/PMIC_XOUT,functional,,Y1101.2: footprint not a target; U1101.51: footprint not a target
+/PMIC/VCC_DDR_FB,probe,R1101.2 R1102.1,
+/PMIC_INT_N,probe,R1312.2 TP4311.1,
+/PMIC_SLEEP,probe,TP4312.1,
+/PWRON_N,probe,TP4313.1 C1114.1,
+/RP_BOOTSEL_DRV,probe,R1336.1,
+/RP_IRQ,probe,R1335.1,
+/RP_PWR_EN,functional,,U3502.B2: footprint not a target; U3503.B2: footprint not a target; U1301.A23: footprint not a target
+/RP_RUN,probe,TP3503.1 R3501.2,
+/RP_SWCLK,probe,TP3501.1,
+/RP_SWDIO,probe,TP3502.1,
+/RP_UART_RX,functional,,U3501.3: footprint not a target; U1301.1R18: footprint not a target
+/RP_UART_TX,functional,,U3501.2: footprint not a target; U1301.1T19: footprint not a target
+/RP_USB_DM,probe,R3503.1,
+/RP_USB_DP,probe,R3502.1,
+/SARADC_VOLUP,probe,R1319.2 C1304.1,
+/SD_CLK,probe,R6201.1,
+/SD_CMD,probe,R6202.1,
+/SD_D0,probe,R6203.1,
+/SD_D1,probe,R6204.1,
+/SD_D2,probe,R6205.1,
+/SD_D3,probe,R6206.1,
+/SD_DET_N,probe,R6207.1,
+/SOC_RESET_N,probe,TP4310.1 R1303.2 C1303.1,
+/SPARE_1A0,probe,TP4314.1,
+/SPARE_1A1,probe,TP4315.1,
+/SPARE_1A3,probe,TP4316.1,
+/SPARE_1A4,probe,TP4317.1,
+/SPARE_1A5,probe,TP4318.1,
+/SPARE_1A6,probe,TP4319.1,
+/SPARE_1A7,probe,TP4320.1,
+/SPARE_1B3,probe,TP4321.1,
+/SPARE_1D0,probe,TP4322.1,
+/SPARE_1D1,probe,TP4323.1,
+/SPARE_1D3,probe,TP4324.1,
+/SPARE_2B1,probe,TP4325.1,
+/SPARE_2B2,probe,TP4326.1,
+/SPARE_3B7,probe,TP4327.1,
+/SPARE_3C0,probe,TP4328.1,
+/SPARE_3C4,probe,TP4329.1,
+/SPARE_3C5,probe,TP4330.1,
+/SPARE_4C7,probe,TP4331.1,
+/SPARE_4D0,probe,TP4332.1,
+/SPARE_4D1,probe,TP4333.1,
+/SPK_BCLK,functional,,U5501.16: footprint not a target; U1301.AP10: footprint not a target
+/SPK_LRCK,functional,,U5501.14: footprint not a target; U1301.AR9: footprint not a target
+/SPK_SDIN,functional,,U5501.1: footprint not a target; U1301.AP9: footprint not a target
+/SPK_SD_MODE,probe,R5502.1,
+/Side buttons/Thermal backstop/TBS_NTC,probe,RT7001.1 R7002.2,
+/Side buttons/Thermal backstop/TBS_REF,probe,R7004.1 R7005.1 R7003.2,
+/SoC/SoC: LPDDR4X interface/DDR_RZQ,probe,R1320.2,
+"/SoC/SoC: PMU IO domains, clock, reset and SARADC/FLASH_VOL_SEL",probe,R1304.2,
+"/SoC/SoC: PMU IO domains, clock, reset and SARADC/XIN24M",probe,C1301.1 R1301.1,
+"/SoC/SoC: PMU IO domains, clock, reset and SARADC/XOUT24M",probe,R1302.1 R1301.2,
+"/SoC/SoC: PMU IO domains, clock, reset and SARADC/XTAL24M_OUT",probe,C1302.1 R1302.2,
+/SoC/SoC: VCCIO1 to VCCIO4/SPARE_2B7,functional,,U1301.D38: footprint not a target
+/SoC/SoC: VCCIO5 to VCCIO7/I2S_BCLK_RX,functional,,U1301.AH2: footprint not a target
+/SoC/SoC: VCCIO5 to VCCIO7/I2S_LRCK_RX,functional,,U1301.1N1: footprint not a target
+/Speaker amplifier/SPK_N,probe,TP5502.1,
+/Speaker amplifier/SPK_P,probe,TP5501.1,
+/Speaker amplifier/SPK_SD,probe,R5502.2,
+/Speaker amplifier/SPK_VDD,probe,R5501.2 C5501.1 C5502.1,
+/Status LED driver/LED_CFLY1N,probe,C6603.2,
+/Status LED driver/LED_CFLY1P,probe,C6603.1,
+/Status LED driver/LED_CFLY2N,probe,C6604.2,
+/Status LED driver/LED_CFLY2P,probe,C6604.1,
+/Status LED driver/LED_VDD,probe,R6601.2 C6601.1,
+/Status LED driver/LED_VOUT,probe,C6602.1,
+/THERM_TRIP,probe,R602.2 R7005.2 R7001.2,
+/THERM_TRIP_N,probe,R7006.2,
+/TPM_PIRQ_N,probe,R1321.2,
+/TPM_RST_N,probe,R5701.2,
+/USB-C source path/EFUSE_5V_IMON_ILM,probe,R4501.1 TP4501.1,
+/USB-C source path/EFUSE_VBUS_IMON_ILM,probe,R4503.1 R4502.1,
+/USBC_DM,probe,R4603.2,
+/USBC_DP,probe,R4602.2,
+/USBC_INT_N,probe,R1315.2,
+/USBC_VBUSDET,probe,R4604.2 R4605.1,
+/USB_SRC_ON,probe,R6703.1,
+/VCC_DDR_SRC,probe,C1105.1 R2102.1 L1103.2,
+/VDD_LOGIC_SRC,probe,C1102.1 R1339.1 L1101.2 C1101.1,
+/VOLDN_N,probe,R6901.2 C1305.1,
+/WL_ANT0,probe,R5201.1,
+/WL_ANT1,probe,C5205.2,
+/WL_BT_IN,probe,C5205.1,
+/WL_PD_HOLD_N,probe,R5102.1,
+/WL_PWR_EN,probe,R5103.1,
+/WL_SD_CLK,probe,R5002.1,
+/WL_SD_CMD,probe,R5001.1,
+/WL_SD_D0,probe,R5003.1,
+/WL_SD_D1,probe,R5004.1,
+/WL_SD_D2,probe,R5005.1,
+/WL_SD_D3,probe,R5006.1,
+/WL_WAKE_OUT,functional,,U1301.1R17: footprint not a target; U5001.73: footprint not a target
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_CLK_M,probe,R5002.2,
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_CMD_M,probe,R5001.2,
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_D0_M,probe,R5003.2,
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_D1_M,probe,R5004.2,
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_D2_M,probe,R5005.2,
+/Wi-Fi and Bluetooth module/Radio: module/WL_SD_D3_M,probe,R5006.2,
+/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_EN,probe,R5108.1 R5107.2,
+/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_FB,probe,R5106.1 C5106.2 R5105.2,
+/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_SRC,probe,R5111.1 C5105.1 L5101.2,
+/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_1V8_SW,probe,L5101.1,
+/Wi-Fi and Bluetooth module/Radio: rails and PDn hold/WL_3V3_SRC,probe,R5104.1,
+/Wi-Fi and Bluetooth module/WL_PD_N,probe,R5101.1,
+/eMMC storage/EMMC_CLK_DEV,probe,R3801.2,
+/eMMC storage/EMMC_VCC,probe,R3805.2,
+/eMMC storage/EMMC_VCCQ,probe,R3806.2,
+/eMMC storage/EMMC_VDDI,probe,C3801.1,
+/microSD socket/SD_CLK_C,probe,R6201.2,
+/microSD socket/SD_CMD_C,probe,R6202.2,
+/microSD socket/SD_D0_C,probe,R6203.2,
+/microSD socket/SD_D1_C,probe,R6204.2,
+/microSD socket/SD_D2_C,probe,R6205.2,
+/microSD socket/SD_D3_C,probe,R6206.2,
+/microSD socket/SD_DET_C,probe,R6207.2,
+/microSD socket/SD_VDD,probe,C6202.1 C6201.1 R6208.2,
+AUDIO_2V2,probe,R2402.1 R2607.1 R2303.2 R2506.1,
+AUDIO_N7V0,probe,C2917.1 R2804.1 C2911.1 R2808.2 C2912.1 C2813.2 C2913.1 C2818.1 C2814.2 C2918.1 C2817.1 C2819.1 C2919.1 C2815.2,
+AUDIO_P7V0,probe,R2802.1 C2801.1 C2905.1 C2810.1 C2901.1 C2807.1 C2808.1 C2809.1,
+BAT_N,probe,C803.2 C805.2 C801.2 R808.1 RT801.2 C804.2 R804.1,
+DAC1_VA,probe,C2502.1 C2508.1 C2509.1,
+DAC2_VA,probe,C2609.1 C2602.1 C2608.1,
+DAC_DIG_1V8,probe,R2301.2 C2605.1 C2504.1 C2603.1 C2503.1 C2604.1 C2505.1 R1326.1 R1324.1 R1322.1,
+DAC_VP,probe,C2506.1 C2606.1 C2607.1 C2507.1,
+FP_1V8,probe,R5304.2,
+FP_3V3,probe,R6105.1 R6101.1 R6103.1 R5303.2 R6102.1 R6104.1,
+FP_VCI,probe,R6002.2,
+FP_VCI_SRC,probe,C1129.1 C6001.1,
+GND,probe,R6704.2 C2401.2 C2915.2 C1321.2 C4601.2 C4204.2 C1109.2 C2614.2 C3306.2 C1119.2 C1301.2 R3804.2 C4205.2 C2109.2 C1302.2 C1105.2 C1341.2 C1339.2 C3005.2 R2606.2 R2905.2 C3311.2 C2113.2 R5302.2 C4803.2 C2903.2 C3205.2 C6801.2 C2104.2 C2407.2 C4804.2 C3801.2 R2906.2 C1330.2 C1337.2 R4801.2 C5103.2 C1342.2 C1203.2 R1327.2 R4403.2 C6701.2 C5301.2 C1347.2 C4602.2 C5303.2 C1345.2 C1313.2 C1125.2 C1325.2 C1132.2 C2405.2 C1107.2 C4203.2 C5001.2 C1320.2 R902.2 C1134.2 C5003.2 C1332.2 C2106.2 C5402.2 C1129.2 C1106.2 R3316.2 C5304.2 C2920.2 C1113.2 C1126.2 C2917.2 R5305.2 C1318.2 C1308.2 C3309.2 C2108.2 C6301.2 C2115.2 C6202.2 C6001.2 C1202.2 C612.2 C1310.2 C2101.2 R5101.2 C1343.2 C2605.2 C2402.2 C1314.2 R5102.2 R3202.2 R4501.2 C4604.2 C2506.2 C614.2 C1135.2 C1116.2 C2602.2 C1331.2 C604.2 C606.2 C1327.2 C3206.2 C4504.2 C4801.2 C1324.2 C1120.2 C6201.2 C2802.2 R1104.2 C2404.2 C1333.2 C2916.2 R5106.2 C1346.2 C3510.2 R4402.2 C3209.2 C611.2 C2501.2 C4103.2 C1110.2 R502.2 C4202.2 C1312.2 C1104.2 C2103.2 C1122.2 C2502.2 R1002.2 C2610.2 R5108.2 R1332.2 C1131.2 C3301.2 R4502.2 C1204.2 C3512.2 C1123.2 C2606.2 C2914.2 NT1202.2 C2508.2 C2409.2 C4401.2 R4103.2 C4503.2 C1130.2 C1124.2 C1108.2 C2504.2 C3207.2 R3903.2 C4505.2 R6702.2 C3305.2 C2105.2 C2603.2 C2613.2 R4105.2 C2110.2 C3903.2 C5002.2 R2903.2 C2408.2 TP4309.1 R2409.2 C5101.2 C6802.2 C3303.2 C1102.2 C1208.2 C2107.2 C2503.2 R4605.2 C2601.2 C4805.2 C1205.2 R506.2 R6703.2 C1322.2 R1336.2 R5103.2 R1331.2 R2908.2 C2907.2 C4802.2 C2513.2 R1329.2 R3312.2 C3516.2 C1349.2 C1306.2 C2924.2 C4104.2 R5301.2 C2116.2 C1316.2 C1111.2 C1114.2 C1319.2 C4102.2 R2410.2 R3212.2 C1326.2 C3312.2 C3006.2 C1121.2 C1315.2 C5701.2 C2604.2 C5601.2 C1004.2 C5105.2 C4201.2 C2102.2 C3509.2 C2510.2 C2608.2 C2114.2 C1317.2 C3012.2 C3511.2 C605.2 C1334.2 C4101.2 R6001.2 C3515.2 R808.2 C1128.2 C1201.2 C1340.2 C2403.2 C1338.2 C1309.2 C5104.2 C1305.2 C3901.2 C2111.2 C2505.2 C5401.2 C2910.2 C501.2 C902.2 C2911.2 C6702.2 C1307.2 C1304.2 C1335.2 C2912.2 C1329.2 C1328.2 R2805.2 C1115.2 C6002.2 C1003.2 C3505.2 C1117.2 R6501.2 C3307.2 C1311.2 C3203.2 C5302.2 R3216.2 C1348.2 C5004.2 C6501.2 R2907.2 C1001.2 C3503.2 C5102.2 R1335.2 C1323.2 R2408.2 C3507.2 C1133.2 C2913.2 C6502.2 R507.2 R1334.2 C1336.2 C2514.2 C2406.2 C1127.2 C1344.2 C616.2 C5703.2 C2811.2 C3517.2 C1118.2 C2112.2 R2901.2 C2922.2 C5704.2 C3211.2 C2302.2 C3513.2 R805.1 C2805.2 C6602.2 R7004.2 C2818.2 C2918.2 C2817.2 R2302.2 C2819.2 TP5802.1 RT7001.2 C2921.2 C1112.2 C2905.2 C2919.2 R2407.2 C4404.2 R2904.2 C613.2 C1103.2 NT3401.2 R1330.2 TP4303.1 R601.2 C3506.2 C3514.2 R504.2 C2301.2 C609.2 R1333.2 C2904.2 C601.2 C5702.2 C2810.2 C2816.2 C610.2 C2908.2 R1102.2 C617.2 C2901.2 C4403.2 C2303.2 C5501.2 C2923.2 R604.2 C2304.2 C6401.2 C3508.2 C3902.2 C903.2 C3011.2 C3212.2 C503.2 C607.2 C4402.2 R2803.2 C2607.2 C2804.2 C2909.2 C4502.2 C5502.2 C2906.2 C3504.2 C4603.2 NT3402.2 C502.2 C2507.2 R5401.2 C618.2 R1328.2 C6601.2 C615.2 R4401.2 C3201.2 C619.2 L2802.2 R4804.2 R2902.2 R3206.2 R5307.2 R3306.2 C904.2 C6302.2 C1101.2 C2902.2 C7001.2 C1303.2 C2803.2 C2807.2 C3502.2 C3501.2 C2808.2 C2809.2 R3302.2 C901.2 C2806.2 C5403.2 C608.2 C4501.2,
+HAT_5V,probe,R4803.1 R503.1 C4802.1 C503.1,
+HPA_N6V0,probe,R3022.1 NT2903.2 R3102.1 NT2904.2,
+HPA_P6V0,probe,R3021.1 R3101.1 NT2902.2 NT2901.2,
+MCLK_1V8,probe,C2405.1 C2409.1 C2408.1,
+MCLK_3V1,probe,C2407.1 C2403.1 C2406.1,
+MIC_1V8,probe,C3903.1 R6503.1 R6501.1 C6502.1,
+MIC_1V8_FP,probe,R6503.2,
+Net-(C1002-Pad1),probe,R1004.1 R1001.1 C1004.1 C1003.1 R1003.1 L1001.2 C1002.1,
+Net-(U1001-FB),probe,R1002.1 R1001.2 C1002.2,
+Net-(U2404-Q),probe,R2411.1,
+Net-(U2405-Q),probe,R2412.1,
+Net-(U901-FB),probe,R902.1 R901.2,
+Net-(U901-SS{slash}TR),probe,C902.1,
+Net-(U901-VOS),probe,R901.1 R904.1 C903.1 L901.2 C904.1 R903.1,
+Net-(Y2401-OUTPUT),probe,R2404.1,
+Net-(Y2401-STAND-BY),probe,R2403.2,
+Net-(Y2402-OUTPUT),probe,R2406.1,
+Net-(Y2402-STAND-BY),probe,R2405.2,
+RP_3V3,probe,C3510.1 R3511.2 C3509.1 C3511.1 R3510.1 C3508.1,
+RP_IOVDD_1V8,probe,C3505.1 C3503.1 C3507.1 R3512.2 C3506.1 R3501.1 C3504.1 C3502.1 C3501.1,
+USBC_VBUS,probe,R4604.1 C4504.1 R505.1 R501.1 C502.1,
+VBAT,probe,R803.1 C618.1 C619.1,
+VBUS_CHG,probe,C606.1 C605.1 C607.1,
+VSYS,probe,R4204.1 R4201.2 R4205.1 C901.1,
+VSYS_AUDIO,probe,R2806.1 R4205.2 C2814.1 C2816.1 C2815.1,
+VSYS_LV,probe,C1119.1 R4203.1 C1203.1 C1202.1 C1116.1 C1120.1 R1103.1 C1204.1 C1201.1 C5104.1 R904.2 C1117.1 C1001.1 R6601.1 C1118.1 R5501.1 R4202.1,
+VSYS_LV_AUDIO,probe,R2801.1 R2401.1 C2805.1 C2301.1 L2801.1 C2303.1 R4202.2 C2806.1,
+VSYS_LV_BL,probe,R4203.2 C5401.1 L5401.2,
+VSYS_P5V1,probe,R4204.2 C4402.1,
+VSYS_SRC,probe,C612.1 C614.1 R4201.1 C616.1 C613.1 C617.1 C615.1,
+vcc0v6_ddr,probe,C1330.1 C1332.1 R2103.2 C1331.1 C1333.1 R2101.1 C1329.1,
+vcc1v8_ddr,probe,R2104.2 C2115.1,
+vcc1v8_wl,probe,R5111.2 C5106.1 C5002.1 C5102.1 R5105.1,
+vcc3v3_pmu,probe,C4804.1 C1347.1 C4602.1 R1312.1 C4604.1 C1131.1 C4805.1 R1318.1 R4601.1 R5801.1 R1201.1 R1303.1 C4603.1 R1304.1,
+vcc3v3_sd,probe,C1135.1 R6208.1,
+vcc3v3_sys,probe,C4204.1 C4205.1 C1341.1 C1339.1 R5306.1 C5103.1 C5301.1 C1125.1 C4203.1 R1004.2 R6707.1 C4202.1 C1122.1 C1123.1 C1124.1 C5101.1 R6708.1 C3516.1 C1121.1 C4201.1 C1340.1 C1338.1 C6702.1 R6709.1 R6801.1 R3805.1 R7002.1 R7006.1 R6706.1 R7003.1 R7001.1 R6705.1 C7001.1,
+vcc3v3_wl,probe,C5001.1 R5104.2 R5107.1,
+vcc_1v8,probe,R1340.1 C1109.1 C1342.1 C5303.1 C5003.1 C1343.1 R3806.1 C1108.1 R3803.1 R1321.1 R3802.1 C5004.1 C6501.1 C3517.1 C2302.1 L1105.2,
+vcc_ddr,probe,C2109.1 C2113.1 C2104.1 R2102.2 C1325.1 C2106.1 R1320.1 C2108.1 C2101.1 C1327.1 C1324.1 C2103.1 C2105.1 C2110.1 C2107.1 C1326.1 C2102.1 C2114.1 C2111.1 C1328.1 C2112.1 R1101.1,
+vcca1v8_image,probe,C1134.1,
+vcca1v8_pmu,probe,R2104.1 C2401.1 R4101.1 R1311.1 R4102.1 R1314.1 R1313.1 R1306.1 C6701.1 C1308.1 C4103.1 R6901.1 R6301.1 R4104.1 R1317.1 R1316.1 R1305.1 R1308.1 C1349.1 C4104.1 C5601.1 R1310.1 C4101.1 R1309.1 R1315.1 C1348.1 C1133.1 R6401.1 R1307.1 R5702.1 R1204.1 R6701.1,
+vcca_1v8,probe,C1337.1 C1132.1 R1319.1 C1336.1,
+vccio6_1v8,probe,R1340.2 C1345.1 C1346.1,
+vccio_sd,probe,C1130.1 C1344.1,
+vdd_cpu,probe,C1313.1 C1310.1 C1312.1 R1203.2 C1309.1 C1311.1 NT1201.2,
+vdd_gpu,probe,C1321.1 C1320.1 C1104.1 C1319.1 C1103.1 L1102.2,
+vdd_logic,probe,C1318.1 C1314.1 C1316.1 C1315.1 C1317.1 R1339.2,
+vdd_npu,probe,C1107.1 C1106.1 C1322.1 C1323.1 L1104.2,
+vdda0v9_image,probe,C1126.1,
+vdda0v9_pmu,probe,C1128.1,
+vdda_0v9,probe,C1334.1 C1335.1 C1127.1,

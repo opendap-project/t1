@@ -108,6 +108,17 @@ pin_sites_status = "the board's DH1 (round) and DH2 (slot), as the board placeme
 # from the load.
 pin_load = { force_n = [1.1, 1.5], pins = 2, e_mpa = 20000, e_source = "UNVERIFIED: typical FR-4 flexural modulus", area_array = ["BGA", "CSP"], span_y_mm = [-45.8, -17.0], limit_source = "IPC/JEDEC-9704A not read, UNVERIFIED; reference: TI WCSP board-level tests passed 20,000 key-push cycles at 1300 microstrain (TI SBVA017, Table 3)" }
 dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.8, length_tol_mm = 0.2, standard = "ISO 2338 1 h6 x 2.5, stainless" }
+# The datum pins' tips, a checked dimension (datums.pin_tips, its test): each pin's top, over its length tolerance,
+# stays at or below the board's front face at the thinnest board, where the faceplate's standoff foot and the display
+# overlap the datum holes' edges, and reaches at least in_board_min_mm into the board at the shortest pin. The board
+# rests with its back at the plan's board back; its thickness range is the board export's. DH1: the round hole and
+# the ISO 2338 dowel above. DH2: the round 1.60 mm NPTH at (23.25, 43.50) with a diamond pin of 1.425 mm across its
+# lands (case board-datum study), pressed like the dowel; its length and its pillar are the core rebuild's, drawn to
+# this check.
+pin_tips = { in_board_min_mm = 0.5, front_keep_mm = 0.0, pins = [
+  { ref = "DH1", kind = "dowel", hole_bottom_z = 1.954, length_mm = 2.5, length_tol_mm = 0.2 },
+  { ref = "DH2", kind = "diamond", at_mm = [23.25, 43.5], d_mm = 1.425, hole_bottom_z = 1.954, length_mm = 2.5, length_tol_mm = 0.2, source = "case board-datum study; length tolerance as the dowel's, UNVERIFIED" },
+] }
 
 # The pocket floor (envelope layer "pocket-floor") is a plate across the cavity over the pocket's y range (CB-04),
 # fused to the side walls; the reliefs and strips of CB-06 to CB-08 are cut from it (their volumes are the CB rows').

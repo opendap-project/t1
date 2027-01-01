@@ -29,6 +29,19 @@ class Fit(unittest.TestCase):
         self.assertAlmostEqual(f["locator_mm"], 0.203, places=3)
         self.assertAlmostEqual(f["assembly_mm"], 0.05, places=3)
 
+    def test_every_datum_pin_tip_stays_under_the_board_front(self):
+        rows = datums.pin_tips(self.core, self.plan, self.facts)
+        self.assertEqual([r[0] for r in rows], ["DH1", "DH2"])
+        for ref, lo, hi, front, depth, ok in rows:
+            self.assertLessEqual(hi, front, ref)
+            self.assertGreaterEqual(depth, 0.5 - 1e-9, ref)
+            self.assertTrue(ok, ref)
+
+    def test_a_longer_pin_fails_the_tip_check(self):
+        core = {"board_datum": dict(self.d, pin_tips=dict(self.d["pin_tips"], pins=[
+            dict(self.d["pin_tips"]["pins"][1], length_mm=2.8)]))}
+        self.assertFalse(datums.pin_tips(core, self.plan, self.facts)[0][-1])
+
     def test_at_pads_grows_with_offset(self):
         a = datums.at_pads(0.2, 0.2, (-20, -27), (20, -27), (0, -27))
         b = datums.at_pads(0.2, 0.2, (-20, -27), (20, -27), (0, -37))

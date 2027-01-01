@@ -127,6 +127,22 @@ def pin_load(core, facts):
     return round(simple, 4), round(clamped, 4), round(strain * 1e6, 1)
 
 
+def pin_tips(core, p, facts):
+    """Each datum pin's top over its length tolerance, against the board's front face at the thinnest board and its
+    back: (ref, top low, top high, front at the thinnest board, in the board at the shortest pin, ok)."""
+    pt = core["board_datum"]["pin_tips"]
+    back = p["board"]["back"]
+    front = round(back + facts["board"]["thickness_range"][0], 4)
+    out = []
+    for q in pt["pins"]:
+        top = q["hole_bottom_z"] + q["length_mm"]
+        lo, hi = round(top - q["length_tol_mm"], 4), round(top + q["length_tol_mm"], 4)
+        depth = round(lo - back, 4)
+        ok = hi <= front - pt["front_keep_mm"] + 1e-9 and depth >= pt["in_board_min_mm"] - 1e-9
+        out.append((q["ref"], lo, hi, front, depth, ok))
+    return out
+
+
 def area_arrays(core, facts):
     """[(ref, footprint, distance to the pads' midpoint mm, beam strain at its x in microstrain)] for every area-array
     part between H3 and H4 within the span's y window: the beam simply supported, the load at the pads' midpoint."""

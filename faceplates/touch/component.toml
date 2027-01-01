@@ -6,5 +6,5 @@
 # ODAP_TOOLS_DIR: tools' consumes.py repo-dir tools . gives this tag's checkout).
 
 [consumes]
-libs = "v0.3.26"
+libs = "v0.3.40"
 tools = "v0.5.67"

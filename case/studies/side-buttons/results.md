@@ -37,15 +37,15 @@ Load: 7.6 N (2 of its 3 switches at once); 2 screws.
 
 ### The right strip
 
-Load: 3.2 N (1 of its 1 switches at once); 1 screw.
+Load: 3.2 N (1 of its 1 switches at once); 2 screws.
 
 | Lock | Capacity | Source | Reached with the board in | Rework | Low scale | High scale | Result |
 |---|---|---|---|---|---|---|---|
 | psa | 0.0 N | not read: no adhesive product chosen, so no cited shear creep figure; counted as none | yes: applied before the board | peel and replace the adhesive; the flex survives if the stiffener takes the peel | by hand | by fixture | fail |
 | heat-stake | 0.0 N | the slot runs along the press axis, so the stake holds by the head's clamp friction only, and PC relaxes under a standing clamp (UNVERIFIED); counted as none | yes: applied before the board | cut the head off; it cannot be staked again: a screw then replaces it | a hand staking iron | a staking press | fail |
 | uv-tack | 0.0 N | not read: no adhesive product chosen; counted as none | yes: applied before the board | scrape the tack off; residue on the rib | a syringe and a UV lamp | a dispenser and a UV station | fail |
-| screw | 10.7 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical | no: its head sits on the strip's face, under the board: it cannot be reached once the board is in (case side-key-link study) | unscrew, re-set, screw again into the same boss | a hand screwdriver, the strip held by the setting tool | an automatic screwdriver on the setting fixture | fail |
-| back-screw | 15.6 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to the PC rib's relaxation under the head: every factor UNVERIFIED typical | yes: driven from the back, through the driver's column the case side-key-link study checks, with the board in | loosen from the back, re-set, tighten; the nut stays on the strip | a hand PH0 screwdriver from the back, the loosely started screw as the setting handle | an automatic screwdriver from the back on the setting fixture | pass |
+| screw | 21.4 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical | no: its head sits on the strip's face, under the board: it cannot be reached once the board is in (case side-key-link study) | unscrew, re-set, screw again into the same boss | a hand screwdriver, the strip held by the setting tool | an automatic screwdriver on the setting fixture | fail |
+| back-screw | 31.2 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to the PC rib's relaxation under the head: every factor UNVERIFIED typical | yes: driven from the back, through the driver's column the case side-key-link study checks, with the board in | loosen from the back, re-set, tighten; the nut stays on the strip | a hand PH0 screwdriver from the back, the loosely started screw as the setting handle | an automatic screwdriver from the back on the setting fixture | pass |
 
 ## Where the screw threads
 

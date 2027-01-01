@@ -31,6 +31,6 @@
   - the right wall's upper ledge starts 0.26 mm later, at y 34.10.
 
   The sheet keeps 81.0 mm of ledge length and bears 5.62 MPa against 20.67.
-- **The right strip carries one lock, at y 32.4, and a locating pin's slot at y 26.6.** The diode D4101 stands 0.45 mm above the strip's flex there, too low for the lock hardware. The strip runs from y 25.8 to 33.9 so that its lock lies on it.
+- **Each strip carries two locks, one past each end switch, and no hole comes near a switch's land.** The EVQ-P7's lands (libs v0.3.43) cover each switch's axis ± 2.5 mm, and the gaps between the left strip's land rows are 1.1 mm: too small for a 1.7 mm hole with 0.3 mm to copper on each side. Each lock therefore sits 4.1 mm past its end switch's axis, where its nut's 2.6 mm envelope keeps 0.3 mm from the lands and stays outside the courtyard; the study checks every hole against the lands, the courtyards and the outline. The left switches sit 2.55 mm below the board's first side-button sites so the upper lock's hardware clears the H1 boss; on the right the lower lock sits below the diode D4101, which stands 0.45 mm above the strip's flex, too low for a nut. A pair holds a strip against turning; a pin in a slot along the press axis would not.
 
 **Run.** `python3 run.py [--check]`; tests: `python3 -m unittest discover -s tests`.

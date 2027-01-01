@@ -35,6 +35,20 @@ class Study(unittest.TestCase):
     def test_the_sheet_is_notched_at_both_strips(self):
         self.assertEqual({n for n, _ in self.r["res"]["notches"]}, {"strip-left", "strip-right"})
 
+    def test_the_holes_clear_the_lands(self):
+        """The left locks at 21.65 - 4.1 and 33.87 + 4.1: the nut's edge 0.3 from the lands' ends."""
+        rows = {(q["strip"], q["hole"]): q for q in run.lands(run.load())}
+        self.assertAlmostEqual(rows[("strip-left", "lock y 17.55: nut")]["copper"], 0.3, places=3)
+        self.assertAlmostEqual(rows[("strip-left", "lock y 37.97: nut")]["copper"], 0.3, places=3)
+        self.assertTrue(all(q["ok"] for q in rows.values()), [q for q in rows.values() if not q["ok"]])
+
+    def test_the_old_locks_hit_the_lands(self):
+        """The spec's first locks stood between land rows 1.1 mm apart: they fail (here on today's switches)."""
+        c = run.load()
+        c["strip"]["side"][0]["slot_y_mm"] = [24.7, 30.81]
+        rows = [q for q in run.lands(c) if q["strip"] == "strip-left"]
+        self.assertFalse(any(q["ok"] for q in rows))
+
     def test_results_current(self):
         with open(run.RESULTS, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), run.report(self.r))

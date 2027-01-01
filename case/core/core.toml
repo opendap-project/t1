@@ -291,7 +291,7 @@ status = "the box's contacts, clips and front gasket open (board ADR 0035)"
 # The side keys (case ADR 0009): the side-key strips replace the four top-actuated switches on the board's back, which
 # leave with the board's side-key delta; the core makes no relief or wall opening for them. What the studies decide
 # inside the core (the ledges in front of the pocket floor and their dots' pockets, the pack's stops, each strip's rib
-# with its lock bosses, slots and locating pin, the sheet's notches) is generated into interior.toml by
+# with its lock bosses and slots, the sheet's notches) is generated into interior.toml by
 # cad/interior.py from the floor-retention and wall-band studies, and the plan builds it as it stands there.
 [side_keys]
 leaving = ["SW6901", "SW6902", "SW6903", "SW6904"]
@@ -301,11 +301,6 @@ interior = "case/core/interior.toml"
 lock_boss_mm = 3.2             # square, at each lock: the screw's 2.6 mm head envelope plus 0.3 each side (design choice)
 lock_boss_depth_mm = 1.5       # from the rib's face (side-key-link study [back] boss_depth_mm)
 lock_slot_mm = [2.6, 1.7]      # along x (the press axis) and across: ADR 0009 item 6; 1.7 = ISO 273 fine clearance for M1.6
-# The right strip's locating pin (side-buttons study: one lock, a pin in a slot at the strip's lower end), moulded on
-# its rib's face; it enters a slot in the stiffener and stops below the flex's top face.
-pin_d_mm = 1.0
-pin_height_mm = 0.4
-pin_status = "provisional: design choice; the stiffener's slot is the strip's drawing"
 # The caps (ADR 0009 item 3; their shapes T1-059, the industrial design spec section 3): a wall opening through the
 # 0.6 mm skin, a counterbore of the wall's inner face 0.6 deep for the flange, and the inward stop: a lug on the wall's
 # inner face at each end of the flange, its face free_travel past the flange's inner face at rest. The outlines are
@@ -318,8 +313,8 @@ flange_mm = 0.4                # the flange's thickness and its reach beyond the
 stop_overlap_mm = 0.3          # the lug's overlap with the flange, in y
 stop_z_mm = [2.418, 3.418]     # the lugs' z: 0.22 over the strip's flex (z 2.198) so they clear it (wall-band's 0.2)
 caps = [
-  { name = "action", side = -1, y_mm = 36.42, length_mm = 4.2, height_mm = 4.2, radius_mm = 2.1, free_travel_mm = 0.6 },
-  { name = "volume", side = -1, y_mm = 27.25, length_mm = 11.7, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
+  { name = "action", side = -1, y_mm = 33.87, length_mm = 4.2, height_mm = 4.2, radius_mm = 2.1, free_travel_mm = 0.6 },
+  { name = "volume", side = -1, y_mm = 24.7, length_mm = 11.7, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
   { name = "main", side = 1, y_mm = 29.5, length_mm = 7.0, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
 ]
 caps_status = "provisional: centred on the strips' switches (wall-band [strip]); sizes a design choice within the switches' pitch, drawn at the industrial design pass (T1-059)"

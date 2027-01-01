@@ -8,13 +8,13 @@ The sheet: x -29.95 to 29.95, y -28.55 to 38.55, z 1.75 to 2.05 (aluminium 5052-
 |---|---|---|---|---|
 | liner face to the lowest back part over the sheet | 0.150 | >= 0.150 | pass | A5901 |
 | sheet face to the same part | 0.200 | >= 0.200 | pass | the liner insulates the rest |
-| holes and windows cut | 19 (5 notches from the edge) | every core cut and solid through the floor | pass | 37 core features: boss-H3, boss-H3-collar, boss-H3-counterbore, boss-H3-hole, boss-H4, boss-H4-collar, boss-H4-counterbore, boss-H4-hole, cover-detect-hole, datum-pillar-1, datum-pillar-1-hole, datum-pillar-1-rib, notch-cover-seat-2, notch-cover-seat-3, notch-cover-seat-4, notch-cover-seat-5, notch-cover-seat-6, notch-strip-left, notch-strip-right, relief-J4001, relief-J6201, relief-J701, relief-J702, relief-J703, relief-J704, relief-J705, relief-J706, rib-H3-side, rib-H4-side, stop-left--25.625, stop-right--10, stop-right--26.875, stop-right-36.375, strip-lock-slot-left-27.25, strip-lock-slot-left-33.36, strip-lock-slot-right-32.4, strip-pin-right-26.6 |
+| holes and windows cut | 19 (5 notches from the edge) | every core cut and solid through the floor | pass | 37 core features: boss-H3, boss-H3-collar, boss-H3-counterbore, boss-H3-hole, boss-H4, boss-H4-collar, boss-H4-counterbore, boss-H4-hole, cover-detect-hole, datum-pillar-1, datum-pillar-1-hole, datum-pillar-1-rib, notch-cover-seat-2, notch-cover-seat-3, notch-cover-seat-4, notch-cover-seat-5, notch-cover-seat-6, notch-strip-left, notch-strip-right, relief-J4001, relief-J6201, relief-J701, relief-J702, relief-J703, relief-J704, relief-J705, relief-J706, rib-H3-side, rib-H4-side, stop-left--25.625, stop-right--10, stop-right--26.875, stop-right-37.125, strip-lock-slot-left-17.55, strip-lock-slot-left-37.97, strip-lock-slot-right-20.6, strip-lock-slot-right-33.6 |
 
 ## STEP interference
 
-Inputs: sheet plan sha256 8643b231bdb13957; sheet STEP sha256 b00d9197b3bbb295; board STEP sha256 cefb726e2e2fe416; core STEP sha256 e6ad416768937ebf.
+Inputs: sheet plan sha256 62b523b4924dd86e; sheet STEP sha256 39f41bc5589ec4d9; board STEP sha256 cefb726e2e2fe416; core STEP sha256 aaf1fc21909de878.
 
-The sheet's STEP (one valid solid, 979.8 mm³) against the board's (0.2 mm, the board on its boss tops) and the core's (contact allowed).
+The sheet's STEP (one valid solid, 963.5 mm³) against the board's (0.2 mm, the board on its boss tops) and the core's (contact allowed).
 
 | Pair | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

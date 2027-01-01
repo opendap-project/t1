@@ -29,7 +29,7 @@
    - **Second source:** none on the EVQ-P7's land. The Omron B3U-3000P is the qualified alternate on a strip drawn for its own 4.2 × 2.6 mm land, with one force for every button.
    - The libs entry is `panasonic:SW_Panasonic_EVQ-P7` (libs v0.3.43).
 2. **Side-key flex strips.** The switches leave the board for two flex strips located by the side walls:
-   - left: Action, Vol+ and Vol− at y 36.42, 30.3 and 24.2;
+   - left: Action, Vol+ and Vol− at y 33.87, 27.75 and 21.65, 2.55 mm below the board's first side-button sites so the upper lock clears the H1 boss (item 6);
    - right: Main at y 29.5.
 
    Each strip's stainless steel stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
@@ -46,9 +46,9 @@
      - a shim at rest: the stop's window is narrower than its tolerance, so a hard press would go through the switch;
      - setting to the switch's closing point: it is not stated, so the set could crush a bottomed switch.
 5. **The load path.** Every press ends on the cap's inward stop, with at most the set force on the switch, far below its 30 N. An over-press goes into the core, never through the strip.
-6. **The lock:** ISO 7045 M1.6 × 3 PH0 screws, A2-70, driven from the back through slots 2.6 mm long along the press axis in the rib, into M1.6 nuts fixed on the strips. Each screw clamps the rib between its head and the stiffener: two on the left strip, one on the right with a locating pin in a second slot (the diode D4101 leaves no room for a second screw; case wall-band study).
+6. **The lock:** ISO 7045 M1.6 × 3 PH0 screws, A2-70, driven from the back through slots 2.6 mm long along the press axis in the rib, into M1.6 nuts fixed on the strips. Each screw clamps the rib between its head and the stiffener: two on each strip, one past each end switch, so the pair holds the strip against turning (a pin in a slot along the press axis would not). Each nut keeps 0.3 mm from the EVQ-P7's lands and stays outside its courtyard (case wall-band study); on the right the lower lock sits below the diode D4101.
    - The locks sit at x ±27.5, inboard of the band's centre, so the driver's column from the back clears the back cover's seats at the wall. The rib is 1.5 mm deep under each lock, so the screw's tip stays under the board at the longest length tolerance (z 3.482 against 3.748), with 0.80 mm of thread in the nut at the shortest.
-   - The left pair's clamp holds 31.2 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 15.6 N against 3.2 N.
+   - The left pair's clamp holds 31.2 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right pair holds 31.2 N against 3.2 N.
    - The screw is the speaker box's M1.6 with its **PH0** drive, the bit that already opens the device (touch faceplate ADR 0003 item 5): no second bit.
    - **The nut:** an SMT threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener in the switches' pass. The screw's tension presses it onto the flex and the steel, so the solder only holds it in place. A catalogue M1.6 part is **UNVERIFIED**: none has been read, and the sourcing check confirms it. The alternates are a tapped plate bonded on, then an SMT stud with a nut from the back. A tapped stiffener (1.4 threads at the fab's 0.5 mm), an extruded collar, a clinch or weld nut and an insert in the rib are rejected (side-buttons study).
    - A thread-forming screw into a core boss from the strip's side holds as much, but its head sits under the board and cannot be reached once the board is in.
@@ -68,11 +68,11 @@
 
 - **Board:** SW6901 to SW6904 and their lands leave the board. Two FH35C-9S-0.3SHW go on the back, mouth toward the wall (side-key flex spec, K1), after the DDR commit C.
 - **Case core rebuild:**
-  - the strips' rib faces at z 1.742, their three lock slots at x ±27.5 with the rib 1.5 mm deep under each, and the right strip's locating pin;
+  - the strips' rib faces at z 1.742, their four lock slots at x ±27.5 with the rib 1.5 mm deep under each;
   - the sheet notched at both strips and the right wall's upper ledge starting at y 34.10 (case wall-band study);
   - the caps' openings, counterbores and inward stops;
   - the ledges in front of the pocket floor cut against the strips and the caps' flanges instead of the switch reliefs (ADR 0008's 1.0 mm margin is replaced by the real envelope).
-- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips with their three M1.6 nuts, two FH35C-9S, three M1.6 × 3 PH0 screws, and the setting tool in the assembly sequence.
+- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips with their four M1.6 nuts, two FH35C-9S, four M1.6 × 3 PH0 screws, and the setting tool in the assembly sequence.
 - **UNVERIFIED:**
   - where the EVQ-P7 closes within its travel;
   - the screws' clamp factors and PC's relaxation under the clamp;

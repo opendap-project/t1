@@ -44,15 +44,34 @@ rib_depth_mm = 1.0
 name = "strip-left"
 side = -1
 x_mm = [25.90, 29.85]
-y_mm = [21.5, 39.5]
-switch_y_mm = [24.2, 30.3, 36.42]
-slot_y_mm = [27.25, 33.36]
+y_mm = [15.75, 39.77]
+switch_y_mm = [21.65, 27.75, 33.87]
+slot_y_mm = [17.55, 37.97]
 
 [[strip.side]]
 name = "strip-right"
 side = 1
 x_mm = [25.90, 29.85]
-y_mm = [25.8, 33.9]
+y_mm = [18.8, 35.4]
 switch_y_mm = [29.5]
-slot_y_mm = [32.4]
-pin_slot_y_mm = [26.6]
+slot_y_mm = [20.6, 33.6]
+
+# Two locks per strip, one past each end switch, so the pair holds the strip against turning (a pin in a slot along
+# the press axis cannot: turning about one screw moves it along that slot). Each lock's hole and its nut stand clear
+# of the EVQ-P7's lands and courtyard and inside the strip's outline. The lands: libs
+# v0.3.43 SW_Panasonic_EVQ-P7, pads 1.4 x 1.05 at (+-1.8, +-0.725), courtyard 5.5 x 3.4, turned with the knob toward
+# the wall (the footprint's x along the strip's y). Each lock at the end switch's axis + 2.5 (the land's end) + 0.3 +
+# 1.3 (half the nut's 2.6 envelope) = 4.1, the strip's end 1.8 past it (the nut's half and the 0.5 web). Left: the
+# switches 2.55 mm lower than the board's first side-button sites, so the upper lock's hardware clears the H1 boss
+# (r 2.1 at y 41.57, from z 2.76) by 0.2 and the strip's end its rib (y 40.97). Right: the lower lock below D4101 (bottom at z 2.648, over the strip's flex
+# by 0.45 but not over a 1.0 mm nut), at y 20.6.
+[land]
+pad_mm = [1.4, 1.05]
+pad_at_mm = [1.8, 0.725]
+courtyard_mm = [5.5, 3.4]
+source = "libs v0.3.43 kicad/footprints/panasonic.pretty/SW_Panasonic_EVQ-P7.kicad_mod"
+hole_to_copper_mm = 0.3        # UNVERIFIED: the flex fab's hole-to-copper, taken at the top of 0.2 to 0.3
+lock_hole_mm = 1.7             # ISO 273 fine clearance for M1.6, through the flex and the steel
+nut_mm = 2.6                   # the nut's envelope (lock_envelope_mm), its land kept clear of copper
+edge_web_mm = 0.5              # a hole's edge to the strip's outline (side-key-link [front] edge_web_mm)
+copper_to_edge_mm = 0.3        # the nut's land to the outline (UNVERIFIED: a typical flex copper-to-edge)

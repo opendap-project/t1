@@ -40,8 +40,8 @@ class Interior(unittest.TestCase):
             bosses = [i for i in self.f if i.startswith("strip-lock-boss-" + side)]
             slots = [i for i in self.f if i.startswith("strip-lock-slot-" + side)]
             self.assertEqual(len(bosses), len(slots))
-            self.assertTrue(bosses)
-        self.assertEqual(self.f["strip-pin-right-26.6"]["at"], [27.5, 26.6])
+            self.assertEqual(len(bosses), 2)          # one past each end switch: the pair holds it from turning
+        self.assertFalse([i for i in self.f if i.startswith("strip-pin-")])
 
 
 class Caps(unittest.TestCase):
@@ -72,10 +72,10 @@ class Caps(unittest.TestCase):
         self.assertGreaterEqual(self.sk["stop_z_mm"][0] - 2.198, 0.2)
 
     def test_the_caps_sit_on_the_switches(self):
-        self.assertEqual({c["y_mm"] for c in self.sk["caps"] if c["name"] != "volume"}, {36.42, 29.5})
+        self.assertEqual({c["y_mm"] for c in self.sk["caps"] if c["name"] != "volume"}, {33.87, 29.5})
         v = next(c for c in self.sk["caps"] if c["name"] == "volume")
         lo, hi = v["y_mm"] - v["length_mm"] / 2, v["y_mm"] + v["length_mm"] / 2
-        self.assertTrue(lo < 24.2 < v["y_mm"] < 30.3 < hi)
+        self.assertTrue(lo < 21.65 < v["y_mm"] < 27.75 < hi)
 
 
 class Speaker(unittest.TestCase):

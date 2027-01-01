@@ -18,7 +18,7 @@ It then sizes the lock against the load the strips carry, and the slots against 
   - At rest, the dead travel is 0.30 to 0.50 mm for Action and 0.05 to 0.25 mm for the others. Only the cap's free-travel tolerance remains in it: the knob's ±0.2, the switch's placement and the core's tolerances are taken out by the set.
   - Every press ends on the cap's stop with at most the set force on the switch.
 - **Slots.** The set position falls within ±0.45 mm at worst case (RSS ±0.25), so the rib's slots are 2.6 mm long for the M1.6 screw.
-- **The lock is an M1.6 PH0 screw driven from the back into a nut on the strip: two on the left strip, one on the right.** It clamps the rib between its head and the stiffener. The left pair's clamp holds 31.2 N along the press axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 15.6 N against 3.2 N.
+- **The lock is an M1.6 PH0 screw driven from the back into a nut on the strip: two on each strip.** It clamps the rib between its head and the stiffener. The left pair's clamp holds 31.2 N along the press axis against 7.6 N (Action and a volume key on their stops at once); the right pair holds 31.2 N against 3.2 N.
   - A thread-forming screw into a core boss holds as much, but its head sits on the strip under the board and cannot be reached once the board is in ([side-key-link study](../side-key-link/)).
   - The strip's adhesive, a heat stake or a UV tack carry no cited capacity: the slot runs along the press axis, so a stake holds by friction only, and no adhesive product has been chosen.
 

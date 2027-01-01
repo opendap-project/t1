@@ -26,9 +26,9 @@
 4. **Pack specification items** that this decision creates:
    - the pack's mass;
    - its stiffness across the bottom-corner stubs (item 3), recomputed with the contacts' stated force;
-   - its face's bearing at the stubs: 37.1 mm² in all, 1.86 to 4.29 MPa for 40 to 100 g (item 6). No pack-face limit is cited; the pack maker states it.
-5. **Foam specification item:** 0.18 to 0.42 MPa at its least compression (30 %, the thinnest pack) over the 6 mm patches, for 40 to 100 g. No foam product has been read (**UNVERIFIED**).
-   - A smaller patch needs more pressure: 0.30 to 0.70 MPa at 4 mm, and 0.61 to 1.41 MPa at 2 mm.
+   - its face's bearing at the stubs: 31.1 mm² in all, 2.22 to 5.12 MPa for 40 to 100 g (item 6). No pack-face limit is cited; the pack maker states it.
+5. **Foam specification item:** 0.19 to 0.43 MPa at its least compression (30 %, the thinnest pack) over the 6 mm patches, for 40 to 100 g. No foam product has been read (**UNVERIFIED**).
+   - A smaller patch needs more pressure: 0.32 to 0.74 MPa at 4 mm, and 0.67 to 1.53 MPa at 2 mm.
 6. **The stubs grow to spread the bearing.** Each stub widens along y over its clear run, up to 6 mm, and reaches inward over the pack, up to 4 mm past the pocket's edge, while no back part comes within its clearance and outside the side-key strips' bands (ADR 0009). The 2 × 1 mm stub faces of ADR 0008 would have carried 8.6 to 19.9 MPa. The case wall-band check passes with the grown stubs.
    - A larger patch moves load away from the stubs and bends the pack again.
 

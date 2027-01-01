@@ -27,8 +27,8 @@ The plate: 59.90 x 92.40 mm, corner radius 3.70, z -12.10 to -10.60, inset in th
 | cover-detect pill compression, high scale | 0.20 to 0.60 | 0.15 to 0.65 | pass | datum A to the seats and the post's length +-0.05 each, the pill +-0.10 |
 | cover-detect pill over both pads | pill 26.55..28.75 x -18.55..-12.95 | both 2.0 mm pads inside | pass | TP5801 (27.65, -14.00), TP5802 (27.65, -17.50) |
 | cover-detect post: nearest thing in plane | 0.700 | >= 0.200 | pass | pack (pocket edge x 25.65, CB-04) |
-| preload patches inside the pocket | 4 patches, 383 mm2 | inside x -25.65..25.65, y -28.55..38.55 | pass | CB-04 pocket; over the stops (case ADR 0010) |
-| preload the hooks hold | 273 N (9 hooks x 30.4 N) | above the patches' force | pass | the patches' force at 0.5 mm compression stays below 713 kPa over 383 mm2; the floor-retention study checks the net push for the shock against it (case ADR 0010) |
+| preload patches inside the pocket | 4 patches, 368 mm2 | inside x -25.65..25.65, y -28.55..38.55 | pass | CB-04 pocket; over the stops (case ADR 0010) |
+| preload the hooks hold | 273 N (9 hooks x 30.4 N) | above the patches' force | pass | the patches' force at 0.5 mm compression stays below 742 kPa over 368 mm2; the floor-retention study checks the net push for the shock against it (case ADR 0010) |
 
 ## Design for manufacturing
 

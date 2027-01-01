@@ -164,9 +164,9 @@ source = "case ADR 0009 item 3; case/core/core.toml [openings] dfm, side button"
 [[part]]
 id = "side-key-lock-screw"
 name = "Side-key strip lock screw"
-qty = 3
+qty = 4
 kind = "bought"
-spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on the left strip, one on the right"
+spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on each strip, one past each end switch"
 status = "provisional"
 source = "case ADR 0009 item 6; case/studies/side-buttons, side-key-link"
 

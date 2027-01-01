@@ -15,7 +15,7 @@
 
 The four side buttons' switches leave the main board for two flex strips, one per side edge, each located by the case wall and set at assembly:
 
-- **Left strip:** Action (EVQP7A01P, 2.2 N), Vol+ and Vol− (EVQP7J01P, 1.6 N), at y 36.42, 30.3 and 24.2.
+- **Left strip:** Action (EVQP7A01P, 2.2 N), Vol+ and Vol− (EVQP7J01P, 1.6 N), at y 33.87, 27.75 and 21.65.
 - **Right strip:** Main (EVQP7J01P) at y 29.5.
 - **Tail:** each strip's tail mates a Hirose **FH35C-9S-0.3SHW** on the board's back. It is the family of the board's faceplate connector J5301, so one FPC rule set serves both: 0.3 mm pitch, 0.9 mm high, 9 contacts, 0.2 A, −55 to 85 °C (FH35C catalogue pp. 1–2).
   - The board loses the four switch lands and gains two connectors.
@@ -71,7 +71,7 @@ The faceplate flex's stack-up: the prototype fab's standard two-layer FPC, 0.156
 | Strip: under every switch and the locks | Stainless steel 0.3 mm (the fab offers 0.1 to 0.5 mm, libs `pcbway-flex` [P13]), on the strip's back (rib) face; the lock nuts sit on flex pads over it | The strip is clamped to its rib by screws from the back and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
 | Tail: mating area | PI 50 µm | FFX-25 |
 
-Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28).
+Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28). The flat tail between the steel's edge, at |x| 26.40 (the EVQ-P7's courtyard), and the PI stiffener therefore takes 1.0 + 2.967 (the S-bend developed, §5) + 1.0 = 4.967 mm, which the run from the steel's edge to the mouth gives with the mouth line at |x| ≤ 21.8 (§7).
 
 ## 5. Bend
 
@@ -81,7 +81,7 @@ The tail rises from the strip's plane to the connector's entry: **1.2 mm** in z,
 
 From the side-buttons study:
 
-- **Locks:** an SMT M1.6 threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the flex and the steel: two on the left strip, at y 27.25 and 33.36, between the switches; one on the right strip, at y 32.4, and a slot at y 26.6 for a locating pin of the core, where the diode D4101 leaves no room for a screw (case wall-band study). A catalogue part is **UNVERIFIED**: none has been read. Alternates: a tapped plate bonded on, or an SMT stud with a nut from the back (case side-buttons study).
+- **Locks:** an SMT M1.6 threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener at each lock, at x ±27.5, over a 1.7 mm clearance hole through the flex and the steel: two on each strip, one past each end switch, so the pair holds the strip against turning. Each nut's land keeps 0.3 mm from the EVQ-P7's lands and stays outside its courtyard, 4.1 mm from the end switch's axis (libs v0.3.43 footprint; case wall-band study). On the right, the lower lock sits below the diode D4101, whose underside clears the strip's flex but not a nut. A catalogue part is **UNVERIFIED**: none has been read. Alternates: a tapped plate bonded on, or an SMT stud with a nut from the back (case side-buttons study).
 - **Slots in the rib:** each 2.6 mm long along the press axis (x) and 1.7 mm wide, for an ISO 7045 M1.6 × 3 PH0 screw driven from the back into the nut; the rib is 1.5 mm deep under each lock (case side-key-link study).
 - **Assembly order:** the tails are mated to the board on the bench; board and strips go into the core together, each strip onto its rib; each strip is set and locked from the back, through the pocket floor's notches, once the board is screwed and before the speaker box and the pack.
 - **Set by force at the stop:**
@@ -98,13 +98,13 @@ From the side-buttons study:
 | Item | Left | Right |
 |---|---|---|
 | Strip outline, x | −29.85 to −25.90 | 25.90 to 29.85 |
-| Strip outline, y | 21.5 to 39.5 | 25.8 to 33.9 |
-| Locks (nut centres) | (−27.5, 27.25), (−27.5, 33.36) | (27.5, 32.4); locating slot at (27.5, 26.6) |
-| Switch body centres | (−28.10, 36.42), (−28.10, 30.3), (−28.10, 24.2), knob toward −x | (28.10, 29.5), knob toward +x |
+| Strip outline, y | 15.75 to 39.77 | 18.8 to 35.4 |
+| Locks (nut centres) | (−27.5, 17.55), (−27.5, 37.97) | (27.5, 20.6), (27.5, 33.6) |
+| Switch body centres | (−28.10, 33.87), (−28.10, 27.75), (−28.10, 21.65), knob toward −x | (28.10, 29.5), knob toward +x |
 | Stiffener face on the rib | z 1.742 | z 1.742 |
-| Connector on the board's back, mouth toward the wall | mouth line at x −23.0 ± 0.5, within the strip's y span | mouth line at x 23.0 ± 0.5, within the strip's y span |
+| Connector on the board's back, mouth toward the wall | mouth line at x −21.2 ± 0.5, within the strip's y span | mouth line at x 21.2 ± 0.5, within the strip's y span |
 
-The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left and right outlines differ in length (18.0 mm and 8.1 mm), so they cannot be swapped. The case's wall-band study checks both outlines against every body under the board; the core's sheet is notched and one ledge shortened for them.
+The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left and right outlines differ in length (24.02 mm and 16.6 mm), so they cannot be swapped. The left switches sit 2.55 mm below the board's first side-button sites, so the upper lock clears the H1 boss and its rib. The case's wall-band study checks both outlines against every body under the board; the core's sheet is notched and one ledge shortened for them.
 
 ## 8. Fab notes
 
@@ -124,8 +124,8 @@ The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left a
 
 | # | Owner | Item |
 |---|---|---|
-| K1 | Board (router) | Remove SW6901 to SW6904 and their lands. Place two FH35C-9S-0.3SHW on the back, mouth toward the wall, mouth line at \|x\| 23.0 ± 0.5 within each strip's y span; the switch nets to contacts per §2; the tail's insertion and actuator access clear of back parts, reached on the bench with the board out of the case. After the DDR commit C |
-| K2 | Case (core rebuild) | The strips' rib faces at z 1.742, the three lock slots with the rib 1.5 mm deep under each, the locating pin, the caps' openings, counterbores and inward stops (side-buttons study), and the ledges cut against the strips instead of the switch reliefs |
+| K1 | Board (router) | Remove SW6901 to SW6904 and their lands. Place two FH35C-9S-0.3SHW on the back, mouth toward the wall, mouth line at \|x\| 21.2 ± 0.5 within each strip's y span (§4: FFX-28 needs \|x\| ≤ 21.8); the tail's y clear of the back parts over its rise (on the right, U1201, C1206 and D4101 span y 22.1 to 31.7); the switch nets to contacts per §2; the tail's insertion and actuator access clear of back parts, reached on the bench with the board out of the case. After the DDR commit C |
+| K2 | Case (core rebuild) | The strips' rib faces at z 1.742, the four lock slots with the rib 1.5 mm deep under each, the caps' openings, counterbores and inward stops (side-buttons study), and the ledges cut against the strips instead of the switch reliefs |
 | K3 | Fab DFM review | As the faceplate flex's F6, for this outline |
 | K4 | Board | The KiCad project of the strips, generated with the faceplate flex's toolchain, once K1 fixes the connector's position |
 

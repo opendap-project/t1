@@ -66,7 +66,7 @@ Stubs of the core, the full height of the board-side gap (1.850 mm), from the si
 | left | -27.50 to -23.75 | -25.625 | x -30.050 to -23.900, y -28.500 to -22.750 | no: a new notch |
 | right | -27.50 to -26.25 | -26.875 | x 24.650 to 30.050, y -28.500 to -25.250 | yes |
 | right | -10.50 to -9.50 | -10.000 | x 23.400 to 30.050, y -11.500 to -8.500 | no: a new notch |
-| right | 35.25 to 37.50 | 36.375 | x 21.650 to 30.050, y 34.250 to 38.500 | no: a new notch |
+| right | 36.75 to 37.50 | 37.125 | x 21.650 to 30.050, y 35.750 to 38.500 | no: a new notch |
 
 The stops' polygon under the pack: (-25.65, -28.50), (25.65, -28.50), (25.65, 38.50), (21.65, 38.50), (-25.65, -22.75).
 A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone (the corner stubs also join their boss ribs).
@@ -98,14 +98,14 @@ Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (
 | 80 | 120.0 | 4918544 | 2.56 | 983709 | 1.50 | 129.0 |
 | 100 | 150.0 | 6148179 | 2.76 | 1229636 | 1.62 | 159.0 |
 
-**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 184445 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 37.1 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
+**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 184445 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 31.1 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
 
 | Pack mass (g, UNVERIFIED) | Net push (N) | Patches' total (N) | Bearing on the stubs (MPa) | Foam, 2 mm (MPa) | Foam, 4 mm (MPa) | Foam, 6 mm (MPa) |
 |---|---|---|---|---|---|---|
-| 40 | 60.0 | 69.0 | 1.86 | 0.612 | 0.303 | 0.180 |
-| 60 | 90.0 | 99.0 | 2.67 | 0.878 | 0.434 | 0.258 |
-| 80 | 120.0 | 129.0 | 3.48 | 1.145 | 0.566 | 0.337 |
-| 100 | 150.0 | 159.0 | 4.29 | 1.411 | 0.697 | 0.415 |
+| 40 | 60.0 | 69.0 | 2.22 | 0.665 | 0.319 | 0.187 |
+| 60 | 90.0 | 99.0 | 3.19 | 0.955 | 0.458 | 0.269 |
+| 80 | 120.0 | 129.0 | 4.15 | 1.244 | 0.597 | 0.350 |
+| 100 | 150.0 | 159.0 | 5.12 | 1.533 | 0.736 | 0.432 |
 
 Every total stays within the hooks' 273 N: pass. Not checked here, UNVERIFIED: a foam that gives that pressure at its least compression (the thinnest pack, below), the pack face's bearing at the stubs, and the pack's bending under its own mass during a shock (the dynamic case).
 

@@ -57,12 +57,12 @@ simultaneous = 2
 screws = 2
 
 [[lock.strip]]
-# One lock: the diode D4101 leaves no room for a second at the strip's lower end (case wall-band study); a locating
-# pin in a slot there keeps the strip from turning.
+# Two locks, one past each end of the switch (case wall-band study): the lower one below the diode D4101, so the pair
+# holds the strip against turning.
 name = "right"
 switches = ["other"]
 simultaneous = 1
-screws = 1
+screws = 2
 
 [[lock_option]]
 key = "psa"

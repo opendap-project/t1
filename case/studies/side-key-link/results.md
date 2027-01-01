@@ -8,8 +8,8 @@ Gap from the strip's pad face to the board's back: 1.550 mm (the contact works a
 
 | Side | Contacts needed | Clear runs next to the strip (y) | Longest | Contacts it holds | Result |
 |---|---|---|---|---|---|
-| left | 4 | 4.25 to 22.25, 38.50 to 39.25 | 18.00 mm | 2 | fail |
-| right | 2 | 25.75 to 27.50, 34.00 to 34.00 | 1.75 mm | 0 | fail |
+| left | 4 | 23.75 to 25.75, 29.75 to 31.75, 35.75 to 36.50 | 2.00 mm | 0 | fail |
+| right | 2 | 25.75 to 27.50, 31.50 to 32.00 | 1.75 mm | 0 | fail |
 
 ## Front connector through a slot
 
@@ -19,9 +19,10 @@ The tail's two turns at the least radius take 2.71 mm of x outside the display f
 
 | Strip | Lock at y | Driver column from the back cover's plane to the rib, through the sheet's notch | Result |
 |---|---|---|---|
-| strip-left | 27.25 | clear | pass |
-| strip-left | 33.36 | clear | pass |
-| strip-right | 32.40 | clear | pass |
+| strip-left | 17.55 | clear | pass |
+| strip-left | 37.97 | clear | pass |
+| strip-right | 20.60 | clear | pass |
+| strip-right | 33.60 | clear | pass |
 
 The screw's head bears at z 0.242 (the rib deepened under the lock); its tip reaches z 3.002 to 3.482 over the length's tolerance, the nut's top is at 3.198, the lock's envelope at 3.498 and the board's back at 3.748; 0.804 mm of thread in the nut at the shortest screw: pass.
 

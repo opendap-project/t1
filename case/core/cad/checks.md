@@ -343,7 +343,7 @@ What `cad/interior.py` writes into `interior.toml` from the floor-retention and 
 
 | Check | Value | Limit | Verdict |
 |---|---|---|---|
-| the sheet's bearing on the ledges, as cut | 0.00, 33.55, 43.90 mm x 0.60: 46.5 mm2, 5.87 MPa at 273 N | <= 20.67 MPa | pass |
+| the sheet's bearing on the ledges, as cut | 0.00, 27.80, 36.90 mm x 0.60: 38.8 mm2, 7.03 MPa at 273 N | <= 20.67 MPa | pass |
 | cap action: its inward stop | face at x ±29.650, 0.40 proud of the wall; travel 0.60 | travel 0.60, the stop proud of the wall | pass |
 | cap volume: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
 | cap main: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
@@ -354,16 +354,16 @@ What `cad/interior.py` writes into `interior.toml` from the floor-retention and 
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 0a2dc9e0ffb0208d; core STEP sha256 e6ad416768937ebf; board STEP sha256 cefb726e2e2fe416.
+Inputs: plan sha256 6f475fe42a168d5f; core STEP sha256 aaf1fc21909de878; board STEP sha256 cefb726e2e2fe416.
 
-The core's STEP (one valid solid, 9135.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 9164.0 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
 | SW6903 | -29.25, 21.90, 1.05, -26.05, 26.50, 3.75 | 9.327 |  | leaving |
 | SW6902 | -29.25, 28.00, 1.05, -26.05, 32.60, 3.75 | 9.327 |  | leaving |
-| SW6904 | -29.25, 34.12, 1.05, -26.05, 38.72, 3.75 | 9.327 |  | leaving |
-| SW6901 | 26.05, 27.20, 1.05, 29.25, 31.80, 3.75 | 9.237 |  | leaving |
+| SW6904 | -29.25, 34.12, 1.05, -26.05, 38.72, 3.75 | 6.801 |  | leaving |
+| SW6901 | 26.05, 27.20, 1.05, 29.25, 31.80, 3.75 | 9.327 |  | leaving |
 | board | -29.55, -45.80, 3.83, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
 
 0 fail, 1 tight over 1763 board items (clearance 0.2 mm); 4 leaving with the board's side-key delta (core.toml [side_keys] leaving).

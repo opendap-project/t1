@@ -55,7 +55,7 @@ pry = { wall = "bottom", at = 25.0, width_mm = 2.0, depth_mm = 0.6 }
 # retains it. Each patch is the stop's part over the pocket grown 6 mm each way, inside the pocket; case/core/cad/
 # interior.py checks these against the floor-retention study's stops.
 [preload]
-patches = [[-25.65, -28.55, -17.9, -16.75], [18.65, -28.55, 25.65, -19.25], [17.4, -17.5, 25.65, -2.5], [15.65, 28.25, 25.65, 38.55]]
+patches = [[-25.65, -28.55, -17.9, -16.75], [18.65, -28.55, 25.65, -19.25], [17.4, -17.5, 25.65, -2.5], [15.65, 29.75, 25.65, 38.55]]
 patches_source = "case ADR 0010 item 6; the stops from case/studies/floor-retention, grown 6 mm ([over_stops] grow_mm)"
 foam_free_mm = 1.0
 foam_compressed_mm = 0.5

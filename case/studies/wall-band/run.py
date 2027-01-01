@@ -210,13 +210,51 @@ def bearing(ctx, res):
             "ok": stress <= ctx["limit"] + 1e-9}
 
 
+def _gap(a, b):
+    """The least distance between two boxes in plan (negative: overlap depth)."""
+    dx, dy = max(a[0] - b[2], b[0] - a[2]), max(a[1] - b[3], b[1] - a[3])
+    return math.hypot(dx, dy) if dx > 0 and dy > 0 else max(dx, dy)
+
+
+def lands(c):
+    """Each strip's holes against the EVQ-P7's lands and courtyard, and against the strip's outline: each lock's hole
+    and its nut's land. One row per hole: its least gap to copper, to a courtyard, to the edge."""
+    s, k = c["strip"], c["land"]
+    (pl, pw), (ax, ay), (cl, cw) = k["pad_mm"], k["pad_at_mm"], k["courtyard_mm"]
+    rows = []
+    for q in s["side"]:
+        sx = q["side"] * s["switch_x_mm"]
+        pads, yards = [], []
+        for y in q["switch_y_mm"]:        # the footprint's x along the strip's y, its y along the press axis
+            for u in (-ax, ax):
+                for v in (-ay, ay):
+                    pads.append((sx + v - pw / 2, y + u - pl / 2, sx + v + pw / 2, y + u + pl / 2))
+            yards.append((sx - cw / 2, y - cl / 2, sx + cw / 2, y + cl / 2))
+        (x0, x1), (y0, y1) = sorted(q["side"] * v for v in q["x_mm"]), q["y_mm"]
+        cx = q["side"] * s["lock_x_mm"]
+        holes = [("lock y %g: hole" % y, (cx - k["lock_hole_mm"] / 2, y - k["lock_hole_mm"] / 2,
+                                          cx + k["lock_hole_mm"] / 2, y + k["lock_hole_mm"] / 2)) for y in q["slot_y_mm"]]
+        holes += [("lock y %g: nut" % y, (cx - k["nut_mm"] / 2, y - k["nut_mm"] / 2, cx + k["nut_mm"] / 2,
+                                          y + k["nut_mm"] / 2)) for y in q["slot_y_mm"]]
+        for name, h in holes:
+            copper = _r(min(_gap(h, p) for p in pads))
+            yard = _r(min(_gap(h, y_) for y_ in yards))
+            edge = _r(min(h[1] - y0, y1 - h[3], h[0] - x0, x1 - h[2]))
+            web = k["copper_to_edge_mm"] if name.endswith("nut") else k["edge_web_mm"]
+            rows.append({"strip": q["name"], "hole": name, "copper": copper, "yard": yard, "edge": edge,
+                         "web": web, "ok": copper >= k["hole_to_copper_mm"] - 1e-9 and yard >= -1e-9 and
+                         edge >= web - 1e-9})
+    return rows
+
+
 def evaluate(c=None):
     c = c or load()
     items, res, ctx = solids(c)
     rows = check(c, items)
     b = bearing(ctx, res)
-    return {"rows": rows, "ok": all(r["ok"] for r in rows) and b["ok"], "n": len(items), "res": res,
-            "bearing": b}
+    ln = lands(c)
+    return {"rows": rows, "ok": all(r["ok"] for r in rows) and b["ok"] and all(q["ok"] for q in ln),
+            "n": len(items), "res": res, "bearing": b, "lands": ln}
 
 
 def report(r):
@@ -240,7 +278,13 @@ def report(r):
             "The sheet's bearing on the trimmed ledges (floor-retention's check): %.3f mm of ledge length lost, %.3f "
             "left; %.2f MPa against %.2f: %s." % (b["lost"], b["length"], b["stress"], b["limit"],
                                                    "pass" if b["ok"] else "fail"), "",
-            "**Wall band: %s.**" % ("pass" if r["ok"] else "fail")]
+            "## The strips' holes against the switches' lands", "",
+            "Each lock's hole and its nut's envelope against the EVQ-P7's lands (hole to copper), its courtyard and "
+            "the strip's outline (the edge web for a hole, copper to edge for the nut), in mm:", "",
+            "| Strip | Hole | To copper | To a courtyard | To the outline | Result |", "|---|---|---|---|---|---|"]
+    out += ["| %s | %s | %.3f | %.3f | %.3f | %s |" % (q["strip"], q["hole"], q["copper"], q["yard"], q["edge"],
+                                                      "pass" if q["ok"] else "**fail**") for q in r["lands"]]
+    out += ["", "**Wall band: %s.**" % ("pass" if r["ok"] else "fail")]
     return "\n".join(out) + "\n"
 
 

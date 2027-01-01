@@ -201,14 +201,14 @@ facts = [{ value = 4, from = "len:case/core/core.toml#openings.dfm.3.refs" },
 [[part]]
 id = "side-key-lock-screw"
 name = "Side-key strip lock screw"
-qty = 3
+qty = 4
 kind = "bought"
-spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on the left strip, one on the right"
+spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on each strip, one past each end switch"
 status = "provisional"
 source = "case ADR 0009 item 6; case/studies/side-buttons, side-key-link"
 facts = [{ value = "An ISO 7045 M1.6 x 3 PH0 screw driven from the back through the rib's slot into an M1.6 nut on the strip, clamping the rib between its head and the stiffener", from = "case/studies/side-buttons/inputs.toml#lock_option.4.name" },
          { value = 2, from = "case/studies/side-buttons/inputs.toml#lock.strip.0.screws" },
-         { value = 1, from = "case/studies/side-buttons/inputs.toml#lock.strip.1.screws" }]
+         { value = 2, from = "case/studies/side-buttons/inputs.toml#lock.strip.1.screws" }]
 
 # ---- The operations that fit the case's parts (low scale). `with` names what another component brings. ----
 

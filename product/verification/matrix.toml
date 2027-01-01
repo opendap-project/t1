@@ -871,3 +871,13 @@ expected = "The T1 shall govern its sustained dissipation so its accessible surf
 status = "planned"
 levels = ["I5"]
 verifies = ["T1-091"]
+
+[[case]]
+id = "t1-092"
+area = "product"
+case = "Each board, flex, case part and faceplate passes its prototype fab gate before its first order: the fab package checked against the target supplier service's published standard capability, or its DFM review, with no step outside that service; provisional values named."
+conditions = ["analysis"]
+expected = "Every T1 design (boards, flexes, case, faceplates) shall be fabricable and assemblable through standard prototype PCB, assembly and case suppliers' services, with no step those services cannot do. Manufacturability in production is weighed on top of this and never replaces it."
+status = "open"
+levels = []
+verifies = ["T1-092"]

@@ -12,8 +12,8 @@ One case per must requirement: the evaluation rows that verify it on hardware (p
 
 | Area | verified | planned | designed | open | Cases |
 |---|---|---|---|---|---|
-| product |  | 26 | 36 | 19 | 81 |
-| **All** | **0** | **26** | **36** | **19** | **81** |
+| product |  | 26 | 36 | 20 | 82 |
+| **All** | **0** | **26** | **36** | **20** | **82** |
 
 ### By level
 
@@ -117,3 +117,4 @@ Of the 0 cases verified:
 | t1-089 |  | — | Nothing covers it yet. | The T1's Wi-Fi and Bluetooth shall beat the typical commercial Digital Audio Player in Bluetooth audio stability and range (on the body, in line of sight and through walls), Wi-Fi throughput at range and radio latency, measured with OpenDAP's radio performance method against a dated benchmark set, and shall get there through engineering (antennas and their placement, receiver path, desense, coexistence, link adaptation and codecs) within each market's certified transmit power (T1-045, T1-075). Thresholds: experience budgets, "Radio". Level Q2 (hard limits), Q3 (warnings), Q4 (ideal). Level Q3. | — | — | open | — |
 | t1-090 |  | — | Nothing covers it yet. | The display of each faceplate shall use the best display technology available that meets the established product requirements (dimensions, T1-030 to T1-033; fluidity, T1-056; power and autonomy, T1-039) without a material change to the product cost. | — | — | open | — |
 | t1-091 |  | simulation, test | Evaluation rows: V5-13 (I5), V5-14 for the hazard analysis (T1-086); thresholds from the device thermal model (board/studies/thermal/device, check device-ts1-budget). | The T1 shall govern its sustained dissipation so its accessible surfaces stay within the IEC 62368-1 TS1 limits (T1-083): charging current first, then the HAT power budget, the headphone stage's output limit last; thresholds and order as data; an active limit, its value and its reason visible. Level Q2. | — | — | planned | I5 |
+| t1-092 |  | analysis | Each board, flex, case part and faceplate passes its prototype fab gate before its first order: the fab package checked against the target supplier service's published standard capability, or its DFM review, with no step outside that service; provisional values named. | Every T1 design (boards, flexes, case, faceplates) shall be fabricable and assemblable through standard prototype PCB, assembly and case suppliers' services, with no step those services cannot do. Manufacturability in production is weighed on top of this and never replaces it. | — | — | open | — |

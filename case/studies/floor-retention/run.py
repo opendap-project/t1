@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CORE_CAD = os.path.join(REPO, "case", "core", "cad")
 RESULTS = os.path.join(HERE, "results.md")
+sys.path.insert(0, HERE)
+import stops  # noqa: E402
 
 
 def load(path=os.path.join(HERE, "inputs.toml")):
@@ -134,7 +136,7 @@ def evaluate(c=None, p=None, facts=None):
         p, facts = core_plan()
     lv, sheet, k = p["pocket_floor_levels"], p["pocket_floor"][0]["box"], c["ledge"]
     hx = wall_x(p)
-    pieces, stops, (z0, z1) = ledges(p, facts, c)
+    pieces, stops_, (z0, z1) = ledges(p, facts, c)
     notches = seat_notches(p, c)
     overlap = _r(k["width_mm"] - (hx - sheet[2]) - c["ledge"]["sheet_position_mm"])
     lengths = bearing(p, pieces, notches, overlap)
@@ -183,7 +185,10 @@ def evaluate(c=None, p=None, facts=None):
     bend = [("net preload on the sheet that closes its %.1f mm to the board's back parts" % g["clearance_mm"],
              "%.2f to %.2f N (span %.1f mm, a %.0f mm strip)" % (close[0], close[1], span, g["strip_mm"]),
              "above %d x the contacts' force (ADR 0006)" % g["excess_contacts"], False)]
-    return {"pieces": pieces, "lengths": lengths, "stops": stops, "notches": notches, "z": (z0, z1),
+    with open(os.path.join(REPO, "case", "core", "core.toml"), "rb") as fh:
+        pocket = tomllib.load(fh)["floor"]["pocket"]
+    rigid = stops.evaluate(p, back_parts(p, facts), c, hx, lv, [q["box"] for q in p["pocket_floor"][1:]], pocket)
+    return {"rigid": rigid, "pieces": pieces, "lengths": lengths, "stops": stops_, "notches": notches, "z": (z0, z1),
             "overlap": overlap, "area": area, "stress": stress, "limit": limit, "checks": checks,
             "verdict": all(ok for *_, ok in checks), "bend": bend, "bend_ok": all(ok for *_, ok in bend)}
 
@@ -221,8 +226,26 @@ def report(r):
             "almost no load in bending.", "", "| Check | Value | Limit | Result |", "|---|---|---|---|"]
     for name, val, lim, ok in r["bend"]:
         out.append("| %s | %s | %s | %s |" % (name, val, lim, "pass" if ok else "fail"))
-    out += ["", "**Stiffness: %s.**" % ("pass" if r["bend_ok"] else "fail: the preload's excess over the "
-                                                 "contacts reaches the board's back parts through the sheet")]
+    out += ["", "**The sheet alone: %s.**" % ("pass" if r["bend_ok"] else "fail: the preload's excess over the "
+                                                     "contacts would reach the board's back parts through it, so "
+                                                     "the pack bottoms on rigid stops instead")]
+    g = r["rigid"]
+    out += ["", "## Rigid stops", "",
+            "Stubs of the core, the full height of the board-side gap (%.3f mm), from the side walls over the "
+            "pocket's edge; their face toward the pack at z %.3f. Each stands at the middle of a run of y where no "
+            "back part comes below its top." % (g["height"], g["face"]), "",
+            "| Side | Clear run of y | Stub at y | Box | In a cut of the sheet already |", "|---|---|---|---|---|"]
+    for s in g["stubs"]:
+        b = s["box"]
+        out.append("| %s | %.2f to %.2f | %.3f | x %.3f to %.3f, y %.3f to %.3f | %s |" % (
+            "left" if s["side"] < 0 else "right", s["run"][0], s["run"][1], s["y"], b[0], b[2], b[1], b[3],
+            "yes" if s["in_cut"] else "no: a new notch"))
+    out += ["", "The stops' polygon under the pack: " + ", ".join("(%.2f, %.2f)" % q for q in g["poly"]) + ".",
+            "A stub bends %.4f mm per newton at its tip as a cantilever from the wall alone (the corner stubs also "
+            "join their boss ribs)." % g["per_n"], "", "| Check | Value | Limit | Result |", "|---|---|---|---|"]
+    for name, val, lim, ok in g["checks"]:
+        out.append("| %s | %s | %s | %s |" % (name, val, lim, "pass" if ok else "fail"))
+    out += ["", "**Rigid stops: %s.**" % ("pass" if g["ok"] else "fail")]
     return "\n".join(out) + "\n"
 
 

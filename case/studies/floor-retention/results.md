@@ -64,4 +64,28 @@ Not a question of how the sheet is held: whatever holds it, a 0.3 mm sheet spann
 |---|---|---|---|
 | net preload on the sheet that closes its 0.2 mm to the board's back parts | 0.07 to 0.11 N (span 58.7 mm, a 9 mm strip) | above 5 x the contacts' force (ADR 0006) | fail |
 
-**Stiffness: fail: the preload's excess over the contacts reaches the board's back parts through the sheet.**
+**The sheet alone: fail: the preload's excess over the contacts would reach the board's back parts through it, so the pack bottoms on rigid stops instead.**
+
+## Rigid stops
+
+Stubs of the core, the full height of the board-side gap (1.850 mm), from the side walls over the pocket's edge; their face toward the pack at z 1.698. Each stands at the middle of a run of y where no back part comes below its top.
+
+| Side | Clear run of y | Stub at y | Box | In a cut of the sheet already |
+|---|---|---|---|---|
+| left | -27.50 to -23.75 | -25.625 | x -30.050 to -24.650, y -26.625 to -24.625 | yes |
+| right | -27.50 to -26.25 | -26.875 | x 24.650 to 30.050, y -27.875 to -25.875 | yes |
+| right | -10.50 to -9.50 | -10.000 | x 24.650 to 30.050, y -11.000 to -9.000 | no: a new notch |
+| right | 33.75 to 37.50 | 35.625 | x 24.650 to 30.050, y 34.625 to 36.625 | no: a new notch |
+
+The stops' polygon under the pack: (-25.65, -26.62), (24.65, -27.88), (25.65, -27.88), (25.65, 36.62), (24.65, 36.62), (-25.65, -24.62).
+A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone (the corner stubs also join their boss ribs).
+
+| Check | Value | Limit | Result |
+|---|---|---|---|
+| the net preload inside the stops' polygon | 3.97 mm inside | >= 3.0 | pass |
+| contact working height, power pads | 2.000 to 2.500 mm | within 1.6 to 2.8 | pass |
+| contact working height, signal pads | 2.200 to 2.700 mm | within 1.6 to 2.8 | pass |
+| the pack's face on the stops, in its own layer | z 1.698 | <= z 1.700 (the battery layer's front face) | pass |
+| the foam's room to swell, at the thickest pack | 0.298 mm (compressed to 0.498 of 1.0) | > 0 (UNVERIFIED solid height) | pass |
+
+**Rigid stops: pass.**

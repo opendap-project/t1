@@ -58,3 +58,54 @@ thickness_mm = 0.3
 strip_mm = 9.0
 clearance_mm = 0.2
 excess_contacts = 5
+
+[stops]
+# The preload's path (case ADR 0007 as amended): the pack bottoms on rigid stops, never on the sheet. Each stop is a
+# stub of the core standing the full height of the board-side gap, from a side wall (or the boss rib beside it)
+# inward over the pocket's edge, its face toward the pack proud of the sheet's pack face. A stub stands only where
+# no back part, grown by the clearance, comes below its top: it is not a cantilever in z (a thin arm in the gap
+# bends by millimetres under a newton) but a wall-fused block as tall as the gap allows. The pack is taken as rigid
+# between the stops (UNVERIFIED: a pack specification item).
+width_mm = 2.0                # in y
+overlap_mm = 1.0              # past the pocket's edge (CB-04 x +-25.65) over the pack
+pocket_source = "core.toml [floor] pocket (CB-04)"
+part_clearance_mm = 0.2       # to any back part in plan and in z, as the ledges
+board_clearance_mm = 0.2      # the stub's top to the board's back face
+proud_mm = 0.05               # the face toward the pack past the sheet's pack face, so the pack never bears on
+                              # the sheet; the pack's face stays in its own layer (z <= 1.7)
+search_step_mm = 0.25
+# The net push of the preload patch less the contacts acts at the patch's centre (ADR 0006: x -5.0 to 22.0, y -28.0
+# to -19.0); the contacts' own centroid (J701 to J706) is within 0.6 mm of it. It must stay inside the stops'
+# polygon by this much: the patch's placement and the foam's spread (design choice).
+load_at = [8.5, -23.5]
+load_source = "case ADR 0006 item 1, the patch's centre"
+margin_mm = 3.0
+# The stubs at y beyond the contact window bend as cantilevers in z from the wall: the PC modulus for their
+# stiffness per newton.
+e_pc_mpa = 2300
+e_pc_source = "UNVERIFIED: typical PC flexural modulus"
+
+[springs]
+# The contacts' compression chain once the pack bottoms on the stops: board's back face to the pack's pads.
+working_mm = [1.6, 2.8]
+working_source = "board ADR 0020: KYOCERA AVX 70-9258-001-120-006 works at 1.6 to 2.8 mm (data sheet TDS-BTB-0026 Rev 1: deflected height 1.60 to 2.80 mm)"
+recess_mm = { power = 0.2, signal = 0.4 }
+recess_source = "board ADR 0020 item 5"
+board_thickness_mm = [0.952, 1.152]
+board_thickness_source = "board export facts thickness_range (stack-up v4)"
+# Tolerances not yet given by any document, each UNVERIFIED: the stop's face (moulded or machined PC), the pads'
+# recess (the pack's terminal board) and the pack face's flatness over the contact row.
+stop_tol_mm = 0.05
+recess_tol_mm = 0.05
+flatness_mm = 0.05
+
+[foam]
+# ADR 0006: 1.0 mm free, 0.5 mm compressed at the pack's largest thickness (11.8 mm); the back cover's inner face is
+# the battery layer's back face. The foam's fully compressed height is not stated (UNVERIFIED): a fraction of its
+# free height, taken as typical of a PU foam.
+free_mm = 1.0
+pack_max_mm = 11.8
+cover_face_z = -10.6
+cover_face_source = "core.toml planes: battery (1.7, -10.6)"
+solid_fraction = 0.2
+solid_source = "UNVERIFIED: typical PU foam at full compression"

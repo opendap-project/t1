@@ -44,6 +44,34 @@ class Study(unittest.TestCase):
         self.assertTrue(self.r["verdict"])
         self.assertFalse(self.r["bend_ok"])
 
+    def test_no_stub_within_the_clearance_of_a_back_part(self):
+        s = self.c["stops"]
+        top = self.p["board"]["back"] - s["board_clearance_mm"]
+        cl = s["part_clearance_mm"]
+        for st in self.r["rigid"]["stubs"]:
+            x0, y0, x1, y1 = st["box"]
+            for q in run.back_parts(self.p, self.facts):
+                b = q["box"]
+                if q["bottom"] < top + cl:
+                    self.assertFalse(b[0] - cl < x1 and x0 < b[2] + cl and b[1] - cl < y1 and y0 < b[3] + cl,
+                                     (st, q["ref"]))
+
+    def test_a_stop_each_side_and_the_load_inside(self):
+        g = self.r["rigid"]
+        self.assertEqual({st["side"] for st in g["stubs"]}, {-1, 1})
+        self.assertGreaterEqual(g["margin"], self.c["stops"]["margin_mm"])
+
+    def test_margin_is_negative_outside_the_polygon(self):
+        sq = [(0, 0), (10, 0), (10, 10), (0, 10)]
+        self.assertAlmostEqual(run.stops.margin(sq, (5, 5)), 5)
+        self.assertLess(run.stops.margin(sq, (12, 5)), 0)
+
+    def test_the_contacts_stay_in_their_working_range(self):
+        w = self.c["springs"]["working_mm"]
+        for lo, hi in self.r["rigid"]["heights"].values():
+            self.assertGreaterEqual(lo, w[0])
+            self.assertLessEqual(hi, w[1])
+
     def test_results_current(self):
         with open(run.RESULTS, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), run.report(self.r))

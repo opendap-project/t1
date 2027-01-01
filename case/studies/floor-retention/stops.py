@@ -1,0 +1,143 @@
+# SPDX-FileCopyrightText: 2027 The OpenDAP Project
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The preload's rigid stops (README): the stubs the back parts leave room for, the polygon they make under the
+pack, the contacts' compression chain and the foam's room once the pack bottoms on them."""
+import math
+
+
+def _r(v):
+    return round(v + 0.0, 3)
+
+
+def _blocker(parts, box, top, cl):
+    x0, y0, x1, y1 = box
+    for q in parts:
+        b = q["box"]
+        if q["bottom"] < top + cl and b[0] - cl < x1 and x0 < b[2] + cl and b[1] - cl < y1 and y0 < b[3] + cl:
+            return q["ref"]
+    return None
+
+
+def stubs(p, parts, c, wall, pocket):
+    """One stub per run of clear y on each side: [{'side', 'y', 'box', 'run'}], and the runs."""
+    s = c["stops"]
+    top = p["board"]["back"] - s["board_clearance_mm"]
+    reach = pocket[2] - s["overlap_mm"]
+    w, step = s["width_mm"], s["search_step_mm"]
+    out, runs = [], []
+    for side in (-1, 1):
+        cur = None
+        n0, n1 = math.ceil((pocket[1] + w / 2) / step), math.floor((pocket[3] - w / 2) / step)
+        for j in range(n0, n1 + 2):
+            y = j * step
+            box = (-wall, y - w / 2, -reach, y + w / 2) if side < 0 else (reach, y - w / 2, wall, y + w / 2)
+            free = j <= n1 and _blocker(parts, box, top, s["part_clearance_mm"]) is None
+            if free:
+                cur = [y, y] if cur is None else [cur[0], y]
+            elif cur is not None:
+                runs.append((side, cur[0], cur[1]))
+                y_mid = _r((cur[0] + cur[1]) / 2)
+                out.append({"side": side, "y": y_mid, "run": (cur[0], cur[1]),
+                            "box": tuple(_r(v) for v in ((-wall, y_mid - w / 2, -reach, y_mid + w / 2) if side < 0
+                                                         else (reach, y_mid - w / 2, wall, y_mid + w / 2)))})
+                cur = None
+    return out, runs
+
+
+def hull(pts):
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for q in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(pts):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
+            hi.pop()
+        hi.append(q)
+    return lo[:-1] + hi[:-1]
+
+
+def margin(poly, q):
+    """The point's least distance inside the convex polygon (negative outside)."""
+    if len(poly) < 3:
+        return -math.inf
+    m = math.inf
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        m = min(m, ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / L)
+    return m
+
+
+def contact_points(st, pocket):
+    """Where the pack meets each stub: the stub's part over the pocket, its inner corners."""
+    pts = []
+    for s in st:
+        x0, y0, x1, y1 = s["box"]
+        xin = max(x0, pocket[0]) if s["side"] < 0 else min(x1, pocket[2])
+        xe = x1 if s["side"] < 0 else x0
+        pts += [(xin, y0), (xin, y1), (xe, y0), (xe, y1)]
+    return pts
+
+
+def chain(p, c, lv):
+    """The contacts' working height range per pad kind, with the pack on the stops."""
+    s, g = c["springs"], c["stops"]
+    face = lv["sheet_bot"] - g["proud_mm"]
+    front = p["board"]["front"]
+    tol = s["stop_tol_mm"] + s["recess_tol_mm"] + s["flatness_mm"]
+    out = {}
+    for kind, rec in s["recess_mm"].items():
+        lo = front - s["board_thickness_mm"][1] - (face - rec) - tol
+        hi = front - s["board_thickness_mm"][0] - (face - rec) + tol
+        out[kind] = (_r(lo), _r(hi))
+    return face, out
+
+
+def foam(c, face):
+    f = c["foam"]
+    gap = _r(face - f["pack_max_mm"] - f["cover_face_z"])
+    solid = f["free_mm"] * f["solid_fraction"]
+    return gap, _r(gap - solid)
+
+
+def stiffness(st, c, wall, pocket, p, lv):
+    """mm per newton at each stub's tip, as a cantilever in z from the wall (its full height, its width)."""
+    g = c["stops"]
+    h = p["board"]["back"] - g["board_clearance_mm"] - (lv["sheet_bot"] - g["proud_mm"])
+    inertia = g["width_mm"] * h ** 3 / 12
+    length = wall - (pocket[2] - g["overlap_mm"])
+    return _r(h), _r(length ** 3 / (3 * g["e_pc_mpa"] * inertia))
+
+
+def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):
+    st, runs = stubs(p, parts, c, wall, pocket)
+    poly = hull(contact_points(st, pocket))
+    m = _r(margin(poly, tuple(c["stops"]["load_at"])))
+    face, heights = chain(p, c, lv)
+    gap, room = foam(c, face)
+    h, per_n = stiffness(st, c, wall, pocket, p, lv)
+
+    def inside(s):
+        return any(b[0] <= s["box"][0] and s["box"][2] <= b[2] and b[1] <= s["box"][1] and s["box"][3] <= b[3]
+                   for b in sheet_cuts)
+    for s in st:
+        s["in_cut"] = inside(s)
+    w = c["springs"]["working_mm"]
+    checks = [
+        ("the net preload inside the stops' polygon", "%.2f mm inside" % m, ">= %.1f" % c["stops"]["margin_mm"],
+         m >= c["stops"]["margin_mm"] - 1e-9),
+    ] + [("contact working height, %s pads" % k, "%.3f to %.3f mm" % v, "within %.1f to %.1f" % tuple(w),
+          w[0] - 1e-9 <= v[0] and v[1] <= w[1] + 1e-9) for k, v in heights.items()] + [
+        ("the pack's face on the stops, in its own layer", "z %.3f" % face, "<= z %.3f (the battery layer's "
+         "front face)" % lv["layer_bot"], face <= lv["layer_bot"] + 1e-9),
+        ("the foam's room to swell, at the thickest pack", "%.3f mm (compressed to %.3f of %.1f)" % (
+            room, gap, c["foam"]["free_mm"]), "> 0 (UNVERIFIED solid height)", room > 0),
+    ]
+    return {"stubs": st, "runs": runs, "poly": poly, "margin": m, "face": face, "heights": heights, "foam": (gap, room),
+            "height": h, "per_n": per_n, "checks": checks, "ok": all(ok for *_, ok in checks)}

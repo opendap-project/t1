@@ -1,8 +1,9 @@
-# ADR 0003: The frame is glass-filled polycarbonate
+# ADR 0003: The frame is glass-filled polycarbonate, the anchors thread into captive nuts
 
 - **Status:** Accepted
 - **Date:** 2026-12-31
-- **Basis:** t1 [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) (`interfaces/faceplate/interface.toml`, `[mechanical]` anchors: four M2 screws from the back into standoffs from z 4.8 to the seat at z 6.1); the flex-anchors matrix's option C at a standoff OD of 3.8 mm; board [ADR 0018](../../../../board/docs/adr/0018-antennas-and-certification-route.md) (the antenna on the top wall, its top band non-metallic); case [ADR 0004](../../../../case/docs/adr/0004-the-speaker-box-closed-by-its-module-board.md) and [ADR 0005](../../../../case/docs/adr/0005-the-back-cover-snaps-into-recesses-in-the-core-walls.md) (the body's parts in polycarbonate); the t1 product requirement that faceplates are not swapped regularly; T1-055 (repair with common tools); ISO 724, ISO 898-1, ISO 2306 and ISO 3506-1 (the M2 thread, its stress area, its tap drill, A2-70); the matrix [`hardware/studies/frame-material`](../../hardware/studies/frame-material/results.md).
+- **Notes:** (2026-12-31) Amended the same day, before it landed: the joint first decided, an M2 thread tapped in the frame, strips at about 0.11 N m, below what a repairer's screwdriver applies (T1-055). Items 3 to 5 now put the thread in a captive nut.
+- **Basis:** t1 [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) (`interfaces/faceplate/interface.toml`, `[mechanical]` anchors: four M2 screws from the back into standoffs from z 4.8 to the seat at z 6.1); the flex-anchors matrix's option C at a standoff OD of 3.8 mm; board [ADR 0018](../../../../board/docs/adr/0018-antennas-and-certification-route.md) (the antenna on the top wall, its top band non-metallic); case [ADR 0004](../../../../case/docs/adr/0004-the-speaker-box-closed-by-its-module-board.md) and [ADR 0005](../../../../case/docs/adr/0005-the-back-cover-snaps-into-recesses-in-the-core-walls.md) (the body's parts in polycarbonate); the t1 product requirement that faceplates are not swapped regularly; T1-055 (repair with common tools); ISO 724, ISO 898-1, ISO 2306, ISO 273, ISO 3506-1 and ISO 3506-2 (the M2 thread, its stress area, its tap drill, its clearance hole, A2-70 screws and thin nuts of class 035); DIN 562 (the thin square nut); the matrix [`hardware/studies/frame-material`](../../hardware/studies/frame-material/results.md).
 
 ## Context
 
@@ -27,31 +28,33 @@
    | PA66-GF30 | fail | It gives the strongest plastic thread, but it is another resin family: its colour and texture do not match the PC body, and humidity moves its dimensions and the display frame's flatness. |
    | Aluminium (machined or die cast) | fail | It gives a reusable metal thread, but the frame reaches the top band, which board ADR 0018 keeps non-metallic for the antenna. |
 
-3. **The thread.** A tapped M2 × 0.4 thread:
-   - it is cut in a 1.6 mm bore, machined for the prototype and cored then tapped after moulding for production;
-   - its wall is at least 1.0 mm (1.1 mm at OD 3.8);
-   - it engages at least 2.0 mm: the standoff's 1.3 mm plus 0.7 mm in the frame;
-   - the frame therefore reaches at least 2.0 mm above the seat at each anchor: 0.7 mm of engagement, 1.0 mm of the blind tap's run-out and 0.3 mm of skin to the display.
-4. **Torque-limited.** PC-GF10 would need about 6.6 mm of engagement to carry the screw's proof load (A2-70, 931 N), against the 2.0 mm the anchors have. So the joint is specified by its assembly torque:
-   - at most **0.057 N m**, the modelled strip torque over 2 (**UNVERIFIED**: yield, nut factor and the thread's shear area are typical or simplified, the tool's inputs);
-   - the clamp at that torque is about 140 N per screw.
-5. **Re-use.** The thread is meant for repair and the occasional faceplate change, 10 cycles, not for regular swaps.
+3. **The anchors thread into captive nuts.** The M2 machine screw passes the standoff and threads into a thin square nut, DIN 562 M2 (s 4.0 mm, m 1.2 mm), stainless A2. The nut sits in a square pocket of the frame above the standoff:
+   - the standoff takes a 2.2 mm clearance bore (ISO 273 fine, as the board's hole). Its wall is 0.8 mm, and the clamp's compression in it is about 13 MPa;
+   - the frame reaches 1.5 mm above the seat at each anchor: the nut's 1.2 mm and 0.3 mm of skin to the display;
+   - the pocket stops the nut turning and holds it when the screw is out; the display closes it.
+4. **Why the nut** (the tool's joint matrix; the clamp 100 N per anchor, so the specified torque 0.040 N m; a repairer's precision screwdriver taken at 0.25 N m on an M2 screw, **UNVERIFIED**):
+
+   | Option | Fails first, at | Margin over the specified torque | A repairer's screwdriver | Verdict |
+   |---|---|---|---|---|
+   | Captive DIN 562 nut | the nut, 0.29 N m (ISO 3506-2 class 035 proof load; the screw itself at 0.37 N m) | 7.2 × | survives | **chosen** |
+   | Tapped M2 in the frame, 2.0 mm | the frame's thread, 0.11 N m | 2.8 × | strips | fail |
+   | Thread-forming screw for thermoplastics, 30° flank, 2.0 mm | the frame's thread, 0.18 N m | 4.5 × | strips | fail; also a proprietary thread, not the interface's M2 |
+   | Tapped M2, the frame deepened to 5 mm | the frame's thread, 0.28 N m | 7.1 × | survives | fail: the frame under the display grows 3 mm |
+   | Press-in insert for plastics | — | — | — | fail: no wall round an insert in a 3.8 mm boss |
+
+   A stripped or lost nut is a standard part, and so is the screw: the faceplate itself is never the part that fails.
+5. **Assembly torque 0.04–0.09 N m.** The lower end gives the 100 N clamp, the upper end stays under a third of the nut's strength. The thread is metal, so it takes repair and the occasional faceplate change, 10 cycles and more.
+6. **The nut near the antenna.** The nut sits at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045), so the top anchors carry no metal beyond what they already have (board ADR 0018).
 
 | DFM | Low scale (prototype) | High scale (production) |
 |---|---|---|
 | Frame | Machined from PC-GF stock (carbide tools); printed in PC for fit trials | Moulded; the gate sets the fibre's orientation; warp checked on the first shots |
-| Anchors | Drilled 1.6 mm and tapped M2 | Cored 1.6 mm, tapped after moulding |
-| Assembly | A torque driver set to the specified torque | The same, on the line |
+| Anchors | A machined square pocket; the nut dropped in before the display | A moulded pocket; the nut placed by hand or a feeder before the display; no tapping |
+| Assembly | A torque driver at 0.04–0.09 N m | The same, on the line |
 
 ## Consequences
 
-- **Prototype measurements** replace the matrix's assumptions:
-  - the strip torque at 2.0 mm engagement;
-  - the preload's relaxation over time;
-  - 10 re-use cycles at the specified torque;
-  - the finish of the rim against the design system.
-
-  If the strip torque is too low for a repairer's small screwdriver, there are two fixes: a deeper frame (more engagement) or a coarser-pitch thread-forming screw for plastics. Either one changes the interface's screw and is a new decision.
-- **The data sheet.** The grade is chosen when its maker's data sheet can be read. Its values then replace the matrix's typical ones. The torque is set again with them.
-- **The faceplate interface.** The anchors' standoff OD goes to 3.8 mm, with H3 at (−26.05, −27.0). That lands with the board's hole move (flex-anchors option C), not in this change.
+- **Prototype measurements** replace the joint matrix's assumptions: the torque a repairer applies, the nut's strip torque in its pocket, and 10 re-use cycles. They also check the rim's finish against the design system.
+- **The data sheet.** The grade is chosen when its maker's data sheet can be read. Its values then replace the matrix's typical ones. With the nut carrying the thread, they no longer set the joint's torque.
+- **The faceplate interface.** The anchors' standoff OD goes to 3.8 mm, with H3 at (−26.05, −27.0), and the interface records the joint: an M2 machine screw from the back into a nut the faceplate carries, at 0.04–0.09 N m. Both land with the board's hole move (flex-anchors option C), not in this change. The screw's length follows from the stack; it is interface data too.
 - **Other faceplates** choose their own frame. This ADR fixes only the touch faceplate's. The interface still requires the four standoffs at the anchor centres.

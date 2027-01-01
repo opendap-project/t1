@@ -128,3 +128,89 @@ finish = "anodised; a different material from the PC core"
 finish_ok = "marginal"
 dfm_low = "machined"
 dfm_high = "die cast and machined, or machined; anodised"
+
+# ---- The screw joint at the anchors (faceplate ADR 0003, amended) ----
+[joint]
+# Design choices, not values from a standard or a data sheet:
+# - the clamp each anchor needs: 100 N (400 N over the four) holds the faceplate to the body;
+# - the torque a repairer applies to an M2 screw with a precision screwdriver: 0.25 N m (UNVERIFIED);
+# - the joint passes when its weakest element survives the hand torque, when it carries at least 3 x the specified
+#   torque (the torque that gives the clamp), and when it survives 10 re-uses.
+clamp_n = 100
+stack_allowance_mm = 2.0   # the frame depth above the seat ADR 0003 allots; more adds to the faceplate's thickness
+hand_torque_nm = 0.25
+margin_target = 3.0
+frame_material = "pc-gf10"
+
+[[option]]
+key = "nut"
+name = "M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff"
+thread = "metal"
+nut_proof_stress_mpa = 350   # ISO 3506-2, thin nuts (0.5 d <= m < 0.8 d), property class 035: the nut's proof load
+nut_source = "DIN 562 (M2: s 4.0, m 1.2 mm); ISO 3506-2 class 035"
+antenna = "a 4 mm nut at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045): no metal beyond what the anchor already has"
+engagement_mm = 1.2
+frame_depth_mm = 1.5      # the nut's 1.2 mm and a 0.3 mm skin to the display; the standoff takes the clearance bore
+standoff_bore_mm = 2.2    # ISO 273 fine clearance for M2, as the board hole (CB-09); compression at the clamp about 13 MPa
+reuse = "metal thread: 10 re-uses and more"
+reuse_ok = "pass"
+dfm_low = "a standard nut dropped into a machined pocket before the display goes on"
+dfm_high = "a moulded pocket; the nut placed by hand or a feeder before the display; no secondary tapping"
+sourcing = "DIN 562 M2 stainless: a standard part from many makers"
+sourcing_ok = "pass"
+
+[[option]]
+key = "forming"
+name = "Thread-forming screw for thermoplastics (30 degree flank, 2.0 mm nominal; a generic form several makers make) into a cored hole"
+thread = "plastic"
+shear_area_factor = 0.8   # the 30 degree flank's deeper profile shears a wider band than a machine thread (UNVERIFIED)
+engagement_mm = 2.0
+frame_depth_mm = 2.3      # engagement beyond the standoff 0.7, the screw's tip 1.3, skin 0.3
+reuse = "each re-insertion can cut a new thread into the plastic; few re-uses (UNVERIFIED)"
+reuse_ok = "marginal"
+dfm_low = "cored or drilled hole; no tapping"
+dfm_high = "cored hole; no secondary operation"
+sourcing = "several makers, but a proprietary thread form, not metric: the screw changes from the interface's M2"
+sourcing_ok = "marginal"
+
+[[option]]
+key = "deep"
+name = "Tapped M2 with a deeper frame at the anchors (5 mm engagement, within the display's stack)"
+thread = "plastic"
+shear_area_factor = 0.5
+engagement_mm = 5.0
+frame_depth_mm = 5.0      # 3.7 mm beyond the standoff, 1.0 run-out, 0.3 skin: the frame under the display grows
+reuse = "a tapped plastic thread: wears with each re-use (UNVERIFIED)"
+reuse_ok = "marginal"
+dfm_low = "drilled and tapped"
+dfm_high = "cored, tapped after moulding"
+sourcing = "no extra part"
+sourcing_ok = "pass"
+
+[[option]]
+key = "tapped"
+name = "Tapped M2, 2.0 mm engagement (ADR 0003 as first decided)"
+thread = "plastic"
+shear_area_factor = 0.5
+engagement_mm = 2.0
+frame_depth_mm = 2.0
+reuse = "a tapped plastic thread: wears with each re-use (UNVERIFIED)"
+reuse_ok = "marginal"
+dfm_low = "drilled and tapped"
+dfm_high = "cored, tapped after moulding"
+sourcing = "no extra part"
+sourcing_ok = "pass"
+
+[[option]]
+key = "insert"
+name = "Press-in threaded insert for plastics, M2"
+thread = "insert"
+insert_hole_mm = 3.2      # the smallest M2 press-in insert's hole, UNVERIFIED (no maker's sheet read)
+engagement_mm = 0
+frame_depth_mm = 0
+reuse = "metal thread"
+reuse_ok = "pass"
+dfm_low = "pressed in"
+dfm_high = "pressed or heat-staked in"
+sourcing = "several makers"
+sourcing_ok = "pass"

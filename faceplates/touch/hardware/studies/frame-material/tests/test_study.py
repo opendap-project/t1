@@ -45,6 +45,25 @@ class StudyTest(unittest.TestCase):
     def test_frame_depth(self):
         self.assertAlmostEqual(study.frame_depth(self.c), 0.7 + 1.0 + 0.3)
 
+    def test_the_screw_limit(self):
+        self.assertAlmostEqual(study.screw_limit_torque(self.c), 0.2 * 450 * 2.07 * 2 / 1000)
+
+    def test_joint_verdicts(self):
+        rows = {o["key"]: study.joint(self.c, o) for o in self.c["option"]}
+        self.assertEqual(rows["tapped"]["verdict"], "fail")
+        self.assertFalse(rows["tapped"]["checks"]["hand"])          # a precision screwdriver strips it
+        self.assertFalse(rows["forming"]["checks"]["hand"])
+        self.assertFalse(rows["deep"]["checks"]["stack"])           # the frame under the display grows
+        self.assertFalse(rows["insert"]["checks"]["wall"])          # no wall round an insert in a 3.8 mm boss
+        nut = rows["nut"]
+        self.assertEqual(nut["verdict"], "pass")
+        self.assertEqual(nut["weakest"], "nut")                     # ISO 3506-2 class 035 thin nut, below the screw
+        self.assertGreaterEqual(nut["margin"], 3.0)
+
+    def test_the_chosen_joint(self):
+        _, rows = study.joint_report(self.c)
+        self.assertEqual(rows[0]["key"], "nut")
+
     def test_results_current(self):
         self.assertEqual(study.main(["--check"]), 0)
 

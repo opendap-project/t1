@@ -84,6 +84,75 @@ def rank(rows):
     return sorted(rows, key=lambda r: (order[r["verdict"]], -r["strip_n"]))
 
 
+def screw_limit_torque(c):
+    """N m: the torque at which the screw itself reaches its proof load."""
+    return c["design"]["nut_factor"] * proof_load(c) * c["screw"]["d_mm"] / 1000
+
+
+def joint(c, o):
+    """One screw-joint option against the hand torque, the 3x margin over the specified torque, re-use, the display
+    stack and sourcing. The joint's strength is its weakest element: the frame's thread, the nut, or the screw."""
+    j, d, k = c["joint"], c["design"], c["screw"]["d_mm"]
+    frame = next(m for m in c["material"] if m["key"] == j["frame_material"])
+    spec = d["nut_factor"] * j["clamp_n"] * k / 1000
+    weakest, strength = "screw", screw_limit_torque(c)
+    wall_ok = True
+    if o["thread"] == "plastic":
+        f = d["shear_over_yield"] * frame["yield_mpa"] * math.pi * k * o["engagement_mm"] * o["shear_area_factor"]
+        t = d["nut_factor"] * f * k / 1000
+        if t < strength:
+            weakest, strength = "frame thread", t
+    elif o["thread"] == "metal":
+        t = d["nut_factor"] * o["nut_proof_stress_mpa"] * c["screw"]["stress_area_mm2"] * k / 1000
+        if t < strength:
+            weakest, strength = "nut", t
+    elif o["thread"] == "insert":
+        wall_ok = (c["boss"]["od_mm"] - o["insert_hole_mm"]) / 2 >= d["min_wall_mm"]
+    checks = {
+        "wall": wall_ok,
+        "hand": strength >= j["hand_torque_nm"],
+        "margin": strength / spec >= j["margin_target"],
+        "reuse": o["reuse_ok"] != "fail",
+        "stack": o["frame_depth_mm"] <= j["stack_allowance_mm"],
+        "sourcing": o["sourcing_ok"] != "fail",
+    }
+    fails = [n for n, ok in checks.items() if not ok]
+    marginal = [n for n in ("reuse", "sourcing") if o[n + "_ok"] == "marginal"]
+    verdict = "fail" if fails else ("marginal" if marginal else "pass")
+    return {"key": o["key"], "name": o["name"], "strength_nm": round(strength, 3), "weakest": weakest,
+            "spec_nm": round(spec, 3), "margin": round(strength / spec, 1), "checks": checks, "fails": fails,
+            "marginal": marginal, "verdict": verdict, "o": o}
+
+
+def joint_report(c):
+    j = c["joint"]
+    order = {"pass": 0, "marginal": 1, "fail": 2}
+    rows = sorted((joint(c, o) for o in c["option"]), key=lambda r: (order[r["verdict"]], -r["strength_nm"]))
+    out = ["## The screw joint", "",
+           "The frame is %s. Each anchor needs %d N of clamp, so the specified torque is %.3f N m (T = K F d). A "
+           "repairer's precision screwdriver is taken to apply %.2f N m to an M2 screw (**UNVERIFIED**). A joint "
+           "passes when its weakest element survives that hand torque, when it carries at least %.0f x the specified "
+           "torque, when it takes 10 re-uses, and when the frame above the seat stays within %.1f mm. The screw "
+           "itself reaches its proof load at %.3f N m." % (
+               j["frame_material"].upper(), j["clamp_n"], joint(c, c["option"][0])["spec_nm"], j["hand_torque_nm"],
+               j["margin_target"], j["stack_allowance_mm"], screw_limit_torque(c)), "",
+           "| Option | Fails first | At (N m) | Margin over the specified torque | Hand torque | Re-use | Frame above "
+           "the seat (mm) | Sourcing | Verdict | Why |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        o = r["o"]
+        why = "; ".join(r["fails"] + ["%s marginal" % m for m in r["marginal"]]) or "-"
+        out.append("| %s | %s | %.3f | %.1f x | %s | %s | %.1f | %s | %s | %s |" % (
+            o["name"], r["weakest"] if r["checks"]["wall"] else "- (wall)", r["strength_nm"], r["margin"],
+            "survives" if r["checks"]["hand"] else "strips", o["reuse"], o["frame_depth_mm"], o["sourcing"],
+            r["verdict"], why))
+    out += ["", "| Option | Prototype (low scale) | Production (high scale) |", "|---|---|---|"]
+    for r in rows:
+        out.append("| %s | %s | %s |" % (r["o"]["name"], r["o"]["dfm_low"], r["o"]["dfm_high"]))
+    out += ["", "**Chosen joint:** %s." % rows[0]["name"], ""]
+    return out, rows
+
+
 def report(c):
     rows = rank([evaluate(c, m) for m in c["material"]])
     d, b = c["design"], c["boss"]
@@ -108,16 +177,11 @@ def report(c):
     for r in rows:
         out.append("| %s | %s | %s |" % (r["name"], r["m"]["dfm_low"], r["m"]["dfm_high"]))
     best = rows[0]
-    out += ["", "**Chosen:** %s (%s). Thread: tapped M2 x 0.4 in a %.1f mm cored bore, at most %.3f N m "
-            "(strip torque over %.0f). The frame reaches at least %.1f mm above the seat at each anchor (%.1f mm "
-            "engagement beyond the standoff, %.1f mm tap run-out, %.1f mm skin to the display)." % (
-                best["name"], best["verdict"], b["bore_mm"], best["torque_nm"], d["torque_safety"], frame_depth(c),
-                max(0.0, d["min_engagement_mm"] - b["standoff_engagement_mm"]), d["tap_runout_mm"], d["skin_mm"]),
-            "",
-            "The chosen thread does not match the screw within the room the anchors have (%.1f mm against %.1f mm), so "
-            "the joint is torque-limited: the assembly torque is specified, and the prototype measures the strip "
-            "torque and %d re-use cycles (faceplate ADR 0003)." % (best["matched_mm"], d["min_engagement_mm"],
-                                                                   d["reuse_cycles"]), ""]
+    out += ["", "**Chosen frame:** %s (%s). The columns above rate a thread tapped in the frame itself, the joint "
+            "first decided; none of the PC-family threads reaches the screw's proof load within the anchors' room "
+            "(%.1f mm of engagement against %.1f mm), so the joint below puts the thread in a metal nut." % (
+                best["name"], best["verdict"], best["matched_mm"], d["min_engagement_mm"]), ""]
+    out += joint_report(c)[0]
     return "\n".join(out), rows
 
 

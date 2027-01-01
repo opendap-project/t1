@@ -11,9 +11,9 @@ import export as X  # noqa: E402
 
 
 class Export(unittest.TestCase):
-    def test_small_passives_are_left_out_and_parts_without_a_model_too(self):
+    def test_every_part_with_a_model_is_kept(self):
         parts = [("U301", True), ("R401", True), ("C306", True), ("J201", False), ("MK401", True)]
-        self.assertEqual(X.kept(parts), ["U301", "MK401"])
+        self.assertEqual(X.kept(parts), ["U301", "R401", "C306", "MK401"])
 
     def test_the_record_names_the_board_and_keeps_the_parts_that_show(self):
         rec = json.loads(X.record())
@@ -22,7 +22,7 @@ class Export(unittest.TestCase):
         self.assertEqual(b["board"], "hardware/faceplate-flex/faceplate-flex.kicad_pcb")
         self.assertEqual(len(b["board_sha256"]), 64)
         self.assertIn("J301", b["parts"])
-        self.assertFalse([p for p in b["parts"] if p[0] in "RC" and p[1].isdigit()])
+        self.assertIn("C306", b["parts"])
 
     def test_component_yaml_lists_the_step_and_the_record(self):
         y = X.component_yaml("v9.9.9")

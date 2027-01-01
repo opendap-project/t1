@@ -1,6 +1,5 @@
 {
  "frame": "device x, y (origin KiCad (100, 100) mm); z = 0 at the flex's back face as kicad-cli draws it",
- "light": "left out: references starting with R or C",
  "schema": "opendap.step-record/v1",
  "strips": {
   "left": {

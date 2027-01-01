@@ -5,7 +5,7 @@ What this component publishes for other components and for the product integrati
 | File | What it is |
 |---|---|
 | `component.yaml` | The export's description: name, the t1 release tag it is committed with, no interfaces, and the files |
-| `t1-side-key-left.step`, `t1-side-key-right.step` | Each strip as assembled, flat, as fabricated: the flex and every placed part with a model (the EVQ-P7 switches and the strip nuts, the case's `t1-strip-nut.step`), by kicad-cli (`--subst-models --no-unspecified`). Small passives (references starting with R or C) are left out so the figures stay light; the strips carry none today. The stiffeners are not drawn |
+| `t1-side-key-left.step`, `t1-side-key-right.step` | Each strip as assembled, flat, as fabricated: the flex and every placed part with a model (the EVQ-P7 switches and the strip nuts, the case's `t1-strip-nut.step`), by kicad-cli (`--subst-models --no-unspecified`). Every part is in it, in full; the assembly figures lighten the mesh themselves. The stiffeners are not drawn |
 | `t1-side-keys.step.json` | What the STEPs were taken from: each strip's board file and its sha256, the parts exported, and the sha256 of the models the boards read from this repository (the strip nut) |
 
 ## Frame

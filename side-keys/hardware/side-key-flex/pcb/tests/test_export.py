@@ -11,9 +11,9 @@ import export as X  # noqa: E402
 
 
 class Export(unittest.TestCase):
-    def test_small_passives_are_left_out_and_parts_without_a_model_too(self):
-        parts = [("SW6901", True), ("R1", True), ("C12", True), ("H6901", True), ("J201", False), ("CR1", True)]
-        self.assertEqual(X.kept(parts), ["SW6901", "H6901", "CR1"])
+    def test_every_part_with_a_model_is_kept(self):
+        parts = [("SW6901", True), ("R1", True), ("H6901", True), ("J201", False)]
+        self.assertEqual(X.kept(parts), ["SW6901", "R1", "H6901"])
 
     def test_the_record_names_every_strip_s_board_and_its_parts(self):
         rec = json.loads(X.record())

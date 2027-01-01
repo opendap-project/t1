@@ -5,7 +5,7 @@ What this component publishes for other components and for the product integrati
 | File | What it is |
 |---|---|
 | `component.yaml` | The export's description: name, the t1 release tag it is committed with, the interface the faceplate implements (the faceplate interface, at its `interface.toml` revision) and the files |
-| `t1-touch-faceplate-flex.step` | The faceplate flex as assembled, flat, as fabricated: the flex and every placed part with a model, by kicad-cli (`--subst-models --no-unspecified`). Small passives (references starting with R or C) are left out so the figures stay light. The display, its cover glass and the frame have no STEP yet; the stiffeners are not drawn |
+| `t1-touch-faceplate-flex.step` | The faceplate flex as assembled, flat, as fabricated: the flex and every placed part with a model, by kicad-cli (`--subst-models --no-unspecified`). Every part is in it, in full; the assembly figures lighten the mesh themselves. The display, its cover glass and the frame have no STEP yet; the stiffeners are not drawn |
 | `t1-touch-faceplate.step.json` | What the STEP was taken from: the board file and its sha256, and the parts exported |
 
 ## Frame

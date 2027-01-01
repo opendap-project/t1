@@ -5,13 +5,25 @@
    "board_sha256": "ece83a832569a868a7d0a7e82eb6a9bd4ece7c46e2ecdac1824a627614ab37e0",
    "models_in_repo": {},
    "parts": [
+    "R401",
+    "C306",
+    "C303",
     "U301",
     "D402",
     "J302",
+    "C302",
     "Q401",
+    "R402",
     "U402",
+    "C401",
     "D401",
+    "C404",
     "U401",
+    "C304",
+    "C403",
+    "C301",
+    "C402",
+    "C305",
     "J301",
     "MK401"
    ],
@@ -19,6 +31,5 @@
   }
  },
  "frame": "device x, y (origin KiCad (100, 100) mm); z = 0 at the flex's back face (L2) as kicad-cli draws it; the flex flat, as fabricated",
- "light": "left out: references starting with R or C",
  "schema": "opendap.step-record/v1"
 }

@@ -6,8 +6,7 @@ they were taken from, and component.yaml.
 
 The STEP is kicad-cli's assembled board (--subst-models --no-unspecified), in the device frame's x and y (the strips
 are drawn with page = (100 + x, 100 - y), so the origin is KiCad's (100, 100) mm). It carries every placed part that
-has a model and is not a small passive (LIGHT: references starting with R or C are left out, so the figures stay
-light); the strips have none today. kicad-cli's STEP is not byte-stable from one run to the next, so --check compares
+has a model, in full: the figures lighten the mesh themselves (product/assembly). kicad-cli's STEP is not byte-stable from one run to the next, so --check compares
 the record: each board file's sha256, the parts exported and component.yaml.
 """
 
@@ -31,7 +30,6 @@ COMPONENT = os.path.normpath(os.path.join(ROOT, "..", ".."))
 EXPORT = os.path.join(COMPONENT, "export")
 RECORD = "t1-side-keys.step.json"
 VERSION = "v0.3.0"          # the t1 release tag this export is committed with (set at the release, --version)
-LIGHT = ("R", "C")          # reference prefixes left out of the STEP: small passives
 STAMP = "2027-01-01T00:00:00"
 THREADS = "1"
 
@@ -55,8 +53,8 @@ def refs(text):
 
 
 def kept(parts):
-    """The references the STEP carries: a model, and not a small passive."""
-    return [r for r, model in parts if model and not re.match(r"(%s)\d" % "|".join(LIGHT), r)]
+    """The references the STEP carries: every part with a model."""
+    return [r for r, model in parts if model]
 
 
 def local_models(side, text):
@@ -73,8 +71,7 @@ def local_models(side, text):
 def record():
     """What the export was taken from: per strip, the board file's sha256 and the parts exported."""
     rec = {"schema": "opendap.step-record/v1", "frame": "device x, y (origin KiCad (100, 100) mm); z = 0 at the "
-           "flex's back face as kicad-cli draws it", "light": "left out: references starting with %s"
-           % " or ".join(LIGHT), "strips": {}}
+           "flex's back face as kicad-cli draws it", "strips": {}}
     for side in layout.SIDES:
         with open(board(side), "rb") as fh:
             data = fh.read()

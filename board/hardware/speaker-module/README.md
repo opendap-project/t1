@@ -15,11 +15,13 @@ The board is generated from data. `module.toml` gives every position in the T1 d
 | `speaker-module.craft.toml` | Craft configuration (target Q1) |
 | `fab-notes.toml` | Fab notes and questions. Build the package with `python3 board/hardware/hat-flat-cable/pcb/fab.py --project board/hardware/speaker-module` |
 | `probe.toml`, `consign.toml` | The bare board's flying-probe coverage (`odw pcb probe`: every land) and the consigned lines (the cable's `pcb/fab.py --boards N` adds the consignment list); checked with the stencil at the notes' thickness by the cable's `pcb/tests/test_readiness.py` |
+| `panel.toml`, `speaker-module.facts.json`, `speaker-module-panel.results.md`, `.tabs.json` | The production panel (`odw pcb panel`: 3 x 2 boards between 5 mm rails, two tabs on each short edge, 73.4 x 55.45 mm) and the board facts it reads (`pcb/facts.py`: the outline and each part's courtyard box, from the board file); the package draws the panel with KiKit (`pcb/fab.py` passes `--panel`). `panel.toml` by hand, the rest generated |
 
 Checks:
 
 - ERC: 0 violations.
 - DRC under the composed rules: 0 violations, 0 unconnected, parity clean.
+- Panel (`odw pcb panel`): every tab on a free span and on a rail or the facing board, 40.47 mm of outline at most between tabs (60 mm recommended); the KiKit build writes the panel's Gerbers.
 - `odw craft check`: Q1 reached.
 
 UNVERIFIED:

@@ -398,11 +398,11 @@ repos:
         pass_filenames: false
         files: ^(board/hardware/(hat-flat-cable-fixture/|hat-flat-cable-2xthru/|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/hat-flat-cable-fixture|lib/|main-board/pcb/(netlist|silklands|silkgeom)\.py)|interfaces/hat-mount/|interfaces/hat_mount\.py|interfaces/df40\.py)
       - id: speaker-module-tests
-        name: Speaker module board plan tests (unittest)
+        name: Speaker module board plan, facts and panel tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/speaker-module/pcb/tests -p "test_*.py"
         language: system
         pass_filenames: false
-        files: ^(board/hardware/(speaker-module/|hat-flat-cable-fixture/pcb/(build|kicad_write)\.py|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/speaker-module|lib/footprints/T1_Speaker_Module|lib/symbols/T1_Speaker_Module|main-board/pcb/netlist\.py)|case/core/core\.toml)
+        files: ^(board/component\.toml$|board/hardware/(speaker-module/|hat-flat-cable-fixture/pcb/(build|kicad_write)\.py|hat-flat-cable/pcb/(build|kicad_write)\.py|rules/speaker-module|lib/footprints/T1_Speaker_Module|lib/symbols/T1_Speaker_Module|main-board/pcb/netlist\.py)|case/core/core\.toml)
       - id: speaker-module-schematic-current
         name: Speaker module schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/speaker-module/schematic.toml --check

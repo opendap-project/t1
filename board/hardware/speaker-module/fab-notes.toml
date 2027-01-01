@@ -46,6 +46,11 @@ text = "The bought parts are consigned with the order (the package's consignment
 sources = "consign.toml"
 
 [[note]]
+section = "Assembly"
+text = "Assemble in the panel the package's panel folder holds: 3 x 2 boards between 5 mm rails, 73.4 x 55.45 mm, joined by mouse-bite tabs on the short edges, with three fiducials and four tooling holes on the rails."
+sources = "panel.toml; speaker-module-panel.results.md (odw pcb panel)"
+
+[[note]]
 section = "Test"
 text = "Flying-probe net test of both nets, opens and shorts; probe the pin lands, never the bottom contact lands."
 sources = "product ADR 0008"

@@ -1,0 +1,57 @@
+# The speaker module's production panel: tools' odw pcb panel reads this file and the board facts (pcb/facts.py) and
+# writes speaker-module-panel.results.md (the free edge spans, the tabs, the layout and the checks) and
+# speaker-module-panel.tabs.json; the cable's pcb/fab.py passes it to odw pcb fab (--panel) for this project, which
+# draws the panel with KiKit into the package's panel/.
+#
+# Why a panel: a board under 50 x 100 mm is assembled in a panel with rails, as the main board's panel.toml cites
+# ([P8, P9, P20]); this board is 28.7 x 17.15 mm. The values follow the main board's panel.toml, with the same
+# sources, except the grid, chosen so the panel is over 50 mm both ways; none states a fab limit not cited.
+
+max_mm = [250.0, 250.0]             # as the main board's panel ([JM]; the prototype fab's pages state no maximum)
+
+[panel]
+name = "speaker-module-panel"
+board = "speaker-module.kicad_pcb"
+facts = "speaker-module.facts.json"
+
+[rules]
+min_span_mm = 4.4                   # a span holds one tab (width below)
+mlcc_mm = 5.08                      # PCB-B-03: MLCC courtyard to a broken edge (the board has no capacitor)
+mlcc_source = "PCB-B-03"
+part_mm = 0.4                       # PCB-B-02: copper to the edge at a break tab (the courtyard bounds the copper)
+mlcc_prefixes = ["C"]
+skip_prefixes = ["H"]               # the box's peg holes: unplated, no part body at the edge
+tab_pitch_max_mm = 60.0             # "a set of mouse bites every 50-60 mm" [JM]: a recommendation, so a warning
+tab_pitch_source = "[JM]"
+tab_pitch_level = "warn"
+
+# Tabs on the short edges only: the rails run beside the columns, and between the two columns each tab joins the
+# facing board's short edge; on the long edges a tab of the top or bottom row would join nothing.
+[tabs]
+width_mm = 4.4                      # five 0.6 mm holes 0.35 mm apart (cuts below)
+counts = { left = 2, right = 2 }
+
+[boards]
+rows = 3                            # design choice: six boards, a panel of 73.4 x 55.45 mm
+cols = 2
+space_mm = 2.0                      # the routing gap: "1.6 mm or 2 mm, with a minimum requirement of 1.2 mm" [JM]
+
+[rails]
+sides = "lr"                        # rails beside the columns [P20]
+width_mm = 5.0                      # design choice, UNVERIFIED, as the main board's
+
+[cuts]                              # mouse bites: "5 to 8 holes with a diameter of 0.60 mm", 0.35-0.4 mm edge to edge [JM]
+drill_mm = 0.6
+spacing_mm = 0.95                   # centre to centre: 0.35 mm between hole edges
+offset_mm = 0.25                    # design choice
+
+[fiducials]                         # three on the front rails, as the main board's (PCB-D-02, PCB-M-09; count UNVERIFIED)
+hoffset_mm = 2.5
+voffset_mm = 5.0
+copper_mm = 1.0
+opening_mm = 2.0
+
+[tooling]                           # four corner tooling holes, as the main board's: size and position UNVERIFIED
+hoffset_mm = 2.5
+voffset_mm = 2.5
+diameter_mm = 1.152

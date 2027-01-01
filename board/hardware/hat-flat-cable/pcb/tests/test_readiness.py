@@ -87,6 +87,17 @@ class Readiness(unittest.TestCase):
                 self.assertEqual(cmd[cmd.index("--house") + 1], "/libs/kicad/design-rules/pcbway-assembly.toml")
                 self.assertEqual(cmd[-2:], ["--boards", "5"])
 
+    def test_a_project_with_a_panel_passes_it(self):
+        for p in PROJECTS:
+            with self.subTest(p):
+                cmd = fab.command([], "/tools", os.path.join(HW, p), libs="/libs")
+                panel = os.path.join(HW, p, "panel.toml")
+                if os.path.exists(panel):
+                    self.assertEqual(cmd[cmd.index("--panel") + 1], panel)
+                else:
+                    self.assertNotIn("--panel", cmd)
+        self.assertTrue(os.path.exists(os.path.join(HW, "speaker-module", "panel.toml")))
+
 
 if __name__ == "__main__":
     unittest.main()

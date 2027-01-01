@@ -1,0 +1,13 @@
+# The flex's consigned lines: parts the prototype assembler may not stock, supplied with the order
+# (opendap.consignment/v1, read by tools' odw pcb fab --consign; pcb/fab.py passes it with --boards N). Quantities come
+# from the package's BOM and the assembly house file's published attrition; this file names the lines only.
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "FH12-20S-0.5SH(55)"
+reason = "display and touch connector"
+
+[[line]]
+mpn = "FH12-6S-0.5SH(55)"
+reason = "touch connector"

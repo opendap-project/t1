@@ -4,7 +4,7 @@ The KiCad 10 project of the touch faceplate flex: the 2-layer flex that joins th
 
 - **Schematic:** tools' schematic engine (`odw sch generate schematic.toml`) runs `generator/flex.py`: the tail, contact *n* carrying line *n* of the faceplate interface, the display connectors and the front parts. `--check` fails on any stale output.
 - **Board:** `python3 pcb/build.py` computes the board in plain Python (`pcb/layout.py`, `pcb/escape.py`) from `flex.toml` `[pcb]`, the tail's geometry and the main board's J5301, takes references, symbol paths and net names from the schematic's netlist, writes `faceplate-flex.kicad_pcb` with KiCad's Python (`pcb/kicad_write.py`) and applies the route data `route/route.json`. The same inputs give the same file byte for byte: `--check` fails on a stale board, `--drc` runs KiCad's DRC with the composed rules, `--route` routes again (tools' `odw route`, Freerouting, from `route/profile.toml`), stage by stage in the profile's `[[stage]]` order, each stage keeping what the earlier ones routed. The router runs with three settings it does not take from the profile yet (`build.router_env()`: the hole clearance, the stagnation limit and no fan-out pass) until `odw route` reads them from the board's rules.
-- **Fab package:** `python3 pcb/fab.py` (tools' `odw pcb fab` with the flex outputs: stiffener Gerbers, flex drawing and table); `--check` runs only its checks.
+- **Fab package:** `python3 pcb/fab.py` (tools' `odw pcb fab` with the flex outputs: stiffener Gerbers, flex drawing and table); `--check` runs only its checks; `--boards N` adds the consignment list for N flexes (`consign.toml`).
 
 tools, libs and KiCad are the releases [`../../component.toml`](../../component.toml) pins, as `pcb/env.py` finds them.
 
@@ -21,4 +21,5 @@ tools, libs and KiCad are the releases [`../../component.toml`](../../component.
 | `stackup.toml` | The stack-up (`odw stackup`): spec §3 and the `MIPI_100D` class |
 | `faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru` | The rule sources (pcbway-flex v2, opendap-craft, [`../rules/faceplate-flex.kicad_dru`](../rules/faceplate-flex.kicad_dru)) and the composed rules |
 | `faceplate-flex.craft.toml` | The craft check configuration: `process = "flex"`, thickness and the fab's coverlay figures |
+| `consign.toml` | The lines the flex consigns to the assembler (the two FH12), read by `pcb/fab.py --boards N` with the pinned libs' assembly house file. By hand |
 | `fab-notes.toml` | The fab notes and the questions for the fab; `pcb/build.py` also writes them on the board's `User.Comments` layer |

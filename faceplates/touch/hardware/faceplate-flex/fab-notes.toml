@@ -33,6 +33,21 @@ id = "Q5"
 text = "The FH35C tail's outer fingers sit 0.15 mm from the outline by the connector's geometry, and its odd fingers' traces run 0.105 mm from the even fingers: can you hold these in the mating area (outline +/-0.05 mm)?"
 sources = "FFX-04, FFX-05"
 
+[[question]]
+id = "Q6"
+text = "We plan one 0.08 mm stainless stencil per face, apertures as the paste layers give: at 0.08 mm every aperture's area ratio is 0.82 or more (the lowest, U402's 0.4 mm pitch WCSP), at 0.10 mm U402 sits at 0.66. Is 0.08 mm right for this flex and its stiffened component areas, and how do you hold the flex while printing (carrier or fixture)?"
+sources = "odw pcb stencil; area-ratio floor 0.66 as commonly quoted from IPC-7525 (UNVERIFIED)"
+
+[[question]]
+id = "Q7"
+text = "We propose reflowing the L2 face (only the microphone, MK401) first and the L1 face second, so MK401 alone hangs in the second pass. Its mass is not published; its envelope bound (3.0 x 4.0 x 1.3 mm at copper's density) gives 92.6 mg per mm2 of pad, above the 30 g/in2 rule of thumb, while L1 first would hang the two FH12 (bounds 174 and 310 mg/mm2). Is that your order, and does MK401 need glue or support in the second pass?"
+sources = "odw pcb readiness --model-heights; spec §8"
+
+[[question]]
+id = "Q8"
+text = "How do you deliver this flex for assembly: in your own array with tabs, on a carrier? The outline is not rectangular and carries stiffeners on both faces; please propose the array and where its tabs may break out."
+sources = "spec §8, §9"
+
 [[note]]
 section = "Board"
 text = "Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper, +/-0.03 mm."
@@ -92,3 +107,26 @@ section = "Status"
 text = "PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for production."
 sources = "spec §9, §10 F5"
 confirm = ""
+
+[[note]]
+section = "Assembly"
+text = "Solder paste stencil 0.08 mm on both faces, apertures as the paste layers give."
+sources = "odw pcb stencil"
+confirm = "Q6"
+
+[[note]]
+section = "Assembly"
+text = "Reflow the L2 face (MK401) first and the L1 face second."
+sources = "odw pcb readiness, spec §8"
+confirm = "Q7"
+
+[[note]]
+section = "Assembly"
+text = "Consigned parts: FH12-20S-0.5SH(55) and FH12-6S-0.5SH(55), as the package's consignment list gives with --boards."
+sources = "consign.toml"
+
+[[note]]
+section = "Assembly"
+text = "Delivered in the fab's array for assembly; its layout and tabs are the fab's."
+sources = "spec §8"
+confirm = "Q8"

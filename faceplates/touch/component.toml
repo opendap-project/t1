@@ -3,8 +3,9 @@
 # rule manifests through "${ODAP_LIBS_DIR}/..." sources; tools' electronics wrappers (odw dru, the kicad-erc
 # and kicad-drc hooks, the fab package) set it to the workspace's libs checkout, which must be at this tag.
 # tools is pinned for TestBoard, the base of the rule test board (hardware/rules/test/make_ffx_test_board.py reads
-# ODAP_TOOLS_DIR: tools' consumes.py repo-dir tools . gives this tag's checkout).
+# ODAP_TOOLS_DIR: tools' consumes.py repo-dir tools . gives this tag's checkout). The fab package's consignment list
+# (pcb/fab.py --boards) needs tools' odw pcb fab --consign and libs' pcbway-assembly.toml [consignment].
 
 [consumes]
-libs = "v0.3.41"
-tools = "v0.5.70"
+libs = "v0.3.42"
+tools = "v0.5.78"

@@ -1,0 +1,116 @@
+"""The touch faceplate frame's plan: its features in the CASE-012 frame, from frame.toml and the data it cites (the
+case core's FreeCAD writer builds them, in order: an "add" fuses, a "cut" removes).
+
+    plan(inputs()) -> {"features": [...], "facts": {...}}
+"""
+import os
+import sys
+import tomllib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
+DATA = os.path.join(REPO, "faceplates", "touch", "case", "frame", "frame.toml")
+sys.path.insert(0, os.path.join(REPO, "case", "cad"))
+import sheet  # noqa: E402  (resolve: "file#dotted.key")
+
+R = sheet.resolve
+NORMAL = {"left": (0, -1), "right": (0, 1), "bottom": (1, -1), "top": (1, 1)}   # (axis of the normal, its sign)
+
+
+def inputs():
+    with open(DATA, "rb") as fh:
+        t = tomllib.load(fh)
+    al = R(t["location"]["alignment_from"])
+    z0, seat = R(t["z"]["anchors_from"])
+    return {"t": t, "cavity": R(t["cavity"]["rect_from"]), "cavity_r": R(t["cavity"]["radius_from"]),
+            "board_z": z0, "seat": seat, "display_t": R(t["z"]["display_from"]), "lens_t": R(t["z"]["lens_from"]),
+            "display": (R(t["display"]["size_from"]), R(t["display"]["centre_from"])),
+            "anchors": R(t["anchors"]["at_from"]), "sleeve_od": R(t["anchors"]["sleeve_od_from"]),
+            "ring_r": R(t["anchors"]["ring_r_from"]), "alignment": al,
+            "flex": [R(ref) for ref in t["flex"]["regions_from"]], "pcb": R(t["flex"]["corners_from"]["pcb"]),
+            "flex_stack": sum(x["mm"] for x in R(t["flex"]["stack_from"]) if x["where"] == "beside")}
+
+
+def _box(x0, y0, x1, y1):
+    return [round(min(x0, x1), 4), round(min(y0, y1), 4), round(max(x0, x1), 4), round(max(y0, y1), 4)]
+
+
+def _nt(axis, n0, n1, t0, t1):
+    """A box from its extent along a wall's normal (n) and along the wall (t)."""
+    return _box(t0, n0, t1, n1) if axis == 1 else _box(n0, t0, n1, t1)
+
+
+def lands(i, edge):
+    """Each pad's compliant land: the bump (add) and the cuts that free its beam (the slot behind it, the slit at
+    its free end, the relief under it and the slit above it)."""
+    t, al = i["t"]["location"], i["alignment"]
+    length, thick, slot = al["land_mm"]
+    (pad_l, pad_h), (pz0, pz1) = al["pad_mm"], al["pad_z_mm"]
+    half = [(i["cavity"][2] - i["cavity"][0]) / 2, (i["cavity"][3] - i["cavity"][1]) / 2]
+    reach, slit, out = pad_l / 2 + t["bump_extra_mm"], t["slit_mm"], []
+    for n, (pad, side) in enumerate(zip(al["pads"], t["root_side"]), 1):
+        axis, sgn = NORMAL[pad["wall"]]
+        p = pad["at_mm"][1 - axis]                       # the pad's centre along its wall
+        e, face = edge[axis], half[axis] - pad_h - al["fit_mm"] / 2
+        root, free = p + side * length, p - side * reach
+        tip = free - side * slit                          # the end slit's far side
+
+        def nb(a, b):                                     # a range along the normal, inward a, outward b, signed
+            return sgn * a, sgn * b
+        beam_t = (min(root, tip), max(root, tip))
+        out += [
+            {"id": "land-slot-%d" % n, "kind": "box", "op": "cut", "z": [pz0, pz1],
+             "box": _nt(axis, *nb(e - thick - slot, e - thick), *beam_t)},
+            {"id": "land-end-%d" % n, "kind": "box", "op": "cut", "z": [pz0, pz1],
+             "box": _nt(axis, *nb(e - thick - slot, e + 0.5), free, tip)},
+            {"id": "land-relief-%d" % n, "kind": "box", "op": "cut", "z": [i["seat"] - 0.01, pz0],
+             "box": _nt(axis, *nb(e - thick - slot, e + 0.5), *beam_t)},
+            {"id": "land-slit-%d" % n, "kind": "box", "op": "cut", "z": [pz1, pz1 + slit],
+             "box": _nt(axis, *nb(e - thick - slot, e + 0.5), *beam_t)},
+            {"id": "land-%d" % n, "kind": "box", "op": "add", "z": [pz0, pz1],
+             "box": _nt(axis, *nb(e - 0.01, face), p - reach, p + reach)}]
+    return out
+
+
+def plan(i):
+    t = i["t"]
+    cx0, cy0, cx1, cy1 = i["cavity"]
+    gap = t["edge"]["gap_mm"]
+    edge = [(cx1 - cx0) / 2 - gap, (cy1 - cy0) / 2 - gap]
+    radius = i["cavity_r"] - gap
+    seat, front = i["seat"], i["seat"] + i["display_t"]
+    top = front + i["lens_t"]
+    (dw, dh), (dx, dy) = i["display"]
+    grow = t["display"]["outline_tol_mm"] + t["display"]["clearance_mm"]
+    pocket = _box(dx - dw / 2 - grow, dy - dh / 2 - grow, dx + dw / 2 + grow, dy + dh / 2 + grow)
+    rim, lc = t["lens"]["rim_mm"], t["lens"]["clearance_mm"]
+    ring_z0 = i["board_z"] + t["anchors"]["ring_above_board_mm"]
+    f = [{"id": "frame-body", "kind": "rrect", "op": "add", "size": [2 * edge[0], 2 * edge[1]], "radius": radius,
+          "z": [seat, top]}]
+    for n, (x, y) in enumerate(i["anchors"], 1):
+        r = min(i["ring_r"], edge[0] - abs(x), edge[1] - abs(y))
+        f.append({"id": "ring-%d" % n, "kind": "cyl", "op": "add", "at": [x, y], "r": round(r, 4),
+                  "z": [ring_z0, seat]})
+    f += [{"id": "display-pocket", "kind": "box", "op": "cut", "box": pocket, "z": [ring_z0 - 0.01, front]},
+          {"id": "lens-pocket", "kind": "rrect", "op": "cut", "size": [2 * (edge[0] - rim), 2 * (edge[1] - rim)],
+           "radius": round(radius - rim, 4), "z": [front, top + 0.01]}]
+    f += [{"id": "sleeve-bore-%d" % n, "kind": "cyl", "op": "cut", "at": [x, y], "r": i["sleeve_od"] / 2,
+           "z": [ring_z0 - 0.01, seat + 0.01]} for n, (x, y) in enumerate(i["anchors"], 1)]
+    g = t["flex"]["grow_mm"]
+    f += [{"id": "flex-channel-%s" % name, "kind": "box", "op": "cut", "z": [seat, round(seat + i["flex_stack"], 4)],
+           "box": _box(b[0] - g, b[1] - g, b[2] + g, b[3] + g)}
+          for name, b in zip(("foot", "arm", "head"), i["flex"])]
+    foot, arm, head = i["flex"]
+    pcb, ch = i["pcb"], round(seat + i["flex_stack"], 4)
+    (bx, by), ir = pcb["bend_centre"], pcb["inner_radius"]
+    f += [{"id": "flex-channel-h1-arc", "kind": "box", "op": "cut", "z": [seat, ch],
+           "box": _box(arm[2], by, bx, head[1] + g)},
+          {"id": "flex-channel-foot-corner", "kind": "box", "op": "cut", "z": [seat, ch],
+           "box": _box(arm[2], foot[3], arm[2] + ir + g, foot[3] + ir + g)}]
+    f += [{"id": "flex-pocket-%s" % p["name"], "kind": "box", "op": "cut", "box": p["box"],
+           "z": [seat, p["top_z"]]} for p in t["flex"]["pockets"]]
+    f += lands(i, edge)
+    lens = [round(2 * (edge[0] - rim - lc), 3), round(2 * (edge[1] - rim - lc), 3)]
+    return {"features": f, "facts": {"edge": [round(v, 4) for v in edge], "radius": round(radius, 4),
+                                     "pocket": pocket, "lens": lens, "ledge_z": round(front, 4),
+                                     "top_z": round(top, 4), "seat_z": seat, "ring_z0": round(ring_z0, 4)}}

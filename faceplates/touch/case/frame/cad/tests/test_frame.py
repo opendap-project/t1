@@ -1,0 +1,66 @@
+"""The touch faceplate frame's plan, checks and drawing checks (no FreeCAD)."""
+import copy
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import build  # noqa: E402
+import drawing  # noqa: E402
+import plan  # noqa: E402
+
+
+class Frame(unittest.TestCase):
+    def setUp(self):
+        self.i = plan.inputs()
+        self.p = plan.plan(self.i)
+
+    def test_every_check_passes_and_the_record_is_current(self):
+        self.assertFalse([c for c in build.checks(self.i, self.p) if c[3] is False])
+        self.assertEqual(build.main(["--check"]), 0)
+
+    def test_the_lands_reach_the_fit_line_of_the_pads(self):
+        al = self.i["alignment"]
+        lands = [f for f in self.p["features"] if f["id"].startswith("land-") and f["id"][5:].isdigit()]
+        self.assertEqual(len(lands), len(al["pads"]))
+        xs = [b for f in lands for b in (f["box"][0], f["box"][2])]
+        self.assertAlmostEqual(max(xs) - min(xs), 60.1 - 2 * 0.2 - 0.05, places=6)
+
+    def test_the_pocket_takes_the_largest_module(self):
+        (w, h), _ = self.i["display"]
+        b = self.p["facts"]["pocket"]
+        tol = self.i["t"]["display"]["outline_tol_mm"]
+        self.assertGreater(b[2] - b[0], w + 2 * tol)
+        self.assertGreater(b[3] - b[1], h + 2 * tol)
+
+    def test_below_the_seat_only_the_rings_outside_the_display(self):
+        seat = self.p["facts"]["seat_z"]
+        low = [f["id"] for f in self.p["features"] if f["op"] == "add" and f["z"][0] < seat]
+        self.assertTrue(low and all(n.startswith("ring-") for n in low))
+        cut = next(f for f in self.p["features"] if f["id"] == "display-pocket")
+        self.assertLessEqual(cut["z"][0], self.p["facts"]["ring_z0"])
+
+    def test_the_rings_never_pass_the_frame_edge(self):
+        e = self.p["facts"]["edge"]
+        for f in self.p["features"]:
+            if f["id"].startswith("ring-"):
+                (x, y), r = f["at"], f["r"]
+                self.assertLessEqual(abs(x) + r, e[0] + 1e-9)
+                self.assertLessEqual(abs(y) + r, e[1] + 1e-9)
+
+    def test_the_land_tolerances_hold_and_a_wider_slot_breaks_them(self):
+        spec = drawing.sh.load_toml(drawing.SPEC)
+        self.assertEqual(drawing.land_check(spec, self.i)[0], [])
+        wide = copy.deepcopy(spec)
+        row = next(c for c in wide["critical"] if c["name"] == "Land beams and slots")
+        for t in row["tol"]:
+            t["plus"] = t["minus"] = 0.06
+        self.assertEqual(len(drawing.land_check(wide, self.i)[0]), 2)
+
+    def test_the_drawing_is_current(self):
+        self.assertEqual(drawing.main(["--check"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "schema": "opendap.outputs-stamp/v1",
+ "sources": [
+  {
+   "inputs": {
+    "export/t1-touch-faceplate-frame-drawing.svg": "9448cab4afc6dbc1e62cd447214a26b46e2f85d7366c77eb968a22b30cfa3c6f"
+   },
+   "name": "t1-touch-faceplate-frame-drawing",
+   "options": "3422075c1930f7985c9c39b0fd7e12df945eeb15a1dfb6e0be12271316d3ef2b",
+   "outputs": {
+    "t1-touch-faceplate-frame-drawing/t1-touch-faceplate-frame-drawing.pdf": "c276970aebbf1d90ad36639070f50fa009a287b307375a5b5710deae4bb2cc37"
+   },
+   "path": "export/t1-touch-faceplate-frame-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
+  }
+ ]
+}

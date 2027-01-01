@@ -4,8 +4,10 @@ What this component publishes for other components and for the product integrati
 
 | File | What it is |
 |---|---|
-| `component.yaml` | The export's description: name, the t1 release tag it is committed with, the interface the faceplate implements (the faceplate interface, at its `interface.toml` revision) and the files |
-| `t1-touch-faceplate-flex.step` | The faceplate flex as assembled, flat, as fabricated: the flex and every placed part with a model, by kicad-cli (`--subst-models --no-unspecified`). Every part is in it, in full; the assembly figures lighten the mesh themselves. The display, its cover glass and the frame have no STEP yet; the stiffeners are not drawn |
+| `component.yaml` | The export's description: name, the t1 release tag it is committed with, the interface the faceplate implements (the faceplate interface, at its `interface.toml` revision), the files and the frame's mass and centre of gravity (`case/frame/cad/props.json`, at its provisional density) |
+| `t1-touch-faceplate-flex.step` | The faceplate flex as assembled, flat, as fabricated: the flex and every placed part with a model, by kicad-cli (`--subst-models --no-unspecified`). Every part is in it, in full; the assembly figures lighten the mesh themselves. The display, the lens and the sleeves have no STEP yet; the stiffeners are not drawn |
+| `t1-touch-faceplate-frame.step` | The frame, in place in the device frame (CASE-012, z from the sleeves' rings at 5.0 to the front at 12.5), built by `case/frame/cad/build.py` from `case/frame/frame.toml`; **PROVISIONAL** |
+| `t1-touch-faceplate-frame-drawing.svg` | The frame's fab drawing, written by `case/frame/cad/drawing.py`; its PDF is in `outputs/` (`odw render update faceplates/touch`) |
 | `t1-touch-faceplate.step.json` | What the STEP was taken from: the board file and its sha256, and the parts exported |
 
 ## Frame

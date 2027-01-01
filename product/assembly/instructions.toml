@@ -24,10 +24,11 @@ speaker-screw = { file = "case/export/t1-speaker-screw.step" }
 battery-pack = { file = "case/export/t1-battery-pack-envelope.step" }
 # The flexes are exported flat in the device's x and y with z 0 at their back face (side-keys and faceplates/touch
 # export README, Frame): offset_mm lifts each to its place. The strips' back face at z 2.042 (the rib at 1.742 plus the
-# 0.3 mm stiffener). The faceplate flex, the only exported part of the faceplate, at the seat (z 6.1), PROVISIONAL with
-# its flat geometry; not_drawn names what of the part the model leaves out.
+# 0.3 mm stiffener). The faceplate flex at the seat (z 6.1), PROVISIONAL with its flat geometry; the faceplate's frame
+# is exported in place (CASE-012); not_drawn names what of the part the models leave out.
 side-key-strips = { file = ["side-keys/export/t1-side-key-left.step", "side-keys/export/t1-side-key-right.step"], offset_mm = [0.0, 0.0, 2.042] }
-faceplate = { file = "faceplates/touch/export/t1-touch-faceplate-flex.step", offset_mm = [0.0, 0.0, 6.1], not_drawn = "the faceplate's frame, display and sleeves (only its flex is exported, flat)" }
+faceplate = { file = "faceplates/touch/export/t1-touch-faceplate-flex.step", offset_mm = [0.0, 0.0, 6.1], not_drawn = "the faceplate's display, lens and sleeves (its flex and frame are exported; the flex flat)" }
+faceplate-frame = { file = "faceplates/touch/export/t1-touch-faceplate-frame.step" }
 
 # fixture: what holds the parts while the step is done, at prototype scale ("none": on the bench, by hand).
 # figure: the models the step adds (blue) and those already in place (grey), the side the step works on (front, the
@@ -66,7 +67,7 @@ figure = { added = ["main-board"], context = ["core", "pocket-floor"], side = "f
 [[page]]
 step = "Fit the faceplate"
 fixture = "none"
-figure = { added = ["faceplate"], context = ["core", "main-board"], side = "front", explode_mm = 16.0 }
+figure = { added = ["faceplate", "faceplate-frame"], context = ["core", "main-board"], side = "front", explode_mm = 16.0 }
 
 [[page]]
 step = "Screw the faceplate and the board"

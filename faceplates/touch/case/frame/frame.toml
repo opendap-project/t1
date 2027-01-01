@@ -1,0 +1,84 @@
+# The touch faceplate's frame (faceplate ADR 0003): the part that carries the display module and the lens, locates in
+# the case core's cavity between its six pads, and holds the four threaded sleeves the back screws clamp into.
+# cad/plan.py turns this file into the frame's features; cad/build.py builds its STEP (export/t1-touch-faceplate-
+# frame.step) with the case core's FreeCAD writer; cad/drawing.py draws its fab drawing. Every value the faceplate
+# interface, the device's stack or the display's data sheet gives is read from there (`*_from`, file#dotted.key);
+# the values written here are design choices, each with its reason. Frame: CASE-012 (origin at the body's centre, +z
+# toward the faceplate), mm. Status: PROVISIONAL, with the faceplate interface's mechanical section.
+
+status = "provisional"
+material = "PC-GF10 (faceplate ADR 0003 item 1); the grade is not chosen: UNVERIFIED until its maker's data sheet is read"
+density_g_cm3 = 1.27            # the export's mass (component.yaml) uses it
+density_note = "UNVERIFIED: typical for PC with 10 % glass fibre, no grade chosen; replace with the grade's data sheet value"
+
+[cavity]
+rect_from = "case/studies/faceplate-location/inputs.toml#body.cavity_mm"   # the walls' inner faces
+radius_from = "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb.cavity_radius"
+
+# The frame's outline: the nominal gap to the walls the faceplate-location tool's chosen option gives (results.md:
+# "a nominal gap of 0.44"); concentric with the cavity's corners.
+[edge]
+gap_mm = 0.44
+gap_source = "case/studies/faceplate-location/results.md (option f, the chosen: a nominal gap of 0.44)"
+
+# z: the seat (the display module's back face, on the sleeves' tops), the board's front face, the display's and the
+# lens's layers (product/records/envelope.toml: display 5.5, lens and OCA 0.9).
+[z]
+anchors_from = "interfaces/faceplate/interface.toml#mechanical.anchors.z_mm"
+display_from = "product/records/envelope.toml#layer.1.thickness_mm"
+lens_from = "product/records/envelope.toml#layer.0.thickness_mm"
+
+# The display module (faceplate ADR 0001: Focus LCDs E35GH-I-MW800-CB): its outline from the interface, its general
+# tolerance from its product specification (Rev 1.0, p. 2: +-0.3 mm). The pocket takes the largest module with a
+# clearance each side, so the module's own outline never binds; the picture's place in the pocket is open (README).
+[display]
+size_from = "interfaces/faceplate/interface.toml#mechanical.display.size_mm"
+centre_from = "interfaces/faceplate/interface.toml#mechanical.display.centre_mm"
+outline_tol_mm = 0.3
+outline_tol_source = "Focus LCDs E35GH-I-MW800-CB product specification Rev 1.0, p. 2: general tolerance +-0.3 mm"
+clearance_mm = 0.05             # design choice: the pocket is never smaller than the largest module
+
+# The lens: one glass over the display and the frame's ledge, in the lens-and-OCA layer. The ledge is the frame's top
+# at the display's front face (z 11.6): the lens lies on the display through its OCA and on the ledge through an edge
+# adhesive of the same thickness, so the frame does not depend on how the 0.9 mm divides. The lens's own thickness,
+# the OCA's and the edge adhesive's are UNVERIFIED: no source gives them yet.
+[lens]
+rim_mm = 0.8                    # design choice: the frame's visible rim round the lens, each side
+clearance_mm = 0.1              # design choice: the lens in its pocket, each side
+split = "UNVERIFIED: the lens's, the OCA's and the edge adhesive's thicknesses (their sum 0.9, envelope.toml)"
+
+# The four anchors: a ring of the frame holds each threaded sleeve, below the seat and outside the display's pocket
+# (ADR 0003 items 3 and 6), its outer radius the anchor keep-out (hardware/anchor-stack.toml), clipped to the frame's
+# edge. It stops above the board's front face, where only the sleeve bears.
+[anchors]
+at_from = "interfaces/faceplate/interface.toml#mechanical.anchors.at_mm"
+sleeve_od_from = "interfaces/faceplate/interface.toml#mechanical.anchors.standoff_od_mm"
+ring_r_from = "faceplates/touch/hardware/anchor-stack.toml#keep_out_radius_mm"
+ring_above_board_mm = 0.2       # design choice: the ring's bottom over the board's front face (the sleeve bears, not the frame)
+
+# The location: a compliant land at each of the interface's six pads (fit-pads). Each land is a cantilever along the
+# frame's edge (length to the pad's centre, thickness) with a slot behind it (land_mm), its bump reaching the fit's
+# line, as long as the pad plus its position tolerance each end; the beam's free end points away from the root.
+[location]
+alignment_from = "interfaces/faceplate/interface.toml#mechanical.alignment"
+bump_extra_mm = 0.2             # design choice: the bump beyond each end of the pad (the pad's position tolerance)
+slit_mm = 0.2                   # design choice: the slits above the beam and at its free end free it from the frame
+# Each beam's root: toward +1 or -1 along its wall from the pad (away from the anchors' rings and the flex's pockets).
+root_side = [-1, 1, -1, 1, 1, 1]
+
+# The faceplate flex (faceplates/touch/hardware/faceplate-flex/flex.toml [pcb], PROVISIONAL, flat at the seat): the
+# frame's underside clears it. The channel is the flex's outline grown by its outline tolerance, as deep as the
+# anchor stack's layers beside the flex (clearance, flex, adhesive). The part pockets are the flex export's parts'
+# bounding boxes (t1-touch-faceplate-flex.step, measured) grown by the flex's envelope clearance; the interference
+# check against that STEP (README) confirms them.
+[flex]
+regions_from = ["faceplates/touch/hardware/faceplate-flex/flex.toml#pcb.foot", "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb.arm", "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb.head"]
+grow_mm = 0.15                  # the flex outline tolerance (+-0.1, flex.toml) and 0.05
+# The flex's two inside corners past the arm's inner edge: the arc round H1 (bend_centre, anchor_radius) where the
+# arm meets the head, and the arm's corner into the foot (inner_radius); the channel takes a box round each.
+corners_from = { pcb = "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb" }
+stack_from = "faceplates/touch/hardware/anchor-stack.toml#layer"
+pockets = [
+  { name = "foot", box = [-26.75, -46.2, 11.45, -40.2], top_z = 8.43, parts = "J301, J302 (FH12, 2.0 over the flex's back face) and the foot's passives" },
+  { name = "head", box = [-2.75, 43.5, 13.0, 46.2], top_z = 7.3, parts = "the head's ambient light sensor, status LED and passives" },
+]

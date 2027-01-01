@@ -1,0 +1,8 @@
+# The touch faceplate's committed visual outputs (RFC 0021): odw render update writes them to outputs/.
+schema = "opendap.outputs/v1"
+
+# The frame's fab drawing (case/frame/cad/drawing.py writes the sheet): its PDF, the print a shop reads beside the STEP
+[[source]]
+type = "svg"
+path = "export/t1-touch-faceplate-frame-drawing.svg"
+name = "t1-touch-faceplate-frame-drawing"

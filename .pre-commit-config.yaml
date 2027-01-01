@@ -261,6 +261,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/strip-nut/|case/cad/sheet\.py$|case/studies/(wall-band|side-key-link|side-buttons)/inputs\.toml$|case/export/t1-strip-nut)
+      - id: faceplate-touch-frame
+        # The touch faceplate frame's plan, checks, STEP record and fab drawing (FreeCAD only on a plain build.py run).
+        name: faceplates/touch frame (tests, build.py --check, drawing.py --check)
+        entry: sh -c 'python3 -m unittest discover -s faceplates/touch/case/frame/cad/tests && python3 faceplates/touch/case/frame/cad/build.py --check && python3 faceplates/touch/case/frame/cad/drawing.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/(case/frame/|export/t1-touch-faceplate-frame|hardware/(anchor-stack\.toml$|faceplate-flex/flex\.toml$))|case/cad/sheet\.py$|case/core/cad/freecad_write\.py$|case/studies/faceplate-location/(inputs\.toml|results\.md)$|interfaces/faceplate/interface\.toml$|product/records/envelope\.toml$)
       - id: case-envelopes
         # The screws' and the pack's envelope models for the assembly figures (FreeCAD only on a plain build.py run).
         name: case envelope models (tests, build.py --check)
@@ -375,7 +382,7 @@ repos:
         entry: sh -c 'python3 faceplates/touch/hardware/faceplate-flex/pcb/export.py --check && odw component validate faceplates/touch/export'
         language: system
         pass_filenames: false
-        files: ^(faceplates/touch/(hardware/faceplate-flex/(faceplate-flex\.kicad_pcb$|pcb/export\.py$)|export/)|interfaces/faceplate/interface\.toml$)
+        files: ^(faceplates/touch/(hardware/faceplate-flex/(faceplate-flex\.kicad_pcb$|pcb/export\.py$)|export/|case/frame/cad/props\.json$)|interfaces/faceplate/interface\.toml$)
       - id: faceplate-flex-schematic-current
         name: Touch faceplate flex schematic current (odw sch generate --check)
         entry: odw sch generate faceplates/touch/hardware/faceplate-flex/schematic.toml --check

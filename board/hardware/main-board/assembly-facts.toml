@@ -2,7 +2,8 @@
 # what the parts' own documents state for the prototype assembly checks of odw pcb readiness --house --facts. Each
 # field a document was read for and does not give is listed in `unverified`, with the documents read in `source`.
 # The front is reflowed first and hangs in the back's pass (--hanging-side F): the second-side mass check needs each
-# front part's mass.
+# front part's mass, or, where its maker publishes none, the bound from its envelope (--envelopes
+# ../../export/t1-main-board.facts.json: plan box x height x copper's density, odw pcb readiness --envelopes).
 
 schema = "opendap.assembly-facts/v1"
 

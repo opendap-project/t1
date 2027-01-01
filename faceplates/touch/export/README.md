@@ -12,7 +12,7 @@ What this component publishes for other components and for the product integrati
 
 ## Frame
 
-x and y are the device frame (origin at the main board's centre, +x across, +y towards the top wall, millimetres): the flex is drawn in the main board's page frame, KiCad's (100, 100) mm as the device origin, and the STEP is exported from there. In z, kicad-cli draws the flex flat with z = 0 at its back face (L2). The flex's geometry is the spec's **PROVISIONAL** flat one, with no fold yet, its tail on the main board's J5301 as placed there ([faceplate flex spec](../docs/specs/faceplate-flex.md)).
+x and y are the device frame (origin at the main board's centre, +x across, +y towards the top wall, millimetres): the flex is drawn in the main board's page frame, KiCad's (100, 100) mm as the device origin, and the STEP is exported from there. In z, kicad-cli draws the flex flat with z = 0 at its back face (L2). The flex's geometry is the spec's **PROVISIONAL** flat one, with no fold yet, its tail on the main board's J5301 as placed there ([faceplate flex spec](../docs/specs/faceplate-flex.md)). Placed whole at one level, it cannot sit at the seat (z 6.1): the microphone on L2 hangs 1.37 mm and the gap below the seat is 1.3 mm. The component area's back face goes between z 7.67 and 9.20 (spec §9 item 3, `pcb/zbudget.py`).
 
 ## Generation
 

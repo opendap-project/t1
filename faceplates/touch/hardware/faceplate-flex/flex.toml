@@ -119,3 +119,17 @@ J302 = [-23.5, -43.05, 0, "F"]   # FH12-6S, touch tail
 U401 = [0.0, 44.7, 0, "F"]       # VEML6030, centred above the display
 C401 = [-2.3, 44.5, 90, "F"]
 D401 = [12.0, 44.7, 180, "F"]    # RGB status LED, right of centre
+
+# The component area's level in the faceplate (spec §9 item 3; input F5). The 1.3 mm gap between the board's front
+# face and the faceplate's seat takes nothing of the faceplate but the tail and its stiffener (interface §8, board
+# ADR 0016), so the L2 face's parts hang above the seat, and the L1 face's parts stay within the front zone outside
+# the display footprint (PCB-Z-04: gap + module 6.8 mm from the board's front face, UNVERIFIED in interface §8).
+# pcb/zbudget.py gives the window for the component area's back face (L2) and fails when it is empty.
+[z]
+board_front = "interfaces/faceplate/interface.toml anchors z_mm[0]"
+seat = "interfaces/faceplate/interface.toml anchors z_mm[1]"
+front_zone_mm = 6.8           # interface §8, PCB-Z-04, UNVERIFIED until the faceplate mechanics
+margin_mm = 0.2               # design choice: each side's clearance, as envelope_clearance
+# The tallest part on each face, from its record; every L2 part is listed (MK401 is the only one today).
+l2 = [{ ref = "MK401", height_mm = 1.3, seat_mm = 0.068, cite = "libs IM73D122V01XTMA1 record: 1.2 +/- 0.1 (1.3 max), IM73D122 v1.00 p. 11 Figure 12; seat as kicad-cli draws its model" }]
+l1_tallest = { refs = ["J301", "J302"], height_mm = 2.0, cite = "libs FH12-20S-0.5SH and FH12-6S-0.5SH records: height 2 (FH12 cat. p. 4, note 5); the other L1 parts are lower (their models in the export STEP)" }

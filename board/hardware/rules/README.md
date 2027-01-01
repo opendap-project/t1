@@ -144,6 +144,7 @@ Fetched 2026-10-24 unless stated.
 | MU | Murata FAQ on chip capacitor mounting near screw holes: <https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/mnt/0030> and the GRM data-sheet caution ("as far away from the screw holes as possible") | Primary |
 | DK | DigiKey TechForum, "Ceramic Capacitor Failure: Design Solutions & Mitigating Board Flex Cracking", quoting KYOCERA AVX: <https://forum.digikey.com/t/ceramic-capacitor-failure-design-solutions-mitigating-board-flex-cracking/26195> | Secondary |
 | JL | JLCPCB PCB capabilities (Legend, Outline, panelisation): <https://jlcpcb.com/capabilities/pcb-capabilities> | Primary (another fab) |
+| JM | JLCPCB blog, "Technical Guidance: Mouse Bite Panelization Guide" (updated 2026-11-10): <https://jlcpcb.com/blog/technical-guidance-mouse-bite-panelization-guide> | Secondary (another fab) |
 | JD | JLCPCB blog, "PCB Test Points and Smart DFT": <https://jlcpcb.com/blog/pcb-test-points-and-smart-dft> | Secondary |
 | LC | LCSC blog, "How to Properly Place Fiducial Marks on PCBs": <https://www.lcsc.com/blog/how-to-properly-place-fiducial-marks-on-pcbs-a-step-by-step-guide/> | Secondary |
 | AP | ALLPCB, "Non-Plated Through Holes: Design Rules": <https://www.allpcb.com/allelectrohub/non-plated-through-holes-design-rules-for-optimal-performance-and-reliability> | Secondary |

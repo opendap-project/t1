@@ -7,7 +7,8 @@
 # stand flush with three edges (Q11), so the panel is drawn here, with the tabs on the free spans.
 # Values without a requirement are design choices and say so; none states a fab limit not cited.
 
-# The largest panel: UNVERIFIED (the fab's published pages [P1]-[P20] state no maximum; confirm in Q11).
+# The largest panel: the longest side "preferably under 250 mm" [JM]; the prototype fab's pages [P1]-[P20] state
+# no maximum (Q11).
 max_mm = [250.0, 250.0]
 
 [panel]
@@ -17,30 +18,41 @@ facts = "../../export/t1-main-board.facts.json"
 
 # Where a tab may sit. A part's box in the facts is its placed courtyard.
 [rules]
-min_span_mm = 5.0                   # design choice: a 3 mm tab with 1 mm beside it on each side
+min_span_mm = 4.4                   # a span holds one tab (width below)
 mlcc_mm = 5.08                      # PCB-B-03: MLCC courtyard to a broken edge
 mlcc_source = "PCB-B-03"
 part_mm = 0.4                       # PCB-B-02: copper to the edge at a break tab (the courtyard bounds the copper)
 mlcc_prefixes = ["C"]               # every capacitor counts as an MLCC (the board's capacitors are chip ceramics)
 skip_prefixes = ["H", "DH", "FID"]  # mounting and datum holes, fiducials: no part body at the edge
+# "a set of mouse bites every 50-60 mm, adjusting based on actual board size and component weight" [JM]: a
+# recommendation, so a warning. The board has no span left on the right below y 16.4, on the left above y 21.2
+# (the side buttons) or on the bottom (the connectors and MLCCs), so the outline between tabs stays above it (Q11).
+tab_pitch_max_mm = 60.0
+tab_pitch_source = "[JM]"
+tab_pitch_level = "warn"
 
+# Edge parts: the connectors' and side buttons' courtyards reach the edge, but their bodies stay inside the outline
+# (Fab outlines on the board: the bottom connectors to y -45.3 at the -45.8 edge, J6201 to 45.275 at 45.8, the side
+# buttons to x +-29.3 at +-29.55), so neither the rails nor the routing gap need a cutout for them.
 [tabs]
-width_mm = 3.0                      # design choice
-counts = { left = 2, right = 2 }    # the top and bottom edges have no free span
+width_mm = 4.4                      # five 0.6 mm holes 0.35 mm apart (cuts below)
+# The top has one span (x 21.38 to 26.25), but in the column its tab would land on the bottom edge of the board
+# above, which has none there (the connectors and MLCCs): the long edges carry every tab.
+counts = { left = 2, right = 2 }
 
 [boards]
 rows = 2                            # the prototype panel; a production panel is the same tool with more rows
 cols = 1
-space_mm = 2.0                      # design choice: the routing gap, UNVERIFIED against the fab's cutter (Q11)
+space_mm = 2.0                      # the routing gap: "1.6 mm or 2 mm, with a minimum requirement of 1.2 mm" [JM]
 
 [rails]
 sides = "lr"                        # rails on the two long edges [P20]
 width_mm = 5.0                      # design choice, UNVERIFIED (Q11)
 
-[cuts]                              # mouse bites: design choice
-drill_mm = 0.5
-spacing_mm = 0.8
-offset_mm = 0.25
+[cuts]                              # mouse bites: "5 to 8 holes with a diameter of 0.60 mm", 0.35-0.4 mm edge to edge [JM]
+drill_mm = 0.6
+spacing_mm = 0.95                   # centre to centre: 0.35 mm between hole edges
+offset_mm = 0.25                    # design choice
 
 [fiducials]                         # three on the front rails; size as PCB-D-02 and PCB-M-09 (count UNVERIFIED)
 hoffset_mm = 2.5
@@ -53,13 +65,14 @@ hoffset_mm = 2.5
 voffset_mm = 2.5
 diameter_mm = 1.152
 
-# One TDR coupon per impedance class of stackup v4 §5 (PCB-I-01 to I-09, Q6). The L8 classes mirror the L1
-# ones and RF50-L8 mirrors RF50-L1 in the symmetric stack, so the front classes stand for them. The length,
-# the probe-via pitch and the vias are design choices; the pitch is UNVERIFIED against the fab's probe (Q6).
+# One TDR coupon per impedance class of stackup v4 §5 (PCB-I-01 to I-09, Q6), on both outer layers: routing is not
+# finished, and the routed nets already use L8 and L6 (no class is left without a coupon). The length, the
+# probe-via pitch and the vias are design choices; the pitch is UNVERIFIED against the fab's probe (Q6).
 [coupons]
 stackup = "../stackup/stackup-v4.toml"
-classes = ["SE50-L1", "D90-L1", "D100-L1", "SE50-L4", "D90-L4", "D100-L4", "SE50-L6", "D90-L6", "D100-L6", "RF50-L1"]
-length_mm = 28.0
+classes = ["SE50-L1", "D90-L1", "D100-L1", "SE50-L4", "D90-L4", "D100-L4", "SE50-L6", "D90-L6", "D100-L6",
+           "SE50-L8", "D90-L8", "D100-L8", "RF50-L1", "RF50-L8"]
+length_mm = 20.0
 end_mm = 1.5
 gap_mm = 1.0
 keep_mm = 7.0

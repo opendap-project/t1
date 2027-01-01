@@ -61,7 +61,7 @@ sources = "PCB-G-02"
 
 [[question]]
 id = "Q11"
-text = "We supply the assembly panel (panel/ in the package: two boards between two 5 mm rails, 2 mm routing gap, mouse-bite tabs on the free edge spans, three fiducials and four 1.152 mm tooling holes on the rails), because connectors and buttons stand flush with three edges. Will you build it as drawn? If your line needs other rails, gap, tooling holes, fiducials or a larger or smaller panel (we assume at most 250 x 250 mm), tell us and we will redraw it."
+text = "We supply the assembly panel (panel/ in the package: two boards between two 5 mm rails, 2 mm routing gap, three fiducials and four 1.152 mm tooling holes on the rails), because connectors and buttons stand flush with three edges. Each board hangs on four mouse-bite tabs of five 0.6 mm holes, two on each long edge; none fits on the top or the bottom, where the connectors stand, so up to 136 mm of outline runs between two tabs. Will you build and support it as drawn? If your line needs other rails, gap, tooling holes, fiducials, more support or another panel size (we assume at most 250 x 250 mm), tell us and we will redraw it."
 sources = "PCB-B-02, PCB-B-03, PCB-M-09, PCB-D-02"
 
 [[question]]

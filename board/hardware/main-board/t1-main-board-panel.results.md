@@ -2,34 +2,74 @@
 
 # t1-main-board-panel
 
-The board's production panel. Break tabs sit on the edge spans of 5 mm or more with no MLCC within 5.08 mm of the tab (PCB-B-03) and no other part within 0.4 mm of the edge, off the corners' radius.
+The board's production panel. Break tabs sit on the edge spans of 4 mm or more with no MLCC within 5.08 mm of the tab (PCB-B-03) and no other part within 0.4 mm of the edge, off the corners' radius.
 
 | Edge | Free spans (mm along the edge) | Tabs (centre, mm) |
 |---|---|---|
 | left | -42.50 to -27.29, 7.61 to 21.16 | -34.89, 14.39 |
 | right | 16.42 to 23.39, 34.16 to 42.50 | 19.91, 38.33 |
-| top | none | — |
+| top | 21.38 to 26.25 | — |
 | bottom | none | — |
 
-2 x 1 boards, 2.0 mm apart; rails on the left and right edges, 5.0 mm; tabs 3.0 mm wide, mouse bites 0.50 mm at 0.80 mm; panel 73.10 x 185.20 mm.
+Where no tab may sit, and why (mm along the edge):
 
-TDR coupons on the rails, one per class of the stack-up (stackup-v4.toml): 28.0 mm between the probe vias (drill 0.30 mm, pad 0.60 mm, ground vias 1.00 mm from the signal), reference planes under each, the layers between cut out as the class gives.
+| Edge | From | To | Why |
+|---|---|---|---|
+| left | -45.80 | -42.50 | corner radius |
+| left | -27.29 | 7.61 | C2501 within 5.08 mm of a tab (MLCC); C2508 within 5.08 mm of a tab (MLCC); C2509 within 5.08 mm of a tab (MLCC); R2506 within 0.4 mm of the edge; C2601 within 5.08 mm of a tab (MLCC); U2502 within 0.4 mm of the edge; C2608 within 5.08 mm of a tab (MLCC); C2515 within 5.08 mm of a tab (MLCC); R2607 within 0.4 mm of the edge; U2602 within 0.4 mm of the edge; C2401 within 5.08 mm of a tab (MLCC); C2511 within 5.08 mm of a tab (MLCC); C2516 within 5.08 mm of a tab (MLCC); C2514 within 5.08 mm of a tab (MLCC); C2919 within 5.08 mm of a tab (MLCC); C2513 within 5.08 mm of a tab (MLCC); C2922 within 5.08 mm of a tab (MLCC); C2912 within 5.08 mm of a tab (MLCC); C2917 within 5.08 mm of a tab (MLCC); C2920 within 5.08 mm of a tab (MLCC); C2924 within 5.08 mm of a tab (MLCC); C2918 within 5.08 mm of a tab (MLCC); C2923 within 5.08 mm of a tab (MLCC); C2911 within 5.08 mm of a tab (MLCC); C2916 within 5.08 mm of a tab (MLCC) |
+| left | 21.16 | 27.25 | SW6903 within 0.4 mm of the edge |
+| left | 27.25 | 27.25 | free, 0.01 mm < 4.4 mm |
+| left | 27.25 | 33.34 | SW6902 within 0.4 mm of the edge |
+| left | 33.34 | 33.38 | free, 0.03 mm < 4.4 mm |
+| left | 33.38 | 39.47 | SW6904 within 0.4 mm of the edge |
+| left | 39.47 | 42.50 | free, 3.03 mm < 4.4 mm |
+| left | 42.50 | 45.80 | corner radius |
+| right | -45.80 | -42.50 | corner radius |
+| right | -42.50 | -10.12 | C904 within 5.08 mm of a tab (MLCC); C2819 within 5.08 mm of a tab (MLCC); C2811 within 5.08 mm of a tab (MLCC); C2818 within 5.08 mm of a tab (MLCC); C2813 within 5.08 mm of a tab (MLCC); C2817 within 5.08 mm of a tab (MLCC); C803 within 5.08 mm of a tab (MLCC); C4404 within 5.08 mm of a tab (MLCC); TP5802 within 0.4 mm of the edge; C619 within 5.08 mm of a tab (MLCC); TP5801 within 0.4 mm of the edge |
+| right | -10.12 | -8.78 | free, 1.34 mm < 4.4 mm |
+| right | -8.78 | 16.42 | C7001 within 5.08 mm of a tab (MLCC); C4102 within 5.08 mm of a tab (MLCC); C4101 within 5.08 mm of a tab (MLCC); C4103 within 5.08 mm of a tab (MLCC); C4104 within 5.08 mm of a tab (MLCC) |
+| right | 23.39 | 34.16 | C1205 within 5.08 mm of a tab (MLCC); C1201 within 5.08 mm of a tab (MLCC); D6901 within 0.4 mm of the edge; SW6901 within 0.4 mm of the edge; C1204 within 5.08 mm of a tab (MLCC); C1206 within 5.08 mm of a tab (MLCC) |
+| right | 42.50 | 45.80 | corner radius |
+| top | -29.55 | -26.25 | corner radius |
+| top | -26.25 | -25.36 | free, 0.89 mm < 4.4 mm |
+| top | -25.36 | 21.38 | C5104 within 5.08 mm of a tab (MLCC); C5105 within 5.08 mm of a tab (MLCC); C5202 within 5.08 mm of a tab (MLCC); C5204 within 5.08 mm of a tab (MLCC); C6802 within 5.08 mm of a tab (MLCC); C1001 within 5.08 mm of a tab (MLCC); U6801 within 0.4 mm of the edge; C1004 within 5.08 mm of a tab (MLCC); C1003 within 5.08 mm of a tab (MLCC); C1002 within 5.08 mm of a tab (MLCC); J6201 within 0.4 mm of the edge |
+| top | 26.25 | 29.55 | corner radius |
+| bottom | -29.55 | -26.25 | corner radius |
+| bottom | -26.25 | -17.20 | J3401 within 0.4 mm of the edge |
+| bottom | -17.20 | -16.64 | free, 0.56 mm < 4.4 mm |
+| bottom | -16.64 | -6.46 | J4001 within 0.4 mm of the edge |
+| bottom | -6.46 | -5.37 | free, 1.09 mm < 4.4 mm |
+| bottom | -5.37 | 5.37 | J4601 within 0.4 mm of the edge |
+| bottom | 5.37 | 9.00 | free, 3.64 mm < 4.4 mm |
+| bottom | 9.00 | 26.25 | C5501 within 5.08 mm of a tab (MLCC); C5502 within 5.08 mm of a tab (MLCC); C903 within 5.08 mm of a tab (MLCC); C901 within 5.08 mm of a tab (MLCC); C902 within 5.08 mm of a tab (MLCC); C904 within 5.08 mm of a tab (MLCC) |
+| bottom | 26.25 | 29.55 | corner radius |
+
+2 x 1 boards, 2.0 mm apart; rails on the left and right edges, 5.0 mm; tabs 4.4 mm wide, mouse bites 0.60 mm at 0.95 mm; panel 73.10 x 185.20 mm.
+
+TDR coupons on the rails, one per class of the stack-up (stackup-v4.toml): 20.0 mm between the probe vias (drill 0.30 mm, pad 0.60 mm, ground vias 1.00 mm from the signal), reference planes under each, the layers between cut out as the class gives.
 
 | Coupon | Layer | Reference | Cut out | Width | Gap | Rail | From | To |
 |---|---|---|---|---|---|---|---|---|
-| SE50-L1 | F.Cu | In1.Cu | — | 0.1880 | — | 1 | 56.10 | 84.10 |
-| D90-L1 | F.Cu | In1.Cu | — | 0.1260 | 0.100 | 1 | 24.10 | 52.10 |
-| D100-L1 | F.Cu | In1.Cu | — | 0.1355 | 0.175 | 1 | -7.90 | 20.10 |
-| SE50-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0905 | — | 1 | -39.90 | -11.90 |
-| D90-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0955 | 0.150 | 1 | -71.90 | -43.90 |
-| D100-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0855 | 0.250 | 2 | 56.10 | 84.10 |
-| SE50-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0795 | — | 2 | 24.10 | 52.10 |
-| D90-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0860 | 0.150 | 2 | -7.90 | 20.10 |
-| D100-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0775 | 0.300 | 2 | -39.90 | -11.90 |
-| RF50-L1 | F.Cu | In2.Cu | In1.Cu | 0.3910 | coplanar 0.60 | 2 | -71.90 | -43.90 |
+| SE50-L1 | F.Cu | In1.Cu | — | 0.1880 | — | 1 | 64.10 | 84.10 |
+| D90-L1 | F.Cu | In1.Cu | — | 0.1260 | 0.100 | 1 | 40.10 | 60.10 |
+| D100-L1 | F.Cu | In1.Cu | — | 0.1355 | 0.175 | 1 | 16.10 | 36.10 |
+| SE50-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0905 | — | 1 | -7.90 | 12.10 |
+| D90-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0955 | 0.150 | 1 | -31.90 | -11.90 |
+| D100-L4 | In3.Cu | In2.Cu, In4.Cu | — | 0.0855 | 0.250 | 1 | -55.90 | -35.90 |
+| SE50-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0795 | — | 1 | -79.90 | -59.90 |
+| D90-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0860 | 0.150 | 2 | 64.10 | 84.10 |
+| D100-L6 | In5.Cu | In4.Cu, In6.Cu | — | 0.0775 | 0.300 | 2 | 40.10 | 60.10 |
+| SE50-L8 | B.Cu | In6.Cu | — | 0.1880 | — | 2 | 16.10 | 36.10 |
+| D90-L8 | B.Cu | In6.Cu | — | 0.1260 | 0.100 | 2 | -7.90 | 12.10 |
+| D100-L8 | B.Cu | In6.Cu | — | 0.1355 | 0.175 | 2 | -31.90 | -11.90 |
+| RF50-L1 | F.Cu | In2.Cu | In1.Cu | 0.3910 | coplanar 0.60 | 2 | -55.90 | -35.90 |
+| RF50-L8 | B.Cu | In5.Cu | In6.Cu | 0.3910 | coplanar 0.60 | 2 | -79.90 | -59.90 |
 
 | Check | Value | Limit | Verdict |
 |---|---|---|---|
 | panel size | 73.10 x 185.20 mm | 250 x 250 mm | pass |
 | tabs on free spans | 4 of 4 | every tab | pass |
-| TDR coupons on the rails | 10 of 10 | every class | pass |
+| tabs land on a rail or a free span | 4 of 4 | every tab | pass |
+| outline between neighbouring tabs | 135.72 mm | 60 mm ([JM]) | warn |
+| TDR coupons on the rails | 14 of 14 | every class | pass |
+| TDR coupon classes | 14 coupons, 0 omitted with a reason | every class: a coupon or a reason | pass |

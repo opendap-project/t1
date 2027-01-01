@@ -16,6 +16,8 @@ files:
     domain: mechanics
   - path: t1-case-parts.toml
     domain: mechanics
+  - path: t1-case-core-drawing.svg
+    domain: mechanics
 mechanics:
   mass_g: 11.0
   center_of_gravity_mm: [0.687, 0.591, 0.252]

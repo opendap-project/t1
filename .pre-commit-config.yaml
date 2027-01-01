@@ -120,6 +120,14 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|case/pocket-floor/|case/export/t1-case-core\.step$|board/export/t1-main-board\.step$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+      - id: case-core-drawing-current
+        # The core's fab drawing (case/core/drawing.toml): every critical feature still in the plan, every tolerance
+        # still equal to the data it cites, and drawing.md and the export's sheet (SVG) current.
+        name: case core drawing current (drawing.py --check)
+        entry: python3 case/core/cad/drawing.py --check
+        language: system
+        pass_filenames: false
+        files: ^(case/core/|case/studies/(side-buttons|floor-retention|wall-band)/|case/speaker-box/box\.toml$|case/export/t1-case-core-drawing\.svg$|board/export/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-core-interior-current
         # The ledges, stops, strip ribs and sheet notches the floor-retention and wall-band studies decide, as the
         # core builds them (case/core/interior.toml), and the back cover's preload patches over the stops.

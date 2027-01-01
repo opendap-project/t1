@@ -1,0 +1,149 @@
+# The case core's fab drawing (cad/drawing.py renders it to drawing.md, drawing.svg and the export's PDF; do not
+# draw by hand). The STEP (export/t1-case-core.step) governs every dimension; the drawing names the features whose
+# tolerance is tighter than the general class, their datums and where each tolerance comes from. The nominal of every
+# feature is read from the core's plan, never typed here.
+#
+# Each critical row: features (plan feature ids; a trailing * matches a prefix), what is controlled, and its
+# tolerances. A tolerance is plus/minus in mm with either `from` (file#dotted.key: the checker reads the value there
+# and fails when it differs) or `source` (a stated origin; design choices say so).
+
+[sheet]
+title = "OpenDAP T1 case core: fab drawing"
+step = "t1-case-core.step"
+units = "mm; CASE-012 frame: origin at the device centre, +y toward the top wall, +z toward the faceplate"
+general = "ISO 2768-m"
+general_source = "case/core/core.toml [openings] (CB-03: ISO 2768-m on the case)"
+material = "PC or ABS (CASE-020), grade not chosen"
+scale = "plan view 2:1, wall views 4:1"
+notes = [
+  "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
+  "Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation).",
+  "Inner corners of PC are notch-sensitive: every counterbore's floor meets its wall in R0.1 (the CAD draws it sharp).",
+  "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
+]
+
+[[datum]]
+name = "A"
+what = "the boss tops, the board's back seat (z 3.748)"
+features = ["boss-H1", "boss-H2", "boss-H3", "boss-H4"]
+
+[[datum]]
+name = "B"
+what = "DH1's pin bore"
+features = ["datum-pillar-1-hole"]
+
+[[datum]]
+name = "C"
+what = "DH2's pin bore (orientation)"
+features = ["datum-pillar-2-hole"]
+
+[[critical]]
+name = "DH1 pin bore (B)"
+features = ["datum-pillar-1-hole"]
+what = "press bore for the ISO 2338 1 h6 dowel, from the pillar's top to its bottom"
+tol = [
+  { on = "diameter", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_bore_tol_mm" },
+  { on = "position to C and to the speaker box's dowel holes", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_position_mm" },
+  { on = "bottom (the dowel's seat)", plus = 0.05, minus = 0.05, source = "ISO 2768-f, the class of the boss length (core.toml [board_mount]); design choice" },
+]
+note = "the press fit in the core's polymer is the shop's to confirm (UNVERIFIED)"
+
+[[critical]]
+name = "DH2 pin bore (C)"
+features = ["datum-pillar-2-hole"]
+what = "press bore for the diamond pin's shank, taken as round at 1.425 (UNVERIFIED: the pin's drawing)"
+tol = [
+  { on = "diameter", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_bore_tol_mm" },
+  { on = "position to B", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_position_mm" },
+  { on = "bottom (the pin's seat)", plus = 0.05, minus = 0.05, source = "ISO 2768-f, the class of the boss length (core.toml [board_mount]); design choice" },
+]
+
+[[critical]]
+name = "Datum pillars"
+features = ["datum-pillar-1", "datum-pillar-2"]
+what = "their tops in the plane of A, never above it (the board sits on the bosses)"
+tol = [
+  { on = "top to A", plus = 0.0, minus = 0.05, source = "boss_length_tolerance_mm, one-sided so a pillar never lifts the board; design choice" },
+]
+
+[[critical]]
+name = "Bosses H1 to H4"
+features = ["boss-H1-counterbore", "boss-H2-counterbore", "boss-H3-counterbore", "boss-H4-counterbore"]
+what = "the head seat (counterbore floor) to A: the faceplate screw's reach (touch faceplate ADR 0003)"
+tol = [
+  { on = "seat to A", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_mount.boss_length_tolerance_mm" },
+  { on = "floor corner radius", plus = 0.0, minus = 0.0, source = "R0.1, core.toml [board_mount] counterbore_corner_radius_mm" },
+]
+
+[[critical]]
+name = "Speaker box seat"
+features = ["speaker-dowel-round", "speaker-dowel-slot"]
+what = "the speaker box's dowel holes, located from B and C (the spring pins' window)"
+tol = [
+  { on = "position to B and C", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_position_mm" },
+  { on = "diameter", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_bore_tol_mm" },
+]
+
+[[critical]]
+name = "Speaker insert hole"
+features = ["speaker-insert-hole"]
+what = "the hole for the RAF M16X115H heat-set insert (speaker box.toml [mount] insert)"
+tol = [
+  { on = "diameter and depth", plus = 0.0, minus = 0.0, source = "the insert maker's hole specification (UNVERIFIED: not read; the shop takes it from the part's sheet)" },
+]
+
+[[critical]]
+name = "Side-key cap counterbores"
+features = ["cap-*-counterbore"]
+what = "the flange's seat: its floor sets the cap's rest position"
+tol = [
+  { on = "floor along x", plus = 0.05, minus = 0.05, source = "case/studies/side-buttons/inputs.toml free_travel_tol_source (the stop's depth +-0.05, UNVERIFIED)" },
+]
+
+[[critical]]
+name = "Side-key cap stops"
+features = ["cap-*-stop-*"]
+what = "each lug's face sets its cap's free travel (Action 0.6, the others 0.35)"
+tol = [
+  { on = "face along x", plus = 0.05, minus = 0.05, source = "case/studies/side-buttons/inputs.toml free_travel_tol_source (the stop's depth +-0.05, UNVERIFIED)" },
+]
+
+[[critical]]
+name = "Side-key strip ribs"
+features = ["strip-rib-left", "strip-rib-right"]
+what = "the strips' faces (z 1.742) and their position to the cap openings"
+tol = [
+  { on = "rib to opening", plus = 0.05, minus = 0.05, from = "case/studies/side-buttons/inputs.toml#adjust.terms_mm.core" },
+]
+
+[[critical]]
+name = "Side-key lock bosses and slots"
+features = ["strip-lock-boss-*", "strip-lock-slot-*"]
+what = "the rib 1.5 deep under each lock, with the M1.6 screw's slot along the press axis"
+tol = [
+  { on = "slot and boss", plus = 0.0, minus = 0.0, source = "general class; the slot's 2.6 mm absorbs the set (side-buttons [adjust])" },
+]
+
+[[critical]]
+name = "Pack stops"
+features = ["stop-*"]
+what = "the faces the pack bottoms on (z 1.698, case ADR 0008)"
+tol = [
+  { on = "face along z", plus = 0.05, minus = 0.05, from = "case/studies/floor-retention/inputs.toml#springs.stop_tol_mm" },
+]
+
+[[critical]]
+name = "Membrane pocket"
+features = ["membrane-pocket"]
+what = "0.34 deep for the membrane's 0.31 stack, which never stands proud of the wall's face (case ADR 0004 item 4)"
+tol = [
+  { on = "depth", plus = 0.05, minus = 0.0, source = "core.toml [membrane]: the pocket 0.03 deeper than the stack, so never shallower; design choice" },
+]
+
+[[critical]]
+name = "Board part reliefs"
+features = ["relief-*"]
+what = "the reliefs under the board's tall back parts, grown by the openings' clearance"
+tol = [
+  { on = "outline", plus = 0.0, minus = 0.0, source = "general class: the 0.3 mm clearance (core.toml [openings]) covers it" },
+]

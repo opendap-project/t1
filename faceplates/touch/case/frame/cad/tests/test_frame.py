@@ -34,6 +34,14 @@ class Frame(unittest.TestCase):
         self.assertGreater(b[2] - b[0], w + tol)
         self.assertGreater(b[3] - b[1], h + tol)
 
+    def test_the_lens_port_meets_the_glass_rules_and_fails_at_the_band_edge(self):
+        port = self.p["facts"]["port"]
+        self.assertEqual(port["at"][0], 0.0)                  # FPT-024: centred below the display
+        self.assertTrue(all(ok for _, _, _, ok in port["rows"]))
+        moved = dict(self.i["t"]["lens"]["port"], at_mm=[0.0, -43.2])
+        rows = plan.lens_port(moved, self.p["facts"]["lens"], self.i["lens_t"], self.p["facts"]["pocket"])["rows"]
+        self.assertFalse(rows[1][3])                          # the flex's first place breaks the edge rule
+
     def test_the_fingers_press_the_smallest_module_and_take_the_largest(self):
         rows = {c[0]: c for c in build.checks(self.i, self.p)}
         self.assertTrue(rows["fingers: deflection at the largest module, under the slot"][3])

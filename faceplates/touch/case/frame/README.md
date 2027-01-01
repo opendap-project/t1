@@ -17,6 +17,16 @@ The touch faceplate's frame ([ADR 0003](../../docs/adr/0003-the-frame-is-glass-f
   - The fingers are built like the lands: a 12.0 × 0.5 cantilever with a 0.85 slot, above the lands' band and 0.6 under the lens's ledge. Over the module's range they push with 0.02 to 0.12 N, at 0.44 % strain when bottomed.
   - They bias the module into its corner; the lens's OCA and the edge adhesive hold it. At assembly the module is pressed into the corner before it meets the OCA.
 - **Lens.** A pocket with a 0.8 rim, its ledge at the display's front face (z 11.6). The lens lies on the display through its OCA, and on the ledge through an edge adhesive of the same thickness.
+- **Microphone's port.** The opening FPT-024 places centred below the display is a hole through the lens's opaque border, with an acoustic mesh under it in the edge adhesive's layer (`frame.toml [lens.port]`, checked in `cad/checks.md`). The frame's bore under it reaches the microphone's gasket on the flex; it is drawn when the flex's foot outline is settled.
+
+  | Lens's port | Value |
+  |---|---|
+  | Position | x 0.0, y −42.4, ±0.1 |
+  | Diameter | 1.2 ± 0.05 |
+  | Border print kept off the hole's edge | 0.2 each side (**UNVERIFIED**) |
+  | Acoustic mesh | a 2.4 disc under the hole, in the edge adhesive's layer (**UNVERIFIED**) |
+
+  The glass rules scale with the thickness, taken at its bound, the whole 0.9 layer: diameter at least the thickness (1.28 ×), and rim to the glass's edge at least twice it at the worst position (2.04 ×). At y −43.2 the edge rule fails (1.28 ×). The rules come from fabricators' guides for thicker glass ([Tecnoglass](https://www.tecnoglass.com/products/monolithic-glass/holes-and-notches/), [Vectra Glass](https://www.vectraglass.com/fabrication/), [Machining Glass](https://machiningglass.com/resources/design-guide-for-holes-slots-and-edges-in-custom-glass-parts/) for the position tolerance); their millimetre floors do not apply to cover glass under 1 mm, so they are **UNVERIFIED** for chemically strengthened cover glass until the glass maker confirms them.
 - **Sleeves.** Below the seat, a ring holds each sleeve all round, under the display's corner too: the display goes in from the front onto the seat, so nothing stops the ring there. The ring has a 0.6 wall (r 2.5) and stops 0.2 above the board's front face, so only the sleeve bears on the board. The sleeve is knurled; it is heat-set into the prototype's bore (the knurl's root) and moulded in at production. The `sleeve-hold` study ([results](../../hardware/studies/sleeve-hold/results.md)) checks the joint against 7M3's pull-out and the screw's strip torque.
 - **Flex.** The frame's underside has a channel over the faceplate flex's foot, arm, head and their inside corners, as deep as the anchor stack's layers beside the flex (0.268). It also has pockets over the foot's and the head's parts.
 
@@ -50,5 +60,6 @@ At H1 and H3 the flex's channel lies over the ring, which meets the rest of the 
 
 - The PC-GF10 grade is not chosen, and the density behind the mass is a typical value.
 - The lens's thickness, the OCA's and the edge adhesive's are not known; only their sum, 0.9, is given.
+- The lens's port follows glass rules scaled from thicker glass; the glass maker confirms the hole, the mesh and the border print.
 - The knurl's depth and the heat-set into a 0.6 mm ring's wall are for a first trial to confirm; the joint's strengths are typical values.
 - Whether the fingers' 0.02 N on the smallest module is enough to seat it in its corner without help is for the first assembly to show; the assembly presses it there.

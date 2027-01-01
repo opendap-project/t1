@@ -33,5 +33,8 @@ Plan sha256 67881a02219df95f: 63 features. Outline 59.22 x 91.72, R3.36, z 6.10 
 | sleeve 2: share of its circumference the ring holds | 1.000 | — | recorded |
 | sleeve 3: share of its circumference the ring holds | 1.000 | — | recorded |
 | sleeve 4: share of its circumference the ring holds | 1.000 | — | recorded |
+| lens's port: diameter over the thickness | 1.278 | 1.000 | pass |
+| lens's port: rim to the glass's edge over the thickness | 2.039 | 2.000 | pass |
+| lens's port: rim to the display's pocket (mm) | 1.305 | 0.200 | pass |
 
 STEP: one valid solid, 4199.2 mm³, bounding box [-29.825, -46.075, 5.0, 29.825, 46.075, 12.5]; 5.3 g at the provisional density (frame.toml).

@@ -153,6 +153,24 @@ def plan(i):
     f += lands(i, edge)
     f += fingers(i, pocket)
     lens = [round(2 * (edge[0] - rim - lc), 3), round(2 * (edge[1] - rim - lc), 3)]
+    port = lens_port(t["lens"].get("port"), lens, i["lens_t"], pocket)
     return {"features": f, "facts": {"edge": [round(v, 4) for v in edge], "radius": round(radius, 4),
                                      "pocket": pocket, "lens": lens, "ledge_z": round(front, 4),
-                                     "top_z": round(top, 4), "seat_z": seat, "ring_z0": round(ring_z0, 4)}}
+                                     "top_z": round(top, 4), "seat_z": seat, "ring_z0": round(ring_z0, 4),
+                                     "port": port}}
+
+
+def lens_port(p, lens, t, pocket):
+    """The microphone's port through the lens's border, against the glass rules at the glass's thickness bound t: each
+    row (name, value, limit, pass) at the worst position; None when the frame has no port."""
+    if not p:
+        return None
+    (x, y), d, tol = p["at_mm"], p["diameter_mm"], p["position_tol_mm"]
+    r = d / 2 + p["diameter_tol_mm"] / 2
+    edge = min(lens[0] / 2 - abs(x), lens[1] / 2 - abs(y)) - r - tol
+    display = min(abs(y) - abs(pocket[1]), 1e9) - r - tol if y < 0 else y - pocket[3] - r - tol
+    rows = [("diameter over the thickness", round((d - p["diameter_tol_mm"]) / t, 3), p["dia_over_t_min"]),
+            ("rim to the glass's edge over the thickness", round(edge / t, 3), p["edge_over_t_min"]),
+            ("rim to the display's pocket (mm)", round(display, 3), p["ink_clearance_mm"])]
+    return {"at": list(p["at_mm"]), "diameter": d, "rows": [(n, v, lim, v >= lim) for n, v, lim in rows]}
+

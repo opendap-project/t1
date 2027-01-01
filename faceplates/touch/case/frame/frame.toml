@@ -64,6 +64,23 @@ rim_mm = 0.8                    # design choice: the frame's visible rim round t
 clearance_mm = 0.1              # design choice: the lens in its pocket, each side
 split = "UNVERIFIED: the lens's, the OCA's and the edge adhesive's thicknesses (their sum 0.9, envelope.toml)"
 
+# The microphone's port (FPT-024: the opening centred below the display, seen from the front): a hole drilled through
+# the lens's opaque border, an acoustic mesh under it in the edge adhesive's layer, the frame's bore under that, down to
+# the microphone's gasket on the flex. The glass rules scale with the glass's thickness, taken at its bound, the whole
+# 0.9 layer: hole diameter at least the thickness, hole rim to the glass's edge at least twice the thickness at the
+# worst position. Those rules are from fabricators' guides for thicker glass (their millimetre floors do not apply to
+# sub-millimetre cover glass), UNVERIFIED for chemically strengthened cover glass until the glass maker confirms them.
+[lens.port]
+at_mm = [0.0, -42.4]            # design choice: x 0 (FPT-024), y in the border band where the edge rule passes
+diameter_mm = 1.2               # team-lead decision (option c): the opening r 0.6
+diameter_tol_mm = 0.05          # design choice within the usual range, UNVERIFIED
+position_tol_mm = 0.1           # Machining Glass design guide: +-0.05 to 0.2 on hole location
+dia_over_t_min = 1.0            # Tecnoglass, holes and notches: diameter over t + 1/16 in (scaled, no floor)
+edge_over_t_min = 2.0           # Vectra Glass, fabrication: hole rim to edge 2 t (scaled, no floor)
+ink_clearance_mm = 0.2          # design choice, UNVERIFIED: the border print kept off the hole's edge, each side
+mesh_mm = 2.4                   # design choice, UNVERIFIED: the acoustic mesh's disc, in the edge adhesive's layer
+rule_sources = "tecnoglass.com/products/monolithic-glass/holes-and-notches; vectraglass.com/fabrication; machiningglass.com/resources/design-guide-for-holes-slots-and-edges-in-custom-glass-parts"
+
 # The four anchors: a ring of the frame holds each threaded sleeve below the seat (ADR 0003 items 3 and 6), its outer
 # radius the anchor stack's ring (hardware/anchor-stack.toml: a 0.6 wall, inside the board's courtyards near the
 # anchors), clipped to the frame's edge. It stops above the board's front face, where only the sleeve bears.

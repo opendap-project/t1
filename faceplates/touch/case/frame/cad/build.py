@@ -95,6 +95,8 @@ def checks(i, p):
     for n, (x, y) in enumerate(i["anchors"], 1):
         h = 1.0 if i["t"]["anchors"].get("ring_full") else held((x, y), i["sleeve_od"] / 2, pk)
         rows.append(("sleeve %d: share of its circumference the ring holds" % n, h, None, None))
+    if fa.get("port"):
+        rows += [("lens's port: " + n, v, lim, ok) for n, v, lim, ok in fa["port"]["rows"]]
     return rows
 
 

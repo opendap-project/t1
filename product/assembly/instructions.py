@@ -10,12 +10,15 @@ quantities, kinds and status; the tools, torques, forces and consumables; the fi
 before the next step; why the step sits there; its source. Anything the data marks UNVERIFIED, or a part whose
 status is UNVERIFIED or open, carries the UNVERIFIED mark on the page. Writes product/assembly/instructions/
 page-NN.svg; odw render prints them as one PDF (product/outputs.toml). With --check it writes nothing and fails
-when a page is not current, product/outputs.toml does not list exactly the pages, a step has no entry in instructions.toml (or an entry names no step), or a page's
-content overflows it.
+when a page is not current, product/outputs.toml does not list exactly the pages, a step has no entry in
+instructions.toml (or an entry names no step, or the entries are out of the steps' order), a figure's render is
+missing, or a page's content overflows it. Each step with a figure in instructions.toml shows the iso view odw render
+made of its scene (figures.py), embedded in the page.
 """
 
 from __future__ import annotations
 
+import base64
 import os
 import sys
 import tomllib
@@ -30,7 +33,10 @@ OUT = os.path.join(HERE, "instructions")
 SCHEMA = "opendap.t1-assembly-instructions/v1"
 W, H, M = 210.0, 297.0, 15.0                   # A4 portrait, margin (mm)
 INK, MUTED, RULE, MARK = "#1E2226", "#5C646C", "#B8BEC4", "#F3C66B"   # design-system greys; state.warning
+BLUE, GREY = "#4786B4", "#9DA1A4"            # the legend: the tones the studio-lit render gives info blue and grey
 FONT = "sans-serif"
+OUTPUTS = os.path.join(assembly.REPO, "product", "outputs")
+FIG_H, FIG_SIZE = 100.0, (1050, 900)          # the figure's frame height (mm); odw render's size for the scenes
 KIND = {"fabricated": "made", "bought": "bought", "material": "consumable", "component": "assembly"}
 
 
@@ -94,7 +100,8 @@ class Page:
         if self.y > H - M:
             raise PageError("content runs to y %.1f, past the page's %.1f" % (self.y, H - M))
         return ('<svg xmlns="http://www.w3.org/2000/svg" width="%gmm" height="%gmm" viewBox="0 0 %g %g">\n'
-                '<rect width="%g" height="%g" fill="#FFFFFF"/>\n%s\n</svg>\n' % (W, H, W, H, W, H, "\n".join(self.parts)))
+                '<rect width="%g" height="%g" fill="#FFFFFF"/>\n%s\n</svg>\n' %
+                (W, H, W, H, W, H, "\n".join(self.parts)))
 
 
 def header(pg, doc, right):
@@ -135,15 +142,46 @@ def parts_table(pg, rows):
             pg.text(cols[1], pg.y, ln, size=3.2)
 
 
+def figure(pg, doc, page, step, parts):
+    """The step's figure (odw render's iso view of figures.py's scene) in its frame, the legend, and the parts of the
+    step no figure draws because they have no STEP export yet; without a figure, the frame names those parts."""
+    top, h = pg.y + 4.0, FIG_H
+    pg.box(M, top, W - 2 * M, h)
+    models = doc.get("model", {})
+    shown = page.get("figure", {}).get("added", [])
+    missing = [parts[p]["name"] for p in step["parts"] if p not in models and p not in shown]
+    if "figure" in page:
+        png = os.path.join(OUTPUTS, "figure-step-%02d" % step["n"], "render", "iso.png")
+        if not os.path.isfile(png):
+            raise PageError("no %s: run python3 product/assembly/figures.py, then odw render update product" %
+                            os.path.relpath(png, assembly.REPO))
+        with open(png, "rb") as fh:
+            data = base64.b64encode(fh.read()).decode("ascii")
+        ih = h - 2.0 - (8.0 if missing else 0.0)    # the caption below the image, never over it
+        iw = ih * FIG_SIZE[0] / FIG_SIZE[1]
+        pg.parts.append('<image x="%.2f" y="%.2f" width="%.2f" height="%.2f" href="data:image/png;base64,%s"/>' %
+                        ((W - iw) / 2, top + 1.0, iw, ih, data))
+        pg.box(M + 3, top + 3.2, 3.0, 3.0, stroke="none", fill=BLUE)
+        pg.text(M + 7.5, top + 5.6, "added in this step", size=2.6, fill=MUTED)
+        pg.box(M + 3, top + 7.7, 3.0, 3.0, stroke=RULE, fill=GREY)
+        pg.text(M + 7.5, top + 10.1, "already in place", size=2.6, fill=MUTED)
+        if missing:
+            pg.y = top + h - 7.0
+            pg.para(M + 3, "Not drawn, no STEP export yet: " + "; ".join(missing), W - 2 * M - 6, size=2.6,
+                    fill=MUTED)
+    else:
+        pg.y = top + h / 2 - 4.0
+        pg.para(M + 20, "No figure: no STEP export yet for " + "; ".join(missing or ["these parts"]),
+                W - 2 * M - 40, size=3.0, fill=MUTED)
+    pg.y = top + h
+
+
 def step_page(doc, page, step, parts, lines, total):
     pg = Page()
     header(pg, doc, "Step %d of %d" % (step["n"], total))
     pg.y += 9.0
     pg.text(M, pg.y, "%d. %s" % (step["n"], step["title"]), size=6.0, weight="bold")
-    top = pg.y + 4.0
-    pg.box(M, top, W - 2 * M, 78.0)
-    pg.text(W / 2, top + 40.0, "Figure pending: rendered from the STEP exports", size=3.0, fill=MUTED, anchor="middle")
-    pg.y = top + 78.0
+    figure(pg, doc, page, step, parts)
     pg.label("Parts this step adds")
     parts_table(pg, [(lines[p], parts[p]["name"], parts[p]["qty"], parts[p]["kind"], parts[p]["status"])
                      for p in step["parts"]] + [(0, w, 0, "brought in", "") for w in
@@ -189,7 +227,8 @@ def cover(doc, parts, steps, lines):
                "pass before the next.", W - 2 * M, size=3.2, fill=MUTED)
     pg.label("How to read a page")
     pg.para(M, "Kinds, as the BOM gives them: made (fabricated to its drawing and STEP), bought, consumable "
-               "(material), assembly (another component, assembled); brought in (a sub-assembly from an earlier step or another component).", W - 2 * M, size=3.2)
+               "(material), assembly (another component, assembled); brought in (a sub-assembly from an earlier step "
+               "or another component).", W - 2 * M, size=3.2)
     pg.y += 4.2
     pg.mark(M, pg.y)
     pg.text(M + 20, pg.y, "a value or part not yet verified (typical values, or not chosen): confirm it before use.",
@@ -231,6 +270,8 @@ def build(repo=assembly.REPO):
     extra = [k for k in pages if k not in src.values()]
     if missing or extra:
         raise PageError("instructions.toml: no page for %s; no step for %s" % (missing or "-", extra or "-"))
+    if [p["step"] for p in doc["page"]] != [src[s["n"]] for s in steps]:
+        raise PageError("instructions.toml: the pages are not in the steps' order (figures.py numbers them by it)")
     lines = bom_lines(parts, steps)
     out = {"page-00.svg": cover(doc, parts, steps, lines)}
     for s in steps:

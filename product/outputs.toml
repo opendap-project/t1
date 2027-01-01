@@ -1,6 +1,63 @@
 # The product's committed visual outputs (RFC 0021): odw render update writes them to outputs/.
 schema = "opendap.outputs/v1"
 
+# The figures of the assembly instructions (product/assembly/figures.py): each step's scene, its iso view.
+[[source]]
+type = "blender"
+path = "assembly/figures/step-01.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-01"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-02.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-02"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-03.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-03"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-04.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-04"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-06.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-06"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-10.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-10"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-12.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-12"
+
 # The prototype's assembly instructions (product/assembly/instructions.py): the cover and a page per step, one PDF.
 [[source]]
 type = "svg"

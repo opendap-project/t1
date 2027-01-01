@@ -106,11 +106,11 @@ repos:
         files: ^(case/(parts/|core/core\.toml$|speaker-box/box\.toml$|back-cover/(cover\.toml|cad/checks\.md)$|pocket-floor/floor\.toml$|docs/adr/|export/)|interfaces/faceplate/interface\.toml$)
       - id: product-assembly-current
         # The mechanical BOM and the assembly sequence from the exports and interfaces/ (product/assembly).
-        name: product mechanical BOM, assembly sequence and instructions current (assembly.py, instructions.py --check, tests)
-        entry: sh -c 'python3 -m unittest discover -s product/assembly/tests -p "test_*.py" && python3 product/assembly/assembly.py --check && python3 product/assembly/instructions.py --check'
+        name: product mechanical BOM, assembly sequence, instructions and their figures current (assembly.py, figures.py, instructions.py --check, tests)
+        entry: sh -c 'python3 -m unittest discover -s product/assembly/tests -p "test_*.py" && python3 product/assembly/assembly.py --check && python3 product/assembly/figures.py --check && python3 product/assembly/instructions.py --check'
         language: system
         pass_filenames: false
-        files: ^(product/assembly/|product/outputs\.toml$|case/export/|board/export/|interfaces/faceplate/interface\.toml$)
+        files: ^(product/assembly/|product/outputs(\.toml$|/figure-)|case/export/|board/export/|interfaces/faceplate/interface\.toml$)
       - id: case-core-checks-current
         # No FreeCAD: the plan checks, and the sha256 of the inputs the interference rows were computed from (the
         # plan, the core's STEP, the board's STEP). A board STEP export (at a tagged board state) triggers it: that

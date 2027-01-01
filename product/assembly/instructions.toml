@@ -8,22 +8,39 @@ schema = "opendap.t1-assembly-instructions/v1"
 title = "OpenDAP T1 prototype assembly instructions"
 scope = "One device, low scale (the first prototypes), plain back cover (CASE-025). The HAT case configuration is not covered."
 
+# The parts a figure can draw: each keyed by its BOM part id, with its component's export STEP (figures.py).
+# min_solid_mm3 leaves out the solids under that volume (the board's small parts, too small at a figure's scale).
+[model]
+speaker-box = { file = "case/export/t1-speaker-box.step" }
+core = { file = "case/export/t1-case-core.step" }
+pocket-floor = { file = "case/export/t1-pocket-floor.step" }
+strip-nut = { file = "case/export/t1-strip-nut.step" }
+main-board = { file = "board/export/t1-main-board.step", min_solid_mm3 = 2.0 }
+back-cover = { file = "case/export/t1-back-cover.step" }
+
 # fixture: what holds the parts while the step is done, at prototype scale ("none": on the bench, by hand).
+# figure: the models the step adds (blue) and those already in place (grey), the side the step works on (front, the
+# faceplate's; back, the cover's) and how far the added models stand off toward the viewer (mm). A step whose parts
+# have no model yet has no figure; its page names the parts not drawn.
 [[page]]
 step = "speaker-box"
 fixture = "none"
+figure = { added = ["speaker-box"], side = "back" }
 
 [[page]]
 step = "core-prep"
 fixture = "none (the dowels' press is the step's tool, not specified)"
+figure = { added = ["core"], side = "back" }
 
 [[page]]
 step = "pocket-floor"
 fixture = "none at prototype scale (a fixture at high scale, case ADR 0007)"
+figure = { added = ["pocket-floor"], context = ["core"], side = "back", explode_mm = 18.0 }
 
 [[page]]
 step = "strip-nut"
 fixture = "the strips' own assembly (at the assembler, with the switches' reflow)"
+figure = { added = ["strip-nut"], side = "front" }
 
 [[page]]
 step = "Mate the side-key strips"
@@ -32,6 +49,7 @@ fixture = "none"
 [[page]]
 step = "Fit the board"
 fixture = "none"
+figure = { added = ["main-board"], context = ["core", "pocket-floor"], side = "front", explode_mm = 22.0 }
 
 [[page]]
 step = "Fit the faceplate"
@@ -48,6 +66,7 @@ fixture = "the setting tool: a force gauge or a calibrated spring plunger on a h
 [[page]]
 step = "speaker-box-in"
 fixture = "none"
+figure = { added = ["speaker-box"], context = ["core", "pocket-floor", "main-board"], side = "back", explode_mm = 16.0 }
 
 [[page]]
 step = "Fit the pack"
@@ -56,3 +75,4 @@ fixture = "none"
 [[page]]
 step = "back-cover"
 fixture = "none"
+figure = { added = ["back-cover"], context = ["core", "pocket-floor", "main-board", "speaker-box"], side = "back", explode_mm = 22.0 }

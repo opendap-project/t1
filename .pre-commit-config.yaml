@@ -252,7 +252,7 @@ repos:
         entry: python3 -m unittest discover -s faceplates/touch/hardware/faceplate-flex/pcb/tests
         language: system
         pass_filenames: false
-        files: ^(faceplates/touch/hardware/faceplate-flex/|interfaces/faceplate/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
+        files: ^(faceplates/touch/hardware/(faceplate-flex/|anchor-stack\.toml$)|interfaces/faceplate/|board/hardware/main-board/t1-main-board\.kicad_pcb$|board/export/t1-main-board\.facts\.json$)
       - id: faceplate-flex-board-current
         name: Touch faceplate flex board current (pcb/build.py --check, KiCad's Python, a few seconds)
         entry: python3 faceplates/touch/hardware/faceplate-flex/pcb/build.py --check

@@ -30,7 +30,7 @@
 
 3. **The anchors thread into captive nuts.** The M2 machine screw passes the standoff and threads into a thin square nut, DIN 562 M2 (s 4.0 mm, m 1.2 mm), stainless A2. The nut sits in a square pocket of the frame above the standoff:
    - the standoff takes a 2.2 mm clearance bore (ISO 273 fine, as the board's hole). Its wall is 0.8 mm, and the clamp's compression in it is about 13 MPa;
-   - the frame reaches 1.5 mm above the seat at each anchor: the nut's 1.2 mm and 0.3 mm of skin to the display;
+   - the frame reaches 2.07 mm above the seat at each anchor (item 6);
    - the pocket stops the nut turning and holds it when the screw is out; the display closes it.
 4. **Why the nut** (the tool's joint matrix; the clamp 100 N per anchor, so the specified torque 0.040 N m; a repairer's precision screwdriver taken at 0.25 N m on an M2 screw, **UNVERIFIED**):
 
@@ -44,7 +44,22 @@
 
    A stripped or lost nut is a standard part, and so is the screw: the faceplate itself is never the part that fails.
 5. **Assembly torque 0.04–0.09 N m.** The lower end gives the 100 N clamp, the upper end stays under a third of the nut's strength. The thread is metal, so it takes repair and the occasional faceplate change, 10 cycles and more.
-6. **The pocket's keep-out, and the flex.** At each anchor the faceplate's volume from the seat (z 6.1) to z 7.6, within 3.0 mm of the anchor's centre, is the nut's pocket. The nut's flats lie on the body's x and y axes. In plan the flex comes closer than that: it passes 2.10 mm from the H1 and H3 centres, and no M2 nut is narrower than 2.0 mm to its flats. So the flex passes the anchors below the seat, at the standoffs' level (z 4.8–6.1), where its envelope is checked against the 3.8 mm standoff; no part of the flex enters a pocket's keep-out. The flex's route and folds are still owed by the mechanics (faceplate flex spec §9 item 2), and this is one of their inputs.
+6. **The pocket's keep-out, and the flex.** In plan the flex passes 2.10 mm from the H1 and H3 centres, and no M2 nut is narrower than 2.0 mm to its flats. So they are separated in z, and the flex keeps one level: it runs in a channel recessed into the frame's underside, and a frame floor covers it under each nut. The stack at each anchor, from the seat (z 6.1) up, is data in [`hardware/anchor-stack.toml`](../../hardware/anchor-stack.toml). The flex's tests check it:
+
+   | Layer | Thickness (mm) | Source |
+   |---|---|---|
+   | Channel clearance below the flex | 0.05 | design choice |
+   | The flex | 0.168 | faceplate flex spec §3 (finished 2-layer stack) |
+   | Its adhesive to the channel's ceiling | 0.05 | design choice (**UNVERIFIED**, the tape's data sheet) |
+   | Frame floor under the nut | 0.30 | design choice |
+   | The nut | 1.20 | DIN 562 M2 |
+   | Skin to the display | 0.30 | design choice |
+
+   - The nut sits 0.30 mm of frame above the flex.
+   - The frame reaches 2.07 mm above the seat at each anchor.
+   - Within 3.0 mm of an anchor the flex is bare: no part and no stiffener.
+   - The nut's flats lie on the body's x and y axes.
+   - Board parts under the keep-out stay at least 0.1 mm under the seat.
 7. **The nut near the antenna.** The nut sits at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045), so the top anchors carry no metal beyond what they already have (board ADR 0018).
 
 | DFM | Low scale (prototype) | High scale (production) |

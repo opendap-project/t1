@@ -24,11 +24,11 @@ Anchors: an M2 x 0.4 machine screw from the back into a 1.6 mm bore in a 3.8 mm 
 
 ## The screw joint
 
-The frame is PC-GF10. Each anchor needs 100 N of clamp, so the specified torque is 0.040 N m (T = K F d). A repairer's precision screwdriver is taken to apply 0.25 N m to an M2 screw (**UNVERIFIED**). A joint passes when its weakest element survives that hand torque, when it carries at least 3 x the specified torque, when it takes 10 re-uses, and when the frame above the seat stays within 2.0 mm. The screw itself reaches its proof load at 0.373 N m.
+The frame is PC-GF10. Each anchor needs 100 N of clamp, so the specified torque is 0.040 N m (T = K F d). A repairer's precision screwdriver is taken to apply 0.25 N m to an M2 screw (**UNVERIFIED**). A joint passes when its weakest element survives that hand torque, when it carries at least 3 x the specified torque, when it takes 10 re-uses, and when the frame above the seat stays within 2.1 mm. The screw itself reaches its proof load at 0.373 N m.
 
 | Option | Fails first | At (N m) | Margin over the specified torque | Hand torque | Re-use | Frame above the seat (mm) | Sourcing | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff | nut | 0.290 | 7.2 x | survives | metal thread: 10 re-uses and more | 1.5 | DIN 562 M2 stainless: a standard part from many makers | pass | - |
+| M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff | nut | 0.290 | 7.2 x | survives | metal thread: 10 re-uses and more | 2.1 | DIN 562 M2 stainless: a standard part from many makers | pass | - |
 | Press-in threaded insert for plastics, M2 | - (wall) | 0.373 | 9.3 x | survives | metal thread | 0.0 | several makers | fail | wall |
 | Tapped M2 with a deeper frame at the anchors (5 mm engagement, within the display's stack) | frame thread | 0.283 | 7.1 x | survives | a tapped plastic thread: wears with each re-use (UNVERIFIED) | 5.0 | no extra part | fail | stack; reuse marginal |
 | Thread-forming screw for thermoplastics (30 degree flank, 2.0 mm nominal; a generic form several makers make) into a cored hole | frame thread | 0.181 | 4.5 x | strips | each re-insertion can cut a new thread into the plastic; few re-uses (UNVERIFIED) | 2.3 | several makers, but a proprietary thread form, not metric: the screw changes from the interface's M2 | fail | hand; stack; reuse marginal; sourcing marginal |

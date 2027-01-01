@@ -137,7 +137,7 @@ dfm_high = "die cast and machined, or machined; anodised"
 # - the joint passes when its weakest element survives the hand torque, when it carries at least 3 x the specified
 #   torque (the torque that gives the clamp), and when it survives 10 re-uses.
 clamp_n = 100
-stack_allowance_mm = 2.0   # the frame depth above the seat ADR 0003 allots; more adds to the faceplate's thickness
+stack_allowance_mm = 2.1   # the frame depth above the seat at the anchors ADR 0003 allots; more adds to the faceplate's thickness
 hand_torque_nm = 0.25
 margin_target = 3.0
 frame_material = "pc-gf10"
@@ -150,7 +150,7 @@ nut_proof_stress_mpa = 350   # ISO 3506-2, thin nuts (0.5 d <= m < 0.8 d), prope
 nut_source = "DIN 562 (M2: s 4.0, m 1.2 mm); ISO 3506-2 class 035"
 antenna = "a 4 mm nut at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045): no metal beyond what the anchor already has"
 engagement_mm = 1.2
-frame_depth_mm = 1.5      # the nut's 1.2 mm and a 0.3 mm skin to the display; the standoff takes the clearance bore
+frame_depth_mm = 2.07     # ADR 0003 item 6: the flex channel 0.27, a 0.3 floor, the nut 1.2, a 0.3 skin (hardware/anchor-stack.toml)
 standoff_bore_mm = 2.2    # ISO 273 fine clearance for M2, as the board hole (CB-09); compression at the clamp about 13 MPa
 reuse = "metal thread: 10 re-uses and more"
 reuse_ok = "pass"

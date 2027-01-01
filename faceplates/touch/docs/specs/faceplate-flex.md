@@ -223,7 +223,7 @@ Rail classes from t1 ADR 0005; every conductor is rated (IPC-2221B, external lay
 ## 9. Inputs needed from the mechanics and the case
 
 1. **Tail:** the FH35C's position and orientation on the board (contact 1's side), the face the tail is inserted with, the tail's exit direction, and room to work the back-flip actuator with the tail inserted (interface §8).
-2. **Route** from the FH35C to the component area within the 1.3 mm gap (only the tail and its stiffener enter it), the folds and the radius each has (≥ 1.7 mm wanted, 1.2 mm absolute).
+2. **Route** from the FH35C to the component area within the 1.3 mm gap (only the tail and its stiffener enter it), the folds and the radius each has (≥ 1.7 mm wanted, 1.2 mm absolute). At the anchors the flex's level is set: a channel in the frame's underside just above the seat, bare within 3.0 mm of each anchor, under the captive nut's frame floor ([`anchor-stack.toml`](../../hardware/anchor-stack.toml), faceplate ADR 0003 item 6; checked by `pcb/tests/test_anchor_stack.py`).
 3. **Component area:** where it sits outside the display footprint, and the height there for FH12 (2.0 mm) + stiffener + flex.
 4. **Display tails:** whether they reach the FH12 unbent, from the Focus master drawing (tail lengths, TFT tail pitch).
 5. **Front parts:** positions of the ambient light sensor, status LED (FPT-023) and microphone port (FPT-024) on the front, and whether they sit on arms of this flex.

@@ -1,0 +1,41 @@
+# The touch faceplate's stack at each anchor (faceplate ADR 0003 item 6), from the faceplate seat (z 6.1 in the
+# CASE-012 frame, t1 faceplate interface [mechanical] anchors) upward. The flex runs in a channel recessed into the
+# frame's underside; a frame floor covers it under the captive M2 nut. faceplate-flex/pcb/tests/test_anchor_stack.py
+# checks the stack, the flex's parts against the keep-out and the board's parts under it.
+
+seat_z_mm = 6.1
+board_front_z_mm = 4.8
+keep_out_radius_mm = 3.0     # the nut's corners (2.83 mm, DIN 562 s 4.0) and clearance
+board_clearance_mm = 0.1     # board parts under the keep-out stay this far under the seat
+nut_flats = "x and y"
+
+# From the seat up; thickness in mm.
+[[layer]]
+name = "channel clearance below the flex"
+mm = 0.05
+source = "design choice"
+
+[[layer]]
+name = "flex"
+mm = 0.168
+source = "faceplate flex spec §3: the 2-layer stack, about 0.168 mm finished"
+
+[[layer]]
+name = "flex adhesive to the channel's ceiling"
+mm = 0.05
+source = "design choice; UNVERIFIED until the tape's data sheet"
+
+[[layer]]
+name = "frame floor under the nut"
+mm = 0.30
+source = "design choice"
+
+[[layer]]
+name = "nut"
+mm = 1.20
+source = "DIN 562 M2: m 1.2 mm"
+
+[[layer]]
+name = "skin to the display"
+mm = 0.30
+source = "design choice"

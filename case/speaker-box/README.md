@@ -9,6 +9,7 @@ The T1 speaker box (board ADR 0035, [case ADR 0004](../docs/adr/0004-the-speaker
 - `cad/check.py`: the springs' window and the spring pins' height, the box's in-plane fit at the pins, its clearances, the duct against the core's slit, the back volume and the module board's hole webs (plain Python).
 - `cad/freecad_write.py`: builds the body and measures the back chamber (run by freecadcmd).
 - `cad/build.py`: runs them, writes `case/export/t1-speaker-box.step` and `cad/checks.md`, and runs `odw mech interfere` against the board's and the core's STEPs; `--check` compares `cad/checks.md` with the data without FreeCAD.
+- `drawing.toml` and `cad/drawing.py`: the speaker box's fab drawing (engine: `case/cad/sheet.py`). The data names the datums and the critical features with their tolerances and sources; the tool reads every nominal from the plan and writes `drawing.md` and the sheet, `case/export/t1-speaker-box-drawing.svg`, printed to PDF by `odw render update case` (`case/outputs.toml`); `--check` fails on a missing feature, a tolerance that no longer equals the data it cites, or a stale output.
 - `cad/tests/`: `python3 -m unittest discover -s case/speaker-box/cad/tests`.
 
 The case core builds the lugs, dowel holes and the insert's boss and hole from this plan (`case/core/cad/plan.py`, `speaker_mount`).

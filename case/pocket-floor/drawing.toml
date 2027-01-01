@@ -1,0 +1,66 @@
+# The pocket-floor sheet's fab drawing (cad/drawing.py renders it with case/cad/sheet.py to drawing.md and the
+# export's sheet; do not draw by hand). The STEP (export/t1-pocket-floor.step) governs every dimension; the drawing
+# names the features whose tolerance is tighter than the general class, their datums and where each tolerance comes
+# from. Every nominal is read from the sheet's plan (the case core's plan, pocket_floor), never typed here. The core's
+# floor ledges and lock slots it sits against are drawn faint: they are the core's features (case/core/drawing.toml).
+
+[sheet]
+title = "OpenDAP T1 pocket floor: fab drawing"
+step = "t1-pocket-floor.step"
+units = "mm; CASE-012 frame: origin at the device centre, +y toward the top wall, +z toward the faceplate"
+general = "ISO 2768-m"
+general_source = "case/core/core.toml [openings] (CB-03: ISO 2768-m on the case)"
+material = "aluminium 5052-H32, 0.3 mm (case ADR 0007; floor.toml [sheet])"
+scale = "plan view 2:1"
+notes = [
+  "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
+  "A flat part: cut the outline, holes and notches from the 0.3 mm sheet (laser or stamping); no bend.",
+  "Datum A: the sheet's board face (z 2.048), which carries the liner. B: its long edges (x). C: its bottom edge (y -28.55, the pocket's start, CB-04).",
+  "The sheet sits under the core's floor ledges (case ADR 0008), drawn faint. The polyimide liner on its board face is a bought film (the BOM), applied after cutting.",
+  "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
+]
+
+[[datum]]
+name = "A"
+what = "the sheet's board face, under the liner (z 2.048)"
+features = ["sheet"]
+mark = { xy = [-14.0, 6.0] }
+
+[[datum]]
+name = "B"
+what = "the sheet's long edges (its x centre plane)"
+features = ["sheet"]
+mark = { xy = [30.8, 1.0] }
+
+[[datum]]
+name = "C"
+what = "the sheet's bottom edge (y -28.55)"
+features = ["sheet"]
+mark = { xy = [-14.0, -29.2] }
+
+[[critical]]
+name = "Sheet outline (B, C)"
+features = ["sheet"]
+what = "the edges 0.1 inside the core's inner walls; never wider, so it drops in under the ledges"
+tag_at = { xy = [29.95, 12.0] }
+tol = [
+  { on = "outline to B and C", plus = 0.0, minus = 0.1, from = "case/pocket-floor/floor.toml#sheet.edge_clearance_mm" },
+]
+
+[[critical]]
+name = "Thickness"
+features = ["sheet"]
+what = "0.3: the liner's face at the ledges' underside (z 2.098) with the 0.05 liner"
+tag_at = { xy = [-5.0, 12.0] }
+tol = [
+  { on = "thickness", plus = 0.0, minus = 0.0, source = "the sheet's standard thickness tolerance, from the mill certificate (UNVERIFIED: not stated in floor.toml)" },
+]
+
+[[critical]]
+name = "Holes and notches"
+features = ["sheet-notch-*", "sheet-hole-*", "sheet-relief-*", "sheet-cover-detect-hole", "sheet-strip-lock-slot-*"]
+what = "each 0.2 clear of the core feature or board part through it (the ribs, bosses, stops, strip locks, cover seats, contacts and post)"
+tol = [
+  { on = "outline", plus = 0.1, minus = 0.0, source = "never smaller than nominal, so the 0.2 clearance (floor.toml [sheet] hole_clearance_mm) never shrinks by more than the position's 0.1; design choice" },
+  { on = "position to B and C", plus = 0.1, minus = 0.1, source = "half the 0.2 clearance (floor.toml [sheet] hole_clearance_mm); design choice" },
+]

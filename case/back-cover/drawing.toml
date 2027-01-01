@@ -1,0 +1,86 @@
+# The back cover's fab drawing (cad/drawing.py renders it with case/cad/sheet.py to drawing.md and the export's sheet;
+# do not draw by hand). The STEP (export/t1-back-cover.step) governs every dimension; the drawing names the features
+# whose tolerance is tighter than the general class, their datums and where each tolerance comes from. The nominal of
+# every feature is read from the cover's plan, never typed here. Rows: as in case/core/drawing.toml.
+
+[sheet]
+title = "OpenDAP T1 back cover: fab drawing"
+step = "t1-back-cover.step"
+units = "mm; CASE-012 frame: origin at the device centre, +y toward the top wall, +z toward the faceplate"
+general = "ISO 2768-m"
+general_source = "case/core/core.toml [openings] (CB-03: ISO 2768-m on the case)"
+material = "polycarbonate (cover.toml [plate]), grade not chosen"
+scale = "plan view 2:1, hook section 8:1, post section 4:1"
+notes = [
+  "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.",
+  "Datum A: the plate's inner face, which seats on the core's ledges. B: the plate's long edges (x). C: its short edges (y).",
+  "The STEP draws each hook as assembled, stretched by the 0.03 interference: cut the nose's retention face 4.1 from A (free), not 4.13.",
+  "The seal (foam strip or TPE lip), the preload foam patches and the detect pill are bought or die-cut parts (the BOM), not cut here.",
+  "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
+]
+
+# The hooks' free length, checked against cover.toml: the nose's retention face from A, as cut.
+[hook_free]
+face_to_a_mm = 4.1
+from = ["case/back-cover/cover.toml#hook.length_mm", "case/back-cover/cover.toml#hook.nose_height_mm"]
+
+[[datum]]
+name = "A"
+what = "the plate's inner face, seated on the core's ledges (z -10.6)"
+features = ["plate"]
+mark = { xy = [-22.0, -40.0], xz = [-28.7, -10.2] }
+
+[[datum]]
+name = "B"
+what = "the plate's long edges (its x centre plane)"
+features = ["plate"]
+mark = { xy = [30.8, -8.0], xz = [-29.0, -12.9] }
+
+[[datum]]
+name = "C"
+what = "the plate's short edges (its y centre plane)"
+features = ["plate"]
+mark = { xy = [2.0, -46.9] }
+
+[[critical]]
+name = "Plate outline (B, C)"
+features = ["plate"]
+what = "the edge 0.1 inside the core's inner walls a side; never wider, so it never binds in the opening"
+tol = [
+  { on = "outline to B and C", plus = 0.0, minus = 0.1, from = "case/back-cover/cover.toml#plate.clearance_mm" },
+]
+
+[[critical]]
+name = "Hooks: retention face"
+features = ["hook-[1-9]-nose"]
+what = "the nose's lower face, 4.1 from A as cut (free): it meets the core's recess 0.03 higher, so the hook pulls the plate onto its seats"
+tol = [
+  { on = "face to A", plus = 0.03, minus = 0.0, from = "case/back-cover/cover.toml#hook.interference_mm" },
+]
+note = "longer loses at most the pull; never shorter, so the hook's strain stays the one cad/check.py computed"
+
+[[critical]]
+name = "Hooks: nose undercut"
+features = ["hook-[1-9]-nose"]
+what = "the nose's depth into the recess (0.35), inside the recess's 0.05 clearance"
+tol = [
+  { on = "depth", plus = 0.0, minus = 0.05, from = "case/back-cover/cover.toml#core.recess_clearance_mm" },
+]
+
+[[critical]]
+name = "Hooks: beams"
+features = ["hook-[1-9]"]
+what = "each cantilever 0.8 thick and 4.0 wide on its wall's site; its position along the wall within the recess's 0.2 a side"
+tol = [
+  { on = "thickness", plus = 0.0, minus = 0.0, source = "general class; the strain (cover.toml [material], UNVERIFIED) scales with it, so the shop states its class" },
+  { on = "position along the wall", plus = 0.2, minus = 0.2, source = "cad/plan.py core_features: the recess 0.4 longer than the hook (0.2 a side)" },
+]
+
+[[critical]]
+name = "Cover-detect post"
+features = ["detect-post"]
+what = "its tip sets the pill's compression on the board's pads (cover.toml [detect] compression window)"
+tol = [
+  { on = "tip to A", plus = 0.05, minus = 0.05, from = "case/back-cover/cover.toml#detect.tolerance.low" },
+  { on = "position to B and C", plus = 0.0, minus = 0.0, source = "general class: the pocket floor's hole clears it by 0.3 (cover.toml [detect] floor_hole_clearance_mm)" },
+]

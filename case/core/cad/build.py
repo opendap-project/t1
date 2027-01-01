@@ -272,6 +272,9 @@ def component_yaml(props, density):
             "  - path: t1-pocket-floor.step\n    domain: mechanics\n"
             "  - path: t1-case-parts.toml\n    domain: mechanics\n"
             "  - path: t1-case-core-drawing.svg\n    domain: mechanics\n"
+            "  - path: t1-back-cover-drawing.svg\n    domain: mechanics\n"
+            "  - path: t1-pocket-floor-drawing.svg\n    domain: mechanics\n"
+            "  - path: t1-speaker-box-drawing.svg\n    domain: mechanics\n"
             "mechanics:\n  mass_g: %s\n  center_of_gravity_mm: [%s, %s, %s]\n" % (
                 committed_version() or "v0.3.0", STEP, mass, com[0], com[1], com[2]))
 

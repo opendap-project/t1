@@ -1,0 +1,70 @@
+# The speaker box's fab drawing (cad/drawing.py renders it with case/cad/sheet.py to drawing.md and the export's
+# sheet; do not draw by hand). The STEP (export/t1-speaker-box.step) governs every dimension; the drawing names the
+# features whose tolerance is tighter than the part's general tolerance, their datums and where each tolerance comes
+# from. Every nominal is read from the box's plan, never typed here.
+
+[sheet]
+title = "OpenDAP T1 speaker box: fab drawing"
+step = "t1-speaker-box.step"
+units = "mm; CASE-012 frame: origin at the device centre, +y toward the top wall, +z toward the faceplate"
+general = "±0.05 (machined, low scale)"
+general_mm = 0.05
+general_from = "case/speaker-box/box.toml#body.general_tol_mm.low"
+general_source = "case/speaker-box/box.toml [body] general_tol_mm, low scale (UNVERIFIED typical)"
+material = "polycarbonate, machined (box.toml [body])"
+scale = "plan view 2:1, side view 2:1, end view 4:1"
+notes = [
+  "The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general tolerance.",
+  "Datum A: the ear's and the fin's tops, which seat on the core's lugs. B: the ear's dowel hole (round). C: the fin's slot (orientation).",
+  "Machine the critical features in one setup (box.toml [body]).",
+  "The speaker, the module board, the adhesive frame and ring, the gasket, the two dowels, the screw and the core's insert are bought or die-cut parts (the BOM), not cut here.",
+  "Tolerances marked UNVERIFIED rest on typical values; the shop states what its process holds before cutting.",
+]
+
+[[datum]]
+name = "A"
+what = "the ear's and the fin's tops, seated on the core's lugs (z -3.0 and -3.7)"
+features = ["ear", "fin"]
+mark = { xy = [-8.0, -26.6], xz = [20.6, -2.2], yz = [-28.4, -2.2] }
+
+[[datum]]
+name = "B"
+what = "the ear's dowel hole (round)"
+features = ["ear-dowel-hole"]
+
+[[datum]]
+name = "C"
+what = "the fin's dowel slot (orientation)"
+features = ["fin-slot"]
+
+[[critical]]
+name = "Ear dowel hole (B)"
+features = ["ear-dowel-hole"]
+what = "reamed for the ISO 2338 1.0 h6 dowel (box.toml [mount] dowel)"
+tol = [
+  { on = "diameter 1.0 H7", plus = 0.01, minus = 0.0, source = "ISO 286-2: H7 over 0 to 3 mm is +0.010/0; box.toml [mount] dowel_source (reamed 1.0 H7)" },
+]
+
+[[critical]]
+name = "Fin dowel slot (C)"
+features = ["fin-slot", "fin-slot-end-*"]
+what = "1.0 wide across, 1.8 long toward B: the second dowel locates the box's turn, not its position"
+tol = [
+  { on = "width 1.0 H7", plus = 0.01, minus = 0.0, source = "ISO 286-2: H7 over 0 to 3 mm is +0.010/0; box.toml [mount] dowel_source (1.0 x 1.8 slot)" },
+]
+
+[[critical]]
+name = "Seat rim"
+features = ["seat"]
+what = "its top to the walls' tops: the speaker's springs' working window under the module board (board ADR 0035)"
+tol = [
+  { on = "top to the walls' tops", plus = 0.025, minus = 0.025, from = "case/speaker-box/box.toml#body.critical_tol_mm.low" },
+]
+
+[[critical]]
+name = "Pegs and tower"
+features = ["peg-1", "peg-2", "tower"]
+what = "the module board's locating pegs and the tower under its spring pins, placed from the dowel holes"
+tol = [
+  { on = "position to B and C", plus = 0.025, minus = 0.025, from = "case/speaker-box/box.toml#body.critical_tol_mm.low" },
+]

@@ -60,7 +60,7 @@ repos:
         entry: python3 -m unittest discover -s case/core/cad/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(case/core/|case/speaker-box/|case/back-cover/|case/pocket-floor/)
+        files: ^(case/cad/|case/core/|case/speaker-box/|case/back-cover/|case/pocket-floor/)
       - id: case-speaker-box-tests
         name: case speaker box planner and checks tests (unittest)
         entry: python3 -m unittest discover -s case/speaker-box/cad/tests -p 'test_*.py'
@@ -127,7 +127,15 @@ repos:
         entry: python3 case/core/cad/drawing.py --check
         language: system
         pass_filenames: false
-        files: ^(case/core/|case/studies/(side-buttons|floor-retention|wall-band)/|case/speaker-box/box\.toml$|case/export/t1-case-core-drawing\.svg$|board/export/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+        files: ^(case/cad/sheet\.py$|case/core/|case/studies/(side-buttons|floor-retention|wall-band)/|case/speaker-box/box\.toml$|case/export/t1-case-core-drawing\.svg$|board/export/|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+      - id: case-part-drawings-current
+        # The back cover's, the pocket-floor sheet's and the speaker box's fab drawings (each part's drawing.toml,
+        # the engine case/cad/sheet.py): as the core's, checked against their plans and the data they cite.
+        name: case part drawings current (drawing.py --check)
+        entry: sh -c 'python3 case/back-cover/cad/drawing.py --check && python3 case/pocket-floor/cad/drawing.py --check && python3 case/speaker-box/cad/drawing.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/cad/sheet\.py$|case/back-cover/|case/pocket-floor/|case/speaker-box/|case/core/|case/studies/(side-buttons|floor-retention|wall-band)/|case/export/t1-(back-cover|pocket-floor|speaker-box)-drawing\.svg$|board/export/|board/hardware/speaker-module/module\.toml$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-core-interior-current
         # The ledges, stops, strip ribs and sheet notches the floor-retention and wall-band studies decide, as the
         # core builds them (case/core/interior.toml), and the back cover's preload patches over the stops.

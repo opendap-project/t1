@@ -6,3 +6,19 @@ schema = "opendap.outputs/v1"
 type = "svg"
 path = "export/t1-case-core-drawing.svg"
 name = "t1-case-core-drawing"
+
+# The back cover's, the pocket-floor sheet's and the speaker box's fab drawings (each part's cad/drawing.py)
+[[source]]
+type = "svg"
+path = "export/t1-back-cover-drawing.svg"
+name = "t1-back-cover-drawing"
+
+[[source]]
+type = "svg"
+path = "export/t1-pocket-floor-drawing.svg"
+name = "t1-pocket-floor-drawing"
+
+[[source]]
+type = "svg"
+path = "export/t1-speaker-box-drawing.svg"
+name = "t1-speaker-box-drawing"

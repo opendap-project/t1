@@ -16,6 +16,51 @@
     "rsvg-convert": "2.63.4"
    },
    "type": "svg"
+  },
+  {
+   "inputs": {
+    "export/t1-back-cover-drawing.svg": "0ee7952d8010111c2ca15370a56eb369c0e48b67d8159f29e70fb86f4083b279"
+   },
+   "name": "t1-back-cover-drawing",
+   "options": "d98505dc0fc7c8e91465785e2bfa9849473d588cd3033c7ad735cbe9bd8b05e7",
+   "outputs": {
+    "t1-back-cover-drawing/t1-back-cover-drawing.pdf": "ac76fea3abd88fc96426ee9738c1c7cb6e1b091fbbfcd9bee96ea98f8bea28cf"
+   },
+   "path": "export/t1-back-cover-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
+  },
+  {
+   "inputs": {
+    "export/t1-pocket-floor-drawing.svg": "325c09d1823d2d54f0358503f607b172b0604b7064637015171fce3716f09038"
+   },
+   "name": "t1-pocket-floor-drawing",
+   "options": "01b553f12d6521494f1a552733b19c85ed0aa84469e0fc5c166305aacdaed272",
+   "outputs": {
+    "t1-pocket-floor-drawing/t1-pocket-floor-drawing.pdf": "4b9de486ee434a65c655a816fe5d136a6edcc17aa738d593dbf66326333b7e73"
+   },
+   "path": "export/t1-pocket-floor-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
+  },
+  {
+   "inputs": {
+    "export/t1-speaker-box-drawing.svg": "902ee1620f5d47ce93bd3a8791253c9ab8320969dff1b3d115d5cff61100ddc0"
+   },
+   "name": "t1-speaker-box-drawing",
+   "options": "04e55d3e94c84fa2ee7952c058be5f071e89dd228dd422f8f04af6119354cd2a",
+   "outputs": {
+    "t1-speaker-box-drawing/t1-speaker-box-drawing.pdf": "127c57a38c3f76e4c19b7ae7ad4987f49246e35910aed1e5740f3515cf7163d6"
+   },
+   "path": "export/t1-speaker-box-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
   }
  ]
 }

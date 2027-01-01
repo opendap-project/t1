@@ -18,6 +18,12 @@ files:
     domain: mechanics
   - path: t1-case-core-drawing.svg
     domain: mechanics
+  - path: t1-back-cover-drawing.svg
+    domain: mechanics
+  - path: t1-pocket-floor-drawing.svg
+    domain: mechanics
+  - path: t1-speaker-box-drawing.svg
+    domain: mechanics
 mechanics:
   mass_g: 11.0
   center_of_gravity_mm: [0.687, 0.582, 0.238]

@@ -2,7 +2,10 @@
 """The T1 prototype's assembly instructions: one A4 page per assembly step, and a cover, as SVG sheets.
 
 Usage:
-    python3 product/assembly/instructions.py [--check]
+    python3 product/assembly/instructions.py [--check | --update]
+
+--update regenerates the whole document in order: assembly.py (the BOM and sequence), figures.py (the scenes),
+odw render update product (the figures' views), these pages, odw render update product again (the PDF).
 
 Reads the sequence and the mechanical BOM (assembly.py: assembly.toml and the case's export) and instructions.toml
 (what a page needs beyond them: the fixture). Each step's page lists the parts it adds with their BOM lines,
@@ -20,6 +23,8 @@ from __future__ import annotations
 
 import base64
 import os
+import shutil
+import subprocess
 import sys
 import tomllib
 from xml.sax.saxutils import escape
@@ -293,7 +298,28 @@ def outputs_pages():
     return [src[0]["path"]] + list(src[0].get("pages", [])) if src else []
 
 
+def update():
+    """The whole chain, in order; the first step that fails stops it."""
+    odw = shutil.which("odw")
+    if not odw:
+        print("instructions.py: odw not found (the Developer Toolkit, public/tools)", file=sys.stderr)
+        return 1
+    py = sys.executable
+    chain = [[py, os.path.join(HERE, "assembly.py")], [py, os.path.join(HERE, "figures.py")],
+             [odw, "render", "update", os.path.join(assembly.REPO, "product")], [py, os.path.abspath(__file__)],
+             [odw, "render", "update", os.path.join(assembly.REPO, "product")]]
+    for cmd in chain:
+        r = subprocess.run(cmd)
+        if r.returncode:
+            print("instructions.py: %s failed (%d)" % (" ".join(os.path.basename(c) for c in cmd[:3]), r.returncode),
+                  file=sys.stderr)
+            return r.returncode
+    return 0
+
+
 def main(argv):
+    if "--update" in argv:
+        return update()
     check = "--check" in argv
     try:
         pages = build()

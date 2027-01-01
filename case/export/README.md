@@ -10,6 +10,10 @@ Consumers read only this folder, never the sources.
 | `t1-case-core.step` | The case core as one solid, CASE-012 frame (origin at the device centre, +z towards the faceplate) |
 | `t1-pocket-floor.step` | The pocket floor's aluminium sheet as one solid, CASE-012 frame (`python3 case/pocket-floor/cad/build.py`) |
 | `t1-strip-nut.step` | The side-key strips' nut, a tapped plate, as one solid in its own frame: origin on the thread's axis at the soldered face (`python3 case/strip-nut/cad/build.py`) |
+| `t1-anchor-screws.step` | The four faceplate and board screws as envelopes (head and shank, ISO 7045 M2 x 3), placed on their seats in the CASE-012 frame (`python3 case/envelopes/cad/build.py`) |
+| `t1-side-key-lock-screws.step` | The four side-key strip lock screws as envelopes (ISO 7045 M1.6 x 3), on the lock bosses in the CASE-012 frame (`case/envelopes`) |
+| `t1-speaker-screw.step` | The speaker box screw as an envelope (ISO 7045 M1.6 x 5), on the box's ear in the CASE-012 frame (`case/envelopes`) |
+| `t1-battery-pack-envelope.step` | The volume the battery pack may take: the pocket's outline through the battery layer, in the CASE-012 frame; not the pack (`case/envelopes`) |
 | `t1-back-cover.step` | The basic back cover with its snap hooks as one solid, CASE-012 frame, as cut: the free part, each hook unstretched (`python3 case/back-cover/cad/build.py`) |
 | `t1-speaker-box.step` | The speaker box's body as one solid, CASE-012 frame (`python3 case/speaker-box/cad/build.py`) |
 | `t1-case-core-drawing.svg` | The case core's fab drawing, a fab input beside its STEP: datums A (boss tops), B and C (the datum pins' bores), the critical features and their tolerances, ISO 2768-m elsewhere (`python3 case/core/cad/drawing.py`; the table is `case/core/drawing.md`; its PDF is `case/outputs/t1-case-core-drawing/t1-case-core-drawing.pdf`, from `odw render update case`) |

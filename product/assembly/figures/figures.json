@@ -112,9 +112,82 @@
   },
   "side": "front"
  },
+ "step-08": {
+  "added": [
+   "anchor-screw"
+  ],
+  "context": [
+   "core",
+   "pocket-floor",
+   "main-board"
+  ],
+  "explode_mm": 14.0,
+  "models": {
+   "anchor-screw": {
+    "file": "case/export/t1-anchor-screws.step",
+    "sha256": "c11bca5709e2ac8264e0733532601328310d31591f801fd18cfb6af5de90650e"
+   },
+   "core": {
+    "file": "case/export/t1-case-core.step",
+    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+   },
+   "main-board": {
+    "file": "board/export/t1-main-board.step",
+    "min_solid_mm3": 2.0,
+    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+   },
+   "pocket-floor": {
+    "file": "case/export/t1-pocket-floor.step",
+    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+   }
+  },
+  "scripts": {
+   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
+   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
+  },
+  "side": "back"
+ },
+ "step-09": {
+  "added": [
+   "side-key-lock-screw"
+  ],
+  "context": [
+   "core",
+   "pocket-floor",
+   "main-board"
+  ],
+  "explode_mm": 14.0,
+  "models": {
+   "core": {
+    "file": "case/export/t1-case-core.step",
+    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+   },
+   "main-board": {
+    "file": "board/export/t1-main-board.step",
+    "min_solid_mm3": 2.0,
+    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+   },
+   "pocket-floor": {
+    "file": "case/export/t1-pocket-floor.step",
+    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+   },
+   "side-key-lock-screw": {
+    "file": "case/export/t1-side-key-lock-screws.step",
+    "sha256": "9f420cd9d372db71ed54bd89a0adbf9a01afd37252dba3a8bb9e19c919c38836"
+   }
+  },
+  "scripts": {
+   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
+   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
+  },
+  "side": "back"
+ },
  "step-10": {
   "added": [
-   "speaker-box"
+   "speaker-box",
+   "speaker-screw"
   ],
   "context": [
    "core",
@@ -123,6 +196,51 @@
   ],
   "explode_mm": 16.0,
   "models": {
+   "core": {
+    "file": "case/export/t1-case-core.step",
+    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+   },
+   "main-board": {
+    "file": "board/export/t1-main-board.step",
+    "min_solid_mm3": 2.0,
+    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+   },
+   "pocket-floor": {
+    "file": "case/export/t1-pocket-floor.step",
+    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+   },
+   "speaker-box": {
+    "file": "case/export/t1-speaker-box.step",
+    "sha256": "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+   },
+   "speaker-screw": {
+    "file": "case/export/t1-speaker-screw.step",
+    "sha256": "22067cb64c9975d6603b81b793d68a37e35184947edf1e19b2f12e0aaa16e09e"
+   }
+  },
+  "scripts": {
+   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
+   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
+  },
+  "side": "back"
+ },
+ "step-11": {
+  "added": [
+   "battery-pack"
+  ],
+  "context": [
+   "core",
+   "pocket-floor",
+   "main-board",
+   "speaker-box"
+  ],
+  "explode_mm": 20.0,
+  "models": {
+   "battery-pack": {
+    "file": "case/export/t1-battery-pack-envelope.step",
+    "sha256": "9063d945d89b39203ba156f2303cac350a4d5c1aa6005f8fe62c1679b5da77e5"
+   },
    "core": {
     "file": "case/export/t1-case-core.step",
     "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"

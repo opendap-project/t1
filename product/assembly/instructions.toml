@@ -8,7 +8,8 @@ schema = "opendap.t1-assembly-instructions/v1"
 title = "OpenDAP T1 prototype assembly instructions"
 scope = "One device, low scale (the first prototypes), plain back cover (CASE-025). The HAT case configuration is not covered."
 
-# The parts a figure can draw: each keyed by its BOM part id, with its component's export STEP (figures.py).
+# The parts a figure can draw: each keyed by its BOM part id, with its component's export STEP (figures.py). The
+# screws and the pack are envelope models (case/envelopes), not the parts.
 # min_solid_mm3 leaves out the solids under that volume (the board's small parts, too small at a figure's scale).
 [model]
 speaker-box = { file = "case/export/t1-speaker-box.step" }
@@ -17,6 +18,10 @@ pocket-floor = { file = "case/export/t1-pocket-floor.step" }
 strip-nut = { file = "case/export/t1-strip-nut.step" }
 main-board = { file = "board/export/t1-main-board.step", min_solid_mm3 = 2.0 }
 back-cover = { file = "case/export/t1-back-cover.step" }
+anchor-screw = { file = "case/export/t1-anchor-screws.step" }
+side-key-lock-screw = { file = "case/export/t1-side-key-lock-screws.step" }
+speaker-screw = { file = "case/export/t1-speaker-screw.step" }
+battery-pack = { file = "case/export/t1-battery-pack-envelope.step" }
 
 # fixture: what holds the parts while the step is done, at prototype scale ("none": on the bench, by hand).
 # figure: the models the step adds (blue) and those already in place (grey), the side the step works on (front, the
@@ -58,19 +63,22 @@ fixture = "none"
 [[page]]
 step = "Screw the faceplate and the board"
 fixture = "none stated"
+figure = { added = ["anchor-screw"], context = ["core", "pocket-floor", "main-board"], side = "back", explode_mm = 14.0 }
 
 [[page]]
 step = "side-key-lock"
 fixture = "the setting tool: a force gauge or a calibrated spring plunger on a hand pusher (case ADR 0009 item 7)"
+figure = { added = ["side-key-lock-screw"], context = ["core", "pocket-floor", "main-board"], side = "back", explode_mm = 14.0 }
 
 [[page]]
 step = "speaker-box-in"
 fixture = "none"
-figure = { added = ["speaker-box"], context = ["core", "pocket-floor", "main-board"], side = "back", explode_mm = 16.0 }
+figure = { added = ["speaker-box", "speaker-screw"], context = ["core", "pocket-floor", "main-board"], side = "back", explode_mm = 16.0 }
 
 [[page]]
 step = "Fit the pack"
 fixture = "none"
+figure = { added = ["battery-pack"], context = ["core", "pocket-floor", "main-board", "speaker-box"], side = "back", explode_mm = 20.0 }
 
 [[page]]
 step = "back-cover"

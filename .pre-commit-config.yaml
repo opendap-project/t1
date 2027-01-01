@@ -261,6 +261,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/strip-nut/|case/cad/sheet\.py$|case/studies/(wall-band|side-key-link|side-buttons)/inputs\.toml$|case/export/t1-strip-nut)
+      - id: case-envelopes
+        # The screws' and the pack's envelope models for the assembly figures (FreeCAD only on a plain build.py run).
+        name: case envelope models (tests, build.py --check)
+        entry: sh -c 'python3 -m unittest discover -s case/envelopes/cad/tests && python3 case/envelopes/cad/build.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/envelopes/|case/cad/sheet\.py$|case/core/|case/speaker-box/box\.toml$|interfaces/faceplate/interface\.toml$|product/records/envelope\.toml$|case/export/t1-(anchor-screws|side-key-lock-screws|speaker-screw|battery-pack-envelope)\.step$)
       - id: case-board-datum-study
         name: board slot datum study tests and results current (unittest, run.py --check)
         entry: sh -c 'cd case/studies/board-datum && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'

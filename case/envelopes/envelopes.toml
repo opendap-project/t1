@@ -1,0 +1,44 @@
+# Envelope models of the bought parts the assembly instructions draw and no STEP exports yet: the screws and the
+# battery pack. Each is an envelope for a figure, not the part: a screw is its head and shank as two cylinders
+# (no recess, no thread), the pack the volume it may take. cad/build.py places them in the CASE-012 frame from the
+# case core's plan (the seats the case draws) and writes one STEP per BOM part to case/export/. Sizes cite their
+# source; a value the plan gives names its feature.
+
+schema = "opendap.t1-case-envelopes/v1"
+
+# The four faceplate and board screws (product BOM "anchor-screw"): ISO 7045 M2 x 3 from the back, the head seated on
+# the floor of each boss's counterbore (the plan's boss-H<n>-counterbore top; case core spec: the boss starts at the
+# counterbore's floor and the head's seat is its end).
+[anchor_screw]
+step = "t1-anchor-screws.step"
+d_mm = 2.0
+head_mm = [4.0, 1.6]
+head_source = "ISO 7045 M2 pan head: dk max 4.0 (core.toml counterbore_source), k max 1.6 (ISO 7045)"
+length_from = "interfaces/faceplate/interface.toml#mechanical.anchors.fastener.screw_length_mm"
+
+# The four side-key strip lock screws (case part "side-key-lock-screw"): ISO 7045 M1.6 x 3 from the back, the head on
+# the back face of each lock boss, centred on its slot (the plan's strip-lock-boss-* and strip-lock-slot-*).
+[lock_screw]
+step = "t1-side-key-lock-screws.step"
+d_mm = 1.6
+head_from = "case/speaker-box/box.toml#mount.screw_head_mm"
+head_source = "ISO 7045 M1.6 pan head, as the speaker box screw's (box.toml)"
+length_mm = 3.0
+length_source = "case/studies/side-key-link/inputs.toml screw: ISO 7045 M1.6 x 3"
+
+# The speaker box screw (case part "speaker-screw"): ISO 7045 M1.6 x 5 from the back through the box's ear into the
+# insert, the head on the ear's back face (box.toml ear_mm: top_z less height), on the insert boss's axis.
+[speaker_screw]
+step = "t1-speaker-screw.step"
+d_mm = 1.6
+head_from = "case/speaker-box/box.toml#mount.screw_head_mm"
+length_from = "case/speaker-box/box.toml#mount.screw_spec.length_mm"
+ear_from = "case/speaker-box/box.toml#mount.ear_mm"
+
+# The battery pack (product BOM "battery-pack"): the volume it may take, the pocket's outline (CB-04) through the
+# battery layer (the plan's planes, from product/records/envelope.toml). Its corners are square: the pack's outline is
+# not chosen.
+[pack]
+step = "t1-battery-pack-envelope.step"
+outline_from = "case/core/core.toml#floor.pocket"
+layer = "battery"

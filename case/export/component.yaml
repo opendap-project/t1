@@ -16,6 +16,14 @@ files:
     domain: mechanics
   - path: t1-strip-nut.step
     domain: mechanics
+  - path: t1-anchor-screws.step
+    domain: mechanics
+  - path: t1-side-key-lock-screws.step
+    domain: mechanics
+  - path: t1-speaker-screw.step
+    domain: mechanics
+  - path: t1-battery-pack-envelope.step
+    domain: mechanics
   - path: t1-case-parts.toml
     domain: mechanics
   - path: t1-case-core-drawing.svg

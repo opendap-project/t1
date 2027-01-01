@@ -24,7 +24,7 @@ reported as unused: the part is single rank and board ADR 0024 decision 4 leaves
     python3 board/studies/layout/ddr-ballmap/check.py
     python3 -m unittest discover -s board/studies/layout/ddr-ballmap/tests
 
-The tests include the check on the committed board; pre-commit runs them whenever the board, this study or the libs
+The tests include the check on the committed board; pre-commit runs them whenever the board, `reference.toml`, `check.py` or the libs
 pin changes, so a placement change such as rotating U2101 keeps the connection or fails the commit.
 
 **Result** (board on 2026-12-31, libs v0.3.38): 67 nets checked, 67 match, 0 mismatches, 0 missing; CKE1_A,

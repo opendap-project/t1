@@ -122,6 +122,12 @@ patch_ratio = 6
 patch_ratio_source = "case ADR 0006 item 1"
 sheet_clearance_mm = 0.2
 
+[over_stops]
+# Case ADR 0010: a preload patch over each stop, so the net push goes straight through the pack into the stubs. Each
+# patch is the stub's part over the pocket grown by each of these each way, inside the pocket: the foam's pressure per
+# size (design choice; a patch reaching further from its stub bends the pack over that overhang).
+grow_mm = [2.0, 4.0, 6.0]
+
 [seating]
 # The least net push that keeps the pack on its stops, and so on its contacts, under shock in use: the pack's mass
 # times the design acceleration, with margin (case ADR 0010). The contacts' own force adds to the patch's total, not

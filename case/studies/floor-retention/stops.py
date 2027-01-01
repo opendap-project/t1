@@ -138,7 +138,36 @@ def stiffness(st, c, wall, pocket, p, lv):
     return _r(h), _r(length ** 3 / (3 * g["e_pc_mpa"] * inertia))
 
 
-def pack_span(st, c, pocket):
+def over_stops(st, c, pocket, heights, coef):
+    """ADR 0010: a preload patch over each stop. The net push goes straight through the pack into the stubs, with no
+    span; the pack carries only the contacts' force, between the bottom-corner stubs, within the contacts' headroom
+    to their largest working height. The patches' pressure per pack mass: their area is each stub's part over the
+    pocket grown by grow_mm, inside the pocket."""
+    o, s, k = c["over_stops"], c["seating"], c["pack"]
+    load = k["contacts"] * s["contact_force_n"]
+    room = _r(c["springs"]["working_mm"][1] - max(v[1] for v in heights.values()))
+    ei = _r(load * coef / room) if room > 0 else None
+    def area(g):
+        tot = 0.0
+        for q in st:
+            x0, y0, x1, y1 = q["box"]
+            x0, x1 = max(x0, pocket[0]), min(x1, pocket[2])
+            x0, y0 = max(x0 - g, pocket[0]), max(y0 - g, pocket[1])
+            x1, y1 = min(x1 + g, pocket[2]), min(y1 + g, pocket[3])
+            tot += max(0.0, x1 - x0) * max(0.0, y1 - y0)
+        return tot
+    bearing = area(0.0)
+    rows = []
+    for m in s["pack_mass_g"]:
+        n = s["margin"] * s["acceleration_m_s2"] * m / 1000
+        total = n + load
+        rows.append((m, _r(n), _r(total), _r(total / bearing), tuple(_r(total / area(g)) for g in o["grow_mm"])))
+    return {"load": _r(load), "room": room, "ei": ei, "bearing": _r(bearing), "grow": o["grow_mm"],
+            "patches": len(st), "rows": rows,
+            "hooks_ok": all(r[2] <= c["load"]["force_n"] + 1e-9 for r in rows)}
+
+
+def pack_span(st, c, pocket, heights=None):
     """The bending pack: the span between the bottom-corner stubs, the load's position on it, the stiffness (N mm2
     per newton of one contact's force) that keeps the face within each margin, for each patch ratio, and the
     unsupported length along the left edge beyond the left stub."""
@@ -163,7 +192,8 @@ def pack_span(st, c, pocket):
     return {"span": _r(L), "load_x": _r(a), "rows": out, "seating": seat, "per_net": tuple(_r(v) for v in per_net),
             "seat_inputs": dict(s, e_gpa=c["bending"]["e_gpa"], hooks_n=c["load"]["force_n"],
                                 terminal_root_mm=g["terminal_root_mm"]),
-            "left_free": _r(far), "left_at": left["y"]}
+            "left_free": _r(far), "left_at": left["y"],
+            "over": None if heights is None else over_stops(st, c, pocket, heights, coef)}
 
 
 def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):
@@ -190,6 +220,6 @@ def evaluate(p, parts, c, wall, lv, sheet_cuts, pocket):
         ("the foam's room to swell, at the thickest pack", "%.3f mm (compressed to %.3f of %.1f)" % (
             room, gap, c["foam"]["free_mm"]), "> 0 (UNVERIFIED solid height)", room > 0),
     ]
-    span = pack_span(st, c, pocket)
+    span = pack_span(st, c, pocket, heights)
     return {"span": span, "stubs": st, "runs": runs, "poly": poly, "margin": m, "face": face, "heights": heights, "foam": (gap, room),
             "height": h, "per_n": per_n, "checks": checks, "ok": all(ok for *_, ok in checks)}

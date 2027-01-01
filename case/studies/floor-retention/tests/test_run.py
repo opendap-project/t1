@@ -86,6 +86,14 @@ class Study(unittest.TestCase):
             self.assertAlmostEqual(ei1 / net, s["per_net"][0], delta=1)
             self.assertLessEqual(total, self.c["load"]["force_n"])
 
+    def test_patches_over_the_stops_leave_the_pack_only_the_contacts(self):
+        ov = self.r["rigid"]["span"]["over"]
+        self.assertEqual(ov["load"], 6 * self.c["seating"]["contact_force_n"])
+        self.assertAlmostEqual(ov["room"], 0.1, places=3)
+        self.assertTrue(ov["hooks_ok"])
+        for m, net, total, brg, foams in ov["rows"]:
+            self.assertEqual(list(foams), sorted(foams, reverse=True))
+
     def test_no_third_stop_fits_at_the_terminal_end_in_the_core(self):
         tr = self.r["rigid"]["terminal"]
         self.assertTrue(all(b - a < 1.0 for a, b in tr["runs"]))

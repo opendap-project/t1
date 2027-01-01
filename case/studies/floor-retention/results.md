@@ -107,4 +107,15 @@ Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (
 | 80 | 120.0 | 4992529 | 2.58 | 998506 | 1.51 | 129.0 |
 | 100 | 150.0 | 6240662 | 2.78 | 1248132 | 1.62 | 159.0 |
 
+**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 187220 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 8.0 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
+
+| Pack mass (g, UNVERIFIED) | Net push (N) | Patches' total (N) | Bearing on the stubs (MPa) | Foam, 2 mm (MPa) | Foam, 4 mm (MPa) | Foam, 6 mm (MPa) |
+|---|---|---|---|---|---|---|
+| 40 | 60.0 | 69.0 | 8.62 | 1.021 | 0.424 | 0.232 |
+| 60 | 90.0 | 99.0 | 12.38 | 1.465 | 0.609 | 0.333 |
+| 80 | 120.0 | 129.0 | 16.12 | 1.909 | 0.793 | 0.433 |
+| 100 | 150.0 | 159.0 | 19.88 | 2.353 | 0.978 | 0.534 |
+
+Every total stays within the hooks' 273 N: pass. Not checked here, UNVERIFIED: a foam that gives that pressure at 0.5 mm of compression, the pack face's bearing at the stubs, and the pack's bending under its own mass during a shock (the dynamic case).
+
 A third stop at the terminal end (a stub from the core at the pocket's bottom edge, rooted 2.0 mm below it): clear centre runs none; blocked by C4603, C804, F701, J3401, J4001, J4701, J702, J703, Q701.

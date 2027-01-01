@@ -277,6 +277,23 @@ def report(r):
     for m, n, ei1, ei2, total in s["seating"]:
         out.append("| %g | %.1f | %.0f | %.2f | %.0f | %.2f | %.1f |" % (m, n, ei1, plate(ei1), ei2, plate(ei2),
                                                                            total))
+    ov = s["over"]
+    out += ["", "**Patches over the stops (case ADR 0010).** With a preload patch over each of the %d stops, the net push "
+            "goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' "
+            "%.1f N (UNVERIFIED) between the bottom-corner stubs, within the contacts' %.3f mm of headroom to their "
+            "largest working height: %.0f N mm2, an aluminium plate %.2f mm thick and %g mm wide. The stubs bear on "
+            "%.1f mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over "
+            "the pocket grown each way by:" % (ov["patches"], ov["load"], ov["room"], ov["ei"], plate(ov["ei"]), w,
+                                              ov["bearing"]), "",
+            "| Pack mass (g, UNVERIFIED) | Net push (N) | Patches' total (N) | Bearing on the stubs (MPa) | " +
+            " | ".join("Foam, %g mm (MPa)" % g_ for g_ in ov["grow"]) + " |",
+            "|---|---|---|---|" + "---|" * len(ov["grow"])]
+    for m, n, total, brg, foams in ov["rows"]:
+        out.append("| %g | %.1f | %.1f | %.2f | %s |" % (m, n, total, brg, " | ".join("%.3f" % f_ for f_ in foams)))
+    out += ["", "Every total stays within the hooks' %g N: %s. Not checked here, UNVERIFIED: a foam that gives that "
+            "pressure at 0.5 mm of compression, the pack face's bearing at the stubs, and the pack's bending under its "
+            "own mass during a shock (the dynamic case)." % (
+                q["hooks_n"], "pass" if ov["hooks_ok"] else "fail")]
     tr = g["terminal"]
     out += ["", "A third stop at the terminal end (a stub from the core at the pocket's bottom edge, rooted %.1f mm below "
             "it): clear centre runs %s; blocked by %s." % (c_root(s), ", ".join("x %.2f to %.2f" % r for r in tr["runs"])

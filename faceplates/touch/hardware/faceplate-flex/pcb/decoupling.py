@@ -16,6 +16,8 @@ Device frame (mm, x right, y up). Python 3.9 or later, standard library only.
 
 from __future__ import annotations
 
+import math
+
 VIA_Y_OFF = 0.6         # the supplies' stub vias above the FH12-20S's origin: 0.1 mm over the stubs' ends, so FP_1V8,
                         # the column's lines and SCL fit under them above the pin 9 and pin 10 vias (footbus.LANE)
 LEDA_UP = 0.1           # BL_LEDA's via 0.1 mm higher still: 0.2 mm over FP_1V8's run (FFX-24)
@@ -96,13 +98,15 @@ NECK = 0.5              # FP_3V3 necks down to the stub width this far east of J
 
 def j302(parts, pin6):
     """FP_3V3 from J302's pin 6 (pin6: its pad centre) to its cap (C305, rotation 0: FP_3V3 west), hand-drawn: the
-    router has no neck-down at the fine-pitch pad. Returns [(net, w, points)] on L1."""
+    router has no neck-down at the fine-pitch pad. The run leaves the pin's row at the band's drop (island) and steps
+    down at 45 degrees to the cap's row, clear of PRIV_IND's resistor pad above it. Returns [(net, w, points)] on L1."""
     c5 = parts["C305"][:2]
     a = (c5[0] - CAP_PAD, c5[1])
     q = (pin6[0] + NECK, pin6[1])
     y = pin6[1]
+    xj = parts["J302"][0] + ISLAND_DX
     out = [("FP_3V3", W_SUPPLY, [pin6, q]),
-           ("FP_3V3", W_3V3, [q, (a[0] - abs(a[1] - y), y), a])]
+           ("FP_3V3", W_3V3, [q, (xj, y), (xj + abs(a[1] - y), a[1]), a])]
     return [(n, w, [(round(x, 6), round(yy, 6)) for x, yy in pts]) for n, w, pts in out]
 
 
@@ -115,19 +119,38 @@ NECK_U402 = 0.45        # the 0.5 mm run stops this far below U402's B2 and neck
 BAND_EDGE = 0.55        # FP_3V3's run along the band: 0.3 mm from the outline + half its width
 
 
-HEAD_CORNER = 1.03      # FP_3V3's 45-degree turn from the arm into the head: its edge keeps 0.3 mm from the fillet
+HEAD_ARC_STEPS = 8      # FP_3V3's bend round H1 in 11.25-degree pieces, as the head bus's (CRAFT-41)
+FEED_IN = 0.6           # FP_3V3 up the arm this far in from its inner edge: in the bend its inscribed pieces keep
+                        # 0.3 mm from the notch round H1 (0.3 + half its width + the chords' sag, rounded up)
+W_HEAD_GND = 0.2        # the head's ground return: rated for FP_3V3's 0.4 A fault ceiling (stackup.toml, spec §5)
+GROUND_OUT = 0.4        # the head's ground return up the arm this far in from its outer edge: 0.3 mm + half its
+                        # width
+GROUND_BELOW = 0.3      # ... and along the band this far below FP_3V3's run: half of each width and a 0.1 mm gap
+FEED_EDGE = 0.4         # FP_3V3's run along the band (W_BRANCH): 0.3 mm from the outline + half its width
+GROUND_FOOT = (1.6, 1.95)   # its foot via from J302's centre: in the plane north of J302, west of its east shell tab,
+                            # below the head bus's lanes on L2
+GROUND_HEAD = 2.5       # its head end this far east of the head's step, then 45 degrees down 0.25 mm to its via
+                        # in the head's plane, east of the head bus's drop
+HEAD_DROP_X = 0.8       # its 45-degree drop to C401's row starts this far east of the head's step: 0.55 mm (half its
+                        # width and 0.3 mm to the edge) off the step's 45-degree edge, with margin
 
 
-def head_feed(parts, corner, band_y, arm):
-    """FP_3V3 from its trunk's corner west along the band over the foot (band_y: the band's top edge) to the arm (arm:
-    (x0, x1)), up the arm's centre line and east along the head into the light sensor's cap (C401, rotation 90: FP_3V3
-    south), so the head's lines route round it. Returns [(net, w, points)] on L1."""
-    x0, y = parts["C304"][0] - TRUNK_DX, band_y - BAND_EDGE
-    ax = (arm[0] + arm[1]) / 2
+def head_feed(parts, corner, band_y, pcb):
+    """FP_3V3 from its trunk's corner west along the band over the foot (band_y: the band's top edge) to the arm, up
+    the arm's centre line, round the H1 standoff (pcb["bend_centre"]) on an arc concentric with the outline's inside
+    corner, east along the head and down at 45 degrees east of the head's step into the light sensor's cap (C401,
+    rotation 90: FP_3V3 south), so the head's lines route round it. Returns [(net, w, points)] on L1."""
+    x0, y = parts["C304"][0] - TRUNK_DX, band_y - FEED_EDGE
+    ax = pcb["arm"][2] - FEED_IN
+    cx, cy = pcb["bend_centre"]
+    rho = cx - ax
     c1 = (parts["C401"][0], parts["C401"][1] - CAP_PAD)
-    pts = [(x0, corner), (x0 - (corner - y), y), (ax + 0.3, y), (ax, y + 0.3), (ax, c1[1] - HEAD_CORNER),
-           (ax + HEAD_CORNER, c1[1]), c1]
-    return [("FP_3V3", W_3V3, [(round(a, 6), round(b, 6)) for a, b in pts])]
+    turn = [math.pi / 2 * k / HEAD_ARC_STEPS for k in range(HEAD_ARC_STEPS + 1)]
+    arc = [(cx - rho * math.cos(a), cy + rho * math.sin(a)) for a in turn]
+    xd = pcb["head_step_x"] + HEAD_DROP_X
+    pts = ([(x0, corner), (x0 - (corner - y), y), (ax + 0.3, y), (ax, y + 0.3)] + arc
+           + [(xd, cy + rho), (xd + (cy + rho - c1[1]), c1[1]), c1])
+    return [("FP_3V3", W_BRANCH, [(round(a, 6), round(b, 6)) for a, b in pts])]
 
 
 W_BRANCH = 0.2          # FP_3V3's branch to the privacy LED's resistor (about 2 mA), inside rule area FFX_BRANCH:
@@ -162,13 +185,23 @@ def trunk(parts, corner, land_y):
 
 
 def branch_area(parts, land_y):
-    """Rule area FFX_BRANCH (device frame [(x0, y0, x1, y1)]): round FP_3V3's branch to R401 and R402, the one place
-    outside a connector area where FP_3V3 is narrower than FFX-18's 0.5 mm."""
+    """Rule area FFX_BRANCH (device frame [(x0, y0, x1, y1)]): round FP_3V3's branch to R401 and R402; with feed_areas,
+    the places outside a connector area where FP_3V3 is narrower than FFX-18's 0.5 mm."""
     u2, (rx, ry), (qx, qy) = parts["U402"][:2], parts["R401"][:2], parts["R402"][:2]
     xb = (rx + R_PAD[1] + parts["C404"][0] - C_PAD_W) / 2
     y = land_y - TRUNK_DY
     return [(round(xb - 0.15, 6), round(y - 0.05, 6), round(u2[0] + 0.1, 6), round(ry - R_PAD[0] - 0.15, 6)),
             (round(qx + 0.25, 6), round(ry - R_PAD[0] + 0.15, 6), round(xb - 0.15, 6), round(qy - 0.2, 6))]
+
+
+def feed_areas(parts, band_y, pcb):
+    """Rule areas FFX_BRANCH (device frame [(x0, y0, x1, y1)]) along FP_3V3's branch to the head (head_feed): the band
+    west of the trunk's corner, the arm, and the head up to the light sensor's cap. The branch carries the head's and
+    the touch controller's few tens of mA at 0.2 mm (W_BRANCH), so the head's ground return fits beside it."""
+    x0, (ax0, _, _, _), (hx0, hy0, _, hy1) = parts["C304"][0] - TRUNK_DX, pcb["arm"], pcb["head"]
+    y = band_y - FEED_EDGE - 0.25
+    c1 = parts["C401"][0] + 0.35
+    return [(ax0, y, round(x0 + 0.05, 6), band_y), tuple(pcb["arm"]), (hx0, hy0, c1, hy1)]
 
 
 ISLAND_DX = 4.45        # FP_3V3's drop to J302's island east of J302's centre: 0.15 mm clear of its east shell tab
@@ -177,5 +210,27 @@ ISLAND_DX = 4.45        # FP_3V3's drop to J302's island east of J302's centre: 
 def island(parts, band_y, pin6_y):
     """FP_3V3 from its run along the band (head_feed) straight south, east of J302's shell, to J302's own run at pin
     6's y (j302), so J302, C305, R402 hang on the band. Returns [(net, w, points)] on L1."""
-    x, y0 = parts["J302"][0] + ISLAND_DX, band_y - BAND_EDGE
+    x, y0 = parts["J302"][0] + ISLAND_DX, band_y - FEED_EDGE
     return [("FP_3V3", W_3V3, [(round(x, 6), round(y0, 6)), (round(x, 6), round(pin6_y, 6))])]
+
+
+def head_ground(parts, band_y, pcb):
+    """The head's ground return, drawn by hand on L1: the arm's L2 carries the head bus edge to edge, so the head's
+    plane reaches the foot's only through it. From a via in the plane north of J302 along the band below FP_3V3's run,
+    up the arm outside FP_3V3, round H1 outside it and east along the head above it to a via in the head's plane.
+    Returns ([(net, w, points)] on L1, [(net, (x, y))] vias)."""
+    jx, jy = parts["J302"][:2]
+    vf = (jx + GROUND_FOOT[0], jy + GROUND_FOOT[1])
+    gy = band_y - FEED_EDGE - GROUND_BELOW
+    xg = pcb["arm"][0] + GROUND_OUT
+    cx, cy = pcb["bend_centre"]
+    rho = cx - xg
+    turn = [math.pi / 2 * k / HEAD_ARC_STEPS for k in range(HEAD_ARC_STEPS + 1)]
+    arc = [(cx - rho * math.cos(a), cy + rho * math.sin(a)) for a in turn]
+    xh = pcb["head_step_x"] + GROUND_HEAD
+    vh = (xh + 0.25, cy + rho - 0.25)
+    pts = ([vf, (vf[0], gy - 0.5), (vf[0] - 0.5, gy), (xg + 0.35, gy), (xg, gy + 0.35)] + arc
+           + [(xh, cy + rho), vh])
+    return ([("GND", W_HEAD_GND, [(round(x, 6), round(y, 6)) for x, y in pts])],
+            [("GND", (round(vf[0], 6), round(vf[1], 6))), ("GND", (round(vh[0], 6), round(vh[1], 6)))])
+

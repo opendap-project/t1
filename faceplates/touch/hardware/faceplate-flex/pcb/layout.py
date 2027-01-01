@@ -28,7 +28,8 @@ import footbus  # noqa: E402  the foot's long low-speed lines on L2
 import mic  # noqa: E402  the microphone's coverlay window and lands
 import neckbus  # noqa: E402  the low-speed lines out of the tail's pocket
 import interlock  # noqa: E402  the microphone interlock's own wiring
-from outline import outline, outline_vertices  # noqa: E402,F401  the board's edge
+from outline import outline, outline_vertices  # noqa: E402  the board's edge
+from regions import edge_keepouts, stiffeners  # noqa: E402  stiffeners and the router's keep-outs along the edge
 
 DSI_W = 0.089            # FFX-12: drawn width on L1
 DSI_GAP = 0.150          # FFX-12
@@ -38,7 +39,6 @@ L1_L2 = 0.089            # via barrel, L1 to L2: 65 um dielectric and one finish
 GND_STEP = 0.08         # a tail ground via steps this far from a used neighbour finger
 GND_VIA_Y = -34.6        # the ground fingers' vias: past the tail's back-copper keep-out (device y -34.15)
 BUMP_FLAT = 0.2
-EDGE_BAND = 0.2         # router keep-out strip along the outline (edge_keepouts)
 SPREAD = 0.075           # a 45-degree step of at least 0.1 mm (CRAFT-47)
 TAIL_AREA_END = -35.45   # the tail's FFX_CONNECTOR: the stubs and the supply fan-out (escape.py)
 FH12_PINS = {"J301": lambda n: -4.75 + 0.5 * (n - 1), "J302": lambda n: -1.25 + 0.5 * (n - 1)}
@@ -281,44 +281,6 @@ def areas(g, tip, j301, j302, mk=None, u2=None, branch=None):
         {"name": "FFX_BRANCH", "poly": rect(*b), "keepout": [], "layers": "F.Cu"} for b in branch])
 
 
-def stiffeners(g, parts):
-    """FFX-26, FFX-27: FR-4 behind the foot's and the head's parts; a PI window stiffener in front of the
-    microphone, which is on the back, open over its port (FFX-27). The tail's PI stiffener is the footprint's."""
-    fx0, fy0, fx1, fy1 = g["foot"]
-    hx0, hy0, hx1, hy1 = g["head"]
-    mx, my = parts["MK401"][0], parts["MK401"][1]
-    win = (mx - 2.1, mx + 2.1)                           # no FR-4 behind the microphone (on the back) ...
-    m = 0.3
-    out = []
-    for x0, x1 in ((fx0 + m, win[0]), (win[1], fx1 - m)):
-        out.append({"layer": "B.Stiffener.FR4", "poly": rect(x0, fy0 + m, x1, fy1 - m)})
-    out.append({"layer": "B.Stiffener.FR4", "poly": rect(hx0 + m, hy0 + m, hx1 - m, hy1 - m)})
-    port = (mx, my - 0.68)          # ... PI in front of it, open over the bottom port: the footprint's 0.8 mm NPTH
-    pi = (mx - 1.9, my - 2.0, mx + 1.9, my + 1.4)       # at local y -0.68, mirrored on the back
-    for x0, x1 in ((pi[0], port[0] - 0.6), (port[0] + 0.6, pi[2])):
-        out.append({"layer": "F.Stiffener.PI", "poly": rect(x0, pi[1], x1, pi[3])})
-    return out
-
-
-def edge_keepouts(g, band=EDGE_BAND):
-    """Keep-out strips inside the outline for the router (odw route has no copper-to-outline rule): a strip `band`
-    wide along each edge, and a square at each outer corner over its fillet; with the router's 0.15 mm clearance a
-    line keeps the fab's 0.30 mm to the outline (pcbway-flex). Page frame."""
-    vs = outline_vertices(g)
-    out = []
-    for a, b in zip(vs, vs[1:]):
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        ln = math.hypot(dx, dy)
-        nx, ny = dy / ln * band, -dx / ln * band          # clockwise outline: the inside is to the right
-        out.append([page(*a), page(*b), page(b[0] + nx, b[1] + ny), page(a[0] + nx, a[1] + ny)])
-    for i in range(1, len(vs) - 1):
-        p, v, q = vs[i - 1], vs[i], vs[i + 1]
-        if (v[0] - p[0]) * (q[1] - v[1]) - (v[1] - p[1]) * (q[0] - v[0]) < 0:
-            r = g["outer_radius"] + band
-            out.append(rect(v[0] - r, v[1] - r, v[0] + r, v[1] + r))
-    return out
-
-
 def geometry(data, tip):
     p = data["pcb"]
     g = dict(p)
@@ -398,12 +360,13 @@ def escapes(data, tip, pins):
     hand += [(n, "F.Cu", w, q) for n, w, q in dc["l1"]] + [(n, "B.Cu", w, q) for n, w, q in dc["l2"]]
     pin6 = (pin("J302", 6), round(ky - escape.FH12_PIN_Y, 6))
     hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.j302(parts, pin6)]
-    hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.island(parts, data["pcb"]["neck"]["y_band"], pin6[1])]
+    band_top = data["pcb"]["neck"]["y_band"]
+    hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.island(parts, band_top, pin6[1])]
+    hg, hg_vias = decoupling.head_ground(parts, band_top, data["pcb"])    # the head's ground return on L1
+    hand += [(n, "F.Cu", w, q) for n, w, q in hg]
     mk_land_y = parts["MK401"][1] + MIC_LANDS[1][1]
     hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.trunk(parts, HOP_CORNER_Y, mk_land_y)]
-    arm = (data["pcb"]["arm"][0], data["pcb"]["arm"][2])
-    hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.head_feed(parts, HOP_CORNER_Y, data["pcb"]["neck"]["y_band"],
-                                                                  arm)]
+    hand += [(n, "F.Cu", w, q) for n, w, q in decoupling.head_feed(parts, HOP_CORNER_Y, band_top, data["pcb"])]
     # the foot bus (footbus.py): the touch lines, the LCD reset (both sides), SDA and SCL on L2
     mx, my = parts["MK401"][:2]
     scl = next(tuple(t["points"][-1]) for t in tracks if t["net"] == "I2C_SCL")
@@ -431,7 +394,8 @@ def escapes(data, tip, pins):
     hand += [(n, "F.Cu", w, q) for n, w, q in nb["l1"] + il["l1"]]
     hand += [(n, "B.Cu", w, q) for n, w, q in nb["l2"] + il["l2"]]
     tracks += [{"net": n, "layer": lay, "width_mm": w, "points": q} for n, lay, w, q in hand]
-    vias += [{"net": n, "via": VIA, "at": q} for n, q in s3["vias"] + dc["vias"] + fb["vias"] + nb["vias"] + il["vias"]]
+    vias += [{"net": n, "via": VIA, "at": q} for n, q in s3["vias"] + dc["vias"] + fb["vias"] + nb["vias"] + il["vias"]
+                                                           + hg_vias]
     for t in tracks:
         t["points"] = [page(*q) for q in t["points"]]
     for v in vias:
@@ -467,7 +431,7 @@ def plan(data, j5301, meta=None, notes="", pins=None):
         route["vias"] += [{"net": n, "via": VIA, "at": list(page(*q))} for n, q in hb["vias"]]
     # the plane takes the tail too, up to its tip: the tail footprint's back-copper keep-out stops it at the
     # stiffener's end, so the ground fingers' vias just past it land in the plane
-    vs = outline_vertices(g)
+    vs = [v[:2] for v in outline_vertices(g)]
     vs[0], vs[-1] = (vs[0][0], tip[1]), (vs[-1][0], tip[1])
     zone = {"name": "GND_L2", "net": "GND", "layer": "B.Cu", "priority": 0, "poly": [page(*v) for v in vs]}
     texts = [{"text": "PROVISIONAL outline: faceplate mechanics open (spec §9)", "layer": "User.Drawings",
@@ -482,7 +446,9 @@ def plan(data, j5301, meta=None, notes="", pins=None):
                       "at": ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), "size": 0.4})
     return {"title": meta or {}, "outline": outline(g), "footprints": fps, "route": route, "zones": [zone],
             "areas": areas(g, tip, parts["J301"], parts["J302"], parts["MK401"], parts["U402"],
-                           decoupling.branch_area(parts, parts["MK401"][1] + MIC_LANDS[1][1])), "stiffeners": st,
+                           decoupling.branch_area(parts, parts["MK401"][1] + MIC_LANDS[1][1])
+                           + decoupling.feed_areas(parts, data["pcb"]["neck"]["y_band"], data["pcb"])),
+            "stiffeners": st,
             "texts": texts,
             "edge_keepouts": edge_keepouts(g),
             "seed": 11}

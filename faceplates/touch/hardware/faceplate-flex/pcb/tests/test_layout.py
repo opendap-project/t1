@@ -53,6 +53,7 @@ def inside(pt, poly):
 
 
 class Plan(unittest.TestCase):
+    maxDiff = None
     @classmethod
     def setUpClass(cls):
         cls.data = layout.mating.load()
@@ -233,7 +234,7 @@ class Plan(unittest.TestCase):
 
     def test_ground_vias_clear_the_pairs(self):
         # pcbway-flex: hole to copper 0.20 mm; a 0.15 mm hole and an 89 um trace: 0.3195 mm centre to centre
-        vias = [v for v in self.plan["route"]["vias"] if v["net"] == "GND" and dev(v["at"])[1] > -35]
+        vias = [v for v in self.plan["route"]["vias"] if v["net"] == "GND" and -35 < dev(v["at"])[1] < 0]  # the tail's
         self.assertEqual(len(vias), 8)                  # contacts 4, 7, 10, 13, 16, 19, 36, 39 (contact 1: router)
         for v in vias:
             for t in self.tracks:                       # a 0.35 mm pad keeps pcbway-flex 3 mil to any other track

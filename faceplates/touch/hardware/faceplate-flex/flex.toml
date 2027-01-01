@@ -55,6 +55,11 @@ face_cite = "FH35C catalog p. 1, feature 1 (top and bottom contact); libs number
 # display footprint (interface §8, decision D18: interfaces.display_rect()).
 status = "PROVISIONAL"
 cavity = [-30.05, -46.3, 30.05, 46.3]   # the body's inner walls (body 62.5 x 95.0, walls 1.2 mm; board ADR 0025)
+cavity_radius = 3.8                      # the cavity's inner corner radius (case core spec §3; case ADR 0005)
+# The flex's clearance to the cavity wall and to each anchor standoff (pcb/envelope.py): the flex outline tolerance
+# +/-0.1 mm (JLC-FLEX) plus 0.1 mm for where the flex lies in the faceplate, a design choice, UNVERIFIED until the
+# faceplate mechanics (open item F5).
+envelope_clearance = 0.2
 # The tail's tip in the FH35C, from J5301's origin along KiCad y: the fingers' rows sit inside the connector body
 # (FH35C footprint body -2.35..2.25 mm). UNVERIFIED until Hirose's drawing for approval gives the insertion depth.
 tail_tip_from_connector = -1.6
@@ -68,9 +73,21 @@ tail_tip_from_connector = -1.6
 neck = { y_widen = -36.5, x1 = 15.0, y_band = -39.4 }
 # Foot: the component area below the display; the arm in the left side band up to a head above the display
 # (FPT-023: the ambient light sensor centred, the status LED to the right).
-foot = [-29.7, -46.2, 15.0, -40.0]       # x0, y0, x1, y1
-arm = [-29.7, -40.0, -27.4, 43.3]
-head = [-29.7, 43.3, 16.5, 46.1]
+# Envelope (pcb/envelope.py, test_envelope.py): the outer edges stand envelope_clearance off the cavity's walls, and
+# the two outer corners in the cavity's corners take its radius less that clearance, concentric with it. The arm and
+# the head pass outboard of the H1 and H3 anchor standoffs (interface anchors, standoff_od_mm) with the same clearance:
+# the arm's inside edge is H3's (and H1's) clearance line, and the inside corner where the arm meets the head is an
+# arc round H1 (bend_centre, radius anchor_radius), along which the head bus bends (pcb/headbus.py). East of H1 the
+# head's bottom edge steps down to head[1] at head_step_x, under its parts. Option C-3.8 of
+# ../studies/flex-anchors/results.md (standoffs 3.8 mm, H3 at x -26.05; agreed with the case and the board): 1.7 mm,
+# the band of 1.65 mm the head bus needs (spec §4.1) and 0.05 mm to spare.
+foot = [-29.85, -46.1, 15.0, -40.0]      # x0, y0, x1, y1
+arm = [-29.85, -40.0, -28.15, 44.4]      # x1: H3 (-26.05) - 1.9 - 0.2; y1: H1 (42.3) + anchor_radius
+head = [-29.85, 43.3, 16.5, 46.1]
+head_step_x = -22.8                      # the head's bottom edge steps from arm[3] down to head[1] here (45 degrees)
+bend_centre = [-26.05, 42.3]             # H1 (interface anchors)
+anchor_radius = 2.1                      # the inside corner round H1: its standoff radius 1.9 + 0.2 clearance
+cavity_corner_radius = 3.6               # cavity_radius - envelope_clearance, concentric with the cavity's corner
 outer_radius = 0.5                       # outline corners (CRAFT-213)
 inner_radius = 1.0                       # inside corners: tear relief
 # DSI (FFX-12 to FFX-15): pair centres at J301's pins; the polarity twist (spec §4.1) at y_twist, in the neck.
@@ -96,7 +113,7 @@ C402 = [-9.25, -41.7, 270, "F"]  # MIC_1V8, the interlock's input: east of the w
 R401 = [-15.68, -43.2, 90, "F"]   # privacy LED anode resistor, between the LED and the interlock
 Q401 = [-17.4, -42.76, 180, "F"]  # privacy LED switch, drain west under the LED's cathode
 R402 = [-17.4, -44.46, 180, "F"] # PRIV_IND, 1 kohm: PRIV_IND west (its via), FP_3V3 east (from R401)
-C305 = [-17.4, -45.58, 0, "F"]   # FP_3V3, J302
+C305 = [-17.4, -45.48, 0, "F"]   # FP_3V3, J302
 J302 = [-23.5, -43.05, 0, "F"]   # FH12-6S, touch tail
 U401 = [0.0, 44.7, 0, "F"]       # VEML6030, centred above the display
 C401 = [-2.3, 44.5, 90, "F"]

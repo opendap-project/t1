@@ -1,0 +1,17 @@
+# The anchors the study decided on (faceplate interface.toml [mechanical] anchors as they stood on 2026-12-31, t1
+# a0d56e9 and later, before option C-3.6 was applied), so the matrix stays reproducible after the change.
+at_mm = [[-26.05, 42.3], [26.05, 42.3], [-26.8, -27.0], [26.8, -27.0]]
+standoff_od_mm = 4.6
+
+# The faceplate's thread at each anchor (case core.toml [faceplate_mount]: an M2 screw from the back into a thread
+# the faceplate brings to the board's front face). The thread form (moulded or tapped thread, heat-set or press-fit
+# insert, self-tapping) and its values are the case's to set (docs-rfc); until then every standoff option carries
+# "pending" in the thread column and no option is final.
+[thread]
+status = "decided"
+form = "machine M2 into a captive DIN 562 M2 nut above the seat (faceplate ADR 0003)"
+bore_mm = 2.2                # clearance bore, ISO 273 fine
+min_wall_mm = 0.8            # the standoff under compression only
+engagement_mm = 1.2          # the nut's height (DIN 562 m 1.2)
+min_engagement_mm = 1.2
+source = "faceplate-touch ADR 0003 (amended: captive nut; under review)"

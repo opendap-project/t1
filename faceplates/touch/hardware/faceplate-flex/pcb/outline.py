@@ -19,16 +19,18 @@ NECK_SLOPE = 1.3 / 6.7  # the neck's west edge falls 1.3 mm over 6.7 mm from the
 
 def outline_vertices(g):
     """The outline as a clockwise vertex list (device frame), from the tail's right edge round to its left edge; the
-    tail footprint draws the edges between those two ends and its tip."""
+    tail footprint draws the edges between those two ends and its tip. A vertex (x, y, r) takes its own fillet radius:
+    the cavity's corners and the inside corner round the H1 standoff."""
     tx0, tx1 = g["tail_x"]
     ty = g["tail_end_y"]
     n, (fx0, fy0, fx1, fy1) = g["neck"], g["foot"]
     ax0, _, ax1, ay1 = g["arm"]
     hx0, hy0, hx1, hy1 = g["head"]
     yw = n["y_widen"]
-    return [(tx1, ty), (tx1, yw), (n["x1"], yw - (n["x1"] - tx1)), (fx1, fy0), (fx0, fy0), (hx0, hy1), (hx1, hy1),
-            (hx1, hy0), (ax1, hy0), (ax1, n["y_band"]), (tx0 - (yw - n["y_band"]) / NECK_SLOPE, n["y_band"]),
-            (tx0, yw), (tx0, ty)]
+    rc, xs = g["cavity_corner_radius"], g["head_step_x"]
+    return [(tx1, ty), (tx1, yw), (n["x1"], yw - (n["x1"] - tx1)), (fx1, fy0), (fx0, fy0, rc), (hx0, hy1, rc),
+            (hx1, hy1), (hx1, hy0), (xs, hy0), (xs - (ay1 - hy0), ay1), (ax1, ay1, g["anchor_radius"]),
+            (ax1, n["y_band"]), (tx0 - (yw - n["y_band"]) / NECK_SLOPE, n["y_band"]), (tx0, yw), (tx0, ty)]
 
 
 def fillet(prev, v, nxt, r):
@@ -39,7 +41,7 @@ def fillet(prev, v, nxt, r):
     ux, uy, wx, wy = ux / lu, uy / lu, wx / lw, wy / lw
     half = math.acos(max(-1.0, min(1.0, ux * wx + uy * wy))) / 2
     d = r / math.tan(half)
-    if d > min(lu, lw) / 2 + 1e-9:
+    if d > min(lu, lw) + 1e-9:
         raise ValueError("corner %s: radius %.2f does not fit" % (v, r))
     bx, by = ux + wx, uy + wy
     lb = math.hypot(bx, by)
@@ -50,13 +52,17 @@ def fillet(prev, v, nxt, r):
 def outline(g):
     """Edge.Cuts items (page frame): segments and arcs, every corner but the two tail joints filleted; clockwise in
     the device frame, so a right turn is an outer corner."""
-    vs = outline_vertices(g)
+    raw = outline_vertices(g)
+    vs = [v[:2] for v in raw]
     items, cur = [], vs[0]
     for i in range(1, len(vs) - 1):
         p, v, q = vs[i - 1], vs[i], vs[i + 1]
         turn = (v[0] - p[0]) * (q[1] - v[1]) - (v[1] - p[1]) * (q[0] - v[0])
-        r = g["outer_radius"] if turn < 0 else g["inner_radius"]
+        r = raw[i][2] if len(raw[i]) > 2 else g["outer_radius"] if turn < 0 else g["inner_radius"]
         a, m, b = fillet(p, v, q, r)
+        if math.hypot(a[0] - cur[0], a[1] - cur[1]) > math.hypot(v[0] - cur[0], v[1] - cur[1]) + 1e-9 or \
+                (a[0] - cur[0]) * (v[0] - cur[0]) + (a[1] - cur[1]) * (v[1] - cur[1]) < -1e-9:
+            raise ValueError("corner %s: its fillet overlaps the one before" % (v,))
         items.append({"kind": "segment", "start": page(*cur), "end": page(*a)})
         items.append({"kind": "arc", "start": page(*a), "mid": page(*m), "end": page(*b)})
         cur = b

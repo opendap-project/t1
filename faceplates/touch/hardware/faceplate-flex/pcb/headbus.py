@@ -13,8 +13,11 @@ arm is left to the 3V3 supply.
 
 from __future__ import annotations
 
-W = 0.1                 # line width
-PITCH = 0.2             # centre to centre: a 0.1 mm gap
+import math
+
+W = 0.09                # line width: 3 mil minimum (FFX rules) with margin, as the DSI pairs' 0.089 mm
+PITCH = 0.19            # centre to centre: a 0.1 mm gap; six lines fit the 1.7 mm arm between the H3 standoff and the
+                        # wall with 0.3 mm to each edge and room for the bend round H1
 CORNER = 0.3            # 45-degree chamfer leg at each bend
 EDGE = 0.35             # outline to line centre: 0.3 mm to the copper edge (pcbway-flex) + half a line
 VIA_PITCH = 0.45        # 0.35 mm pads, 0.1 mm apart
@@ -47,11 +50,12 @@ def plan(g, parts, scl_via, east_via_x=-10.0, east_via_y=-38.6, sda=None, bus_to
     plan (neckbus.py), in place of its via in the row."""
     foot_top = g["foot"][3] if bus_top is None else bus_top
     arm_x0 = g["arm"][0]
-    head_y0 = g["arm"][3]
+    head_y0 = g["head"][1]
     n = len(NETS)
     y_foot = [round(foot_top - EDGE - 0.05 - PITCH * i, 6) for i in range(n)]
     x_arm = [round(arm_x0 + EDGE + PITCH * (n - 1 - i), 6) for i in range(n)]
     y_head = [round(head_y0 + EDGE + 0.2 + PITCH * i, 6) for i in range(n)]
+    bends = bend(g, x_arm, y_head) if g.get("bend_centre") else None
     tracks, vias = [], []
     for i, net in enumerate(NETS):
         if sda and net == "I2C_SDA":                        # starts at its branch via
@@ -65,8 +69,8 @@ def plan(g, parts, scl_via, east_via_x=-10.0, east_via_y=-38.6, sda=None, bus_to
             xb, y = sda["x"], y_foot[i]
             pts += [(xb + h + d, y), (xb + h, y - d), (xb - h, y - d), (xb - h - d, y)]
         c = CORNER
-        pts += [(x_arm[i] + c, y_foot[i]), (x_arm[i], y_foot[i] + c), (x_arm[i], y_head[i] - c),
-                (x_arm[i] + c, y_head[i])]
+        pts += [(x_arm[i] + c, y_foot[i]), (x_arm[i], y_foot[i] + c)]
+        pts += bends[i] if bends else [(x_arm[i], y_head[i] - c), (x_arm[i] + c, y_head[i])]
         pts += head_end(i, y_head, vias, net, parts)
         tracks.append((net, [(round(x, 6), round(y, 6)) for x, y in pts]))
     l1 = []
@@ -79,6 +83,31 @@ def plan(g, parts, scl_via, east_via_x=-10.0, east_via_y=-38.6, sda=None, bus_to
         y = round(sy + BRANCH_RUN, 6)
         l1.append(("I2C_SDA", [v, (v[0], y), (round(sx - 0.25, 6), y), (sx, round(y - 0.25, 6)), (sx, sy)]))
     return {"tracks": tracks, "vias": vias, "l1": l1}
+
+
+ARC_STEPS = 8           # the bend round H1 as 8 straight pieces: 11.25-degree bends (CRAFT-41: 135 degrees at least)
+DROP_RUN = 0.6          # east of the head's step, the bus drops at 45 degrees to its lanes under the head's parts
+LEAD = 0.5              # straight lead before and after the bend, where the lines join their arm and head runs
+
+
+def bend(g, x_arm, y_head):
+    """Each line's way from the arm into the head round the H1 standoff (g["bend_centre"]): up the arm, round H1 on an
+    arc (straight pieces) concentric with the outline's inside corner, east above H1, then down at 45 degrees to its
+    lane in the head (y_head) east of the head's step. The innermost line is drawn and the others are its mitred
+    offsets, so the lines keep their pitch all the way round. [[points]] per line, from the arm's straight run on."""
+    from layout import offset                          # layout imports this module
+    cx, cy = g["bend_centre"]
+    rho = cx - x_arm[0]
+    drop = round(cy + rho - y_head[0], 6)
+    x0 = g["head_step_x"] + DROP_RUN
+    turn = [math.pi / 2 * k / ARC_STEPS for k in range(ARC_STEPS + 1)]
+    arc = [(cx - rho * math.cos(a), cy + rho * math.sin(a)) for a in turn]
+    path = [(x_arm[0], cy - LEAD)] + arc + [(x0, cy + rho), (x0 + drop, y_head[0]), (x0 + drop + LEAD, y_head[0])]
+    out = []
+    for i in range(len(x_arm)):
+        pts = offset(path, PITCH * i) if i else path
+        out.append([(round(x, 6), round(y, 6)) for x, y in pts[:-1]])
+    return out
 
 
 def east_end(i, y_foot, vias, net, vx, vy, scl_via, starts):

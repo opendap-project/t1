@@ -91,6 +91,9 @@ def tail(fingers, nets, skip):
     return tracks, out_y
 
 
+GND_BUS = 0.1           # the FH12s' south ground bus: 0.3 mm from the foot's bottom edge (the copper-to-outline
+                        # rule) now that the edge stands envelope_clearance off the cavity wall; logic returns only
+
 def fh12(at, pins, nets, widths, south_gnd, via="flex"):
     """Stubs of an FH12 at rotation 0 (at: its origin, device frame); pins: {pin: x offset}; widths: {net: w}."""
     x0, y0 = at
@@ -110,12 +113,12 @@ def fh12(at, pins, nets, widths, south_gnd, via="flex"):
         elif widths.get(net) is not None:
             tracks.append(track(net, [(x, pad_y), (x, y0 + FH12_STUB_END)], min(0.3, widths[net])))
     if bus:
-        yb = pad_y - 0.65 - CLEARANCE - 0.075            # pad end + pad to track + half the bus
+        yb = pad_y - 0.65 - CLEARANCE - GND_BUS / 2       # pad end + pad to track + half the bus
         east = max(bus) + 0.6
-        tracks.append(track("GND", [(min(bus), yb), (east, yb)], 0.15))
+        tracks.append(track("GND", [(min(bus), yb), (east, yb)], GND_BUS))
         for x in bus:
-            tracks.append(track("GND", [(x, pad_y), (x, yb)], 0.15))
+            tracks.append(track("GND", [(x, pad_y), (x, yb)], GND_BUS))
         v = (east, yb + 0.5)
-        tracks.append(track("GND", [(east, yb), v], 0.2))
+        tracks.append(track("GND", [(east, yb), v], GND_BUS))
         vias.append({"net": "GND", "via": via, "at": v})
     return tracks, vias

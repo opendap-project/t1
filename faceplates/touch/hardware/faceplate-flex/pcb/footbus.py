@@ -21,6 +21,8 @@ from __future__ import annotations
 W = 0.1                 # line width
 PITCH = 0.2             # centre to centre: a 0.1 mm gap
 CORNER = 0.3            # 45-degree chamfer leg at each bend
+SCL_CORNER = 0.75       # SCL's rise from the strip: a longer chamfer, so the turn starts east of the foot's rounded
+                        # corner (cavity_corner_radius) and keeps 0.3 mm from its arc
 EDGE = 0.35             # outline to line centre: 0.3 mm to the copper edge (pcbway-flex) + half a line
 # west to east in the column, north to south under the FH12-20S: each turns west without crossing the next
 NETS = ("LCD_RST_N", "TP_INT", "TP_RST_N")
@@ -105,8 +107,8 @@ def plan(g, parts, stubs, j301, j302, scl_start, sda_start, bus_top, x_rise):
     l1.append(("I2C_SCL", [(sx, sy), (sx, v[1] + 0.7), v]))
     vias.append(("I2C_SCL", v))
     head_y = bus_top - EDGE - 0.05 - PITCH * 5              # the head bus's SCL lane (headbus.py, its sixth)
-    l2.append(("I2C_SCL", to_strip("I2C_SCL", [v, (v[0] - 0.2, lane["I2C_SCL"])], x_rise + c)
-               + [(x_rise, strip["I2C_SCL"] + c), (x_rise, head_y)]))
+    l2.append(("I2C_SCL", to_strip("I2C_SCL", [v, (v[0] - 0.2, lane["I2C_SCL"])], x_rise + SCL_CORNER)
+               + [(x_rise, strip["I2C_SCL"] + SCL_CORNER), (x_rise, head_y)]))
     # SDA: down beside the pairs on L1, south-west over the supplies' bundle to a via west of the pin row, west above
     # the bus on L2, to the bottom edge outermost (its step parallel to TP_INT's, a pitch apart) and to the FH12-6S's
     # pin 3, whose stub via also takes the head bus's SDA branch (headbus.py)

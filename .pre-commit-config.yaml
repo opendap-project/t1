@@ -265,6 +265,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(faceplates/touch/(component\.toml$|hardware/(faceplate-flex/|rules/))|interfaces/faceplate/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
+      - id: faceplate-flex-anchors-study
+        name: Touch faceplate flex anchors study tests and results current (unittest)
+        entry: python3 -m unittest discover -s faceplates/touch/hardware/studies/flex-anchors/tests -p 'test_*.py'
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/hardware/(studies/flex-anchors/|faceplate-flex/(flex\.toml$|pcb/headbus\.py$))|interfaces/faceplate/|board/export/)
       - id: hat-flat-cable-c3-board-current
         name: HAT flat cable coupon C3 board current (pcb/build.py --project --check, KiCad's Python)
         entry: python3 board/hardware/hat-flat-cable/pcb/build.py --project board/hardware/hat-flat-cable-c3 --check

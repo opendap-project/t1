@@ -1,0 +1,8 @@
+# The T1 case as a component: the releases it consumes, each pinned to a tag (D-LIBS-PIN, component export contract:
+# https://github.com/opendap-project/tools/blob/main/core/docs/specs/component-export.md). The case reads no libs
+# release. tools is pinned for odw mech interfere, the STEP interference check of the builds
+# (core/, back-cover/, pocket-floor/ and speaker-box/ cad/build.py), and for odw component validate on export/.
+# The board's and faceplates' exports it reads are folders of this repository at the same commit: no pin.
+
+[consumes]
+tools = "v0.5.78"

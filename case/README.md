@@ -11,6 +11,7 @@ The physical case of the OpenDAP T1: the core with its basic back cover, the dev
 - `speaker-box/` — the speaker box: the speaker, its module board as the lid, screwed into the core.
 - `hat-mount/` — the HAT's device-side piece, fixed to the core.
 - `export/`
+- `component.toml` — the releases the case consumes, pinned to a tag: tools, for the builds' interference check (`odw mech interfere`) and the export's validation.
 - `docs/` — requirements and ADRs
 
 ## License

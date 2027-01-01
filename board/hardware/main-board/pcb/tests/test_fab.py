@@ -1,4 +1,4 @@
-"""fab.py: tools' odw pcb fab with the T1's project, stack-up, notes and title."""
+"""fab.py: tools' odw pcb fab with the T1's project, stack-up, notes, title and panel."""
 
 import os
 import sys
@@ -16,7 +16,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(cmd[:2], ["/tools/electronics/bin/odw-pcb", "fab"])
         self.assertTrue(cmd[2].endswith("t1-main-board.kicad_pro"))
         self.assertEqual(cmd[cmd.index("--title") + 1], "OpenDAP T1 main board")
-        for flag in ("--stackup", "--notes"):
+        for flag in ("--stackup", "--notes", "--panel"):
             self.assertTrue(os.path.isfile(cmd[cmd.index(flag) + 1]), flag)
         self.assertTrue(cmd[cmd.index("--stackup") + 1].endswith("stackup-v4.toml"))
         self.assertEqual(cmd[-3:], ["--variant", "production", "--skip-checks"])

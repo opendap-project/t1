@@ -36,7 +36,7 @@ sources = "PCB-G-02"
 
 [[question]]
 id = "Q6"
-text = "Please run your impedance calculation for the classes in the impedance table on your stack-up, return the widths and gaps you will etch, and confirm the impedance coupons on the panel and their report."
+text = "Please run your impedance calculation for the classes in the impedance table on your stack-up, return the widths and gaps you will etch, and measure the TDR coupons on the panel rails (one per class, named on the silkscreen, 28 mm between probe vias, ground vias 1.0 mm from the signal via) in your report. Does the pitch suit your probe, or do you add your own coupons?"
 sources = "PCB-I-01 to PCB-I-09, stackup v4"
 
 [[question]]
@@ -61,8 +61,8 @@ sources = "PCB-G-02"
 
 [[question]]
 id = "Q11"
-text = "Where will you put the panel's break tabs? Connectors and buttons stand flush with three edges."
-sources = "PCB-B-03"
+text = "We supply the assembly panel (panel/ in the package: two boards between two 5 mm rails, 2 mm routing gap, mouse-bite tabs on the free edge spans, three fiducials and four 1.152 mm tooling holes on the rails), because connectors and buttons stand flush with three edges. Will you build it as drawn? If your line needs other rails, gap, tooling holes, fiducials or a larger or smaller panel (we assume at most 250 x 250 mm), tell us and we will redraw it."
+sources = "PCB-B-02, PCB-B-03, PCB-M-09, PCB-D-02"
 
 [[question]]
 id = "Q13"
@@ -146,7 +146,7 @@ confirm = "Q4"
 
 [[note]]
 section = "Impedance"
-text = "Impedance control on the classes of the impedance table, +/-10 %, verified on the fab's test coupons."
+text = "Impedance control on the classes of the impedance table, +/-10 %, verified on the TDR coupons of the panel rails (one per class)."
 sources = "PCB-I-01 to PCB-I-09"
 confirm = "Q6"
 

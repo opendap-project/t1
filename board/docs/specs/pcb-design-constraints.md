@@ -55,7 +55,7 @@ The screw is not chosen (M2 or M1.6 class). The rings are sized for the larger c
 
 ### 1.2 Board edges and panel (PCB-B)
 
-The board is routed and held in the fab's panel by tabs with rails [P20]; rule areas `BREAK_TAB` mark the tabs.
+The board is routed and held between rails [P20] in the panel drawn from [`hardware/main-board/panel.toml`](../../hardware/main-board/panel.toml) (tools' `odw pcb panel`), by mouse-bite tabs on the edge spans that PCB-B-02 and B-03 leave free ([matrix](../../hardware/main-board/t1-main-board-panel.results.md)); rule areas `BREAK_TAB` mark the tabs.
 
 | ID | Constraint | Min | Target | Source | Enforced by |
 |---|---|---|---|---|---|

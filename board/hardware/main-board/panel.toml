@@ -1,0 +1,69 @@
+# The T1 main board's production panel: tools' odw pcb panel reads this file and the board facts and writes
+# t1-main-board-panel.results.md (the free edge spans, the tabs, the layout, the TDR coupons and the checks);
+# pcb/fab.py passes it to odw pcb fab (--panel), which draws the panel with KiKit into the package's panel/.
+#
+# Why a panel: a board under 50 x 100 mm, or with copper closer than 3.5 mm to an edge, is assembled in a panel
+# with rails [P8, P9, P20]; this board is 59.1 x 91.6 mm with parts at the edges, and its connectors and buttons
+# stand flush with three edges (Q11), so the panel is drawn here, with the tabs on the free spans.
+# Values without a requirement are design choices and say so; none states a fab limit not cited.
+
+# The largest panel: UNVERIFIED (the fab's published pages [P1]-[P20] state no maximum; confirm in Q11).
+max_mm = [250.0, 250.0]
+
+[panel]
+name = "t1-main-board-panel"
+board = "t1-main-board.kicad_pcb"
+facts = "../../export/t1-main-board.facts.json"
+
+# Where a tab may sit. A part's box in the facts is its placed courtyard.
+[rules]
+min_span_mm = 5.0                   # design choice: a 3 mm tab with 1 mm beside it on each side
+mlcc_mm = 5.08                      # PCB-B-03: MLCC courtyard to a broken edge
+mlcc_source = "PCB-B-03"
+part_mm = 0.4                       # PCB-B-02: copper to the edge at a break tab (the courtyard bounds the copper)
+mlcc_prefixes = ["C"]               # every capacitor counts as an MLCC (the board's capacitors are chip ceramics)
+skip_prefixes = ["H", "DH", "FID"]  # mounting and datum holes, fiducials: no part body at the edge
+
+[tabs]
+width_mm = 3.0                      # design choice
+counts = { left = 2, right = 2 }    # the top and bottom edges have no free span
+
+[boards]
+rows = 2                            # the prototype panel; a production panel is the same tool with more rows
+cols = 1
+space_mm = 2.0                      # design choice: the routing gap, UNVERIFIED against the fab's cutter (Q11)
+
+[rails]
+sides = "lr"                        # rails on the two long edges [P20]
+width_mm = 5.0                      # design choice, UNVERIFIED (Q11)
+
+[cuts]                              # mouse bites: design choice
+drill_mm = 0.5
+spacing_mm = 0.8
+offset_mm = 0.25
+
+[fiducials]                         # three on the front rails; size as PCB-D-02 and PCB-M-09 (count UNVERIFIED)
+hoffset_mm = 2.5
+voffset_mm = 5.0
+copper_mm = 1.0
+opening_mm = 2.0
+
+[tooling]                           # four corner tooling holes: size and position UNVERIFIED (Q11)
+hoffset_mm = 2.5
+voffset_mm = 2.5
+diameter_mm = 1.152
+
+# One TDR coupon per impedance class of stackup v4 §5 (PCB-I-01 to I-09, Q6). The L8 classes mirror the L1
+# ones and RF50-L8 mirrors RF50-L1 in the symmetric stack, so the front classes stand for them. The length,
+# the probe-via pitch and the vias are design choices; the pitch is UNVERIFIED against the fab's probe (Q6).
+[coupons]
+stackup = "../stackup/stackup-v4.toml"
+classes = ["SE50-L1", "D90-L1", "D100-L1", "SE50-L4", "D90-L4", "D100-L4", "SE50-L6", "D90-L6", "D100-L6", "RF50-L1"]
+length_mm = 28.0
+end_mm = 1.5
+gap_mm = 1.0
+keep_mm = 7.0
+pitch_mm = 1.0
+via_mm = [0.3, 0.6]                 # a mechanical via of the board's class (0.20 mm drill or larger)
+clearance_mm = 0.2
+plane_mm = 4.0

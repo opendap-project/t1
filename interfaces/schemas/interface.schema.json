@@ -423,9 +423,10 @@
             "fit_mm",
             "tolerance_mm",
             "status",
-            "source"
+            "source",
+            "land_mm"
           ],
-          "description": "What locates the faceplate in plane: pads on the case's walls, below the lens, with the faceplate's edge a sliding fit between opposite pads; each pad's centre on its wall's inner face in the T1 coordinate system (mm) and its wall; the pads' length along the wall and height off it, their z range (CASE-012 frame), the fit's nominal clearance across each pair of opposite pads, and the tolerance every feature of the chain holds",
+          "description": "What locates the faceplate in plane: pads on the case's walls, below the lens, with the faceplate's edge a sliding fit between opposite pads; each pad's centre on its wall's inner face in the T1 coordinate system (mm) and its wall; the pads' length along the wall and height off it, their z range (CASE-012 frame), the fit's nominal clearance across each pair of opposite pads, and the tolerance every feature of the chain holds; each of the faceplate's lands, compliant: its cantilever's length and thickness along the faceplate's edge and the slot behind it",
           "properties": {
             "kind": {
               "enum": [
@@ -491,6 +492,15 @@
             },
             "source": {
               "type": "string"
+            },
+            "land_mm": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
             }
           }
         }

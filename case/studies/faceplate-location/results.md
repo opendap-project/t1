@@ -34,16 +34,16 @@ The largest feature tolerance, the same ± on every feature of its chain whateve
 
 ## What each option takes to build
 
-At production with the tolerance it needs (±0.045 where it needs none): the board's insertion from the front past the locators, the thinnest wall (`[wall]`), the seam at the front rim, and the shock: the bound 89 N (the faceplate zone full of glass at T1-093's 1 000 m/s², `[shock]`) on one locator, against the yield over 1.5 (typical yields, UNVERIFIED).
+At production with the tolerance it needs (±0.045 where it needs none): the board's insertion from the front past the locators, the thinnest wall (`[wall]`), the seam at the front rim, and the shock: the bound 89 N (the faceplate zone full of glass at T1-093's 1 000 m/s², `[shock]`) on one locator, against the yield over 1.5 (typical yields, UNVERIFIED); for a fit, its least clearance, worst and at -3 sigma (RSS), and what the compliant land it closes on takes.
 
-| Option | Insertion | Wall and clearances | Rim | Shock |
-|---|---|---|---|---|
-| a-edge | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the edge on the walls: no locator to load |
-| b-pins | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | steel pins: not the weak link, not computed |
-| c-sleeves | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the steel sleeves: not computed |
-| d-core-posts | fail: over the board's outline: a notch in the board at each | pass: full wall | pass: nothing reaches the rim | fail: a post bending under 89 N: 787 MPa (limit 41) |
-| e-wall-grooves | pass: nothing over the board's outline | fail: 0.35 behind each groove (min 0.6) | fail: the seam opens to 1.28 over each groove at the front rim | fail: a tab bending under 89 N: 130 MPa (limit 50) |
-| f-fit-pads | pass: the board passes the pads with 0.050 at the worst | pass: full wall; the pads 0.80 clear of the flex's head and foot | pass: nothing reaches the rim | pass: a pad bearing 89 N: 21 MPa (limit 41) |
+| Option | Insertion | Wall and clearances | Rim | Shock | Fit |
+|---|---|---|---|---|---|
+| a-edge | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the edge on the walls: no locator to load | - |
+| b-pins | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | steel pins: not the weak link, not computed | - |
+| c-sleeves | pass: nothing over the board's outline | pass: full wall | pass: nothing reaches the rim | the steel sleeves: not computed | - |
+| d-core-posts | fail: over the board's outline: a notch in the board at each | pass: full wall | pass: nothing reaches the rim | fail: a post bending under 89 N: 787 MPa (limit 41) | - |
+| e-wall-grooves | pass: nothing over the board's outline | fail: 0.35 behind each groove (min 0.6) | fail: the seam opens to 1.28 over each groove at the front rim | fail: a tab bending under 89 N: 130 MPa (limit 50) | - |
+| f-fit-pads | pass: the board passes the pads with 0.050 at the worst | pass: full wall; the pads 0.80 clear of the flex's head and foot | pass: nothing reaches the rim | pass: a pad bearing 89 N: 21 MPa (limit 41) | pass: the fit -0.150 at the worst, -0.050 at -3 sigma (RSS): a land bends 0.150, 0.11 N, strain 0.31 %; bottomed in its 0.20 slot 0.42 % (limit 0.5 %) |
 
 ## What each option changes
 
@@ -54,7 +54,7 @@ At production with the tolerance it needs (±0.045 where it needs none): the boa
 | (c) Located sleeves: a spigot on the H3 and H4 sleeves into the board's anchor holes | H3 and H4 become locating holes (their 2.7 size and position on the fab notes) | none | each H3 and H4 sleeve turned with a 2.6 spigot, 0.8 long; H4's relieved across the line |
 | (d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring | its locators stand over the board's outline ((18, 44.6), (18, -43.2)), which enters from the front past them: a notch in the board's edge at each | two shelves 2.4 mm wide on the top and bottom walls' inner faces at x 18.0, each with a 1.2 mm post from the seat up; critical dimensions on the core's drawing | a 1.25 mm hole in the frame's top band and a 1.25 x 2.0 mm slot along y in its bottom band |
 | (e) Three grooves in the core's walls (top, bottom, right), open to the front, taking three tabs on the frame's edge | none (the grooves are recesses in the walls: the board passes them) | three grooves in the walls' inner faces, from the front rim down to z 6.3, their depth from the worst shift (results); critical dimensions on the core's drawing | three tabs on the frame's edge at z 6.4 to 7.6, their reach from the nominal gap and the worst shift (results) |
-| (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them | none (the pads stand 0.2 off the walls; the board passes them with its 0.5 edge gap) | six pads on the walls' inner faces at z 6.6 to 8.0, 3.0 long, 0.2 high, with lead-in chamfers: two on each side wall at y +-30, one on the top and bottom walls at x 19.0, east of the faceplate flex's head and foot; critical dimensions on the core's drawing | the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): local lands on it that reach the pads |
+| (f) Pads on the core's four walls below the lens, the frame's edge a sliding fit between them | none (the pads stand 0.2 off the walls; the board passes them with its 0.5 edge gap) | six pads on the walls' inner faces at z 6.6 to 8.0, 3.0 long, 0.2 high, with lead-in chamfers: two on each side wall at y +-30, one on the top and bottom walls at x 19.0, east of the faceplate flex's head and foot; critical dimensions on the core's drawing | the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): a compliant land at each pad, a cantilever 6.0 long and 0.5 thick with a 0.2 slot behind it |
 
 ## The display's own terms
 

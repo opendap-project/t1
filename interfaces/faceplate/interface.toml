@@ -44,8 +44,10 @@ anchors = { at_mm = [[-26.05, 41.57], [26.05, 41.3], [-26.05, -27.0], [26.8, -27
 # its way in, and the walls keep their full thickness. pad_mm: length along the wall, height off it; z in the CASE-012
 # frame. The faceplate's edge carries a land at each pad that reaches to fit_mm / 2 of it (0.22 past the edge at the
 # 0.44 mm nominal gap). tolerance_mm: what each feature of the chain holds (the pads, the walls, the lands and the
-# faceplate's edges) for a visible gap within +-0.15 (RSS). Every faceplate carries the six lands.
-alignment = { kind = "fit-pads", pads = [{ wall = "left", at_mm = [-30.05, -30.0] }, { wall = "left", at_mm = [-30.05, 30.0] }, { wall = "right", at_mm = [30.05, -30.0] }, { wall = "right", at_mm = [30.05, 30.0] }, { wall = "top", at_mm = [19.0, 46.3] }, { wall = "bottom", at_mm = [19.0, -46.3] }], pad_mm = [3.0, 0.2], pad_z_mm = [6.6, 8.0], fit_mm = 0.05, tolerance_mm = 0.05, status = "provisional", source = "case/studies/faceplate-location (option f); touch faceplate ADR 0003 item 8" }
+# faceplate's edges) for a visible gap within +-0.15 (RSS). Every faceplate carries the six lands. The fit closes to
+# -0.15 at the worst (-0.05 at -3 sigma), so each land is compliant, land_mm: a cantilever along the faceplate's edge
+# (length, thickness) with a slot behind it wider than that interference; it takes it at about 0.1 N.
+alignment = { kind = "fit-pads", pads = [{ wall = "left", at_mm = [-30.05, -30.0] }, { wall = "left", at_mm = [-30.05, 30.0] }, { wall = "right", at_mm = [30.05, -30.0] }, { wall = "right", at_mm = [30.05, 30.0] }, { wall = "top", at_mm = [19.0, 46.3] }, { wall = "bottom", at_mm = [19.0, -46.3] }], pad_mm = [3.0, 0.2], pad_z_mm = [6.6, 8.0], fit_mm = 0.05, land_mm = [6.0, 0.5, 0.2], tolerance_mm = 0.05, status = "provisional", source = "case/studies/faceplate-location (option f); touch faceplate ADR 0003 item 8" }
 
 # The documents that carry the contact map and the role each plays.
 [[implementation]]

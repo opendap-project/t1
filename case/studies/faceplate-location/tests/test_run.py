@@ -56,6 +56,18 @@ class Study(unittest.TestCase):
         o["pad_mm"] = [3.0, 0.3]
         self.assertFalse(run.buildable(self.c, o, prod)["insertion"][0])
 
+    def test_the_fit_closes_at_the_worst_and_the_land_takes_it(self):
+        o = self.opt["f-fit-pads"]
+        prod = dict(self.c["process"]["production"], feature_mm=0.05)
+        worst, rss = run.fit_close(self.c, o, prod)
+        self.assertAlmostEqual(worst, -0.15, places=9)
+        self.assertAlmostEqual(rss, -0.05, places=9)
+        self.assertLessEqual(-worst, o["land"]["slot_mm"])
+        force, strain = run.land(o, o["land"]["slot_mm"])
+        self.assertLessEqual(strain, o["land_strain_max"])
+        self.assertLess(force, 1.0)
+        self.assertTrue(run.buildable(self.c, o, prod)["fit"][0])
+
     def test_a_fit_floats_half_its_clearance_at_the_centre(self):
         o = self.opt["f-fit-pads"]
         w, _ = run.fit_offset(self.c, o, self.proto, (0.0, 0.0), 0, wall=False)

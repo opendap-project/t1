@@ -121,6 +121,27 @@ def fit_clearance(c, o, proc, axis):
     return o["fit_mm"] + sum(t), o["fit_mm"] + math.sqrt(sum(v * v for v in t))
 
 
+def fit_close(c, o, proc):
+    """The fit's least clearance across any pair of opposite pads (worst, rss: the nominal less the sum, or the
+    root-sum-square, of the cavity's width, both pads' heights and the frame's width); negative is interference."""
+    x0, y0, x1, y1 = c["body"]["cavity_mm"]
+    out = []
+    for span in (x1 - x0, y1 - y0):
+        h = o["pad_mm"][1]
+        t = [feature(proc, span), feature(proc, h), feature(proc, h), feature(proc, span - 2 * h)]
+        out.append((o["fit_mm"] - sum(t), o["fit_mm"] - math.sqrt(sum(v * v for v in t))))
+    return min(v[0] for v in out), min(v[1] for v in out)
+
+
+def land(o, deflection):
+    """A compliant land (a cantilever along the frame's edge) bent by deflection (mm): (force N, strain) at its
+    root, the whole deflection on one land (both lands of a pair share it: a bound)."""
+    ld, e = o["land"], o["land_modulus_mpa"]
+    i = (o["pad_z"][1] - o["pad_z"][0]) * ld["thickness_mm"] ** 3 / 12
+    force = 3 * e * i * deflection / ld["length_mm"] ** 3
+    return force, 1.5 * deflection * ld["thickness_mm"] / ld["length_mm"] ** 2
+
+
 def fit_offset(c, o, proc, p, axis, wall=True):
     """(worst, rss) of a faceplate located by a fit between pads: it floats half the fit's clearance, turns by the side
     pads' clearance over their span, and adds its frame from the nearest pad setting this axis and the wall's place."""
@@ -242,7 +263,8 @@ def buildable(c, o, proc):
     s, wall = c["shock"], c["wall"]
     f = shock_force(c)
     out = {"insertion": (True, "nothing over the board's outline"), "wall": (True, "full wall"),
-           "rim": (True, "nothing reaches the rim"), "shock": (None, o.get("shock_note", "not computed"))}
+           "rim": (True, "nothing reaches the rim"), "shock": (None, o.get("shock_note", "not computed")),
+           "fit": (None, "-")}
     if blocks_board(c, o):
         out["insertion"] = (False, "over the board's outline: a notch in the board at each")
     if o["kind"] == "fit":
@@ -255,6 +277,14 @@ def buildable(c, o, proc):
         least = min(max(f[0] - b[2], b[0] - f[2], f[1] - b[3], b[1] - f[3]) - k["flex_clearance_mm"]
                     for b in boxes for f in k["flex_parts_mm"])
         out["wall"] = (least >= -1e-9, "full wall; the pads %.2f clear of the flex's head and foot" % least)
+        cw, cs = fit_close(c, o, proc)
+        fw, sw = land(o, max(0.0, -cw))
+        fb, sb = land(o, o["land"]["slot_mm"])
+        lim = o["land_strain_max"]
+        ok = -cw <= o["land"]["slot_mm"] + 1e-9 and sb <= lim + 1e-9
+        out["fit"] = (ok, "the fit %.3f at the worst, %.3f at -3 sigma (RSS): a land bends %.3f, %.2f N, strain "
+                          "%.2f %%; bottomed in its %.2f slot %.2f %% (limit %.1f %%)" % (
+                              cw, cs, max(0.0, -cw), fw, 100 * sw, o["land"]["slot_mm"], 100 * sb, 100 * lim))
         area = o["pad_mm"][0] * (o["pad_z"][1] - o["pad_z"][0])
         sig = f / area
         out["shock"] = (sig <= s["yield_mpa"]["core"] / s["safety"] + 1e-9,
@@ -349,12 +379,13 @@ def report(c, res, chosen):
             "front past the locators, the thinnest wall (`[wall]`), the seam at the front rim, and the shock: the "
             "bound "
             "%.0f N (the faceplate zone full of glass at T1-093's 1 000 m/s², `[shock]`) on one locator, against the "
-            "yield over %.1f (typical yields, UNVERIFIED)." % (shock_force(c), c["shock"]["safety"]), "",
-            "| Option | Insertion | Wall and clearances | Rim | Shock |", "|---|---|---|---|---|"]
+            "yield over %.1f (typical yields, UNVERIFIED); for a fit, its least clearance, worst and at -3 sigma (RSS), "
+            "and what the compliant land it closes on takes." % (shock_force(c), c["shock"]["safety"]), "",
+            "| Option | Insertion | Wall and clearances | Rim | Shock | Fit |", "|---|---|---|---|---|---|"]
     for r in res:
         out.append("| %s | %s |" % (r["key"], " | ".join(
             ("" if v is None else "pass: " if v else "fail: ") + text for v, text in
-            (r["build"][k] for k in ("insertion", "wall", "rim", "shock")))))
+            (r["build"][k] for k in ("insertion", "wall", "rim", "shock", "fit")))))
     out += ["", "## What each option changes", "", "| Option | Board | Case | Faceplate |", "|---|---|---|---|"]
     out += ["| %s | %s | %s | %s |" % (r["name"], r["board"], r["case"], r["faceplate"]) for r in res]
     aa_pos, _ = internal(c, c["process"]["prototype"])

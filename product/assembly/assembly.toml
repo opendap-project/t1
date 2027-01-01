@@ -109,7 +109,7 @@ title = "Fit the faceplate"
 items = ["faceplate"]
 action = "The faceplate's flex into the board's faceplate connector, then the faceplate down onto its seat, its edge between the six pads on the core's walls"
 tool = "by hand"
-check = "the flex fully in the connector; the faceplate's edge between all six pads; the faceplate seated at all four standoffs with no force on the pads"
+check = "the flex fully in the connector; the faceplate's edge between all six pads, pressed in by hand (its compliant lands spring under 0.2 N); the faceplate seated at all four standoffs"
 source = "faceplate interface (the connector, the anchors, the alignment)"
 facts = [{ value = "hirose/FH35C-51S-0.3SHW", from = "interfaces/faceplate/interface.toml#connector.body" },
          { value = "fit-pads", from = "interfaces/faceplate/interface.toml#mechanical.alignment.kind" }]

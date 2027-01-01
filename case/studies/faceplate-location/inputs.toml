@@ -204,8 +204,15 @@ pads = [{ wall = "left", at = -30.0 }, { wall = "left", at = 30.0 }, { wall = "r
 pad_mm = [3.0, 0.2]             # length along the wall, height off it: the board passes with its 0.5 edge gap
 pad_z = [6.6, 8.0]              # above the faceplate flex's arm at the seat (bare, about 0.1 thick), under the lens
 fit_mm = 0.05                   # the fit's nominal clearance, across each pair of opposite pads
+# The fit can close: at the worst it interferes (results), so each land is compliant, a cantilever along the frame's
+# edge with a slot behind it. The slot is wider than the worst interference, so a land never strains past what that
+# slot lets it bend, in assembly or in a shock; past it, the land bottoms and bears in compression.
+land = { length_mm = 6.0, thickness_mm = 0.5, slot_mm = 0.2 }
+land_modulus_mpa = 3500         # PC-GF10, typical (frame-material inputs), UNVERIFIED
+land_strain_max = 0.005         # under PC's crazing onset, typical 0.5 to 1 %, UNVERIFIED: a design limit
+land_strain_source = "design limit, UNVERIFIED: the low end of PC's typical crazing strain; the grade's data sheet confirms"
 board_change = false
 parts = 0
 board = "none (the pads stand 0.2 off the walls; the board passes them with its 0.5 edge gap)"
 case = "six pads on the walls' inner faces at z 6.6 to 8.0, 3.0 long, 0.2 high, with lead-in chamfers: two on each side wall at y +-30, one on the top and bottom walls at x 19.0, east of the faceplate flex's head and foot; critical dimensions on the core's drawing"
-faceplate = "the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): local lands on it that reach the pads"
+faceplate = "the frame's edge, below the lens, a sliding fit between opposite pads (0.05 nominal): a compliant land at each pad, a cantilever 6.0 long and 0.5 thick with a 0.2 slot behind it"

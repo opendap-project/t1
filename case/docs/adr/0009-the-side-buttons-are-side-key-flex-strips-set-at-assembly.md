@@ -1,0 +1,76 @@
+# ADR 0009: The side buttons are side-key flex strips, set at assembly
+
+- **Status:** Accepted (2027-01-01).
+- **Amends:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) item 1 (the ledges' 1.0 mm margin at each button opening).
+- **Date:** 2027-01-01
+- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the board's [side-key flex spec](../../../board/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
+
+## Context
+
+- The board carried four C&K PTS815 switches at its edges. The PTS815 is actuated from its top, so a cap pushed through the side wall cannot reach it.
+- The switch matrix compared side-actuated SMT switches: technical gates from the makers' data sheets, availability from the parts matrix.
+
+  | Part | Actuation | Mount | Height | Result |
+  |---|---|---|---|---|
+  | Panasonic EVQ-P7 (J01P 1.6 N, A01P 2.2 N) | side | surface | 1.35 mm | chosen: both forces on one land |
+  | Omron B3U-3000P | side | surface | about 1.2 mm | alternate: one force (1.59 ± 0.49 N), its own 4.2 × 2.6 mm land |
+  | Alps Alpine SKSL, SKSC | side | half-mount | — | conditional: a notch in the board's edge |
+  | E-Switch TL1014, TL3340 | side | surface | — | conditional: drawings not read |
+  | E-Switch TL1015 | top | surface | — | fail |
+  | C&K PTS845 | side | surface | 3.3 mm | fail: height |
+
+- **On the board, the gap between cap and knob cannot be held.** With today's datum, the knobs see 0.57 to 0.67 mm of in-plane error. No site for the slot datum brings that below 0.35 mm without costing the speaker pads and the faceplate connector. The knob's own 3.55 mm dimension carries the catalogue's general ±0.2.
+- **No compliant pad can take that up.** A pad soft enough not to press a 1.6 N switch through 1 mm of tolerance adds about 2 mm of soft travel.
+
+## Decision
+
+1. **Switches:** Panasonic **EVQP7A01P** (2.2 N) for Action and **EVQP7J01P** (1.6 N) for Main, Vol+ and Vol−. All have a 0.2 mm travel, 30 N push strength for 1 minute and 100,000 cycles (ANCTB21E pp. 1–2).
+   - No requirement fixes the Action button's force: 2.2 N is the catalogue's heavier variant, for T1-022's clearer click.
+   - **Second source:** none on the EVQ-P7's land. The Omron B3U-3000P is the qualified alternate on a strip drawn for its own 4.2 × 2.6 mm land, with one force for every button.
+   - The libs entry is `panasonic:SW_Panasonic_EVQ-P7` (libs v0.3.43).
+2. **Side-key flex strips.** The switches leave the board for two flex strips located by the side walls:
+   - left: Action, Vol+ and Vol− at y 36.42, 30.3 and 24.2;
+   - right: Main at y 29.5.
+
+   Each strip's FR-4 stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
+3. **Caps.** Each cap slides in its wall opening. Its flange sits in a counterbore of the wall's inner face, leaving a 0.6 mm skin outside. Its free travel runs from the flange on the counterbore's floor, at rest, to an inward stop of the core:
+   - **0.6 mm** for Action (T1-022, deeper);
+   - **0.35 mm** for the others;
+   - each ±0.1 (the flange and the stop at ±0.05 each, a toleranced drawing).
+4. **Set by force at the stop.** At assembly each cap is held on its inward stop. The strip is pushed along the press axis until the bottomed switch pushes back with twice its operating force: 4.4 N for Action, 3.2 N for the others.
+   - **At rest:** no button is preloaded. The dead travel is 0.30 to 0.50 mm for Action and 0.05 to 0.25 mm for the others.
+   - **Tolerances:** the knob's ±0.2, the switch's placement and the core's tolerances are taken out by the set. Only the cap's free-travel tolerance remains.
+   - **Rejected alternatives:**
+     - a shim at rest: the stop's window is narrower than its tolerance, so a hard press would go through the switch;
+     - setting to the switch's closing point: it is not stated, so the set could crush a bottomed switch.
+5. **The load path.** Every press ends on the cap's inward stop, with at most the set force on the switch, far below its 30 N. An over-press goes into the core, never through the strip.
+6. **The lock:** two thread-forming screws for plastics, 1.4 mm, per strip, through slots 2.4 mm long along the press axis, into core bosses.
+   - Their clamp holds 21.4 N along the axis against 8.8 N, two caps on their stops at once.
+   - The strip's pressure-sensitive adhesive holds it only until the screws go in. A heat stake or a UV tack carries no cited capacity along a slot.
+   - **Rework:** unscrew, re-set, screw again. The flex is never peeled.
+7. **Manufacturing, at prototype and small-batch scale and at production scale:**
+
+   | Item | Low scale (prototype, small batches) | High scale (production) |
+   |---|---|---|
+   | Strips | The faceplate flex's fab and rules, two strips per panel | Panelised with the faceplate flex |
+   | Caps | Machined or printed PC, the flange's thickness and the stop's depth toleranced | Moulded PC; the same two dimensions held on the tool |
+   | Set and lock | A force gauge or a calibrated spring plunger on a hand setting tool; a hand screwdriver | A fixture with a force-controlled pusher and an automatic screwdriver |
+   | Test | Switch actuation through the FH35C after the set (product ADR 0008 option C) | Same, on the fixture |
+   | Repair | Unscrew the strip, unlatch the FH35C; every part replaceable with common tools (T1-055) | Same |
+
+## Consequences
+
+- **Board:** SW6901 to SW6904 and their lands leave the board. Two FH35C-9S-0.3SHW go on the back, mouth toward the wall (side-key flex spec, K1), after the DDR commit C.
+- **Case core rebuild:**
+  - the strips' rib faces at z 1.742 and their four screw bosses;
+  - the caps' openings, counterbores and inward stops;
+  - the ledges in front of the pocket floor cut against the strips and the caps' flanges instead of the switch reliefs (ADR 0008's 1.0 mm margin is replaced by the real envelope).
+- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips, two FH35C-9S, four screws.
+- **UNVERIFIED:**
+  - where the EVQ-P7 closes within its travel;
+  - the screws' clamp factors and PC's relaxation under the clamp;
+  - the caps' and the core's drawing tolerances;
+  - the switches' placement on the strip;
+  - whether one set is enough for the left strip's three switches.
+
+  The prototype measures the set force, the slip under repeated presses at the stop and each button's dead travel.

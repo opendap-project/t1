@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2027-01-01).
 - **Amends:** [case ADR 0007](0007-the-pocket-floor-is-an-aluminium-sheet.md) items 2 and 3 (the ledges behind the sheet, the bond); [case ADR 0006](0006-the-back-cover-preloads-the-pack-and-closes-the-cover-detect-contact.md) item 1 (what the preload patch pushes the pack onto).
+- **Amended by:** [case ADR 0009](0009-the-side-buttons-are-side-key-flex-strips-set-at-assembly.md) (2027-01-01): the ledges are cut against the side-key strips and the caps' flanges instead of a 1.0 mm margin at each button opening.
 - **Date:** 2027-01-01
 - **Basis:** the [floor retention study](../../studies/floor-retention/README.md) (ledges, bearing, stiffness and stops, computed from the case core's plan and the board export); [board ADR 0020](../../../board/docs/adr/0020-battery-connected-through-contacts.md) items 2 and 5 (the contacts' 1.6 to 2.8 mm working range, the pads' 0.2 and 0.4 mm recesses); ADR 0006 item 1 (the patch: x −5.0 to 22.0, y −28.0 to −19.0, 1.0 mm free and 0.5 mm compressed, its force above six times the contacts'); CB-04 (the pocket, x ±25.65, y −28.55 to 38.55).
 

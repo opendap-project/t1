@@ -14,6 +14,7 @@ The board is generated from data. `module.toml` gives every position in the T1 d
 | `speaker-module.dru.toml`, `.kicad_dru` | PCBWay multilayer rules (1 oz; a 2-layer board meets their outer-layer figures), the craft rules and `../rules/speaker-module.kicad_dru`, composed by `odw dru compose` |
 | `speaker-module.craft.toml` | Craft configuration (target Q1) |
 | `fab-notes.toml` | Fab notes and questions. Build the package with `python3 board/hardware/hat-flat-cable/pcb/fab.py --project board/hardware/speaker-module` |
+| `probe.toml`, `consign.toml` | The bare board's flying-probe coverage (`odw pcb probe`: every land) and the consigned lines (the cable's `pcb/fab.py --boards N` adds the consignment list); checked with the stencil at the notes' thickness by the cable's `pcb/tests/test_readiness.py` |
 
 Checks:
 

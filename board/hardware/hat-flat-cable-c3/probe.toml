@@ -1,0 +1,11 @@
+# The bare cable's flying-probe net test (product ADR 0008, the fab notes' Test note), checked by tools' odw pcb probe:
+# the opens and shorts test probes every land (every_pad), each over the steel stiffener on the opposite face, none
+# in the bend zone or its margin (ADR 0008 item 3: every net reaches a pad the probe can land on).
+schema = "opendap.probe/v1"
+sides = ["F", "B"]
+min_target_mm = 0.03
+min_target_source = "board ADR 0028: SPEA 4080 minimum pad 30 um; the fab's own figure is not published (UNVERIFIED)"
+targets = ["*"]
+every_pad = true
+stiffened = true
+bend_margin_mm = 1.0

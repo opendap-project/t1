@@ -1,0 +1,92 @@
+"""The fab readiness of every project pcb/fab.py builds (the cable, its coupon C3, the fixture board, the 2x-thru
+and the speaker module), as the flexes have it: every net reaches the bare board's flying probe (probe.toml, tools'
+odw pcb probe), every paste aperture releases at the stencil thickness the fab notes state (tools' stencil check),
+and every consigned part (consign.toml) is placed on the board, which --boards N turns into the consignment list."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tomllib
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+for _k in [k for k in os.environ if k.startswith("GIT_")]:   # tests never inherit a hook's GIT_* (HL-64)
+    del os.environ[_k]
+import fab  # noqa: E402
+
+HW = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+PROJECTS = ("hat-flat-cable", "hat-flat-cable-c3", "hat-flat-cable-fixture", "hat-flat-cable-2xthru",
+            "speaker-module")
+
+
+def board(p):
+    return os.path.join(HW, p, p + ".kicad_pcb")
+
+
+def stencil_mm(p):
+    """The stencil thickness the project's fab notes state (one note's "stencil <t> mm")."""
+    with open(os.path.join(HW, p, "fab-notes.toml"), "rb") as fh:
+        notes = tomllib.load(fh).get("note", [])
+    found = {float(m.group(1)) for n in notes for m in [re.search(r"[Ss]tencil ([0-9.]+) mm", n["text"])] if m}
+    return found
+
+
+def tool(*parts):
+    return os.path.join(fab.tools_dir(), "electronics", "pcb", *parts)
+
+
+class Readiness(unittest.TestCase):
+    def test_every_net_reaches_the_probe(self):
+        for p in PROJECTS:
+            with self.subTest(p):
+                cfg = os.path.join(HW, p, "probe.toml")
+                self.assertTrue(os.path.isfile(cfg), cfg)
+                r = subprocess.run([sys.executable, tool("probe", "probe.py"), "--json", "--config", cfg, board(p)],
+                                   capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
+                self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+                d = json.loads(r.stdout)
+                self.assertGreater(d["nets"], 0)
+                self.assertEqual(d["fail"], 0)
+
+    def test_every_aperture_releases_at_the_notes_stencil(self):
+        # stencil.py itself: the odw-pcb wrapper at the board's tools pin runs it with -P, which hides its step.py
+        for p in PROJECTS:
+            with self.subTest(p):
+                t = stencil_mm(p)
+                self.assertEqual(len(t), 1, "fab notes of %s state one stencil thickness: %s" % (p, t))
+                r = subprocess.run([sys.executable, tool("stencil", "stencil.py"), "--thickness", str(t.pop()),
+                                    "--json", board(p)],
+                                   capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+                self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+                self.assertEqual(json.loads(r.stdout)["fail"], 0)
+
+    def test_every_consigned_part_is_placed(self):
+        for p in PROJECTS:
+            with self.subTest(p):
+                path = os.path.join(HW, p, "consign.toml")
+                self.assertTrue(os.path.isfile(path), path)
+                with open(path, "rb") as fh:
+                    mpns = {ln["mpn"] for ln in tomllib.load(fh)["line"]}
+                placed = set()
+                for n in os.listdir(os.path.join(HW, p)):
+                    if n.endswith(".kicad_sch"):
+                        with open(os.path.join(HW, p, n), encoding="utf-8") as fh:
+                            placed |= set(re.findall(r'\(property "MPN" "([^"~]+)"', fh.read()))
+                self.assertTrue(mpns)
+                self.assertEqual(mpns - placed, set())
+                self.assertEqual(placed - mpns, set(), "a bought part not consigned: say why in consign.toml")
+
+    def test_boards_adds_the_project_s_consignment_list(self):
+        for p in PROJECTS:
+            with self.subTest(p):
+                cmd = fab.command(["--boards", "5"], "/tools", os.path.join(HW, p), libs="/libs")
+                self.assertEqual(cmd[cmd.index("--consign") + 1], os.path.join(HW, p, "consign.toml"))
+                self.assertEqual(cmd[cmd.index("--house") + 1], "/libs/kicad/design-rules/pcbway-assembly.toml")
+                self.assertEqual(cmd[-2:], ["--boards", "5"])
+
+
+if __name__ == "__main__":
+    unittest.main()

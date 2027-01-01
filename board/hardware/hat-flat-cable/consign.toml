@@ -1,0 +1,9 @@
+# The HAT flat cable's consigned lines: parts supplied with the order (opendap.consignment/v1, read by tools' odw pcb fab
+# --consign; the cable's pcb/fab.py passes it with --boards N). Quantities come from the package's BOM and the assembly
+# house file's published attrition; this file names the lines only.
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "DF40C-50DP-0.4V(51)"
+reason = "The two DF40 headers, one on each end (spec §2)"

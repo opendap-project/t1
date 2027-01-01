@@ -13,5 +13,6 @@ The 2×-thru board of the T1 HAT flat cable's fixture ([spec](../../docs/specs/h
 | `hat-flat-cable-2xthru.dru.toml`, `.kicad_dru` | The fixture's rule sources, composed by `odw dru compose` |
 | `hat-flat-cable-2xthru.craft.toml` | Craft configuration (target Q1) |
 | `fab-notes.toml` | Fab notes and questions; the package: `python3 board/hardware/hat-flat-cable/pcb/fab.py --project board/hardware/hat-flat-cable-2xthru` (the fixture's stack-up, named in `thru.toml`) |
+| `probe.toml`, `consign.toml` | The bare board's flying-probe coverage (`odw pcb probe`: every land) and the consigned lines (the cable's `pcb/fab.py --boards N` adds the consignment list); checked with the stencil at the notes' thickness by the cable's `pcb/tests/test_readiness.py` |
 
 Checks: ERC 0; DRC under the composed rules 0 violations, 0 unconnected, parity clean; `odw craft check` at Q1 (above it: CRAFT-08, CRAFT-61 and CRAFT-22, as the fixture board).

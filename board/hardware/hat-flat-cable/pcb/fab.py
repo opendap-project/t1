@@ -2,7 +2,7 @@
 """The T1 HAT flat cable's fab package: tools' `odw pcb fab` with the cable's arguments.
 
 Usage:
-    python3 board/hardware/hat-flat-cable/pcb/fab.py [--project DIR] [--out DIR] [--skip-checks] [--check]
+    python3 board/hardware/hat-flat-cable/pcb/fab.py [--project DIR] [--out DIR] [--skip-checks] [--check] [--boards N]
 
 Runs tools' `odw pcb fab` (`electronics/bin/odw-pcb fab`, the `/opendap:electronics-fab-package` tool) on
 `hat-flat-cable.kicad_pro` with `--stackup stackup.toml`, `--notes fab-notes.toml` and the notes' title. The
@@ -16,7 +16,9 @@ Finds tools at the tag board/component.toml pins (hardware/consumes.py: $ODAP_TO
 checkout at the tag or its pinned worktree); KICAD_CLI and KICAD_PYTHON override the KiCad 10 paths. --project
 builds a coupon's package instead (hardware/hat-flat-cable-c3: its KiCad project and notes, the cable's stack-up;
 hardware/hat-flat-cable-fixture: its own rigid stack-up; hardware/hat-flat-cable-2xthru: the fixture's, named in
-its thru.toml). Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
+its thru.toml; hardware/speaker-module: its own). With --boards N (the order's assembled boards) the package adds
+`<name>-consignment.csv`: the lines of the project's `consign.toml` with the pieces to supply for N boards, from the
+assembly house file's published attrition in the pinned libs. Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
 """
 
 from __future__ import annotations
@@ -58,15 +60,21 @@ def stackup_of(project):
     return os.path.join(CABLE, "stackup.toml")
 
 
-def command(argv, tools, project=PROJECT):
+HOUSE = os.path.join("kicad", "design-rules", "pcbway-assembly.toml")  # in the pinned libs
+
+
+def command(argv, tools, project=PROJECT, libs=None):
     """odw pcb fab's command line: the project's KiCad project (the cable's, or a coupon's with --project), its
-    stack-up (the project's stackup.toml, else the cable's), the project's notes and their title, then argv as given."""
+    stack-up (the project's stackup.toml, else the cable's), the project's notes and their title, then argv as given.
+    With --boards N it adds the project's consignment list (its consign.toml, the assembly house file in `libs`)."""
     notes = os.path.join(project, "fab-notes.toml")
     with open(notes, "rb") as fh:
         title = tomllib.load(fh)["title"]
     pro = os.path.join(project, os.path.basename(os.path.normpath(project)) + ".kicad_pro")
+    consign = (["--consign", os.path.join(project, "consign.toml"), "--house", os.path.join(libs, HOUSE)]
+               if "--boards" in argv else [])
     return [os.path.join(tools, "electronics", "bin", "odw-pcb"), "fab", pro, "--stackup",
-            stackup_of(project), "--notes", notes, "--title", title] + list(argv)
+            stackup_of(project), "--notes", notes, "--title", title] + consign + list(argv)
 
 
 def main(argv):
@@ -77,7 +85,8 @@ def main(argv):
     if "--project" in argv:
         i = argv.index("--project")
         project, argv = os.path.abspath(argv[i + 1]), argv[:i] + argv[i + 2:]
-    return subprocess.run(command(argv, tools_dir(), project), env=kicadcli.env()).returncode
+    e = kicadcli.env()
+    return subprocess.run(command(argv, tools_dir(), project, e["ODAP_LIBS_DIR"]), env=e).returncode
 
 
 if __name__ == "__main__":

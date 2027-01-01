@@ -14,5 +14,6 @@ The board is generated from data. `fixture.toml` and the HAT mount ([`interfaces
 | `hat-flat-cable-fixture.dru.toml`, `.kicad_dru` | PCBWay multilayer (1 oz), the craft rules and `../rules/hat-flat-cable-fixture.kicad_dru`, composed by `odw dru compose` |
 | `hat-flat-cable-fixture.craft.toml` | Craft configuration (target Q1) |
 | `fab-notes.toml` | Fab notes and questions; the package: `python3 board/hardware/hat-flat-cable/pcb/fab.py --project board/hardware/hat-flat-cable-fixture` |
+| `probe.toml`, `consign.toml` | The bare board's flying-probe coverage (`odw pcb probe`: every land) and the consigned lines (the cable's `pcb/fab.py --boards N` adds the consignment list); checked with the stencil at the notes' thickness by the cable's `pcb/tests/test_readiness.py` |
 
 Checks: ERC 0; DRC under the composed rules 0 violations, 0 unconnected, parity clean; `odw craft check` at Q1 (above it: the SMA land's silk beyond the board edge, CRAFT-08; no stack-up table, CRAFT-61; no OpenDAP mark, CRAFT-22).

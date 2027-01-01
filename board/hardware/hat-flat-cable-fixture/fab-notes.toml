@@ -48,6 +48,16 @@ sources = "spec §14 C2"
 confirm = ""
 
 [[note]]
+section = "Assembly"
+text = "Solder paste stencil 0.10 mm, apertures as the paste layers give: all 80 apertures pass; at 0.12 mm the DF40C-50DS lands fall to an area ratio of 0.648 and fail; every aperture's area ratio is 0.66 or more."
+sources = "tools' stencil check (80 apertures pass at 0.08 and 0.10 mm; at 0.12 mm 50 fail (J201, ratio 0.648); hardware/hat-flat-cable/pcb/tests/test_readiness.py); area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
+
+[[note]]
+section = "Assembly"
+text = "The bought parts are consigned with the order (the package's consignment list, with the quantities for the boards ordered)."
+sources = "consign.toml"
+
+[[note]]
 section = "Test"
 text = "Flying-probe net test of every net, opens and shorts."
 sources = "product ADR 0008"

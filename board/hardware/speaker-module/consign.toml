@@ -1,0 +1,9 @@
+# The speaker module's consigned lines: parts supplied with the order (opendap.consignment/v1, read by tools' odw pcb fab
+# --consign; the cable's pcb/fab.py passes it with --boards N). Quantities come from the package's BOM and the assembly
+# house file's published attrition; this file names the lines only.
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "0919-0-15-20-89-14-11-0"
+reason = "The two spring pins J301 and J302 (board ADR 0035)"

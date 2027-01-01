@@ -284,11 +284,11 @@ repos:
         pass_filenames: false
         files: ^board/export/
       - id: hat-flat-cable-tests
-        name: HAT flat cable board plan tests (unittest)
+        name: HAT flat cable board plan and fab readiness tests (unittest)
         entry: python3 -m unittest discover -s board/hardware/hat-flat-cable/pcb/tests -p 'test_*.py'
         language: system
         pass_filenames: false
-        files: ^(board/hardware/hat-flat-cable(-c3|-fixture|-2xthru)?/|board/verification/hat-flat-cable/|interfaces/(hat-mount/|hat_mount\.py|df40\.py))
+        files: ^(board/hardware/(hat-flat-cable(-c3|-fixture|-2xthru)?|speaker-module)/|board/component\.toml$|board/verification/hat-flat-cable/|interfaces/(hat-mount/|hat_mount\.py|df40\.py))
       - id: hat-flat-cable-schematic-current
         name: HAT flat cable schematic current (odw sch generate --check)
         entry: odw sch generate board/hardware/hat-flat-cable/schematic.toml --check

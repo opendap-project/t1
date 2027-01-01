@@ -36,6 +36,16 @@ sources = "board ADR 0035; Mill-Max catalogue p. 23.1"
 confirm = ""
 
 [[note]]
+section = "Assembly"
+text = "Solder paste stencil 0.10 mm, on the top face, apertures as the paste layer gives: both apertures pass; every aperture's area ratio is 0.66 or more."
+sources = "tools' stencil check (2 apertures pass at 0.08, 0.10 and 0.12 mm; hardware/hat-flat-cable/pcb/tests/test_readiness.py); area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
+
+[[note]]
+section = "Assembly"
+text = "The bought parts are consigned with the order (the package's consignment list, with the quantities for the boards ordered)."
+sources = "consign.toml"
+
+[[note]]
 section = "Test"
 text = "Flying-probe net test of both nets, opens and shorts; probe the pin lands, never the bottom contact lands."
 sources = "product ADR 0008"

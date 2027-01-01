@@ -19,6 +19,7 @@ The KiCad 10 project of the T1 HAT flat cable: the 4-layer flex that joins the b
 | `hat-flat-cable.dru.toml`, `hat-flat-cable.kicad_dru` | The rule sources (pcbway-flex v2, opendap-craft, [`../rules/hat-flat-cable.kicad_dru`](../rules/hat-flat-cable.kicad_dru)) and the composed rules |
 | `hat-flat-cable.craft.toml` | The craft check configuration: `process = "flex"`, the bend-zone thickness and the fab's coverlay figures (CRAFT-206, CRAFT-208) |
 | `fab-notes.toml` | The fab notes and the questions for the fab; `pcb/build.py` also writes them on the board's `User.Comments` layer |
+| `probe.toml`, `consign.toml` | The bare cable's flying-probe coverage (`odw pcb probe`: every land, over a stiffener, clear of the bend) and the consigned lines (`pcb/fab.py --boards N` adds the consignment list); the fab readiness of all five projects `pcb/fab.py` builds, with the stencil at the notes' thickness, is `pcb/tests/test_readiness.py` |
 
 ## The fan-out
 

@@ -1345,7 +1345,7 @@
 			)
 		)
 	)
-	(gr_text "Fabrication notes\nBoard\n1. Rigid FR-4, 4 copper layers, the fab's 4-layers Regular 1.6 mm stack-up: finished thickness 1.61\n   mm, +/-10 %. Same panel as the fixture board.\n2. Surface finish ENIG. Green solder mask both sides, white silk. Through vias only.\nImpedance\n3. One 50 ohm microstrip on L1 over the L2 ground plane, +/-10 %, between the two SMA jacks.\nEdge\n4. Two edge-mount SMA jacks, one on each short edge: their lands stop 0.105 mm inside the routed\n   edge, top and bottom.\nAssembly\n5. Two Samtec SMA-J-P-H-ST-EM1 jacks soldered on both faces; no other part.\nTest\n6. Flying-probe net test of every net, opens and shorts."
+	(gr_text "Fabrication notes\nBoard\n1. Rigid FR-4, 4 copper layers, the fab's 4-layers Regular 1.6 mm stack-up: finished thickness 1.61\n   mm, +/-10 %. Same panel as the fixture board.\n2. Surface finish ENIG. Green solder mask both sides, white silk. Through vias only.\nImpedance\n3. One 50 ohm microstrip on L1 over the L2 ground plane, +/-10 %, between the two SMA jacks.\nEdge\n4. Two edge-mount SMA jacks, one on each short edge: their lands stop 0.105 mm inside the routed\n   edge, top and bottom.\nAssembly\n5. Two Samtec SMA-J-P-H-ST-EM1 jacks soldered on both faces; no other part.\n6. Solder paste stencil 0.10 mm, apertures as the paste layers give (the fixture board's thickness,\n   on the same panel): all 10 apertures pass; every aperture's area ratio is 0.66 or more.\n7. The bought parts are consigned with the order (the package's consignment list, with the\n   quantities for the boards ordered).\nTest\n8. Flying-probe net test of every net, opens and shorts."
 		(at 180.8 50 0)
 		(layer "Cmts.User")
 		(uuid "ea5cc33e-8d5b-4034-a904-f333de01eb05")

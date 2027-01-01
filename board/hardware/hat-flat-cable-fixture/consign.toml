@@ -1,0 +1,13 @@
+# The fixture board's consigned lines: parts supplied with the order (opendap.consignment/v1, read by tools' odw pcb fab
+# --consign; the cable's pcb/fab.py passes it with --boards N). Quantities come from the package's BOM and the assembly
+# house file's published attrition; this file names the lines only.
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "DF40C-50DS-0.4V(51)"
+reason = "The DF40 receptacle the cable mates (spec §14 C2)"
+
+[[line]]
+mpn = "SMA-J-P-H-ST-EM1"
+reason = "The six edge-mount jacks (spec §14 C2)"

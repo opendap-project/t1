@@ -104,6 +104,16 @@ sources = "spec §2, §13"
 confirm = "Q5"
 
 [[note]]
+section = "Assembly"
+text = "Solder paste stencil 0.08 mm, on the L1 face, apertures as the paste layer gives (the touch faceplate flex's thickness, for the same 0.4 mm-pitch DF40 lands): all 108 apertures pass; every aperture's area ratio is 0.66 or more."
+sources = "tools' stencil check (108 apertures pass at 0.08, 0.10 and 0.12 mm; hardware/hat-flat-cable/pcb/tests/test_readiness.py); area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
+
+[[note]]
+section = "Assembly"
+text = "The bought parts are consigned with the order (the package's consignment list, with the quantities for the boards ordered)."
+sources = "consign.toml"
+
+[[note]]
 section = "Test"
 text = "100 % electrical test of every flex, bare: flying-probe net test of every net, opens and shorts, no fixture. Every net reaches a DF40 land on a stiffened area. At incoming inspection each cable is mated to the C2 fixture boards, folded at the design radius and checked for continuity and isolation of every net."
 sources = "product ADR 0008, spec §14"

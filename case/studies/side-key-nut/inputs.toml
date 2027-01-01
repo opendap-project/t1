@@ -4,7 +4,8 @@
 version = 1
 
 # Each option: the threaded part's body (across, height), the land it needs on the flex (along the strip, across it),
-# the hole through the flex and the steel, where the lock sits across the strip, and whether the strip widens.
+# the hole through the flex and the steel ("current": the wall-band study's), where the lock sits across the strip,
+# and whether the strip widens.
 # "land_across" = "strip" cuts the land across to the strip's copper width (the outline less copper to edge, both
 # sides); the body must then still stand wholly on copper.
 
@@ -45,7 +46,7 @@ body_mm = 2.6
 height_mm = 1.0
 land_mm = 2.6
 land_across = "datasheet"
-hole_mm = 1.7
+hole_mm = "current"            # the wall-band study's lock hole, whatever the strips carry
 lock_x = "current"
 widen = false
 made = "made to a drawing (case/strip-nut): brass, tin over nickel, reflowed with the switches"

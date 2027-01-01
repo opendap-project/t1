@@ -44,7 +44,8 @@ def place(wbc, o):
     across = o["land_mm"] if o["land_across"] == "datasheet" else _r(min(o["land_mm"],
                                                                           width - 2 * k["copper_to_edge_mm"]))
     old_end = {q["name"]: (q["slot_y_mm"][0] - q["y_mm"][0], q["y_mm"][1] - q["slot_y_mm"][-1]) for q in s["side"]}
-    k.update(nut_mm=o["land_mm"], nut_across_mm=across, lock_hole_mm=o["hole_mm"])
+    hole = k["lock_hole_mm"] if o["hole_mm"] == "current" else o["hole_mm"]
+    k.update(nut_mm=o["land_mm"], nut_across_mm=across, lock_hole_mm=hole)
     s["lock_envelope_mm"] = [o["body_mm"], o["body_mm"], max(s["lock_envelope_mm"][2], o["height_mm"])]
     if o["lock_x"] == "centre":
         s["lock_x_mm"] = _r(sum(s["side"][0]["x_mm"]) / 2)

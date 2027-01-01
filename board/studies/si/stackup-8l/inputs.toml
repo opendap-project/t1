@@ -7,9 +7,9 @@
 [budget]
 min_mm = 1.0                      # PCB-S-01
 max_mm = 1.2                      # PCB-S-01: the T1 thickness stack (T1-031) gives the board 1.2 mm
-fab_tolerance_mm = 0.10           # PCBWay, +/-0.10 mm at 1.0 mm (fab gate F-03, P1)
-provisional_tolerance_pct = 10    # fab gate F-03 provisional: +/-10 % (JLCPCB J1), the looser figure
-track_floor_um = 76.2             # 3 mil, the HDI track the fab gate takes (F-14, F-15: P3, J1, J3)
+fab_tolerance_mm = 0.10           # the fab's +/-0.10 mm at 1.0 mm (PCB-S-01, [P1])
+provisional_tolerance_pct = 10    # a looser +/-10 % margin, checked as well: the widest figure published for 1.0 mm boards
+track_floor_um = 76.2             # 3 mil, the fab's HDI track and space (PCB-G-02)
 
 [v3]
 ddr_layers = "L4, L6 (+ L1 low-speed)"

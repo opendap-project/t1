@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 The OpenDAP Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The 8-layer candidates against stack-up v3: thickness, impedance widths at the fab floor, coupling, and the
-constraints and fab gate rows each one changes (PCB-S-22).
+constraints and fab capability items each one changes (PCB-S-22).
 
     python3 study.py            # static checks from the candidate files and inputs.toml -> results/matrix.md
     python3 study.py --solve    # also runs `odw stackup check` and `odw stackup coupling` -> results/*.json

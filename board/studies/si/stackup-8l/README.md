@@ -4,7 +4,7 @@
 
 - what it gives the channel;
 - whether it fits the board's thickness and the fab's track floor;
-- which constraints and fab-gate rows it changes.
+- which constraints and fab capability items it changes.
 
 PCB-S-22 sends a routing shortfall found at placement back to the maintainers as a stack-up question, under PCB-S-03. This study is the input for that decision. Nothing in it changes the board: its stack-up stays `hardware/stackup/stackup-v3.toml` until the maintainers decide.
 
@@ -67,7 +67,7 @@ From `python3 study.py --solve` (`odw stackup`, tools v0.5.67):
 | Channel capacity λ | the reference | **PENDING** | **PENDING** |
 | Cost class | base | one class above v3 | one class above v3 |
 
-- **Impedance.** Every class is at its target at nominal. At the fab's corners every class, v3's included, runs past ±10 %: `odw stackup check` reports "pass warning", because the corners stack dielectric ±10 %, Dk ±5 %, width ±10 µm and copper ±15 %. The fab adjusts the widths on its own stack in DFM (fab gate F-23), as for v3.
+- **Impedance.** Every class is at its target at nominal. At the fab's corners every class, v3's included, runs past ±10 %: `odw stackup check` reports "pass warning", because the corners stack dielectric ±10 %, Dk ±5 %, width ±10 µm and copper ±15 %. The fab adjusts the widths on its own stack in DFM (the impedance table of the fab notes), as for v3.
 - **Coupling.** At 2W, every stripline of both candidates couples less than v3's L4 does (3.81 %).
 - **8-D's dual stripline.** The pair L3/L4 couples 12.35 % where one trace lies over the other. Routed orthogonally, or offset by 3W between the layers, it falls to 2.80 %, under the single layers' 2W figure. 8-D therefore needs a routing rule that v3 and 8-P do not: L3 and L4 carry DDR signals crossing at right angles, never in parallel over each other.
 - **8-D without a plane pair.** 8-D has no plane for the SoC core and LPDDR4X rails, which then pour on L1 and L8 between the routing. So PCB-S-12 (the plane paired with ground at ≤ 90 µm) and S-20 (one plane layer with the core pours on L1) are not met, and the PDN has to be shown again (`odw stackup pdn`) before 8-D can be chosen. 8-P keeps both.
@@ -89,23 +89,23 @@ From `python3 study.py --solve` (`odw stackup`, tools v0.5.67):
 
 Stack-up v3's spec (`docs/specs/stackup.md`) would be replaced by a v4, with a new ADR superseding the approval of v3.
 
-**Fab gate rows** (the prototype fab gate; PCBWay published capability):
+**Fab capability items** (the prototype fab's published HDI capability, [P1] to [P3], and the fab notes):
 
-| Row | v3 | 8-P and 8-D |
+| Item | v3 | 8-P and 8-D |
 |---|---|---|
-| F-01 build | 6 layers, 2+2+2 | 8 layers, 2+4+2; inside the published 1+N+1 to 6+N+6 builds |
-| F-02 thickness | 1.046 mm | 1.052 / 1.072 mm |
-| F-03 tolerance | at most 1.151 mm | at most 1.157 / 1.179 mm, still ≤ 1.2 mm |
-| F-04 thinnest impedance dielectric | 90 µm | 90 µm (unchanged) |
-| F-05 stack as built | the v3 stack | the new stack, asked again |
-| F-06 laser via | 0.10 mm | unchanged |
-| F-07 microvia dielectrics | 120 / 90 µm | unchanged |
-| F-08 aspect ratio | 0.125 mm laser in 120 µm | unchanged |
-| F-09 stacked, filled | L1-L2-L3, L6-L5-L4 | L1-L2-L3, L8-L7-L6 |
-| F-23 impedance classes | 7 geometries | New stripline widths, asked again with coupons. This study solves the DDR and RF geometries (8-P 9, 8-D 11); the USB D90 pairs are solved on the chosen stack |
-| O-08 stack-up drawing | from v3 | regenerated from the chosen stack |
+| build | 6 layers, 2+2+2 | 8 layers, 2+4+2; inside the published 1+N+1 to 6+N+6 builds |
+| thickness | 1.046 mm | 1.052 / 1.072 mm |
+| tolerance | at most 1.151 mm | at most 1.157 / 1.179 mm, still ≤ 1.2 mm |
+| thinnest impedance dielectric | 90 µm | 90 µm (unchanged) |
+| stack as built | the v3 stack | the new stack, asked again |
+| laser via | 0.10 mm | unchanged |
+| microvia dielectrics | 120 / 90 µm | unchanged |
+| aspect ratio | 0.125 mm laser in 120 µm | unchanged |
+| stacked, filled | L1-L2-L3, L6-L5-L4 | L1-L2-L3, L8-L7-L6 |
+| impedance classes | 7 geometries | New stripline widths, asked again with coupons. This study solves the DDR and RF geometries (8-P 9, 8-D 11); the USB D90 pairs are solved on the chosen stack |
+| stack-up drawing | from v3 | regenerated from the chosen stack |
 
-The track floor rows (F-14, F-15) keep passing: the narrowest impedance track is 77.5 µm (8-P) and 81.5 µm (8-D), over 3 mil.
+The track floor (3 mil, PCB-G-02) keeps passing: the narrowest impedance track is 77.5 µm (8-P) and 81.5 µm (8-D), over 3 mil.
 
 ## DFM at both scales
 
@@ -113,7 +113,7 @@ The track floor rows (F-14, F-15) keep passing: the narrowest impedance track is
 |---|---|---|
 | Process class | The same HDI class as v3: two laser levels per side, stacked and filled; only the layer count grows | The same |
 | Lamination | Three presses: the L3–L6 inner sub-laminate, then the L2/L7 and L1/L8 build-ups. v3 has two, its core being a single laminate | One more press and one more registration step per panel; the buried L3–L6 drill crosses 0.40 mm (8-P) or 0.42 mm (8-D) of dielectric, against v3's 0.43 mm L3–L4 core |
-| Yield | A third press and two more layers add registration and lamination risk (UNVERIFIED: the fab publishes no yield figure); the fab's DFM review of the stack (F-05) is the check | Layer-to-layer registration across three presses is the yield driver; the fab's HDI page gives an 8-layer, 1.0 ± 0.1 mm board as its example (P3, PCB-S-01) |
+| Yield | A third press and two more layers add registration and lamination risk (UNVERIFIED: the fab publishes no yield figure); the fab's DFM review of the stack is the check | Layer-to-layer registration across three presses is the yield driver; the fab's HDI page gives an 8-layer, 1.0 ± 0.1 mm board as its example (P3, PCB-S-01) |
 | Symmetry | Both candidates are symmetric in materials about the centre; 8-D's inner cores differ (130 / 200 µm), 8-P's differ by 20 µm | Warp is checked on the first panels |
 | Cost | One class above v3 (figures are not part of this study) | Same class |
 
@@ -121,5 +121,5 @@ The track floor rows (F-14, F-15) keep passing: the narrowest impedance track is
 
 - **λ for three and four routing layers.** See Results.
 - **The PDN of 8-D** without a plane pair.
-- **The impedance on the fab's own stack,** in its DFM answer (F-05, F-23).
+- **The impedance on the fab's own stack,** in its DFM answer.
 - **Routing.** Neither candidate has been routed.

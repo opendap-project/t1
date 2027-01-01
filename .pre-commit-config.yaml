@@ -241,6 +241,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(faceplates/touch/(component\.toml$|hardware/(faceplate-flex/|rules/))|interfaces/faceplate/)
+      - id: faceplate-frame-material-study
+        name: Touch faceplate frame material study (tests, results.md current)
+        entry: python3 -m unittest discover -s faceplates/touch/hardware/studies/frame-material/tests
+        language: system
+        pass_filenames: false
+        files: ^faceplates/touch/hardware/studies/frame-material/
       - id: faceplate-flex-tests
         name: Touch faceplate flex tests (tail mating, nets and the board plan)
         entry: python3 -m unittest discover -s faceplates/touch/hardware/faceplate-flex/pcb/tests

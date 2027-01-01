@@ -1,0 +1,130 @@
+# The touch faceplate frame's material (faceplate ADR 0003): the inputs of study.py.
+#
+# The frame carries the display module and, under its corners, the four anchor standoffs an M2 screw from the back
+# threads into (t1 faceplate interface, [mechanical] anchors). None of the resin makers' data sheets could be read
+# (the makers' sites refused or did not render for automated access, 2026-12-31): every material value below is
+# marked with its status, and the decision rests on what does not depend on those values.
+
+[screw]
+# M2 x 0.4 coarse: basic profile from ISO 724 (D1 = d - 1.0825 P, d2 = d - 0.6495 P); stress area from ISO 898-1.
+d_mm = 2.0
+pitch_mm = 0.4
+stress_area_mm2 = 2.07
+# A2-70 stainless (ISO 3506-1: property class 70, stress at 0.2 % 450 MPa): the screw's proof load, the reference
+# a thread that never strips before the screw would have to carry.
+rp02_mpa = 450
+source = "ISO 724 (profile), ISO 898-1 (stress area), ISO 3506-1 (A2-70)"
+
+[boss]
+od_mm = 3.8              # the anchors' standoff OD (option C-3.8 of the flex-anchors study, approved 2026-12-31)
+bore_mm = 1.6            # ISO 2306 tap drill for M2 x 0.4
+standoff_engagement_mm = 1.3   # the standoff from the board's front face (z 4.8) to the faceplate seat (z 6.1)
+source = "t1 faceplate interface [mechanical] anchors (z 4.8-6.1); ISO 2306"
+
+[design]
+# Design choices of this study, not values from a standard or a data sheet:
+# - the least wall round the bore; a thread that reaches into the frame above the seat; five thread pitches engaged;
+# - the nut factor K of T = K F d for a dry steel screw in a plastic thread, and a safety factor of 2 on the strip
+#   torque for the assembly torque;
+# - the thread's shear area pi d L C with C = 0.5 and the shear strength 0.6 x the tensile yield: simplifications.
+min_wall_mm = 1.0
+min_engagement_mm = 2.0
+tap_runout_mm = 1.0      # 2.5 pitches of a blind tap's lead below the last full thread
+skin_mm = 0.3            # the frame left between the blind bore's end and the display
+nut_factor = 0.2
+torque_safety = 2.0
+shear_area_factor = 0.5
+shear_over_yield = 0.6
+reuse_cycles = 10        # repair and the occasional faceplate change (faceplates are not swapped regularly, t1 product)
+
+# Candidates. Numbers: typical values for the family, UNVERIFIED until the chosen grade's data sheet is read.
+# Each qualitative column carries its reason; a "fail" in any column rejects the candidate.
+[[material]]
+key = "pc"
+name = "PC (the core's resin)"
+yield_mpa = 62
+modulus_mpa = 2400
+hdt_c = 130
+status = "UNVERIFIED (typical PC; data sheet not read)"
+thread = "tapped; notch-sensitive at the thread root and prone to stress cracking under a standing preload (UNVERIFIED)"
+thread_ok = "marginal"
+creep = "a standing screw preload relaxes in unfilled PC: the anchors loosen over the product's life (UNVERIFIED)"
+creep_ok = "marginal"
+antenna = "non-metallic: no effect on the top-wall antenna (board ADR 0018)"
+antenna_ok = "pass"
+finish = "the core's resin: one colour and texture across body and faceplate (design system)"
+finish_ok = "pass"
+dfm_low = "machined from PC stock, as the speaker box and the back cover (case ADRs 0004, 0005); printed for fit trials"
+dfm_high = "moulded; the bores cored at 1.6 mm and tapped after moulding"
+
+[[material]]
+key = "pc-gf10"
+name = "PC, 10 % glass fibre"
+yield_mpa = 75
+modulus_mpa = 3500
+hdt_c = 140
+status = "UNVERIFIED (typical PC-GF10; data sheet not read)"
+thread = "tapped; the fibre raises the thread's strength and its resistance to cracking over unfilled PC (UNVERIFIED)"
+thread_ok = "pass"
+creep = "the fibre lowers creep under the standing preload (UNVERIFIED)"
+creep_ok = "pass"
+antenna = "non-metallic: no effect on the top-wall antenna (board ADR 0018)"
+antenna_ok = "pass"
+finish = "the core's base resin, so the colour matches; fibre at the surface lowers gloss, so the visible rim is textured (design system: restrained palette)"
+finish_ok = "pass"
+dfm_low = "machined from PC-GF stock (carbide tools for the fibre); printed in PC for fit trials"
+dfm_high = "moulded; the bores cored and tapped after moulding; the fibre's orientation is set by the gate (warp check on the first shots)"
+
+[[material]]
+key = "pc-abs"
+name = "PC/ABS"
+yield_mpa = 55
+modulus_mpa = 2300
+hdt_c = 100
+status = "UNVERIFIED (typical PC/ABS; data sheet not read)"
+thread = "tapped; weaker than PC (UNVERIFIED)"
+thread_ok = "marginal"
+creep = "creeps more than PC under the standing preload (UNVERIFIED)"
+creep_ok = "fail"
+antenna = "non-metallic: no effect on the top-wall antenna (board ADR 0018)"
+antenna_ok = "pass"
+finish = "a different resin from the core: the colour and gloss match needs its own masterbatch"
+finish_ok = "marginal"
+dfm_low = "machined or printed"
+dfm_high = "moulded; easy to mould"
+
+[[material]]
+key = "pa66-gf30"
+name = "PA66, 30 % glass fibre"
+yield_mpa = 170
+modulus_mpa = 9000
+hdt_c = 250
+status = "UNVERIFIED (typical PA66-GF30 dry; conditioned values lower; data sheet not read)"
+thread = "tapped; the strongest plastic thread of the candidates (UNVERIFIED)"
+thread_ok = "pass"
+creep = "low creep dry; moisture lowers the modulus and moves the dimensions (UNVERIFIED)"
+creep_ok = "marginal"
+antenna = "non-metallic: no effect on the top-wall antenna (board ADR 0018)"
+antenna_ok = "pass"
+finish = "a different resin family from the core: colour and texture do not match the PC body"
+finish_ok = "fail"
+dfm_low = "machined from PA-GF stock"
+dfm_high = "moulded; moisture conditioning and warp control; the display frame's flatness moves with humidity"
+
+[[material]]
+key = "al6061"
+name = "Aluminium 6061-T6 (machined) or a die-cast alloy"
+yield_mpa = 276
+modulus_mpa = 69000
+hdt_c = 500
+status = "UNVERIFIED (typical 6061-T6; data sheet not read)"
+thread = "tapped metal thread: reusable, no creep"
+thread_ok = "pass"
+creep = "none at this load"
+creep_ok = "pass"
+antenna = "a metal frame reaches the top band, which board ADR 0018 keeps non-metallic for the antenna on the top wall"
+antenna_ok = "fail"
+finish = "anodised; a different material from the PC core"
+finish_ok = "marginal"
+dfm_low = "machined"
+dfm_high = "die cast and machined, or machined; anodised"

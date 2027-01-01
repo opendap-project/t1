@@ -14,6 +14,7 @@ Reference `lib/` from each project's library tables with `${KIPRJMOD}/../lib/…
 
 libs (the OpenDAP KiCad libraries and rule sets) is the release [`../component.toml`](../component.toml) pins (`[consumes] libs`). Reference it as `${ODAP_LIBS_DIR}/kicad/…` in library tables and rule manifests, never through a copy or a submodule: tools' electronics wrappers set `ODAP_LIBS_DIR` to the workspace's libs checkout at that tag.
 
+- `studies/`: engineering studies as tools that write their evaluation matrix: `studies/frame-material/` (the frame's material, [ADR 0003](../docs/adr/0003-the-frame-is-glass-filled-polycarbonate.md)).
 - `rules/`: the product rules of the faceplate's boards and their test board ([`rules/README.md`](rules/README.md)).
 
 Generated outputs (Gerbers, drill files, BOM, renders) go to `<project>/fab/`, which is not committed. Generate them with `kicad-cli`.

@@ -36,7 +36,7 @@ sources = "FFX-04, FFX-05"
 [[question]]
 id = "Q6"
 text = "We plan one 0.08 mm stainless stencil per face, apertures as the paste layers give: at 0.08 mm every aperture's area ratio is 0.82 or more (the lowest, U402's 0.4 mm pitch WCSP), at 0.10 mm U402 sits at 0.66. Is 0.08 mm right for this flex and its stiffened component areas, and how do you hold the flex while printing (carrier or fixture)?"
-sources = "odw pcb stencil; area-ratio floor 0.66 as commonly quoted from IPC-7525 (UNVERIFIED)"
+sources = "odw pcb stencil; area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
 
 [[question]]
 id = "Q7"

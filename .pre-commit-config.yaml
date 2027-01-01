@@ -97,6 +97,20 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/back-cover/|case/speaker-box/|case/core/core\.toml$|product/records/envelope\.toml$)
+      - id: case-parts-current
+        # Every recorded value of a case part against the case's data, each part fitted once, the export current.
+        name: case parts export current (parts.py --check, and its tests)
+        entry: sh -c 'python3 -m unittest discover -s case/parts/tests -p "test_*.py" && python3 case/parts/parts.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/(parts/|core/core\.toml$|speaker-box/box\.toml$|back-cover/(cover\.toml|cad/checks\.md)$|pocket-floor/floor\.toml$|docs/adr/|export/)|interfaces/faceplate/interface\.toml$)
+      - id: product-assembly-current
+        # The mechanical BOM and the assembly sequence from the exports and interfaces/ (product/assembly).
+        name: product mechanical BOM and assembly sequence current (assembly.py --check, and its tests)
+        entry: sh -c 'python3 -m unittest discover -s product/assembly/tests -p "test_*.py" && python3 product/assembly/assembly.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(product/assembly/|case/export/|board/export/|interfaces/faceplate/interface\.toml$)
       - id: case-core-checks-current
         # No FreeCAD: the plan checks, and the sha256 of the inputs the interference rows were computed from (the
         # plan, the core's STEP, the board's STEP). A board STEP export (at a tagged board state) triggers it: that

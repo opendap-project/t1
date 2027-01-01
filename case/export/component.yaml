@@ -14,6 +14,8 @@ files:
     domain: mechanics
   - path: t1-pocket-floor.step
     domain: mechanics
+  - path: t1-case-parts.toml
+    domain: mechanics
 mechanics:
   mass_g: 10.6
   center_of_gravity_mm: [0.494, 0.322, 0.182]

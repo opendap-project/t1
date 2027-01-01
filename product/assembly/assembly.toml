@@ -1,0 +1,121 @@
+# The T1's device assembly, plain back cover (CASE-025): the parts the case does not list, and the order every part
+# goes together in. assembly.py reads this, the case's export (case/export/t1-case-parts.toml) and the interfaces, and
+# writes t1-mech-bom.md and t1-assembly-sequence.md. It reads only components' export/ folders and interfaces/
+# (references as in case/parts/parts.py: "path#dotted.key", "len:path#dotted.key").
+# The HAT case configuration (CASE-024) is not covered: its device-side piece (case/hat-mount) is not designed yet.
+
+schema = "opendap.t1-assembly/v1"
+
+[[item]]
+id = "main-board"
+name = "Main board, assembled"
+qty = 1
+kind = "component"
+spec = "its own BOM (board/docs/reference/bom-production.md); t1-main-board.step in board/export"
+status = "provisional"
+source = "board export"
+file = "board/export/t1-main-board.step"
+
+[[item]]
+id = "speaker-module"
+name = "Speaker module board, assembled"
+qty = 1
+kind = "component"
+spec = "the speaker box's lid, its spring pins on the main board's pads (board/hardware/speaker-module)"
+status = "provisional"
+source = "board ADR 0035; case ADR 0004 item 1"
+
+[[item]]
+id = "faceplate"
+name = "Touch faceplate, assembled (frame, display, flex and its four threaded sleeves)"
+qty = 1
+kind = "component"
+spec = "faceplates/touch; the sleeves are its standoffs (faceplate interface, anchors)"
+status = "provisional"
+source = "touch faceplate ADR 0003; faceplate interface"
+facts = [{ value = "M2 threaded sleeve, 3.8 mm OD x 1.3 mm, 17-4PH H1025: the standoff itself", from = "interfaces/faceplate/interface.toml#mechanical.anchors.fastener.nut" },
+         { value = 4, from = "len:interfaces/faceplate/interface.toml#mechanical.anchors.at_mm" }]
+
+[[item]]
+id = "anchor-screw"
+name = "Faceplate and board screw"
+qty = 4
+kind = "bought"
+spec = "ISO 7045 M2 x 3, cross recess H (PH0), A2-70"
+status = "defined"
+source = "touch faceplate ADR 0003 item 5; faceplate interface, anchors"
+facts = [{ value = 4, from = "len:interfaces/faceplate/interface.toml#mechanical.anchors.at_mm" },
+         { value = "M2", from = "interfaces/faceplate/interface.toml#mechanical.anchors.screw" },
+         { value = "back", from = "interfaces/faceplate/interface.toml#mechanical.anchors.screw_from" },
+         { value = [3.0, 3.0], from = "interfaces/faceplate/interface.toml#mechanical.anchors.fastener.screw_length_mm" }]
+
+[[item]]
+id = "battery-pack"
+name = "Battery pack"
+qty = 1
+kind = "bought"
+spec = "made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts"
+status = "open"
+source = "board ADR 0014 item 2; board ADR 0020; the thickness: case ADR 0006 item 1"
+
+# ---- The order. A step either runs one of the case's operations (case), or fits items of this file. ----
+
+[[step]]
+case = "speaker-box"
+items = ["speaker-module"]
+basis = "a sub-assembly: the box goes in closed (case ADR 0004)"
+
+[[step]]
+case = "core-prep"
+basis = "the membrane, the dowels and the caps are reached only with the core empty"
+
+[[step]]
+case = "pocket-floor"
+basis = "the floor lies behind the board (z 1.75 to 2.1, case ADR 0007), so it goes in before it"
+
+[[step]]
+title = "Fit the board"
+items = ["main-board"]
+action = "The board into the core from the front, onto the four bosses that locate it"
+tool = "by hand"
+check = "the board on all four bosses"
+source = "case core spec §3 (each screw from the back through the boss and the board into the faceplate); CASE-024"
+basis = "the board lies between the bosses and the faceplate"
+
+[[step]]
+title = "Fit the faceplate"
+items = ["faceplate"]
+action = "The faceplate's flex into the board's faceplate connector, then the faceplate onto its seat"
+tool = "by hand"
+check = "the flex fully in the connector; the faceplate on its seat at all four standoffs"
+source = "faceplate interface (the connector, the anchors)"
+facts = [{ value = "hirose/FH35C-51S-0.3SHW", from = "interfaces/faceplate/interface.toml#connector.body" }]
+basis = "the screws from the back thread into the faceplate's sleeves"
+
+[[step]]
+title = "Screw the faceplate and the board"
+items = ["anchor-screw"]
+action = "One screw per boss from the back, through the boss and the board's hole, into the faceplate's sleeve"
+tool = "PH0 torque driver"
+torque = "0.04 to 0.08 N m"
+check = "each screw at its torque; the faceplate held flat at all four anchors"
+source = "touch faceplate ADR 0003 items 5 and Consequences (Assembly); faceplate interface, anchors"
+facts = [{ value = [0.04, 0.08], from = "interfaces/faceplate/interface.toml#mechanical.anchors.fastener.torque_n_m" }]
+basis = "the screws enter from the back, which the speaker box, the pack and the cover close after"
+
+[[step]]
+case = "speaker-box-in"
+basis = "from the back onto the board's pads; repair is the reverse (case ADR 0004: back cover off, one screw)"
+
+[[step]]
+title = "Fit the pack"
+items = ["battery-pack"]
+action = "The pack into the pocket, its terminal end onto the six contacts through the pocket floor's window"
+tool = "by hand"
+check = "the pack flat in the pocket; it is held only once the cover is on (the case, never the contacts, retains it)"
+source = "board ADR 0020 item 2; case ADR 0006 item 1"
+basis = "the back cover's preload patch holds the pack"
+
+[[step]]
+case = "back-cover"
+basis = "the cover closes the back and preloads the pack"

@@ -1,0 +1,236 @@
+# The T1 case's parts and the operations that fit them, per device, with the plain back cover (CASE-025). The HAT
+# case configuration (CASE-024: the HAT's device-side piece) is not listed: case/hat-mount is not designed yet.
+# parts.py checks every `facts` value against the file and key it cites and writes case/export/t1-case-parts.toml.
+# A reference is "path#dotted.key" (the value), "len:path#dotted.key" (a list's length) or "re:path#regex" (the
+# regex's first group in a generated text). Paths are from the t1 repository's root.
+# status: defined (decided and specified), provisional (decided, values may move), UNVERIFIED (typical values, the
+# part not chosen), open (not designed or not specified yet).
+
+schema = "opendap.t1-case-parts/v1"
+
+# ---- Fabricated parts (case/export STEP files) ----
+
+[[part]]
+id = "core"
+name = "Case core"
+qty = 1
+kind = "fabricated"
+file = "t1-case-core.step"
+spec = "PC or ABS (CASE-020), machined or printed at low scale"
+status = "provisional"
+source = "case core spec; case/core/core.toml"
+
+[[part]]
+id = "speaker-box"
+name = "Speaker box body"
+qty = 1
+kind = "fabricated"
+file = "t1-speaker-box.step"
+spec = "polycarbonate, machined at low scale"
+status = "defined"
+source = "case ADR 0004 item 5"
+facts = [{ value = "polycarbonate", from = "case/speaker-box/box.toml#body.material" }]
+
+[[part]]
+id = "back-cover"
+name = "Back cover plate, with its snap hooks"
+qty = 1
+kind = "fabricated"
+file = "t1-back-cover.step"
+spec = "polycarbonate plate, 9 snap hooks"
+status = "defined"
+source = "case ADR 0005; case/back-cover/cover.toml"
+facts = [{ value = "polycarbonate", from = "case/back-cover/cover.toml#plate.material" },
+         { value = 9, from = "len:case/back-cover/cover.toml#hook.sites" }]
+
+[[part]]
+id = "pocket-floor"
+name = "Pocket floor sheet"
+qty = 1
+kind = "fabricated"
+file = "t1-pocket-floor.step"
+spec = "aluminium 5052-H32, 0.3 mm, laser-cut or etched at low scale"
+status = "defined"
+source = "case ADR 0007 items 1 and 3; its material values UNVERIFIED until the sheet's certified values"
+facts = [{ value = "aluminium 5052-H32", from = "case/pocket-floor/floor.toml#sheet.material" },
+         { value = 0.3, from = "case/pocket-floor/floor.toml#sheet.thickness_mm" }]
+
+# ---- Bought parts and materials ----
+
+[[part]]
+id = "liner"
+name = "Pocket floor liner"
+qty = 1
+kind = "material"
+spec = "polyimide film 0.05 mm, adhesive-backed, laminated on the sheet's board face and wrapped over the contact window's edge"
+status = "UNVERIFIED"
+source = "case ADR 0007 item 1; the part not chosen (floor.toml [liner] status)"
+facts = [{ value = "polyimide film, adhesive-backed, wrapped over the contact window's edge", from = "case/pocket-floor/floor.toml#liner.material" },
+         { value = 0.05, from = "case/pocket-floor/floor.toml#liner.thickness_mm" }]
+
+[[part]]
+id = "floor-bond"
+name = "Pocket floor bond to the ledges"
+qty = 1
+kind = "material"
+spec = "bonded to the ledges at low scale; the adhesive is not specified"
+status = "open"
+source = "case ADR 0007 item 3"
+
+[[part]]
+id = "speaker"
+name = "Speaker"
+qty = 1
+kind = "bought"
+spec = "Same Sky CMS-20143-158S, 20 x 14 x 4.0 mm"
+status = "defined"
+source = "board ADR 0035; case/speaker-box/box.toml [speaker]"
+facts = [{ value = "CMS-20143-158S", from = "case/speaker-box/box.toml#speaker.mpn" }]
+
+[[part]]
+id = "speaker-psa"
+name = "Speaker box adhesives: the seat ring and the module board's frame"
+qty = 2
+kind = "material"
+spec = "die-cut pressure-sensitive adhesive, 0.1 mm"
+status = "UNVERIFIED"
+source = "case ADR 0004 item 1; box.toml [body] psa_source"
+facts = [{ value = 0.1, from = "case/speaker-box/box.toml#body.psa_mm" }]
+
+[[part]]
+id = "speaker-gasket"
+name = "Speaker box front gasket"
+qty = 1
+kind = "material"
+spec = "die-cut closed-cell foam, 0.5 mm, compressed to 0.3 mm against the acoustic membrane"
+status = "UNVERIFIED"
+source = "case ADR 0004 item 4; box.toml [gasket] source"
+facts = [{ value = 0.5, from = "case/speaker-box/box.toml#gasket.thickness_mm" },
+         { value = 0.3, from = "case/speaker-box/box.toml#gasket.compressed_mm" }]
+
+[[part]]
+id = "membrane"
+name = "Speaker port acoustic membrane"
+qty = 1
+kind = "bought"
+spec = "IP-rated acoustic membrane on the slit's inner face, a land of 1 mm or more"
+status = "open"
+source = "case/core/core.toml [openings] dfm, speaker port; board ADR 0035 ingress"
+
+[[part]]
+id = "dowel"
+name = "Speaker box dowel pin"
+qty = 2
+kind = "bought"
+spec = "ISO 2338 1 h6 x 2.5 mm, pressed 1.4 mm into the core's lugs"
+status = "defined"
+source = "case ADR 0004 item 3; box.toml [mount] dowel"
+facts = [{ value = "ISO 2338 1 h6; reamed 1.0 H7 hole in the ear, 1.0 x 1.8 slot in the fin", from = "case/speaker-box/box.toml#mount.dowel_source" },
+         { value = 2.5, from = "case/speaker-box/box.toml#mount.dowel.length_mm" },
+         { value = 1.4, from = "case/speaker-box/box.toml#mount.dowel.press_mm" }]
+
+[[part]]
+id = "speaker-screw"
+name = "Speaker box screw"
+qty = 1
+kind = "bought"
+spec = "ISO 7045 M1.6 pan head, cross recess H (PH0); length and torque not specified"
+status = "open"
+source = "case ADR 0004 item 3; box.toml [mount]; the PH0 drive: touch faceplate ADR 0003 item 5"
+facts = [{ value = "M1.6", from = "case/speaker-box/box.toml#mount.screw" },
+         { value = "tapped M1.6 in the core", from = "case/speaker-box/box.toml#mount.lug_thread.low" }]
+
+[[part]]
+id = "preload-foam"
+name = "Pack preload patch"
+qty = 1
+kind = "material"
+spec = "die-cut foam with adhesive backing, 27.0 x 9.0 mm, 1.0 mm free, 0.5 mm compressed"
+status = "UNVERIFIED"
+source = "case ADR 0006 item 1; its force waits for the contacts' force (cover.toml [preload])"
+facts = [{ value = [-5.0, -28.0, 22.0, -19.0], from = "case/back-cover/cover.toml#preload.patch" },
+         { value = 1.0, from = "case/back-cover/cover.toml#preload.foam_free_mm" },
+         { value = 0.5, from = "case/back-cover/cover.toml#preload.foam_compressed_mm" }]
+
+[[part]]
+id = "detect-pill"
+name = "Cover-detect pill"
+qty = 1
+kind = "bought"
+spec = "conductive elastomer (carbon) keypad pill, 2.2 x 5.6 x 1.0 mm, bonded on the post's tip"
+status = "UNVERIFIED"
+source = "case ADR 0006 item 2; cover.toml [detect] pill_status"
+facts = [{ value = { size = [2.2, 5.6], height = 1.0, compression = 0.4 }, from = "case/back-cover/cover.toml#detect.pill_mm" }]
+
+[[part]]
+id = "cover-seal"
+name = "Back cover edge seal"
+qty = 1
+kind = "material"
+spec = "adhesive closed-cell foam strip on the plate's edge (IP65 aimed at, never a blocker)"
+status = "UNVERIFIED"
+source = "case/back-cover/cover.toml [plate] seal and seal_source"
+facts = [{ value = "an adhesive closed-cell foam strip on the plate's edge", from = "case/back-cover/cover.toml#plate.seal.low" }]
+
+[[part]]
+id = "button-cap"
+name = "Side button cap"
+qty = 4
+kind = "fabricated"
+spec = "a cap in each side-button opening over SW6901 to SW6904; not designed"
+status = "open"
+source = "case/core/core.toml [openings] dfm, side button"
+facts = [{ value = 4, from = "len:case/core/core.toml#openings.dfm.3.refs" },
+         { value = "button caps placed in the openings by hand (low) or fixture (high)", from = "case/core/core.toml#openings.dfm.3.assembly" }]
+
+# ---- The operations that fit the case's parts (low scale). `with` names what another component brings. ----
+
+[[operation]]
+id = "speaker-box"
+title = "Build the speaker box"
+parts = ["speaker-box", "speaker-psa", "speaker", "speaker-gasket"]
+with = ["speaker module board"]
+action = "Adhesive ring on the seat, the speaker face down, adhesive frame on the walls, the module board over the pegs, three stakes, then the gasket on the body's -y face"
+tool = "soldering-iron tip for the heat stakes"
+check = "the stakes' seal and the gasket's compression (the yield risks); the springs' window is the box's critical dimension"
+source = "case ADR 0004 (Consequences, Design for manufacturing: Assembly and Yield risk)"
+facts = [{ value = "three", from = "re:case/docs/adr/0004-the-speaker-box-closed-by-its-module-board.md#All (three) are heat-staked" }]
+
+[[operation]]
+id = "core-prep"
+title = "Prepare the core"
+parts = ["core", "membrane", "dowel", "button-cap"]
+action = "Membrane on the speaker slit's inner face; the two dowels pressed into the lugs; the button caps placed in their openings"
+tool = "a press for the dowels (not specified)"
+check = "the dowels' height; each cap free in its opening"
+source = "case/core/core.toml [openings] dfm; case ADR 0004 item 3"
+
+[[operation]]
+id = "pocket-floor"
+title = "Fit the pocket floor"
+parts = ["pocket-floor", "liner", "floor-bond"]
+action = "The sheet, with its liner laminated on the board face, bonded onto the side walls' ledges"
+tool = "none stated"
+check = "the sheet flat on its ledges; its flatness with the pack fitted is checked at the back cover (ADR 0007, UNVERIFIED support)"
+source = "case ADR 0007 items 1 to 3"
+
+[[operation]]
+id = "speaker-box-in"
+title = "Fit the speaker box"
+parts = ["speaker-screw"]
+with = ["speaker box (built above)"]
+action = "From the back, the box onto its two dowels, its ear and fin under the lugs, then one screw through the ear into the bottom wall's lug"
+tool = "PH0 driver; the torque is not specified"
+check = "the box seated on both lugs; the spring pins on the board's pads TP5501 and TP5502"
+source = "case ADR 0004 item 3; case/core/core.toml [speaker] pad_refs"
+
+[[operation]]
+id = "back-cover"
+title = "Close the back cover"
+parts = ["back-cover", "preload-foam", "detect-pill", "cover-seal"]
+action = "The preload patch, the pill and the edge seal on the plate; the plate's bottom edge in first, then pressed until every hook snaps"
+tool = "by hand; a spudger in the pry scallop opens it"
+force = "about 50 N spread over the plate"
+check = "every hook snapped; the cover detect closed (TP5801 to TP5802) and the pack's contact resistance measured with the cover on; the pocket floor flat with the pack fitted"
+source = "case ADR 0005; case ADR 0006 (Consequences); case ADR 0007 (UNVERIFIED support)"
+facts = [{ value = "50", from = "re:case/back-cover/cad/checks.md#(\\d+) N for all 9" }]

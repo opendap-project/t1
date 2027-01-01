@@ -7,7 +7,7 @@ Product integration of the OpenDAP T1: product requirements, the complete assemb
 ## Layout
 
 - `component.toml`: the releases of other repositories the integration consumes, each pinned to a tag; the T1's own components (`board/`, `case/`, `faceplates/<name>/`) are read from their `export/` at the same commit
-- `assembly/`
+- `assembly/`: the device's mechanical BOM ([`t1-mech-bom.md`](assembly/t1-mech-bom.md)) and assembly sequence ([`t1-assembly-sequence.md`](assembly/t1-assembly-sequence.md)), generated from the exports by `assembly/assembly.py`
 - `renders/`
 - `integration/evaluation.toml`: the electronics evaluation rows, levels I0 to I6, of the [electronics integration and verification spec](docs/specs/electronics-integration-verification.md) (`opendap.verification/v1`, rendered with `odw verify render` into [`evaluation.md`](integration/evaluation.md)).
 - `verification/matrix.toml`: every must requirement with how it is verified and what covers it (rendered into [`matrix.md`](verification/matrix.md)); `verification/tests/` checks that every must requirement of board, product and the touch faceplate has a case (`python3 -m unittest discover -s product/verification/tests`).

@@ -411,6 +411,88 @@
               "minLength": 1
             }
           }
+        },
+        "alignment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "round_at_mm",
+            "slot_at_mm",
+            "slot_along",
+            "post_d_mm",
+            "hole_mm",
+            "slot_mm",
+            "z_mm",
+            "tolerance_mm",
+            "status",
+            "source"
+          ],
+          "description": "What locates the faceplate in plane: the case's two posts, centres in the T1 coordinate system (mm), the round one and the one the faceplate's slot takes (the slot's long axis), the posts' diameter, the faceplate's hole and slot (width, length), the posts' z range in the CASE-012 frame and the feature tolerance the location needs",
+          "properties": {
+            "kind": {
+              "enum": [
+                "posts"
+              ]
+            },
+            "round_at_mm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "slot_at_mm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "slot_along": {
+              "enum": [
+                "x",
+                "y"
+              ]
+            },
+            "post_d_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "hole_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "slot_mm": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "z_mm": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "tolerance_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "status": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
         }
       }
     }

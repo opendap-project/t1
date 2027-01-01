@@ -1,0 +1,126 @@
+# What locates the faceplate in plane (faceplate interface §8, "Alignment features": input from the case). run.py
+# stacks, for each option and each scale, the in-plane error of the faceplate's visible edge against the core's walls
+# (the visible gap) and of the display's active area against the body's centre, worst case and root-sum-square
+# (README). Frame CASE-012, mm.
+
+# ---- Geometry ----
+[body]
+cavity_mm = [-30.05, -46.3, 30.05, 46.3]          # the walls' inner faces: body 62.5 x 95.0, walls 1.2 (CB-02)
+cavity_source = "product/records/envelope.toml [body], [case] wall_mm"
+
+[display]
+# Focus LCDs E35GH-I-MW800-CB, spec rev 1.0 (2025-03-04), p. 3 outline drawing: module 54.46 +-0.2 x 82.94 +-0.2;
+# TFT active area 48.96 x 73.44, 2.75 from each side edge and 2.20 from the edge opposite the FPC (p. 2 table and
+# p. 3); the drawing's general tolerance +-0.3. The FPC leaves at the bottom (the connector at the display's bottom
+# edge, faceplate interface §8), so the active area's centre is (7.30 - 2.20) / 2 = 2.55 above the module's.
+outline_mm = [54.46, 82.94]
+outline_tol_mm = 0.2
+aa_mm = [48.96, 73.44]
+aa_margins_mm = { side = 2.75, top = 2.20, bottom = 7.30 }
+aa_position_tol_mm = 0.3
+aa_position_tol_source = "the drawing's general tolerance +-0.3; UNVERIFIED that it is the active area's position tolerance (the drawing dimensions 2.75 and 2.20 without their own)"
+centre_mm = [0.0, 1.5]
+centre_source = "interfaces/faceplate/interface.toml [mechanical] display (PROVISIONAL)"
+source = "Focus LCDs E35GH-I-MW800-CB spec rev 1.0, pp. 2-3 (read 2027-01-01)"
+
+# ---- Processes, per scale ----
+# The published figures the board-datum study uses (case/studies/board-datum/inputs.toml [process]); the faceplate's
+# PC-GF10 frame is taken at the same shop figures as the PC core, UNVERIFIED for the glass-filled grade.
+[process.prototype]
+name = "prototype: core and frame machined to a drawing, steel pins ground"
+feature_mm = 0.05
+feature_source = "board-datum inputs [process.case] drawing_mm: UNVERIFIED, a toleranced drawing; the machinist confirms"
+board_hole_tol_mm = 0.05
+board_hole_position_mm = 0.075
+board_source = "board-datum inputs [process.board] (a board fab's published capability)"
+pin_tol_mm = 0.006
+pin_source = "ISO 2338 h6, 1 to 3 mm (board-datum inputs [pins])"
+turned_mm = 0.01
+turned_source = "UNVERIFIED: a turned sleeve's diameter to a drawing"
+
+[process.production]
+name = "production: core and frame moulded, steel pins ground"
+feature_mm = [0.08, 0.002]
+feature_source = "board-datum inputs [process.case] moulded_mm: +-0.08 plus 0.002 mm per mm of length (a moulding service's published tolerance)"
+board_hole_tol_mm = 0.05
+board_hole_position_mm = 0.075
+board_source = "board-datum inputs [process.board]"
+pin_tol_mm = 0.006
+pin_source = "ISO 2338 h6"
+turned_mm = 0.01
+turned_source = "UNVERIFIED: a turned sleeve's diameter to a drawing"
+
+# ---- The board, located by its datum (case board-datum study, diagonal-anchors-2.7-diamond; board ADR 0036) ----
+# The worst-case and RSS offset of the board's anchor holes from their nominal in the case's frame (results.md of
+# that study: H3 0.190 / 0.105, H4 0.425 / 0.150). They include the case bores' position, which does not act here:
+# taken as they are, an upper bound.
+[board]
+anchor_offset_mm = { H3 = [0.190, 0.105], H4 = [0.425, 0.150] }
+anchor_source = "case/studies/board-datum/results.md, diagonal-anchors-2.7-diamond"
+anchor_hole_mm = 2.7
+anchors = { H3 = [-26.05, -27.0], H4 = [26.8, -27.0] }
+
+# ---- The criteria (design choices; no requirement sets a faceplate gap: the industrial design spec confirms) ----
+[criteria]
+min_gap_mm = 0.05              # the faceplate's edge never touches a wall (no rub, no side load on the frame)
+gap_band_rss_mm = 0.15         # the visible gap's statistical spread each side, +-; a consumer device's even seam
+gap_band_source = "design choice, UNVERIFIED: the industrial design spec states no gap; to confirm on the first parts"
+aa_location_rss_mm = 0.15      # what the location adds to the picture's centre, +-, statistical
+aa_source = "design choice: the display's own terms (its active area +-0.3, its pocket) already exceed any location; the location adds at most half of the active area's own"
+# The tightest tolerance a critical dimension can be given and held, machined to a drawing or moulded with the tool
+# tuned on the first shots: an option that needs less is not buildable. UNVERIFIED: the machinist and the moulder
+# confirm it.
+holdable_mm = 0.03
+holdable_source = "design assumption, UNVERIFIED: confirmed with the machinist's and the moulder's quotes"
+
+# ---- The options ----
+# Each locates the faceplate by a round locator (a) and a second one that takes only the rotation (b, across the line
+# a-b). The locators of (b) and (d) sit at x 18.0 in the frame's top and bottom bands, between the display's edges
+# (y 42.97 and -39.97) and the walls: east of the faceplate flex's head (x <= 16.5) and foot (x <= 15.0) plus its
+# 0.2 clearance (faceplates/touch/hardware/faceplate-flex/flex.toml [pcb], PROVISIONAL), west of H2's standoff, over
+# no board part taller than 1.0 mm (board export facts). A shelf 2.4 mm wide carries each post.
+
+[[option]]
+key = "a-edge"
+name = "(a) The faceplate's edge located by the core's front opening (a sliding fit all round)"
+kind = "edge"
+parts = 0
+board = "none"
+case = "the front opening's width and height become fit dimensions (drawing rows)"
+faceplate = "the frame's outline becomes a fit dimension"
+
+[[option]]
+key = "b-pins"
+name = "(b) Two steel pins from the core through the board into the frame's ring (top and bottom bands)"
+kind = "locators"
+locator = "pin"
+a_mm = [18.0, 44.6]
+b_mm = [18.0, -43.2]
+parts = 2
+board = "two new NPTH through the board's top and bottom bands, clear of parts (router's placement)"
+case = "two pillars from the floor to the board, the pins pressed in"
+faceplate = "a hole and a slot in the frame's ring"
+
+[[option]]
+key = "c-sleeves"
+name = "(c) Located sleeves: a spigot on the H3 and H4 sleeves into the board's anchor holes"
+kind = "sleeves"
+a_hole = "H3"
+b_hole = "H4"
+spigot_mm = 2.6
+parts = 0
+board = "H3 and H4 become locating holes (their 2.7 size and position on the fab notes)"
+case = "none"
+faceplate = "each H3 and H4 sleeve turned with a 2.6 spigot, 0.8 long; H4's relieved across the line"
+
+[[option]]
+key = "d-core-posts"
+name = "(d) Two posts moulded on the core: each on a shelf from the top or bottom wall at the seat (z 6.1), into a hole and a slot in the frame's ring"
+kind = "locators"
+locator = "moulded"
+a_mm = [18.0, 44.6]
+b_mm = [18.0, -43.2]
+parts = 0
+board = "none (the shelves and posts stand above the board's front face, from the walls)"
+case = "two shelves 2.4 mm wide on the top and bottom walls' inner faces at x 18.0, each with a 1.2 mm post from the seat up; critical dimensions on the core's drawing"
+faceplate = "a 1.25 mm hole in the frame's top band and a 1.25 x 2.0 mm slot along y in its bottom band"

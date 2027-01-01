@@ -268,6 +268,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/envelopes/|case/cad/sheet\.py$|case/core/|case/speaker-box/box\.toml$|interfaces/faceplate/interface\.toml$|product/records/envelope\.toml$|case/export/t1-(anchor-screws|side-key-lock-screws|speaker-screw|battery-pack-envelope)\.step$)
+      - id: case-faceplate-location-study
+        name: faceplate location study tests and results current (unittest, run.py --check)
+        entry: sh -c 'cd case/studies/faceplate-location && python3 -m unittest discover -s tests && python3 run.py --check'
+        language: system
+        pass_filenames: false
+        files: ^case/studies/faceplate-location/
       - id: case-board-datum-study
         name: board slot datum study tests and results current (unittest, run.py --check)
         entry: sh -c 'cd case/studies/board-datum && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'

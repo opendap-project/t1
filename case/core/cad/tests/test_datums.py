@@ -55,9 +55,10 @@ class Fit(unittest.TestCase):
             self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, site), site)
 
     def test_pin_load_by_hand(self):
-        """3 N on 53.6 mm, 59.1 x 1.046 mm FR-4 at 20 GPa: 3 * 53.6^3 / (48 * 20000 * 5.636) = 0.085 mm."""
+        """3 N on 52.85 mm (H3 at x -26.05 to H4 at 26.8), 59.1 x 1.046 mm FR-4 at 20 GPa:
+        3 * 52.85^3 / (48 * 20000 * 5.636) = 0.082 mm."""
         simple, clamped, _ = datums.pin_load(self.core, self.facts)
-        self.assertAlmostEqual(simple, 0.0854, places=3)
+        self.assertAlmostEqual(simple, 0.0818, places=3)
         self.assertAlmostEqual(clamped * 4, simple, places=3)
 
     def test_pillars_in_the_plan(self):

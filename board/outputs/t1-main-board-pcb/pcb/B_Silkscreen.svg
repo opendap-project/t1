@@ -549,16 +549,16 @@ Z" />
 <g style="fill:none; 
 stroke:#E8B2A7; stroke-width:0.1500; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
-<path d="M5.7250 72.1500
-L5.7250 70.5500
+<path d="M1.3750 58.0000
+L1.3750 59.6000
 " />
-<path d="M8.0750 72.1500
-L8.0750 70.5500
+<path d="M3.7250 58.0000
+L3.7250 59.6000
 " />
 <path style="fill:#E8B2A7; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
-d="M 7.8500,73.5500
-7.2500,73.5500
-7.5500,73.1000
+d="M 1.9000,57.0500
+1.6000,56.6000
+2.2000,56.6000
 Z" /> 
 </g>
 <g style="fill:none; 
@@ -1937,7 +1937,7 @@ L59.1000 3.3000
 <circle cx="13.5500" cy="22.5000" r="0.1270" /> 
 <circle cx="14.7500" cy="21.3000" r="0.1270" /> 
 <circle cx="56.3500" cy="72.8000" r="1.1000" /> 
-<circle cx="2.7500" cy="72.8000" r="1.1000" /> 
+<circle cx="3.5000" cy="72.8000" r="1.1000" /> 
 <circle cx="36.0500" cy="49.2750" r="0.1270" /> 
 <circle cx="35.0750" cy="48.3000" r="0.1270" /> 
 <circle cx="36.0500" cy="48.3000" r="0.1270" /> 

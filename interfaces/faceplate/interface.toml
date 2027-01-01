@@ -31,9 +31,12 @@ rows = { odd = 26, even = 25 }
 [mechanical]
 display = { size_mm = [54.46, 82.94], centre_mm = [0.0, 1.5], status = "provisional", source = "faceplate-touch ADR 0001 (size); product decision log D18 (centre, input from the case)" }
 # The faceplate's anchors: four M2 screws from the back, through the case's bosses and the board's holes (CB-09),
-# into standoffs on the faceplate's side, of 4.6 mm OD from the board's front face (z 4.8, CASE-012 frame) to the
-# faceplate's seat (z 6.1). Every faceplate carries the four standoffs at these centres.
-anchors = { at_mm = [[-26.05, 42.3], [26.05, 42.3], [-26.8, -27.0], [26.8, -27.0]], screw = "M2", screw_from = "back", standoff_od_mm = 4.6, z_mm = [4.8, 6.1], status = "provisional", source = "case core spec §3 (faceplate anchoring); board holes CB-09" }
+# into standoffs on the faceplate's side, of 3.8 mm OD from the board's front face (z 4.8, CASE-012 frame) to the
+# faceplate's seat (z 6.1). Every faceplate carries the four standoffs at these centres. OD 3.8 and H3 on H1's x
+# (option C of the touch faceplate's flex-anchors matrix: the flex's arm and head pass the standoffs). The screw
+# passes the standoff's clearance bore and threads into a nut the faceplate carries above its seat (touch faceplate
+# ADR 0003: a captive DIN 562 M2 nut), through a 2.2 mm clearance bore (ISO 273 fine), tightened to 0.04-0.09 N m.
+anchors = { at_mm = [[-26.05, 42.3], [26.05, 42.3], [-26.05, -27.0], [26.8, -27.0]], screw = "M2", screw_from = "back", standoff_od_mm = 3.8, z_mm = [4.8, 6.1], status = "provisional", source = "case core spec §3 (faceplate anchoring); board holes CB-09" }
 
 # The documents that carry the contact map and the role each plays.
 [[implementation]]

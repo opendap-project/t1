@@ -782,7 +782,7 @@
   },
   {
    "at": [
-    -26.8,
+    -26.05,
     -27.0
    ],
    "drill": 2.2,
@@ -3752,14 +3752,14 @@
   },
   {
    "at": [
-    -22.35,
-    -24.6
+    -26.7,
+    -13.0
    ],
    "box": [
-    -22.855,
-    -25.555,
-    -21.845,
-    -23.645
+    -27.655,
+    -13.505,
+    -25.745,
+    -12.495
    ],
    "edges": {},
    "footprint": "T1_Main_Board:C_0402_1005Metric",
@@ -3767,7 +3767,7 @@
    "height_source": "3D model",
    "mpn": "GRM155R71C104KA88D",
    "ref": "C2401",
-   "rotation": -90.0,
+   "rotation": 0.0,
    "side": "front",
    "value": "100 nF",
    "z": [
@@ -10893,13 +10893,13 @@
   },
   {
    "at": [
-    -26.8,
+    -26.05,
     -27.0
    ],
    "box": [
-    -28.15,
+    -27.4,
     -28.35,
-    -25.45,
+    -24.7,
     -25.65
    ],
    "edges": {},
@@ -21602,14 +21602,14 @@
   },
   {
    "at": [
-    -22.65,
-    -25.55
+    -27.0,
+    -13.0
    ],
    "box": [
-    -23.945,
-    -27.795,
-    -21.355,
-    -23.705
+    -28.295,
+    -14.845,
+    -25.705,
+    -10.755
    ],
    "edges": {},
    "footprint": "texas-instruments:Texas_DCK0006A_SC-70-6_1.25x2mm_P0.65mm",
@@ -21617,7 +21617,7 @@
    "height_source": "3D model",
    "mpn": "SN74LVC1G57DCKR",
    "ref": "U2401",
-   "rotation": 90.0,
+   "rotation": -90.0,
    "side": "back",
    "value": "SN74LVC1G57DCKR",
    "z": [
@@ -23591,11 +23591,11 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "4f6de3a304cf991798653d8201fed6fa2ca9ec7c017c8637c2abe1a57620832d"
+  "sha256": "586c85ece49563d08f51a9dd515af4c79c942e7d2a8326312036943fb1a8a249"
  },
  "step": {
   "back_face_z": -0.055,
-  "board_sha256": "4f6de3a304cf991798653d8201fed6fa2ca9ec7c017c8637c2abe1a57620832d",
+  "board_sha256": "586c85ece49563d08f51a9dd515af4c79c942e7d2a8326312036943fb1a8a249",
   "body_z": [
    0.0,
    0.936

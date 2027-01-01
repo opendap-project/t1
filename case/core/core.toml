@@ -122,7 +122,7 @@ pad_window_mm = 2.5
 pad_window_status = "provisional"
 
 # The faceplate is held through the board's four mounting holes: one M2 screw per hole from the back, through the
-# case boss and the board, into a thread the faceplate brings to the board's front face (CASE-024: the faceplate and
+# case boss and the board, into a nut the faceplate carries above its seat (touch faceplate ADR 0003) (CASE-024: the faceplate and
 # the board screwed in place; the board is located by the bosses and clamped between them and the faceplate). The
 # faceplate's part at each anchor stays within standoff_od on the board's front, where PCB-H-01 keeps every courtyard
 # 1.4 mm from the hole edge, and within the display gap's 1.3 mm.
@@ -135,9 +135,9 @@ anchors_status = "provisional"
 screw = "M2"
 screw_status = "decided"
 screw_source = "CB-09 hole 2.2 mm = ISO 273 fine series clearance for M2"
-standoff_od_mm = 4.6
-standoff_od_status = "provisional"
-standoff_note = "PCB-H-01: 2.2 mm hole + 2 x 1.4 mm = 5.0 mm free of courtyards; 0.2 mm left each side"
+standoff_od_mm = 3.8
+standoff_od_status = "decided"
+standoff_note = "option C of the touch faceplate's flex-anchors matrix (the flex passes the standoffs); within PCB-H-01's 5.0 mm free circle"
 access_radius_mm = 2.2
 access_radius_status = "provisional"
 access_note = "a screwdriver's path from the back to each boss, M2 pan head 4.0 mm (ISO 7045 dk) plus 0.2"

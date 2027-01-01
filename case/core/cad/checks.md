@@ -320,28 +320,28 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 
 | Option | Locators (mm) | At a locator (mm) | Assembly clearance (mm) | At the pads (mm) | Margin (mm) | Verdict | DFM, low scale | DFM, high scale | Assembly | Rework |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built) | (-26.80, -27.00); (26.80, -27.00) | 0.439 | 0.069 | 0.580 | -0.180 | fail | a toleranced 2.1 mm bore machined in the boss | core pins in the mould | none added | unchanged |
-| M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.80, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.712 | -0.312 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
+| M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built) | (-26.05, -27.00); (26.80, -27.00) | 0.439 | 0.069 | 0.582 | -0.182 | fail | a toleranced 2.1 mm bore machined in the boss | core pins in the mould | none added | unchanged |
+| M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.05, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.714 | -0.314 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
 | Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.60, -24.55) | 0.203 | 0.050 | 0.287 | 0.113 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
 
-Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.085 mm simply supported, 0.021 mm clamped; surface strain 186 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
+Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.082 mm simply supported, 0.021 mm clamped; surface strain 184 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
-The datum holes beside the screw holes: the faceplate's standoff (4.6 mm) and the boss stand on the board around the screw; a negative gap is the width of the standoff's foot over the datum hole's edge (the dowel stops below the board's front face):
+The datum holes beside the screw holes: the faceplate's standoff (3.8 mm) and the boss stand on the board around the screw; a negative gap is the width of the standoff's foot over the datum hole's edge (the dowel stops below the board's front face):
 
-- DH1 by H3: -0.204 mm
-- DH2 by H4: -0.359 mm
+- DH1 by H3: 0.013 mm
+- DH2 by H4: 0.041 mm
 
 Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's strain at their x (upper bound); the limit is IPC/JEDEC-9704A not read, UNVERIFIED; reference: TI WCSP board-level tests passed 20,000 key-push cycles at 1300 microstrain (TI SBVA017, Table 3):
 
-- U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 131 microstrain
+- U2301 (Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm): 17.7 mm from the pads, 129 microstrain
 
 Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 4db76c06acf919bc; core STEP sha256 590635b73f37d10f; board STEP sha256 de87182ec6a17628.
+Inputs: plan sha256 2ad6fbae50ea4967; core STEP sha256 a7b66907bd722754; board STEP sha256 e13e82aa52fa31e5.
 
-The core's STEP (one valid solid, 8850.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 8852.5 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

@@ -136,8 +136,9 @@ CORRIDORS = {
 
 # Mounting holes (PCB-M-08, PCB-H): positions UNVERIFIED until the case; 2.2 mm (M2 class)
 # same distance from the edges as in the 55.3 x 90.1 mm outline: top 3.5 mm from the side and top edges,
-# bottom 2.75 mm from the side edges at y -27.0 (beside the battery-contact window)
-HOLES = [(-(HX - 3.5), HY - 3.5), (HX - 3.5, HY - 3.5), (-(HX - 2.75), -27.0), (HX - 2.75, -27.0)]
+# bottom 2.75 mm from the side edges at y -27.0 (beside the battery-contact window); H3 3.5 mm from the left edge,
+# in line with H1, so the touch faceplate's flex arm passes its 3.8 mm standoff (faceplate anchors, option C)
+HOLES = [(-(HX - 3.5), HY - 3.5), (HX - 3.5, HY - 3.5), (-(HX - 3.5), -27.0), (HX - 2.75, -27.0)]
 HOLE_D = 2.2
 # Datum holes (case CB-09): the case locates the board in plane on two 1.0 mm dowels, a round hole and a slot
 # on one horizontal line over the pocket floor (the screws' two clearances exceed the speaker pads' budget).

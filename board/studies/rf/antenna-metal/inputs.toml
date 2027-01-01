@@ -48,7 +48,7 @@ wires = 8
 wire_radius_mm = 0.15
 segment_mm = 1.0
 
-# The touch faceplate's joint at H1/H2 (docs-rfc, 2026-12-31): an ISO 7045 M2 x 3 pan-head screw from under the
+# The touch faceplate's joint at H1/H2 (faceplate ADR 0003; the sleeve in 17-4PH stainless, which conducts like 304): an ISO 7045 M2 x 3 pan-head screw from under the
 # board (head 4.0 x 1.6), its shank through the board (1.05 mm), a threaded steel sleeve 3.8 x 1.3 as the standoff on
 # the board's front, and the screw's tip beyond it (0.65 mm). About 4.6 mm of metal, the head and the sleeve
 # widest.
@@ -72,7 +72,7 @@ segment_mm = 1.0
 # 2.1 mm (the 3.8 mm sleeve). The metal is taken at the antenna's height (worst case: the wall area's height against
 # the anchors' z is not fixed) and swept along the antenna, feed to past its end.
 [sweep]
-gap_mm = [1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.0]
+gap_mm = [1.0, 1.5, 2.0, 2.5, 2.73, 3.0, 4.0, 5.0, 7.0]   # 2.73: the pan head's face at H1 (y 41.57)
 along = [0.0, 0.25, 0.5, 0.75, 1.0, 1.1]   # part position along the half-dipole, fraction of the half length
 
 # Criterion (a design choice, UNVERIFIED until the prototype measurement of ADR 0018): the metal is negligible when

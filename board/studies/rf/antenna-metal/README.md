@@ -44,6 +44,7 @@ Worst position along the antenna; each cell is the shift, then the untuned loss 
 
 - **No part costs measurable radiation efficiency.** The ohmic loss plus the mismatch at the stand-ins' own Q stays ≤ 0.07 dB from a 2.0 mm gap (0.25 dB at 1.0 mm). A floating part a few millimetres long is far shorter than half a wavelength (27 mm at 5.85 GHz), so it carries little current. It acts as a reactive load that shifts the resonance, and the shift grows with the part's length.
 - **The screw with a nut passes at the anchors' 2.0 mm.** The sleeve joint, about 4.6 mm of metal, needs 3.0 mm. At 2.0 mm it costs up to 0.66 dB if the antenna were left untuned at the band's highest Q. With the in-case tuning the verification rows already plan, the cost falls to the stand-ins' ≤ 0.07 dB, but the untuned bound is what the criterion guards.
+- **The sleeve joint at H1 (y 41.57, the pan head's face 2.73 mm from the wall)** costs at most 0.29 dB untuned at the band's highest Q (2.4 GHz dipole; −10.7 MHz on the meander), within the criterion. The curve: 0.66 dB at 2.0 mm, 0.38 dB at 2.5 mm, 0.29 dB at 2.73 mm, 0.23 dB at 3.0 mm.
 - **Limits for small floating metal**, from the widest face to the antenna's plane:
   - within an M2 × 6 screw with a DIN 562 nut: ≥ 2.0 mm (negligible from 1.5 mm in the study; the rule keeps 0.5 mm over it);
   - within a Ø4.0 × 5.0 mm cylinder: ≥ 3.0 mm.

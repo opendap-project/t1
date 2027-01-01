@@ -1,0 +1,6 @@
+[project]
+name = "opendap-board-study-antenna-placement"
+version = "0.1.0"
+description = "NEC-2 study of where the T1 antenna sits on the top wall next to the board ground, the display frame and the battery"
+requires-python = ">=3.11"
+dependencies = ["PyNEC==2.4.1"]

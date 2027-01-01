@@ -72,18 +72,17 @@ def solids(c):
         pocket = tomllib.load(fh)["floor"]["pocket"]
     out = []
     for f in p["features"]:
-        keep = f["op"] == "add" and (f["id"].startswith(("boss-H", "rib-H")) or f["id"] in ("datum-pillar-1",
-                                                                                             "datum-pillar-1-rib"))
-        if not keep:
+        keep = f["op"] == "add" and f["id"].startswith(("boss-H", "rib-H", "datum-pillar-1", "cap-"))
+        pillar = f["op"] == "add" and f["id"].startswith("datum-pillar-2")
+        if not (keep or pillar):
             continue
-        out.append(cyl(f["id"], "core", f["at"], f["r"], f["z"]) if f["kind"] == "cyl" else
-                   box(f["id"], "core", f["box"], f["z"]))
+        body = "datum-pillar" if pillar else "core"
+        out.append(cyl(f["id"], body, f["at"], f["r"], f["z"]) if f["kind"] == "cyl" else
+                   box(f["id"], body, f["box"], f["z"]))
     ledges_ = [box("ledge %d" % (i + 1), "ledges", q["box"], q["z"]) for i, q in enumerate(r["pieces"])]
     face, top = r["rigid"]["face"], p["board"]["back"] - 0.2
     for s in r["rigid"]["stubs"]:
         out.append(box("stop y %g" % s["y"], "stops", s["box"], (face, top)))
-    d = c["datum_pillar"]
-    out.append(cyl("datum pillar (diagonal)", "datum-pillar", d["at_mm"], d["r_mm"], d["z_mm"]))
     lv = p["pocket_floor_levels"]
     sheet = box("sheet", "sheet", p["pocket_floor"][0]["box"], (lv["sheet_bot"], lv["liner_top"]))
     out.append(box("pack", "pack", pocket, c["pack"]["z_mm"]))

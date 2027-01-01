@@ -63,9 +63,13 @@ class Fit(unittest.TestCase):
             self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, s))
 
     def test_recorded_sites_clear(self):
-        """The board's DH1 and DH2 (the board placement's) pass the same rules the search applies."""
-        for site in self.d["pin_sites_mm"]:
-            self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, site), site)
+        """DH1 (the board placement's) passes the rules the search applies. DH2 is the board-datum study's diagonal
+        site, off the pocket floor with its pillar carried by a rib to the nearest wall: the pillar is the one the
+        pin tips' check draws."""
+        self.assertTrue(datums.site_ok(self.core, self.plan, self.facts, self.d["pin_sites_mm"][0]))
+        dh2 = next(q for q in self.d["pin_tips"]["pins"] if q["ref"] == "DH2")
+        self.assertEqual(self.d["pin_sites_mm"][1], dh2["at_mm"])
+        self.assertEqual(self.d["pin_press_d_mm"][1], dh2["d_mm"])
 
     def test_pin_load_by_hand(self):
         """3 N on 52.85 mm (H3 at x -26.05 to H4 at 26.8), 59.1 x 1.052 mm FR-4 at 20 GPa:

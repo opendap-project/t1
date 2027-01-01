@@ -27,11 +27,14 @@ def stubs(p, parts, c, wall, pocket):
     out, runs = [], []
     for side in (-1, 1):
         cur = None
+        keep = s.get("keep_out_y_mm", {}).get("left" if side < 0 else "right", [])
         n0, n1 = math.ceil((pocket[1] + w / 2) / step), math.floor((pocket[3] - w / 2) / step)
         for j in range(n0, n1 + 2):
             y = j * step
             box = (-wall, y - w / 2, -reach, y + w / 2) if side < 0 else (reach, y - w / 2, wall, y + w / 2)
-            free = j <= n1 and _blocker(parts, box, top, s["part_clearance_mm"]) is None
+            # a side-key strip's band is taken in the wall band as a part is (ADR 0009)
+            free = (j <= n1 and _blocker(parts, box, top, s["part_clearance_mm"]) is None and
+                    not any(y - w / 2 < k1 and k0 < y + w / 2 for k0, k1 in keep))
             if free:
                 cur = [y, y] if cur is None else [cur[0], y]
             elif cur is not None:

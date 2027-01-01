@@ -212,7 +212,9 @@ def battery_rows(plan, facts, pocket, contacts, reliefs=()):
     return rows
 
 
-def check(plan, facts, access_r=2.2, pocket=None, contacts=(), reliefs=()):
+def check(plan, facts, access_r=2.2, pocket=None, contacts=(), reliefs=(), leaving=()):
+    """Every board part and the board itself against the plan's material. A part in leaving (the side keys' switches,
+    which leave with the board's side-key delta) gets one row saying so and is not measured."""
     feats = plan["features"]
     front = plan["board"]["front"]
     adds = [f for f in feats if f["op"] == "add" and f["kind"] != "rrect"]
@@ -221,6 +223,9 @@ def check(plan, facts, access_r=2.2, pocket=None, contacts=(), reliefs=()):
     def objects():
         for p in facts["parts"]:
             if p["z"] is None:
+                continue
+            if p["ref"] in leaving:
+                rows.append((p["ref"], "-", 0.0, "leaving", "leaves with the board's side-key delta: not measured"))
                 continue
             yield p["ref"], p["box"], [round(front + p["z"][0], 4), round(front + p["z"][1], 4)], (), p
         holes = [(h["at"][0], h["at"][1], h["drill"] / 2) for h in facts["holes"]]

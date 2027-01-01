@@ -31,7 +31,7 @@ def core_plan():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     c, e, f = mod.inputs()
-    return mod.plan(c, e, f), f
+    return mod.plan(c, e, f, interior=False), f
 
 
 def _r(v):
@@ -53,16 +53,16 @@ def _merge(spans):
 
 
 def wall_x(p):
-    """The side walls' inner faces: where the old ledges and the pillar ribs meet them."""
-    xs = [abs(v) for f in p["features"] if f["id"].startswith("floor-ledge") for v in (f["box"][0], f["box"][2])]
-    return max(xs)
+    """The side walls' inner faces: where the ledges and the pillar ribs meet them."""
+    return p["inner_wall_x"]
 
 
 def back_parts(p, facts):
-    """Every back part with its box and its lowest z in the case frame."""
-    front = p["board"]["front"]
+    """Every back part with its box and its lowest z in the case frame, but those leaving the board (the side keys'
+    switches, core.toml [side_keys] leaving)."""
+    front, gone = p["board"]["front"], set(p.get("leaving", []))
     return [{"ref": q["ref"], "box": q["box"], "bottom": _r(front + q["z"][0])}
-            for q in facts["parts"] if q["side"] == "back" and q.get("z")]
+            for q in facts["parts"] if q["side"] == "back" and q.get("z") and q["ref"] not in gone]
 
 
 def ledges(p, facts, c):

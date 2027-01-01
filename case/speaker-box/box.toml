@@ -87,17 +87,20 @@ screw = "M1.6"
 screw_source = "ISO 7045 M1.6 pan head: head 3.2 x 1.3 mm; ISO 273 medium clearance 1.8 mm"
 screw_head_mm = [3.2, 1.3]
 screw_clearance_mm = 1.8
-tap_drill_mm = 1.25              # ISO 2306: M1.6 tap drill; blind, 1.7 mm deep in the 2.0 mm lug
+# The thread (case/studies/speaker-screw, heat-set-boss, at both scales): a tapered brass heat-set insert in a 6.25 mm
+# round boss grown from the lug toward the board, its hole 0.5 mm deeper than the insert, the boss's top 0.2 mm under
+# the lowest back part over it (the core's build checks it). Installed by a soldering-iron tip at low scale and a
+# heat-staking press at high scale; its pull-out and torque-out in PC are not stated (UNVERIFIED).
+insert = { part = "RAF M16X115H", length_mm = 3.28, hole_mm = 3.0, hole_depth_mm = 3.78, boss_mm = 6.25, boss_top_clearance_mm = 0.2, source = "RAF M16X115H sheet (Digi-Key media copy, read 2027-01-01)" }
 screw_at_y_mm = -44.0
 dowel = { d_mm = 1.0, hole_mm = 1.0, slot_mm = [1.0, 1.8], at_y_mm = -41.2, length_mm = 2.5, press_mm = 1.4 }
 dowel_source = "ISO 2338 1 h6; reamed 1.0 H7 hole in the ear, 1.0 x 1.8 slot in the fin"
 fin_mm = { x0 = -29.75, y = [-42.7, -39.7], top_z = -3.7, height = 2.0 }
 lug_height_mm = 2.0
-lug_thread = { low = "tapped M1.6 in the core", high = "a threaded insert moulded or pressed in the core (UNVERIFIED part)" }
-# The screw's length and torque at low scale (tapped PC): case/studies/speaker-screw (the anchor-joint method; the
-# PC thread strips first at 0.042 N m, a margin of 3). A torque-limited PH0 driver sets it; UNVERIFIED that one sets
-# 0.01 N m, and the tapped PC's re-tightenings.
-screw_spec = { name = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70", length_mm = 3, torque_n_m = [0.009, 0.013], source = "case/studies/speaker-screw" }
+lug_thread = { low = "a heat-set M1.6 insert in the core's boss, by a soldering-iron tip", high = "a heat-set M1.6 insert in the core's boss, by a heat-staking press" }
+# The screw's length and torque (case/studies/speaker-screw, heat-set-boss): the first failure is the head's seat on
+# the PC ear, a benign one; a torque-limited PH0 driver sets it (UNVERIFIED that one sets 0.03 N m).
+screw_spec = { name = "ISO 7045 M1.6 x 5, cross recess H (PH0), A2-70", length_mm = 5, torque_n_m = [0.026, 0.036], source = "case/studies/speaker-screw" }
 
 # The front gasket: die-cut, on the body's -y face around the duct, against the acoustic membrane on the core wall's
 # inner face (board ADR 0035 ingress). The core wall is 0.3 mm from the body.

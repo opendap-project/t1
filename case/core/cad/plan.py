@@ -77,7 +77,7 @@ def speaker_box_plan(core, facts):
     return box, mod.plan(box, core, facts)
 
 
-def speaker_mount(core, facts):
+def speaker_mount(core, facts, board_front):
     box, bp = speaker_box_plan(core, facts)
     m = box["mount"]
     dw = m["dowel"]
@@ -87,9 +87,17 @@ def speaker_mount(core, facts):
     for key, lug in (("dowel_slot", bp["lugs"][0]), ("dowel_round", bp["lugs"][1])):
         out.append({"id": "speaker-%s" % key.replace("_", "-"), "kind": "cyl", "op": "cut", "at": bp["sites"][key],
                     "r": _r(dw["d_mm"] / 2), "z": [_r(lug["z"][0] - 0.01), _r(lug["z"][0] + dw["press_mm"])]})
-    lug = bp["lugs"][1]
-    out.append({"id": "speaker-screw-tap", "kind": "cyl", "op": "cut", "at": bp["sites"]["screw"],
-                "r": _r(m["tap_drill_mm"] / 2), "z": [_r(lug["z"][0] - 0.01), _r(lug["z"][1] - 0.3)]})
+    lug, ins = bp["lugs"][1], m["insert"]
+    (x, y), r = bp["sites"]["screw"], ins["boss_mm"] / 2
+    # the insert's boss (case/studies/speaker-screw, heat-set-boss): grown from the lug toward the board, its top
+    # the insert's clearance under the lowest back part over it
+    over = [board_front + q["z"][0] for q in facts["parts"] if q["side"] == "back" and q.get("z") and
+            _overlap(q["box"], [x - r, y - r, x + r, y + r])]
+    top = _r(min(over) - ins["boss_top_clearance_mm"]) if over else lug["z"][1]
+    out.append({"id": "speaker-insert-boss", "kind": "cyl", "op": "add", "at": [x, y], "r": _r(r),
+                "z": [lug["z"][0], max(top, lug["z"][1])]})
+    out.append({"id": "speaker-insert-hole", "kind": "cyl", "op": "cut", "at": [x, y],
+                "r": _r(ins["hole_mm"] / 2), "z": [_r(lug["z"][0] - 0.01), _r(lug["z"][0] + ins["hole_depth_mm"])]})
     return out
 
 
@@ -104,14 +112,14 @@ def back_cover_catches(core):
     return mod.plan(cover, core, env)["core_features"]
 
 
-def pocket_floor_split(feats, P, hx, board_back):
+def pocket_floor_split(feats, P, hx, board_back, hy=None):
     """The pocket floor's split (case/pocket-floor/cad/plan.py, loaded by path: it shares this module's name)."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("pocket_floor_plan",
                                                   os.path.join(REPO, "case", "pocket-floor", "cad", "plan.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.split(feats, P, hx, board_back)
+    return mod.split(feats, P, hx, board_back, hy=hy)
 
 
 def mounting_holes(core, facts):
@@ -120,7 +128,53 @@ def mounting_holes(core, facts):
     return [h for h in facts["holes"] if h["ref"] not in skip]
 
 
-def plan(core, env, facts):
+def side_key_caps(core, hx, W):
+    """The side keys' caps (case ADR 0009 item 3): per cap, its opening through the wall's skin, its flange's
+    counterbore in the wall's inner face, and a stop lug on the inner face at each end of the flange."""
+    sk = core["side_keys"]
+    zc, fl, ov = sk["cap_axis_z_mm"], sk["flange_mm"], sk["stop_overlap_mm"]
+    depth = _r(W / 2 - hx - sk["cap_skin_mm"])
+    out = []
+    for c in sk["caps"]:
+        s, n = c["side"], c["name"]
+        y0, y1 = c["y_mm"] - c["length_mm"] / 2, c["y_mm"] + c["length_mm"] / 2
+        z0, z1 = zc - c["height_mm"] / 2, zc + c["height_mm"] / 2
+        inner, outer = s * (hx - 0.01), s * (W / 2 + 1)
+        out.append({"id": "cap-%s-opening" % n, "kind": "box", "op": "cut", "box": _box(min(inner, outer), y0,
+                    max(inner, outer), y1), "z": [_r(z0), _r(z1)], "radius_yz": c["radius_mm"]})
+        cb = s * (hx + depth)
+        out.append({"id": "cap-%s-counterbore" % n, "kind": "box", "op": "cut",
+                    "box": _box(min(inner, cb), y0 - fl, max(inner, cb), y1 + fl), "z": [_r(z0 - fl), _r(z1 + fl)],
+                    "radius_yz": _r(c["radius_mm"] + fl)})
+        # the stop's face: the flange's inner face at rest (the counterbore's floor less the flange) less the travel
+        face = _r(hx + depth - fl - c["free_travel_mm"])
+        for end, (a, b) in (("low", (y0 - fl, y0 - fl + ov)), ("high", (y1 + fl - ov, y1 + fl))):
+            out.append({"id": "cap-%s-stop-%s" % (n, end), "kind": "box", "op": "add",
+                        "box": _box(min(s * face, s * hx), a, max(s * face, s * hx), b), "z": list(sk["stop_z_mm"])})
+    return out
+
+
+def membrane_pocket(core, hy):
+    """The acoustic membrane's pocket in the bottom wall's inner face round the slit (case ADR 0004 item 4)."""
+    sl, land, m = core["speaker"]["slit"], core["speaker"]["membrane_land_mm"], core["membrane"]
+    return [{"id": "membrane-pocket", "kind": "box", "op": "cut",
+             "box": _box(sl["x"][0] - land, -hy - m["depth_mm"], sl["x"][1] + land, -hy + 0.01),
+             "z": [_r(sl["z"][0] - land), _r(sl["z"][1] + land)]}]
+
+
+def interior_features(core, repo=REPO):
+    """What the studies decide inside the core (cad/interior.py writes it): plan features and the sheet's cuts."""
+    path = os.path.join(repo, core["side_keys"]["interior"])
+    if not os.path.exists(path):
+        return [], []
+    d = load_toml(path)
+    sheet = [dict(f, z=None) for f in d.get("sheet_cut", [])]
+    return list(d.get("feature", [])), sheet
+
+
+def plan(core, env, facts, interior=True):
+    """The core's plan. interior=False leaves out what cad/interior.py generates from the studies (the studies read
+    the plan without it, so their layout does not depend on itself)."""
     P = planes(env)
     W, H = env["body"]["width_mm"], env["body"]["height_mm"]
     wall = env["case"]["wall_mm"]
@@ -163,7 +217,9 @@ def plan(core, env, facts):
     # the speaker box's mount (case ADR 0004): a lug from the left wall over its fin and one from the bottom wall over
     # its ear, their undersides its seats; a dowel's blind hole in each (pressed from below) and the screw's tap hole
     if "speaker_box" in core.get("sources", {}):
-        feats += speaker_mount(core, facts)
+        feats += speaker_mount(core, facts, board_front)
+    if "membrane" in core:
+        feats += membrane_pocket(core, hy)
 
     # the back cover's catches (case ADR 0005): a recess in a wall's inner face per snap hook, a seat ledge beside
     # each, and a pry scallop in the back rim
@@ -175,11 +231,14 @@ def plan(core, env, facts):
     bd = core.get("board_datum")
     if bd and bd.get("chosen") == "pins":
         dw = bd["dowel"]
+        n = len(bd["pin_sites_mm"])
+        press = bd.get("pin_press_d_mm", [dw["d_mm"]] * n)
+        pillar = bd.get("pin_pillar_by_pin_mm", [bd["pin_pillar_mm"]] * n)
         for i, (x, y) in enumerate(bd["pin_sites_mm"], 1):
             feats.append({"id": "datum-pillar-%d" % i, "kind": "cyl", "op": "add", "at": [x, y],
-                          "r": _r(bd["pin_pillar_mm"] / 2), "z": [floor_top, board_back]})
+                          "r": _r(pillar[i - 1] / 2), "z": [floor_top, board_back]})
             feats.append({"id": "datum-pillar-%d-hole" % i, "kind": "cyl", "op": "cut", "at": [x, y],
-                          "r": _r(dw["d_mm"] / 2), "z": [_r(board_back - dw["press_mm"]), board_back]})
+                          "r": _r(press[i - 1] / 2), "z": [_r(board_back - dw["press_mm"]), board_back]})
 
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]
@@ -242,8 +301,9 @@ def plan(core, env, facts):
     # floor reliefs: every back part whose body reaches below the floor's front face, over the floor or shelf
     rc = core["floor"]["relief_clearance_mm"]
     plates = [f for f in feats if f["id"] in ("floor", "shelf")]
+    leaving = set(core.get("side_keys", {}).get("leaving", []))
     for p in facts["parts"]:
-        if p["side"] != "back" or p["z"] is None:
+        if p["side"] != "back" or p["z"] is None or p["ref"] in leaving:
             continue
         if zb(p["z"][0]) >= floor_top:
             continue
@@ -254,7 +314,7 @@ def plan(core, env, facts):
     # wall openings for the edge parts reached from outside: connectors and switches at an edge
     oc = core["openings"]["clearance_mm"]
     for p in facts["edge_parts"]:
-        if not re.match(r"^(J|SW)\d", p["ref"]):
+        if not re.match(r"^(J|SW)\d", p["ref"]) or p["ref"] in leaving:
             continue
         for edge, d in sorted(p["edges"].items()):
             if d > 0.1:
@@ -268,14 +328,26 @@ def plan(core, env, facts):
 
     # the pocket floor (case ADR 0007): an aluminium sheet, its own part; the core keeps the ledges it rests on and a
     # rib from each datum pillar to its wall
+    # the side keys' caps (case ADR 0009) and what the studies decide inside the core (cad/interior.py)
+    sheet_cuts = []
+    if "side_keys" in core:
+        feats += side_key_caps(core, hx, W)
+        if interior:
+            adds, sheet_cuts = interior_features(core)
+            feats += adds
+
     sheet, sheet_levels = [], None
     if "pocket_floor" in core.get("sources", {}):
-        feats, sheet, sheet_levels = pocket_floor_split(feats, P, hx, board_back)
+        feats, sheet, sheet_levels = pocket_floor_split(feats, P, hx, board_back, hy)
+        for f in sheet_cuts:
+            sheet.append(dict(f, z=[_r(sheet_levels["sheet_bot"] - 0.01), _r(sheet_levels["sheet_top"] + 0.01)]))
 
     return {
         "schema": "opendap.case-core-plan/v1",
         "pocket_floor": sheet,
         "pocket_floor_levels": sheet_levels,
+        "inner_wall_x": _r(hx),
+        "leaving": sorted(leaving),
         "frame": "CASE-012: origin at the device centre, +y towards the top wall, +z towards the faceplate; mm",
         "body": [W, H, env["body"]["thickness_mm"]],
         "planes": P,

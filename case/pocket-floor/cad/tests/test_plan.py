@@ -54,16 +54,17 @@ class Floor(unittest.TestCase):
     def test_pillars_reach_their_walls(self):
         ribs = [f for f in self.p["features"] if f["id"].startswith("datum-pillar-") and f["id"].endswith("-rib")]
         self.assertEqual(len(ribs), 2)
-        for r in ribs:
-            self.assertTrue(abs(r["box"][0]) == 30.05 or abs(r["box"][2]) == 30.05, r)
+        for r in ribs:        # to a side wall, or to an end wall where that is nearer
+            self.assertTrue(30.05 in (abs(r["box"][0]), abs(r["box"][2])) or
+                            46.3 in (abs(r["box"][1]), abs(r["box"][3])), r)
 
-    def test_ledges_stop_at_the_side_buttons(self):
-        for f in self.p["features"]:
-            if f["id"].startswith("floor-ledge-"):
-                for g in self.p["features"]:
-                    if g["id"].startswith("relief-SW"):
-                        a, b = f["box"], g["box"]
-                        self.assertFalse(a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3], (f, g))
+    def test_ledges_stand_in_front_of_the_sheet(self):
+        """Case ADR 0008: the ledges bear on the liner's face, in front of the sheet, not behind it."""
+        lv = self.p["pocket_floor_levels"]
+        ledges = [f for f in self.p["features"] if f["id"].startswith("floor-ledge-")]
+        self.assertTrue(ledges)
+        for f in ledges:
+            self.assertEqual(f["z"][0], lv["liner_top"], f)
 
     def test_no_web_narrower_than_the_minimum(self):
         sb = self.p["pocket_floor"][0]["box"]

@@ -27,7 +27,7 @@ class Study(unittest.TestCase):
         self.assertEqual(self.c["screw"]["dk_mm"], m["screw_head_mm"][0])
 
     def test_the_box_records_the_result(self):
-        r = run.evaluate(self.c, self.c["option"][0])
+        r = run.evaluate(self.c, next(o for o in self.c["option"] if o["key"] == "heat-set-boss"))
         s = self.box["mount"]["screw_spec"]
         self.assertEqual(s["length_mm"], r["fit"]["length"])
         self.assertEqual(s["torque_n_m"], list(r["spec"]))
@@ -41,6 +41,13 @@ class Study(unittest.TestCase):
         r = run.evaluate(self.c, self.c["option"][0])
         self.assertLessEqual(r["spec"][1] * self.c["design"]["margin_target"], r["torques"][r["first"]])
         self.assertTrue(r["holds"])
+
+    def test_the_box_builds_the_insert(self):
+        o = next(o for o in self.c["option"] if o["key"] == "heat-set-boss")
+        i = self.box["mount"]["insert"]
+        for k in ("part", "length_mm", "hole_mm", "boss_mm"):
+            self.assertEqual(i[k], o["insert"][k])
+        self.assertEqual(i["hole_depth_mm"], o["hole_depth_mm"])
 
     def test_the_insert_needs_the_boss(self):
         rows = {o["key"]: run.evaluate(self.c, o) for o in self.c["option"]}

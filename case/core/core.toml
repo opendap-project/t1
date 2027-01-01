@@ -98,9 +98,13 @@ pin_search_step_mm = 0.25
 # 4.654, so at least 0.5 mm in the board and 0.046 mm below its front face at the thinnest board (z 4.70), where the
 # faceplate's standoff foot overlaps the datum holes' edges (checks.md). The dowel is a bought part, not in the
 # core's STEP.
-pin_sites_mm = [[-25.8, -24.55], [27.6, -24.55]]
+pin_sites_mm = [[-25.8, -24.55], [23.25, 43.5]]
 datum_refs = ["DH1", "DH2"]
-pin_sites_status = "the board's DH1 (round) and DH2 (slot), as the board placement puts them (board ADR 0036); datums.pin_sites() is the search that proposed them"
+pin_sites_status = "DH1 round, as the board placement puts it (board ADR 0036; datums.pin_sites() proposed it); DH2 the round 1.60 mm hole on the diamond pin at the diagonal (case board-datum study, diagonal-anchors-2.7-diamond)"
+# Each pin's press diameter and its pillar (the pillar keeps 0.7 mm of wall round the pin, as DH1's does): DH1 the
+# dowel, DH2 the diamond pin's shank, taken as round at the lands' 1.425 mm (pin_tips below; UNVERIFIED: the pin's drawing).
+pin_press_d_mm = [1.0, 1.425]
+pin_pillar_by_pin_mm = [2.4, 2.825]
 # The spring pins' load on the board, between the bottom bosses: a beam the board's full width, simply supported
 # (upper bound) and clamped (lower bound) at H3 and H4, the load at the pads' midpoint. E is a typical FR-4 flexural
 # modulus: UNVERIFIED, an estimate, not a finite-element result. Area-array parts (BGA, CSP footprints) between the
@@ -113,8 +117,8 @@ dowel = { d_mm = 1.0, length_mm = 2.5, press_mm = 1.8, length_tol_mm = 0.2, stan
 # overlap the datum holes' edges, and reaches at least in_board_min_mm into the board at the shortest pin. The board
 # rests with its back at the plan's board back; its thickness range is the board export's. DH1: the round hole and
 # the ISO 2338 dowel above. DH2: the round 1.60 mm NPTH at (23.25, 43.50) with a diamond pin of 1.425 mm across its
-# lands (case board-datum study), pressed like the dowel; its length and its pillar are the core rebuild's, drawn to
-# this check.
+# lands (case board-datum study), pressed like the dowel into the plan's datum-pillar-2 (pin_sites_mm); its length
+# is drawn to this check.
 pin_tips = { in_board_min_mm = 0.5, front_keep_mm = 0.0, pins = [
   { ref = "DH1", kind = "dowel", hole_bottom_z = 1.954, length_mm = 2.5, length_tol_mm = 0.2 },
   { ref = "DH2", kind = "diamond", at_mm = [23.25, 43.5], d_mm = 1.425, hole_bottom_z = 1.954, length_mm = 2.5, length_tol_mm = 0.2, source = "case board-datum study; length tolerance as the dowel's, UNVERIFIED" },
@@ -283,3 +287,49 @@ slit = { x = [-24.15, -8.15], z = [-9.55, -9.0], status = "provisional: length; 
 membrane_land_mm = 1.0
 tower = [-4.9, -36.2, -1.2, -35.0]
 status = "the box's contacts, clips and front gasket open (board ADR 0035)"
+
+# The side keys (case ADR 0009): the side-key strips replace the four top-actuated switches on the board's back, which
+# leave with the board's side-key delta; the core makes no relief or wall opening for them. What the studies decide
+# inside the core (the ledges in front of the pocket floor and their dots' pockets, the pack's stops, each strip's rib
+# with its lock bosses, slots and locating pin, the sheet's notches) is generated into interior.toml by
+# cad/interior.py from the floor-retention and wall-band studies, and the plan builds it as it stands there.
+[side_keys]
+leaving = ["SW6901", "SW6902", "SW6903", "SW6904"]
+leaving_source = "board side-key flex spec (K1): the switches move to the strips"
+interior = "case/core/interior.toml"
+# The locks (ADR 0009 item 6): the rib deepened under each lock, with a slot along the press axis for the M1.6 screw.
+lock_boss_mm = 3.2             # square, at each lock: the screw's 2.6 mm head envelope plus 0.3 each side (design choice)
+lock_boss_depth_mm = 1.5       # from the rib's face (side-key-link study [back] boss_depth_mm)
+lock_slot_mm = [2.6, 1.7]      # along x (the press axis) and across: ADR 0009 item 6; 1.7 = ISO 273 fine clearance for M1.6
+# The right strip's locating pin (side-buttons study: one lock, a pin in a slot at the strip's lower end), moulded on
+# its rib's face; it enters a slot in the stiffener and stops below the flex's top face.
+pin_d_mm = 1.0
+pin_height_mm = 0.4
+pin_status = "provisional: design choice; the stiffener's slot is the strip's drawing"
+# The caps (ADR 0009 item 3; their shapes T1-059, the industrial design spec section 3): a wall opening through the
+# 0.6 mm skin, a counterbore of the wall's inner face 0.6 deep for the flange, and the inward stop: a lug on the wall's
+# inner face at each end of the flange, its face free_travel past the flange's inner face at rest. The outlines are
+# the caps' bounding shapes until the industrial design pass draws them; the Volume pair shares one capsule opening,
+# split by the caps. The cap's flange snaps past the lugs at assembly (its ends flex by the lug's overlap: UNVERIFIED
+# until the cap's drawing).
+cap_axis_z_mm = 2.873          # the knobs' axis: rib 1.742 + stiffener 0.3 + flex 0.156 + half the EVQ-P7's 1.35
+cap_skin_mm = 0.6              # side-buttons study [cap] skin_mm
+flange_mm = 0.4                # the flange's thickness and its reach beyond the opening (design choice)
+stop_overlap_mm = 0.3          # the lug's overlap with the flange, in y
+stop_z_mm = [2.418, 3.418]     # the lugs' z: 0.22 over the strip's flex (z 2.198) so they clear it (wall-band's 0.2)
+caps = [
+  { name = "action", side = -1, y_mm = 36.42, length_mm = 4.2, height_mm = 4.2, radius_mm = 2.1, free_travel_mm = 0.6 },
+  { name = "volume", side = -1, y_mm = 27.25, length_mm = 11.7, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
+  { name = "main", side = 1, y_mm = 29.5, length_mm = 7.0, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
+]
+caps_status = "provisional: centred on the strips' switches (wall-band [strip]); sizes a design choice within the switches' pitch, drawn at the industrial design pass (T1-059)"
+
+# The speaker's acoustic membrane (case ADR 0004 item 4): a die-cut ePTFE vent on its PET support with an acrylic
+# adhesive, in a pocket of the bottom wall's inner face around the slit, the membrane land (speaker membrane_land_mm)
+# on every side; the front gasket presses on it. Designed to a 0.31 mm stack (a standard part's, UNVERIFIED: the
+# speaker-rated part is chosen on the prototype), the pocket 0.03 deeper so the stack sits at or under the face.
+[membrane]
+stack_mm = 0.31
+depth_mm = 0.34
+skin_min_mm = 0.6
+status = "provisional: the stack is a standard ePTFE vent's (UNVERIFIED); the acoustic loss in the speaker's band is checked on the prototype"

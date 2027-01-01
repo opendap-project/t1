@@ -55,12 +55,12 @@ source = "case ADR 0007 item 1; the part not chosen (floor.toml [liner] status)"
 
 [[part]]
 id = "floor-bond"
-name = "Pocket floor bond to the ledges"
-qty = 1
+name = "Pocket floor adhesive dots"
+qty = 4
 kind = "material"
-spec = "bonded to the ledges at low scale; the adhesive is not specified"
-status = "open"
-source = "case ADR 0007 item 3"
+spec = "one low-tack pressure-sensitive adhesive dot per ledge piece, 0.6 mm square and 0.05 mm thick, in its pocket in the ledge's face; it holds the sheet until the pack goes in, and the sheet lifts off it for repair; the product is not chosen"
+status = "UNVERIFIED"
+source = "case ADR 0008 item 3; case/core/interior.toml (the ledges and their dots' pockets)"
 
 [[part]]
 id = "speaker"
@@ -112,16 +112,25 @@ id = "speaker-screw"
 name = "Speaker box screw"
 qty = 1
 kind = "bought"
-spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70"
+spec = "ISO 7045 M1.6 x 5, cross recess H (PH0), A2-70, into the heat-set insert in the core's boss"
 status = "provisional"
-source = "case ADR 0004 item 3; the length and torque: case/studies/speaker-screw"
+source = "case ADR 0004 item 3; the length, torque and thread: case/studies/speaker-screw (heat-set-boss)"
+
+[[part]]
+id = "speaker-insert"
+name = "Speaker box screw's threaded insert"
+qty = 1
+kind = "bought"
+spec = "RAF M16X115H: M1.6 x 0.35 tapered brass heat-set insert, 3.28 mm long, in a 3.0 mm hole 3.78 mm deep in the core's 6.25 mm boss; its pull-out and torque-out in PC are not stated (UNVERIFIED)"
+status = "provisional"
+source = "case/studies/speaker-screw (heat-set-boss); case/speaker-box/box.toml [mount] insert"
 
 [[part]]
 id = "preload-foam"
 name = "Pack preload patch"
 qty = 4
 kind = "material"
-spec = "die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed at the thickest pack; 0.18 to 0.41 MPa at its least compression (30 %) for a 40 to 100 g pack, or a formed stainless leaf spring per stop as the alternate (cover.toml's single patch is replaced at the back cover's rebuild)"
+spec = "die-cut foam with adhesive backing, one over each of the pack's four stops, each the stop's part over the pocket grown 6 mm each way inside the pocket; 1.0 mm free, 0.5 mm compressed at the thickest pack; 0.18 to 0.42 MPa at its least compression (30 %) for a 40 to 100 g pack, or a formed stainless leaf spring per stop as the alternate"
 status = "UNVERIFIED"
 source = "case ADR 0010 items 2 and 5 (amends ADR 0006 item 1); no foam product read"
 
@@ -174,20 +183,20 @@ source = "case ADR 0004 (Consequences, Design for manufacturing: Assembly and Yi
 [[operation]]
 id = "core-prep"
 title = "Prepare the core"
-parts = ["core", "membrane", "dowel", "button-cap"]
-action = "Membrane on the speaker slit's inner face; the two dowels pressed into the lugs; the button caps placed in their openings"
-tool = "a press for the dowels (not specified)"
-check = "the dowels' height; each cap free in its opening"
-source = "case/core/core.toml [openings] dfm; case ADR 0004 item 3"
+parts = ["core", "membrane", "dowel", "speaker-insert", "button-cap"]
+action = "Membrane in its pocket round the speaker slit; the two dowels pressed into the lugs; the speaker screw's insert heat-set into its boss; the button caps pushed out into their openings from inside, each flange snapping past its two stops into the counterbore"
+tool = "a press for the dowels (not specified); a soldering-iron tip for the insert"
+check = "the dowels' height; the insert square and flush; each cap free between its counterbore's floor and its stops"
+source = "case/core/core.toml [openings] dfm and [side_keys]; case ADR 0004 item 3; case ADR 0009 item 3; case/studies/speaker-screw"
 
 [[operation]]
 id = "pocket-floor"
 title = "Fit the pocket floor"
 parts = ["pocket-floor", "liner", "floor-bond"]
-action = "The sheet, with its liner laminated on the board face, bonded onto the side walls' ledges"
-tool = "none stated"
-check = "the sheet flat on its ledges; its flatness with the pack fitted is checked at the back cover (ADR 0007, UNVERIFIED support)"
-source = "case ADR 0007 items 1 to 3"
+action = "A dot in each ledge's pocket; the sheet, with its liner laminated on the board face, pressed in from the back against the ledges in front of it"
+tool = "by hand (a fixture at high scale)"
+check = "the sheet on every ledge; the strips' and the stops' notches clear"
+source = "case ADR 0007 items 1 and 2; case ADR 0008 items 1 to 3"
 
 [[operation]]
 id = "side-key-lock"
@@ -207,7 +216,7 @@ parts = ["speaker-screw"]
 with = ["speaker box (built above)"]
 action = "From the back, the box onto its two dowels, its ear and fin under the lugs, then one screw through the ear into the bottom wall's lug"
 tool = "PH0 torque driver"
-torque = "0.009 to 0.013 N m (UNVERIFIED that a driver sets it)"
+torque = "0.026 to 0.036 N m (UNVERIFIED that a driver sets it)"
 check = "the box seated on both lugs; the spring pins on the board's pads TP5501 and TP5502"
 source = "case ADR 0004 item 3; case/core/core.toml [speaker] pad_refs; the torque: case/studies/speaker-screw"
 

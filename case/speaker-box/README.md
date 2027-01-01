@@ -11,4 +11,4 @@ The T1 speaker box (board ADR 0035, [case ADR 0004](../docs/adr/0004-the-speaker
 - `cad/build.py`: runs them, writes `case/export/t1-speaker-box.step` and `cad/checks.md`, and runs `odw mech interfere` against the board's and the core's STEPs; `--check` compares `cad/checks.md` with the data without FreeCAD.
 - `cad/tests/`: `python3 -m unittest discover -s case/speaker-box/cad/tests`.
 
-The case core builds the lugs, dowel holes and tap hole from this plan (`case/core/cad/plan.py`, `speaker_mount`).
+The case core builds the lugs, dowel holes and the insert's boss and hole from this plan (`case/core/cad/plan.py`, `speaker_mount`).

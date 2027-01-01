@@ -49,16 +49,18 @@ recess_overrun_mm = 0.3     # above the nose's top
 seat = { length_mm = 2.0, depth_mm = 0.8, height_mm = 0.6, offset_mm = 3.5 }
 pry = { wall = "bottom", at = 25.0, width_mm = 2.0, depth_mm = 0.6 }
 
-# The pack's preload (board ADR 0020 item 2; case ADR 0006): a foam patch on the plate's inner face over the pack's
-# terminal end, where the six contacts push (the row at y -23.5, x -2.0 to 19.0, board floorplan). The pack drops into
-# the pocket; the patch presses its terminal end onto the contacts; the case, never the contacts, retains it.
+# The pack's preload (board ADR 0020 item 2; case ADR 0006 as amended by case ADR 0010): a foam patch on the plate's
+# inner face over each of the pack's four stops, so the net push goes straight through the pack into the stops; the
+# six contacts (the row at y -23.5, board floorplan) push the pack's terminal end back. The case, never the contacts,
+# retains it. Each patch is the stop's part over the pocket grown 6 mm each way, inside the pocket; case/core/cad/
+# interior.py checks these against the floor-retention study's stops.
 [preload]
-patch = [-5.0, -28.0, 22.0, -19.0]
-patch_source = "the contact row at y -23.5, x -2.0 to 19.0 (board floorplan, POWER zone), 3 mm beyond each end"
+patches = [[-25.65, -28.55, -17.9, -16.75], [18.65, -28.55, 25.65, -19.25], [17.4, -17.5, 25.65, -2.5], [15.65, 28.25, 25.65, 38.55]]
+patches_source = "case ADR 0010 item 6; the stops from case/studies/floor-retention, grown 6 mm ([over_stops] grow_mm)"
 foam_free_mm = 1.0
 foam_compressed_mm = 0.5
 foam_note = "the pack's thickness at most the battery layer less the compressed foam: 12.3 - 0.5 = 11.8 mm (a pack specification input)"
-contact_force_status = "UNVERIFIED: the contact's force is in KYOCERA AVX specification 201-01-252, not obtained; the patch's force is set above 6 x that force with margin once it is"
+contact_force_status = "UNVERIFIED: the contact's force is in KYOCERA AVX specification 201-01-252, not obtained; the patches' net push is set by the shock level (T1-093, case ADR 0010) and adds to it"
 contacts = 6
 
 # The cover-detect actuator (board ADR 0020 item 7, BOM line 143): a post on the plate's inner face, through a hole in

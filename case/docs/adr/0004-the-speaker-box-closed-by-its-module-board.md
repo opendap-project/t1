@@ -50,6 +50,6 @@
   | Rework and repair | Back cover off, one screw: the box drops off its dowels without touching the board | Same |
 
 - **Ingress:** the box is closed on its own. Its only opening is the duct, sealed to the slit by the gasket around the membrane (IP65 aimed at, never a blocker).
-- The case core builds the two lugs, the dowels' blind holes and the screw's tap hole (tapped M1.6 at low scale, a threaded insert at high scale, **UNVERIFIED** part). The back cover's fixing stays clear of the box along the bottom wall from x −27.55 to 19.60.
+- The case core builds the two lugs, the dowels' blind holes and the screw's thread: a heat-set M1.6 insert (RAF M16X115H) in a 6.25 mm boss grown from the right lug, at both scales ([speaker-screw study](../../studies/speaker-screw/README.md); its pull-out in PC **UNVERIFIED**). The back cover's fixing stays clear of the box along the bottom wall from x −27.55 to 19.60.
 - The speaker module board grows to the lid's outline (28.7 × 17.15 mm), with three 0.9 mm holes. Its speaker lands follow the speaker, 1.15 mm further toward +y than in board ADR 0035.
 - **UNVERIFIED** until measured or stated by the makers: the speaker frame's width under the rim; the adhesives' thickness tolerance; the stake heads' size; the gasket's compression; the back volume's acoustic effect; the critical tolerances at both scales. The prototype measures the springs' window and the back chamber's leak.

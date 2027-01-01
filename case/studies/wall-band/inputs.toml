@@ -1,7 +1,8 @@
 # The wall band under the board (README): every body that shares the band between the battery pocket's edge and the
 # side walls, below the board, checked pair by pair. The core's features come from its plan, the ledges and stops from
-# the floor-retention study, the board's back parts from the board export; the side-key strips and the new datum
-# pillar are stated here until the core is rebuilt with them. Frame CASE-012, mm.
+# the floor-retention study, the board's back parts from the board export, the datum pillars and the caps' stops
+# from the plan; the side-key strips are stated here and the core builds from them (case/core/interior.toml).
+# Frame CASE-012, mm.
 
 version = 1
 
@@ -55,10 +56,3 @@ y_mm = [25.8, 33.9]
 switch_y_mm = [29.5]
 slot_y_mm = [32.4]
 pin_slot_y_mm = [26.6]
-
-[datum_pillar]
-# The diagonal datum's pillar (board-datum study, diagonal-anchors-2.7-diamond): the relieved pin's 1.425 mm plus the
-# same 0.7 mm wall the present pillar keeps around its 1.0 mm pin (core plan datum-pillar-2: r 1.2, hole r 0.5).
-at_mm = [23.25, 43.50]
-r_mm = 1.4125
-z_mm = [1.7, 3.748]

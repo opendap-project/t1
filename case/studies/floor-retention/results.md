@@ -9,24 +9,15 @@ z 2.098 to 2.698 (the liner's face and 0.6 mm toward the board). Bearing width 0
 | Side | x | y | Length | Bearing length (where the sheet lies over it) |
 |---|---|---|---|---|
 | left | -30.050 to -29.250 | -28.550 to -22.745 | 5.805 | 0.405 |
-| left | -30.050 to -29.250 | -14.655 to 19.855 | 34.510 | 32.110 |
-| right | 29.250 to 30.050 | -28.550 to 25.155 | 53.705 | 45.905 |
-| right | 29.250 to 30.050 | 33.845 to 38.550 | 4.705 | 2.850 |
+| left | -30.050 to -29.250 | -14.655 to 38.550 | 53.205 | 48.405 |
+| right | 29.250 to 30.050 | -28.550 to 38.550 | 67.100 | 57.850 |
 
 ## What stops them
 
 | Side | Obstacle | Why |
 |---|---|---|
-| left | SW6902 | back part, its bottom at z 1.048 |
-| left | SW6903 | back part, its bottom at z 1.048 |
-| left | SW6904 | back part, its bottom at z 1.048 |
 | left | U2502 | back part, its bottom at z 2.298 |
 | left | U2602 | back part, its bottom at z 2.298 |
-| left | SW6902-left | side button's cap flange |
-| left | SW6903-left | side button's cap flange |
-| left | SW6904-left | side button's cap flange |
-| right | SW6901 | back part, its bottom at z 1.048 |
-| right | SW6901-right | side button's cap flange |
 
 ## Notches in the sheet's edges
 
@@ -45,11 +36,11 @@ For what stands on the walls behind the sheet, which it passes on its way in fro
 | Check | Value | Limit | Result |
 |---|---|---|---|
 | the sheet's least bearing width on a ledge | 0.600 mm | >= 0.500 | pass |
-| bearing stress at the hooks' 273 N | 5.60 MPa over 48.8 mm2 | <= 20.67 MPa (PC 62 / 3) | pass |
+| bearing stress at the hooks' 273 N | 4.27 MPa over 64.0 mm2 | <= 20.67 MPa (PC 62 / 3) | pass |
 | the ledges' top to the board's back face | 1.050 mm | >= 0.200 | pass |
 | the nearest back part over a ledge | TP5801 at z 3.708 | its bottom >= 2.898 | pass |
 | the liner's face (the T1-031 stack) | z 2.098 | unchanged: z 2.098 | pass |
-| a ledge on each side | 2 left, 2 right | >= 1 each | pass |
+| a ledge on each side | 2 left, 1 right | >= 1 each | pass |
 | reach: M2 at H3 | head seat z 1.700, behind the sheet (z 1.748) | from the back | pass |
 | reach: M2 at H4 | head seat z 1.700, behind the sheet (z 1.748) | from the back | pass |
 | reach: M1.6 speaker screw | y -44.0, off the sheet's y -28.55 to 38.55 | from the back | pass |
@@ -75,7 +66,7 @@ Stubs of the core, the full height of the board-side gap (1.850 mm), from the si
 | left | -27.50 to -23.75 | -25.625 | x -30.050 to -23.900, y -28.500 to -22.750 | no: a new notch |
 | right | -27.50 to -26.25 | -26.875 | x 24.650 to 30.050, y -28.500 to -25.250 | yes |
 | right | -10.50 to -9.50 | -10.000 | x 23.400 to 30.050, y -11.500 to -8.500 | no: a new notch |
-| right | 33.75 to 37.50 | 35.625 | x 21.650 to 30.050, y 34.100 to 38.500 | no: a new notch |
+| right | 35.25 to 37.50 | 36.375 | x 21.650 to 30.050, y 34.250 to 38.500 | no: a new notch |
 
 The stops' polygon under the pack: (-25.65, -28.50), (25.65, -28.50), (25.65, 38.50), (21.65, 38.50), (-25.65, -22.75).
 A stub bends 0.0220 mm per newton at its tip as a cantilever from the wall alone (the corner stubs also join their boss ribs).
@@ -107,14 +98,14 @@ Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (
 | 80 | 120.0 | 4918544 | 2.56 | 983709 | 1.50 | 129.0 |
 | 100 | 150.0 | 6148179 | 2.76 | 1229636 | 1.62 | 159.0 |
 
-**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 184445 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 37.7 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
+**Patches over the stops (case ADR 0010).** With a preload patch over each of the 4 stops, the net push goes straight through the pack into the stubs and bends nothing. The pack carries only the six contacts' 9.0 N (UNVERIFIED) between the bottom-corner stubs, within the contacts' 0.100 mm of headroom to their largest working height: 184445 N mm2, an aluminium plate 0.86 mm thick and 50 mm wide. The stubs bear on 37.1 mm2 of the pack's face in all; the foam's pressure per patch size, each patch the stub's part over the pocket grown each way by:
 
 | Pack mass (g, UNVERIFIED) | Net push (N) | Patches' total (N) | Bearing on the stubs (MPa) | Foam, 2 mm (MPa) | Foam, 4 mm (MPa) | Foam, 6 mm (MPa) |
 |---|---|---|---|---|---|---|
-| 40 | 60.0 | 69.0 | 1.83 | 0.607 | 0.301 | 0.179 |
-| 60 | 90.0 | 99.0 | 2.63 | 0.871 | 0.432 | 0.257 |
-| 80 | 120.0 | 129.0 | 3.42 | 1.136 | 0.563 | 0.335 |
-| 100 | 150.0 | 159.0 | 4.22 | 1.400 | 0.694 | 0.413 |
+| 40 | 60.0 | 69.0 | 1.86 | 0.612 | 0.303 | 0.180 |
+| 60 | 90.0 | 99.0 | 2.67 | 0.878 | 0.434 | 0.258 |
+| 80 | 120.0 | 129.0 | 3.48 | 1.145 | 0.566 | 0.337 |
+| 100 | 150.0 | 159.0 | 4.29 | 1.411 | 0.697 | 0.415 |
 
 Every total stays within the hooks' 273 N: pass. Not checked here, UNVERIFIED: a foam that gives that pressure at its least compression (the thinnest pack, below), the pack face's bearing at the stubs, and the pack's bending under its own mass during a shock (the dynamic case).
 

@@ -198,22 +198,21 @@ def detect(cover, p):
 
 
 def preload(cover):
-    """The pack's foam patch: over the contact row, inside the pocket, and within what the hooks hold."""
+    """The pack's foam patches (case ADR 0010): one over each stop, inside the pocket, within what the hooks hold."""
     pr = cover["preload"]
     m = planner.hook_mechanics(cover)
     n = len(cover["hook"]["sites"])
-    x0, y0, x1, y1 = pr["patch"]
-    area = (x1 - x0) * (y1 - y0)
     cap = n * m["release_n"]
-    inside = -25.65 <= x0 and x1 <= 25.65 and -28.55 <= y0 and y1 <= 38.55
-    over = x0 <= -2.0 and 19.0 <= x1 and y0 <= -23.5 <= y1
-    return [row("preload patch over the contact row and inside the pocket", "x %.1f..%.1f, y %.1f..%.1f" % (x0, x1, y0, y1),
-                "covers x -2.0..19.0 at y -23.5", inside and over, "CB-04 pocket; contact row from the board floorplan"),
+    ps = pr["patches"]
+    area = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in ps)
+    inside = all(-25.65 <= x0 and x1 <= 25.65 and -28.55 <= y0 and y1 <= 38.55 for x0, y0, x1, y1 in ps)
+    return [row("preload patches inside the pocket", "%d patches, %.0f mm2" % (len(ps), area),
+                "inside x -25.65..25.65, y -28.55..38.55", inside, "CB-04 pocket; over the stops (case ADR 0010)"),
             row("preload the hooks hold", "%.0f N (%d hooks x %.1f N)" % (cap, n, m["release_n"]),
-                "above the patch's force", True,
-                "the patch's force at %.1f mm compression stays below %.0f kPa over %.0f mm2; it is set above %d x the "
-                "contact force once 201-01-252 gives it (UNVERIFIED)" % (
-                    pr["foam_free_mm"] - pr["foam_compressed_mm"], 1000 * cap / area, area, pr["contacts"]))]
+                "above the patches' force", True,
+                "the patches' force at %.1f mm compression stays below %.0f kPa over %.0f mm2; the floor-retention "
+                "study checks the net push for the shock against it (case ADR 0010)" % (
+                    pr["foam_free_mm"] - pr["foam_compressed_mm"], 1000 * cap / area, area))]
 
 
 def all_rows(cover, p):

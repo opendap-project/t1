@@ -1,8 +1,9 @@
-"""The pocket floor as data (case ADR 0007): the aluminium sheet's solid and holes, and what the case core builds for
-it (ledges along the side walls, a rib from each datum pillar to its wall). Plain Python (3.9 and later).
+"""The pocket floor as data (case ADR 0007): the aluminium sheet's solid and holes, and the rib the case core builds
+from each datum pillar to its nearest wall. The ledges the sheet bears on stand in front of it (case ADR 0008) and
+come with the core's interior (case/core/interior.toml). Plain Python (3.9 and later).
 
-split(core_feats, planes, hx, board_back) takes the case core's features with its PC floor and returns the core's
-features without it (plus ledges and ribs) and the sheet's features: the sheet's box, then a cut for every core cut
+split(core_feats, planes, hx, board_back, hy=None) takes the case core's features with its PC floor and returns the
+core's features without it (plus the ribs) and the sheet's features: the sheet's box, then a cut for every core cut
 through the floor (reliefs, the cover-detect hole; the battery contacts' reliefs grown to the metal clearance), and a
 hole around every core solid that passes through it (bosses, ribs, pillars), each grown by the hole clearance.
 """
@@ -61,7 +62,7 @@ def _grow(b, d):
     return [_r(b[0] - d), _r(b[1] - d), _r(b[2] + d), _r(b[3] + d)]
 
 
-def split(core_feats, planes, hx, board_back, data=None):
+def split(core_feats, planes, hx, board_back, data=None, hy=None):
     data = data or load()
     lv = levels(data, planes, board_back)
     s, k = data["sheet"], data["core"]
@@ -77,33 +78,22 @@ def split(core_feats, planes, hx, board_back, data=None):
             (x, y), t = f["at"], k["pillar_rib_mm"] / 2
             wall = hx if x > 0 else -hx
             core.append(f)
-            core.append({"id": f["id"] + "-rib", "kind": "box", "op": "add",
-                         "box": [_r(min(x, wall)), _r(y - t), _r(max(x, wall)), _r(y + t)],
+            if hy is not None and hy - abs(y) < hx - abs(x):       # nearer an end wall: the rib runs to it
+                end = hy if y > 0 else -hy
+                rib = [_r(x - t), _r(min(y, end)), _r(x + t), _r(max(y, end))]
+            else:
+                rib = [_r(min(x, wall)), _r(y - t), _r(max(x, wall)), _r(y + t)]
+            core.append({"id": f["id"] + "-rib", "kind": "box", "op": "add", "box": rib,
                          "z": [lv["layer_bot"], f["z"][1]]})
             continue
         core.append(f)
-    reliefs = [_bbox(f) for f in core if f["op"] == "cut" and f["id"].startswith("relief-")]
-    for side in (-1, 1):
-        x_wall = side * hx
-        x_in = x_wall - side * k["ledge_width_mm"]
-        lx0, lx1 = min(x_wall, x_in), max(x_wall, x_in)
-        # the ledge stops at every relief it meets (the side buttons reach below the floor)
-        gaps = sorted((b[1], b[3]) for b in reliefs if b[0] < lx1 and lx0 < b[2])
-        y, n = fb[1], 0
-        for g0, g1 in gaps + [(fb[3], fb[3])]:
-            if g0 - y > 1.0:
-                n += 1
-                core.append({"id": "floor-ledge-%s-%d" % ("right" if side > 0 else "left", n), "kind": "box",
-                             "op": "add", "box": [_r(lx0), _r(y), _r(lx1), _r(min(g0, fb[3]))],
-                             "z": [_r(z0 - k["ledge_depth_mm"]), z0]})
-            y = max(y, g1)
     e = s["edge_clearance_mm"]
     sheet = [{"id": "sheet", "kind": "box", "op": "add", "box": [_r(fb[0] + e), fb[1], _r(fb[2] - e), fb[3]],
               "z": [z0, z1]}]
     for f in core:
         b = _bbox(f)
         if (b is None or not _crosses(f, z0, z1) or not _overlap(b, fb) or f["id"].startswith(("floor-ledge",
-                                                                                                  "opening-"))):
+                                                                                                  "opening-", "cap-"))):
             continue
         if f["op"] == "cut":
             grow = 0.0

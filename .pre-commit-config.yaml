@@ -120,6 +120,14 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/core/|case/speaker-box/box\.toml$|case/back-cover/cover\.toml$|case/pocket-floor/|case/export/t1-case-core\.step$|board/export/t1-main-board\.step$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+      - id: case-core-interior-current
+        # The ledges, stops, strip ribs and sheet notches the floor-retention and wall-band studies decide, as the
+        # core builds them (case/core/interior.toml), and the back cover's preload patches over the stops.
+        name: case core interior current (interior.py --check)
+        entry: python3 case/core/cad/interior.py --check
+        language: system
+        pass_filenames: false
+        files: ^(case/core/|case/studies/(floor-retention|wall-band)/|case/pocket-floor/|case/back-cover/|board/export/)
       - id: case-export-valid
         name: case export follows the component export contract (odw component validate)
         entry: odw component validate case/export

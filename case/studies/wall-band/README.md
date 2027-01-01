@@ -12,10 +12,10 @@
 **Method** ([`run.py`](run.py), [`inputs.toml`](inputs.toml)).
 
 - **Sources.** Each body is a set of boxes and cylinders in the case frame:
-  - the core's plan gives the bosses, ribs and datum pillar;
+  - the core's plan gives the bosses, ribs, both datum pillars and the caps' stop lugs;
   - the floor-retention study gives the ledges, the stops and the pack's face;
   - the board export gives the back parts, without the four top-actuated switches the board delta removes;
-  - the strips and the new datum pillar are stated in `inputs.toml` until the core is rebuilt with them.
+  - the strips are stated in `inputs.toml`; the core builds their ribs, locks and pin from them (`case/core/interior.toml`).
 - **The check.** For every pair of bodies that involves a strip or the datum pillar, the tool takes the least clearance between any two of their solids. It compares that against 0.2 mm, or against the designed contact or gap where two bodies are meant to touch (the sheet on its ledges, the pack on its stops, a strip on its rib, the pillar on the board).
 - **The core yields to the strips.** Before the check:
   - each ledge piece is trimmed in y to keep 0.2 mm from every strip solid it would meet;

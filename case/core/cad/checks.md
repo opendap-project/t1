@@ -8,6 +8,10 @@ Courtyard boxes and heights from the board facts against the plan's material (ch
 
 | Object | Feature | Volume (mm³) | Verdict | Why |
 |---|---|---|---|---|
+| SW6901 | - | 0.000 | leaving | leaves with the board's side-key delta: not measured |
+| SW6902 | - | 0.000 | leaving | leaves with the board's side-key delta: not measured |
+| SW6903 | - | 0.000 | leaving | leaves with the board's side-key delta: not measured |
+| SW6904 | - | 0.000 | leaving | leaves with the board's side-key delta: not measured |
 | board | - | 0.000 | pass | no material inside the board |
 | board | walls | 0.500 | pass | the outline the case gives keeps 0.500 mm from the cavity (CB-03 asks 0.5) |
 | parts | board outline | 0.000 | pass | every courtyard inside the outline the case gives (edge connectors and switches reach the edge by design) |
@@ -29,10 +33,6 @@ Courtyard boxes and heights from the board facts against the plan's material (ch
 | J4001 | opening-J4001-bottom | 0.000 | pass | the part's box within the opening |
 | J4601 | opening-J4601-bottom | 0.000 | pass | the part's box within the opening |
 | J6201 | opening-J6201-top | 0.000 | pass | the part's box within the opening |
-| SW6901 | opening-SW6901-right | 0.000 | pass | the part's box within the opening |
-| SW6902 | opening-SW6902-left | 0.000 | pass | the part's box within the opening |
-| SW6903 | opening-SW6903-left | 0.000 | pass | the part's box within the opening |
-| SW6904 | opening-SW6904-left | 0.000 | pass | the part's box within the opening |
 
 ## Board outline the case gives
 
@@ -60,17 +60,17 @@ Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radi
 | -33.73 | -39.41 to -33.73 | C2817, C2818, C2819, L2802, speaker | fail |
 | -34.23 | -39.91 to -34.23 | C2817, C2818, C2819, L2802, speaker, speaker-lug-right | fail |
 | -34.73 | -40.41 to -34.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -35.23 | -40.91 to -35.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -35.73 | -41.41 to -35.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -36.23 | -41.91 to -36.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -36.73 | -42.41 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -37.23 | -42.91 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -37.73 | -43.41 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.23 | -43.91 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.73 | -44.41 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.23 | -44.91 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.73 | -45.41 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -40.23 | -45.91 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
+| -35.23 | -40.91 to -35.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -35.73 | -41.41 to -35.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -36.23 | -41.91 to -36.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -36.73 | -42.41 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -37.23 | -42.91 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -37.73 | -43.41 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -38.23 | -43.91 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -38.73 | -44.41 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.23 | -44.91 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.73 | -45.41 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -40.23 | -45.91 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
 
 0 of 14 positions pass.
 
@@ -86,17 +86,17 @@ Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radi
 | -35.23 | -39.72 to -35.23 | C2817, C2818, C2819, L2802, speaker, speaker-lug-right | fail |
 | -35.73 | -40.22 to -35.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
 | -36.23 | -40.72 to -36.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -36.73 | -41.22 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -37.23 | -41.72 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -37.73 | -42.22 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.23 | -42.72 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.73 | -43.22 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.23 | -43.72 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.73 | -44.22 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -40.23 | -44.72 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -40.73 | -45.22 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -41.23 | -45.72 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -41.73 | -46.22 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
+| -36.73 | -41.22 to -36.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -37.23 | -41.72 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -37.73 | -42.22 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -38.23 | -42.72 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -38.73 | -43.22 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.23 | -43.72 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.73 | -44.22 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -40.23 | -44.72 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -40.73 | -45.22 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -41.23 | -45.72 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -41.73 | -46.22 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
 
 0 of 17 positions pass.
 
@@ -115,16 +115,16 @@ Cable: x 5.47 to 28.18 mm; leg 1 at z 2.108, leg 2 at z -8.960; fold inside radi
 | -36.73 | -39.81 to -36.73 | C2817, C2818, C2819, L2802, speaker, speaker-lug-right | fail |
 | -37.23 | -40.31 to -37.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
 | -37.73 | -40.81 to -37.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.23 | -41.31 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -38.73 | -41.81 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.23 | -42.31 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -39.73 | -42.81 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -40.23 | -43.31 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -40.73 | -43.81 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -41.23 | -44.31 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -41.73 | -44.81 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -42.23 | -45.31 to -42.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
-| -42.73 | -45.81 to -42.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-lug-right | fail |
+| -38.23 | -41.31 to -38.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -38.73 | -41.81 to -38.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.23 | -42.31 to -39.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -39.73 | -42.81 to -39.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -40.23 | -43.31 to -40.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -40.73 | -43.81 to -40.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -41.23 | -44.31 to -41.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -41.73 | -44.81 to -41.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -42.23 | -45.31 to -42.23 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
+| -42.73 | -45.81 to -42.73 | C2817, C2818, C2819, L2802, L901, speaker, speaker-insert-boss, speaker-lug-right | fail |
 
 0 of 19 positions pass.
 
@@ -304,7 +304,7 @@ Generated by `cad/speakerhomes.py` from core.toml [speaker_search]; do not edit.
 
 ## Wall openings: design for manufacturing and ingress
 
-One row per opening; IP65 is aimed at, never a blocker. 4 walls carry openings, so the core's mould needs 4 side actions at high scale (bottom, left, right, top).
+One row per opening; IP65 is aimed at, never a blocker. 2 walls carry openings, so the core's mould needs 2 side actions at high scale (bottom, top).
 
 | Opening | Wall | Span (mm) | z (mm) | Tooling, low scale | Tooling, high scale | Assembly | Ingress |
 |---|---|---|---|---|---|---|---|
@@ -312,10 +312,6 @@ One row per opening; IP65 is aimed at, never a blocker. 4 walls carry openings, 
 | J4001 (audio jack) | bottom | x -16.95 to -6.16 | -3.05 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the jacks are on the board | sealed jacks, or a gasket ring between each jack's front and the wall; the board's part choice |
 | J4601 (USB-C) | bottom | x -5.67 to 5.67 | 0.14 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the receptacle is on the board | a sealed (IP-rated) receptacle with a gasket to the wall's inner face; the board's part choice |
 | J6201 (microSD) | top | x 5.33 to 21.68 | 1.77 to 4.05 | machined or printed with the core | the top wall's side action | none | IP-target item, not a blocker: a push-push socket does not seal, so a plug or door over the slot, or the slot inside a sealed cover |
-| SW6901 (side button) | right | y 26.16 to 32.84 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6902 (side button) | left | y 26.95 to 33.65 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6903 (side button) | left | y 20.86 to 27.55 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6904 (side button) | left | y 33.08 to 39.77 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | speaker (speaker port) | bottom | x -24.15 to -8.15 | -9.55 to -9.00 | machined or printed with the core | the bottom wall's side action | membrane on the wall's inner face, the speaker box's gasket over it | IP-rated acoustic membrane on a 1 mm land (board ADR 0035) |
 
 ## Board datum for the speaker pins
@@ -326,7 +322,7 @@ Worst case for each way of locating the board in plane (datums.py). Pads' budget
 |---|---|---|---|---|---|---|---|---|---|---|
 | M2 screws in 2.1 mm case bores, board holes 2.2 mm NPTH (as built) | (-26.05, -27.00); (26.80, -27.00) | 0.439 | 0.069 | 0.582 | -0.182 | fail | a toleranced 2.1 mm bore machined in the boss | core pins in the mould | none added | unchanged |
 | M2 screws located by 2.1 mm NPTH board holes, case bores 2.4 mm | (-26.05, -27.00); (26.80, -27.00) | 0.539 | 0.069 | 0.714 | -0.314 | fail | none added in the case | none added in the case | the screw threads catch in a 2.05 mm hole at worst case | unchanged |
-| Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (27.60, -24.55) | 0.203 | 0.050 | 0.287 | 0.113 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
+| Two 1.0 mm dowel pins in the case, board round hole and slot 1.1 mm NPTH | (-25.80, -24.55); (23.25, 43.50) | 0.203 | 0.050 | 0.329 | 0.071 | pass | two stainless dowels pressed into reamed holes in a pillar beside each bottom boss | the dowels insert-moulded or pressed after moulding; or moulded pins (core in the mould) | the board drops onto the pins before its screws: one step that also aligns it | the board lifts off the pins; nothing to undo |
 
 Spring pins' load on the board: 2 x 1.5 N at most, between H3 and H4, the board's full width. Deflection 0.081 mm simply supported, 0.020 mm clamped; surface strain 182 microstrain (simply supported); E 20000 MPa (UNVERIFIED: typical FR-4 flexural modulus). The pins keep contact over that change (their extension margin is 1.6 mm).
 
@@ -341,14 +337,33 @@ Area-array parts in the span (y -45.8 to -17.0, between H3 and H4), the beam's s
 
 Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the fab states its own); hole position ±0.075 (UNVERIFIED: typical drill-to-copper registration; the fab states its own); case bore ±0.050 and position ±0.050 (a toleranced bore on the case drawing: machined (low scale) or a core pin (high scale)); M2 major 1.886 to 1.981 (ISO 965-2, M2 6g external thread major diameter).
 
+## Interior from the studies
+
+What `cad/interior.py` writes into `interior.toml` from the floor-retention and wall-band studies, and the features beside it, as built (interior.report).
+
+| Check | Value | Limit | Verdict |
+|---|---|---|---|
+| the sheet's bearing on the ledges, as cut | 0.00, 33.55, 43.90 mm x 0.60: 46.5 mm2, 5.87 MPa at 273 N | <= 20.67 MPa | pass |
+| cap action: its inward stop | face at x ±29.650, 0.40 proud of the wall; travel 0.60 | travel 0.60, the stop proud of the wall | pass |
+| cap volume: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
+| cap main: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
+| speaker insert: boss over its hole | boss to z 2.098, hole to z 0.780 | boss top >= hole top | pass |
+| membrane pocket: the wall left under it | 0.86 mm (pocket 0.34 deep for a 0.31 stack) | >= 0.60 | pass |
+| datum pillar 1 at (-25.8, -24.55): wall round its pin | 0.700 mm | >= 0.700 | pass |
+| datum pillar 2 at (23.25, 43.5): wall round its pin | 0.700 mm | >= 0.700 | pass |
+
 ## STEP interference against the board export
 
-Inputs: plan sha256 05c4ec0330f0af36; core STEP sha256 f51814954977353b; board STEP sha256 cefb726e2e2fe416.
+Inputs: plan sha256 0a2dc9e0ffb0208d; core STEP sha256 e6ad416768937ebf; board STEP sha256 cefb726e2e2fe416.
 
-The core's STEP (one valid solid, 8802.7 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 9135.3 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
+| SW6903 | -29.25, 21.90, 1.05, -26.05, 26.50, 3.75 | 9.327 |  | leaving |
+| SW6902 | -29.25, 28.00, 1.05, -26.05, 32.60, 3.75 | 9.327 |  | leaving |
+| SW6904 | -29.25, 34.12, 1.05, -26.05, 38.72, 3.75 | 9.327 |  | leaving |
+| SW6901 | 26.05, 27.20, 1.05, 29.25, 31.80, 3.75 | 9.237 |  | leaving |
 | board | -29.55, -45.80, 3.83, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
 
-0 fail, 1 tight over 1763 board items (clearance 0.2 mm).
+0 fail, 1 tight over 1763 board items (clearance 0.2 mm); 4 leaving with the board's side-key delta (core.toml [side_keys] leaving).

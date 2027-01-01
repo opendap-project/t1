@@ -16,7 +16,7 @@ source = "faceplates/touch/hardware/studies/frame-material/inputs.toml, pc (UNVE
 margin = 3.0                  # the bearing stress at the hooks' bound at most a third of it (as faceplate ADR 0003)
 
 [ledge]
-width_mm = 0.8                # from the wall's inner face, as the ledges behind the sheet were (floor.toml [core])
+width_mm = 0.8                # from the wall's inner face, as the ledges behind the sheet were (case ADR 0007)
 thickness_mm = 0.6            # in z, from the liner's face toward the board
 part_clearance_mm = 0.2       # to any back part, in plan and in z: the sheet's STEP clearance (floor.toml [sheet])
 board_clearance_mm = 0.2      # the ledge's top to the board's back face

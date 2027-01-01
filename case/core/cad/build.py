@@ -35,6 +35,7 @@ CHECKS = os.path.join(HERE, "checks.md")
 STEP = "t1-case-core.step"
 BOARD_STEP = os.path.join(REPO, "board", "export", "t1-main-board.step")
 FREECADCMD = os.environ.get("FREECADCMD", "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd")
+OCC_CAP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "cad", "occ_threads.py")  # one OCC thread
 STAMP = "2026-01-01T00:00:00"
 
 
@@ -303,7 +304,7 @@ def main(argv):
         with open(pj, "w") as fh:
             fh.write(planner.dumps(p))
         env_ = dict(os.environ, CASE_PLAN=pj, CASE_STEP=sp, CASE_PROPS=pp)
-        code = "exec(open(%r).read())" % os.path.join(HERE, "freecad_write.py")
+        code = "exec(open(%r).read()); exec(open(%r).read())" % (OCC_CAP, os.path.join(HERE, "freecad_write.py"))
         r = subprocess.run(low_priority() + [FREECADCMD, "-c", code], capture_output=True, text=True, env=env_)
         if r.returncode != 0 or not os.path.exists(pp):
             sys.stderr.write(r.stdout[-2000:] + r.stderr[-2000:])

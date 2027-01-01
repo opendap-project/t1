@@ -26,6 +26,7 @@ CHECKS = os.path.join(HERE, "checks.md")
 STEP = "t1-back-cover.step"
 WRITER = os.path.join(REPO, "case", "core", "cad", "freecad_write.py")
 FREECADCMD = os.environ.get("FREECADCMD", "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd")
+OCC_CAP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "cad", "occ_threads.py")  # one OCC thread
 STAMP = "2026-01-01T00:00:00"
 
 
@@ -125,7 +126,8 @@ def main(argv):
         with open(pj, "w") as fh:
             json.dump({"features": p["features"]}, fh, sort_keys=True)
         env_ = dict(os.environ, CASE_PLAN=pj, CASE_STEP=sp, CASE_PROPS=pp)
-        r = subprocess.run(low_priority() + [FREECADCMD, "-c", "exec(open(%r).read())" % WRITER], capture_output=True,
+        code = "exec(open(%r).read()); exec(open(%r).read())" % (OCC_CAP, WRITER)
+        r = subprocess.run(low_priority() + [FREECADCMD, "-c", code], capture_output=True,
                            text=True, env=env_)
         if r.returncode != 0 or not os.path.exists(pp):
             sys.stderr.write(r.stdout[-2000:] + r.stderr[-2000:])

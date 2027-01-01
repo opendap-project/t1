@@ -23,6 +23,7 @@ CHECKS = os.path.join(HERE, "checks.md")
 STEP = "t1-pocket-floor.step"
 WRITER = os.path.join(CORE_CAD, "freecad_write.py")
 FREECADCMD = os.environ.get("FREECADCMD", "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd")
+OCC_CAP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "cad", "occ_threads.py")  # one OCC thread
 STAMP = "2026-01-01T00:00:00"
 
 
@@ -148,7 +149,7 @@ def main(argv):
         with open(pj, "w") as fh:
             json.dump({"features": p["pocket_floor"]}, fh, sort_keys=True)
         env_ = dict(os.environ, CASE_PLAN=pj, CASE_STEP=sp, CASE_PROPS=pp)
-        cmd = ["nice", "-n", "10", FREECADCMD, "-c", "exec(open(%r).read())" % WRITER]
+        cmd = ["nice", "-n", "10", FREECADCMD, "-c", "exec(open(%r).read()); exec(open(%r).read())" % (OCC_CAP, WRITER)]
         res = subprocess.run(cmd, capture_output=True, text=True, env=env_)
         if res.returncode != 0 or not os.path.exists(pp):
             sys.stderr.write(res.stdout[-2000:] + res.stderr[-2000:])

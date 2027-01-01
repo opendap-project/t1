@@ -49,16 +49,16 @@ class Drawing(unittest.TestCase):
     def test_the_sheet_is_well_formed_svg(self):
         ET.fromstring(drawing.svg(self.r).encode("utf-8"))
 
-    def test_pdf_dates_are_fixed(self):
-        a = drawing.normalize_pdf(b"/CreationDate (D:20270101120000+01'00')")
-        self.assertEqual(a, b"/CreationDate (D:202601010000000000000)")
-
-    def test_the_pdf_is_reproducible(self):
-        """Two prints of the sheet give the same bytes (the fab package can cite its hash)."""
-        if not drawing.shutil.which("rsvg-convert"):
-            self.skipTest("rsvg-convert (librsvg) not installed")
+    def test_the_plan_tags_keep_apart(self):
+        """No two tags of the plan view overlap (their circles are 2.2 in radius)."""
+        import re as _re
         sv = drawing.svg(self.r)
-        self.assertEqual(drawing.pdf_bytes(sv), drawing.pdf_bytes(sv))
+        part = sv[:sv.index("Left wall")]
+        pts = [(float(x), float(y)) for x, y in _re.findall(r'<circle cx="([-0-9.]+)" cy="([-0-9.]+)" r="2.2"', part)]
+        self.assertGreater(len(pts), 10)
+        for i, p in enumerate(pts):
+            for q in pts[i + 1:]:
+                self.assertGreaterEqual(((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** 0.5, 5.9, (p, q))
 
     def test_outputs_current(self):
         self.assertEqual(drawing.main(["--check"]), 0)

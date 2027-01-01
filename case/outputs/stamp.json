@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "schema": "opendap.outputs-stamp/v1",
+ "sources": [
+  {
+   "inputs": {
+    "export/t1-case-core-drawing.svg": "034d5e2a80efbfc65d6e3089f7fd6a58a311b22b6db6162956e9457ea82f40d9"
+   },
+   "name": "t1-case-core-drawing",
+   "options": "ccb080caa875288a0c9f3def5c38bf0d2cb31115d83a342f9188bf74a68a0b55",
+   "outputs": {
+    "t1-case-core-drawing/t1-case-core-drawing.pdf": "ece058cf3019c8a8b9e51d437165a4a709bd5e75772bb20e260ea8ade5933628"
+   },
+   "path": "export/t1-case-core-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
+  }
+ ]
+}

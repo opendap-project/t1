@@ -7,4 +7,4 @@
 
 [consumes]
 libs = "v0.3.26"
-tools = "v0.5.65"
+tools = "v0.5.67"

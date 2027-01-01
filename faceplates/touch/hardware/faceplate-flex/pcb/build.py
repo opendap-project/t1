@@ -33,7 +33,6 @@ PROJECT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import env  # noqa: E402
 import layout  # noqa: E402
-import stagewiring  # noqa: E402
 
 NAME = "faceplate-flex"
 SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
@@ -160,10 +159,6 @@ def profile():
     return toml(PROFILE)
 
 
-GROW = {"BL_LEDA": 0.2}  # FFX-24: 0.2 mm beside BL_LEDA: 0.1 mm over the router's 0.15 mm on each side, as it keeps a
-                         # little under its clearance from a keep-out
-
-
 def profile_with_keepouts(plan):
     """The profile text with a [[keepout]] per keep-out rule area of the plan, for odw route."""
     with open(PROFILE, encoding="utf-8") as fh:
@@ -272,22 +267,14 @@ def route(passes="100"):
             shutil.copyfile(os.path.join(PROJECT, NAME + ext), os.path.join(tmp, NAME + ext))
         kicad_write(plan, board, tmp)
         base = profile_with_keepouts(plan)
-        prof = profile()
-        stages = {s["name"]: s for s in prof["stage"]}
-        planes = {p["net"] for p in prof.get("plane", [])}
-        pads = {v["name"]: v["pad_mm"] for v in prof["via"]}
-        with open(os.path.join(PROJECT, NAME + ".kicad_pro"), encoding="utf-8") as fh:
-            patterns = json.load(fh)["net_settings"]["netclass_patterns"]
+        prof_p = os.path.join(tmp, "profile.toml")      # odw route keeps the other stages' copper out itself
+        with open(prof_p, "w") as fh:
+            fh.write(base)
         outs = []
         for st in STAGES:
-            # stopgap (stagewiring.py): the other nets' copper as keep-outs, not as net-less wiring
-            mine, keepouts = stagewiring.split(wiring, stages[st], patterns, planes, pads, GROW)
-            prof_p = os.path.join(tmp, "profile-%s.toml" % st)
-            with open(prof_p, "w") as fh:
-                fh.write(base + stagewiring.keepouts_toml(keepouts))
             w_p = os.path.join(tmp, "wiring-%s.json" % st)
             with open(w_p, "w") as fh:
-                json.dump(mine, fh)
+                json.dump(wiring, fh)
             out = os.path.join(tmp, "%s.json" % st)
             r = subprocess.run(["nice", "-n", "10", sys.executable, route_py(), "run", board, prof_p, "--stage", st,
                                 "--wiring", w_p, "--out", out, "--passes", passes], env=router_env())

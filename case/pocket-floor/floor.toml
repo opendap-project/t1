@@ -14,6 +14,7 @@ edge_clearance_mm = 0.1      # to the walls' inner faces
 hole_clearance_mm = 0.2      # around every core feature that passes through it (overmoulded at high scale)
 contact_clearance_mm = 0.5
 clearance_mm = 0.2           # its face to the lowest back part over it: the board STEP check's clearance
+clearance_status = "UNVERIFIED: the case's STEP clearance, not a computed deflection; the basis is the sheet's deflection under the pack's preload, swelling and a drop (case ADR 0007, open items)"
 # The floor stands as high as its layer allows (the liner's face at the layer's front face, z 2.1), and no higher
 # than the clearances under the tallest back parts: datum A less the back-components layer (1.5 mm, envelope; the
 # PCB-Z zone limit under the pocket). With the board 1.052 mm (stack-up v4) that lowers it 0.002 mm, into the
@@ -25,7 +26,8 @@ contacts_source = "core.toml [floor] battery_contacts (PCB-Z-01, PCB-L-05)"
 
 [liner]
 thickness_mm = 0.05
-clearance_mm = 0.15          # its face to the lowest back part over it (the STEP check's tight band)
+clearance_mm = 0.15          # its face to the lowest back part over it
+clearance_status = "UNVERIFIED: no cited basis; set with the sheet's 0.2 (case ADR 0007, open items)"
 material = "polyimide film, adhesive-backed, wrapped over the contact window's edge"
 status = "UNVERIFIED: typical film; chosen with the sheet"
 

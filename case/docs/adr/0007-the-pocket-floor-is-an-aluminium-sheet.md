@@ -43,4 +43,5 @@
 - **UNVERIFIED:**
   - the material values, until the sheet's certified values replace them;
   - the liner's part;
-  - the sheet's support along its edges that have no ledge (the top end, and the left edge beside the side buttons), under the pack's preload. The prototype checks the sheet's flatness with the pack fitted.
+  - the sheet's support along its edges that have no ledge (the top end, and the left edge beside the side buttons), under the pack's preload. The prototype checks the sheet's flatness with the pack fitted;
+  - the two clearances to the board's back parts, 0.150 mm from the liner and 0.200 mm from the sheet, which the floor now meets exactly. Neither has a cited basis: the sheet's 0.200 is the case's STEP interference clearance against the board, and the liner's 0.150 was set with it. What they must cover is the sheet's deflection toward the board under the pack's preload and swelling and under a drop, against the stiffest back parts, and the liner's wear where a part could touch it. The basis is the sheet's deflection, computed from the pack's pressure (its data sheet) and measured on the prototype with the pack fitted; the 0.048 mm left to the pack in the layer is the margin to move the floor if they must grow.

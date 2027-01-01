@@ -12,10 +12,11 @@ Gerber per stiffener and bend-line layer, the flex drawing and the flex fabricat
 Gerbers and drill, pick-and-place, BOM, PDFs, STEP, IPC-2581, the stack-up drawing and
 `hat-flat-cable-fab-notes.md`, whose Test section is the method of product ADR 0008.
 
-Finds tools as `public/tools` in the workspace, or $ODAP_TOOLS_DIR; KICAD_CLI and KICAD_PYTHON override the
-KiCad 10 paths. --project builds a coupon's package instead (hardware/hat-flat-cable-c3: its KiCad project and
-notes, the cable's stack-up; hardware/hat-flat-cable-fixture: its own rigid stack-up; hardware/hat-flat-cable-2xthru:
-the fixture's, named in its thru.toml). Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
+Finds tools at the tag board/component.toml pins (hardware/consumes.py: $ODAP_TOOLS_DIR, the workspace's tools
+checkout at the tag or its pinned worktree); KICAD_CLI and KICAD_PYTHON override the KiCad 10 paths. --project
+builds a coupon's package instead (hardware/hat-flat-cable-c3: its KiCad project and notes, the cable's stack-up;
+hardware/hat-flat-cable-fixture: its own rigid stack-up; hardware/hat-flat-cable-2xthru: the fixture's, named in
+its thru.toml). Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
 """
 
 from __future__ import annotations
@@ -33,15 +34,10 @@ import kicadcli  # noqa: E402  board/hardware: KiCad's environment (ODAP_LIBS_DI
 
 
 def tools_dir():
-    env = os.environ.get("ODAP_TOOLS_DIR")
-    if env:
-        return env
-    d = PROJECT
-    while d != os.path.dirname(d):
-        if os.path.exists(os.path.join(d, "repos.tsv")) and os.path.isdir(os.path.join(d, "public", "tools")):
-            return os.path.join(d, "public", "tools")
-        d = os.path.dirname(d)
-    raise SystemExit("fab.py: tools not found: set ODAP_TOOLS_DIR")
+    """The tools checkout at board/component.toml's tag (hardware/consumes.py), never whatever the workspace's clone
+    holds."""
+    import consumes
+    return consumes.dir("tools")
 
 
 STACKUP_REFS = ("thru.toml",)           # a project data file whose `stackup` names the stack-up it is built on

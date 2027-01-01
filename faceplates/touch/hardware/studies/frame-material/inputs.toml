@@ -22,7 +22,7 @@ standoff_engagement_mm = 1.3   # the standoff from the board's front face (z 4.8
 source = "t1 faceplate interface [mechanical] anchors (z 4.8-6.1); ISO 2306"
 
 [design]
-# Design choices of this study, not values from a standard or a data sheet:
+# Design choices of this matrix, not values from a standard or a data sheet:
 # - the least wall round the bore; a thread that reaches into the frame above the seat; five thread pitches engaged;
 # - the nut factor K of T = K F d for a dry steel screw in a plastic thread, and a safety factor of 2 on the strip
 #   torque for the assembly torque;

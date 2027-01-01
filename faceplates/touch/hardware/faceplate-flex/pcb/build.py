@@ -33,6 +33,7 @@ PROJECT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import env  # noqa: E402
 import layout  # noqa: E402
+import models  # noqa: E402
 
 NAME = "faceplate-flex"
 SCH = os.path.join(PROJECT, NAME + ".kicad_sch")
@@ -137,6 +138,7 @@ def with_netlist(board, comps):
                  exclude_from_bom=c["exclude_from_bom"], dnp=c["dnp"])
         lib = f["fpid"].split(":", 1)[0]
         f["fplib"] = libs.get(lib) or os.path.join(kicad_footprints(), lib + ".pretty")
+        f["model"] = models.model_for(f["fpid"], c["fields"].get("MPN", ""))   # None: keep the footprint's own
         nets.update(c["pins"].values())
     missing = set(comps) - {f["ref"] for f in board["footprints"]}
     if missing:

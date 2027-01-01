@@ -14,8 +14,6 @@ import sys
 
 import pcbnew
 
-import models
-
 ROLE_NAMES = {"User.11": "F.Stiffener.PI", "User.12": "B.Stiffener.PI", "User.13": "F.Stiffener.FR4",
               "User.14": "B.Stiffener.FR4", "User.17": "Bend.Lines"}
 ALIASES = {"F.SilkS": "F_SilkS", "B.SilkS": "B_SilkS", "User.Comments": "Cmts_User", "User.Drawings": "Dwgs_User"}
@@ -108,11 +106,10 @@ def footprint(board, f, cache):
     if fp is None:
         raise SystemExit("footprint not found: " + f["fpid"])
     fp.SetFPID(pcbnew.LIB_ID(lib, name))
-    envelope = models.model_for(f["fpid"])
-    if envelope:
-        fp.Models().clear()                  # a libs envelope in place of a missing stock model (main board's way)
+    if f.get("model"):                       # a libs envelope in place of a missing stock model (build.py, models.py)
+        fp.Models().clear()
         m = pcbnew.FP_3DMODEL()
-        m.m_Filename = envelope
+        m.m_Filename = f["model"]
         fp.Models().push_back(m)
     fp.SetReference(f["ref"])
     fp.SetValue(f["value"])

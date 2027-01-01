@@ -22,6 +22,7 @@
   (lib (name "nxp")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/nxp.pretty")(options "")(descr "libs kicad/"))
   (lib (name "onsemi")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/onsemi.pretty")(options "")(descr "libs kicad/"))
   (lib (name "opendap-generic")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/opendap-generic.pretty")(options "")(descr "libs kicad/"))
+  (lib (name "panasonic")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/panasonic.pretty")(options "")(descr "libs kicad/"))
   (lib (name "raspberry-pi")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/raspberry-pi.pretty")(options "")(descr "libs kicad/"))
   (lib (name "rockchip")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/rockchip.pretty")(options "")(descr "libs kicad/"))
   (lib (name "same-sky")(type "KiCad")(uri "${ODAP_LIBS_DIR}/kicad/footprints/same-sky.pretty")(options "")(descr "libs kicad/"))

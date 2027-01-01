@@ -229,13 +229,26 @@ def apply_route(board, plan, tmp):
     return r.stdout.strip()
 
 
+def silk_cmd(board):
+    return [sys.executable, os.path.join(env.tools_dir(), "electronics", "pcb", "silk", "silk.py"), board]
+
+
+def silk(board):
+    """The footprints' silk at 0.15 mm, clear of pads and via lands, inside the courtyards, pin-1 marks kept
+    (tools' odw pcb silk, CRAFT-05, CRAFT-07): after routing, so a moved via never leaves silk on copper."""
+    r = subprocess.run(silk_cmd(board), capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode != 0:
+        sys.exit("odw pcb silk failed:\n" + r.stdout + r.stderr)
+    return r.stdout.strip()
+
+
 def write(out=None, quiet=False):
     out = out or BOARD
     pro = os.path.join(os.path.dirname(out), NAME + ".kicad_pro")
     kept = open(pro, "rb").read() if os.path.exists(pro) else None
     with tempfile.TemporaryDirectory() as tmp:
         plan = plan_and_netlist(tmp)
-        msg = [kicad_write(plan, out, tmp), apply_route(out, plan, tmp)]
+        msg = [kicad_write(plan, out, tmp), apply_route(out, plan, tmp), silk(out)]
     if kept is not None:                                # KiCad saves the project beside the board: the schematic
         with open(pro, "wb") as fh:                     # generator owns it (odw sch generate --check)
             fh.write(kept)

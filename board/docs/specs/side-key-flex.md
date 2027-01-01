@@ -20,14 +20,14 @@ The four side buttons' switches leave the main board for two flex strips, one pe
 - **Tail:** each strip's tail mates a Hirose **FH35C-9S-0.3SHW** on the board's back. It is the family of the board's faceplate connector J5301, so one FPC rule set serves both: 0.3 mm pitch, 0.9 mm high, 9 contacts, 0.2 A, −55 to 85 °C (FH35C catalogue pp. 1–2).
   - The board loses the four switch lands and gains two connectors.
   - Sourcing check (T1-010): passed, lifecycle not stated, 2027-01-01.
-- **Stack-up:** the faceplate flex's two-layer polyimide stack-up (0.156 mm), with an FR-4 stiffener under the switches and the screw slots and the FH35C tail's PI stiffener.
+- **Stack-up:** the faceplate flex's two-layer polyimide stack-up (0.156 mm), with a stainless steel stiffener under the switches and the screw slots and the FH35C tail's PI stiffener.
 - **Why off the board:** on the board, the switches' position follows the board's datum. The case's caps need a gap known to hundredths of a millimetre, and no board datum gives that (board datum study). On a strip set at assembly, the knob's ±0.2 tolerance, the switch's placement and the core's tolerances are taken out (side-buttons study).
 
 ## 1. Scope and topology
 
 ```text
-board FH35C-9S (left)  ── tail (PI stiffener) ── S-bend ── strip (FR-4 stiffener) ── SW6904 Action, SW6902 Vol+, SW6903 Vol−
-board FH35C-9S (right) ── tail (PI stiffener) ── S-bend ── strip (FR-4 stiffener) ── SW6901 Main
+board FH35C-9S (left)  ── tail (PI stiffener) ── S-bend ── strip (steel stiffener) ── SW6904 Action, SW6902 Vol+, SW6903 Vol−
+board FH35C-9S (right) ── tail (PI stiffener) ── S-bend ── strip (steel stiffener) ── SW6901 Main
 ```
 
 - **Where the strips sit.** In the band between the battery pocket's edge (x ±25.65, CB-04) and the side wall (x ±30.05), under the board's back face.
@@ -68,7 +68,7 @@ The faceplate flex's stack-up: the prototype fab's standard two-layer FPC, 0.156
 
 | Where | Stiffener | Reason |
 |---|---|---|
-| Strip: under every switch and both screw slots | FR-4 0.3 mm (the fab offers 0.2 to 1.5 mm, as FFX-26), on the strip's back (rib) face | The strip is clamped by screws and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
+| Strip: under every switch and the slots | Stainless steel 0.3 mm (the fab offers 0.1 to 0.5 mm, libs `pcbway-flex` [P13]), on the strip's back (rib) face; the flex cut back around each slot so the screw's head bears on the steel alone | The strip is clamped by screws and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
 | Tail: mating area | PI 50 µm | FFX-25 |
 
 Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28).
@@ -81,7 +81,7 @@ The tail rises from the strip's plane to the connector's entry: **1.2 mm** in z,
 
 From the side-buttons study:
 
-- **Slots:** two per strip, each 2.4 mm long along the press axis (x) and 1.6 mm wide, in the FR-4 stiffened area, for thread-forming screws for plastics of 1.4 mm into bosses of the core.
+- **Slots:** each 2.4 mm long along the press axis (x) and 1.6 mm wide, in the steel-stiffened area, for thread-forming screws for plastics of 1.4 mm into bosses of the core: two on the left strip, at y 27.25 and 33.36, between the switches; one on the right strip, at y 32.4, and a slot at y 26.6 for a locating pin of the core, where the diode D4101 leaves no room for a screw (case wall-band study).
 - **Set by force at the stop:**
   - at assembly, each cap is held on its inward stop;
   - the strip is pushed along x until the bottomed switches push back with twice their operating force (4.4 N Action, 3.2 N the others);
@@ -96,12 +96,12 @@ From the side-buttons study:
 | Item | Left | Right |
 |---|---|---|
 | Strip outline, x | −29.85 to −25.90 | 25.90 to 29.85 |
-| Strip outline, y | 21.5 to 39.5 | 25.8 to 33.2 |
+| Strip outline, y | 21.5 to 39.5 | 25.8 to 33.9 |
 | Switch body centres | (−28.10, 36.42), (−28.10, 30.3), (−28.10, 24.2), knob toward −x | (28.10, 29.5), knob toward +x |
 | Stiffener face on the rib | z 1.742 | z 1.742 |
 | Connector on the board's back, mouth toward the wall | mouth line at x −23.0 ± 0.5, within the strip's y span | mouth line at x 23.0 ± 0.5, within the strip's y span |
 
-The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left and right outlines differ in length (18.0 mm and 7.4 mm), so they cannot be swapped.
+The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left and right outlines differ in length (18.0 mm and 8.1 mm), so they cannot be swapped. The case's wall-band study checks both outlines against every body under the board; the core's sheet is notched and one ledge shortened for them.
 
 ## 8. Fab notes
 

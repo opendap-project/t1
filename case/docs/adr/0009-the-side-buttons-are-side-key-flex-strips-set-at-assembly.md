@@ -32,7 +32,7 @@
    - left: Action, Vol+ and Vol− at y 36.42, 30.3 and 24.2;
    - right: Main at y 29.5.
 
-   Each strip's FR-4 stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
+   Each strip's stainless steel stiffener lies on a core rib face parallel to the board, and each tail mates a Hirose FH35C-9S-0.3SHW on the board's back. The strip's design is the board's side-key flex spec.
 3. **Caps.** Each cap slides in its wall opening. Its flange sits in a counterbore of the wall's inner face, leaving a 0.6 mm skin outside. Its free travel runs from the flange on the counterbore's floor, at rest, to an inward stop of the core:
    - **0.6 mm** for Action (T1-022, deeper);
    - **0.35 mm** for the others;
@@ -44,8 +44,9 @@
      - a shim at rest: the stop's window is narrower than its tolerance, so a hard press would go through the switch;
      - setting to the switch's closing point: it is not stated, so the set could crush a bottomed switch.
 5. **The load path.** Every press ends on the cap's inward stop, with at most the set force on the switch, far below its 30 N. An over-press goes into the core, never through the strip.
-6. **The lock:** two thread-forming screws for plastics, 1.4 mm, per strip, through slots 2.4 mm long along the press axis, into core bosses.
-   - Their clamp holds 21.4 N along the axis against 8.8 N, two caps on their stops at once.
+6. **The lock:** thread-forming screws for plastics, 1.4 mm, through slots 2.4 mm long along the press axis, into core bosses: two on the left strip, one on the right with a locating pin in a second slot (the diode D4101 leaves no room for a second screw; case wall-band study).
+   - The left pair's clamp holds 21.4 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 10.7 N against 3.2 N.
+   - The screw's drive is **PH0**, the bit that already opens the device (touch faceplate ADR 0003 item 5, the speaker box's M1.6). A 1.4 mm plastics screw with a PH0 recess is **UNVERIFIED**: the makers' pages were not read. If the sourcing check finds none, a second bit is the cost.
    - The strip's pressure-sensitive adhesive holds it only until the screws go in. A heat stake or a UV tack carries no cited capacity along a slot.
    - **Rework:** unscrew, re-set, screw again. The flex is never peeled.
 7. **Manufacturing, at prototype and small-batch scale and at production scale:**
@@ -62,10 +63,11 @@
 
 - **Board:** SW6901 to SW6904 and their lands leave the board. Two FH35C-9S-0.3SHW go on the back, mouth toward the wall (side-key flex spec, K1), after the DDR commit C.
 - **Case core rebuild:**
-  - the strips' rib faces at z 1.742 and their four screw bosses;
+  - the strips' rib faces at z 1.742, their three screw bosses and the right strip's locating pin;
+  - the sheet notched at both strips and the right wall's upper ledge starting at y 34.10 (case wall-band study);
   - the caps' openings, counterbores and inward stops;
   - the ledges in front of the pocket floor cut against the strips and the caps' flanges instead of the switch reliefs (ADR 0008's 1.0 mm margin is replaced by the real envelope).
-- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips, two FH35C-9S, four screws.
+- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips, two FH35C-9S, three screws, and the setting tool in the assembly sequence.
 - **UNVERIFIED:**
   - where the EVQ-P7 closes within its travel;
   - the screws' clamp factors and PC's relaxation under the clamp;

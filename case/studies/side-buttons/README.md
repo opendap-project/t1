@@ -18,7 +18,7 @@ It then sizes the lock against the load the strips carry, and the slots against 
   - At rest, the dead travel is 0.30 to 0.50 mm for Action and 0.05 to 0.25 mm for the others. Only the cap's free-travel tolerance remains in it: the knob's ±0.2, the switch's placement and the core's tolerances are taken out by the set.
   - Every press ends on the cap's stop with at most the set force on the switch.
 - **Slots.** The set position falls within ±0.45 mm at worst case (RSS ±0.25), so the strip's slots are 2.4 mm long for the screw.
-- **The lock is a thread-forming screw for plastics, two per strip.** Its clamp holds 21.4 N along the press axis against 8.8 N (two caps on their stops at once). The strip's adhesive, a heat stake or a UV tack carry no cited capacity:
+- **The lock is a thread-forming screw for plastics: two on the left strip, one on the right.** The left pair's clamp holds 21.4 N along the press axis against 7.6 N (Action and a volume key on their stops at once); the right screw holds 10.7 N against 3.2 N. The strip's adhesive, a heat stake or a UV tack carry no cited capacity:
   - the slot runs along the press axis, so a stake holds by friction only;
   - no adhesive product has been chosen.
 

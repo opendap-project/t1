@@ -49,8 +49,20 @@ set_force_factor = 2.0
 # once (the left strip carries Action and the volume keys). The over-press goes into the stops, never through the
 # strip (checked per strategy).
 margin = 2.0                   # capacity over that load (design choice)
+
+[[lock.strip]]
+name = "left"
+switches = ["action", "other", "other"]
 simultaneous = 2
-screws_per_strip = 2
+screws = 2
+
+[[lock.strip]]
+# One lock: the diode D4101 leaves no room for a second at the strip's lower end (case wall-band study); a locating
+# pin in a slot there keeps the strip from turning.
+name = "right"
+switches = ["other"]
+simultaneous = 1
+screws = 1
 
 [[lock_option]]
 key = "psa"

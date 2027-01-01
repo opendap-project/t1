@@ -53,13 +53,13 @@ def stack(c, strategy, button):
             "why": "the switch bottomed at the stop with the set force, the rest of any press in the stop"}
 
 
-def locks(c, load_n):
+def locks(c, strip, load_n):
     out = []
     lk = c["lock"]
     for o in c["lock_option"]:
         if o["key"] == "screw":
             clamp = o["torque_n_m"] * 1000 / (o["nut_factor"] * o["d_mm"])
-            cap = _r(clamp * o["friction"] * o["relaxation"] * lk["screws_per_strip"])
+            cap = _r(clamp * o["friction"] * o["relaxation"] * strip["screws"])
         else:
             cap = o["capacity_n"]
         out.append((o, cap, cap >= lk["margin"] * load_n - 1e-9))
@@ -75,15 +75,17 @@ def evaluate(c=None):
             ok = r["dead"][0] >= -1e-9 and r["closes"] and r["overpress"]
             rows.append((s, b, r, ok))
     best = next(s for s in c["strategy"] if all(ok for s_, _, _, ok in rows if s_ is s))
-    per_switch = max(r["switch_at_stop_n"] for s_, _, r, _ in rows if s_ is best)
-    load_n = _r(c["lock"]["simultaneous"] * per_switch)
+    force = {b: r["switch_at_stop_n"] for s_, b, r, _ in rows if s_ is best}
+    strips = []
+    for q in c["lock"]["strip"]:
+        load_n = _r(sum(sorted((force[k] for k in q["switches"]), reverse=True)[:q["simultaneous"]]))
+        strips.append((q, load_n, locks(c, q, load_n)))
     terms = c["adjust"]["terms_mm"].values()
     worst = _r(sum(terms))
     rss = _r(sum(v * v for v in terms) ** 0.5)
     screw = next(o for o in c["lock_option"] if o["key"] == "screw")
     slot = _r(screw["d_mm"] + 2 * (worst + c["adjust"]["margin_mm"]))
-    return {"rows": rows, "best": best, "load": load_n, "locks": locks(c, load_n),
-            "adjust": (worst, rss, slot)}
+    return {"rows": rows, "best": best, "strips": strips, "adjust": (worst, rss, slot)}
 
 
 def report(r, c=None):
@@ -107,12 +109,20 @@ def report(r, c=None):
                                                                      if o["key"] == "screw"),
                c["adjust"]["margin_mm"]), "",
            "## Holding the set strip", "",
-            "Load: %.1f N along the press axis (%d caps on their stops at once, at the set force). Capacity needed: "
-            "%.1f times that." % (r["load"], c["lock"]["simultaneous"], c["lock"]["margin"]), "",
-            "| Lock | Capacity | Source | Rework | Low scale | High scale | Result |", "|---|---|---|---|---|---|---|"]
-    for o, cap, ok in r["locks"]:
-        out.append("| %s | %.1f N | %s | %s | %s | %s | %s |" % (
-            o["key"], cap, o["capacity_source"], o["rework"], o["dfm_low"], o["dfm_high"], "pass" if ok else "fail"))
+            "Load: the switches of one strip pushing back at the set force while their caps sit on their stops, the "
+            "largest at once. Capacity needed: %.1f times that." % c["lock"]["margin"], ""]
+    for q, load_n, rows_ in r["strips"]:
+        out += ["### The %s strip" % q["name"], "",
+                "Load: %.1f N (%d of its %d switches at once); %d screw%s." % (
+                    load_n, q["simultaneous"], len(q["switches"]), q["screws"], "" if q["screws"] == 1 else "s"),
+                "", "| Lock | Capacity | Source | Rework | Low scale | High scale | Result |",
+                "|---|---|---|---|---|---|---|"]
+        for o, cap, ok in rows_:
+            out.append("| %s | %.1f N | %s | %s | %s | %s | %s |" % (
+                o["key"], cap, o["capacity_source"], o["rework"], o["dfm_low"], o["dfm_high"],
+                "pass" if ok else "fail"))
+        out.append("")
+    out.pop()
     return "\n".join(out) + "\n"
 
 

@@ -21,7 +21,11 @@ The set position falls within +-0.450 mm at worst case (RSS +-0.250): the knob, 
 
 ## Holding the set strip
 
-Load: 8.8 N along the press axis (2 caps on their stops at once, at the set force). Capacity needed: 2.0 times that.
+Load: the switches of one strip pushing back at the set force while their caps sit on their stops, the largest at once. Capacity needed: 2.0 times that.
+
+### The left strip
+
+Load: 7.6 N (2 of its 3 switches at once); 2 screws.
 
 | Lock | Capacity | Source | Rework | Low scale | High scale | Result |
 |---|---|---|---|---|---|---|
@@ -29,3 +33,14 @@ Load: 8.8 N along the press axis (2 caps on their stops at once, at the set forc
 | heat-stake | 0.0 N | the slot runs along the press axis, so the stake holds by the head's clamp friction only, and PC relaxes under a standing clamp (UNVERIFIED); counted as none | cut the head off; it cannot be staked again: a screw then replaces it | a hand staking iron | a staking press | fail |
 | uv-tack | 0.0 N | not read: no adhesive product chosen; counted as none | scrape the tack off; residue on the rib | a syringe and a UV lamp | a dispenser and a UV station | fail |
 | screw | 21.4 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical | unscrew, re-set, screw again into the same boss | a hand screwdriver, the strip held by the setting tool | an automatic screwdriver on the setting fixture | pass |
+
+### The right strip
+
+Load: 3.2 N (1 of its 1 switches at once); 1 screw.
+
+| Lock | Capacity | Source | Rework | Low scale | High scale | Result |
+|---|---|---|---|---|---|---|
+| psa | 0.0 N | not read: no adhesive product chosen, so no cited shear creep figure; counted as none | peel and replace the adhesive; the flex survives if the stiffener takes the peel | by hand | by fixture | fail |
+| heat-stake | 0.0 N | the slot runs along the press axis, so the stake holds by the head's clamp friction only, and PC relaxes under a standing clamp (UNVERIFIED); counted as none | cut the head off; it cannot be staked again: a screw then replaces it | a hand staking iron | a staking press | fail |
+| uv-tack | 0.0 N | not read: no adhesive product chosen; counted as none | scrape the tack off; residue on the rib | a syringe and a UV lamp | a dispenser and a UV station | fail |
+| screw | 10.7 N | clamp F = T / (K d) with K 0.2, friction 0.2 stainless on PC, half the clamp lost to PC's relaxation: every factor UNVERIFIED typical | unscrew, re-set, screw again into the same boss | a hand screwdriver, the strip held by the setting tool | an automatic screwdriver on the setting fixture | pass |

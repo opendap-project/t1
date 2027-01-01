@@ -3,6 +3,10 @@
 # frame's underside; a frame floor covers it under the captive M2 nut. faceplate-flex/pcb/tests/test_anchor_stack.py
 # checks the stack, the flex's parts against the keep-out and the board's parts under it.
 
+# OPEN (ADR 0003 Notes): the display module's back face is the seat, and the envelope has no layer above it for
+# these layers, so they exceed T1-031 by their sum. test_anchor_stack.py's envelope check fails until the joint is
+# decided within the stack.
+status = "provisional: exceeds T1-031"
 seat_z_mm = 6.1
 board_front_z_mm = 4.8
 keep_out_radius_mm = 3.0     # the nut's corners (2.83 mm, DIN 562 s 4.0) and clearance

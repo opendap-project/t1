@@ -67,6 +67,21 @@ class AnchorStackTest(unittest.TestCase):
             for ax, ay in self.anchors["at_mm"]:
                 self.assertGreater(math.hypot(x - ax, y - ay), r, "%s inside the keep-out of (%g, %g)" % (ref, ax, ay))
 
+    @unittest.expectedFailure
+    def test_the_stack_fits_the_envelope(self):
+        """Every layer above the seat lies within the device's thickness stack (T1-031): the seat is the display
+        module's back face, so the envelope leaves no room above it at the anchors. Expected to fail while touch
+        faceplate ADR 0003's anchor joint is open (its Notes): the layers exceed T1-031 by their sum. Remove the
+        decorator when the joint is decided within the stack; an unexpected pass fails the run."""
+        env = tomllib.loads((ROOT / "product" / "records" / "envelope.toml").read_text())
+        z, back = env["body"]["thickness_mm"] / 2, {}
+        for layer in env["layer"]:
+            back[layer["id"]] = round(z - layer["thickness_mm"], 3)
+            z -= layer["thickness_mm"]
+        self.assertEqual(back["display"], self.stack["seat_z_mm"])
+        top = self.stack["seat_z_mm"] + sum(layer["mm"] for layer in self.stack["layer"])
+        self.assertLessEqual(round(top, 3), back["display"])
+
     def test_board_parts_under_the_keep_out_stay_under_the_seat(self):
         facts = json.loads((ROOT / "board" / "export" / "t1-main-board.facts.json").read_text())
         room = self.stack["seat_z_mm"] - self.stack["board_front_z_mm"] - self.stack["board_clearance_mm"]

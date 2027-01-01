@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-31
-- **Notes:** (2026-12-31) Amended the same day, before it landed: the joint first decided, an M2 thread tapped in the frame, strips at about 0.11 N m, below what a repairer's screwdriver applies (T1-055). Items 3 to 5 now put the thread in a captive nut.
+- **Notes:** (2026-12-31) Amended the same day, before it landed: the joint first decided, an M2 thread tapped in the frame, strips at about 0.11 N m, below what a repairer's screwdriver applies (T1-055). Items 3 to 5 now put the thread in a captive nut. (2026-12-31) Correction after it landed: items 3 and 6 put 2.07 mm of frame between the seat and the display's corners. The device's thickness stack (t1 `product/records/envelope.toml`, 25.0 mm, the T1-031 maximum) has no layer for it: the display module's back face is the seat, so the rigid module would rise by the frame's depth and the device would exceed T1-031 by 2.07 mm. The material (items 1 and 2) stands; the anchor joint (items 3 to 7) is open until it is decided within the stack; the flex's tests carry the check as an expected failure until then.
 - **Basis:** t1 [faceplate interface](../../../../product/docs/specs/faceplate-interface.md) (`interfaces/faceplate/interface.toml`, `[mechanical]` anchors: four M2 screws from the back into standoffs from z 4.8 to the seat at z 6.1); the flex-anchors matrix's option C at a standoff OD of 3.8 mm; board [ADR 0018](../../../../board/docs/adr/0018-antennas-and-certification-route.md) (the antenna on the top wall, its top band non-metallic); case [ADR 0004](../../../../case/docs/adr/0004-the-speaker-box-closed-by-its-module-board.md) and [ADR 0005](../../../../case/docs/adr/0005-the-back-cover-snaps-into-recesses-in-the-core-walls.md) (the body's parts in polycarbonate); the t1 product requirement that faceplates are not swapped regularly; T1-055 (repair with common tools); ISO 724, ISO 898-1, ISO 2306, ISO 273, ISO 3506-1 and ISO 3506-2 (the M2 thread, its stress area, its tap drill, its clearance hole, A2-70 screws and thin nuts of class 035); DIN 562 (the thin square nut); the matrix [`hardware/studies/frame-material`](../../hardware/studies/frame-material/results.md).
 
 ## Context
@@ -30,7 +30,7 @@
 
 3. **The anchors thread into captive nuts.** The M2 machine screw passes the standoff and threads into a thin square nut, DIN 562 M2 (s 4.0 mm, m 1.2 mm), stainless A2. The nut sits in a square pocket of the frame above the standoff:
    - the standoff takes a 2.2 mm clearance bore (ISO 273 fine, as the board's hole). Its wall is 0.8 mm, and the clamp's compression in it is about 13 MPa;
-   - the frame reaches 2.07 mm above the seat at each anchor (item 6);
+   - the frame reaches 2.07 mm above the seat at each anchor (item 6): **open, this exceeds T1-031** (see the Notes);
    - the pocket stops the nut turning and holds it when the screw is out; the display closes it.
 4. **Why the nut** (the tool's joint matrix; the clamp 100 N per anchor, so the specified torque 0.040 N m; a repairer's precision screwdriver taken at 0.25 N m on an M2 screw, **UNVERIFIED**):
 
@@ -56,7 +56,7 @@
    | Skin to the display | 0.30 | design choice |
 
    - The nut sits 0.30 mm of frame above the flex.
-   - The frame reaches 2.07 mm above the seat at each anchor.
+   - The frame reaches 2.07 mm above the seat at each anchor. **Open:** no layer of the device's stack holds it, so it exceeds T1-031 by 2.07 mm (see the Notes).
    - Within 3.0 mm of an anchor the flex is bare: no part and no stiffener.
    - The nut's flats lie on the body's x and y axes.
    - Board parts under the keep-out stay at least 0.1 mm under the seat.

@@ -263,7 +263,7 @@
             "status",
             "source"
           ],
-          "description": "The faceplate's anchors: screw centres in the T1 coordinate system, mm, the screw, the side it is driven from, and the faceplate's standoffs (outer diameter, z range in the CASE-012 frame)",
+          "description": "The faceplate's anchors: screw centres in the T1 coordinate system, mm, the screw, the side it is driven from, and the faceplate's standoffs (outer diameter, z range in the CASE-012 frame), and optionally how the screw holds (fastener)",
           "properties": {
             "at_mm": {
               "type": "array",
@@ -308,6 +308,67 @@
             "source": {
               "type": "string",
               "minLength": 1
+            },
+            "fastener": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "joint",
+                "status",
+                "source"
+              ],
+              "description": "How the screw holds at every anchor (optional): the joint, the nut if captive, the faceplate's bore, the screw length and the assembly torque. Units are in the key names.",
+              "properties": {
+                "joint": {
+                  "enum": [
+                    "tapped",
+                    "captive-nut",
+                    "insert",
+                    "self-tapping"
+                  ],
+                  "description": "tapped: a thread in the faceplate's material; captive-nut: a nut held in a pocket of the faceplate; insert: a threaded insert; self-tapping: a thread-forming screw"
+                },
+                "nut": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "the nut (captive-nut) or insert, by standard and size"
+                },
+                "bore_mm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "the faceplate's bore through the standoff (tap drill, clearance or insert bore)"
+                },
+                "screw_length_mm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "the screw's length, [min, max] (equal values: one length)"
+                },
+                "torque_n_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "the assembly torque, N m, [min, max]"
+                },
+                "status": {
+                  "enum": [
+                    "defined",
+                    "provisional"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           }
         },

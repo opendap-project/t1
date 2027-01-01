@@ -63,6 +63,44 @@ class FaceplateData(unittest.TestCase):
         holes = sorted([round(v, 3) for v in h["at"]] for h in facts["holes"] if not h["ref"].startswith("DH"))
         self.assertEqual(sorted(iface["mechanical"]["anchors"]["at_mm"]), holes)
 
+    def _anchor_errors(self, fastener):
+        """Schema errors of the faceplate record with `fastener` added to its anchors (None: left out)."""
+        import copy
+        import json
+        import tomllib
+        import jsonschema
+        schema = json.loads((ROOT / "interfaces/schemas/interface.schema.json").read_text())
+        iface = copy.deepcopy(tomllib.loads((ROOT / "interfaces/faceplate/interface.toml").read_text()))
+        if fastener is not None:
+            iface["mechanical"]["anchors"]["fastener"] = fastener
+        return [e.message for e in jsonschema.Draft202012Validator(schema).iter_errors(iface)]
+
+    def test_anchor_fastener_is_optional_and_typed(self):
+        self.assertEqual(self._anchor_errors(None), [])
+        nut = {"joint": "captive-nut", "nut": "DIN 562 M2", "bore_mm": 2.2, "screw_length_mm": [8.0, 8.0],
+               "torque_n_m": [0.04, 0.057], "status": "provisional", "source": "faceplate-touch ADR 0003"}
+        self.assertEqual(self._anchor_errors(nut), [])
+
+    def test_anchor_fastener_rejects_a_wrong_type_or_unit(self):
+        self.assertTrue(self._anchor_errors({"joint": "glue", "status": "provisional", "source": "s"}))
+        self.assertTrue(self._anchor_errors({"joint": "captive-nut", "bore_mm": "2.2", "status": "provisional",
+                                             "source": "s"}))
+        self.assertTrue(self._anchor_errors({"joint": "captive-nut", "torque_n_m": [0.04, -1.0],
+                                             "status": "provisional", "source": "s"}))
+
+    def test_anchor_fastener_ranges_in_order_and_a_nut_named(self):
+        ok = {"fastener": {"joint": "captive-nut", "nut": "DIN 562 M2", "torque_n_m": [0.04, 0.057]}}
+        self.assertEqual(interfaces.fastener_errors(ok), [])
+        self.assertEqual(interfaces.fastener_errors({}), [])
+        bad = {"fastener": {"joint": "captive-nut", "torque_n_m": [0.06, 0.04], "screw_length_mm": [8.0, 6.0]}}
+        self.assertEqual(len(interfaces.fastener_errors(bad)), 3)
+
+    def test_anchor_fastener_rejects_an_unknown_key(self):
+        self.assertTrue(self._anchor_errors({"joint": "captive-nut", "bore": 2.2, "status": "provisional",
+                                             "source": "s"}))
+        self.assertTrue(self._anchor_errors({"joint": "captive-nut", "torque_nm": [0.04, 0.057],
+                                             "status": "provisional", "source": "s"}))
+
     def test_counts(self):
         """51 contacts: 10 DSI, 21 low-speed, 7 power, 8 ground, 5 reserved (faceplate interface §1, pinout v2 §8.2)."""
         groups = [c["group"] for c in interfaces.load()["contacts"]]

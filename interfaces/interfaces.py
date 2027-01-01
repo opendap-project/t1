@@ -98,6 +98,22 @@ def data_errors(model):
             out.append(f"faceplate-host.toml: ground contact {c['contact']} is not on GND")
         elif c["group"] not in ("Reserved", "Ground") and (not net or net == "GND"):
             out.append(f"faceplate-host.toml: contact {c['contact']} ({c['line']}) has no signal net")
+    out += fastener_errors(iface.get("mechanical", {}).get("anchors", {}))
+    return out
+
+
+def fastener_errors(anchors):
+    """What the schema cannot say about the anchors' fastener: ranges in order, and a nut named for a captive nut or
+    an insert."""
+    f = anchors.get("fastener")
+    if not f:
+        return []
+    out = []
+    for key in ("screw_length_mm", "torque_n_m"):
+        if key in f and f[key][0] > f[key][1]:
+            out.append(f"interface.toml: anchors fastener {key} is [min, max], got {f[key]}")
+    if f.get("joint") in ("captive-nut", "insert") and not f.get("nut"):
+        out.append(f"interface.toml: anchors fastener joint {f['joint']} names its nut (nut)")
     return out
 
 

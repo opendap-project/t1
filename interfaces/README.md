@@ -17,6 +17,10 @@ python3 -m unittest discover -s interfaces/tests
 
 Run from the t1 root with Python 3.11 or later and `jsonschema`. `check` validates the data against the schemas; for the HAT mount it checks every contact once, a board net for every line, as many `VBUS` contacts as power grounds, the contact margins against BRD-049, and every datasheet id in the libs part record of the release the board pins, under its part's maker key. For the faceplate it validates the data (every contact once, ground and reserved contacts consistent, the board map on the same contacts), reports a stale generated table, checks each rail's contacts against the contact map and each number of `power.toml` against its cell, checks the backlight caps against §2.2, §2.3, §6 and FI-E03, and compares the identity-core paragraph of the faceplate interface §1.1 and the touch faceplate flex's pair list (§2.3) and conductor map Line column (§4) with the data.
 
+## Faceplate anchors
+
+`faceplate/interface.toml` `[mechanical] anchors` gives the four screw centres, the screw, its side, and the faceplate's standoffs (outer diameter, z range). An optional `fastener` table says how the screw holds at every anchor: `joint` (`tapped`, `captive-nut`, `insert` or `self-tapping`), `nut` (required for a captive nut or an insert), `bore_mm`, `screw_length_mm` and `torque_n_m` (each `[min, max]`; torque in N m), with `status` and `source`. Units are in the key names; an unknown key is rejected, and `check` refuses a range out of order.
+
 ## License
 
 Data and documentation: **CC BY-SA 4.0** (`CC-BY-SA-4.0`); the schemas: **MPL 2.0** (`MPL-2.0`); the tool and its tests: **GNU GPL v3.0 or later** (`GPL-3.0-or-later`).

@@ -261,14 +261,14 @@ What each prototype flex and its panel are tested with before a faceplate is ass
 
 | ID | Item | Value | Source |
 |---|---|---|---|
-| FFX-34 [Q1] | Bare-flex electrical test | Opens and shorts on every net of every flex, by flying probe at the fab, 100 % (asked in the fab notes); then, at incoming inspection, every flex mated to the K4 fixture boards, formed to its design radius (FFX-30) and checked for continuity and isolation of every net. How the flex is held for the probe and the probe force on unsupported polyimide are the fab's DFM question (**UNVERIFIED**) | Product ADR 0008; board ADR 0027 |
+| FFX-34 [Q1] | Bare-flex electrical test | Opens and shorts on every net of every flex, by flying probe at the fab, 100 % (fab notes Q9); then, at incoming inspection, every flex mated to the K4 fixture boards, formed to its design radius (FFX-30) and checked for continuity and isolation of every net. How the flex is held for the probe and the probe force on unsupported polyimide are the fab's DFM question (**UNVERIFIED**) | Product ADR 0008; board ADR 0027 |
 | FFX-35 [Q1] | Test access | Every net reaches a pad the probe can land on: the FH35C tail contacts, the SMT lands and test pads on stiffened areas only; no test pad inside a bend zone or its margin (FFX-32) | FFX-32, FFX-33 |
 
 Coupons, on the production panel or built from it:
 
 | Member | What | Measured | Proposed pass | Level |
 |---|---|---|---|---|
-| K1 | Fab impedance coupon, `MIPI_100D` (89 / 150 µm on L1 over L2, coverlay on top) | TDR | 100 Ω ± 10 % (FFX-16, interface FI-E11) | Q2 |
+| K1 | Fab impedance coupon, `MIPI_100D` (89 / 150 µm on L1 over L2, coverlay on top), on the fab's array (fab notes Q1) | TDR | 100 Ω ± 10 % (FFX-16, interface FI-E11) | Q2 |
 | K2 | The tail's mating area of one flex per panel | Thickness with the PI stiffener, at three points along the tail | 0.2 ± 0.03 mm (§2.2; catalog p. 5) | Q0 |
 | K3 | One flex folded at the design radius (≥ 1.7 mm, FFX-30) and held as in the faceplate | TDR across the fold on both DSI pairs | Change within the ± 10 % band of K1 | Q1 |
 | K4 | One flex mated to an FH35C-51S on a fixture board, through the catalog's 10 mating cycles | Four-wire resistance of every used contact after mating 1 and 10 | ≤ 100 mΩ per contact (catalog p. 2) | Q1 |

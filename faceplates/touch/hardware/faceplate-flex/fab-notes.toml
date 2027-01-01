@@ -10,8 +10,8 @@ title = "OpenDAP T1 touch faceplate flex"
 
 [[question]]
 id = "Q1"
-text = "Please confirm the 2-layer flex stack-up D4 (stack-up drawing), 0.156 mm nominal on base copper, and run your impedance calculation for the 100 ohm differential pairs on L1 (89 / 150 um drawn) over the L2 ground plane; return the widths and gaps you will etch."
-sources = "spec §3, FFX-11, FFX-12"
+text = "Please confirm the 2-layer flex stack-up D4 (stack-up drawing), 0.156 mm nominal on base copper, and run your impedance calculation for the 100 ohm differential pairs on L1 (89 / 150 um drawn) over the L2 ground plane; return the widths and gaps you will etch. Please add an impedance coupon of that class (89 / 150 um on L1 over the L2 plane, coverlay on top) to your array, TDR-measured, and send the readings."
+sources = "spec §3, FFX-11, FFX-12, FFX-16 (coupon K1)"
 
 [[question]]
 id = "Q2"
@@ -45,8 +45,13 @@ sources = "odw pcb readiness --model-heights, assembly-facts.toml; spec §8"
 
 [[question]]
 id = "Q8"
-text = "How do you deliver this flex for assembly: in your own array with tabs, on a carrier? The outline is not rectangular and carries stiffeners on both faces; please propose the array and where its tabs may break out."
+text = "How do you deliver this flex for assembly: in your own array with tabs, on a carrier? The outline is not rectangular and carries stiffeners on both faces; please propose the array, where its tabs may break out, and its fiducials and tooling holes on the array frame (the flex carries no fiducials of its own)."
 sources = "spec §8, §9"
+
+[[question]]
+id = "Q9"
+text = "Please run a flying-probe net test (opens and shorts, every net, 100 %) on every bare flex before shipping. The probe targets are the FH35C tail contacts and the SMT lands, on stiffened areas. How do you hold the flex for the probe, and what probe force and minimum target do you use on polyimide?"
+sources = "FFX-34, FFX-35, product ADR 0008"
 
 [[note]]
 section = "Board"
@@ -128,5 +133,23 @@ sources = "consign.toml"
 [[note]]
 section = "Assembly"
 text = "Delivered in the fab's array for assembly; its layout and tabs are the fab's."
+sources = "spec §8"
+confirm = "Q8"
+
+[[note]]
+section = "Test"
+text = "Flying-probe net test of every bare flex, opens and shorts on every net, 100 %; targets are the FH35C tail contacts and the SMT lands on stiffened areas."
+sources = "FFX-34, FFX-35"
+confirm = "Q9"
+
+[[note]]
+section = "Test"
+text = "Impedance coupon for the 100 ohm differential class on the array, TDR-measured, readings returned with the order."
+sources = "FFX-16, spec §11 K1"
+confirm = "Q1"
+
+[[note]]
+section = "Assembly"
+text = "Fiducials and tooling holes on the array frame; none on the flex."
 sources = "spec §8"
 confirm = "Q8"

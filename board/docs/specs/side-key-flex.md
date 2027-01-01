@@ -71,7 +71,7 @@ The faceplate flex's stack-up: the prototype fab's standard two-layer FPC, 0.156
 | Strip: under every switch and the locks | Stainless steel 0.3 mm (the fab offers 0.1 to 0.5 mm, libs `pcbway-flex` [P13]), on the strip's back (rib) face; the lock nuts sit on flex pads over it | The strip is clamped to its rib by screws from the back and carries the press: the switches need a rigid, flat base (FFX-27, FFX-36: every courtyard inside one stiffener) |
 | Tail: mating area | PI 50 µm | FFX-25 |
 
-Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28). The flat tail between the steel's edge, at |x| 26.40 (the EVQ-P7's courtyard), and the PI stiffener therefore takes 1.0 + 2.967 (the S-bend developed, §5) + 1.0 = 4.967 mm, which the run from the steel's edge to the mouth gives with the mouth line at |x| ≤ 21.8 (§7).
+Stiffener edges keep ≥ 1.0 mm from the bend (FFX-28). The flat tail between the steel's edge, at |x| 26.40 (the EVQ-P7's courtyard), and the PI stiffener therefore takes 1.0 + 2.967 (the S-bend developed, §5) + 1.0 = 4.967 mm, which the run from the steel's edge to the mouth gives with the mouth line at |x| ≤ 21.8 (§7). On the right strip the tail's band, clear of the back parts (y above 31.9 or below 22.0), overlaps a lock nut's 2.6 mm envelope, so the steel carries the nut and its edge is at |x| 26.20: the mouth there is at |x| ≤ 21.6. Both mouths are set at |x| 21.0 ± 0.5, inside both limits.
 
 ## 5. Bend
 
@@ -102,7 +102,7 @@ From the side-buttons study:
 | Locks (nut centres) | (−27.5, 17.55), (−27.5, 37.97) | (27.5, 20.6), (27.5, 33.6) |
 | Switch body centres | (−28.10, 33.87), (−28.10, 27.75), (−28.10, 21.65), knob toward −x | (28.10, 29.5), knob toward +x |
 | Stiffener face on the rib | z 1.742 | z 1.742 |
-| Connector on the board's back, mouth toward the wall | mouth line at x −21.2 ± 0.5, within the strip's y span | mouth line at x 21.2 ± 0.5, within the strip's y span |
+| Connector on the board's back, mouth toward the wall | mouth line at x −21.0 ± 0.5, within the strip's y span | mouth line at x 21.0 ± 0.5, within the strip's y span |
 
 The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left and right outlines differ in length (24.02 mm and 16.6 mm), so they cannot be swapped. The left switches sit 2.55 mm below the board's first side-button sites, so the upper lock clears the H1 boss and its rib. The case's wall-band study checks both outlines against every body under the board; the core's sheet is notched and one ledge shortened for them.
 
@@ -124,7 +124,7 @@ The strip's outline keeps 0.2 mm from the wall and the pocket's edge. The left a
 
 | # | Owner | Item |
 |---|---|---|
-| K1 | Board (router) | Remove SW6901 to SW6904 and their lands. Place two FH35C-9S-0.3SHW on the back, mouth toward the wall, mouth line at \|x\| 21.2 ± 0.5 within each strip's y span (§4: FFX-28 needs \|x\| ≤ 21.8); the tail's y clear of the back parts over its rise (on the right, U1201, C1206 and D4101 span y 22.1 to 31.7); the switch nets to contacts per §2; the tail's insertion and actuator access clear of back parts, reached on the bench with the board out of the case. After the DDR commit C |
+| K1 | Board (router) | Remove SW6901 to SW6904 and their lands. Place two FH35C-9S-0.3SHW on the back, mouth toward the wall, mouth line at \|x\| 21.0 ± 0.5 within each strip's y span (§4: FFX-28 needs \|x\| ≤ 21.8 on the left, ≤ 21.6 on the right); the tail's y clear of the back parts over its rise (on the right, U1201, C1206 and D4101 span y 22.1 to 31.7); the switch nets to contacts per §2; the tail's insertion and actuator access clear of back parts, reached on the bench with the board out of the case. After the DDR commit C |
 | K2 | Case (core rebuild) | The strips' rib faces at z 1.742, the four lock slots with the rib 1.5 mm deep under each, the caps' openings, counterbores and inward stops (side-buttons study), and the ledges cut against the strips instead of the switch reliefs |
 | K3 | Fab DFM review | As the faceplate flex's F6, for this outline |
 | K4 | Board | The KiCad project of the strips, generated with the faceplate flex's toolchain, once K1 fixes the connector's position |

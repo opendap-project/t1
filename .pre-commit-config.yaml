@@ -376,6 +376,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(studies/layout/ddr-ballmap/|hardware/main-board/t1-main-board\.kicad_pcb$|component\.toml$)
+      - id: board-ddr-route
+        name: board LPDDR4X route study (router, flow model and lever matrix fixtures)
+        entry: sh -c 'cd board/studies/layout/ddr-route && python3 -m unittest discover -s tests -p "test_*.py"'
+        language: system
+        pass_filenames: false
+        files: ^board/studies/layout/ddr-route/
       - id: board-antenna-metal
         name: board antenna-metal study (geometry; the NEC-2 solver tests run under uv run --project)
         entry: python3 -m unittest discover -s board/studies/rf/antenna-metal/tests -p 'test_*.py'

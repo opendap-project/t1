@@ -1,0 +1,87 @@
+# RK3566 LPDDR4X connection rules: what the SoC's DDR interface allows to be swapped between the controller and the
+# memory, with the page and section of each source. Read by the DDR route study as data; a rule with
+# status = "UNVERIFIED" has no primary source that was read.
+#
+# Sources (Rockchip documents):
+#   HDG  Rockchip RK3566 Hardware Design Guide V1.1 (EN), 2022
+#   DS   Rockchip RK3566 Datasheet V1.1, 2021-03-05
+#   TPL  RK3568_Template_LP4XD200P132SD6_43x28_1600MHz_V10_20210201 core-board design notes (zh)
+#   DSL  Rockchip Support List DDR Ver2.65
+# Every rule below is what those documents state; "derived" marks a rule that follows from a stated one.
+
+[sources]
+HDG = "Rockchip RK3566 Hardware Design Guide V1.1 (EN)"
+DS = "Rockchip RK3566 Datasheet V1.1, 2021-03-05"
+TPL = "RK3568 LPDDR4X template LP4XD200P132SD6 V10 (2021-02-01), core-board design notes"
+DSL = "Rockchip Support List DDR Ver2.65"
+
+[interface]
+# DS p. 49-50, pin description table: the LPDDR4 interface has two channels, A and B, each with its own CA
+# (ball names LPDDR4_A<n>_A for channel A, e.g. LPDDR4_A5_A in the ball map; the table lists channel B's as
+# LPDDR4_B[i], i = 0-15), CLKP/CLKN, CKE0/CKE1, CS[0,1]n, ODT[0,1]_CA, 16 DQ (DQ[0..15]), two DQS pairs (DQS0,
+# DQS1) and DM; RESETn is shared.
+channels = ["A", "B"]
+dq_per_channel = 16
+bytes_per_channel = 2
+source = "DS p. 49-50, pin description (LPDDR4 rows)"
+
+[[rule]]
+id = "DDR-SW-01"
+what = "DQ order"
+allowed = false
+statement = "LPDDR4/LPDDR4X: the DQ and CA order cannot be swapped and must be assigned according to the reference schematic."
+source = "HDG p. 22, §2.1.9.2 DDR Topology and Connection Guide"
+covers = ["DQ bits within a byte", "byte lanes within a channel"]
+note = "The same list allows byte-group swaps and DQ swaps within a byte for DDR3/DDR3L and DDR4, and all but byte 0 for LPDDR3; the LPDDR4/LPDDR4X entry grants neither, so both stay fixed."
+
+[[rule]]
+id = "DDR-SW-02"
+what = "CA order"
+allowed = false
+statement = "The CA order cannot be swapped; it follows the reference schematic."
+source = "HDG p. 22, §2.1.9.2"
+covers = ["CA bits", "CK pair", "CKE", "CS", "ODT_CA"]
+note = "CA is named explicitly; CK, CKE, CS and ODT_CA belong to each channel's command/address group in DS p. 49-50 and are kept with it (derived)."
+
+[[rule]]
+id = "DDR-SW-03"
+what = "SoC channel A/B to memory channel A/B"
+allowed = false
+derived = true
+statement = "Crossing SoC channel A to the memory's channel B (and B to A) changes both the DQ and the CA assignment, which DDR-SW-01 and DDR-SW-02 forbid; the connection follows the reference schematic."
+source = "HDG p. 22, §2.1.9.2 (derived); no Rockchip text found that grants a channel swap"
+
+[[rule]]
+id = "DDR-SW-04"
+what = "DQS and DM with their byte"
+allowed = false
+statement = "Each DQS pair and DM stay with the byte they strobe/mask, as in the reference schematic."
+source = "HDG p. 22, §2.1.9.2: LPDDR4/LPDDR4X DQ order fixed; HDG p. 22 states the DQS/DM association explicitly for LPDDR3's fixed byte"
+derived = true
+
+[[rule]]
+id = "DDR-SW-05"
+what = "Follow the reference schematic and template"
+allowed = false
+statement = "The reference to the schematic and template must be strictly consistent, including power decoupling capacitors."
+source = "HDG p. 21, §2.1.9.2"
+
+[[rule]]
+id = "DDR-SW-06"
+what = "Review of a changed DDR layout"
+statement = "Customers are strongly advised not to change the DDR routing and part placement; a customer layout that changes the DDR part must follow the RK hardware layout guide and be sent to Rockchip for review."
+source = "TPL, application notes, item (2) (zh; the notes' first page)"
+note = "Outward action: sending a layout to Rockchip is the maintainer's decision; recorded for the owner ask list, not done."
+
+[loader]
+# No loader or DDR-configuration option for a DQ/CA/channel remap is documented in the sources read; since no swap
+# is allowed, none applies.
+swap_config = "none documented"
+minimum_loader = "rk3566_ddr_xxxMHz_v1.09.bin or later"
+minimum_loader_source = "DSL p. 4, application note [7]"
+boot_frequency_note = "DSL p. 4, application note [6]: the DDR must boot from 400 MHz (XXXX_ddr_400MHz_vX.XX.bin merged into the loader); it applies only to the part rows that cite [6]"
+
+[unverified]
+# What the sources point to but the parts cache does not hold.
+reference_schematic = "UNVERIFIED: the Rockchip RK3566 reference schematic (the LPDDR4X page the rules refer to) is not in the parts cache; the exact ball-to-ball assignment it prescribes was not read."
+rkbin_ddr_remap = "UNVERIFIED: rkbin / DDR loader source for RK3566 not read; whether the loader has an undocumented DQ remap table is unknown."

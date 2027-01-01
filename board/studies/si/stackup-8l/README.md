@@ -64,14 +64,14 @@ From `python3 study.py --solve` (`odw stackup`, tools v0.5.67):
 | Broadside Kb, L3 over L4 | — | — | 12.35 % aligned; 2.80 % at a 3W centre offset |
 | Core-rail plane pair (PCB-S-12, S-20) | L2/L3 at 90 µm | L2/L3 at 90 µm | none |
 | Lamination presses | 2 | 3 | 3 |
-| Channel capacity λ | the reference | **PENDING** | **PENDING** |
+| Channel capacity λ (bar 1.2) | 0.999 | 1.460 | not computed (8-P chosen) |
 | Cost class | base | one class above v3 | one class above v3 |
 
 - **Impedance.** Every class is at its target at nominal. At the fab's corners every class, v3's included, runs past ±10 %: `odw stackup check` reports "pass warning", because the corners stack dielectric ±10 %, Dk ±5 %, width ±10 µm and copper ±15 %. The fab adjusts the widths on its own stack in DFM (the impedance table of the fab notes), as for v3.
 - **Coupling.** At 2W, every stripline of both candidates couples less than v3's L4 does (3.81 %).
 - **8-D's dual stripline.** The pair L3/L4 couples 12.35 % where one trace lies over the other. Routed orthogonally, or offset by 3W between the layers, it falls to 2.80 %, under the single layers' 2W figure. 8-D therefore needs a routing rule that v3 and 8-P do not: L3 and L4 carry DDR signals crossing at right angles, never in parallel over each other.
 - **8-D without a plane pair.** 8-D has no plane for the SoC core and LPDDR4X rails, which then pour on L1 and L8 between the routing. So PCB-S-12 (the plane paired with ground at ≤ 90 µm) and S-20 (one plane layer with the core pours on L1) are not met, and the PDN has to be shown again (`odw stackup pdn`) before 8-D can be chosen. 8-P keeps both.
-- **λ.** The channel capacity for three and four routing layers is not computed yet: the router's flow LP models the core zone's two routing layers. Until it is, the gain is only the layer count, which is not a capacity.
+- **λ.** The [LPDDR4X route study](../../layout/ddr-route/README.md)'s flow LP, with a third routing layer, gives 8-P λ 1.460 against the bar of 1.2, where v3 gave 0.999 (its `results/levers.md`). The bottleneck shrinks from v3's 11 × 11 mm area (x 99.4–110.8, y 80.3–91.6) to a spot of 0.6 × 0.3 mm inside it (x 102.1–102.7, y 82.4–82.7). 8-D was not computed once 8-P was chosen (ADR 0038).
 
 ## What each candidate changes
 
@@ -119,7 +119,7 @@ The track floor (3 mil, PCB-G-02) keeps passing: the narrowest impedance track i
 
 ## Not covered
 
-- **λ for three and four routing layers.** See Results.
+- **λ for four routing layers** (8-D). See Results.
 - **The PDN of 8-D** without a plane pair.
 - **The impedance on the fab's own stack,** in its DFM answer.
 - **Routing.** Neither candidate has been routed.

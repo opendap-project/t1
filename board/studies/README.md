@@ -13,11 +13,12 @@ Each study answers one question about the board and stays runnable for the next 
 | [`thermal/rk809-ep/`](thermal/rk809-ep/README.md) | RK809 exposed pad: the junction temperature at 2 W through the board, and the land's conduction to L5 | Python, `odw sim` |
 | [`layout/bga-escape/`](layout/bga-escape/README.md) | RK3566 BGA escape, decoupling and core planes | KiCad's Python |
 | [`layout/ddr-ballmap/`](layout/ddr-ballmap/README.md) | Does the SoC-to-LPDDR4X connection follow the RK3566 reference (no DQ or CA swap)? | Python |
+| [`layout/ddr-route/`](layout/ddr-route/README.md) | Does the LPDDR4X route from the escape to U2101, and which lever closes it: the flow capacity (λ) per placement, rule and stack-up option, and the router (stage S2) | Python (numpy, scipy), KiCad's Python |
 | [`layout/floorplan/`](layout/floorplan/README.md) | Zones and area budget per zone and side ([floorplan](../docs/specs/floorplan.md)) | `odw pcb floorplan` |
 | [`selection/compaction/`](selection/compaction/README.md) | Smaller parts where the design's stresses allow them | Python |
 | [`selection/speaker/`](selection/speaker/README.md) | Which speaker and connection fit each home the case offers (BOM line 33) | Python |
-| [`si/stackup-8l/`](si/stackup-8l/README.md) | Which 8-layer stack-up would replace stackup v3 if the DDR channel does not route on six layers (PCB-S-22): thickness, widths, coupling, the constraints and fab rows it changes | Python, `odw stackup` |
-| [`si/stackup/`](si/stackup/) | Layer-count inputs: stackup v1 and v2, the zoned exploration and the dual-stripline case; the board's stack-up is `hardware/stackup/stackup-v3.toml` ([stackup](../docs/specs/stackup.md)) | `odw stackup` |
+| [`si/stackup-8l/`](si/stackup-8l/README.md) | The 8-layer candidate stack-ups for PCB-S-22; candidate 8-P became stackup v4 (ADR 0038): thickness, widths, coupling, the constraints and fab rows it changes | Python, `odw stackup` |
+| [`si/stackup/`](si/stackup/) | Layer-count inputs: stackup v1 and v2, the zoned exploration and the dual-stripline case; the board's stack-up is `hardware/stackup/stackup-v4.toml` since ADR 0038, with v3 beside it ([stackup](../docs/specs/stackup.md)) | `odw stackup` |
 | [`rf/antenna-metal/`](rf/antenna-metal/README.md) | How much a small metal part (an anchor screw and its nut) near the antenna detunes it, and from which distance that is negligible ([ADR 0018](../docs/adr/0018-antennas-and-certification-route.md)) | Python, NEC-2 (PyNEC, `uv run`) |
 | [`rf/antenna-placement/`](rf/antenna-placement/README.md) | Where on the top wall the antenna keeps its bandwidth and efficiency next to the board ground, the display frame and the battery, and how far the board's copper must stay from it ([ADR 0018](../docs/adr/0018-antennas-and-certification-route.md)) | Python, NEC-2 (PyNEC, `uv run`) |
 

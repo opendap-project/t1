@@ -1,9 +1,11 @@
 # ADR 0030: Six-layer stackup v3 and its trades
 
-- **Status:** Accepted (2026-10-25).
+- **Status:** Superseded by [ADR 0038](0038-eight-layers-for-the-lpddr4x-channel.md) (2027-01-01).
 - **Date:** 2026-12-31 (decision taken by the maintainers on 2026-10-25)
 - **Basis:** PCB-S-03 (the maintainers' rule: fewer layers is better; the layers that are needed in the end are fine); PCB-S-01 (1.0–1.2 mm); [stackup](../specs/stackup.md) v3 §0, §0.1, §6 and §7; the [BGA escape study](../../studies/layout/bga-escape/README.md); the fab's published stack-up, material and capability data (stackup, Sources).
 - **Amended by:** [ADR 0032](0032-first-laser-level-0125-mm.md) (2026-12-31): every laser via 0.125 mm with a 0.275 mm land, on both laser levels.
+
+ADR 0038 supersedes this decision for the layer count and the stack. Trades 1 to 6 carry over to stackup v4.
 
 ## Context
 

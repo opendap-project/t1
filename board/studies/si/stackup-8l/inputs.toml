@@ -26,7 +26,7 @@ ddr_layers = "L4, L6, L8 (+ L1 low-speed)"
 striplines = 2
 plane_pair = "L2/L3, 90 um (kept)"
 presses = 3
-lambda = "PENDING (router's flow LP with a third routing layer)"
+lambda = "1.460 (LPDDR4X route study, results/levers.md: 3 x W on L4 and L6, the placement as it stands)"
 cost_class = "one class above v3"
 
 [[candidate]]
@@ -36,5 +36,5 @@ ddr_layers = "L3, L4, L6, L8 (+ L1 low-speed)"
 striplines = 3
 plane_pair = "none: core rails pour on L1 and L8 (PCB-S-12 and S-20 not met)"
 presses = 3
-lambda = "PENDING (router's flow LP with a third and fourth routing layer)"
+lambda = "not computed: 8-P was chosen (ADR 0038)"
 cost_class = "one class above v3"

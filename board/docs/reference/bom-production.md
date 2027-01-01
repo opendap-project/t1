@@ -203,7 +203,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | LP5521YQX | LP5521YQX/NOPB | Texas Instruments | `texas-instruments:Texas_NJA0024A_WQFN-24-1EP_4x5mm_P0.5mm_EP2.4x3.4mm_ThermalVias` | 105 | `blk.status-led` | yes | U6601 |
 | 1 | TCA6416ARTWR | TCA6416ARTWR | Texas Instruments | `texas-instruments:Texas_RTW0024B_WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm_ThermalVias` | 93 | `blk.gpio-expander` | yes | U6701 |
 | 1 | DRV2605LDGSR | DRV2605LDGSR | Texas Instruments | `texas-instruments:Texas_DGS0010A_VSSOP-10_3x3mm_P0.5mm` | 123 | `blk.haptics` | yes | U6801 |
-| 1 | TLV7041 | TLV7041DBVR | Texas Instruments | `T1_Main_Board:SOT-23-5` | 149 | `blk.thermal-backstop` | yes | U7001 |
+| 1 | TLV7041 | TLV7041DBVR | Texas Instruments | `texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm` | 149 | `blk.thermal-backstop` | yes | U7001 |
 | 1 | 32.768 kHz | SC-32S 32.768kHz 20ppm 7pF | Seiko Instruments | `T1_Main_Board:Crystal_SMD_3215-2Pin_3.2x1.5mm` | 16 | `blk.pmic` | yes | Y1101 |
 | 1 | 24 MHz | NX3225GA-24MHZ-STD-CRG-2 | NDK | `ndk:Crystal_SMD_NDK_NX3225GA-4Pin_3.2x2.5mm` | 15 | `blk.soc` | yes | Y1301 |
 | 1 | 45.1584 MHz | NSC5083D-45.158M | NDK | `ndk:Oscillator_SMD_NDK_NZ2520SDA-4Pin_2.5x2.0mm` | 20 | `blk.mclk` | yes | Y2401 |

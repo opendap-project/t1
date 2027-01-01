@@ -13,5 +13,5 @@
 # (studies/thermal/device) needs tools' sim/thermal.py: v0.5.64 or later.
 
 [consumes]
-libs = "v0.3.38"
+libs = "v0.3.40"
 tools = "v0.5.64"

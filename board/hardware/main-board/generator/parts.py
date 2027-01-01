@@ -325,7 +325,7 @@ PARTS = {
                    Description="NTC thermistor, 10 kOhm 1 %, B 3380 K, 0402", Manufacturer="Murata",
                    MPN="NCP15XH103F03RC", spec="", src="Board-side battery NTC to the gauge TS1 (BOM v1 line 48)"),
     # hardware thermal backstop (blk.thermal-backstop, board ADR 0037; values from studies/thermal/backstop)
-    "U_TLV7041": dict(kind="U", value="TLV7041", Footprint="Package_TO_SOT_SMD:SOT-23-5",
+    "U_TLV7041": dict(kind="U", value="TLV7041", Footprint="texas-instruments:Texas_DBV0005A_SOT-23-5_1.6x2.9mm_P0.95mm",
                       Datasheet="https://www.ti.com/lit/ds/symlink/tlv7041.pdf",
                       Description="Comparator, open-drain, 335 nA, fault-tolerant inputs, SOT-23-5",
                       Manufacturer="Texas Instruments", MPN="TLV7041DBVR", spec="",

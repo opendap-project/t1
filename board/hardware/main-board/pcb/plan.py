@@ -248,8 +248,8 @@ PART_TARGET = {
     "C2818": ((27.95, -33.6), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
     # the thermal backstop (board ADR 0037): the comparator cluster below the LPDDR4X's shield frame, between the
     # SoC and the charger, its NTC beside it at 5 mm or more from every hot part; the FETs follow their enables
-    "U7001": ((27.4, -5.5), "B", "backstop comparator below the SoC shield frame, in the side band: its 1.55 mm model "
-              "is over the pocket's 1.5 mm (ADR 0037)"),
+    "U7001": ((24.0, -5.5), "B", "backstop comparator below the SoC shield frame, on TI's DBV0005A land (1.45 mm, "
+              "within the pocket's 1.5 mm) (ADR 0037)"),
     "RT7001": ((23.0, -6.0), "B", "backstop NTC between the SoC and the charger, 5 mm or more from hot parts (ADR 0037)"),
     **{_r: ((25.5, -5.0), "B", "backstop divider, reference and pull-up, by the comparator (ADR 0037)")
        for _r in ("R7001", "R7002", "R7003", "R7004", "R7005", "R7006")},

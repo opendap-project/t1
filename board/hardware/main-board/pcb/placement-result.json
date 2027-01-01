@@ -1507,7 +1507,7 @@
     "decoupling",
     "U7001",
     "U7001.5",
-    3.41
+    3.49
    ],
    "C901": [
     "input",
@@ -1623,18 +1623,15 @@
   "by_type": {
    "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
    "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3,
-   "warning | silk_edge_clearance | T1 PCB-D-05 [Q2]: Silkscreen to board edge": 1,
-   "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 3,
-   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 1,
+   "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 2,
    "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to vias": 9,
-   "warning | silk_overlap | T1 PCB-D-05 [Q2]: Silkscreen to board edge": 1,
    "warning | track_dangling | ": 199,
    "warning | via_dangling | ": 3
   },
   "errors": 0,
   "schematic_parity": 0,
   "unconnected": 499,
-  "warnings": 223
+  "warnings": 219
  },
  "failed": {},
  "floorplan_budget_real_courtyards": {
@@ -1657,16 +1654,16 @@
    "back_area_mm2": 2640.3,
    "back_use_pct": 100.0,
    "band_area_mm2": 497.2,
-   "band_use_pct": 135.6,
+   "band_use_pct": 130.6,
    "courtyard_mm2": {
-    "B": 512.8,
+    "B": 529.1,
     "E": 0.0,
     "F": 1568.1,
-    "T": 396.7
+    "T": 382.1
    },
    "front_area_mm2": 2640.3,
-   "front_use_pct": 59.5,
-   "need_mm2": 4211.9
+   "front_use_pct": 59.6,
+   "need_mm2": 4214.8
   },
   "FACEPLATE": {
    "back_area_mm2": 0,
@@ -1904,8 +1901,8 @@
   "POWER": {
    "B": {
     "area_mm2": 1311.1,
-    "courtyard_mm2": 758.2,
-    "use_pct": 57.8
+    "courtyard_mm2": 759.9,
+    "use_pct": 58.0
    },
    "F": {
     "area_mm2": 1087.0,
@@ -1914,8 +1911,8 @@
    },
    "band": {
     "area_mm2": 531.3,
-    "courtyard_mm2": 255.6,
-    "use_pct": 48.1
+    "courtyard_mm2": 252.2,
+    "use_pct": 47.5
    }
   },
   "RADIO": {
@@ -1938,11 +1935,24 @@
  },
  "placeholders": [],
  "placement_mode": {
-  "changed": [],
-  "kept": 913,
+  "changed": [
+   "U7001"
+  ],
+  "kept": 903,
   "mode": "incremental",
   "new": [],
-  "placed_again": {},
+  "placed_again": {
+   "C7001": "named to move",
+   "Q7005": "named to move",
+   "R7001": "named to move",
+   "R7002": "named to move",
+   "R7003": "named to move",
+   "R7004": "named to move",
+   "R7005": "named to move",
+   "R7006": "named to move",
+   "RT7001": "named to move",
+   "U7001": "named to move"
+  },
   "removed": []
  },
  "placement_variant": {
@@ -4483,9 +4493,9 @@
    "CORE"
   ],
   "C7001": [
-   26.6,
-   -1.75,
-   0,
+   28.3,
+   -2.8,
+   90,
    "B",
    "POWER"
   ],
@@ -5071,7 +5081,7 @@
    "POWER"
   ],
   "Q7005": [
-   24.55,
+   26.85,
    -5.0,
    90,
    "B",
@@ -7122,43 +7132,43 @@
    "CORE"
   ],
   "R7001": [
-   24.9,
+   26.5,
    -6.6,
    0,
    "B",
    "POWER"
   ],
   "R7002": [
-   25.6,
-   -2.85,
+   26.75,
+   -3.25,
    0,
    "B",
    "POWER"
   ],
   "R7003": [
-   22.9,
-   -5.0,
+   25.2,
+   -2.35,
    90,
    "B",
    "POWER"
   ],
   "R7004": [
-   24.65,
+   26.75,
    -7.55,
    0,
    "B",
    "POWER"
   ],
   "R7005": [
-   23.4,
-   -6.6,
-   0,
+   28.35,
+   -5.0,
+   90,
    "B",
    "POWER"
   ],
   "R7006": [
-   27.35,
-   -3.0,
+   26.5,
+   -2.3,
    0,
    "B",
    "POWER"
@@ -7283,9 +7293,9 @@
    "POWER"
   ],
   "RT7001": [
-   22.65,
-   -7.55,
-   0,
+   21.7,
+   -4.55,
+   90,
    "B",
    "POWER"
   ],
@@ -8326,7 +8336,7 @@
    "CORE"
   ],
   "U7001": [
-   27.4,
+   24.0,
    -5.5,
    90,
    "B",
@@ -9878,7 +9888,7 @@
   "U6601": "42c3863b5de0b2c4",
   "U6701": "8ec2cfc5520e4d18",
   "U6801": "4466cad002f719be",
-  "U7001": "bf8fd345a3f4887d",
+  "U7001": "37c7ead1a644022e",
   "U801": "308b680a33ad5b72",
   "U901": "172a0a926f2277eb",
   "Y1101": "f2c443b85e71dd5d",

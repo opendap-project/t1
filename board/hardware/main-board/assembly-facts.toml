@@ -1,0 +1,19 @@
+# The main board's assembly facts (opendap.assembly-facts/v1, tools electronics/docs/specs/assembly-readiness.md §6):
+# what the parts' own documents state for the prototype assembly checks of odw pcb readiness --house --facts. Each
+# field a document was read for and does not give is listed in `unverified`, with the documents read in `source`.
+# The front is reflowed first and hangs in the back's pass (--hanging-side F): the second-side mass check needs each
+# front part's mass.
+
+schema = "opendap.assembly-facts/v1"
+
+[[part]]
+mpns = ["RP2354A"]
+source = "RP2350 Datasheet, build 19/11/2026 (f6dffdf503a8), chapter 14 Package information (pp. 1324-1330), and RP2350 Product Brief, August 2024: read in full, no mass given"
+unverified = ["mass_g"]
+note = "U3501, QFN-60 7 x 7 mm on the front; the mass needs the maker's material declaration"
+
+[[part]]
+mpns = ["SLB9673XU20FW2625XTMA1"]
+source = "OPTIGA TPM SLB 9673 TPM2.0 Data Sheet, Revision 1.3, 2023-05-02, section 6 Package dimensions (UQFN), p. 16: read in full, no mass given; the maker's PG-UQFN-32-1 package page not read (no automated access)"
+unverified = ["mass_g"]
+note = "U5701, PG-UQFN-32-1 5 x 5 mm on the front; the mass needs the maker's package data or material declaration"

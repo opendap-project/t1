@@ -98,7 +98,7 @@ A rigid pack rests on the stops alone. A pack that bends spans 50.30 mm between 
 |---|---|---|---|---|
 | ADR 0006 ratio | 6 | 30 | 1248132 | 249626 |
 
-Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (ETSI EN 300 019-2-7 class 7M3 shock) times 1.5. Per newton of net push the pack needs 41604 N mm2 (off the sheet) or 8321 (the sheet off the back parts). The patch's total adds the six contacts' force (1.5 N each here, UNVERIFIED) and stays within the hooks' 273 N. The equivalent plate is aluminium (70 GPa), 50 mm wide:
+Seating (case ADR 0010): the least net push is the pack's mass times 1000 m/s2 (ETSI EN 300 019-2-7 class 7M3 shock, T1-093) times 1.5. Per newton of net push the pack needs 41604 N mm2 (off the sheet) or 8321 (the sheet off the back parts). The patch's total adds the six contacts' force (1.5 N each here, UNVERIFIED) and stays within the hooks' 273 N. The equivalent plate is aluminium (70 GPa), 50 mm wide:
 
 | Pack mass (g, UNVERIFIED) | Net push (N) | Stiffness: off the sheet | Equivalent plate (mm) | Stiffness: the sheet off the back parts | Equivalent plate (mm) | Patch total (N) |
 |---|---|---|---|---|---|---|

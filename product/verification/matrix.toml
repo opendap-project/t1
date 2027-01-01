@@ -881,3 +881,13 @@ expected = "Every T1 design (boards, flexes, case, faceplates) shall be fabricab
 status = "open"
 levels = []
 verifies = ["T1-092"]
+
+[[case]]
+id = "t1-093"
+area = "product"
+case = "Design: case/docs/adr/0010-the-preload-patches-sit-over-the-stops-and-seat-the-pack-against-shock.md (ADR), case/studies/floor-retention (the seating push per pack mass, the patches over the stops). Test on the prototype: 7M3 shocks, the battery contacts' continuity and the device's function logged through each pulse."
+conditions = ["analysis", "test"]
+expected = "The T1 shall keep functioning during mechanical shock in use to ETSI EN 300 019-2-7 class 7M3 (portable equipment): half-sine shocks of 1 000 m/s² for 6 ms, three in each of the six directions, performance criterion A (the equipment functions during the test)."
+status = "planned"
+levels = ["D"]
+verifies = ["T1-093"]

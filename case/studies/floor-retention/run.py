@@ -266,7 +266,7 @@ def report(r):
     def plate(ei):
         return (12 * ei / (e * w)) ** (1 / 3)
     out += ["", "Seating (case ADR 0010): the least net push is the pack's mass times %g m/s2 (ETSI EN 300 019-2-7 "
-            "class 7M3 shock) times %g. Per newton of net push the pack needs %.0f N mm2 (off the sheet) or %.0f "
+            "class 7M3 shock, T1-093) times %g. Per newton of net push the pack needs %.0f N mm2 (off the sheet) or %.0f "
             "(the sheet off the back parts). The patch's total adds the six contacts' force (%.1f N each here, "
             "UNVERIFIED) and stays within the hooks' %g N. The equivalent plate is aluminium (%g GPa), %g mm wide:" % (
                 q["acceleration_m_s2"], q["margin"], s["per_net"][0], s["per_net"][1], q["contact_force_n"],

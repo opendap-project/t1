@@ -133,7 +133,7 @@ grow_mm = [2.0, 4.0, 6.0]
 # times the design acceleration, with margin (case ADR 0010). The contacts' own force adds to the patch's total, not
 # to the net that bends the pack.
 acceleration_m_s2 = 1000
-acceleration_source = "ETSI EN 300 019-2-7 V3.1.1 (2024-09) Table 6, class 7M3 (portable), shocks: half sine, 1 000 m/s2, 6 ms, 3 per direction in 6 directions, performance criterion A (functions during the test); no T1 or board requirement sets a shock level"
+acceleration_source = "ETSI EN 300 019-2-7 V3.1.1 (2024-09) Table 6, class 7M3 (portable), shocks: half sine, 1 000 m/s2, 6 ms, 3 per direction in 6 directions, performance criterion A (functions during the test): T1-093"
 margin = 1.5
 margin_source = "design choice (BRD-049: margin below every rating)"
 pack_mass_g = [40, 60, 80, 100]

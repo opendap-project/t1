@@ -12,8 +12,8 @@ One case per must requirement: the evaluation rows that verify it on hardware (p
 
 | Area | verified | planned | designed | open | Cases |
 |---|---|---|---|---|---|
-| product |  | 26 | 36 | 20 | 82 |
-| **All** | **0** | **26** | **36** | **20** | **82** |
+| product |  | 27 | 36 | 20 | 83 |
+| **All** | **0** | **27** | **36** | **20** | **83** |
 
 ### By level
 
@@ -118,3 +118,4 @@ Of the 0 cases verified:
 | t1-090 |  | — | Nothing covers it yet. | The display of each faceplate shall use the best display technology available that meets the established product requirements (dimensions, T1-030 to T1-033; fluidity, T1-056; power and autonomy, T1-039) without a material change to the product cost. | — | — | open | — |
 | t1-091 |  | simulation, test | Evaluation rows: V5-13, V5-15 (I5), V5-14 for the hazard analysis (T1-086); thresholds from the device thermal model (board/studies/thermal/device, check device-ts1-budget). | The T1 shall govern its sustained dissipation so its accessible surfaces stay within the IEC 62368-1 TS1 limits (T1-083): charging current first, then the HAT power budget, the headphone stage's output limit last; thresholds and order as data; an active limit, its value and its reason visible. Level Q2. | — | — | planned | I5 |
 | t1-092 |  | analysis | Each board, flex, case part and faceplate passes its prototype fab gate before its first order: the fab package checked against the published standard capability of the prototype fab and assembly service it targets, or that service's DFM review, with no step outside it; provisional values named. | Every T1 design (boards, flexes, case, faceplates) shall be fabricable and assemblable through standard prototype PCB, assembly and case suppliers' services, with no step those services cannot do. Manufacturability in production is weighed on top of this and never replaces it. | — | — | open | — |
+| t1-093 |  | analysis, test | Design: case/docs/adr/0010-the-preload-patches-sit-over-the-stops-and-seat-the-pack-against-shock.md (ADR), case/studies/floor-retention (the seating push per pack mass, the patches over the stops). Test on the prototype: 7M3 shocks, the battery contacts' continuity and the device's function logged through each pulse. | The T1 shall keep functioning during mechanical shock in use to ETSI EN 300 019-2-7 class 7M3 (portable equipment): half-sine shocks of 1 000 m/s² for 6 ms, three in each of the six directions, performance criterion A (the equipment functions during the test). | — | — | planned | D |

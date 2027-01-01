@@ -1,0 +1,66 @@
+# Where the board's second datum (the slot DH2, board ADR 0036) goes, so the side buttons' knobs (the EVQ-P7's, case
+# buttons ADR) see the least in-plane error, without trading away the other points the datum serves. run.py uses the
+# case core's datum model (case/core/cad/datums.py: the worst-case locator errors, the rotation they allow, the site
+# rules of the pins' pillars and holes) and searches DH2's site with DH1 kept. Frame CASE-012, mm.
+
+[search]
+step_mm = 0.5
+keep_dh1 = true
+
+# The knobs' contact points: the EVQ-P7 knob faces at the board edge, at today's y of the four switches (router's
+# delta: body centre x +-28.10, knob face flush with the outline at +-29.55).
+[[point]]
+name = "SW6901 knob (Main)"
+at = [29.55, 29.5]
+kind = "knob"
+[[point]]
+name = "SW6902 knob (Vol+)"
+at = [-29.55, 30.3]
+kind = "knob"
+[[point]]
+name = "SW6903 knob (Vol-)"
+at = [-29.55, 24.2]
+kind = "knob"
+[[point]]
+name = "SW6904 knob (Action)"
+at = [-29.55, 36.42]
+kind = "knob"
+
+# The other points: the speaker pads (ADR 0035/0036's objective, budget 0.40), the faceplate connector, the four
+# anchors (the M2 screws through the case's bores and the board's holes) and the board's corners (edge contact).
+[[point]]
+name = "TP5501"
+ref = "TP5501"
+kind = "pads"
+[[point]]
+name = "TP5502"
+ref = "TP5502"
+kind = "pads"
+[[point]]
+name = "J5301 (FH35C, the faceplate's connector)"
+ref = "J5301"
+kind = "connector"
+[[point]]
+name = "H1"
+hole = "H1"
+kind = "anchor"
+[[point]]
+name = "H2"
+hole = "H2"
+kind = "anchor"
+[[point]]
+name = "H3"
+hole = "H3"
+kind = "anchor"
+[[point]]
+name = "H4"
+hole = "H4"
+kind = "anchor"
+
+[limits]
+pads_mm = 0.40                 # ADR 0036: the pads' half-width 0.6 less the box in the core and the pin in the box
+edge_gap_mm = 0.5              # the outline (+-29.55) to the side walls' inner faces (+-30.05): past it, edge contact
+# The anchors: an M2 (ISO 965-2 major 1.886 to 1.981) floats in the board's 2.2 +-0.05 hole and the case's 2.2 +-0.05
+# bore; the two radial clearances at their tightest add to what the board may be off at a screw.
+anchor_float_mm = 0.169
+anchor_float_source = "(2.2 - 0.05 - 1.981) / 2 twice: core.toml [bosses] bore_mm and [board_datum] screw_major_mm, board_hole_tol_mm"

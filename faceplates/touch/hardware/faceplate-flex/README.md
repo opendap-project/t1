@@ -21,5 +21,6 @@ tools, libs and KiCad are the releases [`../../component.toml`](../../component.
 | `stackup.toml` | The stack-up (`odw stackup`): spec §3 and the `MIPI_100D` class |
 | `faceplate-flex.dru.toml`, `faceplate-flex.kicad_dru` | The rule sources (pcbway-flex v2, opendap-craft, [`../rules/faceplate-flex.kicad_dru`](../rules/faceplate-flex.kicad_dru)) and the composed rules |
 | `faceplate-flex.craft.toml` | The craft check configuration: `process = "flex"`, thickness and the fab's coverlay figures |
+| `assembly-facts.toml` | The parts' assembly facts for odw pcb readiness (the microphone, which hangs in the second reflow pass). By hand |
 | `consign.toml` | The lines the flex consigns to the assembler (the two FH12), read by `pcb/fab.py --boards N` with the pinned libs' assembly house file. By hand |
 | `fab-notes.toml` | The fab notes and the questions for the fab; `pcb/build.py` also writes them on the board's `User.Comments` layer |

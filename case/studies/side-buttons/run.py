@@ -69,7 +69,8 @@ def locks(c, strip, load_n):
 def threads(c):
     """Each thread option: engagement, access with the board in, buildable at the flex fab: (option, ok)."""
     th = c["thread"]
-    return [(o, o["access"] and o["buildable"] and o["engagement_mm"] >= th["engagement_min_mm"] - 1e-9)
+    return [(o, o["access"] and o["buildable"] and o.get("fits", True) and
+             o["engagement_mm"] >= th["engagement_min_mm"] - 1e-9)
             for o in c["thread_option"]]
 
 
@@ -135,11 +136,13 @@ def report(r, c=None):
             "The least engagement is %.1f mm (%.1f threads of M1.6). Passing options in order of preference, by DFM at "
             "both scales: the first is chosen, the next are its alternates." % (
                 c["thread"]["engagement_min_mm"], c["thread"]["engagement_min_mm"] / c["thread"]["pitch_mm"]), "",
-            "| Option | Engagement | Reached with the board in | Buildable | Why | Low scale | High scale | Open | Result |",
-            "|---|---|---|---|---|---|---|---|---|"]
+            "| Option | Engagement | Reached with the board in | Buildable | Fits the strip | Why | Low scale | High scale "
+            "| Open | Result |",
+            "|---|---|---|---|---|---|---|---|---|---|"]
     for o, ok in r["threads"]:
-        out.append("| %s | %.1f mm | %s | %s | %s | %s | %s | %s | %s |" % (
-            o["key"], o["engagement_mm"], "yes" if o["access"] else "no", "yes" if o["buildable"] else "no", o["why"],
+        out.append("| %s | %.1f mm | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            o["key"], o["engagement_mm"], "yes" if o["access"] else "no", "yes" if o["buildable"] else "no",
+            "yes" if o.get("fits", True) else "no", o["why"],
             o["dfm_low"], o["dfm_high"], o["open"] or "—", "pass" if ok else "fail"))
     out += ["", "**Chosen: %s**; alternates: %s." % (th[0]["key"], ", ".join(o["key"] for o in th[1:]))]
     return "\n".join(out) + "\n"

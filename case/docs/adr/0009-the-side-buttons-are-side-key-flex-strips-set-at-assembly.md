@@ -3,7 +3,7 @@
 - **Status:** Accepted (2027-01-01).
 - **Amends:** [case ADR 0008](0008-the-pocket-floor-rests-on-ledges-in-front-and-the-pack-bottoms-on-rigid-stops.md) item 1 (the ledges' 1.0 mm margin at each button opening).
 - **Date:** 2027-01-01
-- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the [side-key-link study](../../studies/side-key-link/README.md) (the connection options and reaching the locks with the board in); the board's [side-key flex spec](../../../side-keys/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Omron A162-E1-03 (B3U).
+- **Basis:** the [side-buttons study](../../studies/side-buttons/README.md) (setting strategies, the press stack, the locks, the slots); the [board datum study](../../studies/board-datum/README.md) (the knobs' in-plane error on the board); the [side-key-link study](../../studies/side-key-link/README.md) (the connection options and reaching the locks with the board in); the [side-key-nut study](../../studies/side-key-nut/README.md) (the strips' nut); the board's [side-key flex spec](../../../side-keys/docs/specs/side-key-flex.md); T1-022 (the Action button's deeper travel and clearer click), T1-010 (available parts), T1-055 (repair with common tools); Panasonic ANCTB21E 202507 (EVQ-P7); Würth Elektronik WA-SMSI 9774010633R datasheet; Omron A162-E1-03 (B3U).
 
 ## Context
 
@@ -50,7 +50,15 @@
    - The locks sit at x ±27.5, inboard of the band's centre, so the driver's column from the back clears the back cover's seats at the wall. The rib is 1.5 mm deep under each lock, so the screw's tip stays under the board at the longest length tolerance (z 3.482 against 3.748), with 0.80 mm of thread in the nut at the shortest.
    - The left pair's clamp holds 31.2 N along the axis against 7.6 N (Action and a volume key on their stops at once); the right pair holds 31.2 N against 3.2 N.
    - The screw is the speaker box's M1.6 with its **PH0** drive, the bit that already opens the device (touch faceplate ADR 0003 item 5): no second bit.
-   - **The nut:** an SMT threaded nut, at most 1.0 mm high, reflowed on a flex pad over the stiffener in the switches' pass. The screw's tension presses it onto the flex and the steel, so the solder only holds it in place. A catalogue M1.6 part is **UNVERIFIED**: none has been read, and the sourcing check confirms it. The alternates are a tapped plate bonded on, then an SMT stud with a nut from the back. A tapped stiffener (1.4 threads at the fab's 0.5 mm), an extruded collar, a clinch or weld nut and an insert in the rib are rejected (side-buttons study).
+   - **The nut:** a tapped brass plate made to a drawing ([`case/strip-nut`](../../strip-nut/README.md)): 2.6 mm square, 1.0 mm thick, M1.6 × 0.35 6H through, tin over nickel. It is reflowed on the strip's 2.6 mm lock land in the switches' pass. The screw's tension presses it onto the flex and the steel, so the solder only holds it in place. The [side-key-nut study](../../studies/side-key-nut/README.md) tried three options, in this order, and kept the first that passes:
+
+     | Option | Result | Why |
+     |---|---|---|
+     | The nearest catalogue SMT nut, Würth Elektronik WA-SMSI 9774010633R (3.3 mm body, 4.0 mm land, 2.1 mm hole), the strip widened at each lock | fail | Every lock lies beside the battery pocket, where the stiffener passes 0.044 mm over the pack's face. The band there is 4.0 mm wide; the land needs 4.6. |
+     | The same nut within the strip: the lock centred, the land cut to the strip's copper, the locks moved clear of the switches' lands | fail | The 4.0 mm land pushes each end lock 0.7 mm out. The upper left then meets the H1 boss; the upper right meets the pack's stop and a back-cover seat in the driver's column; the lower right meets D4101. |
+     | A tapped plate made to a drawing, on the present land | pass | The present envelope and land: the strips, ribs and core do not change. |
+
+     The plate's alternates are the same plate in stainless, bonded on before the switches, then an SMT stud with a nut from the back. A tapped stiffener (1.4 threads at the fab's 0.5 mm), an extruded collar, a clinch or weld nut and an insert in the rib are rejected (side-buttons study).
    - A thread-forming screw into a core boss from the strip's side holds as much, but its head sits under the board and cannot be reached once the board is in.
    - The strip's pressure-sensitive adhesive holds it only until the screws go in. A heat stake or a UV tack carries no cited capacity along a slot.
    - **Rework:** loosen from the back, re-set, tighten. The flex is never peeled.
@@ -72,11 +80,11 @@
   - the sheet notched at both strips and the right wall's upper ledge starting at y 34.10 (case wall-band study);
   - the caps' openings, counterbores and inward stops;
   - the ledges in front of the pocket floor cut against the strips and the caps' flanges instead of the switch reliefs (ADR 0008's 1.0 mm margin is replaced by the real envelope).
-- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips with their four M1.6 nuts, two FH35C-9S, four M1.6 × 3 PH0 screws, and the setting tool in the assembly sequence.
+- **Parts export and mechanical BOM:** the four caps (two free travels), the two strips with their four strip nuts (case/strip-nut, a made part with its drawing), two FH35C-9S, four M1.6 × 3 PH0 screws, and the setting tool in the assembly sequence.
 - **UNVERIFIED:**
   - where the EVQ-P7 closes within its travel;
   - the screws' clamp factors and PC's relaxation under the clamp;
-  - the M1.6 nut on the strip;
+  - the strip nut's plating thicknesses (not chosen);
   - the caps' and the core's drawing tolerances;
   - the switches' placement on the strip;
   - whether one set is enough for the left strip's three switches.

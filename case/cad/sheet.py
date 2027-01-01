@@ -281,6 +281,8 @@ def view(r, axes, ox, oy, s, window, title, context=(), tags=None, placed=None, 
     if datums:
         for d in r["spec"]["datum"]:
             mark = d.get("mark", {}).get(axes)       # where the box goes in this view, model mm; else by the feature
+            if mark == []:                            # an empty mark: not shown in this view
+                continue
             if mark is None:
                 if axes != "xy":                      # a side view shows only the datums marked for it
                     continue

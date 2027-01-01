@@ -55,6 +55,20 @@ source = "case ADR 0007 items 1 and 3; its material values UNVERIFIED until the 
 facts = [{ value = "aluminium 5052-H32", from = "case/pocket-floor/floor.toml#sheet.material" },
          { value = 0.3, from = "case/pocket-floor/floor.toml#sheet.thickness_mm" }]
 
+[[part]]
+id = "strip-nut"
+name = "Side-key strip nut"
+qty = 4
+kind = "fabricated"
+file = "t1-strip-nut.step"
+spec = "brass plate 2.6 mm square, 1.0 mm thick, tapped M1.6 x 0.35 6H through, tin over nickel; reflowed on the strips' lock lands with the switches, two on each strip"
+status = "provisional"
+source = "case ADR 0009 item 6; case/studies/side-key-nut; its plating thicknesses and brass grade UNVERIFIED (not chosen)"
+facts = [{ value = "brass, a free-machining grade, RoHS-compliant (grade not chosen)", from = "case/strip-nut/nut.toml#plate.material" },
+         { value = "M1.6 x 0.35 - 6H, through", from = "case/strip-nut/nut.toml#thread.spec" },
+         { value = 2, from = "case/studies/side-buttons/inputs.toml#lock.strip.0.screws" },
+         { value = 2, from = "case/studies/side-buttons/inputs.toml#lock.strip.1.screws" }]
+
 # ---- Bought parts and materials ----
 
 [[part]]
@@ -203,7 +217,7 @@ id = "side-key-lock-screw"
 name = "Side-key strip lock screw"
 qty = 4
 kind = "bought"
-spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip's nut: two on each strip, one past each end switch"
+spec = "ISO 7045 M1.6 x 3, cross recess H (PH0), A2-70, from the back through the rib's slot into the strip nut: two on each strip, one past each end switch"
 status = "provisional"
 source = "case ADR 0009 item 6; case/studies/side-buttons, side-key-link"
 facts = [{ value = "An ISO 7045 M1.6 x 3 PH0 screw driven from the back through the rib's slot into an M1.6 nut on the strip, clamping the rib between its head and the stiffener", from = "case/studies/side-buttons/inputs.toml#lock_option.4.name" },
@@ -240,6 +254,16 @@ action = "A dot in each ledge's pocket; the sheet, with its liner laminated on t
 tool = "by hand (a fixture at high scale)"
 check = "the sheet on every ledge; the strips' and the stops' notches clear"
 source = "case ADR 0007 items 1 and 2; case ADR 0008 items 1 to 3"
+
+[[operation]]
+id = "strip-nut"
+title = "Reflow the strip nuts on the side-key strips"
+parts = ["strip-nut"]
+with = ["the side-key strips, at their assembly (the switches' reflow)"]
+action = "Paste on each strip's lock land, kept back from the hole; a nut placed on each land, centred on the hole; reflowed with the switches"
+tool = "by hand (tweezers) at low scale; pick-and-place from tape or tray at high scale"
+check = "each nut flat on its land and its thread clear of solder: an M1.6 screw runs in by hand"
+source = "case ADR 0009 item 6; case/strip-nut"
 
 [[operation]]
 id = "side-key-lock"

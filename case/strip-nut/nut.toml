@@ -1,0 +1,20 @@
+# The side-key strips' nut (case ADR 0009 item 6; the side-key-nut study keeps it): a tapped plate made to a
+# drawing, reflowed on each strip's lock land with the switches. Four per device, two on each strip. Its size and
+# thickness are the strips' lock data, read from where they are decided; cad/plan.py builds it from here.
+# Frame: the part's own: origin on the thread's axis at the soldered face, +z toward the board.
+
+[plate]
+size_from = "case/studies/wall-band/inputs.toml#land.nut_mm"            # 2.6 square: the strips' land and envelope
+thickness_from = "case/studies/side-key-link/inputs.toml#back.nut_height_mm"   # 1.0: the thread the screw needs
+material = "brass, a free-machining grade, RoHS-compliant (grade not chosen)"
+finish = "tin over nickel, solderable in the strips' reflow (thicknesses not chosen)"
+finish_why = "reflowed in the switches' pass, as a catalogue SMT nut would be: no adhesive and no extra step; the screw's tension presses it onto the flex and the steel, so the solder only holds it in place"
+
+[thread]
+spec = "M1.6 x 0.35 - 6H, through"
+source = "ISO 261 (M1.6 coarse pitch 0.35); ISO 965-1 tolerance class 6H"
+tap_drill_mm = 1.25            # the plan models the thread as this bore (ISO 2306 tap drill for M1.6 x 0.35)
+
+[dfm]
+low = "cut from bar or plate and tapped, tin-plated in a batch; placed by hand on the paste before the strips' reflow"
+high = "stamped or cut, tapped and barrel-plated; supplied on tape or in trays for pick-and-place"

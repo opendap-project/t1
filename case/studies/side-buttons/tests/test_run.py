@@ -46,11 +46,11 @@ class Study(unittest.TestCase):
 
 
 class Threads(unittest.TestCase):
-    def test_the_smt_nut_is_chosen_and_the_thin_or_unbuildable_fail(self):
+    def test_the_tapped_plate_is_chosen_and_the_unfitting_thin_or_unbuildable_fail(self):
         r = run.evaluate()
         ok = [o["key"] for o, good in r["threads"] if good]
-        self.assertEqual(ok[0], "smt-nut")
-        for k in ("tapped-stiffener", "extruded-stiffener", "clinch-or-weld-nut", "rib-insert"):
+        self.assertEqual(ok[0], "tapped-plate")
+        for k in ("smt-nut", "tapped-stiffener", "extruded-stiffener", "clinch-or-weld-nut", "rib-insert"):
             self.assertNotIn(k, ok)
 
 

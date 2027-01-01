@@ -51,14 +51,15 @@ Load: 3.2 N (1 of its 1 switches at once); 2 screws.
 
 The least engagement is 0.8 mm (2.3 threads of M1.6). Passing options in order of preference, by DFM at both scales: the first is chosen, the next are its alternates.
 
-| Option | Engagement | Reached with the board in | Buildable | Why | Low scale | High scale | Open | Result |
-|---|---|---|---|---|---|---|---|---|
-| smt-nut | 1.0 mm | yes | yes | the screw's tension presses the nut onto the flex and the steel, so the solder only holds it in place; reflowed in the switches' pass | reflowed with the switches, no extra step | the same, on the strip panel | a catalogue M1.6 SMT nut within 2.6 mm square and 1.0 mm high: no part read (UNVERIFIED) | pass |
-| bonded-plate | 1.0 mm | yes | yes | the same load path as the SMT nut; the bond only holds it in place | machined or laser-cut and tapped plates, placed by hand with an adhesive | stamped and tapped plates, placed by machine | a made part with its own drawing and a bonding step | pass |
-| stud-nut | 1.0 mm | yes | yes | a nut driver from the back: a second tool beside the PH0 bit | a hand nut driver | an automatic nut runner | a catalogue M1.6 SMT stud of the strip's height: no part read; the second tool | pass |
-| tapped-stiffener | 0.5 mm | yes | yes | 0.5 mm holds 1.4 threads, under the least engagement | tapped after the flex fab | the same | — | fail |
-| extruded-stiffener | 1.0 mm | yes | no | the flex fab offers flat stiffeners only (P13); forming a collar is a separate metal part and tool | not offered | a progressive die | — | fail |
-| clinch-or-weld-nut | 1.0 mm | yes | no | clinch nuts need a thicker sheet than 0.3 mm, and welding after the flex's lamination heats the polyimide (both UNVERIFIED: no catalogue read) | not offered on a laminated flex | the same | — | fail |
-| rib-insert | 1.5 mm | no | yes | the head sits on the strip under the board: not reached once the board is in (case side-key-link study) | heat-set insert | moulded-in insert | — | fail |
+| Option | Engagement | Reached with the board in | Buildable | Fits the strip | Why | Low scale | High scale | Open | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| smt-nut | 1.0 mm | yes | yes | no | the nearest catalogue part (Würth Elektronik WA-SMSI 9774010633R: 3.3 across on a 4.0 land) fits neither the strips widened nor within them: the pack's pocket, the H1 boss, the pack's stop and D4101 (case side-key-nut study) | reflowed with the switches, no extra step | the same, on the strip panel | — | fail |
+| tapped-plate | 1.0 mm | yes | yes | yes | the same load path as an SMT nut, on the strips' present 2.6 land and envelope (case side-key-nut study); the solder only holds it in place | cut, tapped and plated in a batch; placed by hand on the paste before the strips' reflow | stamped or cut, tapped and barrel-plated, on tape or in trays for pick-and-place | a made part with its own drawing (case/export/t1-strip-nut-drawing.svg); the plating's thicknesses (UNVERIFIED) | pass |
+| bonded-plate | 1.0 mm | yes | yes | yes | the same load path; an adhesive that survives the switches' reflow, and a bonding step | placed by hand with an adhesive | placed by machine, the adhesive dispensed | no adhesive chosen | pass |
+| stud-nut | 1.0 mm | yes | yes | yes | a nut driver from the back: a second tool beside the PH0 bit | a hand nut driver | an automatic nut runner | a catalogue M1.6 SMT stud of the strip's height: no part read; the second tool | pass |
+| tapped-stiffener | 0.5 mm | yes | yes | yes | 0.5 mm holds 1.4 threads, under the least engagement | tapped after the flex fab | the same | — | fail |
+| extruded-stiffener | 1.0 mm | yes | no | yes | the flex fab offers flat stiffeners only (P13); forming a collar is a separate metal part and tool | not offered | a progressive die | — | fail |
+| clinch-or-weld-nut | 1.0 mm | yes | no | yes | clinch nuts need a thicker sheet than 0.3 mm, and welding after the flex's lamination heats the polyimide (both UNVERIFIED: no catalogue read) | not offered on a laminated flex | the same | — | fail |
+| rib-insert | 1.5 mm | no | yes | yes | the head sits on the strip under the board: not reached once the board is in (case side-key-link study) | heat-set insert | moulded-in insert | — | fail |
 
-**Chosen: smt-nut**; alternates: bonded-plate, stud-nut.
+**Chosen: tapped-plate**; alternates: bonded-plate, stud-nut.

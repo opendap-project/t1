@@ -22,3 +22,9 @@ name = "t1-pocket-floor-drawing"
 type = "svg"
 path = "export/t1-speaker-box-drawing.svg"
 name = "t1-speaker-box-drawing"
+
+# The side-key strips' nut's fab drawing (case/strip-nut/cad/drawing.py)
+[[source]]
+type = "svg"
+path = "export/t1-strip-nut-drawing.svg"
+name = "t1-strip-nut-drawing"

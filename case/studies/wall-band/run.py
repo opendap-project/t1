@@ -234,7 +234,8 @@ def lands(c):
         cx = q["side"] * s["lock_x_mm"]
         holes = [("lock y %g: hole" % y, (cx - k["lock_hole_mm"] / 2, y - k["lock_hole_mm"] / 2,
                                           cx + k["lock_hole_mm"] / 2, y + k["lock_hole_mm"] / 2)) for y in q["slot_y_mm"]]
-        holes += [("lock y %g: nut" % y, (cx - k["nut_mm"] / 2, y - k["nut_mm"] / 2, cx + k["nut_mm"] / 2,
+        nx = k.get("nut_across_mm", k["nut_mm"])     # a land cut across to the strip's copper (side-key-nut study)
+        holes += [("lock y %g: nut" % y, (cx - nx / 2, y - k["nut_mm"] / 2, cx + nx / 2,
                                           y + k["nut_mm"] / 2)) for y in q["slot_y_mm"]]
         for name, h in holes:
             copper = _r(min(_gap(h, p) for p in pads))

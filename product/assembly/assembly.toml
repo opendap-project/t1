@@ -21,7 +21,7 @@ id = "side-key-strips"
 name = "Side-key flex strips, assembled (left: Action, Vol+, Vol-; right: Main)"
 qty = 2
 kind = "component"
-spec = "each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and two SMT M1.6 lock nuts (four in all), one past each end switch, reflowed with them (UNVERIFIED part); the tail mates an FH35C-9S on the board's back (board side-key flex spec)"
+spec = "each a flex with a 0.3 mm stainless stiffener, its EVQ-P7 switches and two strip nuts (the case's strip-nut, four in all), one past each end switch, reflowed with them; the tail mates an FH35C-9S on the board's back (board side-key flex spec)"
 status = "provisional"
 source = "case ADR 0009 items 2 and 6; board side-key flex spec §6 and §7; side-keys component"
 
@@ -81,6 +81,10 @@ basis = "the membrane, the dowels and the caps are reached only with the core em
 [[step]]
 case = "pocket-floor"
 basis = "the floor lies behind the board (z 1.75 to 2.1, case ADR 0007), so it goes in before it"
+
+[[step]]
+case = "strip-nut"
+basis = "the strips' own assembly: the nuts are reflowed with the switches, before the strips are mated"
 
 [[step]]
 title = "Mate the side-key strips"

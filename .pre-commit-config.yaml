@@ -132,10 +132,10 @@ repos:
         # The back cover's, the pocket-floor sheet's and the speaker box's fab drawings (each part's drawing.toml,
         # the engine case/cad/sheet.py): as the core's, checked against their plans and the data they cite.
         name: case part drawings current (drawing.py --check)
-        entry: sh -c 'python3 case/back-cover/cad/drawing.py --check && python3 case/pocket-floor/cad/drawing.py --check && python3 case/speaker-box/cad/drawing.py --check'
+        entry: sh -c 'python3 case/back-cover/cad/drawing.py --check && python3 case/pocket-floor/cad/drawing.py --check && python3 case/speaker-box/cad/drawing.py --check && python3 case/strip-nut/cad/drawing.py --check'
         language: system
         pass_filenames: false
-        files: ^(case/cad/sheet\.py$|case/back-cover/|case/pocket-floor/|case/speaker-box/|case/core/|case/studies/(side-buttons|floor-retention|wall-band)/|case/export/t1-(back-cover|pocket-floor|speaker-box)-drawing\.svg$|board/export/|board/hardware/speaker-module/module\.toml$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
+        files: ^(case/cad/sheet\.py$|case/back-cover/|case/pocket-floor/|case/speaker-box/|case/strip-nut/|case/core/|case/studies/(side-buttons|side-key-link|floor-retention|wall-band)/|case/export/t1-(back-cover|pocket-floor|speaker-box|strip-nut)-drawing\.svg$|board/export/|board/hardware/speaker-module/module\.toml$|product/records/envelope\.toml$|interfaces/faceplate/interface\.toml$)
       - id: case-core-interior-current
         # The ledges, stops, strip ribs and sheet notches the floor-retention and wall-band studies decide, as the
         # core builds them (case/core/interior.toml), and the back cover's preload patches over the stops.
@@ -247,6 +247,20 @@ repos:
         language: system
         pass_filenames: false
         files: ^(case/studies/(side-key-link|wall-band|floor-retention)/|case/core/|case/pocket-floor/|case/back-cover/|board/export/)
+      - id: case-side-key-nut-study
+        # The strips' nut: each option placed on the strips by the wall-band study's rules and checked there.
+        name: case side-key-nut study (tests, run.py --check)
+        entry: sh -c 'cd case/studies/side-key-nut && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/studies/(side-key-nut|side-key-link|wall-band|floor-retention)/|case/core/|case/pocket-floor/|case/back-cover/|board/export/)
+      - id: case-strip-nut
+        # The strip nut's plan, STEP record and drawing (FreeCAD only on a plain build.py run).
+        name: case strip nut (tests, build.py --check)
+        entry: sh -c 'python3 -m unittest discover -s case/strip-nut/cad/tests && python3 case/strip-nut/cad/build.py --check'
+        language: system
+        pass_filenames: false
+        files: ^(case/strip-nut/|case/cad/sheet\.py$|case/studies/(wall-band|side-key-link|side-buttons)/inputs\.toml$|case/export/t1-strip-nut)
       - id: case-board-datum-study
         name: board slot datum study tests and results current (unittest, run.py --check)
         entry: sh -c 'cd case/studies/board-datum && python3 -m unittest discover -s tests -p "test_*.py" && python3 run.py --check'

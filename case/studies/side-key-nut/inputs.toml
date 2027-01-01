@@ -1,0 +1,51 @@
+# The thread each side-key strip's back-driven M1.6 lock screw goes into (README): the options, in the order they
+# are tried, each placed on the strips by the wall-band study's rules and checked there. Frame CASE-012, mm.
+
+version = 1
+
+# Each option: the threaded part's body (across, height), the land it needs on the flex (along the strip, across it),
+# the hole through the flex and the steel, where the lock sits across the strip, and whether the strip widens.
+# "land_across" = "strip" cuts the land across to the strip's copper width (the outline less copper to edge, both
+# sides); the body must then still stand wholly on copper.
+
+[[option]]
+key = "smt-nut-widened"
+name = "The catalogue SMT nut on its datasheet land, the strip widened at each lock to carry it"
+part = "Würth Elektronik WA-SMSI 9774010633R"
+source = "datasheet: body 3.3 across, height 1.0 +-0.1, land 4.0, hole 2.1, M1.6 through; reflow to J-STD-020 (260 C class), MSL 1, tape and reel"
+body_mm = 3.3
+height_mm = 1.1                # 1.0 + 0.1, the tallest
+land_mm = 4.0
+land_across = "datasheet"
+hole_mm = 2.1
+lock_x = "current"             # the driver's column stays where the side-key-link study put it
+widen = true
+made = "catalogue part, reflowed with the switches"
+
+[[option]]
+key = "smt-nut-in-strip"
+name = "The same SMT nut without widening: the lock centred across the strip, its land cut to the strip's copper, each lock moved clear of the switches' lands"
+part = "Würth Elektronik WA-SMSI 9774010633R"
+source = "as above"
+body_mm = 3.3
+height_mm = 1.1
+land_mm = 4.0
+land_across = "strip"
+hole_mm = 2.1
+lock_x = "centre"
+widen = false
+made = "catalogue part, reflowed with the switches"
+
+[[option]]
+key = "tapped-plate"
+name = "A tapped plate made to a drawing, 2.6 square and 1.0 thick, on the strips' present 2.6 land"
+part = "made: the strip nut (case/strip-nut)"
+source = "the wall-band study's present lock envelope (2.6 square) and land"
+body_mm = 2.6
+height_mm = 1.0
+land_mm = 2.6
+land_across = "datasheet"
+hole_mm = 1.7
+lock_x = "current"
+widen = false
+made = "made to a drawing (case/strip-nut): brass, tin over nickel, reflowed with the switches"

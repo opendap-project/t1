@@ -11,7 +11,7 @@ The side buttons' switches sit on two flex strips on the core's wall ribs, under
 
 ## Options
 
-- **The FH35C-9S on the board's back, the tails mated on the bench.** Board and strips go into the core together, each strip onto its rib. Each strip is then set and locked from the back through the pocket floor's notches, once the board is screwed and before the speaker box and the pack: an M1.6 screw from under the rib, through a slot in the rib, into a nut on the strip. `run.py` checks the driver's column from the back cover's plane to each rib, and the screw's stack (tip under the board, thread in the nut).
+- **The FH35C-9S on the board's back, the tails mated on the bench.** Board and strips go into the core together, each strip onto its rib. Each strip is then set and locked from the back through the pocket floor's notches, once the board is screwed and before the speaker box and the pack: an M1.6 screw from under the rib, through a slot in the rib, into the strip's nut, a tapped plate reflowed on the strip ([side-key-nut study](../side-key-nut/)). `run.py` checks the driver's column from the back cover's plane to each rib, and the screw's stack (tip under the board, thread in the nut).
 - **The FH35C on the board's front, the tail up through a board slot.** The tail turns twice at the flex's least radius outside the display footprint: `run.py` checks that turn against the board's edge band.
 - **AVX 9258 spring contacts on the board's back, gold pads on the strips.** The low type (deflected height 1.00 to 1.80 mm) spans the 1.55 mm gap; `run.py` looks for a column of lands along each strip's band clear of every back part, stop and lock.
 - **Smaller spring contacts or pogo pins.** No dimensions were read for a smaller family, so this row stays open.
@@ -24,6 +24,5 @@ The side buttons' switches sit on two flex strips on the core's wall ribs, under
 
 ## Open
 
-- The M1.6 nut on the strip: no part read (UNVERIFIED).
 - The screw's length tolerance: ISO 4759-1 not read (UNVERIFIED).
 - A smaller spring family could reopen the spring option; none was read.

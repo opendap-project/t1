@@ -29,7 +29,8 @@ z_source = "core plan planes battery (-10.6); floor-retention results: the pack'
 [strip]
 # Side-key flex strips (board side-key flex spec, section 7, as revised here). Stack from the rib face up: stainless
 # stiffener 0.3, the flex 0.156, the EVQ-P7 1.35 (ANCTB21E: 3.5 x 2.9 x 1.35 mm). The lock hardware above the
-# stiffener at each slot: a 2.6 mm square, 0.6 mm high envelope (UNVERIFIED until the screw is chosen).
+# stiffener at each slot: a 2.6 mm square, 1.3 mm high envelope: the strip nut (case/strip-nut, 2.6 square, 1.0
+# thick; the side-key-nut study keeps it) and the screw's tip above it at its longest (side-key-link study).
 rib_z_mm = 1.742
 stiffener_mm = 0.3
 flex_mm = 0.156
@@ -72,6 +73,6 @@ courtyard_mm = [5.5, 3.4]
 source = "libs v0.3.43 kicad/footprints/panasonic.pretty/SW_Panasonic_EVQ-P7.kicad_mod"
 hole_to_copper_mm = 0.3        # UNVERIFIED: the flex fab's hole-to-copper, taken at the top of 0.2 to 0.3
 lock_hole_mm = 1.7             # ISO 273 fine clearance for M1.6, through the flex and the steel
-nut_mm = 2.6                   # the nut's envelope (lock_envelope_mm), its land kept clear of copper
+nut_mm = 2.6                   # the strip nut's land and envelope (lock_envelope_mm), kept clear of copper
 edge_web_mm = 0.5              # a hole's edge to the strip's outline (side-key-link [front] edge_web_mm)
 copper_to_edge_mm = 0.3        # the nut's land to the outline (UNVERIFIED: a typical flex copper-to-edge)

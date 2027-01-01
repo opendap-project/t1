@@ -14,6 +14,8 @@ files:
     domain: mechanics
   - path: t1-pocket-floor.step
     domain: mechanics
+  - path: t1-strip-nut.step
+    domain: mechanics
   - path: t1-case-parts.toml
     domain: mechanics
   - path: t1-case-core-drawing.svg
@@ -23,6 +25,8 @@ files:
   - path: t1-pocket-floor-drawing.svg
     domain: mechanics
   - path: t1-speaker-box-drawing.svg
+    domain: mechanics
+  - path: t1-strip-nut-drawing.svg
     domain: mechanics
 mechanics:
   mass_g: 11.0

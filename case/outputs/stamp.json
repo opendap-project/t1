@@ -61,6 +61,21 @@
     "rsvg-convert": "2.63.4"
    },
    "type": "svg"
+  },
+  {
+   "inputs": {
+    "export/t1-strip-nut-drawing.svg": "a5e38fea8d646e937942298ea3b9508995508def838c3fa313e467cc8190f6b6"
+   },
+   "name": "t1-strip-nut-drawing",
+   "options": "d3330279e1fba2b46ad8c9cff07a4f7fa299134a88187234a264836c21015c51",
+   "outputs": {
+    "t1-strip-nut-drawing/t1-strip-nut-drawing.pdf": "b4a1aa2b6e4f628a42955c9f77f63d5c834e6c6da22a1e50193296e0241c38c4"
+   },
+   "path": "export/t1-strip-nut-drawing.svg",
+   "programs": {
+    "rsvg-convert": "2.63.4"
+   },
+   "type": "svg"
   }
  ]
 }

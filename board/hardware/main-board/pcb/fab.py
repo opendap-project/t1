@@ -15,8 +15,9 @@ Gerbers and drill files). With `--boards N` (the order's assembled boards) it ad
 `t1-main-board-consignment.csv`: the lines of `consign.toml` with the pieces to supply for N boards, from the
 assembly house file's published attrition in the pinned libs.
 
-Finds tools as `public/tools` in the workspace, or $ODAP_TOOLS_DIR; KICAD_CLI and KICAD_PYTHON override the
-KiCad 10 paths. Exit status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
+Finds tools at the tag board/component.toml pins (hardware/consumes.py: $ODAP_TOOLS_DIR, the workspace's tools
+checkout at the tag or its pinned worktree); KICAD_CLI and KICAD_PYTHON override the KiCad 10 paths. Exit
+status: odw pcb fab's (0 package written, 1 a step failed, 2 usage error).
 """
 
 from __future__ import annotations
@@ -39,15 +40,10 @@ import kicadcli  # noqa: E402  board/hardware: KiCad's environment (ODAP_LIBS_DI
 
 
 def tools_dir():
-    env = os.environ.get("ODAP_TOOLS_DIR")
-    if env:
-        return env
-    d = BOARD_DIR
-    while d != os.path.dirname(d):
-        if os.path.exists(os.path.join(d, "repos.tsv")) and os.path.isdir(os.path.join(d, "public", "tools")):
-            return os.path.join(d, "public", "tools")
-        d = os.path.dirname(d)
-    raise SystemExit("fab.py: tools not found: set ODAP_TOOLS_DIR")
+    """The tools checkout at board/component.toml's tag (hardware/consumes.py): the panel and the consignment list
+    need the tools they were written for, not whatever the workspace's clone holds."""
+    import consumes
+    return consumes.dir("tools")
 
 
 def command(argv, tools, libs):

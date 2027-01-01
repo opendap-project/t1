@@ -358,6 +358,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^board/(hardware/bom/|hardware/variants/|hardware/main-board/.*\.kicad_sch|component\.toml$|docs/specs/bom\.md$)
+      - id: board-panel-current
+        name: main board panel matrix and tabs current (odw pcb panel --check, pinned tools)
+        entry: python3 board/hardware/main-board/pcb/panel.py --check
+        language: system
+        pass_filenames: false
+        files: ^board/(hardware/main-board/(panel\.toml|t1-main-board-panel\.)|export/t1-main-board\.facts\.json$|hardware/stackup/|component\.toml$)
       - id: board-generator-golden
         name: main board schematic current (odw sch generate --check, pinned libs and tools)
         entry: odw sch generate board/hardware/main-board/schematic.toml --check

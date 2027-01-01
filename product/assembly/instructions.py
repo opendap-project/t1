@@ -155,6 +155,7 @@ def figure(pg, doc, page, step, parts):
     models = doc.get("model", {})
     shown = page.get("figure", {}).get("added", [])
     missing = [parts[p]["name"] for p in step["parts"] if p not in models and p not in shown]
+    missing += [models[p]["not_drawn"] for p in step["parts"] if p in shown and models[p].get("not_drawn")]
     if "figure" in page:
         png = os.path.join(OUTPUTS, "figure-step-%02d" % step["n"], "render", "iso.png")
         if not os.path.isfile(png):
@@ -162,7 +163,7 @@ def figure(pg, doc, page, step, parts):
                             os.path.relpath(png, assembly.REPO))
         with open(png, "rb") as fh:
             data = base64.b64encode(fh.read()).decode("ascii")
-        note = "Not drawn, no STEP export yet: " + "; ".join(missing)
+        note = "Not drawn, no STEP export yet: " + "; ".join(missing)   # a model's not_drawn names what it leaves out
         below = (len(wrap(note, W - 2 * M - 6, 2.6)) * 2.6 * 1.35 + 3.0) if missing else 0.0
         ih = h - 2.0 - below                        # the caption below the image, never over it
         iw = ih * FIG_SIZE[0] / FIG_SIZE[1]

@@ -47,16 +47,25 @@ def sha(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
+def files(model):
+    """A model's STEP files: file is one path, or a list of them drawn as one part (the two side-key strips)."""
+    f = model.get("file", "")
+    return f if isinstance(f, list) else [f]
+
+
 def plan(doc, repo=REPO):
     """{figure name: entry}: per page with a figure, the models it adds and keeps, its side and stand-off, and the
     hashes it is built from. Raises FigureError on a model with no file or a figure naming no model."""
     models = doc.get("model", {})
     for k, m in models.items():
-        f = m.get("file", "")
-        if not (f.split("/")[1:2] == ["export"] and f.endswith(".step")):
-            raise FigureError("model %s: %r is not a STEP file in a component's export/" % (k, f))
-        if not os.path.isfile(os.path.join(repo, f)):
-            raise FigureError("model %s: no %s" % (k, f))
+        for f in files(m):
+            if not (isinstance(f, str) and "export" in f.split("/")[1:-1] and f.endswith(".step")):
+                raise FigureError("model %s: %r is not a STEP file in a component's export/" % (k, f))
+            if not os.path.isfile(os.path.join(repo, f)):
+                raise FigureError("model %s: no %s" % (k, f))
+        off = m.get("offset_mm", [0.0, 0.0, 0.0])
+        if not (isinstance(off, list) and len(off) == 3 and all(isinstance(v, (int, float)) for v in off)):
+            raise FigureError("model %s: offset_mm is [x, y, z]" % k)
     out = {}
     scripts = {s: sha(os.path.join(HERE, s)) for s in SCRIPTS}
     for n, page in enumerate(doc["page"], 1):
@@ -72,7 +81,8 @@ def plan(doc, repo=REPO):
         out["step-%02d" % n] = {
             "added": fig["added"], "context": fig.get("context", []), "side": fig.get("side", "front"),
             "explode_mm": fig.get("explode_mm", 0.0),
-            "models": {k: dict(models[k], sha256=sha(os.path.join(repo, models[k]["file"]))) for k in used},
+            "models": {k: dict(models[k], sha256=[sha(os.path.join(repo, f)) for f in files(models[k])])
+                       for k in used},
             "scripts": scripts}
     return out
 
@@ -100,7 +110,8 @@ def build(figs, repo=REPO):
         models = {}
         for f in figs.values():
             models.update(f["models"])
-        jobs = [{"part": k, "file": os.path.join(repo, m["file"]), "min_solid_mm3": m.get("min_solid_mm3", 0.0),
+        jobs = [{"part": k, "files": [os.path.join(repo, f) for f in files(m)],
+                 "min_solid_mm3": m.get("min_solid_mm3", 0.0), "offset_mm": m.get("offset_mm", [0.0, 0.0, 0.0]),
                  "out": os.path.join(tmp, k + ".stl")} for k, m in sorted(models.items())]
         with open(os.path.join(tmp, "mesh.json"), "w") as fh:
             json.dump(jobs, fh)

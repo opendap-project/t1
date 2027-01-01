@@ -8,12 +8,14 @@
   "models": {
    "speaker-box": {
     "file": "case/export/t1-speaker-box.step",
-    "sha256": "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    "sha256": [
+     "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -27,12 +29,14 @@
   "models": {
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -48,16 +52,20 @@
   "models": {
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -71,12 +79,59 @@
   "models": {
    "strip-nut": {
     "file": "case/export/t1-strip-nut.step",
-    "sha256": "ba9bcc74157a07eb36e59f813b0dcbe7b4257896cec1f458ce70d668aae821b8"
+    "sha256": [
+     "ba9bcc74157a07eb36e59f813b0dcbe7b4257896cec1f458ce70d668aae821b8"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
+   "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
+  },
+  "side": "front"
+ },
+ "step-05": {
+  "added": [
+   "side-key-strips"
+  ],
+  "context": [
+   "core",
+   "pocket-floor"
+  ],
+  "explode_mm": 14.0,
+  "models": {
+   "core": {
+    "file": "case/export/t1-case-core.step",
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
+   },
+   "pocket-floor": {
+    "file": "case/export/t1-pocket-floor.step",
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
+   },
+   "side-key-strips": {
+    "file": [
+     "side-keys/export/t1-side-key-left.step",
+     "side-keys/export/t1-side-key-right.step"
+    ],
+    "offset_mm": [
+     0.0,
+     0.0,
+     2.042
+    ],
+    "sha256": [
+     "eb92c58992d4e326dc5e114906fad444f0331761c78be01caf7f5c981444c447",
+     "a86526fb1e72d78f3b6bf7661bf64a9b34d44905c82e679bdc5e4447a5725b3e"
+    ]
+   }
+  },
+  "scripts": {
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "front"
@@ -93,21 +148,70 @@
   "models": {
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
+   "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
+  },
+  "side": "front"
+ },
+ "step-07": {
+  "added": [
+   "faceplate"
+  ],
+  "context": [
+   "core",
+   "main-board"
+  ],
+  "explode_mm": 16.0,
+  "models": {
+   "core": {
+    "file": "case/export/t1-case-core.step",
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
+   },
+   "faceplate": {
+    "file": "faceplates/touch/export/t1-touch-faceplate-flex.step",
+    "not_drawn": "the faceplate's frame, display and sleeves (only its flex is exported, flat)",
+    "offset_mm": [
+     0.0,
+     0.0,
+     6.1
+    ],
+    "sha256": [
+     "e49f062e2c3b0fff82531f4dcda9c50b5c51c33be5e382d96f31226987094736"
+    ]
+   },
+   "main-board": {
+    "file": "board/export/t1-main-board.step",
+    "min_solid_mm3": 2.0,
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
+   }
+  },
+  "scripts": {
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "front"
@@ -125,25 +229,33 @@
   "models": {
    "anchor-screw": {
     "file": "case/export/t1-anchor-screws.step",
-    "sha256": "c11bca5709e2ac8264e0733532601328310d31591f801fd18cfb6af5de90650e"
+    "sha256": [
+     "c11bca5709e2ac8264e0733532601328310d31591f801fd18cfb6af5de90650e"
+    ]
    },
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -161,25 +273,33 @@
   "models": {
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    },
    "side-key-lock-screw": {
     "file": "case/export/t1-side-key-lock-screws.step",
-    "sha256": "9f420cd9d372db71ed54bd89a0adbf9a01afd37252dba3a8bb9e19c919c38836"
+    "sha256": [
+     "9f420cd9d372db71ed54bd89a0adbf9a01afd37252dba3a8bb9e19c919c38836"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -198,29 +318,39 @@
   "models": {
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    },
    "speaker-box": {
     "file": "case/export/t1-speaker-box.step",
-    "sha256": "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    "sha256": [
+     "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    ]
    },
    "speaker-screw": {
     "file": "case/export/t1-speaker-screw.step",
-    "sha256": "22067cb64c9975d6603b81b793d68a37e35184947edf1e19b2f12e0aaa16e09e"
+    "sha256": [
+     "22067cb64c9975d6603b81b793d68a37e35184947edf1e19b2f12e0aaa16e09e"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -239,29 +369,39 @@
   "models": {
    "battery-pack": {
     "file": "case/export/t1-battery-pack-envelope.step",
-    "sha256": "9063d945d89b39203ba156f2303cac350a4d5c1aa6005f8fe62c1679b5da77e5"
+    "sha256": [
+     "9063d945d89b39203ba156f2303cac350a4d5c1aa6005f8fe62c1679b5da77e5"
+    ]
    },
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    },
    "speaker-box": {
     "file": "case/export/t1-speaker-box.step",
-    "sha256": "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    "sha256": [
+     "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"
@@ -280,29 +420,39 @@
   "models": {
    "back-cover": {
     "file": "case/export/t1-back-cover.step",
-    "sha256": "9e839c0c96313a3b6f2b54bd6bfba7e4d4694030f3925608252f60b4e025f8d8"
+    "sha256": [
+     "9e839c0c96313a3b6f2b54bd6bfba7e4d4694030f3925608252f60b4e025f8d8"
+    ]
    },
    "core": {
     "file": "case/export/t1-case-core.step",
-    "sha256": "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    "sha256": [
+     "e35982e8525270f98420af3ee33f7a794d9238cf9255c21ceeb786ad83383ca7"
+    ]
    },
    "main-board": {
     "file": "board/export/t1-main-board.step",
     "min_solid_mm3": 2.0,
-    "sha256": "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    "sha256": [
+     "cefb726e2e2fe416e2f20c35e26da7bc51649c1a925e8e3b3cb1080670fabeb4"
+    ]
    },
    "pocket-floor": {
     "file": "case/export/t1-pocket-floor.step",
-    "sha256": "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    "sha256": [
+     "39f41bc5589ec4d94ee57297e43ced0b7f079ec6d2fa148f6cf8b6d124909226"
+    ]
    },
    "speaker-box": {
     "file": "case/export/t1-speaker-box.step",
-    "sha256": "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    "sha256": [
+     "7f66445137a66664ddd79a7ce0b3d973515f5b6dc273bb45d1ddde8204d842d2"
+    ]
    }
   },
   "scripts": {
-   "figures.py": "265d5c361c4056c51587b356e1e7d85e44222350417e5452ef36fe936b626631",
-   "figures_mesh.py": "4f5c151d23f87db0378447916f8b8d625b7fc793dbf96cdb2056f738206eb92d",
+   "figures.py": "1ee25dfd81a2901e091fc0cb669af07b61e3edafe22db8a2fed67c4aa6013c6d",
+   "figures_mesh.py": "27fd3a463d5ffeee868f25f1a7a38a8ba3504113167cdd836108eec1fd693564",
    "figures_scene.py": "c8770586165edec7249902d088c4086b2a9d2085610db331b7444d5982982287"
   },
   "side": "back"

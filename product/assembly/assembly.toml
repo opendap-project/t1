@@ -107,12 +107,13 @@ basis = "the pins locate the board and the bosses carry it; it lies between the 
 [[step]]
 title = "Fit the faceplate"
 items = ["faceplate"]
-action = "The faceplate's flex into the board's faceplate connector, then the faceplate onto its seat"
+action = "The faceplate's flex into the board's faceplate connector, then the faceplate onto its seat, its frame's hole over the core's top post and its slot over the bottom one"
 tool = "by hand"
-check = "the flex fully in the connector; the faceplate on its seat at all four standoffs"
-source = "faceplate interface (the connector, the anchors)"
-facts = [{ value = "hirose/FH35C-51S-0.3SHW", from = "interfaces/faceplate/interface.toml#connector.body" }]
-basis = "the screws from the back thread into the faceplate's sleeves"
+check = "the flex fully in the connector; both posts in the frame; the faceplate on its seat at all four standoffs"
+source = "faceplate interface (the connector, the anchors, the alignment)"
+facts = [{ value = "hirose/FH35C-51S-0.3SHW", from = "interfaces/faceplate/interface.toml#connector.body" },
+         { value = "posts", from = "interfaces/faceplate/interface.toml#mechanical.alignment.kind" }]
+basis = "the posts locate the faceplate in plane and the screws from the back thread into its sleeves"
 
 [[step]]
 title = "Screw the faceplate and the board"

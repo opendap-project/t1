@@ -4,7 +4,7 @@
  "sources": [
   {
    "inputs": {
-    "assembly/figures/step-01.blend": "04cfe5596eb3076dcfe4f4d6af90016f7671364a596c9b821db1b37779689a0f"
+    "assembly/figures/step-01.blend": "8d8e6515400baea5c1df2eec1160c6ec40de08cfea3ef993b5189bf20127fe91"
    },
    "name": "figure-step-01",
    "options": "c211a9dd275a8a823f2fa64461ea1f3beec3c4c107fdd443dd262bb298e641d9",
@@ -19,7 +19,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-02.blend": "95dd72eedc98ee9523b19ab46fc74ed5258fd0f594e40bfd20574fdf829dccb8"
+    "assembly/figures/step-02.blend": "aefc0d91951e5a7873239ba1cb1d65c63b4f3e57d63fff07c365894ec4a9c15f"
    },
    "name": "figure-step-02",
    "options": "bd0d3e7beb1ea29c91ba34b875041c0a2edbdb8d46575277d607b4e76c740040",
@@ -34,7 +34,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-03.blend": "36e0f9bb31f317287a28f7ec4af9f4e214aedda398efdd5aa486b286de7fee21"
+    "assembly/figures/step-03.blend": "2344249aab84ec4f2e0f31790a65cb63d4cc3d2e1d3991dd1821756bf111c422"
    },
    "name": "figure-step-03",
    "options": "6e4bb58c2baa5376acd3c6c98729e67455fc7d90eae595a1a9f600707ed54de9",
@@ -49,7 +49,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-04.blend": "141fe7139783f576c83f8102624560979d3726e125260c2f7d3d62136a498034"
+    "assembly/figures/step-04.blend": "949fba88f2e4f56ed2e8b0f5613097659cf0c7ba81b7707d7796bca78e13edf0"
    },
    "name": "figure-step-04",
    "options": "4318c02d9e844bd53e48c3111024fe229a6d8d7257eaf93248b18fd17f072a04",
@@ -64,7 +64,22 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-06.blend": "b313794d0e39796dd5b9ba9d9d54a901515ff1c323dc6ea8145f329d75b3283d"
+    "assembly/figures/step-05.blend": "d77f926f377b8c9667af88580a03cb72e5e8b014bfdedf0749d3318a8f949785"
+   },
+   "name": "figure-step-05",
+   "options": "4291950062c63ade9b4c1c918cb427d805485b89824cfb80eaaa20bd74c0bd3f",
+   "outputs": {
+    "figure-step-05/render/iso.png": "ec387ff896a03ccbf1dd11b0748428855fb812c356db220d66662bc6595c6ded"
+   },
+   "path": "assembly/figures/step-05.blend",
+   "programs": {
+    "blender": "Blender 5.2.1 LTS"
+   },
+   "type": "blender"
+  },
+  {
+   "inputs": {
+    "assembly/figures/step-06.blend": "3f2843994d23579eb1507d6616952221a1545fcc024b83206f2ae32bf9df449f"
    },
    "name": "figure-step-06",
    "options": "d6b1c614d7a58df8fbfeaf56247ab555f1f6ef404f5d16023691dfe69dff1d49",
@@ -79,7 +94,22 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-08.blend": "7a7d05f41b2de61fc51082bc35d505a6be87118abc1ed7b9c2c47ad170b23ea5"
+    "assembly/figures/step-07.blend": "7212aa2899594e1aa8bd5d599e46909ebc5ab88bf28ccf7d700a350971a6e44d"
+   },
+   "name": "figure-step-07",
+   "options": "5757bd840939b8ea82450f73d68090ac376551633358ed61f48db2f5b64e8f18",
+   "outputs": {
+    "figure-step-07/render/iso.png": "63a6af3a11b8acd5190b57f1f5f825693f64d08f830e8a4fe5021c8d28ecb883"
+   },
+   "path": "assembly/figures/step-07.blend",
+   "programs": {
+    "blender": "Blender 5.2.1 LTS"
+   },
+   "type": "blender"
+  },
+  {
+   "inputs": {
+    "assembly/figures/step-08.blend": "ecefa36f640ca8d6a150c741a515e5fe57e679548862505f46786399a7f4ad33"
    },
    "name": "figure-step-08",
    "options": "fad95649d5122914e0fcee584d695cfb69f0a2150a04a6338761e2565439a95f",
@@ -94,7 +124,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-09.blend": "574c929e9a010e8c3a12737e794906285797e9490ca24e920bb765fe8c95c3e8"
+    "assembly/figures/step-09.blend": "b24743c3de620365e03bcc83549371d6b56fb6bce7698f368856c45253b2a723"
    },
    "name": "figure-step-09",
    "options": "c57ac4dd38c996d7cf04742b78e5b7c5dccb120b40c86dd0c81498ef4509255d",
@@ -109,7 +139,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-10.blend": "eba8701e70d4b97b435b5b26f3f1fee48eb0aad480200447a737c943a5bf4661"
+    "assembly/figures/step-10.blend": "e0939e948471cf153d206d5c24107ca515782e7ec527cc944bce3da1e90b0daa"
    },
    "name": "figure-step-10",
    "options": "780e50cdd7fd44635fee85307ce0ee6881615697f78b1b35b469819b6902c15c",
@@ -124,7 +154,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-11.blend": "a0818ae73f6ffe585a90e8596dad2162b6b35d973c050c9e8ed61de892e19d2d"
+    "assembly/figures/step-11.blend": "bd7e93c539e9bbdbdb785acf8fe10ce3f7fafd641badcd897950794c64bcb0eb"
    },
    "name": "figure-step-11",
    "options": "c43218e5c3082f7ced913fb40a439f8e3858b2650924c4407289e7762a73cf97",
@@ -139,7 +169,7 @@
   },
   {
    "inputs": {
-    "assembly/figures/step-12.blend": "6bacbc327c48586e4374a081dbac394b07de32cdbe997aeec156869a845d30ad"
+    "assembly/figures/step-12.blend": "2d484888ebd6a31f36ce4c2f9fdbbc4e6ceb35c8458e33c21524c1e910b97c69"
    },
    "name": "figure-step-12",
    "options": "daa259b32eb64324e1182f6a70196bb985d70837ea6a3107cc6aed189694a5a1",
@@ -159,9 +189,9 @@
     "assembly/instructions/page-02.svg": "04fc7d7949624753f76a5b26c2bd530294df1eb06fa2a0183aa3a9beed5d4d33",
     "assembly/instructions/page-03.svg": "f8c0c90dcee18ebfb05201b40af3eec0f8ba56a381d679444c0507507de4ef45",
     "assembly/instructions/page-04.svg": "fe6df8055279d3472490a48e7333153fbea66ce4d8b92dac418d0b513decd230",
-    "assembly/instructions/page-05.svg": "6dfff92ea0f450439fa3bce26aa876986dacb0f2c0ac203539e166f295c04dad",
+    "assembly/instructions/page-05.svg": "b11f7ed4f22c36dc494a9a607744c1f1e2d1dae59438f86172a0f40ab5f025c5",
     "assembly/instructions/page-06.svg": "8886368eb6f716f76ba6baf087001f8dfd1d667a35ddd0bc7edfb296118543ad",
-    "assembly/instructions/page-07.svg": "839e6ed8dd11e35a1681703017c379f1323ada42919d225c0cfe9c1eb22b8b2c",
+    "assembly/instructions/page-07.svg": "39b394f1a9acf5a83887f40cbcdb6e9e60b8d3450ca636cc3cf5c30c014a8317",
     "assembly/instructions/page-08.svg": "f5577600b149ad7f27f45104bd080ad0e4f9cc3a2d243bc5a26039a1bd7d0c46",
     "assembly/instructions/page-09.svg": "95f6aab73dcaf18e9a409105709a8d65b2d29b5cb2e5c1242e664ec76044dc17",
     "assembly/instructions/page-10.svg": "9482c89be42b527551db82c1c8a0ce6d8ee5f9f9baa0f412337394cc3e2d505c",
@@ -171,7 +201,7 @@
    "name": "t1-assembly-instructions",
    "options": "069370dfe8601bd10bc92e50ce61c55d372df64830cc262add0aa39e4f6b9944",
    "outputs": {
-    "t1-assembly-instructions/t1-assembly-instructions.pdf": "56d819986c4d68ff34c0d754e920af7b9d14c907a0ac3912581fa38aa1571174"
+    "t1-assembly-instructions/t1-assembly-instructions.pdf": "1353f56dd3a28d17c9ed860c5f135d8c6eb546a8756fc73027460223454b064c"
    },
    "path": "assembly/instructions/page-00.svg",
    "programs": {

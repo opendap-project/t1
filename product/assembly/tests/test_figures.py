@@ -26,14 +26,15 @@ class Figures(unittest.TestCase):
             self.assertEqual(set(f["models"]), set(f["added"]) | set(f["context"]))
 
     def test_a_model_outside_an_export_or_missing_fails(self):
-        for bad in ("case/core/t1-case-core.step", "case/export/none.step", "case/export/t1-case-parts.toml"):
+        for bad in ("case/core/t1-case-core.step", "case/export/none.step", "case/export/t1-case-parts.toml",
+                    "export/t1-case-core.step"):
             d = doc()
             d["model"]["core"] = {"file": bad}
             with self.assertRaises(figures.FigureError, msg=bad):
                 figures.plan(d)
 
     def test_a_figure_naming_no_model_or_side_fails(self):
-        for change in ({"added": ["faceplate"]}, {"added": []}, {"side": "left"}):
+        for change in ({"added": ["back-cover-screw"]}, {"added": []}, {"side": "left"}):
             d = copy.deepcopy(doc())
             page = next(p for p in d["page"] if "figure" in p)
             page["figure"] = dict(page["figure"], **change)
@@ -53,8 +54,19 @@ class Figures(unittest.TestCase):
         pages = instructions.build()
         for name in figures.plan(doc()):
             self.assertIn("data:image/png;base64,", pages["page-%s.svg" % name[5:]])
-        self.assertNotIn("data:image/png", pages["page-05.svg"])
-        self.assertIn("No figure: no STEP export yet for", pages["page-05.svg"])
+        self.assertIn("the faceplate&apos;s frame, display and sleeves", pages["page-07.svg"].replace("'", "&apos;"))
+
+    def test_a_model_of_several_files_with_an_offset(self):
+        d = doc()
+        plan = figures.plan(d)
+        strips = plan["step-05"]["models"]["side-key-strips"]
+        self.assertEqual(len(strips["sha256"]), 2)
+        self.assertEqual(strips["offset_mm"], [0.0, 0.0, 2.042])
+        d["model"]["side-key-strips"]["offset_mm"] = [0.0, 0.0, 2.0]
+        self.assertNotEqual(figures.plan(d)["step-05"], plan["step-05"])
+        d["model"]["side-key-strips"]["offset_mm"] = [0.0, 2.0]
+        with self.assertRaises(figures.FigureError):
+            figures.plan(d)
 
 
 if __name__ == "__main__":

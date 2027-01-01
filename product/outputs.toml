@@ -36,11 +36,27 @@ name = "figure-step-04"
 
 [[source]]
 type = "blender"
+path = "assembly/figures/step-05.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-05"
+
+[[source]]
+type = "blender"
 path = "assembly/figures/step-06.blend"
 views = ["iso"]
 glb = false
 size = [1050, 900]
 name = "figure-step-06"
+
+[[source]]
+type = "blender"
+path = "assembly/figures/step-07.blend"
+views = ["iso"]
+glb = false
+size = [1050, 900]
+name = "figure-step-07"
 
 [[source]]
 type = "blender"

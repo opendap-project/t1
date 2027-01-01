@@ -34,6 +34,16 @@ class Frame(unittest.TestCase):
         self.assertGreater(b[2] - b[0], w + tol)
         self.assertGreater(b[3] - b[1], h + tol)
 
+    def test_the_microphones_bore_runs_from_the_foot_pocket_to_the_ledge_under_the_lens_port(self):
+        bore = next(f for f in self.p["features"] if f["id"] == "mic-bore")
+        foot = next(q for q in self.i["t"]["flex"]["pockets"] if q["name"] == "foot")
+        self.assertEqual(bore["at"], self.p["facts"]["port"]["at"])
+        self.assertLess(bore["z"][0], foot["top_z"])
+        self.assertGreater(bore["z"][1], self.p["facts"]["ledge_z"])
+        x, y = bore["at"]
+        b = foot["box"]
+        self.assertTrue(b[0] < x - bore["r"] and x + bore["r"] < b[2] and b[1] < y - bore["r"] and y + bore["r"] < b[3])
+
     def test_the_lens_port_meets_the_glass_rules_and_fails_at_the_band_edge(self):
         port = self.p["facts"]["port"]
         self.assertEqual(port["at"][0], 0.0)                  # FPT-024: centred below the display

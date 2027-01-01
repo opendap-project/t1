@@ -150,6 +150,11 @@ def plan(i):
            "box": _box(arm[2], foot[3], arm[2] + ir + g, foot[3] + ir + g)}]
     f += [{"id": "flex-pocket-%s" % p["name"], "kind": "box", "op": "cut", "box": p["box"],
            "z": [seat, p["top_z"]]} for p in t["flex"]["pockets"]]
+    lp = t["lens"].get("port")
+    if lp:                              # the microphone's bore, from its pocket's ceiling (the gasket) to the ledge
+        ceiling = next(q["top_z"] for q in t["flex"]["pockets"] if q["name"] == lp["bore_from_pocket"])
+        f.append({"id": "mic-bore", "kind": "cyl", "op": "cut", "at": list(lp["at_mm"]), "r": lp["bore_mm"] / 2,
+                  "z": [ceiling - 0.01, front + 0.01]})
     f += lands(i, edge)
     f += fingers(i, pocket)
     lens = [round(2 * (edge[0] - rim - lc), 3), round(2 * (edge[1] - rim - lc), 3)]

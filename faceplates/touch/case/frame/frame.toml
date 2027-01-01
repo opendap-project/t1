@@ -49,7 +49,7 @@ clearance_mm = 0.1              # design choice: the far walls clear the largest
 at = [{ wall = "right", at = -15.0 }, { wall = "right", at = 15.0 }, { wall = "bottom", at = 14.0 }]
 root_side = [-1, 1, 1]
 beam_mm = [12.0, 0.5, 0.85]
-z_mm = [8.0, 10.8]
+z_mm = [8.63, 10.8]             # above the foot pocket (8.43) and its 0.2 relief, where J301 reaches under the bottom finger
 bump_mm = 3.0
 press_min_mm = 0.1
 strain_max_from = "case/studies/faceplate-location/inputs.toml"   # the lands' limit (option f, land_strain_max)
@@ -78,6 +78,8 @@ position_tol_mm = 0.1           # Machining Glass design guide: +-0.05 to 0.2 on
 dia_over_t_min = 1.0            # Tecnoglass, holes and notches: diameter over t + 1/16 in (scaled, no floor)
 edge_over_t_min = 2.0           # Vectra Glass, fabrication: hole rim to edge 2 t (scaled, no floor)
 ink_clearance_mm = 0.2          # design choice, UNVERIFIED: the border print kept off the hole's edge, each side
+bore_mm = 1.2                   # the frame's bore under the hole, from the foot's pocket to the ledge (parts-flex duct study: f1 16.6 kHz, 15.0 to 18.5 for the bore +-0.55)
+bore_from_pocket = "foot"       # the pocket whose ceiling the microphone's gasket meets
 mesh_mm = 2.4                   # design choice, UNVERIFIED: the acoustic mesh's disc, in the edge adhesive's layer
 rule_sources = "tecnoglass.com/products/monolithic-glass/holes-and-notches; vectraglass.com/fabrication; machiningglass.com/resources/design-guide-for-holes-slots-and-edges-in-custom-glass-parts"
 
@@ -122,5 +124,6 @@ corners_from = { pcb = "faceplates/touch/hardware/faceplate-flex/flex.toml#pcb" 
 stack_from = "faceplates/touch/hardware/anchor-stack.toml#layer"
 pockets = [
   { name = "foot", box = [-26.75, -46.2, 11.45, -40.2], top_z = 8.43, parts = "J301, J302 (FH12, 2.0 over the flex's back face) and the foot's passives" },
+  { name = "foot-j301", box = [11.45, -45.55, 17.3, -40.2], top_z = 8.43, parts = "J301 moved east (flex option c: its STEP x 4.0 to 17.1, y -45.35 to -40.75, top 8.283), plus 0.2; stops north of land 6's slot" },
   { name = "head", box = [-2.75, 43.5, 13.0, 46.2], top_z = 7.3, parts = "the head's ambient light sensor, status LED and passives" },
 ]

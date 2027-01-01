@@ -19,4 +19,4 @@ files:
     domain: mechanics
 mechanics:
   mass_g: 5.3
-  center_of_gravity_mm: [-0.736, -2.999, 9.226]
+  center_of_gravity_mm: [-0.862, -2.382, 9.249]

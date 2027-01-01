@@ -87,6 +87,15 @@ tol = [
 ]
 
 [[critical]]
+name = "Microphone bore"
+features = ["mic-bore"]
+what = "the microphone's acoustic bore from the foot pocket's ceiling (the gasket's seat) to the lens's ledge, under the lens's port (FPT-024): its diameter sets the duct's first resonance (16.6 kHz, faceplate flex duct model)"
+tol = [
+  { on = "diameter", plus = 0.05, minus = 0.05, source = "design choice: well inside the duct model's +-0.55 band (15.0 to 18.5 kHz)" },
+  { on = "position to B and C", plus = 0.1, minus = 0.1, source = "the lens's port position tolerance (frame.toml [lens.port])" },
+]
+
+[[critical]]
 name = "Display pocket (D, E)"
 features = ["display-pocket"]
 what = "the display module's pocket: its left and top walls the datums the module is pushed against (the edges its active area is dimensioned from, E35GH Rev 1.0 p. 3), its right and bottom walls clearing the largest module (+-0.3, p. 2) by 0.1"
@@ -114,4 +123,4 @@ tol = [
   { on = "ledge height to A", plus = 0.05, minus = 0.05, source = "design choice: the lens's front within 0.05 of the rim" },
   { on = "pocket width and height", plus = 0.05, minus = 0.0, source = "design choice: the lens's 0.1 clearance each side" },
 ]
-tag_at = { xy = [0.0, -44.8] }
+tag_at = { xy = [-10.0, -44.8] }

@@ -1,0 +1,15 @@
+# The strips' consigned lines: parts the prototype assembler may not stock, supplied with the order
+# (opendap.consignment/v1, read by tools' odw pcb fab --consign; pcb/fab.py passes it with --boards N). Quantities come
+# from the package's BOM and the assembly house file's published attrition; this file names the lines only. As the
+# touch faceplate flex's connectors: the assembler's stock of these switches was not read, so they are supplied.
+# The lock nut joins when its part is chosen (spec §6).
+
+schema = "opendap.consignment/v1"
+
+[[line]]
+mpn = "EVQP7A01P"
+reason = "Action switch (2.2 N), left strip"
+
+[[line]]
+mpn = "EVQP7J01P"
+reason = "Vol+, Vol- and Main switches (1.6 N), both strips"

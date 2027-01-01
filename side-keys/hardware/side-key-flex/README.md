@@ -4,7 +4,7 @@ The KiCad 10 projects of the T1 side-key strips: the two 2-layer flex strips tha
 
 - **Schematics:** tools' schematic engine (`odw sch generate left/schematic.toml`, and `right/`) runs `generator/strip.py`, which draws the tail (contact map: spec §2) and the strip's EVQ-P7 switches, each line to ground. The switches keep the board's references and nets. `--check` fails on any stale output.
 - **Boards:** `python3 pcb/build.py [left|right]` computes each strip in plain Python (`pcb/layout.py`) from `strips.toml` and the case data. The tail's stubs, the GND bar that joins contacts 1 to 6 and the switch lines (along the tail, then 45 degrees into a lane beside the signal lands) are drawn there; the router places only the GND plane's vias. It takes references, symbol paths and net names from the schematic's netlist, writes the board with KiCad's Python (`pcb/kicad_write.py`), applies the route data (`--route`: tools' `odw route`, `route/profile.toml`) and clips the footprints' silk (tools' `odw pcb silk`). `--check` fails on a stale board, `--drc` runs KiCad's DRC with the composed rules.
-- **Fab package:** `python3 pcb/fab.py left|right` runs tools' `odw pcb fab` with the stack-up, the fab notes and the strip's title; the package includes the IPC-D-356 netlist and the flex outputs (stiffener layers, bend lines, drawing). It goes in `<side>/fab/`, which is never committed.
+- **Fab package:** `python3 pcb/fab.py left|right` runs tools' `odw pcb fab` with the stack-up, the fab notes and the strip's title; the package includes the IPC-D-356 netlist and the flex outputs (stiffener layers, bend lines, drawing). It goes in `<side>/fab/`, which is never committed. The strips come in the fab's own flex array, both strips together (fab notes Q6): tools' `odw pcb panel` does not draw flex arrays yet, and the fab publishes no flex array rules to check one against.
 - **Budget:** `python3 pcb/build.py --budget` prints the tail's budget against the bend rule (FFX-28) and each lock's clearance to the switch lands, for both strips, as an evaluation matrix; it exits 1 while a row fails.
 
 ## Status
@@ -26,6 +26,7 @@ The strips' geometry (outlines, switch and lock positions, the lands, the lock h
 | `left/`, `right/` | One KiCad project per strip: `schematic.toml`, the generated project, root sheet, `tail.kicad_sch` and `switches.kicad_sch`, library tables; the rule sources (`side-key-<side>.dru.toml`) and the composed rules; the craft check configuration |
 | `pcb/` | `layout.py` (outline, lock holes, parts, tail, bend, stiffeners, the budget), `kicad_write.py` (KiCad's Python), `build.py`, `fab.py` (the fab package), `env.py`; tests: `python3 -m unittest discover -s pcb/tests` |
 | `probe.toml` | The bare strips' flying-probe access (`odw pcb probe`), as the touch faceplate flex's |
+| `consign.toml` | The consigned lines (the EVQ-P7 switches): `pcb/fab.py <side> --boards N` adds the consignment list with the pieces to supply |
 | `route/profile.toml` | The route profile for both strips (the GND plane on L2) |
 | `stackup.toml` | The touch faceplate flex's stack-up v1, unchanged (spec §3; a test keeps them equal) |
 | `fab-notes.toml` | The fab notes and the questions for the fab, for both strips; `pcb/build.py` writes them on each board's `User.Comments` layer |
@@ -41,4 +42,5 @@ Product rules: [`../rules/side-key-flex.kicad_dru`](../rules/side-key-flex.kicad
 | `pcb/build.py --budget` | every row passes: the tail against FFX-28 at the worst mouth (21.5), the locks against the lands and the outline |
 | `pcb/tests` (layout, lines, bars, budget, stack-up, probe) | pass |
 | Flying-probe access (`odw pcb probe`, `probe.toml`) | every net reached: left 4, right 2 |
+| Stencil (`odw pcb stencil`, area-ratio floor 0.66; `pcb/tests/test_stencil.py` at the notes' thickness) | every aperture passes at 0.08, 0.10 and 0.12 mm: left 12, right 4; the fab notes take 0.08 mm |
 | `pcb/build.py --check` | the committed boards are current |

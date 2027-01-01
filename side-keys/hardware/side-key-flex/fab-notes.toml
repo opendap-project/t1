@@ -38,6 +38,11 @@ id = "Q5"
 text = "Please run your flying-probe net test on the bare strips against the netlist in the package (IPC-D-356 and IPC-2581), not one extracted from the Gerbers."
 sources = "spec §8 (test)"
 
+[[question]]
+id = "Q6"
+text = "Both strips are small (24.0 x 3.95 mm and 16.6 x 3.95 mm, each with an 8.1 mm tail, 3.0 mm wide): please deliver them in your own flex array, left and right strips together, with the stiffeners bonded and the tabs you use for flex. What array, tab width and tab positions do you propose, and where may a tab not sit (we would keep it off the tail's fingers, the bend areas and the steel's edge)?"
+sources = "tools odw pcb panel (a flex array is not in the tool yet: the fab publishes no flex array rules); spec §4, §5"
+
 [[note]]
 section = "Board"
 text = "Flexible printed circuit, 2 layers, polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper. Outline per Edge.Cuts, with the two lock holes; the FH35C tail's width 3.0 +/-0.05 mm is a stated requirement."
@@ -71,6 +76,16 @@ sources = "spec §6, §7 (K1)"
 section = "Assembly"
 text = "Switches (EVQ-P7) and lock nuts reflowed on the front in one pass, per the EVQ-P7's recommended reflow conditions (ANCTB21E)."
 sources = "ANCTB21E; spec §8"
+
+[[note]]
+section = "Assembly"
+text = "Solder paste stencil 0.08 mm on the front, apertures as the paste layer gives (the touch faceplate flex's stencil thickness): every aperture's area ratio is well over 0.66 (the EVQ-P7's 1.4 x 1.05 mm lands); the back has no paste."
+sources = "odw pcb stencil (left 12 and right 4 apertures pass at 0.08, 0.10 and 0.12 mm; pcb/tests/test_stencil.py); area-ratio floor 0.66, IPC-7525 as secondary sources give it (UNVERIFIED)"
+
+[[note]]
+section = "Assembly"
+text = "The EVQ-P7 switches are consigned with the order (the package's consignment list, with the quantities for the strips ordered)."
+sources = "consign.toml"
 
 [[note]]
 section = "Test"

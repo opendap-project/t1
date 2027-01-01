@@ -13,6 +13,15 @@
 
 The material values are typical ones (**UNVERIFIED**), as in the anchor-joint study.
 
-**Result** ([`results.md`](results.md)). At low scale, tapped PC: the 3 mm screw, 0.794 mm of shortest engagement, the PC thread strips first at 0.042 N m, so the specified torque is **0.009 to 0.013 N m** with a torque-limited PH0 driver, and its clamp (28 N) holds the pins' 3 N nine times over. The 4 mm screw would bottom in the hole. A stripped PC thread is not a benign failure, unlike the anchors' seat: the torque-limited driver is needed at assembly and at repair, and whether a driver sets 0.01 N m, and how many re-tightenings the tapped PC takes, are **UNVERIFIED** (the prototype checks both). At high scale a brass insert moves the first failure to the head's seat (0.109 N m) and the torque to 0.026 to 0.036 N m; the insert's pull-out from the PC is not computed.
+**Result** ([`results.md`](results.md)).
+
+- **Low scale, tapped PC.** The 3 mm screw gives 0.794 mm of shortest engagement, and the 4 mm screw would bottom in the hole. The PC thread strips first, at 0.042 N m, so the specified torque is **0.009 to 0.013 N m**. Its clamp (28 N) holds the pins' 3 N nine times over.
+  - A stripped PC thread is not a benign failure, unlike the anchors' seat. Whether a torque driver sets 0.01 N m, and how many re-tightenings the tapped PC takes, are **UNVERIFIED**.
+- **Brass insert in the present lug: fails.** The lug is 2.0 mm thick and 3.8 mm wide. The shortest catalogue M1.6 heat-set insert found, RAF M16X115H, is 3.28 mm long, needs a 3.0 mm hole, and asks for a 6.25 mm boss.
+- **Heat-set insert in a boss (the design at both scales).** The lug grows into a 6.25 mm round boss toward the board. Its top stays 0.2 mm under the lowest back part over it, and the core's build checks that.
+  - The hole is 0.5 mm deeper than the insert. An M1.6 × 5 screw engages 2.755 mm at least.
+  - The first failure moves to the head's seat on the PC ear, at 0.109 N m. That failure is benign: the head sinks and nothing strips. The specified torque becomes **0.026 to 0.036 N m**.
+  - The insert's pull-out and torque-out in PC are not stated on its sheet (**UNVERIFIED**).
+  - The insert goes in by a soldering-iron tip at low scale and by a heat-staking press at high scale.
 
 **Run.** `python3 run.py [--check]`; tests: `python3 -m unittest discover -s tests`.

@@ -35,13 +35,16 @@ def shear_areas(k):
     return math.pi * d1 * (0.5 + 0.57735 * (d2 - d1) / p), math.pi * d * (0.5 + 0.57735 * (d - d2) / p)
 
 
-def fit(c, length):
-    g, k = c["geometry"], c["screw"]
+def fit(c, length, o=None):
+    """One length in one option's hole: a tapped hole (its depth less the incomplete threads) or an insert (its
+    thread length, in a hole deeper than it)."""
+    g, k, o = c["geometry"], c["screw"], o or {}
     seat = g["ear_top_z_mm"] - g["ear_height_mm"]
     tip = seat + length
     s = math.hypot(c["tolerance"]["ear"], js15(c, length))
-    bottom = g["ear_top_z_mm"] + g["hole_depth_mm"]
-    full = g["hole_depth_mm"] - g["incomplete_pitches"] * k["pitch_mm"]
+    depth = o.get("hole_depth_mm", g["hole_depth_mm"])
+    bottom = g["ear_top_z_mm"] + depth
+    full = o.get("thread_mm", depth - g["incomplete_pitches"] * k["pitch_mm"])
     engaged = max(0.0, min(full, tip - s - g["ear_top_z_mm"]))
     return {"length": length, "tip": (round(tip - s, 3), round(tip + s, 3)), "engaged": round(engaged, 3),
             "clear": tip + s <= bottom - g["tip_clearance_mm"] + 1e-9}
@@ -49,9 +52,12 @@ def fit(c, length):
 
 def evaluate(c, o):
     k, d = c["screw"], c["design"]
-    fits = [fit(c, n) for n in k["lengths_mm"]]
+    fits = [fit(c, n, o) for n in k["lengths_mm"]]
     ok = [f for f in fits if f["clear"] and f["engaged"] > 0]
     r = {"key": o["key"], "name": o["name"], "fits": fits}
+    if o.get("fails"):
+        r["verdict"] = "fail: " + o["fails"]
+        return r
     if not ok:
         r["verdict"] = "fail: no length clears the hole's bottom"
         return r

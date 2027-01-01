@@ -33,7 +33,7 @@ clearance_mm = 1.8           # the ear's hole, ISO 273 medium (box.toml screw_cl
 rm_mpa = 700
 rp_mpa = 450
 stress_area_mm2 = 1.27
-lengths_mm = [3, 4, 5]
+lengths_mm = [3, 4, 5, 6]
 
 [design]
 nut_factor = 0.2             # T = K F d, as the anchor-joint study (dry; UNVERIFIED for steel into PC)
@@ -55,6 +55,22 @@ material_source = "PC yield 62 MPa, the anchor-joint study's value (UNVERIFIED)"
 
 [[option]]
 key = "brass-insert"
-name = "Brass threaded insert in the core (high scale, box.toml lug_thread.high: the part UNVERIFIED)"
+name = "Brass threaded insert in the present lug (2.0 mm thick)"
 material_mpa = 360
 material_source = "brass CuZn39Pb3, EN 12164 lower bound (the anchor-joint study's value, UNVERIFIED); the insert's pull-out from the PC is not computed"
+# No catalogue M1.6 heat-set insert is as short as the lug: the smallest found is 3.28 mm long (below).
+fails = "the lug is 2.0 mm thick and 3.8 mm wide; the insert is 3.28 mm long and asks for a 6.25 mm boss"
+
+[[option]]
+key = "heat-set-boss"
+name = "Tapered brass heat-set insert in a boss grown from the lug toward the board"
+# RAF M16X115H (Digi-Key's copy of RAF's sheet): M1.6 x 0.35, brass, tapered, length E 0.129 in (3.28 mm), hole F
+# 0.118 in (3.0 mm), boss size 0.246 in (6.25 mm). Its hole 0.5 mm deeper than the insert, so the tip can pass it.
+# The boss: 6.25 mm round at the screw's centre, from the lug's underside toward the board, its top 0.2 mm under
+# the lowest back part over it (C901, z 2.298): checked by the core's build. Installed by a soldering-iron tip at
+# low scale and a heat-staking press at high scale. Pull-out from the PC UNVERIFIED (the insert's sheet states none).
+material_mpa = 360
+material_source = "brass CuZn39Pb3, EN 12164 lower bound (UNVERIFIED); the insert's torque-out and pull-out in the PC not stated"
+hole_depth_mm = 3.78
+thread_mm = 3.28
+insert = { part = "RAF M16X115H", length_mm = 3.28, hole_mm = 3.0, boss_mm = 6.25, source = "RAF M16X115H sheet (Digi-Key media copy, read 2027-01-01)" }

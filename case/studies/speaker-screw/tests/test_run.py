@@ -42,6 +42,16 @@ class Study(unittest.TestCase):
         self.assertLessEqual(r["spec"][1] * self.c["design"]["margin_target"], r["torques"][r["first"]])
         self.assertTrue(r["holds"])
 
+    def test_the_insert_needs_the_boss(self):
+        rows = {o["key"]: run.evaluate(self.c, o) for o in self.c["option"]}
+        self.assertTrue(rows["brass-insert"]["verdict"].startswith("fail"))
+        boss = rows["heat-set-boss"]
+        self.assertEqual(boss["verdict"], "pass")
+        self.assertEqual(boss["fit"]["length"], 5)
+        self.assertEqual(boss["first"], "head seat yields")
+        opt = next(o for o in self.c["option"] if o["key"] == "heat-set-boss")
+        self.assertEqual(opt["thread_mm"], opt["insert"]["length_mm"])
+
     def test_results_current(self):
         with open(run.RESULTS, encoding="utf-8") as fh:
             self.assertEqual(fh.read(), run.report(self.c))

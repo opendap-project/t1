@@ -2,7 +2,7 @@
 
 # Main board BOM, variant `production`
 
-The parts the schematic places, with the variant file `hardware/variants/production.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 209 rows, 825 parts fitted, 10 not fitted.
+The parts the schematic places, with the variant file `hardware/variants/production.toml` applied (DNP and alternates), grouped by value, footprint and part. **BOM line** is the line of [BOM v1](../specs/bom.md) §2 whose `mpns` name the part; a generic capacitor or resistor has none (BOM v1 §5). 209 rows, 829 parts fitted, 10 not fitted.
 
 | Qty | Value | Part (MPN) | Manufacturer | Footprint | BOM line | Blocks | Fitted | References |
 |---|---|---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 1 | 22 µH | XFL3012-223MEC | Coilcraft | `coilcraft:L_Coilcraft_XFL3012` | 52 | `blk.fp-backlight` | yes | L5401 |
 | 1 | IM73D122V01XTMA1 | IM73D122V01XTMA1 | Infineon | `infineon:Infineon_PG-LLGA-5-3_3x4mm_P0.7mm_BottomPort` | 34 | `blk.mic-ambient` | yes | MK3901 |
 | 1 | CSD17575Q3 | CSD17575Q3 | Texas Instruments | `texas-instruments:Texas_Q3_SON-8_3.3x3.3mm_P0.65mm` | 120 | `blk.charger` | yes | Q701 |
-| 7 | DMG1012T | DMG1012T-7 | Diodes Incorporated | `T1_Main_Board:SOT-523` | 35, 119 | `blk.hat-5v`, `blk.hpa-rails`, `blk.maskrom`, `blk.rp2354`, `blk.thermal-backstop` | yes | Q2801 Q3501 Q4101 Q4801 Q7001 Q7002 Q7003 |
+| 9 | DMG1012T | DMG1012T-7 | Diodes Incorporated | `T1_Main_Board:SOT-523` | 35, 119 | `blk.hat-5v`, `blk.hpa-rails`, `blk.maskrom`, `blk.rp2354`, `blk.thermal-backstop` | yes | Q2801 Q3501 Q4101 Q4801 Q7001 Q7002 Q7003 Q7004 Q7005 |
 | 1 | DMP3099L | DMP3099L-7 | Diodes Incorporated | `T1_Main_Board:SOT-23` | 119 | `blk.hpa-rails` | yes | Q2802 |
 | 1 | 1.02 MΩ | RC0402FR-071M02L | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.charger` | yes | R501 |
 | 10 | 100 kΩ | RC0402FR-07100KL | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.charger`, `blk.hat-5v`, `blk.hpa-rails`, `blk.mclk` | yes | R502 R504 R2407 R2408 R2409 R2410 R2806 R2807 R2808 R4804 |
@@ -85,7 +85,7 @@ The parts the schematic places, with the variant file `hardware/variants/product
 | 5 | 10 kΩ | RC0402FR-0710KL | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.charger`, `blk.hat-5v`, `blk.usb-c`, `blk.usb-vbus-out` | yes | R506 R4503 R4601 R4604 R4802 |
 | 1 | 45.3 kΩ | RT0402BRD0745K3L | YAGEO | `T1_Main_Board:R_0402_1005Metric` | — | `blk.charger` | yes | R507 |
 | 1 | 6.04 kΩ | RC0201FR-076K04L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger` | yes | R601 |
-| 5 | 1 kΩ | RC0201FR-071KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger`, `blk.maskrom`, `blk.rp2354`, `blk.thermal-backstop` | yes | R602 R3509 R4106 R7007 R7008 |
+| 7 | 1 kΩ | RC0201FR-071KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger`, `blk.maskrom`, `blk.rp2354`, `blk.thermal-backstop` | yes | R602 R3509 R4106 R7007 R7008 R7009 R7010 |
 | 1 | 5.23 kΩ | RC0201FR-075K23L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger` | yes | R603 |
 | 1 | 30.1 kΩ | RC0201FR-0730K1L | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger` | yes | R604 |
 | 19 | 10 kΩ | RC0201FR-0710KL | YAGEO | `Resistor_SMD:R_0201_0603Metric` | — | `blk.charger`, `blk.emmc`, `blk.fp-connector`, `blk.fp-controls`, `blk.fp-display`, `blk.gpio-expander`, `blk.mic-main`, `blk.soc` | yes | R605 R1303 R1304 R1312 R1319 R3802 R3803 R3804 R5305 R5306 R6001 R6105 R6501 R6701 R6705 R6706 R6707 R6708 R6709 |

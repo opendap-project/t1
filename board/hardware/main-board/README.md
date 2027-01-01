@@ -75,7 +75,7 @@ Every sheet carries the block's notes (function, absent state, constraint IDs, A
 | 67 | `gpio-expander.kicad_sch` | `blk.gpio-expander` | TCA6416A at 0x21 with the off-state pull-downs and the input pull-ups |
 | 68 | `haptics.kicad_sch` | `blk.haptics` | DRV2605L at 0x5A, LRA contacts, link #19 |
 | 69 | `buttons/buttons.kicad_sch` | `blk.buttons` | Power, Vol+, Vol− (PTS815) and Action (PTS815, 400 gf code) to ground, 4 × TPD1E10B06, the Vol− pull-up; the thermal backstop's sheet hangs from it so its references come last |
-| 70 | `buttons/thermal-backstop.kicad_sch` | `blk.thermal-backstop` | TLV7041 on a 100 kΩ board NTC; `THERM_TRIP` stops charging through the BQ25798 CE (R602, 1 kΩ) and two DMG1012T shed the HAT 5 V and the headphone LDOs, 1 kΩ from each software driver; a third gives the readback `THERM_TRIP_N` to expander P05 (board ADR 0037) |
+| 70 | `buttons/thermal-backstop.kicad_sch` | `blk.thermal-backstop` | TLV7041 on a 100 kΩ board NTC; `THERM_TRIP` stops charging through the BQ25798 CE (R602, 1 kΩ) and DMG1012T shed the HAT 5 V, the OPA1622 enables and the headphone LDOs, 1 kΩ from each software driver; a third gives the readback `THERM_TRIP_N` to expander P05 (board ADR 0037) |
 
 Every block in use in the feature-block catalog has its sheet, and so has `blk.shields` (BOM v1 line 90, not fitted). The RK3566 USB, multi-PHY and CSI RX units are on `blk.soc-phy`; the reserved balls (`RSVD_*` in pinout v1), the spares pinout v1 leaves without a pad and the unused PHY balls carry no-connect flags.
 

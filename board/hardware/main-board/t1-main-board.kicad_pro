@@ -254,7 +254,9 @@
         "HPA_RAIL_EN",
         "HPA_LDO_DRV_EN",
         "HPA_LDO_EN",
+        "HPA_SE_DRV_EN",
         "HPA_SE_EN",
+        "HPA_BAL_DRV_EN",
         "HPA_BAL_EN"
       ],
       "HP_SE": [
@@ -1655,6 +1657,10 @@
       },
       {
         "netclass": "ZONE_CORE",
+        "pattern": "*/HPA_BAL_DRV_EN"
+      },
+      {
+        "netclass": "ZONE_CORE",
         "pattern": "*/HPA_BAL_EN"
       },
       {
@@ -1668,6 +1674,10 @@
       {
         "netclass": "ZONE_CORE",
         "pattern": "*/HPA_RAIL_EN"
+      },
+      {
+        "netclass": "ZONE_CORE",
+        "pattern": "*/HPA_SE_DRV_EN"
       },
       {
         "netclass": "ZONE_CORE",

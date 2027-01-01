@@ -1893,12 +1893,12 @@ line = 149
 section = "2.7"
 subsystem = "Power"
 function = "Hardware thermal backstop (`blk.thermal-backstop`, board ADR 0037; T1-086, T1-083)"
-part = "TI TLV7041DBVR (SOT-23-5) comparator; Murata NCP15WF104F03RC 100 kΩ NTC (0402); Rtop 31.6 kΩ, R1 365 kΩ, R2 301 kΩ 0.1 % thin film, Rh 4.22 MΩ, two 100 kΩ pull-ups, 100 nF; three DMG1012T (line 35); two 1 kΩ series resistors; the CE resistor becomes 1 kΩ from `THERM_TRIP`"
-qty = "1 U + 1 RT + 8 R + 1 C + 3 Q"
+part = "TI TLV7041DBVR (SOT-23-5) comparator; Murata NCP15WF104F03RC 100 kΩ NTC (0402); Rtop 31.6 kΩ, R1 365 kΩ, R2 301 kΩ 0.1 % thin film, Rh 4.22 MΩ, two 100 kΩ pull-ups, 100 nF; five DMG1012T (line 35); four 1 kΩ series resistors; the CE resistor becomes 1 kΩ from `THERM_TRIP`"
+qty = "1 U + 1 RT + 10 R + 1 C + 5 Q"
 status = "Proposed (ADR 0037)"
 driver = "none (expander P05 input, `THERM_TRIP_N`)"
-second_source = "Microchip MCP6566T-E/OT on the same land (KiCad's symbol gives the same pinout; datasheet **UNVERIFIED**)"
-notes = "Open-drain, 335 nA (SLVSE13J p. 8); output high-Z below the power-on reset (p. 17), so the pull-up trips: fails safe. From vcc3v3_sys, always on: 30 µA at 25 °C. Trip at a board temperature of 57.8 °C nominal, 56.9–59.1 °C over every tolerance, release 54.0 °C (studies/thermal/backstop). `THERM_TRIP` drives the BQ25798 CE (active-low, SLUSDV2C Table 5-1 pin 13) through 1 kΩ, so charging stops with no register able to undo it, and pulls `HAT5V_EN` and `HPA_LDO_EN` low; the software drivers reach those two through 1 kΩ. Expander P05 reads `THERM_TRIP_N` from its own FET, so it can never drive `THERM_TRIP`. NTC values and the RT0402 range **UNVERIFIED**. Every variant"
+second_source = "Open: none named until its datasheet has been read (ADR 0037)"
+notes = "Open-drain, 335 nA (SLVSE13J p. 8); output high-Z below the power-on reset (p. 17), so the pull-up trips: fails safe. From vcc3v3_sys, always on: 30 µA at 25 °C. Trip at a board temperature of 57.8 °C nominal, 56.9–59.1 °C over every tolerance, release 54.0 °C (studies/thermal/backstop). `THERM_TRIP` drives the BQ25798 CE (active-low, SLUSDV2C Table 5-1 pin 13) through 1 kΩ, so charging stops with no register able to undo it, and pulls `HAT5V_EN`, `HPA_LDO_EN` and the OPA1622 enables `HPA_SE_EN` and `HPA_BAL_EN` low; the software drivers reach them through 1 kΩ. Expander P05 reads `THERM_TRIP_N` from its own FET, so it can never drive `THERM_TRIP`. NTC values and the RT0402 range **UNVERIFIED**. Every variant"
 mpns = ["TLV7041DBVR", "NCP15WF104F03RC"]
 
 [[unlisted]]

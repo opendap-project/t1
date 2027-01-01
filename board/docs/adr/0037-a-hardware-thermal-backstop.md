@@ -43,26 +43,30 @@
 3. **It sheds all three loads at once.**
    - **Charging:** `THERM_TRIP` drives the BQ25798 CE pin through 1 kΩ, in place of the 10 kΩ pull-down CE had. CE is an active-low charge enable (SLUSDV2C Table 5-1, pin 13). The comparator sinks while the board is cool, so charging runs under the `EN_CHG` bit as before. When the comparator trips, CE goes high and charging stops. CE has no software driver, so no register setting and no watchdog reset undoes it.
    - **The HAT supply:** a DMG1012T on `THERM_TRIP` pulls `HAT5V_EN` low on the load side, at the eFuse #A EN and the 5.1 V buck's OR. That turns off the HAT's 5 V.
-   - **The headphone stage:** a DMG1012T pulls `HPA_LDO_EN` low on the load side. That turns off the four headphone LDOs (LT3045 × 2, LT3094 × 2), and with them the stage's dissipation.
-   - Each software driver reaches its enable through a 1 kΩ series resistor, so a FET never shorts a push-pull output: expander P02 for `HAT5V_EN`, SoC ball 1T6 for `HPA_LDO_EN`. The driver-side nets are `HAT5V_DRV_EN` and `HPA_LDO_DRV_EN`. The software controls and the backstop therefore combine as a wired-AND: either one can turn a load off, and software cannot turn one on against the backstop.
+   - **The headphone stage, amplifiers first:** DMG1012Ts pull `HPA_SE_EN` and `HPA_BAL_EN`, the OPA1622 enables, low, and one more pulls `HPA_LDO_EN`, which turns off the four headphone LDOs (LT3045 × 2, LT3094 × 2), and with them the stage's dissipation. All three fall together. The amplifiers shut down while the ±6 V rails still decay on the LDOs' output capacitors into amplifiers that draw 5 µA per half in shutdown (power tree §4.1; their outputs are not high impedance in shutdown, SBOS727B §7.4.1). That is the order of the normal power-down (power tree §6.3: OPA1622 EN low, then the rails), without its first step, the DAC's soft-mute, which only software reaches.
+   - Each software driver reaches its enable through a 1 kΩ series resistor, so a FET never shorts a push-pull output: expander P02 for `HAT5V_EN`, SoC balls 1T6, 1L1 and AC2 for `HPA_LDO_EN`, `HPA_SE_EN` and `HPA_BAL_EN`. The driver-side nets are `HAT5V_DRV_EN`, `HPA_LDO_DRV_EN`, `HPA_SE_DRV_EN` and `HPA_BAL_DRV_EN`; each enable's pull-down stays on its load side (PCB-P-18). The software controls and the backstop therefore combine as a wired-AND: either one can turn a load off, and software cannot turn one on against the backstop.
 4. **Readable, never drivable.** A third DMG1012T on `THERM_TRIP` pulls `THERM_TRIP_N` low, against its own 100 kΩ pull-up, and `THERM_TRIP_N` goes to expander P05. That port was a spare output and becomes an input, so its change raises `EXP_INT_N`. Even configured as an output, P05 reaches only `THERM_TRIP_N`, never `THERM_TRIP`. The governor reads the readback, and the user is told which limit acted and why (BRD-049, product ADR 0010).
-5. **Fails safe.**
-   - A comparator without supply, or one that fails open, leaves `THERM_TRIP` pulled high, so the backstop trips.
-   - When vcc3v3_sys is off, VSYS is gone and nothing dissipates.
+5. **The transient at the jack is accepted for a failure backstop only.** A trip mutes the output without the DAC's soft ramp, so a click can reach the headphones. Its size is not known until measured (**UNVERIFIED**; evaluation v5-15 records it at both jacks). The backstop acts only when the governor has failed, so a click then is accepted (T1-040 governs normal use, where the governor acts first). If the measured click is audible, the output mute shunts' footprints (BOM line 100, DNP) are the fix, driven from `THERM_TRIP`.
+6. **Powered first, fails safe.**
+   - The comparator, its divider and both pull-ups sit on **vcc3v3_sys**. Its EN is tied to VSYS_LV, whose EN is tied to VSYS, so it rises with the battery or the adapter, before any software runs.
+   - Every shed enable's driver is powered from vcc3v3_sys or from a rail behind it: expander P02 (VCCP on vcc3v3_sys), ball 1T6 (VCCIO7, vcc3v3_sys), balls 1L1 and AC2 (VCCIO6, vccio6_1v8 from vcc_1v8, RK809 BUCK5, whose input is vcc3v3_sys). No load can be enabled before the comparator has power, and software enables them only after boot.
+   - While vcc3v3_sys ramps, below the comparator's minimum supply, the power-on reset holds OUT at high impedance, so `THERM_TRIP` follows the pull-up and reads tripped. A normal boot therefore stops charging for the ramp's duration, and then the comparator decides; nothing that software enables is on yet.
+   - A brown-out of vcc3v3_sys within the comparator's supply range trips it the same way. If vcc3v3_sys fails entirely while VSYS is present, `THERM_TRIP` falls with it: the enables' drivers lose power too and their pull-downs turn the loads off, but CE goes low, so charging is then under the charger's own limits and `EN_CHG` only. That case is a failed always-on regulator, which also takes the SoC's I/O down.
+   - When VSYS is gone, nothing dissipates.
    - The comparator's inputs stay at high impedance when it is unpowered (SLVSE13J p. 17).
-6. **Testable.** `THERM_TRIP` is probed on a passive's pad (ADR 0028). Production forces it high and checks that CE rises and that `HAT5V_EN`, `HPA_LDO_EN` and `THERM_TRIP_N` fall. Evaluation v5-15 heats the NTC on the prototype.
-7. **Parts.**
+7. **Testable.** `THERM_TRIP` is probed on a passive's pad (ADR 0028). Production forces it high and checks that CE rises and that `HAT5V_EN`, `HPA_LDO_EN`, `HPA_SE_EN`, `HPA_BAL_EN` and `THERM_TRIP_N` fall. Evaluation v5-15 heats the NTC on the prototype.
+8. **Parts.**
 
    | Item | Part | Second source |
    |---|---|---|
-   | Comparator | TI TLV7041DBVR (SOT-23-5) | Microchip MCP6566T-E/OT on the same land: KiCad's symbol library gives both the same pinout, but Microchip's datasheet was not read (**UNVERIFIED**) |
+   | Comparator | TI TLV7041DBVR (SOT-23-5) | Open: no second source is named until its datasheet has been read |
    | NTC | Murata NCP15WF104F03RC, 100 kΩ 1 %, B25/50 4250 K (0402, the land of the board's 10 kΩ NTC) | Values **UNVERIFIED**; the datasheet was not read |
    | Resistors | 0.1 % thin film in the YAGEO RT0402 family the board already uses | Their range **UNVERIFIED** until the maker's sheet is read |
    | FETs | DMG1012T (BOM line 35) | — |
 
    | DFM | Low scale (prototype) | High scale (production) |
    |---|---|---|
-   | Assembly | 14 standard SMT parts: one SOT-23-5, three SOT-523, ten 0402 or 0201 passives; one existing resistor changes value | Same; no special process |
+   | Assembly | 18 standard SMT parts: one SOT-23-5, five SOT-523, twelve 0402 or 0201 passives; one existing resistor changes value | Same; no special process |
    | Test | Heat the NTC (v5-15) | A flying-probe step on `THERM_TRIP` |
    | Area | About 4 × 4 mm for the comparator cluster; the FETs beside their targets | — |
 
@@ -76,4 +80,4 @@
 - **Schematic.** The board's generator draws the block (`blk.thermal-backstop`, its parts in `generator/parts.py`). Its sheet hangs from the root's last sheet, so its references come last and no placed part's reference moves.
 - **Prototype calibration.** The prototype measures the board node against the faces (v5-13). The window, the trip and the resistors are then set again from the measurements, using the sizing tool.
 - **Draw.** The 100 kΩ NTC keeps the standby draw at 30 µA. A 10 kΩ NTC would draw about 240 µA.
-- **Open:** the NTC's and MCP6566's datasheets, and the RT0402 range. Each is marked **UNVERIFIED** where it is used.
+- **Open:** the NTC's datasheet, the comparator's second source and the RT0402 range. Each is marked **UNVERIFIED** or open where it is used. The NTC's R25 and B25/50 tolerances (±1 % each) are **UNVERIFIED**; the chosen values still pass with a B25/50 tolerance up to ±3 % (margin 0.00 °C there, +0.40 °C at ±2 %; the sizing tool's sensitivity table).

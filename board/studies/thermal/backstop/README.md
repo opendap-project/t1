@@ -48,4 +48,16 @@
 | Margin to the window | +0.79 °C |
 | Draw at 25 °C | 30 µA, from the always-on rail |
 
+**The NTC's tolerance.** The NTC's R25 ±1 % and B25/50 ±1 % are **UNVERIFIED**: its datasheet was not read. The tool therefore reruns the chosen values with a wider B25/50 tolerance:
+
+| NTC B25/50 tolerance | Trip over the corners | Margin | Verdict |
+|---|---|---|---|
+| ±1 % | 56.90–59.08 °C | +0.79 °C | passes |
+| ±1.5 % | 56.72–59.27 °C | +0.60 °C | passes |
+| ±2 % | 56.55–59.47 °C | +0.40 °C | passes |
+| ±3 % | 56.21–59.87 °C | 0.00 °C | passes, at the window's edge |
+| ±4 % | 55.88–60.27 °C | −0.40 °C | fails |
+
+The chosen values cover a B25/50 tolerance up to ±3 %. A part with a wider one needs the values sized again.
+
 **What follows.** The governor holds the face 4 °C under TS1, and the [device model](../device/README.md) takes that margin. A 3 °C margin leaves no room for the backstop's tolerance.

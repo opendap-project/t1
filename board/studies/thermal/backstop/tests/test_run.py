@@ -44,6 +44,13 @@ class Sizing(unittest.TestCase):
         self.assertLessEqual(e["trip_max_c"], w["ts1_min_c"])
         self.assertLess(e["draw_25c_ua"], 50)
 
+    def test_the_chosen_values_cover_a_wider_ntc_b_tolerance(self):
+        """The NTC's values are UNVERIFIED: the chosen set must still pass at twice the B25/50 tolerance assumed."""
+        r = next(x for x in run.rows(search_all=False) if x["chosen"])
+        s = {x["b_tol"]: x for x in r["ntc_sensitivity"]}
+        self.assertTrue(s[0.02]["pass"], s[0.02])
+        self.assertLess(s[0.02]["margin_c"], r["evaluation"]["margin_c"])
+
 
 if __name__ == "__main__":
     unittest.main()

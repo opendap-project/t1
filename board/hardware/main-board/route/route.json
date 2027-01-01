@@ -6528,7 +6528,7 @@
    ]
   },
   {
-   "net": "/HPA_SE_EN",
+   "net": "/HPA_SE_DRV_EN",
    "layer": "B.Cu",
    "width_mm": 0.08,
    "points": [
@@ -6543,7 +6543,7 @@
    ]
   },
   {
-   "net": "/HPA_SE_EN",
+   "net": "/HPA_SE_DRV_EN",
    "layer": "In3.Cu",
    "width_mm": 0.08,
    "points": [
@@ -7833,7 +7833,7 @@
    ]
   },
   {
-   "net": "/HPA_LDO_EN",
+   "net": "/HPA_LDO_DRV_EN",
    "layer": "B.Cu",
    "width_mm": 0.08,
    "points": [
@@ -7848,7 +7848,7 @@
    ]
   },
   {
-   "net": "/HPA_LDO_EN",
+   "net": "/HPA_LDO_DRV_EN",
    "layer": "In3.Cu",
    "width_mm": 0.08,
    "points": [
@@ -7863,7 +7863,7 @@
    ]
   },
   {
-   "net": "/HPA_LDO_EN",
+   "net": "/HPA_LDO_DRV_EN",
    "layer": "In3.Cu",
    "width_mm": 0.08,
    "points": [
@@ -7878,7 +7878,7 @@
    ]
   },
   {
-   "net": "/HPA_LDO_EN",
+   "net": "/HPA_LDO_DRV_EN",
    "layer": "In3.Cu",
    "width_mm": 0.08,
    "points": [
@@ -8778,7 +8778,7 @@
    ]
   },
   {
-   "net": "/HPA_BAL_EN",
+   "net": "/HPA_BAL_DRV_EN",
    "layer": "B.Cu",
    "width_mm": 0.08,
    "points": [
@@ -13774,7 +13774,7 @@
    ]
   },
   {
-   "net": "/HPA_LDO_EN",
+   "net": "/HPA_LDO_DRV_EN",
    "via": "l6-l4",
    "at": [
     103.25,
@@ -14294,7 +14294,7 @@
    ]
   },
   {
-   "net": "/HPA_SE_EN",
+   "net": "/HPA_SE_DRV_EN",
    "via": "l6-l4",
    "at": [
     106.525,

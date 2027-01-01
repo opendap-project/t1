@@ -68,7 +68,7 @@ def bus_aliases():
             "AUDIO_I2S": ["I2S_BCLK", "I2S_LRCK", "I2S_SDO0", "DSD_L", "DSD_R"],
             "AUDIO_CTL": ["DAC_I2C_SCL", "DAC_I2C_SDA", "DAC_RST_N", "DAC_INT_N", "DAC_VP_EN", "DAC_DIG_EN",
                           "AUDIO_LN_EN", "MCLK441_EN", "MCLK48_EN", "MCLK_DIV_RUN", "HPA_RAIL_EN", "HPA_LDO_DRV_EN", "HPA_LDO_EN",
-                          "HPA_SE_EN", "HPA_BAL_EN"],
+                          "HPA_SE_DRV_EN", "HPA_SE_EN", "HPA_BAL_DRV_EN", "HPA_BAL_EN"],
             "HP_SE": ["HPSE_L", "HPSE_R", "HPSE_REF_L", "HPSE_REF_R"],
             "DAC_L_OUT": ["DACL_AOUT_P", "DACL_AOUT_N"],
             "DAC_R_OUT": ["DACR_AOUT_P", "DACR_AOUT_N"],

@@ -162,6 +162,18 @@ def evaluate(c, win):
             "draw_25c_ua": round(draw, 1)}
 
 
+def ntc_sensitivity(c, win, b_tols=(0.01, 0.015, 0.02, 0.03, 0.04)):
+    """The chosen values' margin as the NTC's B25/50 tolerance widens: the NTC's datasheet values are UNVERIFIED, so
+    this says how wide a tolerance the chosen set still covers."""
+    out = []
+    for bt in b_tols:
+        cc = dict(c, ntc=dict(c["ntc"], b_tol=bt))
+        e = evaluate(cc, win)
+        out.append({"b_tol": bt, "trip_min_c": e["trip_min_c"], "trip_max_c": e["trip_max_c"],
+                    "margin_c": e["margin_c"], "pass": e["pass"]})
+    return out
+
+
 def rows(search_all=True):
     c = load()
     out = []
@@ -169,7 +181,8 @@ def rows(search_all=True):
         win = window(c, gm)
         chosen = gm == c["target"]["governor_margin_c"]
         out.append({"window": win, "candidates": search(c, win) if search_all else [], "chosen": chosen,
-                    "evaluation": evaluate(c, win) if chosen else None})
+                    "evaluation": evaluate(c, win) if chosen else None,
+                    "ntc_sensitivity": ntc_sensitivity(c, win) if chosen else None})
     return out
 
 
@@ -195,6 +208,9 @@ def main(argv):
             print("    chosen: trip %.2f C (%.2f..%.2f), release %.2f C (%.2f..%.2f), margin %+.2f C, %s, %.1f uA at 25 C"
                   % (e["trip_c"], e["trip_min_c"], e["trip_max_c"], e["release_c"], e["release_min_c"],
                      e["release_max_c"], e["margin_c"], "PASS" if e["pass"] else "FAIL", e["draw_25c_ua"]))
+            for s in r["ntc_sensitivity"]:
+                print("    NTC B25/50 +-%.1f %%: trip %.2f..%.2f C, margin %+.2f C, %s" % (
+                    100 * s["b_tol"], s["trip_min_c"], s["trip_max_c"], s["margin_c"], "PASS" if s["pass"] else "FAIL"))
     return 0
 
 

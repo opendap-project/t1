@@ -737,7 +737,7 @@ Not in use: the T1 has no NFC reader in any model (maintainer decision, reason: 
 | Field | Content |
 |---|---|
 | Bound by | T1-086 and T1-083 (must); board ADR 0037; values from studies/thermal/backstop |
-| Interface | `THERM_TRIP` (high when tripped) to the BQ25798 CE through 1 kΩ (charging off); DMG1012T pull `HAT5V_EN` and `HPA_LDO_EN` low; a third gives the readback `THERM_TRIP_N` to expander P05; the software drivers reach the last two through 1 kΩ (`HAT5V_DRV_EN`, `HPA_LDO_DRV_EN`) |
+| Interface | `THERM_TRIP` (high when tripped) to the BQ25798 CE through 1 kΩ (charging off); DMG1012T pull `HAT5V_EN`, `HPA_LDO_EN`, `HPA_SE_EN` and `HPA_BAL_EN` low; a fifth gives the readback `THERM_TRIP_N` to expander P05; the software drivers reach the four enables through 1 kΩ (`HAT5V_DRV_EN`, `HPA_LDO_DRV_EN`, `HPA_SE_DRV_EN`, `HPA_BAL_DRV_EN`) |
 | Power domain | vcc3v3_sys, always on: 30 µA at 25 °C |
 | Measure | None (30 µA) |
 | Absent state | None: always fitted (a safeguard, T1-086); the comparator without supply leaves `THERM_TRIP` pulled high, tripped |

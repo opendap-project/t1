@@ -125,7 +125,7 @@ AB1,CIF_CLKIN/EBC_SDCLK/GMAC1_MCLKINOUT_M1/UART1_CTSn_M1/I2S2_SCLK_RX_M1/GPIO4_C
 AB2,CIF_CLKOUT/EBC_GDCLK/PWM11_IR_M1/GPIO4_C0_d,GPIO out,VCCIO6,1.8 V (vccio6_1v8),MIC_EN,blk.mic-main,"input, pull-down (_d); pull-down: off, privacy LED off","TPS22945 ON (MIC_1V8; TPS22919 until 2026-10-24, BOM v1.11 line 146); settles the SoC-or-expander question of the block record; ring inner, behind AB1 (microvia)"
 AB37,PCIE20_RXP/SATA2_RXP,unused,PCIe PHY (combphy2),-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_PCIE_RX_P, no consumer under HAT interface v2; ring inner, behind AB38 (microvia)"
 AB38,PCIE20_RXN/SATA2_RXN,unused,PCIe PHY (combphy2),-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_PCIE_RX_N, no consumer under HAT interface v2; ring outer (L1)"
-AC2,CIF_VSYNC/EBC_SDOE/GMAC1_MDIO_M1/I2S2_SCLK_TX_M1/GPIO4_B7_d,GPIO out,VCCIO6,1.8 V (vccio6_1v8),HPA_BAL_EN,blk.hpa-bal,"input, pull-down (_d); pull-down: off","OPA1622 EN, 4.4 mm group (was 1_D0, an FSPI ball, in v0: C5); ring inner, gap (L1)"
+AC2,CIF_VSYNC/EBC_SDOE/GMAC1_MDIO_M1/I2S2_SCLK_TX_M1/GPIO4_B7_d,GPIO out,VCCIO6,1.8 V (vccio6_1v8),HPA_BAL_DRV_EN,blk.hpa-bal,"input, pull-down (_d); pull-down: off","OPA1622 EN, 4.4 mm group (HPA_BAL_EN) through 1 kΩ (board ADR 0037; was 1_D0, an FSPI ball, in v0: C5); ring inner, gap (L1)"
 AC37,VSS_24,ground,supply,0 V,GND,blk.soc,-,
 AD1,I2C2_SCL_M1/EBC_SDSHR/I2S1_SDO3_M1/GPIO4_B5_d,GPIO (spare),VCCIO6,1.8 V (vccio6_1v8),SPARE_4B5,blk.debug,"input, pull-down (_d); pull-down","Spare 1.8 V GPIO on the audio bank, left unconnected (no stub beside the I2S1 lines). RFC 0014: was HAT_I2S_DOUT_1V8; ring outer (L1)"
 AD2,VSS_19,ground,supply,0 V,GND,blk.soc,-,
@@ -414,7 +414,7 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1K18,AVSS1_13,ground,supply,0 V,GND,blk.soc,-,
 1K19,PCIE20_REFCLKP,unused,PCIe PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_PCIE_REFCLK_P, no consumer under HAT interface v2; core 0.65 mm"
 1K20,PCIE20_REFCLKN,unused,PCIe PHY,-,NC,blk.soc,-,"Unused-pin handling per RK3566_PinOut, not retrieved (O2). RFC 0014: was HAT_PCIE_REFCLK_N, no consumer under HAT interface v2; core 0.65 mm"
-1L1,CIF_HREF/EBC_SDLE/GMAC1_MDC_M1/UART1_RTSn_M1/I2S2_MCLK_M1/GPIO4_B6_d,GPIO out,VCCIO6,1.8 V (vccio6_1v8),HPA_SE_EN,blk.hpa-se,"input, pull-down (_d); pull-down: off","OPA1622 EN, 3.5 mm group (was on the expander in v0); core 0.65 mm"
+1L1,CIF_HREF/EBC_SDLE/GMAC1_MDC_M1/UART1_RTSn_M1/I2S2_MCLK_M1/GPIO4_B6_d,GPIO out,VCCIO6,1.8 V (vccio6_1v8),HPA_SE_DRV_EN,blk.hpa-se,"input, pull-down (_d); pull-down: off","OPA1622 EN, 3.5 mm group (HPA_SE_EN) through 1 kΩ (board ADR 0037; was on the expander in v0); core 0.65 mm"
 1L2,CAM_CLKOUT1/EBC_SDCE2/GMAC1_RXD1_M1/SPI3_MISO_M0/I2S1_SDO1_M1/GPIO4_B0_d,I2S1_SDO1_M1,VCCIO6,1.8 V (vccio6_1v8),DSD_L,blk.audio,"input, pull-down (_d); pull-down: parked low","Reserved for native DSD to DAC L DSDA (blackbird-os ADR 0006). Test pad, RP2354A tap; core 0.65 mm RP2354A GPIO7 (PIO input, tap; §3 Coprocessor allocation)"
 1L3,VSS_93,ground,supply,0 V,GND,blk.soc,-,
 1L4,VCCIO6_1,power,supply,1.8 V,vccio6_1v8,blk.audio,-,io-domain 1.8 V; vcc_1v8 through a filter footprint (B1); 100 nF per ball
@@ -513,7 +513,7 @@ AR38,VSS_29,ground,supply,0 V,GND,blk.soc,-,
 1T3,VSS_127,ground,supply,0 V,GND,blk.soc,-,
 1T4,VOP_BT1120_D11/GMAC1_TXD0_M0/I2C3_SCL_M1/PWM10_M0/GPIO3_B5_d,I2C3_SCL_M1,VCCIO5,3.3 V (vcc3v3_sys),FP_I2C_SCL,blk.fp-controls,"input, pull-down (_d); pull-down until pinctrl; pull-up on FP_3V3","Faceplate contact 2; pull-ups on FP_3V3 (G8), 2.2 kΩ for 400 kHz with ≤ 100 pF from the faceplate (2026-10-24, BOM v1.11); core 0.65 mm"
 1T5,VSS_128,ground,supply,0 V,GND,blk.soc,-,
-1T6,PWM13_M1/SPI3_CS0_M1/SATA0_ACT_LED/UART9_RX_M1/I2S3_SDI_M1/GPIO4_C6_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_LDO_DRV_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","LT3045 x2, LT3094 x2 EN/UV, ≥ 10 ms after HPA_RAIL_EN; core 0.65 mm"
+1T6,PWM13_M1/SPI3_CS0_M1/SATA0_ACT_LED/UART9_RX_M1/I2S3_SDI_M1/GPIO4_C6_d,GPIO out,VCCIO7,3.3 V (vcc3v3_sys),HPA_LDO_DRV_EN,blk.hpa-rails,"input, pull-down (_d); pull-down: off","LT3045 x2, LT3094 x2 EN/UV (HPA_LDO_EN) through 1 kΩ (board ADR 0037), ≥ 10 ms after HPA_RAIL_EN; core 0.65 mm"
 1T7,AVSS_21,ground,supply,0 V,GND,blk.soc,-,
 1T8,AVSS_22,ground,supply,0 V,GND,blk.soc,-,
 1T9,AVSS_23,ground,supply,0 V,GND,blk.soc,-,

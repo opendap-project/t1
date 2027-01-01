@@ -361,6 +361,19 @@ L53.0000 64.2250
 <path d="M53.0000 64.2250
 L53.0000 61.6500
 " />
+<path d="M45.3500 70.8000
+L45.3500 71.7350
+" />
+<path d="M47.1500 70.8000
+L47.1500 71.7350
+" />
+</g>
+<g style="fill:#F2EDA1; fill-opacity:1.0000; stroke:none;">
+<circle cx="45.7400" cy="72.7000" r="0.1500" /> 
+</g>
+<g style="fill:none; 
+stroke:#F2EDA1; stroke-width:0.1500; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M20.5027 40.5450
 L20.8973 40.5450
 " />
@@ -1232,6 +1245,19 @@ L26.9973 66.6950
 <path d="M26.6027 67.7050
 L26.9973 67.7050
 " />
+<path d="M1.1000 55.4000
+L1.1000 56.3350
+" />
+<path d="M2.9000 55.4000
+L2.9000 56.3350
+" />
+</g>
+<g style="fill:#F2EDA1; fill-opacity:1.0000; stroke:none;">
+<circle cx="1.4900" cy="57.3000" r="0.1500" /> 
+</g>
+<g style="fill:none; 
+stroke:#F2EDA1; stroke-width:0.1500; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M32.2950 46.1973
 L32.2950 45.8027
 " />
@@ -1649,6 +1675,19 @@ L20.9950 66.2027
 <path d="M22.0050 66.5973
 L22.0050 66.2027
 " />
+<path d="M41.7000 49.5500
+L40.7650 49.5500
+" />
+<path d="M41.7000 51.3500
+L40.7650 51.3500
+" />
+</g>
+<g style="fill:#F2EDA1; fill-opacity:1.0000; stroke:none;">
+<circle cx="39.8000" cy="49.9400" r="0.1500" /> 
+</g>
+<g style="fill:none; 
+stroke:#F2EDA1; stroke-width:0.1500; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M50.4500 70.0250
 L51.5500 70.0250
 " />
@@ -1739,6 +1778,19 @@ L46.4500 22.8750
 <path d="M45.3500 24.8250
 L46.4500 24.8250
 " />
+<path d="M40.9500 46.4000
+L40.9500 47.3350
+" />
+<path d="M42.7500 46.4000
+L42.7500 47.3350
+" />
+</g>
+<g style="fill:#F2EDA1; fill-opacity:1.0000; stroke:none;">
+<circle cx="41.3400" cy="48.3000" r="0.1500" /> 
+</g>
+<g style="fill:none; 
+stroke:#F2EDA1; stroke-width:0.1500; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M8.4250 4.3406
 L8.4250 4.0594
 " />
@@ -2225,7 +2277,7 @@ L59.1000 3.3000
 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
-<circle cx="3.5000" cy="3.5000" r="1.1000" /> 
+<circle cx="3.5000" cy="4.2300" r="1.1000" /> 
 <circle cx="12.3500" cy="21.3000" r="0.1270" /> 
 <circle cx="13.5500" cy="20.1000" r="0.1270" /> 
 <circle cx="13.5500" cy="21.3000" r="0.1270" /> 
@@ -2264,7 +2316,7 @@ L57.5000 70.3500
 <circle cx="18.0000" cy="54.7000" r="0.1270" /> 
 <circle cx="19.9000" cy="54.7000" r="0.1270" /> 
 <circle cx="18.9500" cy="54.1250" r="0.1270" /> 
-<circle cx="55.6000" cy="3.5000" r="1.1000" /> 
+<circle cx="55.6000" cy="4.5000" r="1.1000" /> 
 <circle cx="15.8500" cy="51.2750" r="0.1270" /> 
 <circle cx="16.8000" cy="51.8500" r="0.1270" /> 
 <circle cx="14.9000" cy="51.8500" r="0.1270" /> 

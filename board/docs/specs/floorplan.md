@@ -15,7 +15,7 @@
 | Front, faceplate connection area | ≈ 54 × 10 mm at the display's bottom edge: FH35C and its ESD only | ADR 0016 item 1 (size **UNVERIFIED**) |
 | Back (L6), under the pocket | 51.3 mm wide, from 17.25 mm above the bottom edge to 7.25 mm below the top edge (y −28.55 to 38.55, unchanged in the device frame); parts ≤ 1.5 mm; battery-contact window exception | PCB-Z-01, PCB-L-05 |
 | Back, bands | Bottom band 17.25 mm, top band 7.25 mm, side strips 3.9 mm from the board edge; parts ≤ 14.2 mm; the speaker in its own case box under the jacks, on the board only as two spring pads (ADR 0035; PCB-Z-09 withdrawn) | PCB-Z-02, ADR 0035 |
-| Mounting holes | (±26.05, 42.3) and (±26.8, −27.0) mm, 2.2 mm, the same distance from the edges as before (**UNVERIFIED** until the case) | PCB-M-08, PCB-H |
+| Mounting holes | (−26.05, 41.57), (26.05, 41.3), (−26.05, −27.0) and (26.8, −27.0) mm, 2.2 mm (placement v1.26; **UNVERIFIED** until the case) | PCB-M-08, PCB-H |
 
 ## 2. Zones
 

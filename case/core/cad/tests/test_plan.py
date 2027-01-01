@@ -75,6 +75,28 @@ class Plan(unittest.TestCase):
         self.assertIn("rib-H3-side", self.f)
         self.assertNotIn("rib-H3-end", self.f)           # inside the floor's y range
 
+    def test_no_rib_refills_a_bore(self):
+        """Features apply in order: every cut at a hole comes after every add there."""
+        ids = [f["id"] for f in self.p["features"]]
+        refs = [f["hole"] for f in self.p["features"] if f["id"] == "boss-%s" % f.get("hole")]
+        self.assertTrue(refs)
+        for ref in refs:
+            adds = [i for i, f in enumerate(self.p["features"]) if f.get("hole") == ref and f["op"] == "add"]
+            self.assertLess(max(adds), ids.index("boss-%s-hole" % ref))
+
+    def test_a_boss_as_wide_as_the_counterbore_starts_at_its_floor(self):
+        core = dict(CORE, board_mount=dict(CORE["board_mount"], counterbore_od_mm=4.2, counterbore_depth_mm=1.06,
+                                           boss_od_by_hole_mm={"H3": 4.2}))
+        f = {x["id"]: x for x in plan.plan(core, ENV, FACTS)["features"]}
+        self.assertEqual((f["boss-H3"]["r"], f["boss-H3"]["z"][0]), (2.1, 2.76))
+        self.assertIn("boss-H3-counterbore", f)            # still clears the ribs round the head
+
+    def test_counterbore(self):
+        core = dict(CORE, board_mount=dict(CORE["board_mount"], counterbore_od_mm=4.2, counterbore_depth_mm=1.06))
+        f = {f["id"]: f for f in plan.plan(core, ENV, FACTS)["features"]}
+        self.assertEqual((f["boss-H3-counterbore"]["r"], f["boss-H3-counterbore"]["z"]), (2.1, [1.7, 2.76]))
+        self.assertNotIn("boss-H3-counterbore", self.f)   # the fixture has none
+
     def test_relief_only_where_needed(self):
         self.assertIn("relief-L1", self.f)
         self.assertNotIn("relief-C1", self.f)

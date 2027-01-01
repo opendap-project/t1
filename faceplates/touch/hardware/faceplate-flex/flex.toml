@@ -82,10 +82,11 @@ neck = { y_widen = -36.5, x1 = 15.0, y_band = -39.4 }
 # ../studies/flex-anchors/results.md (standoffs 3.8 mm, H3 at x -26.05; agreed with the case and the board): 1.7 mm,
 # the band of 1.65 mm the head bus needs (spec §4.1) and 0.05 mm to spare.
 foot = [-29.85, -46.1, 15.0, -40.0]      # x0, y0, x1, y1
-arm = [-29.85, -40.0, -28.15, 44.4]      # x1: H3 (-26.05) - 1.9 - 0.2; y1: H1 (42.3) + anchor_radius
+arm = [-29.85, -40.0, -28.15, 43.67]     # x1: H3 (-26.05) - 1.9 - 0.2; y1: H1 (41.57) + anchor_radius
 head = [-29.85, 43.3, 16.5, 46.1]
-head_step_x = -22.8                      # the head's bottom edge steps from arm[3] down to head[1] here (45 degrees)
-bend_centre = [-26.05, 42.3]             # H1 (interface anchors)
+head_step_x = -22.8                      # the head's bottom edge steps from arm[3] down to head[1], ending here
+head_step_deg = 20                      # the step's slope: its fillets (inner and outer radius) fit its 0.37 mm drop
+bend_centre = [-26.05, 41.57]            # H1 (interface anchors)
 anchor_radius = 2.1                      # the inside corner round H1: its standoff radius 1.9 + 0.2 clearance
 cavity_corner_radius = 3.6               # cavity_radius - envelope_clearance, concentric with the cavity's corner
 outer_radius = 0.5                       # outline corners (CRAFT-213)

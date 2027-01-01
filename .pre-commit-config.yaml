@@ -253,6 +253,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^faceplates/touch/hardware/studies/frame-material/
+      - id: faceplate-anchor-joint-study
+        name: Touch faceplate anchor joint study (tests, results.md current)
+        entry: python3 -m unittest discover -s faceplates/touch/hardware/studies/anchor-joint/tests
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/hardware/(studies/anchor-joint/|anchor-stack\.toml$)|product/records/envelope\.toml$|case/core/core\.toml$|board/export/t1-main-board\.facts\.json$|interfaces/faceplate/interface\.toml$)
       - id: faceplate-flex-tests
         name: Touch faceplate flex tests (tail mating, nets and the board plan)
         entry: python3 -m unittest discover -s faceplates/touch/hardware/faceplate-flex/pcb/tests

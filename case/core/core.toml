@@ -34,12 +34,27 @@ screw_status = "decided"
 screw_source = "CB-09 hole 2.2 mm = ISO 273 fine series clearance for M2"
 boss_od_mm = 5.0
 boss_od_status = "provisional"
-bore_mm = 2.4
+# H1's boss is as wide as the head's counterbore: the Action button SW6904 on the board's back stands 2.105 mm from
+# its centre (board PCB-H-01's entry for a washerless pan head, 1.0 mm from the hole's edge), so the boss starts at
+# the counterbore's floor and the head's seat is its end (touch faceplate ADR 0003)
+boss_od_by_hole_mm = { H1 = 4.2 }
+bore_mm = 2.2
 bore_status = "decided"
-bore_source = "ISO 273 medium series clearance for M2 (the screw passes through to the faceplate)"
+bore_source = "ISO 273 fine series clearance for M2, as the board's hole: the screw head's seat gains area (touch faceplate ADR 0003)"
 rib_mm = 1.2
 rib_status = "provisional"
 rib_note = "ribs tie each boss to the nearest walls, as thick as the wall"
+# The faceplate's screw (touch faceplate ADR 0003, hardware/studies/anchor-joint): ISO 7045 M2 x 3 into the
+# faceplate's threaded sleeve; its head's seat sinks into each boss so the tip stays under the display. The boss's
+# length, from its back face to the board, is a critical dimension: ISO 2768-f (+/-0.05 mm).
+counterbore_od_mm = 4.2
+counterbore_depth_mm = 1.06
+counterbore_status = "decided"
+counterbore_source = "touch faceplate ADR 0003; the ISO 7045 M2 head's 4.0 mm (dk max) + 0.2, leaving a 0.4 mm skin in the 5.0 mm boss"
+# PC is notch-sensitive: the counterbore's floor meets its wall in a radius, inside the 0.1 mm radial the head leaves.
+counterbore_corner_radius_mm = 0.1
+counterbore_corner_note = "the floor meets the wall in this radius, inside the 0.1 mm radial the head leaves; the CAD draws the corner sharp, the drawing carries the radius"
+boss_length_tolerance_mm = 0.05
 
 # The board's in-plane datum (board ADR 0035 stack-up): the speaker box's spring pins need the board located to the
 # case within what the 1.2 mm pads leave. datums.py computes each option's worst-case fit and its effect at the pads,
@@ -138,9 +153,9 @@ screw_source = "CB-09 hole 2.2 mm = ISO 273 fine series clearance for M2"
 standoff_od_mm = 3.8
 standoff_od_status = "decided"
 standoff_note = "option C of the touch faceplate's flex-anchors matrix (the flex passes the standoffs); within PCB-H-01's 5.0 mm free circle"
-access_radius_mm = 2.2
-access_radius_status = "provisional"
-access_note = "a screwdriver's path from the back to each boss, M2 pan head 4.0 mm (ISO 7045 dk) plus 0.2"
+access_radius_mm = 2.1
+access_radius_status = "decided"
+access_note = "a screwdriver's path from the back to each boss: the M2 pan head's 4.0 mm (ISO 7045 dk max) plus 0.2, as the counterbore and board PCB-H-01's entry for a washerless pan head"
 columns = []
 column_candidates = ["TL", "TR", "BL", "BR"]
 column_od_mm = 3.6

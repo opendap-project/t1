@@ -34,8 +34,9 @@ display = { size_mm = [54.46, 82.94], centre_mm = [0.0, 1.5], status = "provisio
 # into standoffs on the faceplate's side, of 3.8 mm OD from the board's front face (z 4.8, CASE-012 frame) to the
 # faceplate's seat (z 6.1). Every faceplate carries the four standoffs at these centres. OD 3.8 and H3 on H1's x
 # (option C of the touch faceplate's flex-anchors matrix: the flex's arm and head pass the standoffs). fastener: how
-# the screw holds (touch faceplate ADR 0003); the screw length is set with the faceplate's stack.
-anchors = { at_mm = [[-26.05, 42.3], [26.05, 42.3], [-26.05, -27.0], [26.8, -27.0]], screw = "M2", screw_from = "back", standoff_od_mm = 3.8, z_mm = [4.8, 6.1], fastener = { joint = "captive-nut", nut = "DIN 562 M2", bore_mm = 2.2, torque_n_m = [0.04, 0.09], status = "provisional", source = "touch faceplate ADR 0003 (bore: ISO 273 fine series for M2)" }, status = "provisional", source = "case core spec §3 (faceplate anchoring); board holes CB-09" }
+# the screw holds (touch faceplate ADR 0003): the standoff is a threaded 17-4PH sleeve, so nothing of the faceplate lies
+# between the seat and the display.
+anchors = { at_mm = [[-26.05, 41.57], [26.05, 41.3], [-26.05, -27.0], [26.8, -27.0]], screw = "M2", screw_from = "back", standoff_od_mm = 3.8, z_mm = [4.8, 6.1], fastener = { joint = "insert", nut = "M2 threaded sleeve, 3.8 mm OD x 1.3 mm, 17-4PH H1025: the standoff itself", screw_length_mm = [3.0, 3.0], torque_n_m = [0.04, 0.08], status = "defined", source = "touch faceplate ADR 0003; hardware/studies/anchor-joint (ISO 7045 M2 x 3, PH0)" }, status = "provisional", source = "case core spec §3 (faceplate anchoring); board holes CB-09" }
 
 # The documents that carry the contact map and the role each plays.
 [[implementation]]

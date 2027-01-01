@@ -9,9 +9,9 @@ standoff_od_mm = 4.6
 # "pending" in the thread column and no option is final.
 [thread]
 status = "decided"
-form = "machine M2 into a captive DIN 562 M2 nut above the seat (faceplate ADR 0003)"
+form = "an M2 x 3 pan head from the back into a threaded 17-4PH sleeve, the standoff itself (faceplate ADR 0003)"
 bore_mm = 2.2                # clearance bore, ISO 273 fine
 min_wall_mm = 0.8            # the standoff under compression only
-engagement_mm = 1.2          # the nut's height (DIN 562 m 1.2)
-min_engagement_mm = 1.2
-source = "faceplate-touch ADR 0003 (amended: captive nut; under review)"
+engagement_mm = 0.72         # the shortest at the tolerances' RSS (studies/anchor-joint)
+min_engagement_mm = 0.72     # the anchor-joint matrix: at 0.72 the screw still fails first
+source = "faceplate-touch ADR 0003 (threaded 17-4PH sleeves; studies/anchor-joint)"

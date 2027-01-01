@@ -346,7 +346,7 @@
 )
 
 # Source: hardware/rules/t1-main-board.kicad_dru
-# sha256: 38e58d4a3131c70885cef139e4612398d5d6dc97af4e43234caa07cc70ecd425
+# sha256: 2abfce72e1d7a772171ca65b504061eb819c0efc943c5a08188ec4080af7ddd7
 
 # OpenDAP T1 main board: product rules
 #
@@ -900,6 +900,16 @@
 	(constraint physical_hole_clearance (min 1.4mm))
 )
 
+# PCB-H-01 at H1 and H2, the touch faceplate's sleeve joint: an ISO 7045 M2
+# pan head with no washer under the board (head 4.0 mm) and a 3.8 mm sleeve on
+# the front. Ring from the hole edge: (4.0 + 0.2 driver - 2.2) / 2 = 1.0 mm
+# (arithmetic; board ADR 0018 places these holes at 3.0 mm from the wall).
+(rule "T1 PCB-H-01 [Q1]: Part under the screw head, sleeve joint"
+	(severity warning)
+	(condition "(A.memberOfFootprint('H1') || A.memberOfFootprint('H2')) && B.Type == 'Footprint' && B.Reference != 'H*'")
+	(constraint physical_hole_clearance (min 1.0mm))
+)
+
 # PCB-H-02: no copper of another net under the head on the outer layers
 # (a plated hole's own net, GND, may be there). Rockchip's high-speed guide
 # also keeps traces away from mounting holes (HSPCB p. 12). The 1.4 mm ring
@@ -909,6 +919,15 @@
 	(layer outer)
 	(condition "A.memberOfFootprint('H*')")
 	(constraint hole_clearance (min 1.4mm))
+)
+
+# PCB-H-02 at H1 and H2: the sleeve joint's washerless 4.0 mm pan head, as
+# PCB-H-01 there: 1.0 mm from the hole edge.
+(rule "T1 PCB-H-02 [Q1]: Copper under the screw head, sleeve joint"
+	(severity warning)
+	(layer outer)
+	(condition "A.memberOfFootprint('H1') || A.memberOfFootprint('H2')")
+	(constraint hole_clearance (min 1.0mm))
 )
 
 # PCB-H-03: a plated mounting hole is on GND, never floating or on another

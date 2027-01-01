@@ -183,13 +183,14 @@ def plan(core, env, facts):
 
     # board bosses (CB-09) from the floor's back face to the board's back face, each tied to its nearest walls
     bm = core["board_mount"]
-    br = bm["boss_od_mm"] / 2
+    cb_floor = _r(floor_bot + bm.get("counterbore_depth_mm", 0.0))
     for h in mounting_holes(core, facts):
         x, y = h["at"]
-        feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(br),
-                      "z": [floor_bot, board_back], "hole": h["ref"]})
-        feats.append({"id": "boss-%s-hole" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
-                      "r": _r(bm["bore_mm"] / 2), "z": [floor_bot, board_back], "hole": h["ref"]})
+        od = bm.get("boss_od_by_hole_mm", {}).get(h["ref"], bm["boss_od_mm"])
+        # a boss no wider than the head's counterbore starts at the counterbore's floor: the head's seat is its end
+        bot = cb_floor if od <= bm.get("counterbore_od_mm", 0.0) else floor_bot
+        feats.append({"id": "boss-" + h["ref"], "kind": "cyl", "op": "add", "at": [x, y], "r": _r(od / 2),
+                      "z": [bot, board_back], "hole": h["ref"]})
         t = bm["rib_mm"] / 2
         sx = hx if x > 0 else -hx
         sy = hy if y > 0 else -hy
@@ -199,6 +200,13 @@ def plan(core, env, facts):
             feats.append({"id": "rib-%s-end" % h["ref"], "kind": "box", "op": "add",
                           "box": _box(x - t, min(y, sy), x + t, max(y, sy)), "z": [floor_bot, board_back],
                           "hole": h["ref"]})
+        # the cuts after every add, so no rib refills the bore or the counterbore
+        feats.append({"id": "boss-%s-hole" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
+                      "r": _r(bm["bore_mm"] / 2), "z": [floor_bot, board_back], "hole": h["ref"]})
+        if bm.get("counterbore_depth_mm"):                  # the screw head's seat sunk into the boss
+            feats.append({"id": "boss-%s-counterbore" % h["ref"], "kind": "cyl", "op": "cut", "at": [x, y],
+                          "r": _r(bm["counterbore_od_mm"] / 2),
+                          "z": [floor_bot, _r(floor_bot + bm["counterbore_depth_mm"])], "hole": h["ref"]})
 
     # faceplate columns at the corners, from the floor's back face to the faceplate seat, with a screw bore
     fm = core["faceplate_mount"]

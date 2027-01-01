@@ -302,6 +302,29 @@
   },
   {
    "at": [
+    -27.55,
+    -10.25
+   ],
+   "box": [
+    -28.645,
+    -11.445,
+    -26.455,
+    -9.055
+   ],
+   "edges": {
+    "left": 0.905
+   },
+   "mpn": "DMG1012T-7",
+   "ref": "Q7002",
+   "rotation": 90.0,
+   "side": "front",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
     -27.8,
     -22.95
    ],
@@ -487,13 +510,13 @@
   {
    "at": [
     -27.65,
-    30.6
+    30.3
    ],
    "box": [
     -29.545,
-    27.555,
+    27.255,
     -25.755,
-    33.645
+    33.345
    ],
    "edges": {
     "left": 0.005
@@ -510,13 +533,13 @@
   {
    "at": [
     -27.65,
-    24.5
+    24.2
    ],
    "box": [
     -29.545,
-    21.455,
+    21.155,
     -25.755,
-    27.545
+    27.245
    ],
    "edges": {
     "left": 0.005
@@ -533,13 +556,13 @@
   {
    "at": [
     -27.65,
-    36.72
+    36.42
    ],
    "box": [
     -29.545,
-    33.675,
+    33.375,
     -25.755,
-    39.765
+    39.465
    ],
    "edges": {
     "left": 0.005
@@ -736,6 +759,29 @@
     -2.146,
     -1.046
    ]
+  },
+  {
+   "at": [
+    27.4,
+    -5.5
+   ],
+   "box": [
+    25.655,
+    -7.595,
+    29.145,
+    -3.405
+   ],
+   "edges": {
+    "right": 0.405
+   },
+   "mpn": "TLV7041DBVR",
+   "ref": "U7001",
+   "rotation": 90.0,
+   "side": "back",
+   "z": [
+    -2.596,
+    -1.046
+   ]
   }
  ],
  "frame": "device frame (PCB-M-04): origin at the board centre, +x across, +y towards the top wall; z = 0 on the front face (F.Cu), +z towards the display; millimetres",
@@ -765,7 +811,7 @@
   {
    "at": [
     -26.05,
-    42.3
+    41.57
    ],
    "drill": 2.2,
    "plated": false,
@@ -774,7 +820,7 @@
   {
    "at": [
     26.05,
-    42.3
+    41.3
    ],
    "drill": 2.2,
    "plated": false,
@@ -9716,6 +9762,31 @@
   },
   {
    "at": [
+    26.6,
+    -1.75
+   ],
+   "box": [
+    25.645,
+    -2.255,
+    27.555,
+    -1.245
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:C_0402_1005Metric",
+   "height": 0.5,
+   "height_source": "3D model",
+   "mpn": "GRM155R71C104KA88D",
+   "ref": "C7001",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "100 nF",
+   "z": [
+    -1.546,
+    -1.046
+   ]
+  },
+  {
+   "at": [
     21.05,
     -22.25
    ],
@@ -10844,13 +10915,13 @@
   {
    "at": [
     -26.05,
-    42.3
+    41.57
    ],
    "box": [
     -27.4,
-    40.95,
+    40.22,
     -24.7,
-    43.65
+    42.92
    ],
    "edges": {},
    "footprint": "",
@@ -10869,13 +10940,13 @@
   {
    "at": [
     26.05,
-    42.3
+    41.3
    ],
    "box": [
     24.7,
-    40.95,
+    39.95,
     27.4,
-    43.65
+    42.65
    ],
    "edges": {},
    "footprint": "",
@@ -12041,6 +12112,133 @@
    "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
    "mpn": "DMG1012T-7",
    "ref": "Q4801",
+   "rotation": 90.0,
+   "side": "back",
+   "value": "DMG1012T",
+   "z": [
+    -1.846,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    16.7,
+    -25.65
+   ],
+   "box": [
+    15.605,
+    -26.845,
+    17.795,
+    -24.455
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:SOT-523",
+   "height": 0.8,
+   "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
+   "mpn": "DMG1012T-7",
+   "ref": "Q7001",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "DMG1012T",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -27.55,
+    -10.25
+   ],
+   "box": [
+    -28.645,
+    -11.445,
+    -26.455,
+    -9.055
+   ],
+   "edges": {
+    "left": 0.905
+   },
+   "footprint": "T1_Main_Board:SOT-523",
+   "height": 0.8,
+   "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
+   "mpn": "DMG1012T-7",
+   "ref": "Q7002",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "DMG1012T",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    11.5,
+    -4.65
+   ],
+   "box": [
+    10.305,
+    -5.745,
+    12.695,
+    -3.555
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:SOT-523",
+   "height": 0.8,
+   "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
+   "mpn": "DMG1012T-7",
+   "ref": "Q7003",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "DMG1012T",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    12.3,
+    -1.25
+   ],
+   "box": [
+    11.205,
+    -2.445,
+    13.395,
+    -0.055
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:SOT-523",
+   "height": 0.8,
+   "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
+   "mpn": "DMG1012T-7",
+   "ref": "Q7004",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "DMG1012T",
+   "z": [
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    24.55,
+    -5.0
+   ],
+   "box": [
+    23.455,
+    -6.195,
+    25.645,
+    -3.805
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:SOT-523",
+   "height": 0.8,
+   "height_source": "SOT-523 (SC-89) outline 0.8 mm maximum, no KiCad model; UNVERIFIED against each part's sheet",
+   "mpn": "DMG1012T-7",
+   "ref": "Q7005",
    "rotation": 90.0,
    "side": "back",
    "value": "DMG1012T",
@@ -18495,11 +18693,11 @@
    "footprint": "Resistor_SMD:R_0201_0603Metric",
    "height": 0.23,
    "height_source": "3D model",
-   "mpn": "RC0201FR-0710KL",
+   "mpn": "RC0201FR-071KL",
    "ref": "R602",
    "rotation": 90.0,
    "side": "front",
-   "value": "10 k\u03a9",
+   "value": "1 k\u03a9",
    "z": [
     0.0,
     0.23
@@ -19357,6 +19555,231 @@
   },
   {
    "at": [
+    24.9,
+    -6.6
+   ],
+   "box": [
+    24.155,
+    -6.995,
+    25.645,
+    -6.205
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-07100KL",
+   "ref": "R7001",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "100 k\u03a9",
+   "z": [
+    -1.276,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    25.6,
+    -2.85
+   ],
+   "box": [
+    24.625,
+    -3.365,
+    26.575,
+    -2.335
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:R_0402_1005Metric",
+   "height": 0.35,
+   "height_source": "3D model",
+   "mpn": "RT0402BRD0731K6L",
+   "ref": "R7002",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "31.6 k\u03a9",
+   "z": [
+    -1.396,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    22.9,
+    -5.0
+   ],
+   "box": [
+    22.385,
+    -5.975,
+    23.415,
+    -4.025
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:R_0402_1005Metric",
+   "height": 0.35,
+   "height_source": "3D model",
+   "mpn": "RT0402BRD07365KL",
+   "ref": "R7003",
+   "rotation": 90.0,
+   "side": "back",
+   "value": "365 k\u03a9",
+   "z": [
+    -1.396,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    24.65,
+    -7.55
+   ],
+   "box": [
+    23.675,
+    -8.065,
+    25.625,
+    -7.035
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:R_0402_1005Metric",
+   "height": 0.35,
+   "height_source": "3D model",
+   "mpn": "RT0402BRD07301KL",
+   "ref": "R7004",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "301 k\u03a9",
+   "z": [
+    -1.396,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    23.4,
+    -6.6
+   ],
+   "box": [
+    22.655,
+    -6.995,
+    24.145,
+    -6.205
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-074M22L",
+   "ref": "R7005",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "4.22 M\u03a9",
+   "z": [
+    -1.276,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    27.35,
+    -3.0
+   ],
+   "box": [
+    26.605,
+    -3.395,
+    28.095,
+    -2.605
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-07100KL",
+   "ref": "R7006",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "100 k\u03a9",
+   "z": [
+    -1.276,
+    -1.046
+   ]
+  },
+  {
+   "at": [
+    13.0,
+    -23.7
+   ],
+   "box": [
+    12.605,
+    -24.445,
+    13.395,
+    -22.955
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-071KL",
+   "ref": "R7007",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "1 k\u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
+    4.65,
+    1.2
+   ],
+   "box": [
+    3.905,
+    0.805,
+    5.395,
+    1.595
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-071KL",
+   "ref": "R7008",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "1 k\u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
+    8.35,
+    1.2
+   ],
+   "box": [
+    7.605,
+    0.805,
+    9.095,
+    1.595
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-071KL",
+   "ref": "R7009",
+   "rotation": 0.0,
+   "side": "front",
+   "value": "1 k\u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
     4.4,
     -27.45
    ],
@@ -19375,6 +19798,31 @@
    "rotation": 90.0,
    "side": "front",
    "value": "100 \u03a9",
+   "z": [
+    0.0,
+    0.23
+   ]
+  },
+  {
+   "at": [
+    10.6,
+    0.75
+   ],
+   "box": [
+    10.205,
+    0.005,
+    10.995,
+    1.495
+   ],
+   "edges": {},
+   "footprint": "Resistor_SMD:R_0201_0603Metric",
+   "height": 0.23,
+   "height_source": "3D model",
+   "mpn": "RC0201FR-071KL",
+   "ref": "R7010",
+   "rotation": 90.0,
+   "side": "front",
+   "value": "1 k\u03a9",
    "z": [
     0.0,
     0.23
@@ -19690,6 +20138,31 @@
   },
   {
    "at": [
+    22.65,
+    -7.55
+   ],
+   "box": [
+    21.675,
+    -8.065,
+    23.625,
+    -7.035
+   ],
+   "edges": {},
+   "footprint": "T1_Main_Board:R_0402_1005Metric",
+   "height": 0.35,
+   "height_source": "3D model",
+   "mpn": "NCP15WF104F03RC",
+   "ref": "RT7001",
+   "rotation": 0.0,
+   "side": "back",
+   "value": "100 k\u03a9",
+   "z": [
+    -1.396,
+    -1.046
+   ]
+  },
+  {
+   "at": [
     22.5,
     -25.6
    ],
@@ -19743,13 +20216,13 @@
   {
    "at": [
     -27.65,
-    30.6
+    30.3
    ],
    "box": [
     -29.545,
-    27.555,
+    27.255,
     -25.755,
-    33.645
+    33.345
    ],
    "edges": {
     "left": 0.005
@@ -19770,13 +20243,13 @@
   {
    "at": [
     -27.65,
-    24.5
+    24.2
    ],
    "box": [
     -29.545,
-    21.455,
+    21.155,
     -25.755,
-    27.545
+    27.245
    ],
    "edges": {
     "left": 0.005
@@ -19797,13 +20270,13 @@
   {
    "at": [
     -27.65,
-    36.72
+    36.42
    ],
    "box": [
     -29.545,
-    33.675,
+    33.375,
     -25.755,
-    39.765
+    39.465
    ],
    "edges": {
     "left": 0.005
@@ -23414,6 +23887,33 @@
   },
   {
    "at": [
+    27.4,
+    -5.5
+   ],
+   "box": [
+    25.655,
+    -7.595,
+    29.145,
+    -3.405
+   ],
+   "edges": {
+    "right": 0.405
+   },
+   "footprint": "T1_Main_Board:SOT-23-5",
+   "height": 1.55,
+   "height_source": "3D model",
+   "mpn": "TLV7041DBVR",
+   "ref": "U7001",
+   "rotation": 90.0,
+   "side": "back",
+   "value": "TLV7041",
+   "z": [
+    -2.596,
+    -1.046
+   ]
+  },
+  {
+   "at": [
     23.15,
     -22.55
    ],
@@ -23591,11 +24091,11 @@
  "schema": "opendap.board-facts/v1",
  "source": {
   "file": "t1-main-board.kicad_pcb",
-  "sha256": "586c85ece49563d08f51a9dd515af4c79c942e7d2a8326312036943fb1a8a249"
+  "sha256": "10a1db9c74ddafc416151f5956367a1895b3f1ccdc55af8ab5446ca314e03d2b"
  },
  "step": {
   "back_face_z": -0.055,
-  "board_sha256": "586c85ece49563d08f51a9dd515af4c79c942e7d2a8326312036943fb1a8a249",
+  "board_sha256": "10a1db9c74ddafc416151f5956367a1895b3f1ccdc55af8ab5446ca314e03d2b",
   "body_z": [
    0.0,
    0.936

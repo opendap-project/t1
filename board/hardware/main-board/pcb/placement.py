@@ -141,9 +141,8 @@ class Placer:
                 m.set_rect(r, False, grow=0.0)
         for r in g.corner_cut_rects(g.B01_EDGE + 0.05 if not edge_ok else 0.05):   # the rounded corners
             m.set_rect(r, False, grow=0.0)
-        ring = g.HOLE_D / 2 + (g.H05_MLCC if cap else g.H01_RING)
-        for hx, hy in g.HOLES:      # the ring around each hole (PCB-H-01, H-05 for capacitors)
-            m.clear_disc(hx, hy, ring)
+        for i, (hx, hy) in enumerate(g.HOLES):      # the ring around each hole (PCB-H-01, H-05 for capacitors)
+            m.clear_disc(hx, hy, g.HOLE_D / 2 + (g.H05_MLCC if cap else g.h01_ring(i)))
         for hx, hy in g.datum_discs():   # the datum holes and the case's pillars (CB-09)
             m.clear_disc(hx, hy, g.DATUM_RING[side])
         if side == "B":             # the battery-contact window takes battery parts only (PCB-L-02, L-05)

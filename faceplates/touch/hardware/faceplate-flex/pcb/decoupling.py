@@ -131,8 +131,11 @@ GROUND_FOOT = (1.6, 1.95)   # its foot via from J302's centre: in the plane nort
                             # below the head bus's lanes on L2
 GROUND_HEAD = 2.5       # its head end this far east of the head's step, then 45 degrees down 0.25 mm to its via
                         # in the head's plane, east of the head bus's drop
+GROUND_TOP = 0.4        # the head end of the ground return runs this far under the head's top edge: 0.3 mm + half
+                        # its width
+GROUND_LEAD = 0.3       # straight after its arc round H1, before it rises to that run
 HEAD_DROP_X = 0.8       # its 45-degree drop to C401's row starts this far east of the head's step: 0.55 mm (half its
-                        # width and 0.3 mm to the edge) off the step's 45-degree edge, with margin
+                        # width and 0.3 mm to the edge) off the step's sloped edge, with margin
 
 
 def head_feed(parts, corner, band_y, pcb):
@@ -228,9 +231,12 @@ def head_ground(parts, band_y, pcb):
     turn = [math.pi / 2 * k / HEAD_ARC_STEPS for k in range(HEAD_ARC_STEPS + 1)]
     arc = [(cx - rho * math.cos(a), cy + rho * math.sin(a)) for a in turn]
     xh = pcb["head_step_x"] + GROUND_HEAD
-    vh = (xh + 0.25, cy + rho - 0.25)
+    yt = pcb["head"][3] - GROUND_TOP                  # its run along the head's top edge, above the head bus's lanes
+    rise = max(0.0, yt - (cy + rho))                  # H1 low in the head: 45 degrees up from the arc to that run
+    vh = (xh + 0.25, yt - 0.25)
     pts = ([vf, (vf[0], gy - 0.5), (vf[0] - 0.5, gy), (xg + 0.35, gy), (xg, gy + 0.35)] + arc
-           + [(xh, cy + rho), vh])
+           + ([(cx + GROUND_LEAD, cy + rho), (cx + GROUND_LEAD + rise, yt)] if rise > 1e-6 else [])
+           + [(xh, yt), vh])
     return ([("GND", W_HEAD_GND, [(round(x, 6), round(y, 6)) for x, y in pts])],
             [("GND", (round(vf[0], 6), round(vf[1], 6))), ("GND", (round(vh[0], 6), round(vh[1], 6)))])
 

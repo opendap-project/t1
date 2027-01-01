@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 The OpenDAP Project
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""The stack at the faceplate anchors (faceplate ADR 0003 item 6): the flex stays below the nut in z, carries no part
+"""The stack at the faceplate anchors (faceplate ADR 0003 items 3 and 6): the threaded sleeve fills the gap, the
+screw's tip stays under the display, nothing lies between the seat and the display (T1-031), the flex carries no part
 inside an anchor's keep-out, and the board's parts under the keep-out stay under the seat."""
 
 import json
@@ -18,16 +19,6 @@ def load():
     stack = tomllib.loads((TOUCH / "anchor-stack.toml").read_text())
     iface = tomllib.loads((ROOT / "interfaces" / "faceplate" / "interface.toml").read_text())
     return stack, iface["mechanical"]["anchors"]
-
-
-def z_of(stack, name):
-    """The (bottom, top) z of a layer."""
-    z = stack["seat_z_mm"]
-    for layer in stack["layer"]:
-        if layer["name"] == name:
-            return z, z + layer["mm"]
-        z += layer["mm"]
-    raise KeyError(name)
 
 
 def flex_parts():
@@ -48,16 +39,21 @@ class AnchorStackTest(unittest.TestCase):
         self.assertEqual(self.stack["seat_z_mm"], self.anchors["z_mm"][1])
         self.assertEqual(self.stack["board_front_z_mm"], self.anchors["z_mm"][0])
 
-    def test_the_nut_sits_above_the_flex_with_a_floor(self):
-        _, flex_top = z_of(self.stack, "flex")
-        _, adhesive_top = z_of(self.stack, "flex adhesive to the channel's ceiling")
-        nut_bottom, _ = z_of(self.stack, "nut")
-        self.assertGreater(flex_top, self.stack["seat_z_mm"])          # the flex stays in its channel, above the seat
-        self.assertGreaterEqual(round(nut_bottom - adhesive_top, 3), 0.3)
+    def test_the_sleeve_fills_the_gap(self):
+        self.assertEqual(self.stack["sleeve"]["z_mm"], self.anchors["z_mm"])
+        self.assertEqual(self.stack["sleeve"]["od_mm"], self.anchors["standoff_od_mm"])
 
-    def test_the_nut_is_the_din_562_height(self):
-        b, t = z_of(self.stack, "nut")
-        self.assertAlmostEqual(t - b, 1.2)
+    def test_the_tip_stays_under_the_display(self):
+        """The anchor-joint matrix's tip range for the recorded screw stays under the ceiling, under the seat."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("anchor_joint", TOUCH / "studies" / "anchor-joint" / "study.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        c = mod.load()
+        s = mod.best_screw(c, next(o for o in c["option"] if o["key"] == "sleeve-174ph-down"))
+        self.assertEqual(s["length"], self.stack["screw"]["length_mm"])
+        self.assertLessEqual(s["hi"], self.stack["screw"]["tip_ceiling_z_mm"])
+        self.assertLess(self.stack["screw"]["tip_ceiling_z_mm"], self.stack["seat_z_mm"])
 
     def test_no_flex_part_inside_a_keep_out(self):
         parts = flex_parts()
@@ -67,19 +63,17 @@ class AnchorStackTest(unittest.TestCase):
             for ax, ay in self.anchors["at_mm"]:
                 self.assertGreater(math.hypot(x - ax, y - ay), r, "%s inside the keep-out of (%g, %g)" % (ref, ax, ay))
 
-    @unittest.expectedFailure
     def test_the_stack_fits_the_envelope(self):
-        """Every layer above the seat lies within the device's thickness stack (T1-031): the seat is the display
-        module's back face, so the envelope leaves no room above it at the anchors. Expected to fail while touch
-        faceplate ADR 0003's anchor joint is open (its Notes): the layers exceed T1-031 by their sum. Remove the
-        decorator when the joint is decided within the stack; an unexpected pass fails the run."""
+        """Every layer above the seat under the display lies within the device's thickness stack (T1-031): the seat
+        is the display module's back face, so the envelope leaves no room above it under the display."""
         env = tomllib.loads((ROOT / "product" / "records" / "envelope.toml").read_text())
         z, back = env["body"]["thickness_mm"] / 2, {}
         for layer in env["layer"]:
             back[layer["id"]] = round(z - layer["thickness_mm"], 3)
             z -= layer["thickness_mm"]
         self.assertEqual(back["display"], self.stack["seat_z_mm"])
-        top = self.stack["seat_z_mm"] + sum(layer["mm"] for layer in self.stack["layer"])
+        self.assertTrue(all(layer["where"] in ("under", "beside") for layer in self.stack["layer"]))
+        top = self.stack["seat_z_mm"] + sum(layer["mm"] for layer in self.stack["layer"] if layer["where"] == "under")
         self.assertLessEqual(round(top, 3), back["display"])
 
     def test_board_parts_under_the_keep_out_stay_under_the_seat(self):

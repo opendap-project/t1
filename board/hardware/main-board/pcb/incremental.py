@@ -196,7 +196,9 @@ def run(placer, kept: dict, edge_rot, move=()) -> dict:
             placer.commit(r, x, y, rot, side, placer._zone_at(x, y, side, placer.zones_of(r)), placer.zones_of(r))
     if pairs:
         raise Conflict(sorted(set(pairs)))
-    todo = sorted(set(again) | set(new), key=lambda r: (r.startswith("C"), r))
+    # parts the plan targets first, as in a full run, so the parts that follow their pads find them placed
+    todo = sorted(set(again) | set(new), key=lambda r: (r not in plan.PART_TARGET, not r.startswith("U"),
+                                                         r.startswith("C"), r))
     # BGA decoupling placed again goes under its ball field as in a full run
     placer.place_under_bga(only=set(todo))
     noroom = {}

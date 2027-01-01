@@ -20,26 +20,4 @@ Anchors: an M2 x 0.4 machine screw from the back into a 1.6 mm bore in a 3.8 mm 
 | PA66, 30 % glass fibre | machined from PA-GF stock | moulded; moisture conditioning and warp control; the display frame's flatness moves with humidity |
 | PC/ABS | machined or printed | moulded; easy to mould |
 
-**Chosen frame:** PC, 10 % glass fibre (pass). The columns above rate a thread tapped in the frame itself, the joint first decided; none of the PC-family threads reaches the screw's proof load within the anchors' room (6.6 mm of engagement against 2.0 mm), so the joint below puts the thread in a metal nut.
-
-## The screw joint
-
-The frame is PC-GF10. Each anchor needs 100 N of clamp, so the specified torque is 0.040 N m (T = K F d). A repairer's precision screwdriver is taken to apply 0.25 N m to an M2 screw (**UNVERIFIED**). A joint passes when its weakest element survives that hand torque, when it carries at least 3 x the specified torque, when it takes 10 re-uses, and when the frame above the seat stays within 2.1 mm. The screw itself reaches its proof load at 0.373 N m.
-
-| Option | Fails first | At (N m) | Margin over the specified torque | Hand torque | Re-use | Frame above the seat (mm) | Sourcing | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff | nut | 0.290 | 7.2 x | survives | metal thread: 10 re-uses and more | 2.1 | DIN 562 M2 stainless: a standard part from many makers | pass | - |
-| Press-in threaded insert for plastics, M2 | - (wall) | 0.373 | 9.3 x | survives | metal thread | 0.0 | several makers | fail | wall |
-| Tapped M2 with a deeper frame at the anchors (5 mm engagement, within the display's stack) | frame thread | 0.283 | 7.1 x | survives | a tapped plastic thread: wears with each re-use (UNVERIFIED) | 5.0 | no extra part | fail | stack; reuse marginal |
-| Thread-forming screw for thermoplastics (30 degree flank, 2.0 mm nominal; a generic form several makers make) into a cored hole | frame thread | 0.181 | 4.5 x | strips | each re-insertion can cut a new thread into the plastic; few re-uses (UNVERIFIED) | 2.3 | several makers, but a proprietary thread form, not metric: the screw changes from the interface's M2 | fail | hand; stack; reuse marginal; sourcing marginal |
-| Tapped M2, 2.0 mm engagement (ADR 0003 as first decided) | frame thread | 0.113 | 2.8 x | strips | a tapped plastic thread: wears with each re-use (UNVERIFIED) | 2.0 | no extra part | fail | hand; margin; reuse marginal |
-
-| Option | Prototype (low scale) | Production (high scale) |
-|---|---|---|
-| M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff | a standard nut dropped into a machined pocket before the display goes on | a moulded pocket; the nut placed by hand or a feeder before the display; no secondary tapping |
-| Press-in threaded insert for plastics, M2 | pressed in | pressed or heat-staked in |
-| Tapped M2 with a deeper frame at the anchors (5 mm engagement, within the display's stack) | drilled and tapped | cored, tapped after moulding |
-| Thread-forming screw for thermoplastics (30 degree flank, 2.0 mm nominal; a generic form several makers make) into a cored hole | cored or drilled hole; no tapping | cored hole; no secondary operation |
-| Tapped M2, 2.0 mm engagement (ADR 0003 as first decided) | drilled and tapped | cored, tapped after moulding |
-
-**Chosen joint:** M2 machine screw into a captive thin square nut (DIN 562 M2, s 4.0, m 1.2 mm, stainless A2) in a pocket of the frame above the standoff.
+**Chosen frame:** PC, 10 % glass fibre (pass). The columns above rate a thread tapped in the frame itself, the joint first decided; none of the PC-family threads reaches the screw's proof load within the anchors' room (6.6 mm of engagement against 2.0 mm), so the anchors' thread is metal: the joint is the anchor-joint matrix's (hardware/studies/anchor-joint).

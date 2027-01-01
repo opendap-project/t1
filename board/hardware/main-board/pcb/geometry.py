@@ -138,7 +138,10 @@ CORRIDORS = {
 # same distance from the edges as in the 55.3 x 90.1 mm outline: top 3.5 mm from the side and top edges,
 # bottom 2.75 mm from the side edges at y -27.0 (beside the battery-contact window); H3 3.5 mm from the left edge,
 # in line with H1, so the touch faceplate's flex arm passes its 3.8 mm standoff (faceplate anchors, option C)
-HOLES = [(-(HX - 3.5), HY - 3.5), (HX - 3.5, HY - 3.5), (-(HX - 3.5), -27.0), (HX - 2.75, -27.0)]
+# H1 and H2 sit lower for the touch faceplate's sleeve joint, its pan head 3.0 mm from the top wall's inner face
+# (board ADR 0018): H2 at y 41.3; H1 at y 41.57, as low as the Action button under it allows (the washerless
+# joint's ring, PCB-H-01) with the button column on the eMMC's rework clearance (PCB-D-01)
+HOLES = [(-(HX - 3.5), 41.57), (HX - 3.5, 41.3), (-(HX - 3.5), -27.0), (HX - 2.75, -27.0)]
 HOLE_D = 2.2
 # Datum holes (case CB-09): the case locates the board in plane on two 1.0 mm dowels, a round hole and a slot
 # on one horizontal line over the pocket floor (the screws' two clearances exceed the speaker pads' budget).
@@ -159,6 +162,12 @@ def datum_discs():
 
 
 H01_RING = 1.4        # PCB-H-01: courtyards 1.4 mm from the hole edge (UNVERIFIED screw)
+H01_RING_JOINT = {0: 1.0, 1: 1.0}   # PCB-H-01 at H1, H2: the sleeve joint's washerless pan head, 4.0 + 0.2 mm
+
+
+def h01_ring(i):
+    """PCB-H-01's ring from the edge of hole i (0-based, g.HOLES order)."""
+    return H01_RING_JOINT.get(i, H01_RING)
 H05_MLCC = 3.0        # PCB-H-05: MLCC courtyard 3 mm from the hole edge (UNVERIFIED)
 B01_EDGE = 0.3        # PCB-B-01: courtyard 0.3 mm from the board edge (J*, SW* exempt)
 D01_BGA = 2.0         # PCB-D-01: BGA rework clearance, courtyard to courtyard (UNVERIFIED)

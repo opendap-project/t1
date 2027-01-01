@@ -46,7 +46,7 @@
   },
   "checked": {
    "bulk": 36,
-   "decoupling": 157,
+   "decoupling": 158,
    "input": 31,
    "output": 21
   },
@@ -1503,6 +1503,12 @@
     "U6801.1",
     0.44
    ],
+   "C7001": [
+    "decoupling",
+    "U7001",
+    "U7001.5",
+    3.41
+   ],
    "C901": [
     "input",
     "U901",
@@ -1617,14 +1623,18 @@
   "by_type": {
    "warning | courtyards_overlap | T1 PCB-D-01 [Q1]: BGA rework clearance": 3,
    "warning | items_not_allowed | T1 PCB-L-01 [Q0]: Hot part at the battery pocket": 3,
+   "warning | silk_edge_clearance | T1 PCB-D-05 [Q2]: Silkscreen to board edge": 1,
+   "warning | silk_over_copper | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 3,
+   "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to pads": 1,
    "warning | silk_overlap | OpenDAP CRAFT-07 [Q2]: Silk clearance to vias": 9,
+   "warning | silk_overlap | T1 PCB-D-05 [Q2]: Silkscreen to board edge": 1,
    "warning | track_dangling | ": 199,
    "warning | via_dangling | ": 3
   },
   "errors": 0,
   "schematic_parity": 0,
   "unconnected": 499,
-  "warnings": 217
+  "warnings": 223
  },
  "failed": {},
  "floorplan_budget_real_courtyards": {
@@ -1647,16 +1657,16 @@
    "back_area_mm2": 2640.3,
    "back_use_pct": 100.0,
    "band_area_mm2": 497.2,
-   "band_use_pct": 130.6,
+   "band_use_pct": 135.6,
    "courtyard_mm2": {
     "B": 512.8,
     "E": 0.0,
-    "F": 1523.7,
-    "T": 382.1
+    "F": 1568.1,
+    "T": 396.7
    },
    "front_area_mm2": 2640.3,
-   "front_use_pct": 55.7,
-   "need_mm2": 4111.6
+   "front_use_pct": 59.5,
+   "need_mm2": 4211.9
   },
   "FACEPLATE": {
    "back_area_mm2": 0,
@@ -1816,12 +1826,12 @@
   59.1,
   91.6
  ],
- "parts": 895,
+ "parts": 913,
  "per_side": {
-  "B": 257,
-  "F": 638
+  "B": 267,
+  "F": 646
  },
- "placed": 895,
+ "placed": 913,
  "placed_occupancy": {
   "AUDIO": {
    "B": {
@@ -1831,8 +1841,8 @@
    },
    "F": {
     "area_mm2": 1363.3,
-    "courtyard_mm2": 574.2,
-    "use_pct": 42.1
+    "courtyard_mm2": 579.4,
+    "use_pct": 42.5
    },
    "band": {
     "area_mm2": 523.5,
@@ -1843,18 +1853,18 @@
   "CORE": {
    "B": {
     "area_mm2": 2279.7,
-    "courtyard_mm2": 1590.0,
-    "use_pct": 69.7
+    "courtyard_mm2": 1591.2,
+    "use_pct": 69.8
    },
    "F": {
     "area_mm2": 2008.8,
-    "courtyard_mm2": 840.4,
-    "use_pct": 41.8
+    "courtyard_mm2": 843.9,
+    "use_pct": 42.0
    },
    "band": {
     "area_mm2": 512.1,
-    "courtyard_mm2": 255.3,
-    "use_pct": 49.9
+    "courtyard_mm2": 256.4,
+    "use_pct": 50.1
    }
   },
   "FACEPLATE": {
@@ -1894,18 +1904,18 @@
   "POWER": {
    "B": {
     "area_mm2": 1311.1,
-    "courtyard_mm2": 724.8,
-    "use_pct": 55.3
+    "courtyard_mm2": 758.2,
+    "use_pct": 57.8
    },
    "F": {
     "area_mm2": 1087.0,
-    "courtyard_mm2": 478.1,
-    "use_pct": 44.0
+    "courtyard_mm2": 495.0,
+    "use_pct": 45.5
    },
    "band": {
     "area_mm2": 531.3,
-    "courtyard_mm2": 236.9,
-    "use_pct": 44.6
+    "courtyard_mm2": 255.6,
+    "use_pct": 48.1
    }
   },
   "RADIO": {
@@ -1921,21 +1931,18 @@
    },
    "band": {
     "area_mm2": 207.7,
-    "courtyard_mm2": 108.4,
-    "use_pct": 52.2
+    "courtyard_mm2": 107.3,
+    "use_pct": 51.7
    }
   }
  },
  "placeholders": [],
  "placement_mode": {
   "changed": [],
-  "kept": 893,
+  "kept": 913,
   "mode": "incremental",
   "new": [],
-  "placed_again": {
-   "C2401": "named to move",
-   "U2401": "named to move"
-  },
+  "placed_again": {},
   "removed": []
  },
  "placement_variant": {
@@ -4475,6 +4482,13 @@
    "F",
    "CORE"
   ],
+  "C7001": [
+   26.6,
+   -1.75,
+   0,
+   "B",
+   "POWER"
+  ],
   "C801": [
    21.05,
    -22.25,
@@ -5024,6 +5038,41 @@
   "Q4801": [
    1.3,
    -9.2,
+   90,
+   "B",
+   "POWER"
+  ],
+  "Q7001": [
+   16.7,
+   -25.65,
+   90,
+   "F",
+   "POWER"
+  ],
+  "Q7002": [
+   -27.55,
+   -10.25,
+   90,
+   "F",
+   "AUDIO"
+  ],
+  "Q7003": [
+   11.5,
+   -4.65,
+   0,
+   "F",
+   "POWER"
+  ],
+  "Q7004": [
+   12.3,
+   -1.25,
+   90,
+   "F",
+   "POWER"
+  ],
+  "Q7005": [
+   24.55,
+   -5.0,
    90,
    "B",
    "POWER"
@@ -7072,12 +7121,82 @@
    "F",
    "CORE"
   ],
+  "R7001": [
+   24.9,
+   -6.6,
+   0,
+   "B",
+   "POWER"
+  ],
+  "R7002": [
+   25.6,
+   -2.85,
+   0,
+   "B",
+   "POWER"
+  ],
+  "R7003": [
+   22.9,
+   -5.0,
+   90,
+   "B",
+   "POWER"
+  ],
+  "R7004": [
+   24.65,
+   -7.55,
+   0,
+   "B",
+   "POWER"
+  ],
+  "R7005": [
+   23.4,
+   -6.6,
+   0,
+   "B",
+   "POWER"
+  ],
+  "R7006": [
+   27.35,
+   -3.0,
+   0,
+   "B",
+   "POWER"
+  ],
+  "R7007": [
+   13.0,
+   -23.7,
+   90,
+   "F",
+   "POWER"
+  ],
+  "R7008": [
+   4.65,
+   1.2,
+   0,
+   "F",
+   "CORE"
+  ],
+  "R7009": [
+   8.35,
+   1.2,
+   0,
+   "F",
+   "CORE"
+  ],
   "R701": [
    4.4,
    -27.45,
    90,
    "F",
    "POWER"
+  ],
+  "R7010": [
+   10.6,
+   0.75,
+   90,
+   "F",
+   "CORE"
   ],
   "R801": [
    25.0,
@@ -7163,6 +7282,13 @@
    "F",
    "POWER"
   ],
+  "RT7001": [
+   22.65,
+   -7.55,
+   0,
+   "B",
+   "POWER"
+  ],
   "RT801": [
    22.5,
    -25.6,
@@ -7179,21 +7305,21 @@
   ],
   "SW6902": [
    -27.650000000000002,
-   30.6,
+   30.3,
    90,
    "B",
    "CORE"
   ],
   "SW6903": [
    -27.650000000000002,
-   24.5,
+   24.2,
    90,
    "B",
    "CORE"
   ],
   "SW6904": [
    -27.650000000000002,
-   36.72,
+   36.42,
    90,
    "B",
    "CORE"
@@ -8199,6 +8325,13 @@
    "B",
    "CORE"
   ],
+  "U7001": [
+   27.4,
+   -5.5,
+   90,
+   "B",
+   "POWER"
+  ],
   "U801": [
    23.15,
    -22.55,
@@ -8776,9 +8909,9 @@
   "with_test_pad": []
  },
  "routing_room": {
-  "board_need_pct": 88.5,
-  "factor_left": 1.85,
-  "placed_courtyard_pct": 54.1
+  "board_need_pct": 89.5,
+  "factor_left": 1.83,
+  "placed_courtyard_pct": 54.6
  },
  "shield_frames": {
   "A5901": {
@@ -9196,6 +9329,7 @@
   "C6702": "2ed219ee44c2fd22",
   "C6801": "76a51361717030d6",
   "C6802": "76a51361717030d6",
+  "C7001": "76a51361717030d6",
   "C801": "76a51361717030d6",
   "C802": "76a51361717030d6",
   "C803": "76a51361717030d6",
@@ -9275,6 +9409,11 @@
   "Q3501": "1f1cd7e1f9275b3a",
   "Q4101": "1f1cd7e1f9275b3a",
   "Q4801": "1f1cd7e1f9275b3a",
+  "Q7001": "1f1cd7e1f9275b3a",
+  "Q7002": "1f1cd7e1f9275b3a",
+  "Q7003": "1f1cd7e1f9275b3a",
+  "Q7004": "1f1cd7e1f9275b3a",
+  "Q7005": "1f1cd7e1f9275b3a",
   "Q701": "49e7da095131752b",
   "R1001": "1d32d4974570dd02",
   "R1002": "1d32d4974570dd02",
@@ -9567,7 +9706,17 @@
   "R6709": "1d32d4974570dd02",
   "R6801": "18917210a7c6f03f",
   "R6901": "1d32d4974570dd02",
+  "R7001": "1d32d4974570dd02",
+  "R7002": "dfca23e71a439878",
+  "R7003": "dfca23e71a439878",
+  "R7004": "dfca23e71a439878",
+  "R7005": "1d32d4974570dd02",
+  "R7006": "1d32d4974570dd02",
+  "R7007": "1d32d4974570dd02",
+  "R7008": "1d32d4974570dd02",
+  "R7009": "1d32d4974570dd02",
   "R701": "1d32d4974570dd02",
+  "R7010": "1d32d4974570dd02",
   "R801": "1d32d4974570dd02",
   "R802": "dfca23e71a439878",
   "R803": "1d32d4974570dd02",
@@ -9580,6 +9729,7 @@
   "R902": "1d32d4974570dd02",
   "R903": "1d32d4974570dd02",
   "R904": "f0e85f04e863cfe1",
+  "RT7001": "dfca23e71a439878",
   "RT801": "dfca23e71a439878",
   "SW6901": "8c3f87e2db21040b",
   "SW6902": "8c3f87e2db21040b",
@@ -9728,6 +9878,7 @@
   "U6601": "42c3863b5de0b2c4",
   "U6701": "8ec2cfc5520e4d18",
   "U6801": "4466cad002f719be",
+  "U7001": "bf8fd345a3f4887d",
   "U801": "308b680a33ad5b72",
   "U901": "172a0a926f2277eb",
   "Y1101": "f2c443b85e71dd5d",

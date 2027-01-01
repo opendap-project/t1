@@ -95,8 +95,8 @@ def run(placed, heights, zone_rects, exempt_zone=(), window_parts=(), lids=()):
         zs = p.get("zones") or (p["zone"],)
         if p["zone"] and ref not in exempt_zone and not _inside(r, [q for z in zs for q in zone_rects[z][s]]):
             out.append(("PCB-S-16 zone", ref, "courtyard leaves zone %s on %s" % ("/".join(zs), s)))
-        ring_add = 3.0 if ref.startswith("C") else 1.4
-        for hx, hy in g.HOLES:
+        for i, (hx, hy) in enumerate(g.HOLES):
+            ring_add = g.H05_MLCC if ref.startswith("C") else g.h01_ring(i)
             rr = g.HOLE_D / 2 + ring_add
             dx = max(r[0] - hx, 0, hx - r[2])
             dy = max(r[1] - hy, 0, hy - r[3])

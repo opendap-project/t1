@@ -1,0 +1,315 @@
+# The touch faceplate's anchor joint (faceplate ADR 0003): where the M2 screw's thread sits, scored against the
+# device's thickness stack (T1-031), the thread's strength, the antenna band, repair, manufacture at both scales, the
+# interface and the flex. study.py computes the screw and the thread for every option; the rest is data, with its
+# source. tests/test_study.py checks the stack against the records it cites.
+
+[stack]
+# z in the CASE-012 frame (+z towards the display): the head's seat on the boss's back face (the pocket floor's back
+# face, case envelope); the board's back face on the boss tops (datum A, case core spec §7); the board's front face
+# (board export); the seat, which is the display module's back face (envelope: the display layer's back face).
+head_seat_z_mm = 1.7
+board_back_z_mm = 3.754
+board_front_z_mm = 4.8
+seat_z_mm = 6.1
+body_mm = 25.0                 # T1-031: the maximum, and the envelope's sum (product/records/envelope.toml)
+battery_layer_mm = 12.3        # envelope: the battery layer
+source = "product/records/envelope.toml; case core spec §7; board export"
+
+[tolerance]
+# +/- mm, stacked root-sum-square.
+board = 0.1               # PCB-S-01: 0.946 to 1.146 mm
+boss = 0.1                # ISO 2768-m: the case boss, back face to top
+boss_f = 0.05             # ISO 2768-f: the same boss, its length called out as a critical dimension
+standoff = 0.1            # ISO 2768-m: the faceplate's plastic standoff, board front to seat
+frame = 0.1               # ISO 2768-m: the seat to the nut pocket's floor
+sleeve = 0.05             # a turned sleeve's length (ISO 2768-f, up to 3 mm)
+# ISO 4759-1 grade A: nominal length js15 (ISO 286-1 IT15: up to 3 mm 0.40, over 3 up to 6 mm 0.48, over 6 up to
+# 10 mm 0.58, over 10 up to 18 mm 0.70).
+length_js15 = [[0.0, 3.0, 0.20], [3.0, 6.0, 0.24], [6.0, 10.0, 0.29], [10.0, 18.0, 0.35]]
+
+[design]
+spec_torque_nm = 0.04          # ADR 0003: 100 N of clamp
+hand_torque_nm = 0.25          # ADR 0003: a repairer's precision screwdriver on M2 (UNVERIFIED)
+margin_target = 3.0            # ADR 0003
+display_clearance_mm = 0.1     # the tip's highest point to the display's back face
+head_height_limit_mm = 1.6     # the case core's screw path was checked with ISO 7045's 1.6 mm head
+counterbore_mm = [0.0, 1.7]    # the head's seat sunk into the 2.054 mm boss, at most leaving 0.35 under it
+counterbore_step_mm = 0.01
+# The antenna band (board ADR 0018 item 5, its note and PCB-R-07; the antenna-metal study's body-of-revolution model,
+# loss within 0.5 dB, UNVERIFIED until the prototype's measurement): a floating metal part's widest face to the top
+# wall's inner face (y 46.3) at least 2.0 mm when it lies within an M2 x 6 screw with its DIN 562 nut ("screw-nut"),
+# 3.0 mm when it lies within a 4.0 x 5.0 mm cylinder ("cylinder": the screw, its head and a metal sleeve, about
+# 4.6 mm of metal); planes and large metal 5 mm. Measured at the top anchors (H1, H2), where the joint's widest face
+# is the pan head's 4.0 mm.
+antenna_wall_y_mm = 46.3
+# The joint itself was run in the same model: the 17-4PH sleeve with the Ø4.0 head loses 0.66 dB at 2.0 mm, 0.38 at
+# 2.5, 0.29 at 2.73 and 0.23 at 3.0, so it passes from 2.5 mm ("sleeve-joint"; ADR 0018's note, UNVERIFIED until
+# measured). The top anchors then sit at y 41.57 (H1, the Action button's clearance under PCB-H-01 bounds it) and
+# 41.3 (H2); the matrix reads the higher, H1.
+antenna_tier_mm = { screw-nut = 2.0, sleeve-joint = 2.5, cylinder = 3.0, large = 5.0 }
+head_radius_mm = 2.0
+top_anchor_y_mm = 42.3
+
+# Which thread strips first (FED-STD-H28 / Machinery's Handbook shear areas at the basic M2 x 0.4 profile, ISO 724;
+# shear strength 0.6 x the tensile strength): the screw's external thread shears at the internal minor diameter D1,
+# the sleeve's internal thread at the major diameter d. The screw also yields at its proof load (Rp0.2 x As) and
+# breaks at Rm x As. The sleeve outlives the screw when its strip force is at least outlive_ratio x the screw's
+# first failure (the ratio covers the strengths' scatter: a design choice).
+outlive_ratio = 1.5
+nut_factor = 0.2               # T = K F d, dry steel
+# The head bears on the case boss's counterbore floor (PC, the core's resin): the annulus between the head's diameter
+# and the boss's 2.2 mm bore (ISO 273 fine, as the board's hole), at the resin's yield (62 MPa, the frame-material
+# matrix's PC value, UNVERIFIED; a confined seat carries more, so this is conservative). The seat yields before any
+# thread: a benign failure (the head sinks, the clamp relaxes, nothing strips), so the hand torque is met there by a
+# torque-limited PH0 driver at the specified torque's upper end (ADR 0003), and by the joint for the threads.
+boss_bore_mm = 2.2
+boss_bearing_mpa = 62
+clamp_n = 100                  # ADR 0003: the design clamp per anchor
+
+[[material]]
+key = "174ph"
+name = "17-4PH (1.4542) H1025"
+rm_mpa = 1070
+metal = true
+source = "ASTM A564 H1025 minimum (UNVERIFIED: not read)"
+
+[[material]]
+key = "a4-80"
+name = "A4-80 stainless"
+rm_mpa = 800
+metal = true
+source = "ISO 3506-1 class 80; a sleeve turned from cold-drawn bar may be lower (UNVERIFIED)"
+
+[[material]]
+key = "a2-nut"
+name = "stainless A2 (DIN 562 thin nut)"
+rm_mpa = 500
+metal = true
+source = "A2-50, the softest A2 class (UNVERIFIED for DIN 562 stock)"
+
+[[material]]
+key = "steel"
+name = "free-cutting steel 11SMnPb30+C, zinc plated"
+rm_mpa = 460
+metal = true
+source = "EN 10277-3 lower bound (UNVERIFIED: not read)"
+
+[[material]]
+key = "brass"
+name = "brass CuZn39Pb3"
+rm_mpa = 360
+metal = true
+source = "EN 12164 lower bound (UNVERIFIED: not read)"
+
+[[material]]
+key = "pa-gf"
+name = "PA66-GF30, conditioned"
+rm_mpa = 110
+metal = false
+source = "typical (UNVERIFIED: no data sheet read)"
+
+[[material]]
+key = "peek"
+name = "PEEK, unfilled"
+rm_mpa = 100
+metal = false
+source = "typical (UNVERIFIED: no data sheet read)"
+
+[screw]
+# ISO 7045 pan head, cross recess H No. 0 (PH0, the speaker box's M1.6 bit: one driver for the device), A2-70
+# (ISO 3506-1: Rm 700, Rp0.2 450 MPa); M2 stress area 2.07 mm2 (ISO 898-1).
+name = "ISO 7045 M2 pan head, PH0, A2-70"
+k_mm = 1.6
+dk_mm = 4.0
+rm_mpa = 700
+rp_mpa = 450
+stress_area_mm2 = 2.07
+d_mm = 2.0
+pitch_mm = 0.4
+lengths_mm = [3, 4, 5, 6, 8, 10]
+
+# Options. thread_z_mm and ceiling_z_mm: where the thread sits and the tip's ceiling; top_y_mm: the top anchors' y;
+# metal_form: the antenna tier of the metal at the top anchors.
+[[option]]
+key = "nut-207"
+name = "Captive DIN 562 nut above the seat (ADR 0003 as landed)"
+thread_z_mm = [6.668, 7.868]
+ceiling_z_mm = 8.068
+above_seat_mm = 2.07
+tolerances = ["board", "boss", "standoff", "frame"]
+material = "a2-nut"
+metal_form = "screw-nut"
+repair = "a standard nut; replacing it takes the display off"
+dfm_low = "a machined pocket; the nut dropped in"
+dfm_high = "a moulded pocket; the nut by hand or a feeder"
+interface = "none"
+flex = "a channel in the frame's underside, under the nut's floor"
+
+[[option]]
+key = "nut-236"
+name = "Captive DIN 562 nut, the frame 2.36 mm above the seat"
+thread_z_mm = [6.668, 7.868]
+ceiling_z_mm = 8.358
+above_seat_mm = 2.36
+tolerances = ["board", "boss", "standoff", "frame"]
+material = "a2-nut"
+metal_form = "screw-nut"
+repair = "a standard nut; replacing it takes the display off"
+dfm_low = "a machined pocket; a counterbore in each case boss"
+dfm_high = "a moulded pocket and boss counterbore"
+interface = "none"
+flex = "a channel in the frame's underside, under the nut's floor"
+
+[[option]]
+key = "battery"
+name = "As nut-236, the 2.36 mm taken from the battery layer (reference only)"
+thread_z_mm = [6.668, 7.868]
+ceiling_z_mm = 8.358
+above_seat_mm = 2.36
+battery_from_mm = 2.36
+tolerances = ["board", "boss", "standoff", "frame"]
+material = "a2-nut"
+metal_form = "screw-nut"
+repair = "as nut-236"
+dfm_low = "as nut-236"
+dfm_high = "as nut-236"
+interface = "the envelope's battery layer and the pack (board ADR 0014)"
+flex = "as nut-236"
+
+[[option]]
+key = "tray"
+name = "A metal display tray in the gap carrying four threaded standoffs (z 4.8 to 6.1)"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "174ph"
+metal_form = "large"
+repair = "a stripped standoff takes the tray out with the display"
+dfm_low = "a laser-cut 0.2 mm sheet, standoffs pressed or welded, bonded to the frame"
+dfm_high = "a stamped tray with clinched standoffs"
+interface = "a sheet in the 1.3 mm gap over the display footprint, against interface §8 (only the tail enters the gap)"
+flex = "the flex's tail and neck share the gap with the sheet"
+
+[[option]]
+key = "sleeve-174ph"
+name = "Threaded sleeve standoffs (Ø3.8 x 1.3 mm, M2), 17-4PH H1025, the holes where they are"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "174ph"
+metal_form = "cylinder"
+repair = "a stripped screw is a standard M2 x 3; the sleeve outlives it"
+dfm_low = "a turned sleeve, aged to H1025, pressed or bonded into the frame's ring outside the display"
+dfm_high = "insert-moulded; the boss's length a critical dimension"
+interface = "none: the standoff's OD, z range and centres stay"
+flex = "no frame above the seat: the flex passes the sleeve at 2.1 mm from the centre, 0.2 mm off its Ø3.8"
+
+[[option]]
+key = "sleeve-174ph-down"
+name = "(a) As sleeve-174ph, H1 at y 41.57 and H2 at y 41.3: the head's face 2.73 and 3.0 mm from the antenna wall"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "174ph"
+metal_form = "sleeve-joint"
+top_y_mm = 41.57
+repair = "as sleeve-174ph"
+dfm_low = "as sleeve-174ph"
+dfm_high = "as sleeve-174ph"
+interface = "H1 (0.73 mm) and H2 (1.0 mm) move down: the board's holes, the interface's anchors, the case bosses, the flex's head notch"
+flex = "the head's notch round H1 follows the hole down 0.73 mm"
+
+[[option]]
+key = "sleeve-a4"
+name = "As sleeve-174ph, A4-80"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "a4-80"
+metal_form = "sleeve-joint"
+top_y_mm = 41.57
+repair = "as sleeve-174ph"
+dfm_low = "as sleeve-174ph"
+dfm_high = "as sleeve-174ph"
+interface = "as sleeve-174ph-down"
+flex = "as sleeve-174ph-down"
+
+[[option]]
+key = "sleeve-steel"
+name = "As sleeve-174ph, zinc-plated free-cutting steel"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "steel"
+metal_form = "sleeve-joint"
+top_y_mm = 41.57
+repair = "a stripped sleeve is part of the frame: the frame is replaced"
+dfm_low = "as sleeve-174ph"
+dfm_high = "as sleeve-174ph"
+interface = "as sleeve-174ph-down"
+flex = "as sleeve-174ph-down"
+
+[[option]]
+key = "sleeve-brass"
+name = "As sleeve-174ph, brass (the usual insert material)"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "brass"
+metal_form = "sleeve-joint"
+top_y_mm = 41.57
+repair = "a stripped sleeve is part of the frame: the frame is replaced"
+dfm_low = "as sleeve-174ph"
+dfm_high = "as sleeve-174ph"
+interface = "as sleeve-174ph-down"
+flex = "as sleeve-174ph-down"
+
+[[option]]
+key = "nonmetal-top"
+name = "(b) PA66-GF30 or PEEK sleeves at H1 and H2 (17-4PH at H3 and H4), the holes where they are"
+thread_z_mm = [4.8, 6.1]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "pa-gf"
+metal_form = "screw-nut"
+repair = "a stripped plastic sleeve is part of the frame: the frame is replaced"
+dfm_low = "a turned or moulded plastic sleeve, bonded"
+dfm_high = "moulded with the frame or insert-moulded"
+interface = "none"
+flex = "as sleeve-174ph"
+
+[[option]]
+key = "nut-gap-top"
+name = "(c) A DIN 562 nut in the gap at H1 and H2 (17-4PH sleeves at H3 and H4), the holes where they are"
+thread_z_mm = [4.8, 6.0]
+ceiling_z_mm = 6.0
+above_seat_mm = 0.0
+tolerances = ["board", "boss_f", "sleeve"]
+material = "a2-nut"
+metal_form = "screw-nut"
+fails = "the nut's corners (2.83 mm) reach the flex at H1 (2.1 mm) and PCB-H-01's 2.5 mm free circle on the board"
+repair = "a standard nut, behind the display"
+dfm_low = "the nut bonded into the frame's ring"
+dfm_high = "insert-moulded"
+interface = "none"
+flex = "the nut's corners cross the flex's notch at H1"
+
+[[option]]
+key = "walls"
+name = "Anchors in the case walls outside the display footprint, not the board holes"
+above_seat_mm = 0.0
+metal_form = "screw-nut"
+top_y_mm = 45.5
+fails = "the case core's column search: every corner position meets a hole's keep-out or a board part (case/core/core.toml column_search); the left band is the flex's arm"
+repair = "inserts in the case"
+dfm_low = "heat-set inserts in the core"
+dfm_high = "moulded-in inserts"
+interface = "the anchors leave the board holes: the faceplate interface's anchors and every faceplate change"
+flex = "the arm runs in the left wall band the anchors would take"

@@ -29,7 +29,7 @@ def outline_vertices(g):
     yw = n["y_widen"]
     rc, xs = g["cavity_corner_radius"], g["head_step_x"]
     return [(tx1, ty), (tx1, yw), (n["x1"], yw - (n["x1"] - tx1)), (fx1, fy0), (fx0, fy0, rc), (hx0, hy1, rc),
-            (hx1, hy1), (hx1, hy0), (xs, hy0), (xs - (ay1 - hy0), ay1), (ax1, ay1, g["anchor_radius"]),
+            (hx1, hy1), (hx1, hy0), (xs, hy0), (xs - (ay1 - hy0) / math.tan(math.radians(g["head_step_deg"])), ay1), (ax1, ay1, g["anchor_radius"]),
             (ax1, n["y_band"]), (tx0 - (yw - n["y_band"]) / NECK_SLOPE, n["y_band"]), (tx0, yw), (tx0, ty)]
 
 

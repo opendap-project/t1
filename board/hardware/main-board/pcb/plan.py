@@ -106,9 +106,9 @@ FIXED.update({
 # Main on the right). Long side along the edge, courtyard against the edge, above the eMMC's rework
 # clearance. Positions UNVERIFIED (case); their 1.9-2.5 mm bodies stand 2 mm into PCB-Z-01 (open item).
 FIXED.update({
-    "SW6904": (-g.HX + 1.9, 36.72, 90, "B", "Action, left edge, top (v1.9: the PTS815 land, BOM v1.22 line 76; against Vol+, 1.43 mm from the hole edge)"),
-    "SW6902": (-g.HX + 1.9, 30.6, 90, "B", "Vol+, left edge below Action (v1.6: the PTS815 land is 6.0 mm long with its courtyard)"),
-    "SW6903": (-g.HX + 1.9, 24.5, 90, "B", "Vol-, left edge below Vol+, 2 mm above the eMMC (PCB-D-01)"),
+    "SW6904": (-g.HX + 1.9, 36.42, 90, "B", "Action, left edge, top (v1.9: the PTS815 land, BOM v1.22 line 76; against Vol+; v1.26: 0.3 mm lower, 1.0 mm from H1's edge, the sleeve joint's ring)"),
+    "SW6902": (-g.HX + 1.9, 30.3, 90, "B", "Vol+, left edge below Action (v1.6: the PTS815 land is 6.0 mm long with its courtyard)"),
+    "SW6903": (-g.HX + 1.9, 24.2, 90, "B", "Vol-, left edge below Vol+, on the eMMC's 2 mm rework clearance (PCB-D-01)"),
     "SW6901": (g.HX - 1.9, 29.5, 90, "B", "Main (power), right edge"),
 })
 # Pocket reliefs (case interface, ADR 0025; PCB-Z-06 to Z-08): parts that stand over PCB-Z-01's 1.5 mm
@@ -171,6 +171,20 @@ ZONE_OF_BLOCK.update({b: z for b, (z, _) in BLOCK_ZONE.items()})
 
 # ---- parts moved off their block's zone, ref -> (zone, reason)
 PART_ZONE = {}
+# the thermal backstop (board ADR 0037): the comparator cluster below the LPDDR4X's shield frame in the power
+# zone's strip; each shedding FET beside the enable it pulls down, in that enable's zone
+for _r in ("U7001", "RT7001", "C7001", "R7001", "R7002", "R7003", "R7004", "R7005", "R7006"):
+    PART_ZONE[_r] = ("POWER", "backstop comparator cluster below the SoC shield frame (ADR 0037)")
+PART_ZONE["Q7001"] = ("POWER", "backstop FET beside HAT5V_EN at the HAT supply (ADR 0037)")
+PART_ZONE["Q7002"] = ("AUDIO", "backstop FET beside HPA_LDO_EN at the headphone LDOs (ADR 0037)")
+# the amplifier enables' FETs by their 1 kOhm series resistors below the SoC's escape, on the load side: the audio
+# zone is full around the amplifiers, and the enables are static
+for _r, _n in (("Q7003", "HPA_SE_EN"), ("Q7004", "HPA_BAL_EN")):
+    PART_ZONE[_r] = ("POWER", "backstop FET on %s by its series resistor (ADR 0037)" % _n)
+# the readback FET and HAT5V_EN's series resistor: the core's back by the expander is full, so the FET joins the
+# comparator cluster and the resistor the HAT FET; both nets are static and slow
+PART_ZONE["Q7005"] = ("POWER", "backstop readback FET in the comparator cluster (ADR 0037)")
+PART_ZONE["R7007"] = ("POWER", "HAT5V_EN's 1 kOhm by the backstop's HAT FET (ADR 0037)")
 
 # ---- block targets: where a block's first unplaced part goes (device frame); its other parts follow
 # the pads they connect to.
@@ -192,7 +206,7 @@ TARGET = {
     "blk.gauge": (8.0, -18.0), "blk.pwr-vsys-lv": (22.0, -14.0), "blk.pwr-5v1": (20.0, -22.0),
     "blk.hat-5v": (20.0, -30.0), "blk.usb-vbus-out": (16.0, -26.0), "blk.current-monitors": (18.0, -10.0),
     "blk.hpa-rails-pre": (8.0, -14.0), "blk.speaker": (13.5, -39.5), "blk.fp-backlight": (12.0, -36.0),
-    "blk.cover-detect": (26.5, -16.0),
+    "blk.cover-detect": (26.5, -16.0), "blk.thermal-backstop": (24.0, -5.5),
     "blk.usb-c": (0.0, -30.0), "blk.hat-signals": (13.1, -31.0), "blk.fp-connector": (0.0, -26.0),
     "blk.fp-display": (-3.0, -24.0), "blk.fp-controls": (3.0, -24.0), "blk.mic-main": (-4.0, -20.0),
     "blk.radio-module": (-17.0, 32.5), "blk.radio-power": (-22.0, 26.0), "blk.antennas": (-12.0, 38.0),
@@ -232,6 +246,23 @@ PART_TARGET = {
     "C904": ((27.6, -42.55), "B", "VSYS_LV output capacitor by L901's output pad in the right band (PCB-P-07, placement v1.3)"),
     "C2819": ((27.75, -38.45), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
     "C2818": ((27.95, -33.6), "B", "pre-rail output 1206 by L2802's output pad in the right band (PCB-P-07, placement v1.3)"),
+    # the thermal backstop (board ADR 0037): the comparator cluster below the LPDDR4X's shield frame, between the
+    # SoC and the charger, its NTC beside it at 5 mm or more from every hot part; the FETs follow their enables
+    "U7001": ((27.4, -5.5), "B", "backstop comparator below the SoC shield frame, in the side band: its 1.55 mm model "
+              "is over the pocket's 1.5 mm (ADR 0037)"),
+    "RT7001": ((23.0, -6.0), "B", "backstop NTC between the SoC and the charger, 5 mm or more from hot parts (ADR 0037)"),
+    **{_r: ((25.5, -5.0), "B", "backstop divider, reference and pull-up, by the comparator (ADR 0037)")
+       for _r in ("R7001", "R7002", "R7003", "R7004", "R7005", "R7006")},
+    "C7001": ((26.6, -3.4), "B", "the comparator's supply decoupling by its VDD pin (PCB-P-07, ADR 0037)"),
+    "Q7001": ((13.5, -25.5), "F", "backstop FET by the HAT supply's HAT5V_EN, at eFuse #A (ADR 0037)"),
+    "Q7002": ((-21.0, -6.0), "F", "backstop FET by the headphone LDOs' HPA_LDO_EN (ADR 0037)"),
+    "Q7003": ((9.0, -2.5), "F", "backstop FET on HPA_SE_EN by R7009 (ADR 0037)"),
+    "Q7004": ((11.0, -2.5), "F", "backstop FET on HPA_BAL_EN by R7010 (ADR 0037)"),
+    "Q7005": ((25.5, -5.0), "B", "backstop readback FET in the comparator cluster (ADR 0037)"),
+    "R7007": ((13.5, -25.5), "F", "HAT5V_EN's 1 kOhm by the backstop's HAT FET (ADR 0037)"),
+    "R7008": ((3.0, -0.8), "F", "HPA_LDO_EN's 1 kOhm at its driver's escape, below the SoC (ADR 0037)"),
+    "R7009": ((9.0, -0.8), "F", "HPA_SE_EN's 1 kOhm at its driver's escape, outside the LPDDR4X area (ADR 0037)"),
+    "R7010": ((10.3, -0.8), "F", "HPA_BAL_EN's 1 kOhm at its driver's escape, outside the LPDDR4X area (ADR 0037)"),
 }
 # Edge parts exempt from PCB-B-01 (J*, SW*) that may reach the edge
 EDGE_OK = ("J", "SW")

@@ -1,45 +1,43 @@
-# The touch faceplate's stack at each anchor (faceplate ADR 0003 item 6), from the faceplate seat (z 6.1 in the
-# CASE-012 frame, t1 faceplate interface [mechanical] anchors) upward. The flex runs in a channel recessed into the
-# frame's underside; a frame floor covers it under the captive M2 nut. faceplate-flex/pcb/tests/test_anchor_stack.py
-# checks the stack, the flex's parts against the keep-out and the board's parts under it.
+# The touch faceplate's stack at each anchor (faceplate ADR 0003 items 3 and 6), in the CASE-012 frame (t1 faceplate
+# interface [mechanical] anchors). The standoff is a threaded steel sleeve from the board's front face to the seat,
+# the display module's back face: nothing of the faceplate lies between the seat and the display, so the device's
+# thickness stack (T1-031) holds. faceplate-flex/pcb/tests/test_anchor_stack.py checks it, the flex's parts against
+# the keep-out and the board's parts under it.
 
-# OPEN (ADR 0003 Notes): the display module's back face is the seat, and the envelope has no layer above it for
-# these layers, so they exceed T1-031 by their sum. test_anchor_stack.py's envelope check fails until the joint is
-# decided within the stack.
-status = "provisional: exceeds T1-031"
 seat_z_mm = 6.1
 board_front_z_mm = 4.8
-keep_out_radius_mm = 3.0     # the nut's corners (2.83 mm, DIN 562 s 4.0) and clearance
+keep_out_radius_mm = 3.0     # the sleeve's Ø3.8 and the frame's ring that holds it, outside the display footprint
 board_clearance_mm = 0.1     # board parts under the keep-out stay this far under the seat
-nut_flats = "x and y"
 
-# From the seat up; thickness in mm.
+[sleeve]
+z_mm = [4.8, 6.1]
+od_mm = 3.8
+thread = "M2"
+material = "17-4PH (1.4542) H1025"
+source = "ADR 0003 item 3; hardware/studies/anchor-joint (sleeve-174ph-down)"
+
+[screw]
+length_mm = 3
+tip_ceiling_z_mm = 6.0       # the seat less the 0.1 mm clearance to the display
+source = "hardware/studies/anchor-joint: ISO 7045 M2 x 3, PH0, its seat sunk into the case boss"
+
+# From the seat up. where: "under" the display (the envelope has no room for it) or "beside" it, outside the display
+# footprint, where the frame stands in the display layer. The flex passes the anchors beside the display (its arm and
+# head are outside the footprint, 2.1 mm from the H1 and H3 centres).
 [[layer]]
 name = "channel clearance below the flex"
+where = "beside"
 mm = 0.05
 source = "design choice"
 
 [[layer]]
 name = "flex"
+where = "beside"
 mm = 0.168
 source = "faceplate flex spec §3: the 2-layer stack, about 0.168 mm finished"
 
 [[layer]]
 name = "flex adhesive to the channel's ceiling"
+where = "beside"
 mm = 0.05
 source = "design choice; UNVERIFIED until the tape's data sheet"
-
-[[layer]]
-name = "frame floor under the nut"
-mm = 0.30
-source = "design choice"
-
-[[layer]]
-name = "nut"
-mm = 1.20
-source = "DIN 562 M2: m 1.2 mm"
-
-[[layer]]
-name = "skin to the display"
-mm = 0.30
-source = "design choice"

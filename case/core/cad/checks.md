@@ -39,9 +39,9 @@ Corner radius 3.3 mm, concentric with the cavity's (CB-03 0.5 mm kept); notches:
 | Column | Chosen | First candidate met | Last candidate met | Candidates |
 |---|---|---|---|---|
 | column-BL | none | J3401 | J4001, R4605 | 81 |
-| column-TL | none | H1 | C5204, J5202 | 81 |
+| column-TL | [-27.95, 44.97] | - | - | 1 |
 | column-BR | [11.2, -44.2] | C904, L901, R904 | - | 68 |
-| column-TR | none | H2 | J6201, R1004 | 81 |
+| column-TR | [27.95, 44.97] | - | - | 1 |
 
 ## HAT flat cable route (board hat-flat-cable §15)
 
@@ -309,9 +309,9 @@ One row per opening; IP65 is aimed at, never a blocker. 4 walls carry openings, 
 | J4601 (USB-C) | bottom | x -5.67 to 5.67 | 0.14 to 4.05 | machined or printed with the core | the bottom wall's side action | none: the receptacle is on the board | a sealed (IP-rated) receptacle with a gasket to the wall's inner face; the board's part choice |
 | J6201 (microSD) | top | x 5.33 to 21.68 | 1.77 to 4.05 | machined or printed with the core | the top wall's side action | none | IP-target item, not a blocker: a push-push socket does not seal, so a plug or door over the slot, or the slot inside a sealed cover |
 | SW6901 (side button) | right | y 26.16 to 32.84 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6902 (side button) | left | y 27.25 to 33.95 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6903 (side button) | left | y 21.16 to 27.84 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
-| SW6904 (side button) | left | y 33.38 to 40.06 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
+| SW6902 (side button) | left | y 26.95 to 33.65 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
+| SW6903 (side button) | left | y 20.86 to 27.55 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
+| SW6904 (side button) | left | y 33.08 to 39.77 | 0.75 to 4.05 | machined or printed with the core | the left and right walls' side actions | button caps placed in the openings by hand (low) or fixture (high) | an elastomer seal between each cap and the wall, or sealed switches; the board's part choice |
 | speaker (speaker port) | bottom | x -24.15 to -8.15 | -9.55 to -9.00 | machined or printed with the core | the bottom wall's side action | membrane on the wall's inner face, the speaker box's gasket over it | IP-rated acoustic membrane on a 1 mm land (board ADR 0035) |
 
 ## Board datum for the speaker pins
@@ -339,12 +339,12 @@ Tolerances: board hole ±0.050 (UNVERIFIED: typical finished NPTH tolerance; the
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 2ad6fbae50ea4967; core STEP sha256 a7b66907bd722754; board STEP sha256 e13e82aa52fa31e5.
+Inputs: plan sha256 6ae211c4de30f331; core STEP sha256 68fc635a862c634a; board STEP sha256 de6e3fab0db7b55e.
 
-The core's STEP (one valid solid, 8852.5 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 8794.7 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.754 mm; the STEP lifted 3.839 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|
 | board | -29.55, -45.80, 3.84, 29.55, 45.80, 4.78 | 0.000 | 0.085 | tight |
 
-0 fail, 1 tight over 1745 board items (clearance 0.2 mm).
+0 fail, 1 tight over 1763 board items (clearance 0.2 mm).

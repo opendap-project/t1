@@ -1,0 +1,62 @@
+# The wall band under the board (README): every body that shares the band between the battery pocket's edge and the
+# side walls, below the board, checked pair by pair. The core's features come from its plan, the ledges and stops from
+# the floor-retention study, the board's back parts from the board export; the side-key strips and the new datum
+# pillar are stated here until the core is rebuilt with them. Frame CASE-012, mm.
+
+version = 1
+
+[clearance]
+default_mm = 0.2
+default_source = "the case studies' part clearance (floor-retention [ledge] part_clearance_mm)"
+# Pairs meant to touch or to keep a designed gap: (body, body) = required clearance.
+designed = [
+  { a = "sheet", b = "ledges", mm = 0.0, why = "the sheet bears on the ledges in front of it (case ADR 0008)" },
+  { a = "pack", b = "stops", mm = 0.0, why = "the pack bottoms on the stops (case ADR 0008)" },
+  { a = "pack", b = "sheet", mm = 0.05, why = "the stops stand 0.05 proud of the sheet (floor-retention [stops] proud_mm)" },
+  { a = "strip-left", b = "strip-rib-left", mm = 0.0, why = "the strip's stiffener lies on its rib (side-key flex spec)" },
+  { a = "strip-right", b = "strip-rib-right", mm = 0.0, why = "as the left" },
+  { a = "board", b = "datum-pillar", mm = 0.0, why = "the pillar stands to the board's back face; its pin enters DH2" },
+]
+# Parts of the board's export that leave with the board delta (K1): the four top-actuated switches.
+leaving = ["SW6901", "SW6902", "SW6903", "SW6904"]
+
+[pack]
+# The pack's envelope: the pocket (core.toml [floor] pocket) from the back cover's face to its face on the stops.
+z_mm = [-10.6, 1.698]
+z_source = "core plan planes battery (-10.6); floor-retention results: the pack's face on the stops at z 1.698"
+
+[strip]
+# Side-key flex strips (board side-key flex spec, section 7, as revised here). Stack from the rib face up: stainless
+# stiffener 0.3, the flex 0.156, the EVQ-P7 1.35 (ANCTB21E: 3.5 x 2.9 x 1.35 mm). The lock hardware above the
+# stiffener at each slot: a 2.6 mm square, 0.6 mm high envelope (UNVERIFIED until the screw is chosen).
+rib_z_mm = 1.742
+stiffener_mm = 0.3
+flex_mm = 0.156
+switch_mm = [3.5, 2.9, 1.35]
+switch_x_mm = 28.10
+lock_envelope_mm = [2.6, 2.6, 0.6]
+rib_depth_mm = 1.0
+
+[[strip.side]]
+name = "strip-left"
+side = -1
+x_mm = [25.90, 29.85]
+y_mm = [21.5, 39.5]
+switch_y_mm = [24.2, 30.3, 36.42]
+slot_y_mm = [27.25, 33.36]
+
+[[strip.side]]
+name = "strip-right"
+side = 1
+x_mm = [25.90, 29.85]
+y_mm = [25.8, 33.9]
+switch_y_mm = [29.5]
+slot_y_mm = [32.4]
+pin_slot_y_mm = [26.6]
+
+[datum_pillar]
+# The diagonal datum's pillar (board-datum study, diagonal-anchors-2.7-diamond): the relieved pin's 1.425 mm plus the
+# same 0.7 mm wall the present pillar keeps around its 1.0 mm pin (core plan datum-pillar-2: r 1.2, hole r 0.5).
+at_mm = [23.25, 43.50]
+r_mm = 1.4125
+z_mm = [1.7, 3.748]

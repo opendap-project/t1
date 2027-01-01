@@ -44,12 +44,13 @@
 
    A stripped or lost nut is a standard part, and so is the screw: the faceplate itself is never the part that fails.
 5. **Assembly torque 0.04–0.09 N m.** The lower end gives the 100 N clamp, the upper end stays under a third of the nut's strength. The thread is metal, so it takes repair and the occasional faceplate change, 10 cycles and more.
-6. **The nut near the antenna.** The nut sits at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045), so the top anchors carry no metal beyond what they already have (board ADR 0018).
+6. **The pocket's keep-out, and the flex.** At each anchor the faceplate's volume from the seat (z 6.1) to z 7.6, within 3.0 mm of the anchor's centre, is the nut's pocket. The nut's flats lie on the body's x and y axes. In plan the flex comes closer than that: it passes 2.10 mm from the H1 and H3 centres, and no M2 nut is narrower than 2.0 mm to its flats. So the flex passes the anchors below the seat, at the standoffs' level (z 4.8–6.1), where its envelope is checked against the 3.8 mm standoff; no part of the flex enters a pocket's keep-out. The flex's route and folds are still owed by the mechanics (faceplate flex spec §9 item 2), and this is one of their inputs.
+7. **The nut near the antenna.** The nut sits at the screw's own place, inside the 4.0 mm pan head's footprint (ISO 7045), so the top anchors carry no metal beyond what they already have (board ADR 0018).
 
 | DFM | Low scale (prototype) | High scale (production) |
 |---|---|---|
 | Frame | Machined from PC-GF stock (carbide tools); printed in PC for fit trials | Moulded; the gate sets the fibre's orientation; warp checked on the first shots |
-| Anchors | A machined square pocket; the nut dropped in before the display | A moulded pocket; the nut placed by hand or a feeder before the display; no tapping |
+| Anchors | A machined square pocket, flats on x and y; the nut dropped in before the display | A moulded pocket; the nut placed by hand or a feeder before the display; no tapping |
 | Assembly | A torque driver at 0.04–0.09 N m | The same, on the line |
 
 ## Consequences

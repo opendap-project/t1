@@ -118,6 +118,44 @@ class FlexTestBoard(TestBoard):
         self.add_row(name, build, name)
 
 
+    def tail_pad_track(self, name):
+        """A 0.3 mm SMD pad and a 0.1 mm track inside a FFX_TAIL area, their gap around the rule's clearance."""
+        gap = self.rule(name).value("clearance")
+
+        def build(x, y, fail):
+            self.rule_area("FFX_TAIL", x - 1.0, y - 1.5, x + 3.5, y + 1.5)
+            self.pad(self.footprint(x, y, pcbnew.FP_SMD), x, y, (0.3, 1.0), net=self.class_net("LS"))
+            tx = x + 0.15 + self.v(gap, fail) + 0.05
+            self.track(tx, y - 1.0, tx, y + 1.0, 0.1, L1, self.class_net("LS"))
+        self.add_row(name, build, name)
+
+    def tail_spacing(self, name, a_class, b_class, a_width, b_width):
+        """Two tracks of different nets inside a FFX_TAIL area, their gap around the rule's clearance."""
+        gap = self.rule(name).value("clearance")
+
+        def build(x, y, fail):
+            self.rule_area("FFX_TAIL", x - 0.5, y - 1.2, x + 3.5, y + 1.2)
+            self.track(x, y, x + 3, y, a_width, L1, self.class_net(a_class))
+            yy = y + a_width / 2 + self.v(gap, fail) + b_width / 2
+            self.track(x, yy, x + 3, yy, b_width, L1, self.class_net(b_class))
+        self.add_row(name, build, name)
+
+    def twist(self, name, netclass, width):
+        """FAIL: a DSI track on B.Cu reaching out of a FFX_DSI_TWIST area; PASS: whole inside it."""
+        def build(x, y, fail):
+            self.rule_area("FFX_DSI_TWIST", x - 0.5, y - 0.5, x + (2.0 if fail else 3.5), y + 0.5)
+            self.track(x, y, x + 3, y, width, pcbnew.B_Cu, self.class_net(netclass))
+        self.add_row(name, build, name)
+
+    def twist_l2(self, name, netclass, width):
+        """FAIL: another net's track on B.Cu inside a FFX_DSI_TWIST area; PASS: the same track outside it."""
+        def build(x, y, fail):
+            self.rule_area("FFX_DSI_TWIST", x - 0.5, y - 0.5, x + 3.5, y + 0.5)
+            yy = y if fail else y + 1.5
+            self.track(x, yy, x + 3, yy, width, pcbnew.B_Cu, self.class_net(netclass))
+        self.add_row(name, build, name)
+
+
 def main():
     tb = FlexTestBoard()
     width = P + "FFX-12 [Q1]: 100 ohm DSI width (L1)"
@@ -127,10 +165,15 @@ def main():
     tb.off_layer(P + "FFX-12 [Q1]: 100 ohm DSI off L1", "MIPI_100D", dsi)
     tb.spacing(P + "FFX-13 [Q1]: DSI to other lines", "MIPI_100D", "LS", dsi, 0.1, area="FFX_CONNECTOR")
     tb.min_width(P + "FFX-18 [Q0]: FP_3V3 width", "PWR_FP_3V3", area="FFX_CONNECTOR")
+    tb.min_width(P + "FFX-18 [Q0]: FP_3V3 width", "PWR_FP_3V3", area="FFX_BRANCH")
     tb.min_width(P + "FFX-19 [Q0]: 0.3 mm supply width", "PWR_0V3")
     tb.min_width(P + "FFX-20 [Q0]: MIC_1V8 width", "PWR_MIC")
     tb.spacing(P + "FFX-24 [Q0]: BL_LEDA clearance", "PWR_BL_30V", "LS", 0.3, 0.1)
+    tb.twist(P + "FFX-12 [Q1]: 100 ohm DSI off L1", "MIPI_100D", dsi)
+    tb.twist_l2(P + "FFX-15 [Q1]: L2 under the DSI twist", "LS", 0.1)
     tb.tail_edge(P + "FFX-04 [Q0]: FH35C tail copper to outline", 0.1)
+    tb.tail_pad_track(P + "FFX-05 [Q0]: FH35C tail trace to finger")
+    tb.tail_spacing(P + "FFX-24 [Q0]: BL_LEDA clearance at the FH35C tail", "PWR_BL_30V", "LS", 0.3, 0.1)
     shutil.copyfile(RULES, os.path.join(HERE, NAME + ".kicad_dru"))   # the rules the test board runs (not committed)
     print(tb.save(HERE, ignore_checks=TEST_BOARD_IGNORED_CHECKS))
 

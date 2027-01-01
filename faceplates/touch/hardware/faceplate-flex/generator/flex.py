@@ -111,6 +111,8 @@ def draw_tail(s, api, tail):
     pins = {str(c): ("" if n == "GND" else n) for c, n in tail.items()}
     pl = dp.ic(s, "Connector", "Conn_01x51_Pin", 101.6, 101.6, pins, prefix="J",
                extra={"Footprint": "fpc-tail:FPC-Tail_Hirose_FH35C-51S_P0.3mm", "Constraints": "FFX-01 to FFX-11",
+                      "Stiffener_t": "0.05",   # FFX-25: PI 50 um at the mating area (the footprint's stiffener)
+                     
                       "Description": "Flex tail mating a Hirose FH35C-51S-0.3SHW (no part: the flex itself)"})
     # The ground contacts run to one collector clear of the labels (CRAFT-85, -171), which carries GND's PWR_FLAG
     # (supplied from the body). The rails' contacts 40-44 are adjacent, so their flags hang from the decoupling

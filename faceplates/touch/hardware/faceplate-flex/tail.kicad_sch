@@ -2569,6 +2569,7 @@
   (property "Description" "Flex tail mating a Hirose FH35C-51S-0.3SHW (no part: the flex itself)" (at 25.4 109.22 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Block" "blk.ffx-tail" (at 25.4 109.22 0) (effects (font (size 1.27 1.27))) (hide yes))
   (property "Constraints" "FFX-01 to FFX-11" (at 25.4 109.22 0) (effects (font (size 1.27 1.27))) (hide yes))
+  (property "Stiffener_t" "0.05" (at 25.4 109.22 0) (effects (font (size 1.27 1.27))) (hide yes))
   (pin "1" (uuid "9aa15dab-994b-57e0-a26b-0617d31c279a"))
   (pin "2" (uuid "f2284a08-5bb4-5987-be37-8aeff1c95113"))
   (pin "3" (uuid "22901d3b-c533-5e26-bb6e-522884419c54"))

@@ -47,3 +47,57 @@ face_cite = "FH35C catalog p. 1, feature 1 (top and bottom contact); libs number
 "FP_VCI" = "FP_VCI"
 "BL_LEDK" = "BL_LEDK"
 "BL_LEDA" = "BL_LEDA"
+
+[pcb]
+# The board's geometry (pcb/layout.py). Frame: the T1 device frame, mm, x right, y up, origin at the device centre
+# (the board's frame: KiCad page = (100 + x, 100 - y)). PROVISIONAL throughout until the faceplate mechanics give the
+# route and the component area (spec §9 items 2, 3, 5; open item F5): a flat flex, no fold; every part outside the
+# display footprint (interface §8, decision D18: interfaces.display_rect()).
+status = "PROVISIONAL"
+cavity = [-30.05, -46.3, 30.05, 46.3]   # the body's inner walls (body 62.5 x 95.0, walls 1.2 mm; board ADR 0025)
+# The tail's tip in the FH35C, from J5301's origin along KiCad y: the fingers' rows sit inside the connector body
+# (FH35C footprint body -2.35..2.25 mm). UNVERIFIED until Hirose's drawing for approval gives the insertion depth.
+tail_tip_from_connector = -1.6
+# Topology (spec §4.1): no line may cross under a DSI pair (FFX-15), so J301 sits under the tail, its DSI pins 1 mm
+# east of the tail's DSI fingers so its supply caps fit west of it, beside its supply pins; every line west of the
+# pairs at the tail (all but I2C_SCL) goes west of J301, and I2C_SCL goes round J301's east end and crosses on L2
+# under its pin row (rule area FFX_PINROW), never under a pair's traces. The neck widens under the display's bottom edge to reach
+# the foot on both sides of J301: flex only, no part and no stiffener (interface §8: only the tail enters the gap).
+# West of the neck a band of bare flex 0.6 mm over the foot's top edge, also under the display's bottom edge, carries
+# FP_3V3 on L1 from the foot to the arm, past the FH12-6S's shell and the parts below it (spec §4.1).
+neck = { y_widen = -36.5, x1 = 15.0, y_band = -39.4 }
+# Foot: the component area below the display; the arm in the left side band up to a head above the display
+# (FPT-023: the ambient light sensor centred, the status LED to the right).
+foot = [-29.7, -46.2, 15.0, -40.0]       # x0, y0, x1, y1
+arm = [-29.7, -40.0, -27.4, 43.3]
+head = [-29.7, 43.3, 16.5, 46.1]
+outer_radius = 0.5                       # outline corners (CRAFT-213)
+inner_radius = 1.0                       # inside corners: tear relief
+# DSI (FFX-12 to FFX-15): pair centres at J301's pins; the polarity twist (spec §4.1) at y_twist, in the neck.
+dsi = { y_twist = -37.8, twist_half = 0.3 }
+
+# Part positions: reference -> [x, y, rotation (KiCad degrees), side]. FH12 at rotation 0 take the display's tails
+# from +y (the display). The microphone is bottom-port, so it sits on the back (B) with its port hole through the flex
+# toward the front; it moves off centre (x -12) because J301 must sit under the tail (FPT-024 Context: it may move).
+[pcb.parts]
+J301 = [4.7, -43.05, 0, "F"]     # FH12-20S, TFT tail; its courtyard stops at the display footprint (y -40.0)
+U301 = [-5.95, -42.1, 270, "F"]  # SN74AXC1T45, LCD reset: pad 1 (VCCA) north-east, under FP_3V3's run
+C304 = [-8.2, -40.9, 270, "F"]   # FP_3V3, U301 VCCA: on FP_3V3's run west of U301
+C301 = [-5.6, -44.9, 180, "F"]   # FP_1V8, U301 VCCB: south of U301, on FP_1V8's way to C306
+C302 = [-3.9, -41.0, 90, "F"]    # FP_VCI, J301: west of it, beside its supply pins
+C303 = [-3.9, -42.95, 270, "F"]  # FP_VCI, J301
+C306 = [-3.9, -44.9, 90, "F"]    # FP_1V8, J301
+MK401 = [-12.0, -43.175, 0, "B"] # IM73D122, bottom port, port hole through the flex; the foot bus passes south
+C404 = [-14.55, -43.72, 270, "F"] # MIC_VDD, between R401 and the microphone's window; MIC_VDD north, to its via
+C403 = [-15.02, -45.25, 0, "F"]  # MIC_VDD, MIC_VDD west, under its via
+D402 = [-17.4, -40.85, 0, "F"]    # privacy LED, west of the interlock; its cathode west, over its switch
+U402 = [-14.65, -41.5, 0, "F"]   # TPS22916C, microphone interlock
+C402 = [-9.25, -41.7, 270, "F"]  # MIC_1V8, the interlock's input: east of the window, under MIC_1V8's via, MIC_1V8 north
+R401 = [-15.68, -43.2, 90, "F"]   # privacy LED anode resistor, between the LED and the interlock
+Q401 = [-17.4, -42.76, 180, "F"]  # privacy LED switch, drain west under the LED's cathode
+R402 = [-17.4, -44.46, 180, "F"] # PRIV_IND, 1 kohm: PRIV_IND west (its via), FP_3V3 east (from R401)
+C305 = [-17.4, -45.58, 0, "F"]   # FP_3V3, J302
+J302 = [-23.5, -43.05, 0, "F"]   # FH12-6S, touch tail
+U401 = [0.0, 44.7, 0, "F"]       # VEML6030, centred above the display
+C401 = [-2.3, 44.5, 90, "F"]
+D401 = [12.0, 44.7, 180, "F"]    # RGB status LED, right of centre

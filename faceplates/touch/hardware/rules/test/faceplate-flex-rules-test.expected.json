@@ -3,13 +3,16 @@
   "pass_column_starts_at_mm": 50.0,
   "rules": {
     "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline": 1,
+    "T1-FFX FFX-05 [Q0]: FH35C tail trace to finger": 1,
     "T1-FFX FFX-12 [Q1]: 100 ohm DSI gap (L1)": 1,
-    "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1": 1,
+    "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1": 2,
     "T1-FFX FFX-12 [Q1]: 100 ohm DSI width (L1)": 2,
     "T1-FFX FFX-13 [Q1]: DSI to other lines": 1,
-    "T1-FFX FFX-18 [Q0]: FP_3V3 width": 1,
+    "T1-FFX FFX-15 [Q1]: L2 under the DSI twist": 1,
+    "T1-FFX FFX-18 [Q0]: FP_3V3 width": 2,
     "T1-FFX FFX-19 [Q0]: 0.3 mm supply width": 1,
     "T1-FFX FFX-20 [Q0]: MIC_1V8 width": 1,
-    "T1-FFX FFX-24 [Q0]: BL_LEDA clearance": 1
+    "T1-FFX FFX-24 [Q0]: BL_LEDA clearance": 1,
+    "T1-FFX FFX-24 [Q0]: BL_LEDA clearance at the FH35C tail": 1
   }
 }

@@ -1,0 +1,74 @@
+# Touch faceplate flex: the route profile odw route reads (opendap.route-profile/v1).
+# Values: stack-up v1 (../stackup.toml), the product rules (../../rules/faceplate-flex.kicad_dru, net classes
+# ../../rules/faceplate-flex-netclasses.toml) and the fab's flex rules (pcbway-flex v2). KiCad layers: L1 F.Cu,
+# L2 B.Cu, the GND plane. The DSI pairs are hand-drawn (pcb/layout.py) and reach the router as protected wiring;
+# the connector escapes too (pcb/escape.py). pcb/build.py adds the plan's keep-out rule areas as [[keepout]].
+schema = "opendap.route-profile/v1"
+copper_layers = ["F.Cu", "B.Cu"]
+signal_layers = ["F.Cu", "B.Cu"]
+
+[default]
+width_mm = 0.1        # LS: 3 mil fab floor with margin
+clearance_mm = 0.15   # pcbway-flex: SMD pad to track 0.15 mm, the tightest that applies everywhere
+vias = ["flex"]
+
+# Through via 0.15 / 0.35 mm (pcbway-flex v2).
+[[via]]
+name = "flex"
+layers = ["F.Cu", "B.Cu"]
+pad_mm = 0.35
+drill_mm = 0.15
+
+# FFX-23: L2 is the GND plane.
+[[plane]]
+net = "GND"
+layers = ["B.Cu"]
+
+# FFX-12, FFX-13: the pairs on L1, 0.45 mm from every other line.
+[[class]]
+name = "MIPI_100D"
+layers = ["F.Cu"]
+width_mm = 0.089
+clearance_mm = 0.45
+
+# FFX-18. The supplies may cross each other on L2 (FFX-23: short crossovers): the tail gives them in an order
+# the connectors do not take (spec §4.1).
+[[class]]
+name = "PWR_FP_3V3"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.5
+
+# FFX-19, FFX-21, FFX-22
+[[class]]
+name = "PWR_0V3"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.3
+
+# FFX-22, FFX-24
+[[class]]
+name = "PWR_BL_30V"
+layers = ["F.Cu", "B.Cu"]
+width_mm = 0.3
+clearance_mm = 0.2
+
+# FFX-20
+[[class]]
+name = "PWR_MIC"
+width_mm = 0.2
+
+# Stages, routed in this order by pcb/build.py, each with the earlier stages' copper protected: the head's lines
+# (from the L2 bus's ends to their parts; FP_3V3 reaches the head drawn by hand), the foot's lines, then the supplies
+# the hand-drawn copper leaves open.
+[[stage]]
+name = "head"
+names = ["/I2C_SDA", "/I2C_SCL", "/ALS_INT_N", "/LED_R", "/LED_G", "/LED_B"]
+
+[[stage]]
+name = "foot"
+nets = ["*"]
+exclude = ["/I2C_SDA", "/I2C_SCL", "/ALS_INT_N", "/LED_R", "/LED_G", "/LED_B", "FP_3V3", "class:PWR_0V3",
+           "class:PWR_BL_30V"]
+
+[[stage]]
+name = "power"
+nets = ["FP_3V3", "class:PWR_0V3", "class:PWR_BL_30V"]

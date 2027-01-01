@@ -1,0 +1,7 @@
+# Craft check configuration of the touch faceplate flex (odw craft check; craft standard §14).
+version = 1
+target = "Q1"
+process = "flex"
+thickness_mm = 0.156            # the 2-layer stack, coverlays included (stackup.toml, spec §3)
+coverlay_bridge_mm = 0.5        # pcbway-flex v2: minimum coverlay bridge, provisional until the fab's DFM review
+coverlay_expansion_mm = 0.10    # pcbway-flex v2: coverlay opening per side, provisional until the fab's DFM review

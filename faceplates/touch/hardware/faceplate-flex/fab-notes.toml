@@ -1,0 +1,94 @@
+# Fabrication and assembly notes for the touch faceplate flex: the hand-kept part.
+#
+# pcb/fab.py runs tools' odw pcb fab, which writes the package's <board>-fab-notes.md from this file, the board's
+# facts and stackup.toml; pcb/build.py also writes these notes on the board's User.Comments layer (CRAFT-60,
+# CRAFT-212). Each note cites the spec section or requirement it states (faceplates/touch/docs/specs/
+# faceplate-flex.md). A note the fab has not confirmed names its question (`confirm`).
+
+version = 1
+title = "OpenDAP T1 touch faceplate flex"
+
+[[question]]
+id = "Q1"
+text = "Please confirm the 2-layer flex stack-up D4 (stack-up drawing), 0.156 mm nominal on base copper, and run your impedance calculation for the 100 ohm differential pairs on L1 (89 / 150 um drawn) over the L2 ground plane; return the widths and gaps you will etch."
+sources = "spec §3, FFX-11, FFX-12"
+
+[[question]]
+id = "Q2"
+text = "The FH35C tail needs gold over nickel on its fingers (Hirose: nickel 1-5 um, gold 0.2 um) and a total thickness of 0.2 +/-0.03 mm with its PI stiffener: which gold finish and thickness can you hold on this flex, and do you prefer a selective finish or one finish for all pads?"
+sources = "FFX-02, FFX-08, FFX-25"
+
+[[question]]
+id = "Q3"
+text = "Each FH12 land row has one coverlay opening (0.10 mm per side) because the 0.2 mm gaps between lands are below your coverlay bridge: is that your preferred build, or LPI solder mask in that area?"
+sources = "spec §8, pcbway-flex v2"
+
+[[question]]
+id = "Q4"
+text = "Can you assemble parts on both faces of this flex (the microphone is on L2's face, every other part on L1's), with the FR-4 and PI stiffeners bonded before reflow?"
+sources = "spec §8, FFX-26, FFX-27"
+
+[[question]]
+id = "Q5"
+text = "The FH35C tail's outer fingers sit 0.15 mm from the outline by the connector's geometry, and its odd fingers' traces run 0.105 mm from the even fingers: can you hold these in the mating area (outline +/-0.05 mm)?"
+sources = "FFX-04, FFX-05"
+
+[[note]]
+section = "Board"
+text = "Flex circuit, 2 copper layers on polyimide (stack-up D4), finished thickness {thickness_mm} mm nominal on base copper, +/-0.03 mm."
+sources = "spec §3"
+confirm = "Q1"
+
+[[note]]
+section = "Board"
+text = "Coverlay both sides: polyimide 12.5 um with 15 um adhesive; open over the whole FH35C mating area; one opening per FH12 land row, 0.10 mm per side."
+sources = "spec §8"
+confirm = "Q3"
+
+[[note]]
+section = "Board"
+text = "Outline laser routed, +/-0.05 mm; the tail outline as drawn is a requirement (Hirose FH35C). Inside corners radiused 1.0 mm. The microphone port is a 0.8 mm non-plated hole."
+sources = "spec §8, FFX-04, CRAFT-213"
+confirm = "Q5"
+
+[[note]]
+section = "Finish"
+text = "Gold over nickel on the FH35C fingers (nickel 1-5 um, gold 0.2 um); ENIG on the SMT lands."
+sources = "FFX-08, spec §8"
+confirm = "Q2"
+
+[[note]]
+section = "Stiffeners"
+text = "PI 0.05 mm on the L2 face of the FH35C mating area, 2.85 mm from the tip (layer B.Stiffener.PI); the tail measures 0.2 +/-0.03 mm there."
+sources = "FFX-02, FFX-25"
+confirm = "Q2"
+
+[[note]]
+section = "Stiffeners"
+text = "FR-4 0.2 mm on the L2 face under the component areas (layer B.Stiffener.FR4), open around the microphone; PI 0.1 mm on the L1 face behind the microphone, open over its port (layer F.Stiffener.PI). Bonded with a reflow-capable adhesive."
+sources = "FFX-26, FFX-27, FFX-28"
+confirm = "Q4"
+
+[[note]]
+section = "Vias"
+text = "Through vias L1-L2: 0.15 mm drill, 0.35 mm pad. No blind or buried vias."
+sources = "spec §8, pcbway-flex v2"
+confirm = ""
+
+[[note]]
+section = "Impedance"
+text = "100 ohm differential pairs on L1, +/-10 %, over the solid L2 ground plane; each pair dips to L2 for 0.85 mm once to swap its polarity, inside rule area FFX_DSI_TWIST."
+sources = "FFX-12, FFX-15, spec §4.1"
+confirm = "Q1"
+
+[[note]]
+section = "Assembly"
+text = "Parts on the L1 face except the microphone (MK401), on the L2 face with its port through the flex. Two Hirose FH12 flip-lock connectors on the FR-4 stiffened area."
+sources = "spec §8"
+confirm = "Q4"
+
+[[note]]
+section = "Status"
+text = "PROVISIONAL outline and placement: the faceplate mechanics are open (spec §9). Not for production."
+sources = "spec §9, §10 F5"
+confirm = ""

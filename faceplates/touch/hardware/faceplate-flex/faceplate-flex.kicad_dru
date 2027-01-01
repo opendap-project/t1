@@ -315,7 +315,7 @@
 )
 
 # Source: hardware/rules/faceplate-flex.kicad_dru
-# sha256: 4f4275f914b080e090d7ebc7e4f79ffe5cc1ff91e1d34156e561c6eccb8803cb
+# sha256: 495db948d233f119ca9e442382a47296f6d99de038e01e80c1ac7d590b3cb899
 
 # OpenDAP T1 touch faceplate flex: product rules
 #
@@ -355,10 +355,18 @@
 	(constraint clearance (min 0.1425mm))
 )
 
-# FFX-12, FFX-15: the pairs run on L1 over the L2 plane; L2 carries none.
+# FFX-12, FFX-15: the pairs run on L1 over the L2 plane; L2 carries none but
+# each pair's polarity twist, whole inside rule area FFX_DSI_TWIST (spec §4.1).
 (rule "T1-FFX FFX-12 [Q1]: 100 ohm DSI off L1"
-	(condition "A.hasNetclass('MIPI_100D') && A.Layer != 'F.Cu'")
+	(condition "A.hasNetclass('MIPI_100D') && A.Layer != 'F.Cu' && !A.enclosedByArea('FFX_DSI_TWIST')")
 	(constraint disallow track)
+)
+
+# FFX-15: inside the twist area, nothing on L2 but the pairs' own hop and the
+# ground plane: no other net's track or via (spec §4.1).
+(rule "T1-FFX FFX-15 [Q1]: L2 under the DSI twist"
+	(condition "A.intersectsArea('FFX_DSI_TWIST') && (A.Type == 'Track' || A.Type == 'Via') && A.Layer == 'B.Cu' && !A.hasNetclass('MIPI_100D') && A.NetName != 'GND'")
+	(constraint disallow track via)
 )
 
 # FFX-13: a DSI pair at least 0.45 mm from the other pair and from any other
@@ -370,9 +378,10 @@
 )
 
 # FFX-18: FP_3V3 at least 0.5 mm wide (voltage drop), outside the connector
-# areas, where it narrows to the pads.
+# areas, where it narrows to the pads, and its branch to the privacy LED's
+# resistor (about 2 mA, rule area FFX_BRANCH).
 (rule "T1-FFX FFX-18 [Q0]: FP_3V3 width"
-	(condition "A.hasNetclass('PWR_FP_3V3') && !A.intersectsArea('FFX_CONNECTOR')")
+	(condition "A.hasNetclass('PWR_FP_3V3') && !A.intersectsArea('FFX_CONNECTOR') && !A.intersectsArea('FFX_BRANCH')")
 	(constraint track_width (min 0.5mm))
 )
 
@@ -405,4 +414,24 @@
 (rule "T1-FFX FFX-04 [Q0]: FH35C tail copper to outline"
 	(condition "A.intersectsArea('FFX_TAIL')")
 	(constraint edge_clearance (min 0.15mm))
+)
+
+# FFX-05: the FH35C's staggered rows put each front finger's trace between two
+# back fingers (catalog p. 5, figure): with 0.3 mm fingers at 0.6 mm pitch in
+# a row and an 89 to 100 um trace, the trace runs 0.1 mm from the fingers
+# beside it, and the rows end 0.1 mm apart. Inside FFX_TAIL only, SMD pad to
+# track is 0.1 mm instead of the fab set's provisional 0.15 mm (pcbway-flex):
+# a later rule takes precedence in the composed file.
+(rule "T1-FFX FFX-05 [Q0]: FH35C tail trace to finger"
+	(condition "A.intersectsArea('FFX_TAIL') && B.intersectsArea('FFX_TAIL') && ((A.Type == 'Pad' && A.Pad_Type == 'SMD' && (B.Type == 'Track' || B.Type == 'Arc')) || (B.Type == 'Pad' && B.Pad_Type == 'SMD' && (A.Type == 'Track' || A.Type == 'Arc')))")
+	(constraint clearance (min 0.1mm))
+)
+
+# FFX-24 at the tail: BL_LEDA's contact 46 sits beside contacts 45 and 47 at
+# the connector's own pitch, which carries the 30 V class at the FH35C's
+# rating (interface §2.3); the geometry there is the connector's (FFX-04,
+# FFX-05), so inside FFX_TAIL BL_LEDA keeps 0.1 mm instead of 0.2 mm.
+(rule "T1-FFX FFX-24 [Q0]: BL_LEDA clearance at the FH35C tail"
+	(condition "(A.hasNetclass('PWR_BL_30V') || B.hasNetclass('PWR_BL_30V')) && A.intersectsArea('FFX_TAIL') && B.intersectsArea('FFX_TAIL')")
+	(constraint clearance (min 0.1mm))
 )

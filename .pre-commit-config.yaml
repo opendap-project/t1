@@ -241,11 +241,17 @@ repos:
         pass_filenames: false
         files: ^(faceplates/touch/(component\.toml$|hardware/(faceplate-flex/|rules/))|interfaces/faceplate/)
       - id: faceplate-flex-tests
-        name: Touch faceplate flex tests (tail mating and nets)
+        name: Touch faceplate flex tests (tail mating, nets and the board plan)
         entry: python3 -m unittest discover -s faceplates/touch/hardware/faceplate-flex/pcb/tests
         language: system
         pass_filenames: false
-        files: ^(faceplates/touch/hardware/faceplate-flex/|interfaces/faceplate/)
+        files: ^(faceplates/touch/hardware/faceplate-flex/|interfaces/faceplate/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
+      - id: faceplate-flex-board-current
+        name: Touch faceplate flex board current (pcb/build.py --check, KiCad's Python, a few seconds)
+        entry: python3 faceplates/touch/hardware/faceplate-flex/pcb/build.py --check
+        language: system
+        pass_filenames: false
+        files: ^(faceplates/touch/(component\.toml$|hardware/(faceplate-flex/|rules/))|interfaces/faceplate/|board/hardware/main-board/t1-main-board\.kicad_pcb$)
       - id: hat-flat-cable-c3-board-current
         name: HAT flat cable coupon C3 board current (pcb/build.py --project --check, KiCad's Python)
         entry: python3 board/hardware/hat-flat-cable/pcb/build.py --project board/hardware/hat-flat-cable-c3 --check

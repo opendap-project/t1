@@ -5,15 +5,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How the side-key strips connect to the board
 
-The side buttons' switches sit on two flex strips on the core's wall ribs, under the board ([ADR 0009](../../docs/adr/0009-the-side-buttons-are-side-key-flex-strips-set-at-assembly.md)). Once the board is in, nothing between the strips and the board's back can be reached from the front. This study puts four ways of connecting the strips, and of setting and locking them, on one matrix, and keeps the one that fits and can be assembled.
+The side buttons' switches sit on two flex strips on the core's wall ribs, under the board ([ADR 0009](../../docs/adr/0009-the-side-buttons-are-side-key-flex-strips-set-at-assembly.md)). Once the board is in, nothing between the strips and the board's back can be reached from the front. `run.py` puts four ways of connecting the strips, and of setting and locking them, on one matrix, and keeps the one that fits and can be assembled.
 
 `run.py` reads [`inputs.toml`](inputs.toml), the case core's plan, the board export (its back parts and the display footprint) and the [wall-band study](../wall-band/)'s strips, and writes [`results.md`](results.md). `python3 run.py --check` fails if the results are stale; the pre-commit hook runs it with the tests.
 
 ## Options
 
-- **The FH35C-9S on the board's back, the tails mated on the bench.** Board and strips go into the core together, each strip onto its rib. Each strip is then set and locked from the back through the pocket floor's notches, once the board is screwed and before the speaker box and the pack: an M1.6 screw from under the rib, through a slot in the rib, into a nut on the strip. The study checks the driver's column from the back cover's plane to each rib, and the screw's stack (tip under the board, thread in the nut).
-- **The FH35C on the board's front, the tail up through a board slot.** The tail turns twice at the flex's least radius outside the display footprint: the study checks that turn against the board's edge band.
-- **AVX 9258 spring contacts on the board's back, gold pads on the strips.** The low type (deflected height 1.00 to 1.80 mm) spans the 1.55 mm gap; the study looks for a column of lands along each strip's band clear of every back part, stop and lock.
+- **The FH35C-9S on the board's back, the tails mated on the bench.** Board and strips go into the core together, each strip onto its rib. Each strip is then set and locked from the back through the pocket floor's notches, once the board is screwed and before the speaker box and the pack: an M1.6 screw from under the rib, through a slot in the rib, into a nut on the strip. `run.py` checks the driver's column from the back cover's plane to each rib, and the screw's stack (tip under the board, thread in the nut).
+- **The FH35C on the board's front, the tail up through a board slot.** The tail turns twice at the flex's least radius outside the display footprint: `run.py` checks that turn against the board's edge band.
+- **AVX 9258 spring contacts on the board's back, gold pads on the strips.** The low type (deflected height 1.00 to 1.80 mm) spans the 1.55 mm gap; `run.py` looks for a column of lands along each strip's band clear of every back part, stop and lock.
 - **Smaller spring contacts or pogo pins.** No dimensions were read for a smaller family, so this row stays open.
 
 ## Results

@@ -58,6 +58,8 @@ def nominal(f):
     zs = " z %s to %s" % (_f(z[0]), _f(z[1])) if z else ""
     if f["kind"] == "cyl":
         return "Ø%s at (%s, %s)%s" % (_f(2 * f["r"]), _f(f["at"][0]), _f(f["at"][1]), zs)
+    if f["kind"] == "rrect":
+        return "%s × %s R%s, centred%s" % (_f(f["size"][0]), _f(f["size"][1]), _f(f["radius"]), zs)
     b = f["box"]
     return "%s × %s at (%s, %s)%s" % (_f(b[2] - b[0]), _f(b[3] - b[1]), _f((b[0] + b[2]) / 2),
                                        _f((b[1] + b[3]) / 2), zs)
@@ -152,11 +154,17 @@ def _shape(f, tx, ty, s, stroke, width=0.25, dash=None):
     if f["kind"] == "cyl":
         return '<circle cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s/>' % (
             _f(tx(f["at"][0])), _f(ty(f["at"][1])), _f(f["r"] * s), stroke, _f(width), d)
-    b = f["box"]
+    rx = ""
+    if f["kind"] == "rrect":                   # centred on the origin, corners rounded
+        w, h = f["size"]
+        b, rx = [-w / 2, -h / 2, w / 2, h / 2], ' rx="%s"' % _f(f["radius"] * s)
+        d += ' stroke-dasharray="2 0.8"'
+    else:
+        b = f["box"]
     x0, x1 = sorted((tx(b[0]), tx(b[2])))
     y0, y1 = sorted((ty(b[1]), ty(b[3])))
-    return '<rect x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s/>' % (
-        _f(x0), _f(y0), _f(x1 - x0), _f(y1 - y0), stroke, _f(width), d)
+    return '<rect x="%s" y="%s" width="%s" height="%s"%s fill="none" stroke="%s" stroke-width="%s"%s/>' % (
+        _f(x0), _f(y0), _f(x1 - x0), _f(y1 - y0), rx, stroke, _f(width), d)
 
 
 def _wrap(t, n):
@@ -179,6 +187,8 @@ def _tag(x, y, n):
 def _centre(f):
     if f["kind"] == "cyl":
         return f["at"]
+    if f["kind"] == "rrect":                   # tagged on its right side, where it meets the wall
+        return [f["size"][0] / 2, 0.0]
     b = f["box"]
     return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
 

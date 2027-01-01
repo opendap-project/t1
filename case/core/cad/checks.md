@@ -355,9 +355,9 @@ What `cad/interior.py` writes into `interior.toml` from the floor-retention and 
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 5bc720616d78a16d; core STEP sha256 088e8e8023aac0c8; board STEP sha256 cefb726e2e2fe416.
+Inputs: plan sha256 9b39671916771a6c; core STEP sha256 e35982e8525270f9; board STEP sha256 cefb726e2e2fe416.
 
-The core's STEP (one valid solid, 9171.5 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 9139.0 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

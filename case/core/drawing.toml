@@ -76,6 +76,23 @@ tol = [
 ]
 
 [[critical]]
+name = "Board anchors' bores"
+features = ["boss-H1-hole", "boss-H2-hole", "boss-H3-hole", "boss-H4-hole"]
+what = "the M2 screws' bores, opened to 2.7 with the board's holes so the located board takes its four screws"
+tol = [
+  { on = "diameter", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_bore_tol_mm" },
+  { on = "position to B and C", plus = 0.05, minus = 0.05, from = "case/core/core.toml#board_datum.case_position_mm" },
+]
+
+[[critical]]
+name = "Wall relief in the board's band"
+features = ["wall-relief-board-band"]
+what = "the side and end walls 0.1 deeper from the board's back to its front: the 0.6 gap the located board's edges need"
+tol = [
+  { on = "faces to B and C", plus = 0.05, minus = 0.05, source = "case board-datum study, diagonal-anchors-2.7-diamond: the core machined to a drawing (+-0.05)" },
+]
+
+[[critical]]
 name = "Speaker box seat"
 features = ["speaker-dowel-round", "speaker-dowel-slot"]
 what = "the speaker box's dowel holes, located from B and C (the spring pins' window)"

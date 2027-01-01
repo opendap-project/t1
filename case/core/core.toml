@@ -38,9 +38,13 @@ boss_od_status = "provisional"
 # its centre (board PCB-H-01's entry for a washerless pan head, 1.0 mm from the hole's edge), so the boss starts at
 # the counterbore's floor and the head's seat is its end (touch faceplate ADR 0003)
 boss_od_by_hole_mm = { H1 = 4.2 }
-bore_mm = 2.2
+bore_mm = 2.7
 bore_status = "decided"
-bore_source = "ISO 273 fine series clearance for M2, as the board's hole: the screw head's seat gains area (touch faceplate ADR 0003)"
+bore_source = "case board-datum study, diagonal-anchors-2.7-diamond (board ADR 0036): every anchor opened to 2.7 in the board and the case, so the located board still takes its four screws; the ISO 7045 M2 head (dk 3.7 to 4.0) keeps a 0.5 to 0.65 mm seat"
+# The side and end walls relieved in the board's band (the same option): the gap from the board's outline to the
+# walls grows from 0.5 to 0.6 there, so the located board's edges (0.23 to 0.54 mm toward the walls) never touch.
+wall_relief_mm = 0.1
+wall_relief_source = "case board-datum study, diagonal-anchors-2.7-diamond (gap_mm 0.6): the walls relieved 0.1 mm from the board's back to its front"
 rib_mm = 1.2
 rib_status = "provisional"
 rib_note = "ribs tie each boss to the nearest walls, as thick as the wall"

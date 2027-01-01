@@ -201,6 +201,14 @@ def plan(core, env, facts, interior=True):
          "z": walls_z},
     ]
 
+    # the walls relieved in the board's band (board ADR 0036's datum option): the cavity 0.1 larger from the board's
+    # back to its front, concentric, so the located board's edges keep off the walls
+    rl = core["board_mount"].get("wall_relief_mm", 0)
+    if rl:
+        feats.append({"id": "wall-relief-board-band", "kind": "rrect", "op": "cut",
+                      "size": [_r(2 * (hx + rl)), _r(2 * (hy + rl))], "radius": _r(R - wall + rl),
+                      "z": [board_back, _r(board_front)]})
+
     # pocket floor over the pocket's y range (CB-04), full cavity width, fused to the side walls
     pocket = core["floor"]["pocket"]
     feats.append({"id": "floor", "kind": "box", "op": "add", "box": _box(-hx, pocket[1], hx, pocket[3]),

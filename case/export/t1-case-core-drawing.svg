@@ -19,14 +19,21 @@
 <circle cx="30.4" cy="189" r="4.2" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="136.1" cy="189" r="4.2" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="25.468" cy="54.294" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="25.468" y="55.194" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">4</text>
+<circle cx="30.4" cy="51.86" r="2.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<circle cx="134.6" cy="52.4" r="2.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<circle cx="30.4" cy="189" r="2.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<circle cx="136.1" cy="189" r="2.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+<circle cx="29.241" cy="57.236" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="29.241" y="58.136" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">5</text>
+<rect x="22.2" y="42.2" width="120.6" height="185.6" rx="7.8" fill="none" stroke="#1a1a1a" stroke-width="0.3" stroke-dasharray="2 0.8"/>
+<circle cx="146.291" cy="139.25" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="146.291" y="140.15" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">6</text>
 <circle cx="117.9" cy="217.4" r="1" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <circle cx="25.2" cy="217.4" r="1" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="116.741" cy="222.776" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="116.741" y="223.676" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">5</text>
+<circle cx="123.399" cy="217.308" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="123.399" y="218.208" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">7</text>
 <circle cx="117.9" cy="223" r="3" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="121.391" cy="227.25" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="121.391" y="228.15" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">6</text>
+<circle cx="121.246" cy="218.635" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="121.246" y="219.535" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">8</text>
 <rect x="22.4" y="55.46" width="8.3" height="48.04" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="134.3" y="64.2" width="8.3" height="33.2" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="25.211" cy="74.146" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="25.211" y="75.046" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">9</text>
+<circle cx="21.659" cy="81.996" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="21.659" y="82.896" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">11</text>
 <rect x="24.3" y="96.7" width="6.4" height="6.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="24.3" y="55.86" width="6.4" height="6.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="134.3" y="90.6" width="6.4" height="6.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
@@ -35,14 +42,14 @@
 <rect x="24.9" y="57.36" width="5.2" height="3.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="134.9" y="92.1" width="5.2" height="3.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="134.9" y="66.1" width="5.2" height="3.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="22.489" cy="97.633" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="22.489" y="98.533" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">10</text>
+<circle cx="26.431" cy="105.295" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="26.431" y="106.195" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">12</text>
 <rect x="22.4" y="180.5" width="12.3" height="11.5" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="131.8" y="185.5" width="10.8" height="6.5" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="129.3" y="152" width="13.3" height="6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="125.8" y="58" width="16.8" height="5.5" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="23.659" cy="188.766" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="23.659" y="189.666" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">11</text>
+<circle cx="32.112" cy="190.441" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="32.112" y="191.341" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">13</text>
 <rect x="32.2" y="227.58" width="36" height="0.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="49.131" cy="233.325" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="49.131" y="234.225" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">12</text>
+<circle cx="55.697" cy="227.745" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="55.697" y="228.645" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">14</text>
 <rect x="48.61" y="181.91" width="21.58" height="45.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="93.15" y="42.85" width="32.7" height="38" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="74.61" y="173.01" width="7.78" height="18.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
@@ -51,7 +58,7 @@
 <rect x="102.61" y="173.01" width="7.78" height="18.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="109.61" y="173.01" width="7.78" height="18.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="116.61" y="173.01" width="7.78" height="18.28" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="62.962" cy="208.741" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="62.962" y="209.641" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">13</text>
+<circle cx="62.672" cy="200.129" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="62.672" y="201.029" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">15</text>
 <text x="82.5" y="238" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#1a1a1a">body 62.5 × 95; inner walls x ±30.05, y ±46.3</text>
 <rect x="35.4" y="55.36" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="37.9" y="58.46" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">A</text>
 <rect x="35.9" y="187.6" width="5" height="4" fill="white" stroke="#1a1a1a" stroke-width="0.3"/><text x="38.4" y="190.7" font-family="Helvetica, Arial, sans-serif" font-size="2.8" text-anchor="middle" font-weight="bold" fill="#1a1a1a">B</text>
@@ -63,29 +70,29 @@
 <path d="M 219.2 28.508 L 232.4 28.508 L 232.4 28.508 L 232.4 40.508 L 219.2 40.508 A 6 6 0 0 1 219.2 28.508 Z" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="0.35"/>
 <path d="M 238 28.508 L 251.2 28.508 A 6 6 0 0 1 251.2 40.508 L 238 40.508 L 238 40.508 L 238 28.508 Z" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="0.35"/>
 <rect x="188.52" y="24.508" width="20" height="20" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
-<circle cx="198.52" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="198.52" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">7</text>
+<circle cx="198.52" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="198.52" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">9</text>
 <rect x="211.6" y="26.908" width="22.4" height="15.2" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
 <rect x="236.4" y="26.908" width="22.4" height="15.2" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
 <rect x="207.32" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="208.52" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="208.52" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">8</text>
+<circle cx="208.52" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="208.52" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">10</text>
 <rect x="187.32" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="232.8" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="210.4" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="257.6" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="235.2" y="32.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="174.92" y="39.032" width="96.08" height="4" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
-<circle cx="222.96" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="222.96" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">9</text>
+<circle cx="222.96" cy="45.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="222.96" y="46.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">11</text>
 <text x="170" y="63" font-family="Helvetica, Arial, sans-serif" font-size="3" text-anchor="start" font-weight="bold" fill="#1a1a1a">Right wall, from outside (+x), 4:1, y 17 to 37</text>
 <line x1="170" y1="75.008" x2="250" y2="75.008" stroke="#9a9a9a" stroke-width="0.2"/>
 <text x="251" y="75.808" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="start" font-weight="bold" fill="#1a1a1a">A</text>
 <path d="M 212 72.508 L 228 72.508 A 6 6 0 0 1 228 84.508 L 212 84.508 A 6 6 0 0 1 212 72.508 Z" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="0.35"/>
 <rect x="204.4" y="70.908" width="31.2" height="15.2" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
-<circle cx="220" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="220" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">7</text>
+<circle cx="220" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="220" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">9</text>
 <rect x="203.2" y="76.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-<circle cx="204.4" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="204.4" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">8</text>
+<circle cx="204.4" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="204.4" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">10</text>
 <rect x="234.4" y="76.328" width="2.4" height="4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
 <rect x="177.2" y="83.032" width="66.4" height="4" fill="none" stroke="#9a9a9a" stroke-width="0.3" stroke-dasharray="1 0.6"/>
-<circle cx="210.4" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="210.4" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">9</text>
+<circle cx="210.4" cy="89.2" r="2.2" fill="white" stroke="#c4411d" stroke-width="0.3"/><text x="210.4" y="90.1" font-family="Helvetica, Arial, sans-serif" font-size="2.4" text-anchor="middle" font-weight="bold" fill="#c4411d">11</text>
 <text x="170" y="105" font-family="Helvetica, Arial, sans-serif" font-size="3" text-anchor="start" font-weight="bold" fill="#1a1a1a">Critical features (every other dimension: ISO 2768-m; the STEP governs)</text>
 <line x1="170" y1="108" x2="410" y2="108" stroke="#1a1a1a" stroke-width="0.3"/>
 <text x="170" y="111.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#1a1a1a">Tag</text>
@@ -112,42 +119,52 @@
 <text x="222" y="135.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">0003)</text>
 <text x="320" y="133.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">seat to A ±0.05; floor corner radius: see source</text>
 <text x="171" y="140" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">5</text>
-<text x="179" y="140" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Speaker box seat</text>
-<text x="222" y="140" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the speaker box's dowel holes, located from B and C (the spring pins' window)</text>
-<text x="320" y="140" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">position to B and C ±0.05; diameter ±0.05</text>
-<text x="171" y="144.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">6</text>
-<text x="179" y="144.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Speaker insert hole</text>
-<text x="222" y="144.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the hole for the RAF M16X115H heat-set insert (speaker box.toml [mount] insert)</text>
-<text x="320" y="144.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">diameter and depth: see source</text>
-<text x="171" y="148.4" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">7</text>
-<text x="179" y="148.4" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key cap counterbores</text>
-<text x="222" y="148.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the flange's seat: its floor sets the cap's rest position</text>
-<text x="320" y="148.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">floor along x ±0.05</text>
-<text x="171" y="152.6" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">8</text>
-<text x="179" y="152.6" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key cap stops</text>
-<text x="222" y="152.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">each lug's face sets its cap's free travel (Action 0.6, the others 0.35)</text>
-<text x="320" y="152.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">face along x ±0.05</text>
-<text x="171" y="156.8" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">9</text>
-<text x="179" y="156.8" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key strip ribs</text>
-<text x="222" y="156.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the strips' faces (z 1.742) and their position to the cap openings</text>
-<text x="320" y="156.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">rib to opening ±0.05</text>
-<text x="171" y="161" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">10</text>
-<text x="179" y="161" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key lock bosses and slots</text>
-<text x="222" y="161" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the rib 1.5 deep under each lock, with the M1.6 screw's slot along the press axis</text>
-<text x="320" y="161" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">slot and boss: see source</text>
-<text x="171" y="165.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">11</text>
-<text x="179" y="165.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pack stops</text>
-<text x="222" y="165.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the faces the pack bottoms on (z 1.698, case ADR 0008)</text>
-<text x="320" y="165.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">face along z ±0.05</text>
-<text x="171" y="169.4" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">12</text>
-<text x="179" y="169.4" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Membrane pocket</text>
-<text x="222" y="169.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">0.34 deep for the membrane's 0.31 stack, which never stands proud of the wall's face</text>
-<text x="222" y="172" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">(case ADR 0004 item 4)</text>
-<text x="320" y="169.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">depth +0.05/−0</text>
-<text x="171" y="176.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">13</text>
-<text x="179" y="176.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Board part reliefs</text>
-<text x="222" y="176.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the reliefs under the board's tall back parts, grown by the openings' clearance</text>
-<text x="320" y="176.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">outline: see source</text>
+<text x="179" y="140" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Board anchors' bores</text>
+<text x="222" y="140" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the M2 screws' bores, opened to 2.7 with the board's holes so the located board takes</text>
+<text x="222" y="142.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">its four screws</text>
+<text x="320" y="140" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">diameter ±0.05; position to B and C ±0.05</text>
+<text x="171" y="146.8" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">6</text>
+<text x="179" y="146.8" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Wall relief in the board's band</text>
+<text x="222" y="146.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the side and end walls 0.1 deeper from the board's back to its front: the 0.6 gap the</text>
+<text x="222" y="149.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">located board's edges need</text>
+<text x="320" y="146.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">faces to B and C ±0.05</text>
+<text x="171" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">7</text>
+<text x="179" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Speaker box seat</text>
+<text x="222" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the speaker box's dowel holes, located from B and C (the spring pins' window)</text>
+<text x="320" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">position to B and C ±0.05; diameter ±0.05</text>
+<text x="171" y="157.8" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">8</text>
+<text x="179" y="157.8" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Speaker insert hole</text>
+<text x="222" y="157.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the hole for the RAF M16X115H heat-set insert (speaker box.toml [mount] insert)</text>
+<text x="320" y="157.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">diameter and depth: see source</text>
+<text x="171" y="162" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">9</text>
+<text x="179" y="162" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key cap counterbores</text>
+<text x="222" y="162" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the flange's seat: its floor sets the cap's rest position</text>
+<text x="320" y="162" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">floor along x ±0.05</text>
+<text x="171" y="166.2" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">10</text>
+<text x="179" y="166.2" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key cap stops</text>
+<text x="222" y="166.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">each lug's face sets its cap's free travel (Action 0.6, the others 0.35)</text>
+<text x="320" y="166.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">face along x ±0.05</text>
+<text x="171" y="170.4" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">11</text>
+<text x="179" y="170.4" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key strip ribs</text>
+<text x="222" y="170.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the strips' faces (z 1.742) and their position to the cap openings</text>
+<text x="320" y="170.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">rib to opening ±0.05</text>
+<text x="171" y="174.6" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">12</text>
+<text x="179" y="174.6" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Side-key lock bosses and slots</text>
+<text x="222" y="174.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the rib 1.5 deep under each lock, with the M1.6 screw's slot along the press axis</text>
+<text x="320" y="174.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">slot and boss: see source</text>
+<text x="171" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">13</text>
+<text x="179" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Pack stops</text>
+<text x="222" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the faces the pack bottoms on (z 1.698, case ADR 0008)</text>
+<text x="320" y="178.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">face along z ±0.05</text>
+<text x="171" y="183" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">14</text>
+<text x="179" y="183" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Membrane pocket</text>
+<text x="222" y="183" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">0.34 deep for the membrane's 0.31 stack, which never stands proud of the wall's face</text>
+<text x="222" y="185.6" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">(case ADR 0004 item 4)</text>
+<text x="320" y="183" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">depth +0.05/−0</text>
+<text x="171" y="189.8" font-family="Helvetica, Arial, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#c4411d">15</text>
+<text x="179" y="189.8" font-family="Helvetica, Arial, sans-serif" font-size="2.2" text-anchor="start" font-weight="normal" fill="#1a1a1a">Board part reliefs</text>
+<text x="222" y="189.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">the reliefs under the board's tall back parts, grown by the openings' clearance</text>
+<text x="320" y="189.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">outline: see source</text>
 <text x="170" y="232" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">1. The STEP governs every dimension and every feature not listed; the listed features carry the tolerance shown, the rest the general class.</text>
 <text x="170" y="235.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">2. Datum A: the four boss tops, where the board's back face sits. B: DH1's bore (round). C: DH2's bore (the diamond pin, orientation).</text>
 <text x="170" y="238.4" font-family="Helvetica, Arial, sans-serif" font-size="1.9" text-anchor="start" font-weight="normal" fill="#1a1a1a">3. Inner corners of PC are notch-sensitive: every counterbore's floor meets its wall in R0.1 (the CAD draws it sharp).</text>

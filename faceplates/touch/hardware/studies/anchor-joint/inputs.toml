@@ -58,11 +58,11 @@ top_anchor_y_mm = 42.3
 outlive_ratio = 1.5
 nut_factor = 0.2               # T = K F d, dry steel
 # The head bears on the case boss's counterbore floor (PC, the core's resin): the annulus between the head's diameter
-# and the boss's 2.2 mm bore (ISO 273 fine, as the board's hole), at the resin's yield (62 MPa, the frame-material
+# and the boss's 2.7 mm bore (opened with the board's hole for the datum, board ADR 0036), at the resin's yield (62 MPa, the frame-material
 # matrix's PC value, UNVERIFIED; a confined seat carries more, so this is conservative). The seat yields before any
 # thread: a benign failure (the head sinks, the clamp relaxes, nothing strips), so the hand torque is met there by a
 # torque-limited PH0 driver at the specified torque's upper end (ADR 0003), and by the joint for the threads.
-boss_bore_mm = 2.2
+boss_bore_mm = 2.7                # case core.toml [board_mount] bore_mm: the anchors opened with the board datum (board ADR 0036)
 boss_bearing_mpa = 62
 clamp_n = 100                  # ADR 0003: the design clamp per anchor
 

@@ -55,8 +55,8 @@ name = "Battery pack"
 qty = 1
 kind = "bought"
 spec = "made-to-order 2S1P Li-ion pack from two catalog pouch cells, 11.8 mm thick at most, connected through face-compression contacts"
-status = "open"
-source = "board ADR 0014 item 2; board ADR 0020; the thickness: case ADR 0006 item 1"
+status = "provisional"
+source = "board ADR 0014 item 2 (the 2S1P pack from two catalog pouch cells, its protection and balancing: decided; the orderable product is not chosen yet); board ADR 0020; the thickness: case ADR 0006 item 1"
 
 # ---- The order. A step either runs one of the case's operations (case), or fits items of this file. ----
 

@@ -1,9 +1,10 @@
 # The T1 case as a component: the releases it consumes, each pinned to a tag (D-LIBS-PIN, component export contract:
 # https://github.com/opendap-project/tools/blob/main/core/docs/specs/component-export.md). The case reads no libs
 # release. tools is pinned for odw mech interfere, the STEP interference check of the builds
-# (core/, back-cover/, pocket-floor/ and speaker-box/ cad/build.py), for odw component validate on export/, and for
-# odw render's svg adapter (v0.5.86 or later), which prints the core's fab drawing to outputs/ (outputs.toml).
+# (core/, back-cover/, pocket-floor/ and speaker-box/ cad/build.py; v0.5.88 or later holds its FreeCAD worker to one
+# OpenCASCADE thread), for odw component validate on export/, and for odw render's svg adapter (v0.5.86 or later),
+# which prints the core's fab drawing to outputs/ (outputs.toml).
 # The board's and faceplates' exports it reads are folders of this repository at the same commit: no pin.
 
 [consumes]
-tools = "v0.5.86"
+tools = "v0.5.88"

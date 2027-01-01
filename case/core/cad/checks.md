@@ -345,7 +345,8 @@ What `cad/interior.py` writes into `interior.toml` from the floor-retention and 
 |---|---|---|---|
 | the sheet's bearing on the ledges, as cut | 0.00, 27.80, 36.90 mm x 0.60: 38.8 mm2, 7.03 MPa at 273 N | <= 20.67 MPa | pass |
 | cap action: its inward stop | face at x ±29.650, 0.40 proud of the wall; travel 0.60 | travel 0.60, the stop proud of the wall | pass |
-| cap volume: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
+| cap volume-up: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
+| cap volume-down: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
 | cap main: its inward stop | face at x ±29.900, 0.15 proud of the wall; travel 0.35 | travel 0.35, the stop proud of the wall | pass |
 | speaker insert: boss over its hole | boss to z 2.098, hole to z 0.780 | boss top >= hole top | pass |
 | membrane pocket: the wall left under it | 0.86 mm (pocket 0.34 deep for a 0.31 stack) | >= 0.60 | pass |
@@ -354,9 +355,9 @@ What `cad/interior.py` writes into `interior.toml` from the floor-retention and 
 
 ## STEP interference against the board export
 
-Inputs: plan sha256 6f475fe42a168d5f; core STEP sha256 aaf1fc21909de878; board STEP sha256 cefb726e2e2fe416.
+Inputs: plan sha256 5bc720616d78a16d; core STEP sha256 088e8e8023aac0c8; board STEP sha256 cefb726e2e2fe416.
 
-The core's STEP (one valid solid, 9164.0 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
+The core's STEP (one valid solid, 9171.5 mm³) against the board's STEP, the board's back face on the boss tops (z = 3.748 mm; the STEP lifted 3.833 mm, its back seat on them); rows that fail, are tight or allowed.
 
 | Board item | Item box (mm) | Volume (mm³) | Distance (mm) | Verdict |
 |---|---|---|---|---|

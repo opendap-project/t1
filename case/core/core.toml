@@ -303,21 +303,30 @@ lock_boss_depth_mm = 1.5       # from the rib's face (side-key-link study [back]
 lock_slot_mm = [2.6, 1.7]      # along x (the press axis) and across: ADR 0009 item 6; 1.7 = ISO 273 fine clearance for M1.6
 # The caps (ADR 0009 item 3; their shapes T1-059, the industrial design spec section 3): a wall opening through the
 # 0.6 mm skin, a counterbore of the wall's inner face 0.6 deep for the flange, and the inward stop: a lug on the wall's
-# inner face at each end of the flange, its face free_travel past the flange's inner face at rest. The outlines are
-# the caps' bounding shapes until the industrial design pass draws them; the Volume pair shares one capsule opening,
-# split by the caps. The cap's flange snaps past the lugs at assembly (its ends flex by the lug's overlap: UNVERIFIED
-# until the cap's drawing).
+# inner face at each end of the flange, its face free_travel past the flange's inner face at rest. The forms are the
+# industrial design spec's section 3 (T1-059): Action a round disc (its shallow concavity is the cap's face), Volume
+# two half-capsules, each with a rounded outer end and a flat inner edge at the split, operated as two buttons, Main
+# a taller capsule (its horizontal ribs are the cap's face). Neither the spec nor the concept art dimensions them, so
+# every size here is the industrial design's to confirm. The Volume pair: each half its own opening and counterbore,
+# the wall between them as the divider, so each cap is guided and stopped on its own (its own lug at each end, the
+# inner ones on the divider) and cannot rock onto the other's switch. The divider is 1.4 mm at the face, so 0.6 mm of
+# wall (the skin's thickness) stays between the two counterbores past the flanges' 0.4 each. The cap's flange snaps
+# past the lugs at assembly (its ends flex by the lug's overlap: UNVERIFIED until the cap's drawing). round = the
+# opening's rounded ends (both, low, high: low is -y).
 cap_axis_z_mm = 2.873          # the knobs' axis: rib 1.742 + stiffener 0.3 + flex 0.156 + half the EVQ-P7's 1.35
 cap_skin_mm = 0.6              # side-buttons study [cap] skin_mm
 flange_mm = 0.4                # the flange's thickness and its reach beyond the opening (design choice)
 stop_overlap_mm = 0.3          # the lug's overlap with the flange, in y
+stop_key_mm = 0.3              # the lug's run past the counterbore's end into the wall, rooting it (half the 0.6 web)
 stop_z_mm = [2.418, 3.418]     # the lugs' z: 0.22 over the strip's flex (z 2.198) so they clear it (wall-band's 0.2)
 caps = [
   { name = "action", side = -1, y_mm = 33.87, length_mm = 4.2, height_mm = 4.2, radius_mm = 2.1, free_travel_mm = 0.6 },
-  { name = "volume", side = -1, y_mm = 24.7, length_mm = 11.7, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
+  { name = "volume-up", side = -1, y_mm = 27.8, length_mm = 4.8, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35, round = "high" },
+  { name = "volume-down", side = -1, y_mm = 21.6, length_mm = 4.8, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35, round = "low" },
   { name = "main", side = 1, y_mm = 29.5, length_mm = 7.0, height_mm = 3.0, radius_mm = 1.5, free_travel_mm = 0.35 },
 ]
-caps_status = "provisional: centred on the strips' switches (wall-band [strip]); sizes a design choice within the switches' pitch, drawn at the industrial design pass (T1-059)"
+volume_divider_mm = 1.4       # the wall between the two Volume openings: the split's gap (ID to confirm)
+caps_status = "provisional, ID to confirm: forms from the industrial design spec section 3 (T1-059); sizes not dimensioned there or in the concept art, set on the strips' switches (wall-band [strip]): Action disc 4.2, Volume halves 4.8 x 3.0 each either side of a 1.4 divider at y 24.7, Main 7.0 x 3.0 (taller than a Volume half)"
 
 # The speaker's acoustic membrane (case ADR 0004 item 4): a die-cut ePTFE vent on its PET support with an acrylic
 # adhesive, in a pocket of the bottom wall's inner face around the slit, the membrane land (speaker membrane_land_mm)

@@ -140,17 +140,21 @@ def side_key_caps(core, hx, W):
         y0, y1 = c["y_mm"] - c["length_mm"] / 2, c["y_mm"] + c["length_mm"] / 2
         z0, z1 = zc - c["height_mm"] / 2, zc + c["height_mm"] / 2
         inner, outer = s * (hx - 0.01), s * (W / 2 + 1)
+        rnd = c.get("round", "both")
         out.append({"id": "cap-%s-opening" % n, "kind": "box", "op": "cut", "box": _box(min(inner, outer), y0,
-                    max(inner, outer), y1), "z": [_r(z0), _r(z1)], "radius_yz": c["radius_mm"]})
-        cb = s * (hx + depth)
+                    max(inner, outer), y1), "z": [_r(z0), _r(z1)], "radius_yz": c["radius_mm"], "round": rnd})
+        cb0, cb1, cb = y0 - fl, y1 + fl, s * (hx + depth)
         out.append({"id": "cap-%s-counterbore" % n, "kind": "box", "op": "cut",
-                    "box": _box(min(inner, cb), y0 - fl, max(inner, cb), y1 + fl), "z": [_r(z0 - fl), _r(z1 + fl)],
-                    "radius_yz": _r(c["radius_mm"] + fl)})
+                    "box": _box(min(inner, cb), cb0, max(inner, cb), cb1), "z": [_r(z0 - fl), _r(z1 + fl)],
+                    "radius_yz": _r(c["radius_mm"] + fl), "round": rnd})
         # the stop's face: the flange's inner face at rest (the counterbore's floor less the flange) less the travel
         face = _r(hx + depth - fl - c["free_travel_mm"])
-        for end, (a, b) in (("low", (y0 - fl, y0 - fl + ov)), ("high", (y1 + fl - ov, y1 + fl))):
+        # each lug runs on past the counterbore's end into the wall (key) and into the wall's face (0.1), so it is
+        # rooted in solid wall, not touching it along an edge; the flange at rest stays 0.1 clear of the root
+        k, root = sk["stop_key_mm"], s * (hx + 0.1)
+        for end, (a, b) in (("low", (y0 - fl - k, y0 - fl + ov)), ("high", (y1 + fl - ov, y1 + fl + k))):
             out.append({"id": "cap-%s-stop-%s" % (n, end), "kind": "box", "op": "add",
-                        "box": _box(min(s * face, s * hx), a, max(s * face, s * hx), b), "z": list(sk["stop_z_mm"])})
+                        "box": _box(min(s * face, root), a, max(s * face, root), b), "z": list(sk["stop_z_mm"])})
     return out
 
 

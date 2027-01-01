@@ -61,7 +61,7 @@ class Caps(unittest.TestCase):
 
     def test_each_stop_sets_the_free_travel(self):
         """Action: 31.25 - 0.6 - 0.4 - 0.6 = 29.65; the others 29.90."""
-        faces = {"action": 29.65, "volume": 29.9, "main": 29.9}
+        faces = {"action": 29.65, "volume-up": 29.9, "volume-down": 29.9, "main": 29.9}
         for c in self.sk["caps"]:
             for end in ("low", "high"):
                 b = self.f["cap-%s-stop-%s" % (c["name"], end)]["box"]
@@ -72,10 +72,29 @@ class Caps(unittest.TestCase):
         self.assertGreaterEqual(self.sk["stop_z_mm"][0] - 2.198, 0.2)
 
     def test_the_caps_sit_on_the_switches(self):
-        self.assertEqual({c["y_mm"] for c in self.sk["caps"] if c["name"] != "volume"}, {33.87, 29.5})
-        v = next(c for c in self.sk["caps"] if c["name"] == "volume")
-        lo, hi = v["y_mm"] - v["length_mm"] / 2, v["y_mm"] + v["length_mm"] / 2
-        self.assertTrue(lo < 21.65 < v["y_mm"] < 27.75 < hi)
+        """Each cap over its own switch (wall-band [strip]): Action, Vol+, Vol-, Main."""
+        caps = {c["name"]: c for c in self.sk["caps"]}
+        for name, y in (("action", 33.87), ("volume-up", 27.75), ("volume-down", 21.65), ("main", 29.5)):
+            c = caps[name]
+            self.assertLess(abs(c["y_mm"] - y), c["length_mm"] / 2 - c["radius_mm"] + 1e-6, name)
+
+    def test_the_volume_pair_is_two_buttons_with_a_divider(self):
+        """ID section 3: two half-capsules, flat inner edges at the split; the wall between them divides them, a full
+        skin's thickness between the counterbores, and each cap has its own lugs (the inner ones on the divider)."""
+        f = {x["id"]: x for x in self.p["features"]}
+        up, down = f["cap-volume-up-opening"], f["cap-volume-down-opening"]
+        self.assertEqual((up["round"], down["round"]), ("high", "low"))
+        self.assertAlmostEqual(up["box"][1] - down["box"][3], self.sk["volume_divider_mm"], places=4)
+        web = f["cap-volume-up-counterbore"]["box"][1] - f["cap-volume-down-counterbore"]["box"][3]
+        self.assertGreaterEqual(web, self.sk["cap_skin_mm"] - 1e-6)
+        # each cap's own inner lug, rooted in the divider: they meet at its middle, each reaching over its own flange
+        lo, hi = f["cap-volume-down-stop-high"]["box"], f["cap-volume-up-stop-low"]["box"]
+        self.assertLessEqual(lo[3], hi[1] + 1e-6)
+        self.assertLess(lo[1], down["box"][3] + self.sk["flange_mm"])
+        self.assertGreater(hi[3], up["box"][1] - self.sk["flange_mm"])
+
+    def test_sizes_are_the_industrial_designs_to_confirm(self):
+        self.assertIn("ID to confirm", self.sk["caps_status"])
 
 
 class Speaker(unittest.TestCase):

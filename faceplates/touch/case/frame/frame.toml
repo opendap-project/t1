@@ -129,5 +129,5 @@ foot_face_z_mm = 5.99           # faceplate flex (C): the seat less 0.11, +-0.1 
 pockets = [
   { name = "foot", box = [-26.75, -46.2, 11.45, -40.2], top_z = 8.43, parts = "J301, J302 (FH12, 2.0 over the flex's back face) and the foot's passives" },
   { name = "foot-j301", box = [11.45, -45.55, 17.3, -40.2], top_z = 8.43, parts = "J301 moved east (flex option c: its STEP x 4.0 to 17.1, y -45.35 to -40.75, top 8.283), plus 0.2; stops north of land 6's slot" },
-  { name = "head", box = [-2.75, 43.5, 13.0, 46.2], top_z = 7.3, parts = "the head's ambient light sensor, status LED and passives" },
+  { name = "head", box = [-2.75, 43.5, 13.0, 46.2], top_z = 7.4, parts = "the head's ambient light sensor (U401, its top at z 7.26 as placed), status LED and passives; 0.1 over the tallest" },
 ]

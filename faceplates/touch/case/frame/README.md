@@ -47,9 +47,9 @@ The STEP is checked against its neighbours with `odw mech interfere cad/interfer
 | Pair | Clearance asked | Result |
 |---|---|---|
 | Frame and the case core (its pads, walls and bosses) | 0.02 | 0 fail, 0 tight |
-| Frame and the faceplate flex with its parts, as exported (flat, its back face at z 6.15) | 0.1 | 1 fail, 1.5 mm³: the export still draws the foot at the seat; the frame's shelf is for the foot in the gap (option C), which the flex's next export places there |
+| Frame and the faceplate flex as placed (`export/t1-touch-faceplate-flex-placed.step`: the foot and neck in the gap, the arm and head at the seat) | 0.1 | 0 fail; 2 tight, both 0.05 and by design: the foot's tape to the shelf, and the flex over H1's and H3's rings (the anchor stack's channel clearance below the flex). The head's pocket clears U401 by 0.14 |
 | Frame and the main board with its parts (the board's STEP lifted 3.833, its back on the core's bosses) | 0.1 | 1 fail: C2912's model stands 1.25 over the board (z 6.11), above the seat, under the frame's left band and the flex's arm; the board's facts give it 1.0 |
-| Display envelope and the faceplate flex | 0 | 1 fail: the flex's neck band (y −40.0 to −39.4), drawn flat at z 6.15, inside the display's footprint above the seat; its fold under the display is open (faceplate flex, input F5) |
+| Display envelope and the faceplate flex as placed | 0 | 0 fail |
 | Display envelope and the main board | 0.1 | 10 fail, 1 tight: the 22 µF capacitors C2903, C2907, C2911, C2913 to C2917, C2920 and C2922 (and C2912, tight) under the display: their models stand 1.25 over the board (z 6.11), above the seat; the board's facts give them 1.0 |
 | Display envelope and the case core | 0 | 0 fail |
 

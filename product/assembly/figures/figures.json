@@ -200,7 +200,7 @@
      6.1
     ],
     "sha256": [
-     "a5e8897570160bc4dbbb5027534282a7a2654bdb71073c02ab9d82fcc6db9d99"
+     "471f96725ab84610db6ca455c37195280bcc0b8a8fe8be2d57fef6487e42a4cd"
     ]
    },
    "faceplate-display": {
@@ -212,7 +212,7 @@
    "faceplate-frame": {
     "file": "faceplates/touch/export/t1-touch-faceplate-frame.step",
     "sha256": [
-     "432765d126ac72f52aef4981ffe3d09dfe23cb68f706ee218ef20bf5d476ba7a"
+     "79036f8adcf170f2f6e8c8d356f550a269f7ab97204e495d228513dd6fe48f53"
     ]
    },
    "main-board": {
